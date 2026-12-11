@@ -657,7 +657,7 @@ function showFb(t){const b=$('rfb');if(b)b.innerHTML=`<div class="simp"><h4>Corr
 /* ---------- montar simulado ---------- */
 function montarPage(){const ms=mats(),pl=PL().filter(p=>QL.some(q=>q.prova===p.id));
   pageWrap('simulados','Montar simulado',`<div class="card"><label class="lb" for="mf">De onde vêm as questões</label><select class="inp" id="mf"><option value="all">Sorteio de todo o banco</option><option value="mat">Uma matéria</option><option value="as">Um assunto</option><option value="prova">Uma prova original (ordem da prova)</option><option value="err">Só questões que já errei</option><option value="new">Só questões que nunca fiz</option></select>
-  <div id="mw2"></div><label class="lb" for="mq">Quantidade</label><select class="inp" id="mq">${[5,10,15,20,30,40,60,80].map(n=>`<option ${n===20?'selected':''}>${n}</option>`).join('')}</select>
+  <div id="mw2"></div><label class="lb" for="mq">Quantidade</label><select class="inp" id="mq"><option value="orig">Igual à prova original</option>${[5,10,15,20,30,40,60,80].map(n=>`<option ${n===20?'selected':''}>${n}</option>`).join('')}</select>
   <label class="lb" for="mt">Tempo</label><select class="inp" id="mt"><option value="3">3 min por questão (ritmo de prova)</option><option value="2">2 min por questão</option><option value="0">Sem pressa (o cronômetro só conta)</option></select>
   <label class="row" style="margin-top:12px;gap:10px"><input type="checkbox" id="mc" style="width:22px;height:22px"> Incluir questões com gabarito ainda não confirmado</label>
   <p class="mut" id="mn2"></p><div class="row"><button class="btn" data-act="mkcust">Criar e começar</button></div></div>`);
@@ -668,13 +668,14 @@ function montarPage(){const ms=mats(),pl=PL().filter(p=>QL.some(q=>q.prova===p.i
     $('mw2').innerHTML=h;
     const fa=()=>{const a=$('ma');if(a)a.innerHTML=[...new Set(QL.filter(q=>q.m===$('mm').value).map(q=>q.t||'Geral'))].sort().map(t=>`<option>${esc(t)}</option>`).join('');cnt()};
     if($('mm'))$('mm').addEventListener('change',fa);if($('ma'))$('ma').addEventListener('change',cnt);if($('mp'))$('mp').addEventListener('change',cnt);fa();cnt()};
-  const cnt=()=>{$('mn2').textContent=custPool().length+' questões disponíveis nessa escolha.'};
-  $('mf').addEventListener('change',upd);$('mc').addEventListener('change',cnt);upd()}
+  const cnt=()=>{const pool=custPool().length,o=$('mq').querySelector('option[value=orig]');if(o)o.textContent=($('mf').value==='prova'?'Igual à prova original (':'Tamanho de uma prova FCC (')+origN()+' questões)';$('mn2').textContent=pool+' questões disponíveis nessa escolha.'};
+  $('mf').addEventListener('change',()=>{if($('mf').value==='prova')$('mq').value='orig';upd()});$('mc').addEventListener('change',cnt);upd()}
 function custPool(){const f=$('mf').value,inc=$('mc').checked,lg=LS.get(P+'log',[]),done=new Set(lg.map(x=>x.q)),wr=new Set(errAll().map(e=>e.q));
   let l=QL.filter(q=>(inc||canCorrect(q))&&q.status_legislativo!=='pendente_revisao');
   if(f==='mat')l=l.filter(q=>q.m===$('mm').value);if(f==='as')l=l.filter(q=>q.m===$('mm').value&&(q.t||'Geral')===$('ma').value);
   if(f==='prova')l=QL.filter(q=>q.prova===$('mp').value&&q.status_legislativo!=='pendente_revisao').sort((a,b)=>a.num-b.num);if(f==='err')l=l.filter(q=>wr.has(q.id));if(f==='new')l=l.filter(q=>!done.has(q.id));return l}
-function mkCust(){const f=$('mf').value,n=+$('mq').value,mt=+$('mt').value;let l=custPool();if(!l.length)return toast('Nenhuma questão nessa escolha');
+function origN(){const f=$('mf').value;if(f==='prova'&&$('mp')){const p=$('mp').value;return QL.filter(q=>q.prova===p).length}return 60}
+function mkCust(){const f=$('mf').value,n=$('mq').value==='orig'?origN():+$('mq').value,mt=+$('mt').value;let l=custPool();if(!l.length)return toast('Nenhuma questão nessa escolha');
   if(f!=='prova')l=shuffle(l,seeded(Date.now()%2147483647));l=l.slice(0,n);
   const t={all:'Sorteio',mat:$('mm')&&$('mm').value,as:$('ma')&&$('ma').value,prova:$('mp')&&$('mp').selectedOptions[0].textContent,err:'Meus erros',new:'Questões novas'}[f];
   const id=String(Date.now()),c=LS.get(P+'cust',{});c[id]={title:'Simulado: '+t+' ('+l.length+')',qs:l.map(q=>q.id),dur:mt?l.length*mt*60:99*3600};LS.set(P+'cust',c);go('cust-'+id)}
