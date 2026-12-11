@@ -21,6 +21,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;to
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.25em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.nav button{position:relative}.nav .nbal{position:absolute;top:1px;right:2px;min-width:22px;padding:1px 6px;border-radius:999px;background:#e2b65b;color:#1f3a26;font-size:10.5px;font-weight:800;line-height:16px;box-shadow:0 1px 3px rgba(0,0,0,.35);border:1.5px solid #fff3d6}.nav .dot{position:absolute;top:6px;right:12px;width:8px;height:8px;border-radius:50%;background:#e2554a}.top{padding-top:8px}
 </style>
 </head>
 <body>
@@ -526,11 +527,10 @@ function render(){
 
 /* ---------- cabeçalho ---------- */
 const TABS=[['home','Início','home'],['questoes','Questões','qs'],['simulados','Simulados','sim'],['redacao','Redação','red'],['revisoes','Revisões','rev'],['desempenho','Desempenho','des'],['concursos','Concursos','con']];
-function top(on){const dot=avisos().length?'<span class="dot"></span>':'';
-  return`<header class="top"><div class="tin"><div class="tr"><div class="logo">b.</div><div class="brand"><b>Banco Unificado FCC ${ic('laurel')}</b><small>ESTUDOS PARA CONCURSOS</small></div>
-  <div class="qtot" data-go="questoes" title="Total de questões no banco"><b>${QL.length.toLocaleString('pt-BR')}</b><small>questões</small></div>
-  <div class="tic"><button data-go="busca" aria-label="Buscar questões">${ic('search')}</button><button data-go="avisos" aria-label="Avisos">${ic('bell')}${dot}</button><button data-go="perfil" aria-label="Perfil, backup e configurações">${ic('user')}</button></div></div>
-  <nav class="nav">${TABS.map(t=>`<button class="${t[0]===on?'on':''}" data-go="${t[0]}">${ic(t[2])}${t[1]}</button>`).join('')}</nav></div></header>`}
+function top(on){const nav=avisos().length,qn=QL.length;
+  const xt=[['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil','user']];
+  return`<header class="top"><div class="tin">
+  <nav class="nav">${TABS.map(t=>`<button class="${t[0]===on?'on':''}" data-go="${t[0]}">${ic(t[2])}${t[1]}${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${xt.map(t=>`<button class="${t[0]===on?'on':''}" data-go="${t[0]}">${ic(t[2])}${t[1]}${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</nav></div></header>`}
 const sh=(icon,t)=>`<div class="sh">${ic(icon)}${t}</div>`;
 const arw=`<span class="ar">${ic('ar')}</span>`;
 
