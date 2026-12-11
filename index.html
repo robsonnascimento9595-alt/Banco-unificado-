@@ -2621,6 +2621,13 @@ function weakMats(){const lg=LS.get(P+'log',[]),b={};lg.forEach(x=>{if(!x.m)retu
 const SK=r=>P+'st-'+r;
 function stQs(r){const st=LS.get(SK(r),null);return st&&st.qs&&st.qs.length?st.qs.filter(i=>QB[i]):null}
 function getSet(r){
+  if(r.startsWith('dpe-am-treino-')){
+    const grupo=r.slice('dpe-am-treino-'.length);
+    if(Object.hasOwn(DPE_AM_GERAIS,grupo)){
+      const qs=dpeAmQuestoes(grupo).map(q=>q.id);
+      return {title:'DPE-AM · '+DPE_AM_GERAIS[grupo],kind:'mat',dyn:1,dur:Math.max(600,qs.length*180),qs};
+    }
+  }
   let m;
   if(m=/^mat-(\w+)$/.exec(r)){const x=MATS.find(y=>y[0]===m[1]);if(x){const qs=QL.filter(q=>q.m===x[1]).map(q=>q.id);return{title:x[1],kind:'mat',key:slug(x[1]),dur:Math.max(600,qs.length*180),qs}}}
   if(m=/^(?:mt|esp)-(.+)$/.exec(r)){const qs=QL.filter(q=>slug(q.m)===m[1]).map(q=>q.id);if(qs.length)return{title:QB[qs[0]].m,kind:'mat',key:m[1],dur:Math.max(600,qs.length*180),qs};return{title:'Matéria',kind:'mat',qs:[]}}
@@ -2697,11 +2704,11 @@ function vidPlay(id){if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;const box=documen
 let first=true;
 function go(r){if(location.hash!=='#'+r)location.hash=r;else render()}
 window.addEventListener('hashchange',render);
-const PAGES={home,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,montar:montarPage,relatorio:relPage,github:ghPage};
+const PAGES={home,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
   save();stopVoice();
   let r=location.hash.slice(1)||'home';
-  if(first){first=false;if(r!=='meu-cronograma'&&!r.startsWith('meu-cronograma/')){r='home';try{history.replaceState(null,'','#home')}catch(e){}}}
+  if(first){first=false;if(r!=='meu-cronograma'&&!r.startsWith('meu-cronograma/')&&r!=='dpe-am-gerais'){r='home';try{history.replaceState(null,'','#home')}catch(e){}}}
   route=r;SET=getSet(r);hideHL();closeDlg();TOOL=null;FOC=null;
   if(SET&&SET.qs.length){S=Object.assign(blank(),LS.get(SK(r),{}));if(SET.dyn)S.qs=SET.qs;if(S.cur>=SET.qs.length)S.cur=0;
     LS.set(P+'last',r);
@@ -2789,7 +2796,8 @@ function planoAtalho() {
   const plano=planoAtual(),estado=planoEstado(plano);
   const vencidas=planoFila(plano,estado,planoResultados(plano,estado)).filter(r=>r.quando<=Date.now()).length;
   return `<section class="card"><button class="lnk" data-go="${planoRota(plano)}">${ic('list')}
-    <span style="flex:1"><b>Meu Cronograma</b><br><span class="mut">${esc(plano.title)} · ${vencidas} revisão(ões) pendente(s)</span></span>${ic('cr')}</button></section>`;
+    <span style="flex:1"><b>Meu Cronograma</b><br><span class="mut">${esc(plano.title)} · ${vencidas} revisão(ões) pendente(s)</span></span>${ic('cr')}</button>
+    <button class="lnk" data-go="dpe-am-gerais">${ic('book')}<span style="flex:1"><b>DPE-AM · Matérias comuns</b><br><span class="mut">Questões de 2025 e 2026</span></span>${ic('cr')}</button></section>`;
 }
 function planoPagina(rota) {
   const [,id,blocoId,prazo]=rota.split('/');
@@ -2831,7 +2839,7 @@ function planoPagina(rota) {
     ${Object.keys(resultados).length?`<details class="card"><summary>Aproveitamento por matéria</summary>
       <p class="mut">Respostas do banco e treinos desta quinzena.</p>
       ${Object.entries(resultados).map(([m,r])=>`<p>${esc(m)} · ${r.ok}/${r.n} · ${Math.floor(100*r.ok/r.n)}%</p>`).join('')}</details>`:''}
-    <div class="row"><button class="btn ghost" data-go="perfil">Sincronização e backup</button></div>
+    <div class="row"><button class="btn" data-go="dpe-am-gerais">Questões de matérias comuns</button><button class="btn ghost" data-go="perfil">Sincronização e backup</button></div>
     ${(()=>{
       const seg=d=>{const x=new Date(d+'T12:00:00'),w=(x.getDay()+6)%7;return addDays(d,-w)};
       const diaFeito=data=>{const est=plano.blocks.filter(b=>b.date===data&&!b.rest);return est.length?est.every(b=>estado.blocos[b.id]?.concluido):data<dia};
@@ -2963,6 +2971,65 @@ function planoAcao(acao,el) {
       if(resposta){resposta.parentElement.open=true;resposta.focus();}
     }
   }
+}
+
+
+/* ---------- DPE-AM: conhecimentos gerais do Anexo II ---------- */
+const DPE_AM_EDITAL = 'https://www.concursosfcc.com.br/concursos/dpeam124/edital_de_abertura_dpeam_servidores_revisado_30_10_2026__2_.pdf';
+const DPE_AM_GERAIS = {
+  portugues:'Língua Portuguesa',
+  legislacao:'Legislação da Defensoria',
+  institucionais:'Conhecimentos Jurídicos e Institucionais'
+};
+// IDs conferidos pelo conteúdo. As categorias de origem incluem questões fora do edital.
+const DPE_AM_IDS = {
+  "legislacao": [
+    "fcc-al-ms-2026-25-t002-q21",
+    "fcc-al-ms-2026-25-t002-q33",
+    "fcc-al-ms-2026-25-t002-q34",
+    "fcc-al-ms-2026-25-t002-q38",
+    "fcc-mpe-ap-2026-a01-t003-q31",
+    "fcc-mpe-pi-2025-10-t002-q21",
+    "fcc-mpe-se-2026-11-t001-q22",
+    "fcc-trt-1-2025-r18-t001-q23",
+    "fcc-trt-1-2025-r18-t001-q33",
+    "fcc-trt-6-2025-f06-t005-q23",
+    "fcc-trt-6-2025-f06-t005-q33",
+    "fcc-trt-15-2025-25-t005-q32"
+  ],
+  "institucionais": [
+    "fcc-al-ms-2026-25-t002-q40",
+    "fcc-mpe-al-2026-14-t004-q37",
+    "fcc-mpe-pi-2025-10-t002-q33",
+    "fcc-mpe-se-2026-11-t001-q24",
+    "fcc-trt-1-2025-r18-t001-q22",
+    "fcc-trt-15-2025-25-t005-q18",
+    "fcc-trt-15-2025-25-t005-q19",
+    "fcc-trt-15-2025-25-t005-q20"
+  ]
+};
+function dpeAmQuestoes(grupo) {
+  const ids=DPE_AM_IDS[grupo];
+  return QL.filter(q=>{
+    const p=PROVAS[q.prova];
+    if(!p||p.ano<2025||p.ano>2026||!simOk(q)||q.anulada)return false;
+    return grupo==='portugues'?q.m==='Língua Portuguesa':ids?.includes(q.id);
+  }).sort((a,b)=>Number(PROVAS[b.prova].banca==='FCC')-Number(PROVAS[a.prova].banca==='FCC')
+    ||PROVAS[b.prova].ano-PROVAS[a.prova].ano);
+}
+function dpeAmGeraisPage() {
+  const grupos=Object.entries(DPE_AM_GERAIS).map(([id,titulo])=>({id,titulo,qs:dpeAmQuestoes(id)}));
+  const total=grupos.reduce((n,g)=>n+g.qs.length,0);
+  pageWrap('questoes','DPE-AM · Matérias comuns',
+    `<div class="card"><p><b>${total} questões reais</b> de 2025 e 2026 no Banco Unificado, por matéria de Conhecimentos Gerais.</p>
+      <p><a href="${DPE_AM_EDITAL}" target="_blank" rel="noopener noreferrer">Consultar o Anexo II do edital oficial</a></p>
+      <p class="mut">Em Legislação da Defensoria, a seleção atual cobre dispositivos constitucionais. As demais normas ficam no cronograma para leitura.</p></div>
+    ${grupos.map(({id,titulo,qs})=>`<section class="card"><h3>${titulo}</h3>
+      <button class="btn gold" data-go="dpe-am-treino-${id}" ${qs.length?'':'disabled'}>Praticar ${qs.length} questões</button>
+      ${qs.length?`<details><summary>Ver questões e provas de origem</summary>
+        ${qs.map(q=>`<button class="lnk" data-go="q-${slug(q.id)}"><span style="flex:1">
+          <b>${esc(q.t||q.m)}</b><br><span class="mut">${esc(fonte(q))} · Questão ${q.num}</span></span>${ic('cr')}</button>`).join('')}
+      </details>`:''}</section>`).join('')}`);
 }
 
 /* ---------- início ---------- */
