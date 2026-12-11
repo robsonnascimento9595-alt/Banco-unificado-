@@ -1,0 +1,66 @@
+# Instruções para IAs que editam este repositório (ChatGPT/Codex, Claude e outras)
+
+Este repositório é o **Banco Unificado FCC**, o app de estudos do Robson para concursos (foco: Manausprev 2026, cargo 12, banca FCC). O dono tem a palavra final. Você tem liberdade para editar qualquer arquivo quando ele pedir, mas siga as regras abaixo, que são dele.
+
+## Regras do dono (não quebre)
+
+1. **Visual preservado:** verde-oliva, creme e dourado, com o mascote original (`mascote.webp` e `avatar.webp`). Não troque o mascote por emoji, outro personagem ou outra imagem.
+2. **Nenhum recurso existente pode ser removido, alterado ou substituído sem autorização expressa do Robson.** Se o pedido dele exigir isso, faça só o que ele pediu e diga o que mudou.
+3. **Só questões de provas reais de bancas.** É proibido criar questões por IA. Não invente enunciado, alternativa, gabarito ou jurisprudência.
+4. **Lei atualizada:** questões com legislação desatualizada ficam bloqueadas (`status_legislativo` = `desatualizada` ou `alterada_por_lei`). As que estão `pendente_revisao` ficam fora dos simulados até alguém validar.
+5. **Não apresente como funcionando um recurso que não funciona.**
+6. **O progresso do aluno fica no aparelho** (localStorage, prefixo `bu3-`). Não mude as chaves nem apague esses dados.
+
+## Estrutura
+
+- `index.html`: o app inteiro (HTML, CSS e JS num arquivo só).
+- `dados/banco.json`: o banco de questões.
+- `pag/<PROVA>_<ANO>-NN.webp`: imagens das páginas dos cadernos originais.
+- `mascote.webp`, `avatar.webp`: o mascote.
+
+## Formato de `dados/banco.json`
+
+Topo: `versao`, `gerado`, `provas`, `textos`, `questoes`, `relatorio`.
+
+Cada questão tem os campos:
+
+| Campo | O que é |
+|---|---|
+| `id` | identificador fixo. **Nunca mude.** |
+| `prova`, `num` | prova e número da questão. **Nunca mude.** |
+| `e` | enunciado |
+| `o` | lista com 5 alternativas (A–E) |
+| `a` | índice da correta (0 = A … 4 = E); `null` só se anulada |
+| `gabarito_original` | letra do gabarito oficial. **Nunca mude.** |
+| `m`, `t` | matéria e assunto |
+| `txt` | id do texto de apoio em `textos` |
+| `x` | 5 comentários, um por alternativa. Na correta: justificativa com a lei/artigo. Nas erradas: onde está o erro. |
+| `err` | 5 trechos: a palavra ou expressão exata da alternativa onde está o erro (`""` na correta; `"*"` em cálculo) |
+| `s` | "💡 Me explique simples" em HTML simples (`b`, `i`, `br`, `p`, `ul`, `li`, `table`…) |
+| `status_legislativo` | `atualizada`, `desatualizada`, `alterada_por_lei`, `nao_se_aplica` ou `pendente_revisao` |
+| `fundamentacao_legal`, `fonte_oficial`, `data_ultima_revisao` | revisão da lei (data `AAAA-MM-DD`; link só de fonte oficial) |
+| `historico_revisoes` | lista de `{data, autor, campos, resumo}`. Acrescente uma entrada a cada mudança. |
+| `seg`, `pg` | recorte da questão na imagem da página (não mexa) |
+
+**Ao mudar o banco, suba `versao` em 1** e atualize `gerado`. O app troca o banco inteiro na versão nova e mantém o progresso do aluno.
+
+## Como o Robson gosta das explicações
+
+- Linguagem do dia a dia, com exemplo prático, curto e direto.
+- **Cálculo e raciocínio lógico:** passos curtos que dá para fazer de cabeça, sem fórmulas abstratas (nada de "k", "2k−1"). Avise a pegadinha e teste num caso pequeno.
+- **Sequências:** método da escadinha (número anterior → quanto avança → posição acumulada).
+- **Português:** tabela-macete (Regra | Gatilho | Exemplo | Armadilha) e uma "Regra de ouro" no fim.
+- **Questão com mais de uma situação:** um ponto para cada, com o assunto em negrito.
+- **Exceção ou novidade de outra norma:** diga a norma e o dispositivo exatos e o que muda na resposta.
+- **Improbidade:** Lei 8.429/1992 vigente e STF atualizado (ADIs 7.156 e 7.236, de 2026).
+
+## Antes de terminar uma mudança
+
+1. Confira se `dados/banco.json` continua sendo JSON válido: `python3 -m json.tool dados/banco.json > /dev/null`.
+2. Confira se continuam valendo: 5 alternativas por questão, mesmos `id`, nenhum `gabarito_original` alterado.
+3. Abra `index.html` num servidor local (`python3 -m http.server`) e veja se carrega sem erro no console.
+4. No commit, descreva em português o que mudou.
+
+## Recursos que só funcionam dentro do Claude
+
+O app também está publicado no Claude. Lá ele usa `window.claude.use(...)` para sincronizar na nuvem, ditado e leitura em voz alta. No GitHub Pages esses recursos respondem `null` e ficam escondidos. Isso é esperado, não é erro: não remova esse código.
