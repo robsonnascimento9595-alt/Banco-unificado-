@@ -54,6 +54,28 @@ Cada questão tem os campos:
 - **Exceção ou novidade de outra norma:** diga a norma e o dispositivo exatos e o que muda na resposta.
 - **Improbidade:** Lei 8.429/1992 vigente e STF atualizado (ADIs 7.156 e 7.236, de 2026).
 
+## Vídeos do YouTube (`dados/videos.json`)
+
+A página **Vídeos** (cartão na tela inicial) lê `dados/videos.json`. Para incluir um vídeo, acrescente um item na lista `videos`:
+
+```json
+{
+  "id": "dQw4w9WgXcQ",
+  "titulo": "Crase: quando usar",
+  "canal": "Nome do canal",
+  "materia": "Língua Portuguesa",
+  "assunto": "Crase",
+  "duracao": "12:30",
+  "obs": "Opcional: por que vale assistir ou de que minuto a que minuto ver"
+}
+```
+
+- `id` = os 11 caracteres depois de `v=` no link do YouTube (ou depois de `youtu.be/`). O app ignora ids inválidos.
+- Use os mesmos nomes de matéria do banco (`m` das questões), para o filtro juntar certo.
+- Só inclua vídeos que existem e que você conferiu (título e canal reais). Não invente id.
+- Prefira aulas curtas, focadas no que a FCC cobra, e conteúdo com a lei atualizada.
+- Mantenha o JSON válido: `python3 -m json.tool dados/videos.json > /dev/null`.
+
 ## Antes de terminar uma mudança
 
 1. Confira se `dados/banco.json` continua sendo JSON válido: `python3 -m json.tool dados/banco.json > /dev/null`.
