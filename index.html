@@ -29,6 +29,7 @@ details.pmh>summary{cursor:pointer;list-style:none;display:flex;justify-content:
 @media (max-width:380px){.qbr>.pgb{display:none}.qbr .cb{width:34px;height:34px}.qbr .cnt{font-size:14px}}
 .vcard{padding:0;overflow:hidden;margin-top:12px}.vth{position:relative;aspect-ratio:16/9;background:#1f2a20;cursor:pointer}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vpl{position:absolute;inset:0;display:grid;place-items:center}.vpl svg{width:58px;height:58px;padding:14px;border-radius:50%;background:rgba(31,58,38,.85);color:#f3cf7a}.vdu{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px}.vfr iframe{width:100%;height:100%;border:0;display:block}.vin{padding:12px 14px}.vin b{display:block}.vin small{color:var(--mut)}
 @media (max-width:700px){.g4 .sc.vid{grid-column:1/-1;min-height:0}}
+.semh{margin:18px 2px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px}.semh .sempc{margin-left:auto;font-weight:800;color:var(--okb)}.semh .bar{flex-basis:100%;height:7px;background:var(--line);border-radius:4px;overflow:hidden;display:block}.semh .bar i{display:block;height:100%;background:var(--okb)}details.dfeito>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}details.dfeito>summary::-webkit-details-marker{display:none}details.dfeito{opacity:.85}details.dfeito .okb{color:var(--okb);font-weight:800;font-size:14px}details.dfeito[open]>summary{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -2816,6 +2817,7 @@ function planoPagina(rota) {
       <div class="kp">
         <div><b>${feitos.length}/${ativos.length}</b><span>blocos concluídos</span></div>
         <div><b>${feitos.filter(b=>estado.blocos[b.id].dia===dia).length}</b><span>blocos concluídos hoje</span></div>
+        ${(()=>{const seg=d=>{const x=new Date(d+'T12:00:00'),w=(x.getDay()+6)%7;return addDays(d,-w)};const ref=dia<plano.date?plano.date:dia>plano.end?plano.end:dia,k=seg(ref),est=ativos.filter(b=>seg(b.date)===k),ok=est.filter(b=>estado.blocos[b.id]?.concluido).length;return `<div><b>${est.length?Math.round(ok*100/est.length):0}%</b><span>da semana concluída (${ok}/${est.length} blocos)</span></div>`})()}
         <div><b>${hoje.filter(a=>a.ok).length}/${hoje.length}</b><span>acertos autorais hoje</span></div>
         <div><b>${novas} · ${estado.tentativas.filter(a=>a.tipo==='repeticao').length} · ${estado.tentativas.filter(a=>a.tipo==='revisao').length}</b><span>novas · repetições · revisões autorais</span></div>
       </div>
@@ -2830,12 +2832,17 @@ function planoPagina(rota) {
       <p class="mut">Respostas do banco e treinos desta quinzena.</p>
       ${Object.entries(resultados).map(([m,r])=>`<p>${esc(m)} · ${r.ok}/${r.n} · ${Math.floor(100*r.ok/r.n)}%</p>`).join('')}</details>`:''}
     <div class="row"><button class="btn ghost" data-go="perfil">Sincronização e backup</button></div>
-    ${dias.map(data=>{
-      const blocos=plano.blocks.filter(b=>b.date===data), estudos=blocos.filter(b=>!b.rest);
-      return `<section class="card"><h2>${br(data)} · ${esc(blocos[0].day)}</h2>
-        <p class="mut">${estudos.filter(b=>estado.blocos[b.id]?.concluido).length}/${estudos.length} blocos do dia concluídos</p>
-        ${blocos.map(b=>linkBloco(b)).join('')}</section>`;
-    }).join('')}
+    ${(()=>{
+      const seg=d=>{const x=new Date(d+'T12:00:00'),w=(x.getDay()+6)%7;return addDays(d,-w)};
+      const diaFeito=data=>{const est=plano.blocks.filter(b=>b.date===data&&!b.rest);return est.length?est.every(b=>estado.blocos[b.id]?.concluido):data<dia};
+      const semanas=[];dias.forEach(d=>{const k=seg(d);let w=semanas.find(x=>x.k===k);if(!w){w={k,dias:[]};semanas.push(w)}w.dias.push(d)});
+      const cartao=data=>{const blocos=plano.blocks.filter(b=>b.date===data), estudos=blocos.filter(b=>!b.rest), ok=estudos.filter(b=>estado.blocos[b.id]?.concluido).length;
+        const corpo=`<p class="mut">${ok}/${estudos.length} blocos do dia concluídos</p>${blocos.map(b=>linkBloco(b)).join('')}`;
+        return diaFeito(data)?`<details class="card dfeito"><summary><b>${br(data)} · ${esc(blocos[0].day)}</b><span class="okb">✓ ${estudos.length?'Concluído':'Descanso'}</span></summary>${corpo}</details>`
+          :`<section class="card"><h2>${br(data)} · ${esc(blocos[0].day)}</h2>${corpo}</section>`};
+      return semanas.map((w,n)=>{const est=plano.blocks.filter(b=>w.dias.includes(b.date)&&!b.rest),ok=est.filter(b=>estado.blocos[b.id]?.concluido).length,pc=est.length?Math.round(ok*100/est.length):0;
+        const ord=w.dias.filter(d=>!diaFeito(d)).concat(w.dias.filter(diaFeito));
+        return `<div class="semh"><b>Semana ${n+1}</b> · ${br(w.dias[0])} a ${br(w.dias[w.dias.length-1])}<span class="sempc">${pc}% concluída</span><span class="bar"><i style="width:${pc}%"></i></span></div>${ord.map(cartao).join('')}`}).join('')})()}
     <div class="card"><h2>Edital e retificações</h2>${['fcc','dpe'].map(k=>planoFonte(plano.sources[k])).join(' · ')}</div>`);
 }
 
