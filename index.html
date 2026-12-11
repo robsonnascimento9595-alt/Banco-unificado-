@@ -22,6 +22,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;to
 svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.25em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .nav button{position:relative}.nav .nbal{position:absolute;top:1px;right:2px;min-width:22px;padding:1px 6px;border-radius:999px;background:#e2b65b;color:#1f3a26;font-size:10.5px;font-weight:800;line-height:16px;box-shadow:0 1px 3px rgba(0,0,0,.35);border:1.5px solid #fff3d6}.nav .dot{position:absolute;top:6px;right:12px;width:8px;height:8px;border-radius:50%;background:#e2554a}.top{padding-top:8px}
+details.pmh>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}details.pmh>summary::-webkit-details-marker{display:none}details.pmh>summary::after{content:"▾";color:var(--mut);font-size:18px}details.pmh[open]>summary::after{content:"▴"}details.pmh[open]>summary .mut{display:none}details.pmh[open]>summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -561,8 +562,7 @@ function home(){
   <div><b style="color:var(--ok)">${st.aok}</b><span>acertos</span></div><div><b style="color:var(--bad)">${st.abad}</b><span>erros</span></div>
   <div><b>${st.an?st.ap+'%':'—'}</b><span>aproveitamento</span></div><div><b>${durTxt(st.tt)}</b><span>estudo hoje · ${durTxt(st.ta)} no total</span></div>
   <div><b>${st.tn}/${meta()}</b><span>meta diária</span><div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,Math.round(st.tn*100/meta()))}%"></i></div></div></div>
-  <div class="g2" style="margin-top:14px"><div class="card"><b>Evolução do desempenho</b><div class="mut">% de acerto por dia, últimos 14 dias</div><div class="fig" id="evo"></div></div>
-  <div class="card"><b>Progresso por matéria</b><div class="mut">questões feitas / disponíveis · % de acerto</div>${progMat(prog)}</div></div></main>`;
+  <details class="card pmh" style="margin-top:14px"><summary><b>Progresso por matéria</b><span class="mut">toque para abrir</span></summary><div class="mut">questões feitas / disponíveis · % de acerto</div>${progMat(prog)}</details></main>`;
   drawEvo($('evo'))}
 function progMat(list){const lg=LS.get(P+'log',[]);return list.map(m=>{const tot=QL.filter(q=>q.m===m).length,feitas=new Set(lg.filter(x=>x.m===m&&x.q).map(x=>x.q)).size,a=lg.filter(x=>x.m===m),ok=a.filter(x=>x.ok).length,pct=a.length?Math.round(ok*100/a.length):null;
   return`<div class="mb"><span>${esc(m)}</span><span class="bar"><i style="width:${tot?Math.round(feitas*100/tot):0}%"></i></span><span class="n">${feitas}/${tot} · ${pct==null?'—':pct+'%'}</span></div>`}).join('')}
