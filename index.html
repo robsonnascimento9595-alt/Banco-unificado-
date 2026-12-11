@@ -2572,8 +2572,45 @@ const IMP=LS.get(P+'qimp',{provas:[],questoes:[],textos:{}});
 const PROVAS={},QL=[],QB={},FP=new Set(),TEXTOS={};let DUP=0,BLOQ=0;
 const LBLOCK=['desatualizada','alterada_por_lei'];
 const simOk=q=>!!q&&canCorrect(q)&&q.status_legislativo!=='pendente_revisao';
+// Recorte de estudo pelo Anexo II da DPE-AM, cargo de Assistente Técnico Administrativo.
+const DPE_TOPICOS = {
+  'Direito Administrativo': new Set(['Processo administrativo','Organização administrativa','Licitações e contratos','Controle da Administração','Serviços públicos','Atos administrativos','Princípios','Agentes públicos']),
+  'Administração Pública': new Set(['Governança e transparência','Comportamento organizacional','Gestão de processos','Gestão da qualidade','Estrutura organizacional','Planejamento','Teorias da administração','Gestão estratégica e indicadores','Modelos de administração pública','Atendimento e simplificação'])
+};
+// Exceções conferidas no enunciado quando a classificação original é ampla ou imprecisa.
+const DPE_ASSUNTOS_CORRELATOS = new Set([
+  'fcc-mpe-ap-2026-a01-t003-q24',
+  'fcc-al-ms-2026-25-t002-q56','fcc-al-ms-2026-25-t002-q61','fcc-al-ms-2026-25-t002-q65',
+  'fcc-al-ms-2026-25-t002-q68','fcc-al-ms-2026-25-t002-q70','fcc-al-ms-2026-25-t002-q74',
+  'fcc-al-ms-2026-25-t002-q76','fcc-al-ms-2026-25-t002-q77','fcc-al-ms-2026-25-t002-q79',
+  'fcc-trt-15-2025-25-t005-q44','fcc-trt-15-2025-25-t005-q46','fcc-trt-15-2025-25-t005-q47',
+  'fcc-trt-1-2025-r18-t001-q40','fcc-trt-1-2025-r18-t001-q43',
+  'fcc-cpu-pe-2026-48-t004-q23','fcc-cpu-pe-2026-48-t004-q26','fcc-cpu-pe-2026-48-t004-q28',
+  'fcc-cpu-pe-2026-48-t004-q41','fcc-cpu-pe-2026-48-t004-q48','fcc-cpu-pe-2026-48-t004-q49',
+  'fcc-cpu-pe-2026-48-t004-q50','fcc-cpu-pe-2026-48-t004-q51','fcc-cpu-pe-2026-48-t004-q54',
+  'fcc-cpu-pe-2026-48-t004-q57',
+  'fcc-mpe-al-2026-14-t004-q54','fcc-mpe-al-2026-14-t004-q55','fcc-mpe-al-2026-14-t004-q56',
+  'fcc-mpe-al-2026-14-t004-q60','fcc-mpe-pi-2025-10-t002-q50',
+  'fcc-trt-6-2025-f06-t005-q17','fcc-trt-6-2025-f06-t005-q38','fcc-trt-6-2025-f06-t005-q43',
+  'fcc-trt-6-2025-f06-t005-q48'
+]);
+const DPE_ASSUNTOS_FORA = new Set([
+  'fcc-al-ms-2026-25-t002-q54','fcc-mpe-al-2026-14-t004-q44','fcc-mpe-al-2026-14-t004-q45',
+  'fcc-mpe-pi-2025-10-t002-q32','fcc-mpe-pi-2025-10-t002-q41','fcc-mpe-se-2026-11-t001-q33',
+  'fcc-trt-1-2025-r18-t001-q21','fcc-trt-1-2025-r18-t001-q24',
+  'fcc-trt-6-2025-f06-t005-q21','fcc-trt-6-2025-f06-t005-q24'
+]);
+function questaoDpeAm(q) {
+  if(DPE_ASSUNTOS_FORA.has(q.id))return false;
+  if(DPE_ASSUNTOS_CORRELATOS.has(q.id))return true;
+  if(['Língua Portuguesa','Orçamento Público','Direitos das Pessoas com Deficiência','Direitos Humanos'].includes(q.m))return true;
+  if(q.m==='Direito Constitucional')return q.t!=='Funções essenciais à Justiça'||/defensoria p[úu]blica/i.test(q.e);
+  if(q.m==='Legislação Institucional')return /defensoria p[úu]blica do (?:estado d[eo] )?amazonas|lei complementar (?:federal )?n[º°o.]?\s*80\s*\/\s*1994/i.test(q.e);
+  if(q.m==='Gestão de Pessoas')return /avaliação de desempenho|gestão do desempenho|cultura organizacional|motivaç|liderança/i.test(q.e);
+  return Object.hasOwn(DPE_TOPICOS,q.m)&&DPE_TOPICOS[q.m].has(q.t);
+}
 const fpOf=q=>norm(q.e)+'|'+(q.o||[]).map(norm).join('|');
-function addQ(q){if(!q||!q.id||QB[q.id]||!PROVAS[q.prova]||!q.e||!Array.isArray(q.o)||q.o.length!==5)return false;if(LBLOCK.includes(q.status_legislativo)){BLOQ++;return false}const f=fpOf(q);if(FP.has(f)){DUP++;return false}FP.add(f);q.grupo=q.grupo||'basicas';QL.push(q);QB[q.id]=q;return true}
+function addQ(q){if(!q||!q.id||QB[q.id]||!PROVAS[q.prova]||!q.e||!Array.isArray(q.o)||q.o.length!==5)return false;if(LBLOCK.includes(q.status_legislativo)){BLOQ++;return false}if(!questaoDpeAm(q))return false;const f=fpOf(q);if(FP.has(f)){DUP++;return false}FP.add(f);q.grupo=q.grupo||'basicas';QL.push(q);QB[q.id]=q;return true}
 /* atualizações do GitHub aplicadas neste aparelho: só campos alterados, por id permanente */
 const QUPD=LS.get(P+'qupd',{}),PUPD=LS.get(P+'pupd',{}),TUPD=LS.get(P+'tupd',{});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -3052,8 +3089,8 @@ function home(){
   <button class="sc" data-go="redacao">${ic('doc')}<span><b>Redação</b><small>Treino, correção e dicas da FCC</small></span>${arw}</button>
   <button class="sc vid" data-go="videos">${ic('yt')}<span><b>Vídeos</b><small>Aulas do YouTube por matéria</small></span>${arw}</button></div>
   ${sh('target','Estude por área')}<div class="g3">
-  <button class="sc" data-go="questoes">${ic('books')}<span><b>Matérias Básicas</b><small>Português • RLM • Informática</small></span>${arw}</button>
-  <button class="sc" data-go="questoes">${ic('scale')}<span><b>Matérias Específicas</b><small>Constitucional • Administrativo • Civil • Legislação • Outras</small></span>${arw}</button>
+  <button class="sc" data-go="questoes">${ic('books')}<span><b>Matérias Básicas</b><small>Português • Legislação da Defensoria • Conhecimentos Jurídicos e Institucionais</small></span>${arw}</button>
+  <button class="sc" data-go="questoes">${ic('scale')}<span><b>Matérias Específicas</b><small>Constitucional • Direito Administrativo • Administração</small></span>${arw}</button>
   <button class="sc" data-go="concursos"><span class="nw">Novo</span>${ic('con')}<span><b>Central de Concursos</b><small>Editais • Provas • Calendário • Notícias</small></span>${arw}</button></div>
   ${sh('des','Seu desempenho')}<div class="kp">
   <div><b>${QL.length}</b><span>questões disponíveis${DUP?' · '+DUP+' duplicada(s) eliminada(s)':''}</span></div><div><b>${st.an}</b><span>respondidas (${st.uq} diferentes)</span></div>
@@ -3090,7 +3127,7 @@ const pageWrap=(on,title,body)=>{$('app').innerHTML=top(on)+`<main><h2>${title}<
 function matBlock(list,title,icon){return`<div class="card"><div class="sh" style="margin-top:0">${ic(icon)}${title}</div>${list.length?list.map(m=>{const r='mt-'+slug(m),s=getSet(r),t=matStatus(slug(m)),ass=[...new Set(QL.filter(q=>q.m===m).map(q=>q.t||'Geral'))];
   return srow(r,s,(t?`<span class="tag ${t[0]}">${t[1]}</span>`:'')+(ass.length>1?`<details class="ant"><summary>Assuntos (${ass.length})</summary>${ass.map(a=>srow('as-'+slug(m)+'--'+slug(a),getSet('as-'+slug(m)+'--'+slug(a)))).join('')}</details>`:''))}).join(''):'<div class="empty">Nenhuma questão importada ainda.</div>'}</div>`}
 function questoesPage(){const bas=mats('basicas'),esp=mats('especificas');
-  pageWrap('questoes','Resolver questões',`<p class="mut">${QL.length} questões reais importadas · organizadas por matéria, assunto e concurso. Regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
+  pageWrap('questoes','Resolver questões',`<p class="mut">${QL.length} questões reais para a DPE-AM · conhecimentos gerais, específicos e temas correlatos. Regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
   ${matBlock(bas,'Matérias Básicas','books')}${matBlock(esp,'Matérias Específicas','scale')}
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Por concurso</div>${PL().length?PL().map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
   <div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="montar">Montar simulado</button><button class="btn ghost" data-go="favs">${ic('bm')}Favoritas (${getSet('favs').qs.length})</button><button class="btn ghost" data-go="busca">${ic('search')}Buscar</button><button class="btn ghost" data-go="importar">Importar questões</button></div>`)}
