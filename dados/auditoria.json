@@ -1,141 +1,15 @@
 {
  "data": "2026-12-12",
  "erro": 1,
- "alerta": 10,
- "info": 21,
+ "alerta": 9,
+ "info": 1,
  "mudancas": [],
  "achados": [
   {
    "nivel": "info",
    "area": "Leis",
-   "onde": "Constituição Federal",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 8.112/1990",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 8.429/1992 (Improbidade)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 9.784/1999 (Processo administrativo)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 14.133/2021 (Licitações)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 12.527/2011 (LAI)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 13.709/2018 (LGPD)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "LC 80/1994 (Defensoria)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Decreto-Lei 200/1967",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 8.987/1995 (Concessões)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 11.079/2004 (PPP)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 13.460/2017 (Usuário de serviço público)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "LC Federal 80/1994 (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "LC Estadual 01/1990 (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei AM 4.077/2014 (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei AM 1.762/1986 (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Constituição Federal (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "EC 45/2004 (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "EC 80/2014 (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Constituição do Amazonas (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei 14.133/2021 (fonte da Lei Seca)",
-   "msg": "Primeira cópia salva (vira a base de comparação)."
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "Normas complementares (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://transparencia.defensoria.am.def.br/atos-normativos/leis/"
+   "onde": "-",
+   "msg": "Rodado sem internet: leis não foram baixadas."
   },
   {
    "nivel": "alerta",

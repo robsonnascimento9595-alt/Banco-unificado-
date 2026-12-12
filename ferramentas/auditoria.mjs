@@ -27,7 +27,7 @@ const Q = new Map(banco.questoes.map(q => [q.id, q]));
 
 // ---------- 1. Leis: baixar e comparar ----------
 function htmlParaTexto(h) {
-  return h.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, ' ')
+  return h.replace(/\s+/g, ' ').replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<(br|p|div|tr|li|h\d)[^>]*>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -42,7 +42,7 @@ async function baixar(url) {
   if (/pdf/i.test(tipo) || buf.slice(0, 4).toString() === '%PDF') return { pdf: true, hash: crypto.createHash('sha256').update(buf).digest('hex') };
   let cs = (tipo.match(/charset=([\w-]+)/i) || [])[1];
   if (!cs) cs = (buf.slice(0, 3000).toString('latin1').match(/charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
-  let txt; try { txt = new TextDecoder(cs.toLowerCase()).decode(buf); } catch { txt = buf.toString('utf8'); }
+  let txt; try { txt = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { try { txt = new TextDecoder(/utf-?8/i.test(cs) ? 'windows-1252' : cs.toLowerCase()).decode(buf); } catch { txt = new TextDecoder('windows-1252').decode(buf); } }
   return { texto: htmlParaTexto(txt) };
 }
 const fontes = [...cfg.fontes];
@@ -61,6 +61,7 @@ else for (const f of fontes) {
     if (antigo === novo) continue;
     const a = new Set(antigo.split('\n')), b = new Set(novo.split('\n'));
     const entrou = [...b].filter(l => !a.has(l)), saiu = [...a].filter(l => !b.has(l));
+    const FORMATO_VERSAO = 2;
     const juridico = l => /\b(Art\.|§|Par[áa]grafo|inciso|al[íi]nea|reda[çc][ãa]o dada|inclu[íi]do|revogad|vig[êe]ncia)|^[IVXLC]+\s*[-–]/i.test(l);
     gravar(arq, novo);
     if (r.pdf || entrou.some(juridico) || saiu.some(juridico)) {
