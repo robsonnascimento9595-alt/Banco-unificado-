@@ -8,7 +8,10 @@
     {
       "id": "lc80",
       "nome": "LC Federal 80/1994",
-      "guia": {"resumo": "Organiza a Defensoria Pública e estabelece normas gerais para a atuação da instituição, suas funções e os direitos das pessoas assistidas.", "cobranca": "Distinguir princípios, objetivos e funções institucionais e reconhecer exemplos de orientação jurídica e solução extrajudicial. Priorize os arts. 1º a 4º-A."},
+      "guia": {
+        "resumo": "Organiza a Defensoria Pública e estabelece normas gerais para a atuação da instituição, suas funções e os direitos das pessoas assistidas.",
+        "cobranca": "Distinguir princípios, objetivos e funções institucionais e reconhecer exemplos de orientação jurídica e solução extrajudicial. Priorize os arts. 1º a 4º-A."
+      },
       "fonte": "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html",
       "nota": "Texto articulado da edição atualizada da Câmara. Dispositivos vetados e revogados identificados na fonte.",
       "prova": [
@@ -1889,10 +1892,22 @@
     {
       "id": "lc01",
       "nome": "LC Estadual 01/1990",
-      "guia": {"resumo": "Organiza a Defensoria Pública do Amazonas e disciplina seus órgãos, atribuições e a carreira de defensor público.", "cobranca": "Identificar quem indica, nomeia e substitui o Defensor Público-Geral e reconhecer a ordem das classes da carreira. Comece pelos arts. 8º e 42."},
+      "guia": {
+        "resumo": "Organiza a Defensoria Pública do Amazonas e disciplina seus órgãos, atribuições e a carreira de defensor público.",
+        "cobranca": "Identificar quem indica, nomeia e substitui o Defensor Público-Geral e reconhecer a ordem das classes da carreira. Comece pelos arts. 8º e 42."
+      },
       "fonte": "https://sapl.al.am.leg.br/norma/796",
-      "nota": "Art. 8º, § 2º, e art. 42 conferidos nos atos oficiais. Falta fechar a consolidação do estatuto com as LC 267/2024 e 288/2026.",
+      "nota": "Dispositivos conferidos nas LC 267/2024 e 288/2026. A consolidação dos demais artigos e anexos no corte do edital ainda está pendente.",
       "prova": [
+        {
+          "id": "art-7",
+          "rotulo": "Art. 7º · inciso I, alínea e",
+          "texto": [
+            "e) a Escola Superior da Defensoria Pública;"
+          ],
+          "status": "trecho confirmado",
+          "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2024/13626/lc-267.doc.pdf"
+        },
         {
           "id": "art-8",
           "rotulo": "Art. 8º · § 2º",
@@ -1903,10 +1918,71 @@
           "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2024/13626/lc-267.doc.pdf"
         },
         {
+          "id": "art-9",
+          "rotulo": "Art. 9º · inciso XXXI",
+          "texto": [
+            "XXXI - criar, regulamentar e conceder a Medalha do Mérito da Defensoria Pública do Estado do Amazonas;"
+          ],
+          "status": "trecho confirmado",
+          "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2024/13626/lc-267.doc.pdf"
+        },
+        {
+          "id": "art-10-a",
+          "rotulo": "Art. 10-A",
+          "texto": [
+            "Art. 10-A. Ao Segundo Subdefensor Público-Geral do Estado compete:",
+            "I – substituir o Primeiro Subdefensor Público-Geral, em suas faltas, impedimentos, licenças e férias;",
+            "II – coordenar e controlar os serviços da Defensoria Pública situadas na Capital, dando ciência ao Defensor Público-Geral;",
+            "III – auxiliar o Defensor Público-Geral nos contatos com autoridades e com o público em geral, no que concerne a assuntos da Defensoria Pública-Geral do Estado;",
+            "IV – coordenar os concursos para ingresso na classe inicial da carreira da Defensoria Pública e do quadro de servidores auxiliares;",
+            "V – integrar, como membro nato, o Conselho Superior;",
+            "VI – exercer demais atividades que lhe sejam delegadas pelo Defensor Público-Geral.",
+            "Parágrafo único. A Representação devida ao Segundo Subdefensor Público-Geral será aquela disposta no Anexo V desta Lei."
+          ],
+          "status": "vigente",
+          "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2024/13626/lc-267.doc.pdf"
+        },
+        {
+          "id": "art-11",
+          "rotulo": "Art. 11 · § 3º",
+          "texto": [
+            "§ 3º O Conselho Superior será presidido, obedecida a ordem, pelos Primeiro e Segundo Subdefensores Públicos-Gerais, nas faltas, impedimentos, licenças e férias do Defensor Público-Geral e, nas faltas, impedimentos, licenças e férias daqueles, pelo Corregedor-Geral seguido do Conselheiro mais bem votado, adotando-se como critério de desempate o mais antigo na carreira."
+          ],
+          "status": "trecho confirmado",
+          "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2024/13626/lc-267.doc.pdf"
+        },
+        {
+          "id": "art-20",
+          "rotulo": "Art. 20 · parágrafo único",
+          "texto": [
+            "Parágrafo único. O Corregedor-Geral substituirá o Defensor Público-Geral em suas faltas, licenças, férias e impedimentos nos casos de impossibilidade de substituição pelos Primeiro e Segundo Subdefensores Públicos-Gerais."
+          ],
+          "status": "trecho confirmado",
+          "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2024/13626/lc-267.doc.pdf"
+        },
+        {
+          "id": "art-40",
+          "rotulo": "Art. 40 · § 3º",
+          "texto": [
+            "§ 3.º O Defensor Público que exercer cumulativamente atribuições, órgãos, ofícios ou funções distintas de sua titularidade, fará jus ao Adicional de Acumulação de natureza indenizatória, desde que caracterizado o efetivo incremento de sua atuação primária, cabendo ao Conselho Superior a sua regulamentação, observados o limite de até 02 (duas) acumulações e o teto de 35% (trinta e cinco por cento) de seus vencimentos."
+          ],
+          "status": "trecho confirmado",
+          "fonte": "https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18121"
+        },
+        {
           "id": "art-42",
           "rotulo": "Art. 42",
           "texto": [
             "Art. 42. A carreira de Defensor Público é constituída por quatro classes, formadas pelo agrupamento de cargos denominados de Defensor Público do Estado de 4.ª Classe, inicial da carreira, com atuação nas comarcas do interior do Estado, de Defensor Público do Estado de 2.ª e 3.ª Classes, intermediárias, com a atuação nas comarcas do interior do Estado e Capital e Defensor Público do Estado de 1.ª Classe, final de carreira, com atuação nas comarcas do interior do Estado e Capital, neste último caso perante juízos e Tribunais."
+          ],
+          "status": "trecho confirmado",
+          "fonte": "https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18121"
+        },
+        {
+          "id": "art-72",
+          "rotulo": "Art. 72 · § 7º",
+          "texto": [
+            "§ 7.º O adicional previsto no inciso I deste artigo de natureza indenizatória considerará o efetivo exercício de atividade jurídica e o previsto no inciso VII, de igual natureza, considerará o efetivo exercício em comarca de difícil provimento."
           ],
           "status": "trecho confirmado",
           "fonte": "https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18121"
@@ -1927,7 +2003,10 @@
     {
       "id": "l4077",
       "nome": "Lei AM 4.077/2014",
-      "guia": {"resumo": "Institui o quadro de servidores auxiliares da DPE-AM e o plano de cargos, carreiras e remunerações.", "cobranca": "No art. 31, diferenciar o adicional de desempenho da gratificação por comarca de difícil provimento. Atenção à natureza indenizatória, à incorporação e aos valores por nível."},
+      "guia": {
+        "resumo": "Institui o quadro de servidores auxiliares da DPE-AM e o plano de cargos, carreiras e remunerações.",
+        "cobranca": "No art. 31, diferenciar o adicional de desempenho da gratificação por comarca de difícil provimento. Atenção à natureza indenizatória, à incorporação e aos valores por nível."
+      },
       "fonte": "https://sapl.al.am.leg.br/norma/8531",
       "nota": "Dispositivos do art. 31 conferidos. Falta consolidar os demais artigos e anexos após as alterações.",
       "prova": [
@@ -1959,24 +2038,42 @@
     {
       "id": "l1762",
       "nome": "Lei AM 1.762/1986",
-      "guia": {"resumo": "É o estatuto dos servidores públicos civis do Amazonas. Trata de ingresso, direitos, deveres e disciplina funcional.", "cobranca": "Distinguir formas de provimento e vacância e relacionar deveres, proibições e penalidades. Confira os requisitos e prazos na redação aplicável à prova."},
+      "guia": {
+        "resumo": "É o estatuto dos servidores públicos civis do Amazonas. Trata de ingresso, direitos, deveres e disciplina funcional.",
+        "cobranca": "Distinguir formas de provimento e vacância e relacionar deveres, proibições e penalidades. Confira os requisitos e prazos na redação aplicável à prova."
+      },
       "fonte": "https://sapl.al.am.leg.br/norma/6213",
-      "nota": "Texto original localizado. A redação consolidada e a alteração pela Lei 8.197/2026 ainda precisam de conferência.",
-      "prova": [],
+      "nota": "Art. 37-A conferido na Lei 8.197/2026, publicada em 28/04/2026. A consolidação da íntegra do estatuto ainda está pendente.",
+      "prova": [
+        {
+          "id": "art-37-a",
+          "rotulo": "Art. 37-A",
+          "texto": [
+            "Art. 37-A. A pessoa com fibromialgia terá prioridade na Readaptação Permanente, por se tratar de doença crônica sem cura conhecida.",
+            "Parágrafo único. Considera-se pessoa com fibromialgia aquela diagnosticada por médico, preferencialmente reumatologista, de acordo com os critérios estabelecidos pela Sociedade Brasileira de Reumatologia ou órgão equivalente."
+          ],
+          "status": "vigente",
+          "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/14792/8197.pdf"
+        }
+      ],
       "atual": null,
       "integral": false,
       "dataPublicacao": null,
       "conferida": "2026-12-12",
       "originais": [
         "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/1986/6213/6213_texto_integral.pdf",
-        "https://sapl.al.am.leg.br/norma/14792"
+        "https://sapl.al.am.leg.br/norma/14792",
+        "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/14792/8197.pdf"
       ],
       "temas": []
     },
     {
       "id": "cf",
       "nome": "Constituição Federal",
-      "guia": {"resumo": "Organiza o Estado e os Poderes, protege direitos fundamentais e disciplina a Administração Pública e a Defensoria.", "cobranca": "Aplicar as exceções à inviolabilidade do domicílio, distinguir regras de acesso a cargos e identificar o papel da Defensoria. Comece pelos arts. 5º, 37 e 134."},
+      "guia": {
+        "resumo": "Organiza o Estado e os Poderes, protege direitos fundamentais e disciplina a Administração Pública e a Defensoria.",
+        "cobranca": "Aplicar as exceções à inviolabilidade do domicílio, distinguir regras de acesso a cargos e identificar o papel da Defensoria. Comece pelos arts. 5º, 37 e 134."
+      },
       "fonte": "https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142",
       "nota": "Recorte para estudo. Na versão de prova foram retirados acréscimos da EC 142/2026 e ficaram pendentes os arts. 22, 40 e 103-B afetados por substituições posteriores ao corte. A consulta atual mostra a edição da Câmara até a EC 142/2026.",
       "prova": [
@@ -7836,7 +7933,10 @@
     {
       "id": "ec45",
       "nome": "EC 45/2004",
-      "guia": {"resumo": "Reforma o Judiciário, cria o Conselho Nacional de Justiça e altera dispositivos sobre autonomia institucional.", "cobranca": "Identificar a autonomia das Defensorias estaduais e a iniciativa de sua proposta orçamentária no art. 134, § 2º, da Constituição."},
+      "guia": {
+        "resumo": "Reforma o Judiciário, cria o Conselho Nacional de Justiça e altera dispositivos sobre autonomia institucional.",
+        "cobranca": "Identificar a autonomia das Defensorias estaduais e a iniciativa de sua proposta orçamentária no art. 134, § 2º, da Constituição."
+      },
       "fonte": "https://legis.senado.leg.br/norma/540648/publicacao/15713656",
       "nota": "Ato original da Reforma do Judiciário. Em matérias alteradas posteriormente, consulte a Constituição na versão de prova.",
       "prova": [
@@ -8158,7 +8258,10 @@
     {
       "id": "ec80",
       "nome": "EC 80/2014",
-      "guia": {"resumo": "Reforça o papel constitucional da Defensoria, explicita seus princípios e acrescenta ao ADCT uma regra sobre a distribuição de defensores.", "cobranca": "Associar a atuação judicial e extrajudicial aos princípios de unidade, indivisibilidade e independência funcional. No ADCT, observar demanda e população."},
+      "guia": {
+        "resumo": "Reforça o papel constitucional da Defensoria, explicita seus princípios e acrescenta ao ADCT uma regra sobre a distribuição de defensores.",
+        "cobranca": "Associar a atuação judicial e extrajudicial aos princípios de unidade, indivisibilidade e independência funcional. No ADCT, observar demanda e população."
+      },
       "fonte": "https://www2.camara.leg.br/legin/fed/emecon/2014/emendaconstitucional-80-4-junho-2014-778857-publicacaooriginal-144316-pl.html",
       "nota": "Ato promulgado sobre a Defensoria e o ADCT. O prazo do ADCT é disposição transitória da emenda.",
       "prova": [
@@ -8214,7 +8317,10 @@
     {
       "id": "ceam",
       "nome": "Constituição do Amazonas",
-      "guia": {"resumo": "Organiza o Estado do Amazonas e prevê regras sobre seus Poderes, administração e instituições estaduais.", "cobranca": "Identificar quais regras estaduais tratam da organização e da autonomia da Defensoria e distinguir competências estaduais das federais."},
+      "guia": {
+        "resumo": "Organiza o Estado do Amazonas e prevê regras sobre seus Poderes, administração e instituições estaduais.",
+        "cobranca": "Identificar quais regras estaduais tratam da organização e da autonomia da Defensoria e distinguir competências estaduais das federais."
+      },
       "fonte": "https://sapl.al.am.leg.br/norma/10048",
       "nota": "Edição oficial em PDF compilada até a EC estadual 137/2024. Alterações posteriores precisam ser consolidadas até o corte.",
       "prova": [],
@@ -8230,7 +8336,10 @@
     {
       "id": "l14133",
       "nome": "Lei 14.133/2021",
-      "guia": {"resumo": "Estabelece as regras gerais de licitação e contratação pública, do planejamento até a execução e a aplicação de sanções.", "cobranca": "Distinguir modalidades de critérios de julgamento e aplicar dispensa ou inexigibilidade em casos práticos. Priorize também registro de preços, fiscalização, alterações contratuais e sanções."},
+      "guia": {
+        "resumo": "Estabelece as regras gerais de licitação e contratação pública, do planejamento até a execução e a aplicação de sanções.",
+        "cobranca": "Distinguir modalidades de critérios de julgamento e aplicar dispensa ou inexigibilidade em casos práticos. Priorize também registro de preços, fiscalização, alterações contratuais e sanções."
+      },
       "fonte": "https://www2.camara.leg.br/legin/fed/lei/2021/lei-14133-1-abril-2021-791222-normaatualizada-pl.html",
       "nota": "Texto articulado atualizado na edição oficial consultada, com a alteração da Lei 15.471/2026 publicada em 21/07/2026. Regulamentos e valores atualizados por decreto exigem conferência própria.",
       "prova": [
@@ -11196,7 +11305,10 @@
     {
       "id": "correlatas",
       "nome": "Normas complementares",
-      "guia": {"resumo": "Reúne normas de apoio aos temas do edital. O Decreto-Lei 200/1967 ajuda a estudar a organização da Administração Federal.", "cobranca": "Distinguir administração direta de indireta e reconhecer as entidades previstas nos arts. 4º e 5º do Decreto-Lei 200/1967."},
+      "guia": {
+        "resumo": "Reúne normas de apoio aos temas do edital. O Decreto-Lei 200/1967 ajuda a estudar a organização da Administração Federal.",
+        "cobranca": "Distinguir administração direta de indireta e reconhecer as entidades previstas nos arts. 4º e 5º do Decreto-Lei 200/1967."
+      },
       "fonte": "https://transparencia.defensoria.am.def.br/atos-normativos/leis/",
       "nota": "Seleção de normas estaduais ainda em conferência. O exemplo federal abaixo complementa organização administrativa.",
       "prova": [
@@ -11329,6 +11441,19 @@
       "fonte": "https://www2.camara.leg.br/legin/fed/emecon/2026/emendaconstitucional-142-3-dezembro-2026-800376-publicacaooriginal-182326-pl.html",
       "resumo": "A emenda acrescenta incisos ao art. 5.º e altera dispositivos sobre segurança pública. É posterior ao corte de 30/10/2026.",
       "anterior": "A redação anterior dos dispositivos substituídos ainda está em conferência."
+    },
+    {
+      "id": "l8197",
+      "norma": "l1762",
+      "artigo": "art-37-a",
+      "titulo": "Lei AM 8.197/2026",
+      "data": "2026-04-28",
+      "vigencia": "2026-04-28",
+      "tipo": "Lei publicada",
+      "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/14792/8197.pdf",
+      "resumo": "Acrescenta o art. 37-A ao estatuto, dando prioridade à pessoa com fibromialgia na readaptação permanente. O diagnóstico é médico, preferencialmente por reumatologista.",
+      "pegadinha": "Trocar prioridade por concessão automática ou transformar a preferência por reumatologista em exigência exclusiva.",
+      "anterior": "O art. 37-A foi acrescentado pela Lei 8.197/2026."
     }
   ],
   "biblioteca": [
@@ -11401,6 +11526,125 @@
       "A orientação jurídica e a solução consensual de litígios integram a atuação da Defensoria. A proteção de direitos pode começar antes de um processo judicial.",
       "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html",
       "dpe-am-gerais"
+    ],
+    [
+      "Português",
+      "Coesão, pronomes e referentes",
+      "Em “Ana consultou os autos e os devolveu”, o pronome “os” retoma “os autos”. Em questões sobre conectivos, troque a palavra e releia o período inteiro para ver se a relação lógica se mantém.",
+      "https://www.academia.org.br/nossa-lingua/busca-no-vocabulario",
+      "mt-lingua-portuguesa"
+    ],
+    [
+      "Português",
+      "Pontuação e concordância",
+      "Separe o sujeito do verbo antes de concordar. Em “As informações do processo foram divulgadas”, o núcleo do sujeito é “informações”. O trecho “do processo” não comanda a concordância.",
+      "https://www.academia.org.br/nossa-lingua/busca-no-vocabulario",
+      "mt-lingua-portuguesa"
+    ],
+    [
+      "Português",
+      "Semântica e reescrita",
+      "Compare o alcance das palavras. Trocar “parte dos servidores” por “todos os servidores” muda a ideia. Na reescrita, confira sentido, gramática e a quem cada pronome se refere.",
+      "https://www.academia.org.br/nossa-lingua/busca-no-vocabulario",
+      "mt-lingua-portuguesa"
+    ],
+    [
+      "Administração",
+      "Modelos de gestão pública",
+      "No patrimonialismo, as fronteiras entre o público e o privado ficam confusas. O modelo burocrático valoriza impessoalidade e procedimentos. O gerencial dá ênfase a resultados, qualidade e atendimento do cidadão.",
+      "https://www.escolavirtual.gov.br/",
+      "mt-administracao-publica"
+    ],
+    [
+      "Administração",
+      "Cultura, motivação e liderança",
+      "Cultura é o conjunto de valores e práticas que se mantém na organização. Clima é como as pessoas percebem o ambiente de trabalho. Em questões de liderança, identifique primeiro a teoria mencionada e os critérios que ela usa.",
+      "https://www.escolavirtual.gov.br/",
+      "mt-administracao-publica"
+    ],
+    [
+      "Administração",
+      "Gestão por processos e qualidade",
+      "Desenhe o fluxo da entrada até a entrega. Se atrasos se concentram em uma etapa, investigue o gargalo antes de redesenhar o processo inteiro. Indicadores servem para medir o efeito da melhoria.",
+      "https://www.escolavirtual.gov.br/",
+      "mt-administracao-publica"
+    ],
+    [
+      "Administração",
+      "Avaliação de desempenho",
+      "O efeito halo ocorre quando uma característica influencia indevidamente a avaliação das demais. Tendência central é evitar notas extremas, concentrando o julgamento em torno da média.",
+      "https://www.escolavirtual.gov.br/",
+      "mt-administracao-publica"
+    ],
+    [
+      "Administração",
+      "Governança e accountability",
+      "Governança envolve avaliar, direcionar e monitorar a gestão. Accountability reúne prestação de contas, controle e responsabilização. Transparência ajuda a permitir esse controle.",
+      "https://www2.camara.leg.br/legin/fed/decret/2017/decreto-9203-22-novembro-2017-785782-normaatualizada-pe.html",
+      "mt-administracao-publica"
+    ],
+    [
+      "Direito Administrativo",
+      "Administração direta e indireta",
+      "Secretarias são órgãos da administração direta. Autarquias têm personalidade jurídica própria. Distribuir competências entre órgãos da mesma pessoa é desconcentração. Transferir a execução a outra pessoa é descentralização.",
+      "https://www2.camara.leg.br/legin/fed/declei/1960-1969/decreto-lei-200-25-fevereiro-1967-376033-normaatualizada-pe.html",
+      "mt-direito-administrativo"
+    ],
+    [
+      "Direito Administrativo",
+      "Contratação direta e modalidades",
+      "Dispensa e inexigibilidade são hipóteses de contratação direta. Na inexigibilidade, a competição é inviável. Na dispensa, é a lei que permite contratar diretamente nas hipóteses previstas. Confira os arts. 74 e 75.",
+      "https://www2.camara.leg.br/legin/fed/lei/2021/lei-14133-1-abril-2021-791222-normaatualizada-pl.html",
+      "mt-direito-administrativo"
+    ],
+    [
+      "Direito Administrativo",
+      "Execução, fiscalização e sanções",
+      "Na execução contratual, diferencie as obrigações da contratada das atribuições do fiscal. Ao revisar sanções, compare advertência, multa, impedimento e declaração de inidoneidade. Leia os arts. 117 e 156.",
+      "https://www2.camara.leg.br/legin/fed/lei/2021/lei-14133-1-abril-2021-791222-normaatualizada-pl.html",
+      "mt-direito-administrativo"
+    ],
+    [
+      "Constitucional",
+      "Nacionalidade e direitos políticos",
+      "Ser brasileiro nato e estar no exercício dos direitos políticos são requisitos de natureza diferente. Em questões de elegibilidade, confira idade, vínculo e cargo. Nos casos de perda da nacionalidade, consulte a redação do art. 12 vigente no corte.",
+      "https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142",
+      "mt-direito-constitucional"
+    ],
+    [
+      "Constitucional",
+      "Organização do Estado e dos Poderes",
+      "Não confunda a competência de um ente federativo com a função de um Poder. A competência legislativa da União, por exemplo, é uma pergunta sobre a federação. A iniciativa de um projeto de lei é uma questão de processo legislativo.",
+      "https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142",
+      "mt-direito-constitucional"
+    ],
+    [
+      "Constitucional",
+      "Administração Pública e servidores",
+      "Cargo em comissão e função de confiança destinam-se a direção, chefia e assessoramento. Funções de confiança são exclusivas de servidores efetivos. Confira as regras de ingresso, estabilidade e disponibilidade nos arts. 37 e 41.",
+      "https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142",
+      "mt-direito-constitucional"
+    ],
+    [
+      "Jurídicos e institucionais",
+      "Defensoria e órgãos estaduais",
+      "A LC 80 traz normas gerais, funções e direitos dos assistidos. A LC AM 01/1990 pormenoriza a organização local. Separe quem indica, quem nomeia e quem substitui o Defensor Público-Geral antes de resolver uma questão sobre competência.",
+      "https://sapl.al.am.leg.br/norma/796",
+      "dpe-am-gerais"
+    ],
+    [
+      "Jurídicos e institucionais",
+      "Controle social e inclusão",
+      "Ouvidorias recebem manifestações, e conselhos de usuários permitem acompanhar serviços públicos. Em inclusão, pense primeiro na barreira concreta e no instrumento que pode removê-la.",
+      "https://www2.camara.leg.br/legin/fed/lei/2017/lei-13460-26-junho-2017-785111-norma-pl.html",
+      "dpe-am-gerais"
+    ],
+    [
+      "Jurídicos e institucionais",
+      "Igualdade, não discriminação e ações afirmativas",
+      "Igualdade formal exige tratamento igual perante a lei. Igualdade material considera desigualdades reais. Uma ação afirmativa pode procurar reduzir uma barreira concreta. Confira o fundamento e a finalidade da medida em cada caso.",
+      "https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142",
+      "dpe-am-gerais"
     ]
   ],
   "questoes": {
@@ -11408,7 +11652,11 @@
       "fcc-trt-15-2025-25-t005-q32",
       "fcc-mpe-se-2026-11-t001-q22",
       "fcc-al-ms-2026-25-t002-q38",
-      "fcc-trt-1-2025-r18-t001-q33"
+      "fcc-trt-1-2025-r18-t001-q33",
+      "fcc-al-ms-2026-25-t002-q21",
+      "fcc-trt-1-2025-r18-t001-q23",
+      "fcc-trt-6-2025-f06-t005-q23",
+      "fcc-trt-6-2025-f06-t005-q33"
     ],
     "cf/art-7": [
       "fcc-mpe-ap-2026-a01-t003-q09"
@@ -11421,6 +11669,13 @@
     ],
     "l14133/art-74": [
       "fcc-mpe-se-2026-11-t001-q38"
+    ],
+    "lc80/art-1": [
+      "fcc-al-ms-2026-25-t002-q33"
+    ],
+    "l14133/art-156": [
+      "fcc-al-ms-2026-25-t002-q42",
+      "fcc-al-ms-2026-25-t002-q50"
     ]
   }
 }
