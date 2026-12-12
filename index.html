@@ -550,9 +550,9 @@ details.meta>summary.qi{font-size:15px;color:var(--g7);font-weight:800;width:max
 .lp-ciclo p{margin:8px 0 0;font-size:13px}
 .lp-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.lp-row:first-child{border-top:0}
 .lp-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none;background:var(--line);color:var(--mut)}.lp-row.on .lp-n{background:var(--gold);color:#fff}.lp-row.ok .lp-n{background:var(--ok);color:#fff}.lp-n svg{width:16px;height:16px}
-.lp-info{flex:1;display:flex;flex-direction:column;border:0;background:none;padding:0;text-align:left;color:inherit;min-width:0}.lp-info b{font-size:15px}.lp-info small{color:var(--mut);font-size:12.5px}
+.lp-info{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;text-align:left;color:inherit;min-width:0;min-height:48px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.lp-info .lp-desc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch}.lp-info:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}.lp-info b{font-size:15px}.lp-info small{color:var(--mut);font-size:12.5px}
 .lp-row.on{background:var(--gold2);border-radius:12px;padding:10px 8px;margin:2px -8px;border-top-color:transparent}
-.lp-go{flex:none;color:var(--mut)}.lp-go em{font-style:normal;font-weight:800;color:#fff;background:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px}.lp-go svg{width:18px;height:18px}
+.lp-go{flex:none;color:var(--mut);display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;pointer-events:none}.lp-go em{font-style:normal;font-weight:800;color:#fff;background:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px}.lp-go svg{width:18px;height:18px}
 .lp-ord{display:none;gap:4px}.lp-list.reord .lp-ord{display:flex}.lp-list.reord .lp-go{display:none}.lp-ord button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}.lp-ord button:disabled{opacity:.3}
 details.lp-mais>summary{cursor:pointer;font-weight:800;color:var(--g7)}details.lp-mais .row{margin-top:10px}
 @media (max-width:420px){.lp-kp b{font-size:16px}.lp-ht b{font-size:16px}}
@@ -3706,10 +3706,9 @@ function leiPainel(e) {
     <div class="card"><div class="lp-ch"><b>Ordem do ciclo</b>${podeOrdenar?`<button class="sm" data-act="lei-reord">↕ Reordenar</button>`:''}</div>
     <div class="lp-list ${leiPref(e,'reord',false)&&podeOrdenar?'reord':''}">${fila.map((n,i)=>{
       const a=andamentos[i],st=a.completa?'ok':n===ativa?'on':'esp',p=a.total?Math.round(a.lidas*100/a.total):0;
-      return `<div class="lp-row ${st}"><span class="lp-n">${a.completa?ic('ck'):i+1}</span>
-       <button class="lp-info" data-go="${leiRota(n,n===ativa?leiProximoArt(e,n):null)}"><b>${esc(n.nome)}</b><small>${a.completa?(n.integral?'Concluída':'Recorte concluído'):!a.total?'Texto pendente':n===ativa?'Em leitura':'Aguardando'} · ${a.lidas}/${a.total}${n.integral?'':' · texto em consolidação'}</small><span class="lp-bar lp-mini"><i style="width:${p}%"></i></span></button>
-       <span class="lp-ord"><button data-act="lei-ordem" data-id="${n.id}" data-inc="-1" aria-label="Subir ${esc(n.nome)}" ${i?'':'disabled'}>↑</button><button data-act="lei-ordem" data-id="${n.id}" data-inc="1" aria-label="Descer ${esc(n.nome)}" ${i<fila.length-1?'':'disabled'}>↓</button></span>
-       <span class="lp-go">${n===ativa?'<em>Ler</em>':ic('cr')}</span></div>`;
+      return `<div class="lp-row ${st}">
+       <button type="button" class="lp-info" data-go="${leiRota(n,n===ativa?leiProximoArt(e,n):null)}" aria-label="Ler ${esc(n.nome)}"><span class="lp-n" aria-hidden="true">${a.completa?ic('ck'):i+1}</span><span class="lp-desc"><b>${esc(n.nome)}</b><small>${a.completa?(n.integral?'Concluída':'Recorte concluído'):!a.total?'Texto pendente':n===ativa?'Em leitura':'Aguardando'} · ${a.lidas}/${a.total}${n.integral?'':' · texto em consolidação'}</small><span class="lp-bar lp-mini"><i style="width:${p}%"></i></span></span><span class="lp-go" aria-hidden="true">${n===ativa?'<em>Ler</em>':ic('cr')}</span></button>
+       <span class="lp-ord"><button data-act="lei-ordem" data-id="${n.id}" data-inc="-1" aria-label="Subir ${esc(n.nome)}" ${i?'':'disabled'}>↑</button><button data-act="lei-ordem" data-id="${n.id}" data-inc="1" aria-label="Descer ${esc(n.nome)}" ${i<fila.length-1?'':'disabled'}>↓</button></span></div>`;
     }).join('')}</div></div>
     <details class="card lp-mais"><summary>⚙ Meta, leitura offline e backup</summary>
       <div class="row"><label>Meta de ciclos <input class="inp" id="lei-meta" type="number" inputmode="numeric" min="1" max="100" value="${meta}" style="max-width:90px"></label><button class="btn ghost" data-act="lei-meta">Salvar meta</button></div>
