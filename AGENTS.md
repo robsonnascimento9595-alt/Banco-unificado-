@@ -76,6 +76,22 @@ A página **Vídeos** (cartão na tela inicial) lê `dados/videos.json`. Para in
 - Prefira aulas curtas, focadas no que a FCC cobra, e conteúdo com a lei atualizada.
 - Mantenha o JSON válido: `python3 -m json.tool dados/videos.json > /dev/null`.
 
+## Lei seca esquematizada (`dados/lei-seca.json`)
+
+O leitor de Lei Seca abre no modo **Esquematizado**: o texto literal de cada artigo aparece organizado, com o caput em destaque, incisos em tópicos e palavras-chave e prazos em negrito. O texto em `texto` é **literal** e não pode ser resumido nem alterado.
+
+Cada artigo (`normas[].prova[]`) aceita três campos opcionais, mostrados abaixo do texto:
+
+```json
+"funcao": "Uma frase dizendo para que serve o artigo",
+"quadro": [["Tema", "Regra"], ["Mandato do Defensor-Geral", "2 anos, permitida uma recondução"]],
+"pegadinhas": ["A FCC troca 'uma recondução' por 'reconduções ilimitadas'."]
+```
+
+- Só escreva o que está no texto da lei vigente (doutrina, só deixando claro que não é texto legal).
+- Pegadinhas: o que a FCC costuma trocar (prazo, competência, "exceto", "privativamente").
+- Mantenha o JSON válido.
+
 ## Antes de terminar uma mudança
 
 1. Confira se `dados/banco.json` continua sendo JSON válido: `python3 -m json.tool dados/banco.json > /dev/null`.
