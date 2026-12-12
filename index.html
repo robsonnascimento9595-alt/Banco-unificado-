@@ -3347,7 +3347,10 @@ function referenciaQuestaoHTML(q) {
   if(!referencia&&/^(?:Lei(?: Complementar)?|Decreto(?:-Lei)?|EC)\s+[\d.]+\/\d{4}$/i.test(q.t||''))referencia=q.t+' · artigo não cadastrado';
   const tema=q.topic||((q.t&&q.t!=='Geral')?q.t:q.m);
   if(!referencia&&!tema)return '';
-  return `<p class="referencia-questao mut"><b>${referencia?'Referência':'Assunto'}</b> · ${esc(referencia||tema)}</p>`;
+  const leitura=q.id==='fcc-mpe-ap-2026-a01-t003-q21'
+    ?' · Leitura complementar: <a href="https://www2.camara.leg.br/legin/fed/decret/2017/decreto-9203-22-novembro-2017-785782-normaatualizada-pe.html" target="_blank" rel="noopener noreferrer">Decreto federal 9.203/2017, art. 2º, I</a>'
+    :'';
+  return `<p class="referencia-questao mut"><b>${referencia?'Referência':'Assunto'}</b> · ${esc(referencia||tema)}${leitura}</p>`;
 }
 function prioridadeQuestaoHTML(q,autoral=false) {
   const alta=autoral||q.m==='Língua Portuguesa'||q.m==='Legislação Institucional'
