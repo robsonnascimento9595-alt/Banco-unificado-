@@ -65,7 +65,7 @@ details.pmh>summary{cursor:pointer;list-style:none;display:flex;justify-content:
 body.lei-full:has(.lei-leitor){background:#fff}
 body.lei-full:has(.lei-leitor) header.top,body.lei-full:has(.lei-leitor) .lei-nav,body.lei-full:has(.lei-leitor) main>h2,body.lei-full:has(.lei-leitor) .ph,body.lei-full:has(.lei-leitor) .pt{display:none!important}
 body.lei-full .lei-leitor{border:0;box-shadow:none;background:#fff;max-width:780px;margin:0 auto;padding:18px 18px 90px 64px;color:#202124}
-body.lei-full .lei-leitor>*:not(.lei-texto):not(.lei-rail):not(.lei-art):not(.lei-fnome):not(.lei-novo):not(.lei-hlbar):not(.lei-luz):not(.lei-dim):not(.lei-bot):not(.lei-fcc){display:none!important}
+body.lei-full .lei-leitor>*:not(.lei-texto):not(.lei-rail):not(.lei-art):not(.lei-fnome):not(.lei-novo):not(.lei-hlbar):not(.lei-luz):not(.lei-dim):not(.lei-bot):not(.lei-fcc):not(.lei-side){display:none!important}
 body.lei-full .lei-leitor .lei-fnome{display:block;margin:0 0 2px;color:#5f6368;font-size:14px}
 body.lei-full .lei-leitor .lei-art{font-size:1.35em;margin:.2em 0 .7em;color:#202124}
 body.lei-full .lei-texto{font-family:Roboto,"Segoe UI",system-ui,sans-serif;color:#202124;line-height:1.75}
@@ -552,6 +552,12 @@ details.meta>summary.qi{font-size:15px;color:var(--g7);font-weight:800;width:max
 .lp-ord{display:none;gap:4px}.lp-list.reord .lp-ord{display:flex}.lp-list.reord .lp-go{display:none}.lp-ord button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}.lp-ord button:disabled{opacity:.3}
 details.lp-mais>summary{cursor:pointer;font-weight:800;color:var(--g7)}details.lp-mais .row{margin-top:10px}
 @media (max-width:420px){.lp-kp b{font-size:16px}.lp-ht b{font-size:16px}}
+.lei-side{position:fixed;top:50%;transform:translateY(-50%);z-index:65;width:38px;height:96px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--g7);font-size:34px;font-weight:700;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.10);padding:0}
+.lei-side.l{left:0;border-left:0;border-radius:0 16px 16px 0}.lei-side.r{right:0;border-right:0;border-radius:16px 0 0 16px}.lei-side:active{background:var(--gold2)}
+body.lei-full .lei-side{display:grid!important;background:rgba(255,255,255,.9);border-color:#e5e5e5;color:#1a73e8}body.lei-full .lei-side[hidden]{display:none!important}body.lei-full .lei-escuro .lei-side{background:#2b2b2b;border-color:#444}
+body.lei-full .lei-side.l{left:0;top:32%}body.lei-full .lei-side.r{top:50%}
+.lei-top .lei-tbtn{grid-row:1}.lei-top .lei-prog{grid-row:2}.lei-top .lei-tbtn button{display:inline-flex;align-items:center;gap:4px}
+.lei-top .lei-tbtn button{line-height:1.2!important;min-height:40px;padding:8px 14px!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3622,6 +3628,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
         ${modo==='questoes'||ids.length?`<details ${modo==='questoes'?'open':''}><summary>Questões FCC vinculadas (${ids.length})</summary>${ids.map(id=>`<button class="lnk" data-go="q-${slug(id)}">${esc(fonte(QB[id]))}</button>`).join('')||'<p class="mut">Nenhuma questão real vinculada a este artigo.</p>'}</details>`:''}
         <details ${modo==='destaques'?'open':''}><summary>Marcações e anotação pessoal</summary><p class="mut">Selecione um trecho do texto e escolha uma cor. A marca fica na versão deste artigo.</p><div class="row">${Object.entries(LEI_CORES).map(([cor,t])=>`<button class="sm lei-pinta-${cor}" data-act="lei-cor" data-id="${cor}" aria-pressed="${marca.cor===cor}">${t}</button>`).join('')}<button class="sm" data-act="lei-sem-cor">Limpar cores do artigo</button></div>
          ${marca.trecho?`<p class="mut">Trecho salvo: ${esc(marca.trecho)}</p>`:''}<label>Anotação <textarea id="lei-nota" class="inp" maxlength="2000">${esc(marca.nota||'')}</textarea></label><div class="row"><button class="sm" data-act="lei-nota">Salvar anotação</button><button class="sm lei-pinta-roxo" data-act="lei-erro">${e.erros[ch]?.v?'Remover erro pessoal':'Marcar erro pessoal'}</button></div></details>
+        <button class="lei-side l" data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'hidden'} aria-label="Artigo anterior">‹</button><button class="lei-side r" data-go="${leiRota(n,artigos[i+1],v,consulta)}" ${i<artigos.length-1?'':'hidden'} aria-label="Próximo artigo">›</button>
         <div class="lei-bot"><button data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'} aria-label="Artigo anterior">‹ Anterior</button><button class="lei-lb ${leiPref(e,'lembrar',false)?'on':''}" data-act="lei-lembrar" aria-pressed="${leiPref(e,'lembrar',false)}" title="Esconder e lembrar">${ic('eye')}<small>Lembrar</small></button>${podeMarcar?`<button class="lei-ok" data-act="lei-lido" ${lido?'disabled':''}>${lido?'✓ Lido':'✓ Lido'}</button>`:''}<button data-go="${leiRota(n,artigos[i+1],v,consulta)}" ${i<artigos.length-1?'':'disabled'} aria-label="Próximo artigo">Próximo ›</button></div>
         <div class="row lei-x"><button class="sm" data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'}>Anterior</button><button class="sm" data-go="${leiRota(n,artigos[i+1],v,consulta)}" ${i<artigos.length-1?'':'disabled'}>Próximo</button>
           ${podeMarcar?`<button class="btn gold" data-act="lei-lido" ${lido?'disabled':''}>${lido?'Lido neste ciclo':'Marcar como lido'}</button>`:''}
