@@ -30,6 +30,23 @@ details.pmh>summary{cursor:pointer;list-style:none;display:flex;justify-content:
 .vcard{padding:0;overflow:hidden;margin-top:12px}.vth{position:relative;aspect-ratio:16/9;background:#1f2a20;cursor:pointer}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vpl{position:absolute;inset:0;display:grid;place-items:center}.vpl svg{width:58px;height:58px;padding:14px;border-radius:50%;background:rgba(31,58,38,.85);color:#f3cf7a}.vdu{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px}.vfr iframe{width:100%;height:100%;border:0;display:block}.vin{padding:12px 14px}.vin b{display:block}.vin small{color:var(--mut)}
 @media (max-width:700px){.g4 .sc.vid{grid-column:1/-1;min-height:0}}
 .semh{margin:18px 2px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px}.semh .sempc{margin-left:auto;font-weight:800;color:var(--okb)}.semh .bar{flex-basis:100%;height:7px;background:var(--line);border-radius:4px;overflow:hidden;display:block}.semh .bar i{display:block;height:100%;background:var(--okb)}details.dfeito>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}details.dfeito>summary::-webkit-details-marker{display:none}details.dfeito{opacity:.85}details.dfeito .okb{color:var(--okb);font-weight:800;font-size:14px}details.dfeito[open]>summary{margin-bottom:8px}
+.lei-nav{margin-bottom:14px}
+.lei-leitor{--lei-fonte:18px;overflow-wrap:anywhere}
+.lei-texto{font-size:var(--lei-fonte);line-height:1.58}
+.lei-leitor>.row{margin:.6rem 0}
+.lei-leitor details{margin:.8rem 0}
+.lei-escuro{background:#23251e;color:#f5f0dd}
+.lei-escuro .mut{color:#dad4bd}
+.lei-escuro a{color:#d8df9c}
+.lei-novo{color:#936018;font-weight:700}
+.lei-escuro .lei-novo{color:#f4bc71}
+.lei-pinta-amarelo{background:#f5e38e;color:#262215}
+.lei-pinta-azul{background:#bddef4;color:#21314a}
+.lei-pinta-verde{background:#cfe8ad;color:#25391b}
+.lei-pinta-vermelho{background:#f3c7bf;color:#592424}
+.lei-pinta-roxo{background:#e0ccf0;color:#482e63}
+.lei-leitor [aria-pressed=true]{outline:2px solid currentColor}
+.lei-nav button{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -2816,15 +2833,15 @@ function go(r){if(location.hash!=='#'+r)location.hash=r;else render()}
 window.addEventListener('hashchange',render);
 const PAGES={home,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
-  save();stopVoice();
+  leiSairLeitor();save();stopVoice();
   let r=location.hash.slice(1)||'home';
-  if(first){first=false;if(r!=='meu-cronograma'&&!r.startsWith('meu-cronograma/')&&r!=='dpe-am-gerais'){r='home';try{history.replaceState(null,'','#home')}catch(e){}}}
+  if(first){first=false;if(r!=='meu-cronograma'&&!r.startsWith('meu-cronograma/')&&r!=='dpe-am-gerais'&&r!=='lei-seca'&&!r.startsWith('lei-seca/')){r='home';try{history.replaceState(null,'','#home')}catch(e){}}}
   route=r;SET=getSet(r);hideHL();closeDlg();TOOL=null;FOC=null;
   if(SET&&SET.qs.length){S=Object.assign(blank(),LS.get(SK(r),{}));if(SET.dyn)S.qs=SET.qs;if(SET.kind==='dpe-sab'){S.mode='final';S.paused=S.fin}if(S.cur>=SET.qs.length)S.cur=0;
     LS.set(P+'last',r);
     if(SET.kind==='rr'){const l=LS.get(P+'rrlist',[]);if(!l.includes(r)){l.unshift(r);LS.set(P+'rrlist',l.slice(0,60))}}
     if(!dpeAtualizaTempo()){save();quiz()}}
-  else{const empty=!!SET;S=null;SET=null;route='';if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else (PAGES[r]||home)();
+  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else (PAGES[r]||home)();
     if(empty)toast(r==='rev-erros'?'Nenhum erro pendente para revisar 👏':r==='rev-esp'?'Nada vencido na revisão espaçada hoje 👏':'Ainda não há questões importadas aqui')}
   window.scrollTo(0,0)}
 
@@ -3150,6 +3167,412 @@ function dpeAmGeraisPage() {
       </details>`:''}</section>`).join('')}`);
 }
 
+/* ---------- Lei Seca — Ler e Reler ---------- */
+const LEI_CHAVE=P+'lei-seca-v1';
+const LEI_URL='dados/lei-seca.json';
+const LEI_CORES={amarelo:'Regras',azul:'Competências',verde:'Prazos e números',vermelho:'Exceções e vedações',roxo:'Erros pessoais'};
+const LEI_MODOS=['Integral','Marcações','Memorização','Pegadinhas FCC','Consolidação'];
+let leiAcervo=null,leiCarregando=null,leiLeitor=null,leiSelecao='';
+function leiEstado() {
+  return Object.assign({leituras:{},marcas:{},ciclos:{},tempo:{},preferencias:{},erros:{}},LS.get(LEI_CHAVE,{}));
+}
+function leiGravar(e) {
+  if(LS.set(LEI_CHAVE,e))return true;
+  toast('Sem espaço para salvar a leitura neste aparelho.');
+  return false;
+}
+const leiPref=(e,k,padrao)=>e.preferencias[k]?.v??padrao;
+const leiCiclo=e=>{let n=1;while(e.ciclos[n])n++;return n};
+const leiRota=(n,a,v='prova')=>'lei-seca/ler/'+n.id+'/'+(a?.id||'inicio')+'/'+v;
+const leiMarcavel=a=>a.status!=='vetado/revogado';
+const leiChaveArt=(n,a,v)=>[n.id,a.id,v].join('/');
+const leiChaveLeitura=(c,n,a)=>c+'/'+leiChaveArt(n,a,'prova');
+function leiFila(e) {
+  const salvas=leiPref(e,'ordem:'+leiCiclo(e),[]);
+  const mapa=new Map(leiAcervo.normas.map(n=>[n.id,n]));
+  return [...new Set([...salvas,...mapa.keys()])].flatMap(id=>mapa.has(id)?[mapa.get(id)]:[]);
+}
+function leiAndamento(e,n) {
+  const artigos=n.prova.filter(leiMarcavel);
+  const lidas=artigos.filter(a=>e.leituras[leiChaveLeitura(leiCiclo(e),n,a)]?.v).length;
+  return {lidas,total:artigos.length,completa:n.integral&&artigos.length>0&&lidas===artigos.length};
+}
+const leiAtiva=e=>leiFila(e).find(n=>!leiAndamento(e,n).completa);
+const leiProximoArt=(e,n)=>n.prova.find(a=>leiMarcavel(a)&&!e.leituras[leiChaveLeitura(leiCiclo(e),n,a)]?.v);
+const leiFonte=(url,texto)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(texto)}</a>`;
+function leiValidaAcervo(a) {
+  return a?.versao===1&&a.corte==='2026-10-30'&&Array.isArray(a.normas)&&a.normas.length
+    &&a.normas.every(n=>/^[a-z0-9-]+$/.test(n.id)&&/^https:\/\//.test(n.fonte)&&Array.isArray(n.prova)
+      &&[...n.prova,...(n.atual||[])].every(d=>/^[a-z0-9-]+$/.test(d.id)&&Array.isArray(d.texto)&&d.texto.every(t=>typeof t==='string')));
+}
+async function leiBuscarAcervo() {
+  const r=await fetch(LEI_URL,{cache:'no-cache'});
+  if(!r.ok)throw Error('acervo');
+  const a=await r.json();
+  if(!leiValidaAcervo(a))throw Error('formato');
+  return a;
+}
+function leiPagina(rota='lei-seca') {
+  if(!leiAcervo){
+    pageWrap('home','Lei Seca — Ler e Reler','<div class="card"><p>Carregando a legislação…</p></div>');
+    leiCarregando??=leiBuscarAcervo().then(a=>{leiAcervo=a}).catch(()=>{}).finally(()=>{leiCarregando=null});
+    leiCarregando.then(()=>{
+      if(location.hash.slice(1)!==rota)return;
+      if(leiAcervo)leiPagina(rota);
+      else pageWrap('home','Lei Seca — Ler e Reler','<div class="card"><p>Não foi possível carregar a legislação.</p><button class="btn" data-go="lei-seca">Tentar novamente</button></div>');
+    });
+    return;
+  }
+  leiSalvarTempo();
+  const e=leiEstado(),[,aba,norma,artigo,versao]=rota.split('/');
+  if(aba==='ler'){
+    const n=leiAcervo.normas.find(n=>n.id===norma);
+    if(n)return leiAbrirLeitor(e,n,artigo,versao==='atual'?'atual':'prova');
+  }
+  if(aba==='historico')return leiHistorico(e);
+  if(aba==='marcacoes')return leiMarcacoes(e);
+  if(aba==='radar')return leiRadar(e);
+  if(aba==='biblioteca')return leiBiblioteca();
+  leiPainel(e);
+}
+function leiNav(aba='') {
+  return `<nav class="row lei-nav" aria-label="Lei Seca">${[['','Meu ciclo'],['historico','Histórico'],['marcacoes','Marcações'],['radar','Radar legislativo'],['biblioteca','Biblioteca']].map(([id,t])=>
+    `<button class="btn ${id===aba?'gold':'ghost'}" data-go="lei-seca${id?'/'+id:''}" ${id===aba?'aria-current="page"':''}>${t}</button>`).join('')}</nav>`;
+}
+function leiPainel(e) {
+  const c=leiCiclo(e),fila=leiFila(e),ativa=leiAtiva(e),andamentos=fila.map(n=>leiAndamento(e,n));
+  const ultimo=leiPref(e,'ultimo:'+c,null),ultimoArt=ativa?.id===ultimo?.n?ativa.prova.find(a=>a.id===ultimo.a):null;
+  const lidas=Object.keys(e.leituras).filter(k=>e.leituras[k].v);
+  const unicas=new Set(lidas.map(k=>k.slice(k.indexOf('/')+1))).size;
+  const segundos=Object.values(e.tempo).reduce((n,x)=>n+x,0);
+  const total=andamentos.reduce((n,a)=>n+a.total,0),feitos=andamentos.reduce((n,a)=>n+a.lidas,0),meta=leiPref(e,'meta',10);
+  const podeOrdenar=!lidas.some(k=>k.startsWith(c+'/'));
+  const cicloNome=LEI_MODOS[c-1]||'Releitura integral';
+  pageWrap('home','Lei Seca — Ler e Reler',leiNav()+`
+    <div class="card"><p>Versão de prova com corte em ${br(leiAcervo.corte)}. ${leiFonte(leiAcervo.edital,'Edital oficial')}</p>
+      <div class="kp"><div><b>${unicas}</b><span>artigos únicos lidos</span></div><div><b>${lidas.length-unicas}</b><span>releituras</span></div>
+      <div><b>${Object.keys(e.ciclos).length}/${meta}</b><span>ciclos completos</span></div><div><b>${durTxt(segundos)}</b><span>tempo de leitura</span></div></div>
+      <h3>Ciclo ${c} · ${cicloNome}</h3><p>${feitos}/${total} dispositivos já disponíveis lidos · ${andamentos.filter(a=>a.completa).length}/${fila.length} normas concluídas.</p>
+      <progress max="${Math.max(1,total)}" value="${feitos}" aria-label="Progresso do conteúdo disponível"></progress>
+      ${ativa?`<p><b>${esc(ativa.nome)}</b>${ultimoArt?' · '+esc(ultimoArt.rotulo):''}</p><button class="btn gold" data-go="${leiRota(ativa,ultimoArt||leiProximoArt(e,ativa))}">Continuar de onde parei</button>`:''}
+      <div class="row"><label>Meta de ciclos <input class="inp" id="lei-meta" type="number" inputmode="numeric" min="1" max="100" value="${meta}"></label><button class="btn ghost" data-act="lei-meta">Salvar meta</button></div>
+    </div>
+    <div class="card"><h3>Ordem do ciclo</h3>${fila.map((n,i)=>{
+      const a=andamentos[i],estado=a.completa?'Concluída':n===ativa?'Em leitura':'Aguardando';
+      return `<div class="srow"><div class="si"><b>${i+1}. ${esc(n.nome)}</b><p class="mut">${estado} · ${a.lidas}/${a.total}${n.integral?'':' · consolidação pendente'}</p>
+       <progress max="${Math.max(1,a.total)}" value="${a.lidas}" aria-label="Progresso de ${esc(n.nome)}"></progress></div>
+       <button class="sm" data-go="${leiRota(n,n===ativa?leiProximoArt(e,n):null)}">${n===ativa?'Ler':'Consultar'}</button>
+       ${podeOrdenar?`<button class="sm" data-act="lei-ordem" data-id="${n.id}" data-inc="-1" aria-label="Subir ${esc(n.nome)}" ${i?'':'disabled'}>↑</button><button class="sm" data-act="lei-ordem" data-id="${n.id}" data-inc="1" aria-label="Descer ${esc(n.nome)}" ${i<fila.length-1?'':'disabled'}>↓</button>`:''}</div>`;
+    }).join('')}</div>
+    <div class="card"><h3>Leitura offline e progresso</h3><div class="row"><button class="btn ghost" data-act="lei-offline">Baixar para ler offline</button><button class="btn ghost" data-act="lei-exportar">Exportar progresso</button><label>Importar progresso <input type="file" id="lei-importar" accept=".json,application/json"></label></div><p class="mut" id="lei-offline-status"></p></div>`);
+  $('lei-importar').addEventListener('change',async ev=>{
+    try{
+      const f=ev.target.files[0];
+      if(!f||f.size>4*1024*1024)throw Error('arquivo');
+      const j=JSON.parse(await f.text()),validado=j.app==='bu-lei-seca'&&leiImportavel(j.dados);
+      if(!validado)throw Error('formato');
+      if(leiGravar(leiMesclar(leiEstado(),j.dados))){leiPainel(leiEstado());toast('Progresso integrado.');}
+    }catch(_){toast('Arquivo de progresso inválido.');}
+  });
+}
+function leiAbrirLeitor(e,n,artigo,v) {
+  leiSelecao='';
+  const artigos=v==='prova'?n.prova:(n.atual||[]);
+  const i=Math.max(0,artigos.findIndex(a=>a.id===artigo)),a=artigos[i];
+  const ativa=leiAtiva(e)?.id===n.id, c=leiCiclo(e);
+  const ch=a&&leiChaveArt(n,a,v),lc=a&&leiChaveLeitura(c,n,a),marca=e.marcas[ch]?.v||{};
+  const podeMarcar=ativa&&v==='prova'&&a&&leiMarcavel(a);
+  const lido=podeMarcar&&e.leituras[lc]?.v;
+  const ultimo=leiPref(e,'ultimo:'+c,null);
+  const tema=leiPref(e,'tema','claro'),tamanho=leiPref(e,'fonte',18),modo=leiPref(e,'modo','integral');
+  const texto=a?a.texto.map(t=>`<p>${leiParagrafo(t,marca,modo,leiPref(e,'auto',true))}</p>`).join(''):'';
+  const novidade=a&&leiAcervo.radar.find(r=>r.norma===n.id&&r.artigo===a.id&&(v==='atual'||r.data<=leiAcervo.corte));
+  const ids=a?(leiAcervo.questoes[n.id+'/'+a.id]||[]).filter(id=>QB[id]&&simOk(QB[id])):[];
+  const ultLeitura=Object.entries(e.leituras).filter(([k,d])=>k.startsWith(c+'/'+n.id+'/')&&d.v).sort(([,a],[,b])=>b.t-a.t)[0];
+  pageWrap('home','Lei Seca — Ler e Reler',leiNav()+`
+    <div class="card lei-leitor ${tema==='escuro'?'lei-escuro':''}" style="--lei-fonte:${tamanho}px">
+      <h3>${esc(n.nome)}</h3><p>${v==='prova'?'Versão de prova · '+br(leiAcervo.corte):'Consulta atual · '+br(n.conferida)} · ${podeMarcar?'Lei ativa no ciclo '+c:'Consulta livre'}</p>
+      <div class="row"><button class="sm" data-go="${leiRota(n,a)}" ${v==='prova'?'disabled':''}>Versão de prova</button><button class="sm" data-go="${leiRota(n,a,'atual')}" ${v==='atual'||!n.atual?'disabled':''}>Consulta atual</button></div>
+      <p class="mut">${esc(n.nota)} ${leiFonte(a?.fonte||n.fonte,'Fonte oficial')}.</p>
+      ${n.originais.length?`<details><summary>Originais e alterações oficiais</summary>${n.originais.map((url,i)=>`<p>${leiFonte(url,'Documento '+(i+1))}</p>`).join('')}</details>`:''}
+      ${a?`<div class="row"><button class="sm" data-act="lei-fonte" data-inc="-1" aria-label="Diminuir fonte">A−</button><button class="sm" data-act="lei-fonte" data-inc="1" aria-label="Aumentar fonte">A+</button>
+        <button class="sm" data-act="lei-tema">${tema==='escuro'?'Modo claro':'Modo escuro'}</button><button class="sm" data-act="lei-cheia">Tela cheia</button><button class="sm" data-act="lei-audio">Ouvir</button><button class="sm" data-act="lei-pausa">Pausar / retomar</button>
+        <label>Velocidade <select id="lei-vel"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.3">1,3×</option></select></label></div>
+        <div class="row"><label>Modo <select id="lei-modo" class="inp">${[['integral','Integral'],['destaques','Destaques'],['lacunas','Lacunas'],['questoes','Questões vinculadas']].map(([k,t])=>`<option value="${k}" ${modo===k?'selected':''}>${t}</option>`).join('')}</select></label>
+        <label><input id="lei-auto" type="checkbox" ${leiPref(e,'auto',true)?'checked':''}> Destaques automáticos</label></div>
+        <details><summary>Sumário e busca</summary><label>Buscar nesta norma <input id="lei-busca" class="inp" type="search" placeholder="Artigo ou expressão"></label><div id="lei-sumario"></div></details>
+        <h3>${esc(a.rotulo)}</h3>${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
+        ${novidade?`<p class="lei-novo">⚠ NOVO · ${esc(novidade.titulo)} <button class="sm" data-go="lei-seca/radar">Ver no Radar</button></p>`:''}
+        <div class="lei-texto" id="lei-texto">${modo==='questoes'?'':texto}</div>
+        ${modo==='integral'&&i<artigos.length-1?'<details id="lei-continuo"><summary>Leitura contínua</summary><div></div></details>':''}
+        ${modo==='lacunas'?`<details><summary>Revelar o texto literal</summary><div class="lei-texto">${a.texto.map(t=>`<p>${esc(t)}</p>`).join('')}</div></details>`:''}
+        ${modo==='questoes'||ids.length?`<details ${modo==='questoes'?'open':''}><summary>Questões FCC vinculadas (${ids.length})</summary>${ids.map(id=>`<button class="lnk" data-go="q-${slug(id)}">${esc(fonte(QB[id]))}</button>`).join('')||'<p class="mut">Nenhuma questão real vinculada a este artigo.</p>'}</details>`:''}
+        <details ${modo==='destaques'?'open':''}><summary>Marcações e anotação pessoal</summary><p class="mut">Selecione um trecho do texto e escolha uma cor. A marca fica na versão deste artigo.</p><div class="row">${Object.entries(LEI_CORES).map(([cor,t])=>`<button class="sm lei-pinta-${cor}" data-act="lei-cor" data-id="${cor}" aria-pressed="${marca.cor===cor}">${t}</button>`).join('')}<button class="sm" data-act="lei-sem-cor">Limpar cores do artigo</button></div>
+         ${marca.trecho?`<p class="mut">Trecho salvo: ${esc(marca.trecho)}</p>`:''}<label>Anotação <textarea id="lei-nota" class="inp" maxlength="2000">${esc(marca.nota||'')}</textarea></label><div class="row"><button class="sm" data-act="lei-nota">Salvar anotação</button><button class="sm lei-pinta-roxo" data-act="lei-erro">${e.erros[ch]?.v?'Remover erro pessoal':'Marcar erro pessoal'}</button></div></details>
+        <div class="row"><button class="sm" data-go="${leiRota(n,artigos[i-1],v)}" ${i?'':'disabled'}>Anterior</button><button class="sm" data-go="${leiRota(n,artigos[i+1],v)}" ${i<artigos.length-1?'':'disabled'}>Próximo</button>
+          ${podeMarcar?`<button class="btn gold" data-act="lei-lido" ${lido?'disabled':''}>${lido?'Lido neste ciclo':'Marcar como lido'}</button>`:''}
+          ${ativa&&v==='prova'&&ultLeitura?'<button class="sm" data-act="lei-desfazer">Desfazer última leitura desta lei</button>':''}</div>`
+        :'<p class="mut">Texto literal pendente de consolidação. Consulte a fonte oficial.</p>'}
+       ${v==='prova'&&ativa&&!n.integral&&!leiProximoArt(e,n)?'<p class="mut">A próxima lei será liberada quando a versão de prova desta norma estiver completa e lida.</p>':''}
+      ${ativa&&!n.integral&&!a?'<p class="mut">A próxima lei será liberada quando esta norma estiver consolidada e lida.</p>':''}
+    </div>`);
+  leiLeitor={n,a,v,e,ch,lc,podeMarcar,ultLeitura,rota:location.hash,segundos:0};
+  if(a){
+    if(podeMarcar&&!(ultimo?.n===n.id&&ultimo.a===a.id)){
+      e.preferencias['ultimo:'+c]={v:{n:n.id,a:a.id},t:Date.now()};leiGravar(e);
+    }else if(ultimo?.n===n.id&&ultimo.a===a.id&&ultimo.y&&v==='prova'){
+      requestAnimationFrame(()=>{if(leiLeitor?.ch===ch)scrollTo(0,ultimo.y)});
+    }
+    const continuo=$('lei-continuo');
+    continuo?.addEventListener('toggle',()=>{
+      const corpo=continuo.lastElementChild;
+      if(continuo.open&&!corpo.childNodes.length)corpo.innerHTML=artigos.slice(i+1).map(a=>
+        `<section class="lei-texto"><h4>${esc(a.rotulo)}</h4><p class="mut">${esc(a.status)}</p>${a.texto.map(t=>`<p>${esc(t)}</p>`).join('')}<button class="sm" data-go="${leiRota(n,a,v)}">Abrir ${esc(a.rotulo)}</button></section>`).join('');
+    });
+    const busca=$('lei-busca');
+    function sumario(){
+      const palavra=norm(busca.value.trim());
+      $('lei-sumario').innerHTML=artigos.filter(a=>!palavra||norm(a.rotulo+' '+a.texto.join(' ')).includes(palavra))
+        .map(a=>`<button class="sm" data-go="${leiRota(n,a,v)}">${esc(a.rotulo)}${e.leituras[leiChaveLeitura(c,n,a)]?.v&&v==='prova'?' ✓':''}</button>`).join('')||'<p>Nenhum dispositivo encontrado.</p>';
+    }
+    busca.addEventListener('input',sumario);sumario();
+    $('lei-modo').addEventListener('change',ev=>leiAjuste('modo',ev.target.value));
+    $('lei-auto').addEventListener('change',ev=>leiAjuste('auto',ev.target.checked));
+  }
+}
+function leiParagrafo(texto,marca,modo,auto) {
+  if(modo==='lacunas')return esc(texto.replace(/\b\d+(?:[.,]\d+)?%?/g,'_____'));
+  const marcados=(marca.trechos||[]).flatMap(({cor,trecho})=>{
+    const inicio=texto.indexOf(trecho);
+    return inicio<0?[]:[{inicio,cor,trecho}];
+  }).sort((a,b)=>a.inicio-b.inicio);
+  if(marcados.length){
+    let pos=0,html='';
+    for(const {inicio,cor,trecho} of marcados){
+      if(inicio<pos)continue;
+      html+=esc(texto.slice(pos,inicio))+`<mark class="lei-pinta-${cor}">${esc(trecho)}</mark>`;
+      pos=inicio+trecho.length;
+    }
+    return html+esc(texto.slice(pos));
+  }
+  if(!auto||modo!=='destaques')return esc(texto);
+  return esc(texto).replace(/(?:\d+%|\d+\s+(?:dias|meses|anos|horas)|compete a\b|exceto\b|vedad[oa]s?\b|deverá\b|obrigatóri[oa]s?\b)/gi,t=>{
+    const cor=/^\d/.test(t)?'verde':/^compete/i.test(t)?'azul':/^(exceto|vedad)/i.test(t)?'vermelho':'amarelo';
+    return `<mark class="lei-pinta-${cor}">${t}</mark>`;
+  });
+}
+function leiHistorico(e) {
+  const concluidos=Object.entries(e.ciclos).sort(([a],[b])=>+b-+a);
+  const mapa=new Map(leiAcervo.normas.map(n=>[n.id,n]));
+  const ultimas=Object.entries(e.leituras).filter(([,d])=>d.v).sort(([,a],[,b])=>b.t-a.t).slice(0,50);
+  pageWrap('home','Histórico de Lei Seca',leiNav('historico')+`
+    <section class="card"><h3>Ciclos completos</h3>${concluidos.map(([c,d])=>`<p>Ciclo ${c} · ${new Date(d.t).toLocaleDateString('pt-BR')}</p>`).join('')||'<p>Nenhum ciclo completo ainda.</p>'}</section>
+    <section class="card"><h3>Últimas leituras</h3>${ultimas.map(([k,d])=>{const [c,n,a]=k.split('/');return `<p>Ciclo ${c} · ${esc(mapa.get(n)?.nome||n)} · ${esc(mapa.get(n)?.prova.find(x=>x.id===a)?.rotulo||a)} · ${new Date(d.t).toLocaleDateString('pt-BR')}</p>`}).join('')||'<p>Nenhuma leitura registrada.</p>'}</section>`);
+}
+function leiMarcacoes(e) {
+  const chaves=[...new Set([...Object.keys(e.marcas),...Object.keys(e.erros)])].filter(k=>e.marcas[k]?.v?.cor||e.marcas[k]?.v?.nota||e.erros[k]?.v);
+  pageWrap('home','Marcações de Lei Seca',leiNav('marcacoes')+`<section class="card">${chaves.map(k=>{
+    const [id,aid,v]=k.split('/'), n=leiAcervo.normas.find(n=>n.id===id),a=n?.[v]?.find(a=>a.id===aid),d=e.marcas[k]?.v||{};
+    if(!n||!a)return `<p>Marca guardada para dispositivo indisponível nesta edição. ${esc(d.nota||d.trecho||'')}</p>`;
+    return `<div><button class="lnk" data-go="${leiRota(n,a,v)}">${esc(n.nome)} · ${esc(a.rotulo)}</button>
+     ${(d.trechos?.length?d.trechos:d.cor?[{cor:d.cor,trecho:LEI_CORES[d.cor]}]:[]).map(m=>`<p><mark class="lei-pinta-${m.cor}">${esc(m.trecho)}</mark></p>`).join('')}
+     ${d.trechos?.some(m=>!a.texto.some(t=>t.includes(m.trecho)))?'<p class="mut">Trecho original guardado. Remarque na redação atualizada.</p>':''}
+     ${d.nota?`<p>${esc(d.nota)}</p>`:''}${e.erros[k]?.v?'<p><mark class="lei-pinta-roxo">Erro pessoal</mark></p>':''}</div>`;
+  }).join('')||'<p>Nenhuma marcação ou anotação salva.</p>'}</section>`);
+}
+function leiBiblioteca() {
+  pageWrap('home','Biblioteca de leitura',leiNav('biblioteca')+`<p class="mut">Resumos de estudo por assunto.</p>${leiAcervo.biblioteca.map(([materia,tema,resumo,fonte,rota])=>
+    `<section class="card"><h3>${esc(materia)} · ${esc(tema)}</h3><p>${esc(resumo)}</p><div class="row">${leiFonte(fonte,'Fonte pública')} <button class="sm" data-go="${esc(rota)}">Praticar no banco</button></div></section>`).join('')}`);
+}
+function leiRadar(e) {
+  const lista=posterior=>leiAcervo.radar.filter(r=>(r.data>leiAcervo.corte)===posterior).map(r=>{
+    const n=leiAcervo.normas.find(n=>n.id===r.norma),v=posterior?'atual':'prova',a=n?.[v]?.find(a=>a.id===r.artigo);
+    return `<section class="card"><h3 class="lei-novo">⚠ ${esc(r.titulo)}</h3><p>${esc(r.tipo)} · ${posterior?'Promulgação':'Publicação'} ${br(r.data)}${r.vigencia?' · vigência '+br(r.vigencia):''}</p>
+      <p>${esc(r.resumo)}</p><p class="mut">${esc(r.anterior)} ${leiFonte(r.fonte,'Fonte oficial')}</p>
+      ${r.pegadinha?`<p><b>Possível pegadinha FCC</b> · ${esc(r.pegadinha)}</p>`:''}
+      ${a?`<button class="sm" data-go="${leiRota(n,a,v)}">Ler dispositivo na versão correspondente</button>`:''}
+      ${r.treino?`<details><summary>Teste de fixação autoral</summary><p>${esc(r.treino.pergunta)}</p><ol type="A">${r.treino.opcoes.map(o=>`<li>${esc(o)}</li>`).join('')}</ol><details><summary>Revelar gabarito</summary><p>${L[r.treino.gabarito]} · ${esc(r.treino.fundamento)}</p></details></details>`:''}</section>`;
+  }).join('');
+  pageWrap('home','Radar de Atualizações Legislativas',leiNav('radar')+`
+    <div class="card"><p>Última conferência editorial: ${br(leiAcervo.conferida)}. O botão verifica se há edição revisada no Banco Unificado. As fontes oficiais ficam disponíveis para consulta.</p>
+    <button class="btn ghost" data-act="lei-verificar">Verificar atualizações</button><p id="lei-radar-msg" class="mut" role="status"></p>
+    <p>${leiFonte(leiAcervo.fcc,'Edital e retificações da FCC')} · ${leiFonte('https://legisla.imprensaoficial.am.gov.br/diario_am','Legisla.AM')}</p></div>
+    <h3>Vigentes no corte da prova</h3>${lista(false)||'<p>Nenhum ato catalogado.</p>'}
+    <h3>Posteriores ao corte de ${br(leiAcervo.corte)}</h3>${lista(true)||'<p>Nenhum ato catalogado.</p>'}`);
+}
+function leiImportavel(e) {
+  if(!e||typeof e!=='object')return false;
+  return ['leituras','marcas','ciclos','tempo','preferencias','erros'].every(tipo=>{
+    const grupo=e[tipo];
+    if(!grupo||typeof grupo!=='object'||Array.isArray(grupo))return false;
+    return Object.entries(grupo).every(([k,d])=>{
+      if(!/^[a-zA-Z0-9:/-]{1,150}$/.test(k)||['constructor','prototype'].includes(k))return false;
+      if(tipo==='tempo')return Number.isFinite(d)&&d>=0;
+      if(!d||!Number.isFinite(d.t))return false;
+      if(tipo==='ciclos')return /^[1-9]\d*$/.test(k)&&d.v===true;
+      if(tipo==='leituras'||tipo==='erros')return typeof d.v==='boolean';
+      if(tipo==='marcas')return d.v&&typeof d.v==='object'&&(!d.v.cor||Object.hasOwn(LEI_CORES,d.v.cor))
+        &&(d.v.nota===undefined||typeof d.v.nota==='string'&&d.v.nota.length<=2000)
+        &&(d.v.trecho===undefined||typeof d.v.trecho==='string'&&d.v.trecho.length<=500)
+        &&(d.v.trechos===undefined||Array.isArray(d.v.trechos)&&d.v.trechos.length<=100
+          &&d.v.trechos.every(m=>m&&Object.hasOwn(LEI_CORES,m.cor)&&typeof m.trecho==='string'&&m.trecho.length>0&&m.trecho.length<=500));
+      if(k==='meta')return Number.isInteger(d.v)&&d.v>=1&&d.v<=100;
+      if(k==='fonte')return Number.isInteger(d.v)&&d.v>=14&&d.v<=30;
+      if(k==='tema')return ['claro','escuro'].includes(d.v);
+      if(k==='modo')return ['integral','destaques','lacunas','questoes'].includes(d.v);
+      if(k==='auto')return typeof d.v==='boolean';
+      if(/^ordem:\d+$/.test(k))return Array.isArray(d.v)&&d.v.length<=40&&d.v.every(id=>/^[a-z0-9-]{1,40}$/.test(id));
+      return /^ultimo:\d+$/.test(k)&&d.v&&/^[a-z0-9-]{1,40}$/.test(d.v.n)&&/^[a-z0-9-]{1,40}$/.test(d.v.a)
+        &&(d.v.y===undefined||Number.isFinite(d.v.y)&&d.v.y>=0);
+    });
+  });
+}
+function leiMesclar(local,entrada) {
+  for(const tipo of ['leituras','marcas','ciclos','tempo','preferencias','erros']){
+    for(const [k,d] of Object.entries(entrada[tipo])){
+      const atual=local[tipo][k];
+      if(tipo==='tempo')local.tempo[k]=Math.max(atual||0,d);
+      else if(!atual||atual.t<d.t)local[tipo][k]=d;
+    }
+  }
+  return local;
+}
+function leiAjuste(k,v){
+  leiSalvarTempo();leiSalvarPosicao();
+  const e=leiEstado();e.preferencias[k]={v,t:Date.now()};
+  if(leiGravar(e))leiPagina(location.hash.slice(1));
+}
+function leiSalvarTempo() {
+  if(!leiLeitor?.a||!leiLeitor.segundos)return;
+  const dispositivo=LS.get(P+'lei-dispositivo','')||('local-'+Math.random().toString(36).slice(2));
+  LS.set(P+'lei-dispositivo',dispositivo);
+  const e=leiEstado();
+  e.tempo[dispositivo]=(e.tempo[dispositivo]||0)+leiLeitor.segundos;
+  leiGravar(e);
+  leiLeitor.segundos=0;
+}
+function leiSalvarPosicao() {
+  const l=leiLeitor;
+  if(!l?.podeMarcar)return;
+  const e=leiEstado(),k='ultimo:'+leiCiclo(e);
+  const ultimo=e.preferencias[k]?.v;
+  if(ultimo?.n===l.n.id&&ultimo.a===l.a?.id&&ultimo.y!==scrollY){
+    e.preferencias[k]={v:{...ultimo,y:Math.max(0,scrollY)},t:Date.now()};leiGravar(e);
+  }
+}
+function leiSairLeitor() {
+  if(!leiLeitor)return;
+  leiSalvarTempo();leiSalvarPosicao();
+  window.speechSynthesis?.cancel();
+  leiLeitor=null;
+}
+setInterval(()=>{if(leiLeitor?.a&&document.visibilityState==='visible'&&location.hash===leiLeitor.rota){
+  leiLeitor.segundos++;if(leiLeitor.segundos>=10)leiSalvarTempo();
+}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){leiSalvarTempo();leiSalvarPosicao()}});
+window.addEventListener('pagehide',()=>{leiSalvarTempo();leiSalvarPosicao()});
+
+async function leiAcao(acao,el) {
+  leiSalvarTempo();
+  const l=leiLeitor, e=leiEstado(), agora=Date.now();
+  if(acao==='lei-meta'){
+    const v=Number($('lei-meta').value);
+    if(!Number.isInteger(v)||v<1||v>100)return toast('Informe de 1 a 100 ciclos.');
+    return leiAjuste('meta',v);
+  }
+  if(acao==='lei-ordem'){
+    const c=leiCiclo(e);
+    if(Object.entries(e.leituras).some(([k,d])=>k.startsWith(c+'/')&&d.v))return;
+    const ids=leiFila(e).map(n=>n.id),i=ids.indexOf(el.dataset.id),j=i+Number(el.dataset.inc);
+    if(i<0||j<0||j>=ids.length)return;
+    [ids[i],ids[j]]=[ids[j],ids[i]];
+    return leiAjuste('ordem:'+c,ids);
+  }
+  if(acao==='lei-exportar'){
+    leiSalvarTempo();
+    const url=URL.createObjectURL(new Blob([JSON.stringify({app:'bu-lei-seca',dados:leiEstado()})],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='lei-seca-progresso.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+  }
+  if(acao==='lei-offline'){
+    const msg=$('lei-offline-status');
+    if(!('serviceWorker' in navigator)||!('caches' in window)){msg.textContent='Leitura offline indisponível neste navegador.';return;}
+    el.disabled=true;msg.textContent='Baixando…';
+    try{
+      const reg=await navigator.serviceWorker.register('lei-offline.js');
+      await navigator.serviceWorker.ready;
+      const cache=await caches.open('bu-lei-offline-v1');
+      await cache.addAll(['./','index.html',LEI_URL,'dados/banco.json','mascote.webp','avatar.webp']);
+      if(!reg.active)throw Error('offline');
+      msg.textContent='Conteúdo salvo para leitura offline neste endereço.';
+    }catch(_){msg.textContent='O download não terminou. Tente novamente com conexão.';}
+    finally{el.disabled=false}
+    return;
+  }
+  if(acao==='lei-verificar'){
+    const msg=$('lei-radar-msg');el.disabled=true;msg.textContent='Consultando edição publicada…';
+    try{
+      const r=await fetch(LEI_URL+'?conferencia='+agora,{cache:'no-store'});
+      if(!r.ok)throw Error('rede');
+      const nova=await r.json();
+      if(!leiValidaAcervo(nova))throw Error('edição');
+      const mudou=nova.conferida>leiAcervo.conferida||JSON.stringify(nova.radar)!==JSON.stringify(leiAcervo.radar);
+      leiAcervo=nova;
+      if(location.hash!=='#lei-seca/radar')return;
+      leiRadar(e);
+      $('lei-radar-msg').textContent=mudou?'Edição revisada carregada.':'O Banco Unificado apresenta a mesma edição do Radar.';
+    }catch(_){msg.textContent='Falha de conexão. A data da última conferência foi preservada.';}
+    finally{el.disabled=false}
+    return;
+  }
+  if(!l?.a)return;
+  if(acao==='lei-tema')return leiAjuste('tema',leiPref(e,'tema','claro')==='escuro'?'claro':'escuro');
+  if(acao==='lei-fonte')return leiAjuste('fonte',Math.min(30,Math.max(14,leiPref(e,'fonte',18)+Number(el.dataset.inc))));
+  if(acao==='lei-cheia'){
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
+    catch(_){toast('Tela cheia indisponível neste aparelho.');}return;
+  }
+  if(acao==='lei-audio'||acao==='lei-pausa'){
+    const s=window.speechSynthesis;
+    if(!s||typeof SpeechSynthesisUtterance!=='function')return toast('Leitura em voz alta indisponível.');
+    if(acao==='lei-pausa'){if(s.paused)s.resume();else if(s.speaking)s.pause();return}
+    if(leiPref(e,'modo','integral')==='lacunas')return toast('Revele o texto ou escolha o modo integral.');
+    s.cancel();const voz=new SpeechSynthesisUtterance(l.a.texto.join(' '));voz.lang='pt-BR';voz.rate=Number($('lei-vel').value);s.speak(voz);return;
+  }
+  if(acao==='lei-cor'||acao==='lei-nota'||acao==='lei-sem-cor'){
+    const d={...e.marcas[l.ch]?.v,nota:$('lei-nota').value};
+    if(acao==='lei-cor'&&Object.hasOwn(LEI_CORES,el.dataset.id)){
+      d.cor=el.dataset.id;
+      const selecao=(leiSelecao||window.getSelection()?.toString()||'').trim().slice(0,500);
+      if(selecao&&l.a.texto.some(t=>t.includes(selecao))){
+        d.trecho=selecao;
+        d.trechos=[...(d.trechos||[]).filter(m=>m.trecho!==selecao),{cor:d.cor,trecho:selecao}].slice(-100);
+      }
+    }
+    if(acao==='lei-sem-cor'){delete d.cor;delete d.trecho;delete d.trechos;}
+    e.marcas[l.ch]={v:d,t:agora};
+  }else if(acao==='lei-erro'){
+    e.erros[l.ch]={v:!e.erros[l.ch]?.v,t:agora};
+  }else if(acao==='lei-desfazer'&&l.ultLeitura&&leiAtiva(e)?.id===l.n.id){
+    e.leituras[l.ultLeitura[0]]={v:false,t:agora};
+  }else if(acao==='lei-lido'&&l.podeMarcar&&leiAtiva(e)?.id===l.n.id){
+    e.leituras[l.lc]={v:true,t:agora};
+    if(!leiAtiva(e))e.ciclos[leiCiclo(e)]={v:true,t:agora};
+    if(leiGravar(e)){
+      const ativa=leiAtiva(e);
+      if(ativa)go(leiRota(ativa,leiProximoArt(e,ativa)));
+      else go('lei-seca');
+    }
+    return;
+  }else return;
+  leiSelecao='';
+  if(leiGravar(e))leiPagina(location.hash.slice(1));
+}
+document.addEventListener('selectionchange',()=>{
+  if(!leiLeitor)return;
+  const s=window.getSelection(),t=$('lei-texto');
+  if(s?.toString()&&t?.contains(s.anchorNode)&&t.contains(s.focusNode))leiSelecao=s.toString();
+});
+
 /* ---------- início ---------- */
 function home(){
   const st=stats(),last=LS.get(P+'last',''),ls=last&&getSet(last),td=today().replace(/-/g,''),og=getSet('opgab-'+td),ogs=og&&og.qs.length?score('opgab-'+td,og):null;
@@ -3164,6 +3587,7 @@ function home(){
   <div class="donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--ok)" stroke-width="11" stroke-dasharray="${fill} ${C}"/></svg><div><b>${dom==null?'—':dom+'%'}</b><span>de domínio</span></div></div></div>
   </div>${cont}</section>
   <main class="hm">${planoAtalho()}
+  <section class="card"><button class="lnk" data-go="lei-seca">${ic('book')}<span style="flex:1"><b>Lei Seca — Ler e Reler</b><br><span class="mut">Ciclo de leitura, marcações e Radar legislativo</span></span>${ic('cr')}</button></section>
   <section class="card"><button class="lnk" data-go="simulados">${ic('list')}<span style="flex:1"><b>Simulado de sábado · DPE-AM</b><br><span class="mut">60 questões · 3 horas</span></span>${ic('cr')}</button></section>${sh('layers','Comece por aqui')}<div class="g4">
   <button class="sc dk" data-go="questoes">${ic('book')}<span><b>Resolver Questões</b><small>Escolha por matéria</small></span>${arw}</button>
   <button class="sc" data-go="simulados">${ic('list')}<span><b>Simulado</b><small>Módulo com tempo e correção completa</small></span>${arw}</button>
@@ -3409,7 +3833,7 @@ function copyErr(){const all=errAll().filter(e=>QB[e.q]),td=today(),list=erF==='
 function errosPage(){pageWrap('revisoes','Caderno de erros',errBody())}
 
 /* ---------- perfil, backup e sincronização ---------- */
-function backupData(cloud){const o={};lsKeys().forEach(k=>{if(k===P+'bkp-v2')return;if(cloud&&/^bu3-(pad|ink)-/.test(k))return;try{o[k]=localStorage.getItem(k)}catch(e){}});return JSON.stringify({app:'banco-unificado',versao:4,quando:new Date().toString(),dados:o})}
+function backupData(cloud){const o={};lsKeys().forEach(k=>{if(k===P+'bkp-v2'||k===P+'lei-dispositivo')return;if(cloud&&/^bu3-(pad|ink)-/.test(k))return;try{o[k]=localStorage.getItem(k)}catch(e){}});return JSON.stringify({app:'banco-unificado',versao:4,quando:new Date().toString(),dados:o})}
 function perfilPage(){pageWrap('','Perfil e configurações',`<div class="card"><label class="lb" for="pn">Seu nome</label><input class="inp" id="pn" value="${esc(NOME())}"><label class="lb" for="pm">Meta diária de questões</label><input class="inp" id="pm" type="number" min="5" max="300" value="${meta()}"><div class="row" style="margin-top:10px"><button class="btn" data-act="psave">Salvar</button><button class="btn ghost" data-act="fs-">A−</button><button class="btn ghost" data-act="fs+">A+</button></div></div>
   <div class="card"><h2>Sincronizar entre aparelhos</h2><p class="mut" id="syst">Verificando se a sincronização está disponível…</p><div class="row" id="syb" hidden><button class="btn" data-act="push">Enviar meu progresso para a nuvem</button><button class="btn ghost" data-act="pull">Trazer progresso da nuvem</button></div><p class="mut">Rascunhos desenhados ficam só no aparelho. Use o mesmo login do Claude nos dois aparelhos.</p></div>
   <div class="card"><h2>Backup</h2><p>Progresso, respostas, marcações, anotações e erros ficam salvos neste aparelho. Exporte para guardar uma cópia.</p><div class="row"><button class="btn" data-act="bkdown" id="bkdown" hidden>Baixar arquivo</button><button class="btn ghost" data-act="bkcopy">📋 Copiar backup</button></div>
@@ -3423,7 +3847,15 @@ function importBackup(txt,el){let j;try{j=JSON.parse(txt)}catch(e){return toast(
   if(!j||j.app!=='banco-unificado'||!j.dados)return toast('Isso não parece um backup do Banco Unificado');
   if(el&&el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Toque de novo para confirmar';return}
   const keep=j.cloud?/^bu3-(pad|ink)-/:null;
-  lsKeys().forEach(k=>{if(k===P+'bkp-v2'||(keep&&keep.test(k)))return;LS.del(k)});let ok=true;Object.entries(j.dados).forEach(([k,v])=>{if(k.startsWith(P)){try{localStorage.setItem(k,v)}catch(e){ok=false}}});
+  const leiLocal=leiEstado();
+  lsKeys().forEach(k=>{if(k===P+'bkp-v2'||k===P+'lei-dispositivo'||k===LEI_CHAVE||(keep&&keep.test(k)))return;LS.del(k)});let ok=true;
+  Object.entries(j.dados).forEach(([k,v])=>{
+    if(!k.startsWith(P)||k===P+'lei-dispositivo')return;
+    try{
+      if(k===LEI_CHAVE){const e=JSON.parse(v);if(leiImportavel(e))localStorage.setItem(k,JSON.stringify(leiMesclar(leiLocal,e)));else ok=false;}
+      else localStorage.setItem(k,v);
+    }catch(e){ok=false}
+  });
   toast(ok?'Progresso restaurado ✓':'Restaurado em parte: faltou espaço no aparelho');setTimeout(()=>location.reload(),900)}
 function sobrePage(){const def=QL.filter(q=>gab(q)==='def').length;
   pageWrap('','Sobre o banco',`<div class="card"><table class="pv"><tr><td>Questões no banco</td><td class="n"><b>${QL.length}</b></td></tr><tr><td>…com gabarito definitivo</td><td class="n">${def}</td></tr><tr><td>Importadas neste aparelho</td><td class="n">${(IMP.questoes||[]).filter(q=>QB[q.id]).length}</td></tr><tr><td>Duplicadas eliminadas</td><td class="n">${DUP}</td></tr><tr><td>Acervo previsto (material do Gemini e do ChatGPT)</td><td class="n">${QL.length} de ${BANK.questoes.length}</td></tr></table>
@@ -3807,6 +4239,7 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a.startsWith('lei-'))return leiAcao(a,el);
   if(SET?.kind==='dpe-sab'&&!S.fin&&['mode','pause','duvida','copyq'].includes(a))return toast('Disponível após finalizar o simulado.');
   if(SET?.kind==='dpe-sab'&&!S.fin&&dpeAtualizaTempo())return;
   if(SET?.kind==='dpe-sab'&&S.fin&&a==='send')return toast('Este simulado já foi finalizado.');
@@ -3823,7 +4256,12 @@ function act(a,el,ev){
   if(a==='bkcopy')return copy(backupData(),'Backup copiado ✓');
   if(a==='bkdown'){use('downloads').then(d=>d?d.save({filename:'banco-unificado-backup-'+today()+'.json',data:backupData()}).then(()=>toast('Arquivo salvo ✓'),()=>toast('Download recusado. Use Copiar backup.')):toast('Download indisponível. Use Copiar backup.'));return}
   if(a==='bkimp')return importBackup($('bktxt').value.trim(),el);
-  if(a==='push'){cloudDoc().then(async d=>{if(!d)return toast('Sincronização indisponível');try{await d.set({json:backupData(true),em:new Date().toLocaleString('pt-BR')});LS.set(P+'synced',new Date().toLocaleString('pt-BR'));toast('Progresso enviado ✓')}catch(e){toast('Não foi possível enviar (talvez grande demais). Use o Backup.')}});return}
+  if(a==='push'){cloudDoc().then(async d=>{if(!d)return toast('Sincronização indisponível');try{const dados=JSON.parse(backupData(true)), anterior=await d.get();
+      if(anterior.exists){
+        const remoto=JSON.parse(anterior.data().json).dados?.[LEI_CHAVE];
+        if(remoto){const e=JSON.parse(remoto);if(leiImportavel(e))dados.dados[LEI_CHAVE]=JSON.stringify(leiMesclar(leiEstado(),e));}
+      }
+      await d.set({json:JSON.stringify(dados),em:new Date().toLocaleString('pt-BR')});LS.set(P+'synced',new Date().toLocaleString('pt-BR'));toast('Progresso enviado ✓')}catch(e){toast('Não foi possível enviar (talvez grande demais). Use o Backup.')}});return}
   if(a==='pull'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Toque de novo: substitui o progresso deste aparelho';return}cloudDoc().then(async d=>{if(!d)return toast('Sincronização indisponível');try{const sn=await d.get();if(!sn.exists)return toast('Nada salvo na nuvem ainda');const j=JSON.parse(sn.data().json);j.cloud=1;importBackup(JSON.stringify(j),null)}catch(e){toast('Não foi possível trazer da nuvem')}});return}
   if(a==='mkcust')return mkCust();
   if(a==='expjson'){use('downloads').then(d=>d?d.save({filename:'banco-unificado-fcc-'+today()+'.json',data:fullBankJSON()}).then(()=>toast('Arquivo salvo ✓'),()=>toast('Download recusado')):toast('Download indisponível'));return}
