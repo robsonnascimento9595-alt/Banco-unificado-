@@ -226,6 +226,7 @@ details.apoio{border:1px solid var(--line);border-radius:14px;background:var(--b
 details.apoio summary{padding:12px;font-weight:900;color:var(--g7);min-height:46px}
 .tx{padding:0 14px 12px;line-height:1.75}
 .qimg{display:block;max-width:100%;height:auto;margin:8px auto 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.referencia-questao{margin:0 0 8px;font-size:.9em;overflow-wrap:anywhere}
 .prioridade-questao{margin:0 0 8px;line-height:1.3}
 .stemwrap{position:relative;margin-bottom:14px;font-size:calc(var(--fs) + 1px)}
 .stem.rl{line-height:2.3}
@@ -3058,7 +3059,7 @@ function planoAula(plano,bloco,estado,intervalo) {
 
 function planoQuestao(q,tentativa,atributos,bloqueada) {
   return `<details class="card"><summary>${esc(q.id)} · ${esc(q.topic)}${tentativa?tentativa.ok?' · Acerto':' · Erro':''}</summary>
-    ${prioridadeQuestaoHTML(q,true)}<p>${esc(q.e)}</p>
+    ${prioridadeQuestaoHTML(q,true)}${referenciaQuestaoHTML(q)}<p>${esc(q.e)}</p>
     ${tentativa?`<p><b>Gabarito autoral: ${L[q.a]}</b> · Você marcou ${L[tentativa.resposta]}</p>
       <ol type="A">${q.o.map((o,k)=>`<li><b>${esc(o)}</b><p>${esc(q.x[k])}</p></li>`).join('')}</ol>`
     :`<fieldset ${bloqueada?'disabled':''}><legend>Escolha sua resposta</legend>
@@ -3146,6 +3147,36 @@ const DPE_AM_IDS = {
     "fcc-trt-15-2025-25-t005-q20"
   ]
 };
+const REFERENCIAS_TREINO = {
+  'Q01-03':'Constituição Federal, arts. 1º e 3º',
+  'Q01-06':'LC Federal 80/1994, art. 3º',
+  'Q01-07':'Constituição Federal, art. 5º, XVI',
+  'Q01-08':'Constituição Federal, art. 37, XIX',
+  'Q01-09':'Constituição Federal, art. 5º, LXVIII',
+  'Q01-11':'Constituição Federal, art. 134 e LC Federal 80/1994, art. 1º',
+  'Q01-15':'Constituição Federal, art. 11',
+  'Q01-18':'LC Federal 80/1994, art. 4º',
+  'Q01-19':'Constituição Federal, art. 12, § 4º',
+  'Q01-21':'Constituição Federal, art. 14, §§ 1º e 2º',
+  'Q01-25':'Constituição Federal, art. 16'
+};
+function referenciaQuestaoHTML(q) {
+  let referencia=REFERENCIAS_TREINO[q.id];
+  if(!referencia&&q.status_legislativo!=='nao_se_aplica'&&q.status_legislativo!=='pendente_revisao'){
+    // A fundamentação guarda a citação antes da explicação, que só deve aparecer na correção.
+    const inicio=(q.fundamentacao_legal||'').split(/\s+[—–]\s+|\.\s+(?=[A-ZÀ-Ú])|;\s+(?=[a-zà-ú])/u)[0];
+    if(/\barts?\.\s*\d|^Súmula\s+\d|^STF, Tema\s+\d/u.test(inicio)){
+      referencia=inicio.replace(/^CF\b/,'Constituição Federal').replace(/^Doutrina e /,'').replace(/\.$/,'');
+    }else{
+      const norma=/^(?:Lei(?: Complementar)?|Decreto(?:-Lei)?|EC)\s+[\d.]+\/\d{4}/i.exec(inicio);
+      if(norma)referencia=norma[0]+' · artigo não cadastrado';
+    }
+  }
+  if(!referencia&&/^(?:Lei(?: Complementar)?|Decreto(?:-Lei)?|EC)\s+[\d.]+\/\d{4}$/i.test(q.t||''))referencia=q.t+' · artigo não cadastrado';
+  const tema=q.topic||((q.t&&q.t!=='Geral')?q.t:q.m);
+  if(!referencia&&!tema)return '';
+  return `<p class="referencia-questao mut"><b>${referencia?'Referência':'Assunto'}</b> · ${esc(referencia||tema)}</p>`;
+}
 function prioridadeQuestaoHTML(q,autoral=false) {
   const alta=autoral||q.m==='Língua Portuguesa'||q.m==='Legislação Institucional'
     ||Object.values(DPE_AM_IDS).some(ids=>ids.includes(q.id))
@@ -3857,7 +3888,7 @@ let erF='hoje';
 function errBody(){const all=errAll().filter(e=>QB[e.q]),td=today(),list=(erF==='hoje'?all.filter(e=>e.day===td):all).slice().reverse();
   return`<div class="row" style="margin-bottom:12px"><button class="btn ${erF==='hoje'?'':'ghost'}" data-erf="hoje">Erros de hoje</button><button class="btn ${erF==='todos'?'':'ghost'}" data-erf="todos">Todos (${all.length})</button><button class="btn ghost" data-act="copyerr">📋 Copiar erros</button><button class="btn gold" data-go="rev-erros">Revisar erros</button></div>
   ${list.length?list.map(e=>{const q=QB[e.q],t=getSet(e.r);return`<div class="card er-item"><div class="mut">${esc(q.m)} · ${esc(q.t||'')} · ${t?esc(t.title):''} · ${br(e.day)}${e.res?' · <span class="tag ok">revisado ✓</span>':''}</div>
-  ${prioridadeQuestaoHTML(q)}<p>${esc(q.e).replace(/\n/g,'<br>')}</p><p><b style="color:var(--bad)">Você marcou ${L[e.k]})</b> ${esc(q.o[e.k])}</p>${e.why?`<p><span class="tag bad">Motivo: ${esc(e.why)}</span></p>`:''}<p class="mut">Onde errou: ${esc((q.x||[])[e.k]||'Comentário ainda não preparado.')}</p>
+  ${prioridadeQuestaoHTML(q)}${referenciaQuestaoHTML(q)}<p>${esc(q.e).replace(/\n/g,'<br>')}</p><p><b style="color:var(--bad)">Você marcou ${L[e.k]})</b> ${esc(q.o[e.k])}</p>${e.why?`<p><span class="tag bad">Motivo: ${esc(e.why)}</span></p>`:''}<p class="mut">Onde errou: ${esc((q.x||[])[e.k]||'Comentário ainda não preparado.')}</p>
   <p><b style="color:var(--ok)">Certa ${L[q.a]})</b> ${esc(q.o[q.a])}</p><p>${esc((q.x||[])[q.a]||'')}</p>${q.s?`<details class="simp"><summary><b>💡 Me explique simples</b></summary>${safeHTML(q.s)}</details>`:''}</div>`}).join(''):'<p class="mut">Nenhum erro aqui. 👏</p>'}`}
 function copyErr(){const all=errAll().filter(e=>QB[e.q]),td=today(),list=erF==='hoje'?all.filter(e=>e.day===td):all;
   if(!list.length)return toast('Nenhum erro para copiar');
@@ -4108,6 +4139,7 @@ function questao(m){
   ${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
   ${(q.img||[]).map((src,i)=>/^data:image\//.test(src)?`<img class="qimg" src="${esc(src)}" alt="Imagem ${i+1} da questão">`:'').join('')}
   ${prioridadeQuestaoHTML(q)}
+  ${referenciaQuestaoHTML(q)}
   <div class="stemwrap" id="sw"><div class="stem ${rl?'rl':''}">${stemHTML(q)}</div><canvas id="ink"></canvas></div>
   ${rl?`<div class="row" style="margin:-4px 0 12px"><button class="sm" data-act="ink" id="inkb">✏️ Escrever no enunciado</button><button class="sm" data-act="inkclr">Apagar escrita</button></div>`:''}
   ${q.it?`<div class="lgd"><span><i style="color:var(--okb)">V</i>Verdadeiro</span><span><i style="color:#e53935">F</i>Falso</span><span>${ic('zz')}Marcar (zigue-zague = F)</span></div>`:''}
