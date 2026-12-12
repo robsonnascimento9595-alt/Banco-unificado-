@@ -3699,30 +3699,1428 @@
         "cobranca": "No art. 31, diferenciar o adicional de desempenho da gratificação por comarca de difícil provimento. Atenção à natureza indenizatória, à incorporação e aos valores por nível."
       },
       "fonte": "https://sapl.al.am.leg.br/norma/8531",
-      "nota": "Dispositivos do art. 31 conferidos. Falta consolidar os demais artigos e anexos após as alterações.",
+      "nota": "Texto consolidado artigo por artigo: base = texto original publicado (Lei nº 4.077, de 11/09/2014, PDF do SAPL) + as 8 leis que a alteraram registradas no SAPL, aplicadas em ordem cronológica e copiadas literalmente: LC 180/2017 (só o art. 8º, que trata desta lei), Leis 4.597/2018, 4.831/2019, 5.499/2021, 5.715/2021, 7.053/2024, 7.233/2024 e 8.345/2026. Cada dispositivo alterado traz a lei que deu a redação. A Lei 4.831/2019 criou um segundo § 10 no art. 31 (o número já fora usado pela LC 180/2017): os dois aparecem, com nota. Os anexos (tabelas de cargos, funções e vencimentos) estão resumidos no item \"Anexos\", com a lei da última redação. A ALEAM não publica texto compilado desta lei: confira sempre a fonte em caso de dúvida.",
       "prova": [
         {
-          "id": "art-31",
-          "rotulo": "Art. 31 · XII, § 2.º e § 12",
+          "id": "art-1",
+          "rotulo": "Art. 1º",
           "texto": [
-            "XII - Gratificação de natureza indenizatória pelo efetivo exercício em comarca de difícil provimento, conforme definição do Conselho Superior, concedida como incentivo à atuação no interior do Estado e escalonada sobre os vencimentos do servidor nos seguintes níveis:",
-            "a) R$ 800,00 (oitocentos reais) para nível médio; e",
-            "b) R$ 1.000,00 (mil reais) para nível superior.",
-            "§ 2.º O adicional de desempenho (ADE) previsto no inciso I deste artigo constitui vantagem de caráter indenizatório devida em razão dos resultados da avaliação periódica de desempenho e do alcance das metas setoriais aprovadas pelo Conselho Superior da Defensoria Pública, que expedirá a respectiva regulamentação, inclusive para fins do § 6º do art. 72 da Lei Complementar nº 01, de 30 de março de 1990, observando três níveis de desempenho, cada um correspondendo a 5% (cinco por cento) dos vencimentos.",
-            "§12. As importâncias pagas na forma do §2º, ainda que habituais, não integram a remuneração do titular, não se incorporam aos vencimentos e não constituem base de incidência de qualquer encargo trabalhista e previdenciário."
+            "Art. 1º É instituído o Quadro de Servidores Auxiliares da Defensoria Pública do Estado do Amazonas e o respectivo Plano de Cargos, Carreiras e Remunerações, com quantitativo, denominações, atribuições e vencimentos, na conformidade dos Anexos I, II e X desta Lei, organizados com fundamento nas seguintes diretrizes:",
+            "I - mobilidade funcional na respectiva carreira, mediante progressão vertical e horizontal;",
+            "II - organização e escalonamento dos cargos, tendo em vista:",
+            "a) a retribuição, por meio de escalas de vencimentos, composta de classes e padrões;",
+            "b) a multifuncionalidade, a multidisciplinaridade e a complexidade das atribuições;",
+            "c) os graus diferenciados de responsabilidade e de experiência profissional e demais requisitos exigidos para o desempenho das respectivas atribuições;",
+            "d) vencimentos compatíveis com a função;",
+            "III - motivação dos servidores, mediante o reconhecimento dos resultados obtidos no desempenho das suas atribuições, após aferição da eficiência e qualidade dos serviços prestados;",
+            "IV - desenvolvimento profissional dos servidores, mediante qualificação, para o exercício de suas atribuições;",
+            "V - compromisso dos servidores com a filosofia e os objetivos da Instituição;",
+            "VI - revisão geral e anual da remuneração em maio, obedecidos os parâmetros da Lei de Diretrizes Orçamentárias e a disponibilidade financeira."
           ],
-          "status": "trecho confirmado",
-          "fonte": "https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18121"
+          "status": "vigente"
+        },
+        {
+          "id": "art-2",
+          "rotulo": "Art. 2º",
+          "texto": [
+            "Art. 2º Os servidores de que trata esta Lei submetem-se ao regime estatuário, obedecidos os ditames desta Lei.",
+            "CAPÍTULO II",
+            "DA ESTRUTURA DO PLANO DE CARGOS, CARREIRAS E REMUNERAÇÕES",
+            "SEÇÃO I",
+            "DAS DEFINIÇÕES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-3",
+          "rotulo": "Art. 3º",
+          "texto": [
+            "Art. 3º Para os fins desta Lei, considera-se:",
+            "I - servidor: a pessoa legalmente investida em cargo público;",
+            "II - cargo: o conjunto de funções e responsabilidades, com denominação própria, criado por lei, com número certo, pagamento por pessoa jurídica de direito público e atribuições definidas;",
+            "III - função: o conjunto de atribuições conferidas a um cargo;",
+            "IV - classe: o escalonamento hierárquico de desenvolvimento profissional de um cargo, com idênticas atribuições, responsabilidades e vencimentos, representados pelas letras de “A”, “B” e “C”;",
+            "V - padrão: o indicativo da posição do cargo nas escalas de vencimentos;",
+            "VI - progressão horizontal: a evolução do servidor para o Padrão seguinte mantido a Classe, mediante classificação no processo de Avaliação Periódica de Desempenho ou por aprovação em estágio probatório;",
+            "VII - progressão vertical: a evolução do servidor para a classe subsequente, mediante adequada titulação e classificação no processo de Avaliação Periódica de Desempenho;",
+            "VIII - vencimento: a retribuição pecuniária pelo exercício de cargo público, fixado em Lei;",
+            "IX - avaliação Periódica de Desempenho: o instrumento destinado a verificação do desenvolvimento funcional do servidor, compreendendo ações voltadas para o estabelecimento de padrões de atuação funcional compatíveis com os objetivos da Defensoria Pública do Estado do Amazonas;",
+            "X - seleção interna: o ato de aplicar critérios preestabelecidos entre os servidores inscritos no processo de promoção;",
+            "XI - processo de promoção: procedimento adotado para organizar todos os atos necessários à progressão;",
+            "XII - multidisciplinaridade: o aglutinamento de disciplinas de atuação de naturezas distintas em um mesmo cargo, diversificando as funções e as respectivas atribuições, respeitada a formação escolar do seu ocupante, a legislação profissional e os regulamentos do serviço;",
+            "XIII - multifuncionalidade: o aglutinamento de diferentes áreas de atuação em um mesmo cargo, diversificando-se as funções e as respectivas atribuições, respeitada a formação escolar do seu ocupante, a legislação profissional e os regulamentos do serviço;",
+            "XIV - tabela de vencimentos: a correspondência entre os valores financeiros e respectivas classes e padrões.",
+            "XV - função gratificada: aquela exercida em caráter transitório para a qual é estabelecida uma gratificação/remuneração de função de confiança;",
+            "XVI - provimento: o preenchimento de cargo público, na forma prevista em Lei;",
+            "XVII - enquadramento: o ato que oficializa a mudança funcional na carreira do servidor;",
+            "XVIII - enquadramento inicial: a modificação funcional do servidor em decorrência de sua classificação no Plano de Cargos, a partir da correspondência estabelecida na Tabela de Transposição de Cargos, conferindo-lhe direito ao vencimento correspondente.",
+            "SEÇÃO II",
+            "DO QUADRO DE CARGOS DE SERVIDORES AUXILIARES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-4",
+          "rotulo": "Art. 4º",
+          "texto": [
+            "Art. 4º O quadro dos cargos dos servidores auxiliares da Defensoria Pública do Estado do Amazonas é organizado:",
+            "I - segundo a multidisciplinaridade e a multifuncionalidade;",
+            "II - em três classes identificadas pelas letras “A”, “B” e “C”, e seis padrões em cada classe, identificados por algarismos arábicos de 1 a 6.",
+            "Parágrafo único. As atribuições de cada um dos cargos referidos no artigo 1.º são as estabelecidas no Anexo II desta Lei.",
+            "CAPÍTULO III",
+            "DA JORNADA DE TRABALHO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-5",
+          "rotulo": "Art. 5º",
+          "texto": [
+            "Art. 5º A jornada de trabalho dos servidores dos serviços auxiliares, ocupantes de cargo efetivo, da Defensoria Pública do Estado do Amazonas, será de 06 (seis) horas diárias ou de 08 (oito) horas, a critério do Defensor Público-Geral.",
+            "§ 1º A jornada de trabalho dos servidores ocupantes do cargo de analista em saúde será de 04 (quatro) horas diárias.",
+            "§ 2º Ato do Defensor Público-Geral fixará o horário de expediente da Defensoria Pública do Estado do Amazonas e dos seus órgãos, notadamente daqueles cujas atividades necessitem ser executadas em horários diferenciados e em regime de plantão, sendo este entendido como aquele executado fora do horário fixado como de expediente.",
+            "§ 3º O registro de entrada e de saída será efetivado, somente por meio de ponto eletrônico, exceto nos locais desprovidos de registro eletrônico, ou excepcionalmente, por razões de não funcionamento daqueles, motivos pelos quais a administração adotará meios específicos de controle da frequência.",
+            "§ 4º Será configurado como “atraso” o registro de entrada após a tolerância máxima de 15 (quinze) minutos do horário fixado como de início para o expediente estabelecido em ato do Defensor Público-Geral, e contando-se como tal o tempo decorrido entre o início do expediente e o registro da entrada.",
+            "§ 5º As “saídas antecipadas” serão igualmente registradas, para os fins desta Lei.",
+            "§ 6º Serão justificáveis os “atrasos” e “saídas antecipadas” nos casos previstos em lei, desde que devidamente comprovados, e protocolizados até o dia seguinte ao evento.",
+            "§ 7º Os “atrasos” e as “saídas antecipadas”, não justificadas, ou cujas justificativas não sejam aceitas pela Administração, serão registrados cumulativamente no mês e, a cada hora de “atraso” ou de “antecipação de saída” durante o mês, será descontado 1/3 (um terço) da remuneração correspondente ao dia de trabalho.",
+            "§ 8º As saídas durante o horário de expediente, por necessidade pessoal do servidor, e sua forma de compensação, inclusive por intermédio de banco de horas, serão regulamentadas por ato do Defensor Público-Geral a ser editado em até 60 (sessenta) dias da presente Lei."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-6",
+          "rotulo": "Art. 6º",
+          "texto": [
+            "Art. 6º A jornada de trabalho para os cargos de provimento em comissão e para as funções gratificadas é de quarenta horas semanais."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-7",
+          "rotulo": "Art. 7º",
+          "texto": [
+            "Art. 7º O servidor da Defensoria Pública do Estado do Amazonas fará hora extra somente em caso de necessidade do serviço e com prévia e expressa autorização escrita do Defensor Público-Geral.",
+            "CAPÍTULO IV",
+            "DO PROVIMENTO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-8",
+          "rotulo": "Art. 8º",
+          "texto": [
+            "Art. 8º O provimento inicial dos cargos de que trata esta Lei dar-se-á na classe e padrão inicial da Tabela de Vencimentos constante do Anexo X, mediante aprovação prévia em concurso público de provas ou de provas e títulos.",
+            "§ 1º A nomeação dos aprovados respeitará a ordem de classificação por área de graduação ou habilitação, e ocorrerá por ato do Defensor Público-Geral.",
+            "§ 2º A lotação dos cargos de que se refere esta Lei será por Ato do Defensor Público-Geral, observando o que fora disciplinado no edital do concurso."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-9",
+          "rotulo": "Art. 9º",
+          "texto": [
+            "Art. 9º O concurso público será aberto após a conclusão do primeiro processo de promoção, para os casos onde existirem vagas."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-10",
+          "rotulo": "Art. 10",
+          "texto": [
+            "Art. 10. Os cargos constantes do Anexo VI não poderão ser providos por concurso público, sendo extintos após sua vacância.",
+            "CAPÍTULO V",
+            "DO ESTÁGIO PROBATÓRIO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-11",
+          "rotulo": "Art. 11",
+          "texto": [
+            "Art. 11. O servidor concursado, ao entrar em exercício, fica sujeito a estágio probatório por trinta e seis meses, para avaliação de sua aptidão e capacidade no desempenho do cargo.",
+            "§ 1º Serão observados os seguintes itens:",
+            "I - assiduidade;",
+            "II - pontualidade;",
+            "III - disciplina;",
+            "IV - capacidade de iniciativa;",
+            "V - produtividade;",
+            "VI - responsabilidade;",
+            "VII - idoneidade moral;",
+            "VIII - urbanidade.",
+            "§ 2º A avaliação é realizada pelo chefe imediato em conjunto com a Corregedoria, através de instrumento próprio, a ser regulamentado pelo Conselho Superior.",
+            "§ 3º Fica assegurado ao servidor em estágio probatório vencimento integral e demais direitos dos servidores efetivos que, com este instituto, não conflitarem.",
+            "§ 4º O estágio probatório tem regulamentação própria, materializada através de Ato do Conselho Superior da Defensoria Pública do Estado do Amazonas.",
+            "CAPÍTULO VI",
+            "DO ENQUADRAMENTO INICIAL",
+            "SEÇÃO I",
+            "DO ENQUADRAMENTO INICIAL DOS CARGOS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-12",
+          "rotulo": "Art. 12",
+          "texto": [
+            "Art. 12. O Quadro de Cargos Efetivos Permanentes dos servidores administrativos da Defensoria Pública do Amazonas consta do Anexo I."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-13",
+          "rotulo": "Art. 13",
+          "texto": [
+            "Art. 13. Os cargos efetivos dos atuais Quadros Permanente, Suplementar e Adicional da Defensoria Pública do Amazonas ficam transformados, conforme Anexo III, passando a compor o novo Quadro Permanente da Defensoria Pública.",
+            "SEÇÃO II",
+            "DO ENQUADRAMENTO INICIAL DOS SERVIDORES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-14",
+          "rotulo": "Art. 14",
+          "texto": [
+            "Art. 14. Para fins de implantação do Plano de Carreiras e Vencimentos, os servidores serão enquadrados, automaticamente, nos cargos transformados, correspondentes aos cargos dos quais são titulares.",
+            "§ 1º O servidor efetivo não-estável será enquadrado na classe primeira do cargo, padrão “1”, e o estável no padrão e classe do novo cargo, na forma do Anexo IV desta Lei, considerado, para tanto, o tempo de serviço público.",
+            "§ 2º O enquadramento inicial dos servidores atende às seguintes condições:",
+            "I - ser efetivo no serviço público estadual;",
+            "II - estar em efetivo exercício nos órgãos da Defensoria Pública do Estado do Amazonas;",
+            "III - exercer, efetivamente, as atribuições do cargo transformado;",
+            "IV - atender os requisitos profissionais básicos estipulados para o cargo.",
+            "§ 3º O prazo para o enquadramento dos servidores é de sessenta (60) dias, a contar da data da publicação desta Lei, por ato do Defensor Público-Geral.",
+            "SEÇÃO III",
+            "DA PRIMEIRA PROMOÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-15",
+          "rotulo": "Art. 15",
+          "texto": [
+            "Art. 15. O primeiro processo de promoção será aberto após o enquadramento, com aplicação de todos os critérios básicos e específicos das duas modalidades de promoção, e dos fatores de avaliação, exceto o de desempenho.",
+            "Parágrafo único. O prazo para a abertura do primeiro processo de promoção é de vinte (20) dias, a contar da data de publicação do enquadramento inicial dos servidores e conclusão dos processos de recurso de revisão do enquadramento."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-16",
+          "rotulo": "Art. 16",
+          "texto": [
+            "Art. 16. O concurso público será aberto após a conclusão do primeiro processo de promoção e processos de recurso de revisão do mesmo, para os cargos com vagas, dentro dos limites orçamentários e financeiros disponíveis.",
+            "CAPÍTULO VII",
+            "DO RECURSO DE REVISÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-17",
+          "rotulo": "Art. 17",
+          "texto": [
+            "Art. 17. O servidor que não concordar com o resultado de seu enquadramento ou de sua promoção, nas duas modalidades, pode requerer revisão de sua situação ao Conselho Superior da Defensoria Pública do Estado do Amazonas.",
+            "§ 1º O prazo para apresentar o recurso é de quinze (15) dias, a contar da data de publicação do enquadramento do servidor, com justificativa e provas das alegações.",
+            "§ 2º O recurso tem efeito suspensivo, até a data da decisão administrativa do recurso.",
+            "CAPÍTULO VIII",
+            "DA EVOLUÇÃO FUNCIONAL"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-18",
+          "rotulo": "Art. 18",
+          "texto": [
+            "Art. 18. A evolução funcional do quadro dos servidores auxiliares da Defensoria Pública do Estado do Amazonas:",
+            "I - opera-se por progressão horizontal e progressão vertical;",
+            "II - vincula-se ao Sistema de Avaliação Periódica de Desempenho;",
+            "III - ocorre nos limites da dotação orçamentário-financeira anual."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-19",
+          "rotulo": "Art. 19",
+          "texto": [
+            "Art. 19. É vedada a evolução funcional quando o servidor que:",
+            "I - durante o período avaliado tiver:",
+            "a) mais de cinco faltas injustificadas;",
+            "b) sofrido pena administrativa de suspensão ou sido destituído de cargo de provimento em comissão ou de função gratificada, por meio de processo administrativo disciplinar;",
+            "II - estiver:",
+            "a) em estágio probatório;",
+            "b) cumprindo pena decorrente de processo disciplinar ou criminal.",
+            "Parágrafo único. Na hipótese da alínea “b” do inciso II deste artigo, a evolução funcional concedida é revogada, em caso de condenação do servidor em processo criminal iniciado em data anterior à concessão, com sentença transitada em julgado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-20",
+          "rotulo": "Art. 20",
+          "texto": [
+            "Art. 20. Nos interstícios necessários para a evolução funcional, desconta-se o tempo:",
+            "I - da licença:",
+            "a) para serviço militar;",
+            "b) para atividade política;",
+            "c) para tratar de interesses particulares;",
+            "d) para desempenho de mandato classista;",
+            "II - do afastamento:",
+            "a) para exercício em outro órgão ou unidade do Estado, dos demais Estados, da União, do Distrito Federal ou dos Municípios;",
+            "b) para o exercício de mandato eletivo;",
+            "c) para estudo, por prazo superior a seis meses, ininterrupto ou não."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-21",
+          "rotulo": "Art. 21",
+          "texto": [
+            "Art. 21. As progressões horizontais e verticais produzem efeitos financeiros para o servidor a partir do primeiro dia útil do mês subsequente ao da concessão.",
+            "SEÇÃO I",
+            "DA PROGRESSÃO HORIZONTAL"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-22",
+          "rotulo": "Art. 22",
+          "texto": [
+            "Art. 22. A progressão horizontal dar-se-á quando o servidor estável for movimentado de um padrão para outro imediatamente superior, dentro de uma mesma classe, obedecidos, cumulativamente, os seguintes critérios:",
+            "I - 24 meses de efetivo exercício no padrão em que se encontra, salvo para a primeira progressão que ocorre na forma do parágrafo único deste artigo;",
+            "II - obtenha conceito igual ou superior a 60% dos pontos possíveis:",
+            "a) em todos os procedimentos da Avaliação Periódica de Desempenho;",
+            "b) na avaliação dos cursos de aperfeiçoamento, ação ou programa de capacitação de que tenha participado;",
+            "III - efetivo exercício nas unidades da Defensoria Pública;",
+            "IV - não tenha o servidor:",
+            "a) mais de cinco faltas injustificadas, por exercício, referentes ao período avaliado;",
+            "b) em sua ficha funcional, na data do deferimento da progressão horizontal, anotação sobre punição por crime contra a Administração Pública ou ilícito administrativo, previsto em lei.",
+            "Parágrafo único. Após a aprovação no estágio probatório, ocorre automaticamente a progressão horizontal do servidor, para o padrão imediatamente seguinte ao inicial do cargo e da classe em que se encontra."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-23",
+          "rotulo": "Art. 23",
+          "texto": [
+            "Art. 23. A promoção é autorizada pelo Defensor Público-Geral e o enquadramento do servidor na nova situação funcional são oficializados por ato administrativo publicado no Diário Oficial do Estado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-24",
+          "rotulo": "Art. 24",
+          "texto": [
+            "Art. 24. O enquadramento é realizado de acordo com o resultado obtido pelo servidor no processo de promoção.",
+            "SEÇÃO II",
+            "DA PROGRESSÃO VERTICAL"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-25",
+          "rotulo": "Art. 25",
+          "texto": [
+            "Art. 25. A progressão vertical dar-se-á quando o servidor estável for movimentado de uma Classe para outra imediatamente superior, obedecidos, cumulativamente, os seguintes critérios:",
+            "I - 36 (trinta e seis) meses de efetivo exercício no último padrão da classe que se encontra;",
+            "II - participação em cursos de aperfeiçoamento, ação ou programa de capacitação, durante o interstício de que trata o inciso anterior:",
+            "a) 80 horas para os cargos de nível superior, podendo ser fracionado em 02 cursos de no mínimo 40 horas cada;",
+            "b) 60 horas para os cargos de nível médio, podendo ser fracionado em até 03 cursos de no mínimo 20 horas;",
+            "c) 40 horas para os cargos de nível fundamental, podendo ser fracionado em até 02 cursos de no mínimo 20 horas;",
+            "III - conceito igual ou superior a 60% dos pontos possíveis em todos os procedimentos da Avaliação Periódica de Desempenho;",
+            "IV - efetivo exercício nas unidades da Defensoria Pública;",
+            "V - não ter o servidor:",
+            "a) mais de cinco faltas injustificadas, por exercício, referentes ao período avaliado;",
+            "b) em sua ficha funcional, na data do deferimento da progressão vertical, anotação sobre punição por crime contra a Administração Pública ou ilícito administrativo, previsto em lei.",
+            "CAPÍTULO IX",
+            "DA AVALIAÇÃO PERIÓDICA DE DESEMPENHO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-26",
+          "rotulo": "Art. 26",
+          "texto": [
+            "Art. 26. A Avaliação Periódica de Desempenho - APD é instrumento para aprimorar os métodos de gestão, valorizar a atuação do servidor comprometido com o resultado de seu trabalho e instruir os processos de evolução funcional, e consiste na atribuição de pontos, nas hipóteses previamente estabelecidas em regulamento, tendo por finalidade:",
+            "I - a aferição dos resultados alcançados pela atuação do servidor;",
+            "II - avaliar o desempenho no exercício das atribuições do servidor, identificando suas habilidades e inaptidões, de modo a:",
+            "a) disponibilizar treinamento e melhoria nas condições de trabalho;",
+            "b) habilitar o servidor à mobilidade funcional, segundo critérios qualitativos e comportamentais, no exercício das suas atribuições;",
+            "III - manter registro e disponibilizar informações sobre as condições dos equipamentos e insumos à disposição do servidor, no exercício de suas atribuições, viabilizando ações, políticas e estratégias de melhoria na qualidade dos serviços;",
+            "IV - acompanhar o servidor, com vistas a promover medidas voltadas à correção das dificuldades apresentadas, no desempenho de suas atribuições;",
+            "V - apoiar estudos na área de formação de pessoal, e capacitação profissional, com vistas ao aperfeiçoamento funcional;",
+            "VI - a integração entre as chefias e avaliados, com vistas à melhoria do ambiente de trabalho.",
+            "§ 1º O processo de avaliação de desempenho de que trata esta Lei será regulamentado por ato do Conselho Superior da Defensoria Pública do Estado do Amazonas, a quem cabe definir a sua periodicidade.",
+            "§ 2º São avaliados todos os servidores efetivos, inclusive os que se encontram no exercício de cargo de provimento em comissão ou função gratificada, sendo-lhes assegurado, o direito a informação sobre o resultado do seu desempenho.",
+            "§ 3º Caberá ao Setor competente de Gestão de Pessoas a Avaliação Periódica de Desempenho.",
+            "CAPÍTULO X",
+            "DOS DIREITOS E VANTAGENS",
+            "SEÇÃO I",
+            "DA REMUNERAÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-27",
+          "rotulo": "Art. 27",
+          "texto": [
+            "Art. 27. A remuneração dos cargos criados por esta Lei é constituída pelo vencimento básico correspondente à respectiva classe e padrão, podendo ser acrescida das eventuais gratificações pecuniárias estabelecidas em lei."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-28",
+          "rotulo": "Art. 28",
+          "texto": [
+            "Art. 28. Os membros da Defensoria Pública e servidores ocupantes dos cargos da carreira ora criada, quando investidos em função de confiança ou cargos de provimento em comissão, perceberão a remuneração do cargo efetivo acrescida do valor da função ou da representação do cargo para o qual forem designados, que equivalerá ao valor integral dos vencimentos do cargo de provimento em comissão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-29",
+          "rotulo": "Art. 29",
+          "texto": [
+            "Art. 29. As tabelas de vencimentos básicos são as previstas no Anexo X desta Lei."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-30",
+          "rotulo": "Art. 30",
+          "texto": [
+            "Art. 30. A importância relativa às vantagens identificadas no Anexo VII da presente Lei passa a constituir vantagem nominalmente identificada, sujeita exclusivamente à atualização decorrente da revisão geral da remuneração dos servidores da Defensoria Pública do Amazonas, não se estendendo aos demais servidores que até a entrada em vigor da presente Lei não a tenham adquirido.",
+            "SEÇÃO II",
+            "DAS VANTAGENS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-31",
+          "rotulo": "Art. 31",
+          "texto": [
+            "Art. 31. Os servidores do quadro auxiliar da Defensoria Pública do Estado do Amazonas terão as seguintes vantagens pecuniárias:",
+            "I - adicional de desempenho; (Redação dada pela LC nº 180/2017)",
+            "II - prêmio por produtividade (abono); (Redação dada pela LC nº 180/2017)",
+            "III - estímulo ao aperfeiçoamento profissional;",
+            "IV - diárias, quando se deslocar, em objeto de serviço e temporariamente, da comarca em que tiver exercício, obedecida a legislação pertinente;",
+            "V - auxílio alimentação;",
+            "VI - ajuda de custo;",
+            "VII - auxílio moradia;",
+            "VIII - auxílio saúde;",
+            "IX - indenização de férias não gozadas;",
+            "X - licença especial convertida em pecúnia.",
+            "XI - adicional pela participação em órgão de deliberação coletiva, comissão, força-tarefa, grupo de trabalho ou desempenho de atividade técnica especial, de caráter transitório; (Incluído pela Lei nº 4.831/2019)",
+            "XII - gratificação de natureza indenizatória pelo efetivo exercício em comarca de difícil provimento, conforme definição do Conselho Superior, concedida como incentivo à atuação no interior do Estado e escalonada sobre os vencimentos do servidor nos seguintes níveis: (Incluído pela Lei nº 8.345/2026)",
+            "a) R$ 800,00 (oitocentos reais) para nível médio; e (Incluído pela Lei nº 8.345/2026)",
+            "b) R$ 1.000,00 (mil reais) para nível superior. (Incluído pela Lei nº 8.345/2026)",
+            "§ 1º O valor das diárias e do auxílio alimentação dos servidores da Defensoria Pública do Amazonas será fixado por Ato do Defensor Público-Geral.",
+            "§ 2º O adicional de desempenho (ADE) previsto no inciso I deste artigo constitui vantagem de caráter indenizatório devida em razão dos resultados da avaliação periódica de desempenho e do alcance das metas setoriais aprovadas pelo Conselho Superior da Defensoria Pública, que expedirá a respectiva regulamentação, inclusive para fins do § 6º do art. 72 da Lei Complementar nº 01, de 30 de março de 1990, observando três níveis de desempenho, cada um correspondendo a 5% (cinco por cento) dos vencimentos. (Redação dada pela Lei nº 8.345/2026)",
+            "§ 3º O prêmio por produtividade consiste no pagamento de um abono, em parcela única, ao final de cada ano civil, aos membros e servidores públicos em razão do cumprimento das metas institucionais, aferidos com base no conjunto das metas setoriais e nos indicadores de desempenho, conforme regulamentação expedida pelo Conselho Superior observando-se o seguinte: (Redação dada pela LC nº 180/2017)",
+            "I - o valor será arbitrado pelo Defensor Público-Geral, limitado ao valor da remuneração básica mensal do cargo; (Redação dada pela Lei nº 4.597/2018)",
+            "II - o valor será arbitrado levando-se em consideração a soma dos recursos provenientes das economias com despesas correntes e da ampliação da arrecadação de receitas, ao fim do exercício; (Incluído pela LC nº 180/2017)",
+            "III - o servidor fará jus ao prêmio proporcionalmente à quantidade de dias trabalhados, desde que tenha obtido conceito igual ou superior a 60% (sessenta por cento) dos pontos possíveis em todos os procedimentos da Avaliação Periódica de Desempenho; (Incluído pela LC nº 180/2017)",
+            "IV - O prêmio de produtividade não se incorpora à remuneração nem aos proventos de aposentadoria ou pensão do servidor e não servirá de base de cálculo para outro benefício ou vantagem nem para a contribuição à seguridade social; (Incluído pela LC nº 180/2017)",
+            "§ 4º o adicional de que trata o inciso III será concedido aos servidores efetivos da Defensoria Pública que tenham concluído graduação, especialização, mestrado ou doutorado, desde que o curso abranja conhecimentos do interesse da Instituição, não seja requisito inicial do cargo e seja compatível com a atividade exercida, integrando a remuneração para efeitos de proventos de aposentadoria, observando-se, ainda, o seguinte: (Redação dada pela LC nº 180/2017)",
+            "I - aos ocupantes de cargos cujo requisito inicial seja graduação em nível superior, será pago o adicional na proporção de dez, quinze e vinte por cento, conforme tenham concluído, respectivamente, especialização, mestrado ou doutorado; (Incluído pela LC nº 180/2017)",
+            "II - aos servidores que ocupam cargos cujo requisito inicial seja a conclusão do ensino médio, o adicional será pago no patamar de 10% (dez por cento), em caso de colação de grau em graduação de nível superior; (Incluído pela LC nº 180/2017)",
+            "III - aos ocupantes dos cargos cujo requisito inicial seja a conclusão do ensino fundamental, o adicional será pago no patamar de 5% (cinco por cento) e 10% (dez por cento), conforme tenham concluído, respectivamente, o ensino médio e a graduação em nível superior; (Incluído pela LC nº 180/2017)",
+            "§ 5º A ajuda de custo, para despesas de instalação, será paga em parcela única, correspondente a um mês de vencimento, ao servidor que, no interesse do serviço, for lotado em Município do Interior do Estado do Amazonas diverso daquele em que se encontra domiciliado.",
+            "§ 6º O auxílio moradia será concedido, mensalmente, no percentual equivalente a 15% (quinze por cento) do vencimento básico do cargo do servidor que, no interesse do serviço, desempenhar suas atribuições funcionais no interior do Estado do Amazonas, observados os seguintes requisitos:",
+            "I - ausência, no local, de imóvel funcional disponível ao uso pelo servidor;",
+            "II - ausência de domicílio, ou residência, pelo servidor, no Município em que se localizar a Unidade em que estiver lotado;",
+            "III - não percepção de auxílio moradia por outra pessoa com quem o servidor resida no Município da Unidade em que estiver lotado.",
+            "§ 7º As vantagens previstas nos incisos IV a X do presente artigo tem caráter indenizatório e estendem-se aos membros da Defensoria Pública, no que couber.",
+            "§ 8º As vantagens fixadas neste artigo serão objeto de resolução do Conselho Superior.",
+            "§ 9º Além das vantagens previstas neste artigo, outras poderão ser auferidas pelos servidores do quadro auxiliar da Defensoria Pública do Amazonas, de acordo com as normas pertinentes, inclusive as aplicáveis ao funcionalismo em geral.",
+            "§ 10. Os servidores públicos militares disposicionados à Defensoria Pública farão jus ao benefício do inciso V deste artigo, desde que não percebam a mesma vantagem, simultaneamente, junto ao seu órgão de origem. (Incluído pela LC nº 180/2017)",
+            "§ 10. O adicional de que trata o inciso XI será devido aos membros e servidores, com seus níveis e valores fixados na forma do Anexo XII. (Incluído pela Lei nº 4.831/2019; a Lei nº 4.831/2019 numerou este parágrafo como § 10, número que já havia sido dado pela LC nº 180/2017 ao parágrafo anterior — os dois §§ 10 coexistem no texto)",
+            "§ 11. Os adicionais previstos nos incisos I e II só serão devidos após a regulamentação pelo Conselho Superior. (Incluído pela LC nº 180/2017)",
+            "§ 12. As importâncias pagas na forma do § 2º, ainda que habituais, não integram a remuneração do titular, não se incorporam aos vencimentos e não constituem base de incidência de qualquer encargo trabalhista e previdenciário. (Incluído pela Lei nº 8.345/2026)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-31-a",
+          "rotulo": "Art. 31-A",
+          "texto": [
+            "Art. 31-A Fica instituída Gratificação de Dedicação Excepcional da Defensoria Pública do Estado do Amazonas, quando servidores nomeados ou designados para funções decorrentes de encargos especiais que não forem próprias das atribuições e tarefas típicas objeto da prestação ordinária e regular definida para o agente, sem direito à incorporação ou vinculação ao tempo de desempenho da função, não podendo ser utilizada como base de cálculo para outras vantagens ou para fins de cálculo de proventos de aposentadoria e pensão. (Incluído pela Lei nº 7.233/2024)",
+            "§ 1º Para concessão desta gratificação serão considerados objetivamente:",
+            "I - se for submetido a regime de plantão ou tempo integral e dedicação exclusiva;",
+            "II - se for submetido ao exercício de funções institucionais fora da sede ou unidade da Defensoria Pública, notadamente para assessorar o Defensor Público-Geral, o Subdefensor Público-Geral ou Corregedor-Geral, nas fiscalizações, nas mais variadas localidades do Estado ou o exercício de função em condições anormais de risco;",
+            "III - se for designado para o exercício de funções de chefia subordinado diretamente ao Defensor Público-Geral;",
+            "IV - se for designado para compor comissão disciplinar ou comissão sindicante; e",
+            "V - se for designado para o exercício de função de pregoeiro ou de membro de comissão licitante.",
+            "§ 2º O regime de dedicação excepcional obriga ao mínimo de 40 (quarenta) horas de trabalho semanais, sem prejuízo de ficar à disposição do órgão em que estiver sendo exercido, sempre que as necessidades do serviço o exigirem ou em razão de atividade de plantão.",
+            "§ 3º Ao servidor sujeito a regime de tempo integral e dedicação exclusiva, é proibido exercer cumulativamente outro cargo, função ou atividades particulares de caráter empregatício profissional ou público de qualquer natureza, exceto:",
+            "I - o exercício em órgão de deliberação coletiva ou órgão de atuação da própria Defensoria Pública do Estado do Amazonas;",
+            "II - as atividades que, sem caráter de emprego, se destinam à difusão de ideias e conhecimentos, excluídas as que prejudiquem a execução das obrigações inerentes ao regime de tempo integral e dedicação exclusiva;",
+            "III - a prestação eventual de assistência a outros órgãos do serviço público, visando à aplicação de conhecimentos técnicos ou científicos relacionadas à própria função ou cargo, quando solicitada através da repartição a que pertencer;",
+            "IV - a participação eventual em atividades de didáticas de seminários, conferências e outras semelhantes, bem como a ministração de ensino especializado, em cursos de estabelecimento oficial de nível superior, desde que, neste último caso, não acarrete prejuízo ao interesse público, mediante decisão fundamentada do Defensor Público-Geral.",
+            "§ 4º A gratificação será concedida em percentual incidente sobre os vencimentos do servidor, obedecendo-se o limite máximo de 30% (trinta por cento), quando o servidor se encontrar em situação definida em apenas um inciso do § 1º e de 50% (cinquenta por cento) até 100% (cem por cento) quando o servidor se encontrar enquadrado em situação identificada em dois ou mais incisos.",
+            "§ 5º A gratificação tratada no caput deste artigo possui caráter temporário, vinculado à submissão do servidor ao que dispõe o § 1º, no caso específico, justifique a concessão da gratificação, cessando o direito à percepção da mesma com a desoneração.",
+            "§ 6º A concessão da Gratificação de Dedicação Excepcional buscará equacionar a alocação de recursos humanos disponíveis, de modo a melhor atender à justificada necessidade de serviços legalmente especificados em benefício da Administração Superior, por ato do Defensor Público-Geral, que poderá aplicar o disposto no § 6º do art. 72 da Lei Complementar Estadual nº 01, de 30 de março de 1990."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-31-b",
+          "rotulo": "Art. 31-B",
+          "texto": [
+            "Art. 31-B Fica assegurada a estabilidade financeira do servidor que contar com doze meses completos, ininterruptos ou não, de exercício de cargo em comissão, função de confiança ou representação, mediante concessão de adicional equivalente a dez por cento do valor, passando a integrar os vencimentos para todos os efeitos legais, limitado ao valor da respectiva função, resultante do conjunto de conhecimentos e habilidades adquiridas mediante desempenho de atividades de direção e assessoramento superior. (Incluído pela Lei nº 7.233/2024)",
+            "§ 1º Quando mais de um cargo em comissão, função de confiança ou representação tenha sido exercido no período de 12 (doze) meses, o percentual será calculado proporcionalmente mês a mês, não considerados os períodos de exercício em razão de substituição do titular ou qualquer outra forma de exercício eventual ou transitório, cujo período seja inferior a 30 (trinta) dias.",
+            "§ 2º O servidor que atingir o limite da estabilidade financeira e vier a exercer cargo em comissão ou função de confiança de valor superior aos já adicionados poderá optar pela atualização, mediante substituição dos percentuais anteriormente conquistados ano a ano, pelos novos cálculos, na mesma proporção.",
+            "§ 3º Enquanto o servidor estiver no exercício de cargo em comissão, da função de confiança ou representação ou percebendo a gratificação de exercício, é vedado o recebimento concomitante do adicional previsto no caput, podendo fazer a opção entre uma ou outra, sem prejuízo de eventual gratificação de 40% (quarenta por cento) dos vencimentos do cargo comissionado.",
+            "§ 4º É vedado o cômputo retroativo do tempo de exercício de cargo em comissão, função de confiança ou representação para o servidor, inclusive para fins de aplicação do art. 72, inciso II e § 6º, da Lei Complementar Estadual nº 01, de 30 de março de 1990, sendo considerado apenas o exercício da função após a data da publicação desta Lei.",
+            "SEÇÃO III",
+            "DO TEMPO DE SERVIÇO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-32",
+          "rotulo": "Art. 32",
+          "texto": [
+            "Art. 32. Será considerado de efetivo exercício o afastamento em virtude de:",
+            "I - férias;",
+            "II - disponibilidade remunerada;",
+            "III - licença para tratamento de saúde;",
+            "IV - licença gestante;",
+            "V - licença especial.",
+            "Parágrafo único. O período de afastamento será computado como tempo de serviço, de acordo com os critérios estabelecidos em lei específica.",
+            "SEÇÃO IV",
+            "DAS FÉRIAS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-33",
+          "rotulo": "Art. 33",
+          "texto": [
+            "Art. 33. Os servidores auxiliares da Defensoria Pública do Estado, após o primeiro ano de exercício terão direito, anualmente a trinta (30) dias de férias, na forma regimental.",
+            "§ 1º As férias dos servidores somente poderão acumular-se, por imperiosa necessidade de serviço e, no máximo, até dois períodos.",
+            "§ 2º As férias não gozadas, por conveniência do serviço, poderão sê-lo, cumulativamente ou não, nos meses seguintes.",
+            "§ 3º As férias serão usufruídas de acordo com a escala organizada pela Diretoria Administrativa mediante prévia consulta aos interessados, observando-se o regulamento a ser editado pelo Conselho Superior da Defensoria Pública do Estado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-34",
+          "rotulo": "Art. 34",
+          "texto": [
+            "Art. 34. O servidor, nos dez dias anteriores ao início do gozo de férias regulamentares, deverá apresentar ao seu chefe imediato relatório das ações em curso e demais pendências de suas atividades próprias.",
+            "SEÇÃO V",
+            "DAS LICENÇAS E DO AFASTAMENTO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-35",
+          "rotulo": "Art. 35",
+          "texto": [
+            "Art. 35. Aos servidores da Defensoria Pública conceder-se-á licença:",
+            "I - para tratamento de saúde;",
+            "II - por motivo de doença em pessoa da família;",
+            "III - para repouso à gestante;",
+            "IV - por motivo de afastamento do cônjuge;",
+            "V - licença especial;",
+            "VI - para trato de interesses particulares;",
+            "VII - em outros casos previstos na legislação pertinente.",
+            "§ 1º As licenças de que trata este artigo serão concedidas nos termos da legislação aplicável ao funcionalismo civil do Estado.",
+            "§ 2º A licença para tratamento de saúde superior a 03 (três) dias dependerá de inspeção médica."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-36",
+          "rotulo": "Art. 36",
+          "texto": [
+            "Art. 36. O afastamento do servidor para estudo ou missão, no interesse da Defensoria Pública, será autorizado pelo Defensor Público-Geral, desde que completado o estágio probatório e pelo prazo máximo de dois anos, podendo ser interrompido, a juízo da mesma autoridade, quando o interesse público assim o exigir."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-37",
+          "rotulo": "Art. 37",
+          "texto": [
+            "Art. 37. Ao servidor que entrar em gozo de licença ou for autorizado a afastar-se na forma do artigo anterior, aplica-se o disposto no artigo 34 desta Lei.",
+            "Parágrafo único. O período de afastamento será computado como tempo de serviço, de acordo com os critérios estabelecidos em lei específica."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-38",
+          "rotulo": "Art. 38",
+          "texto": [
+            "Art. 38. O servidor licenciado não poderá exercer qualquer de suas funções, nem exercitar qualquer outra atividade pública ou particular, salvo nos casos previstos nos incisos IV e VI do artigo 35 desta Seção.",
+            "SEÇÃO VI",
+            "DA APOSENTADORIA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-39",
+          "rotulo": "Art. 39",
+          "texto": [
+            "Art. 39. Para efeito de aposentadoria, aplica-se aos servidores da Defensoria Pública o disposto nos artigos 111 e 109, XXI da Constituição do Estado e, subsidiariamente, o que estabelece o Estatuto dos Funcionários Civis do Estado.",
+            "Parágrafo único. O servidor aposentado não perderá seus direitos e prerrogativas, salvo os incompatíveis com sua condição de inativo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-40",
+          "rotulo": "Art. 40",
+          "texto": [
+            "Art. 40. A aposentadoria compulsória vigorará a partir do dia em que for atingida a idade limite."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-41",
+          "rotulo": "Art. 41",
+          "texto": [
+            "Art. 41. A aposentadoria por invalidez será concedida a pedido ou decretada de ofício e, dependerá, em qualquer caso, de verificação de moléstia que venha determinar, ou que haja determinado, o afastamento contínuo da função por mais de dois anos.",
+            "Parágrafo único. A inspeção de saúde, para fins deste artigo, poderá ser determinada pelo Defensor Público-Geral, de ofício, ou mediante proposta do Conselho Superior.",
+            "SEÇÃO VII",
+            "DA DISPONIBILIDADE"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-42",
+          "rotulo": "Art. 42",
+          "texto": [
+            "Art. 42. Ficará em disponibilidade o servidor estável da Defensoria Pública cujo cargo seja extinto ou declarada a sua desnecessidade, até seu adequado aproveitamento."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-43",
+          "rotulo": "Art. 43",
+          "texto": [
+            "Art. 43. O servidor posto em disponibilidade não poderá exercer funções ou atividades vedadas aos que se encontram em atividade, sob pena de cassação da disponibilidade, em processo com garantia de ampla defesa.",
+            "SEÇÃO VIII",
+            "DA REINTEGRAÇÃO, DA REVERSÃO E DO APROVEITAMENTO",
+            "SUBSEÇÃO I",
+            "DA REINTEGRAÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-44",
+          "rotulo": "Art. 44",
+          "texto": [
+            "Art. 44. O servidor da Defensoria Pública demitido poderá reingressar na carreira em decorrência de decisão administrativa ou sentença judiciária passada em julgado, retornando ao cargo que ocupava, restabelecidos os direitos e vantagens atingidos pelo ato demissório, com o ressarcimento dos prejuízos resultantes da demissão.",
+            "Parágrafo único. A reintegração observará as seguintes normas:",
+            "I - se o cargo estiver extinto ou provido, o reintegrado será posto em disponibilidade;",
+            "II - se, no exame médico, for considerado incapaz, será aposentado com os proventos a que teria direito se passasse à inatividade depois de reintegrado.",
+            "SUBSEÇÃO II",
+            "DA REVERSÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-45",
+          "rotulo": "Art. 45",
+          "texto": [
+            "Art. 45. Reversão é o ato pelo qual o servidor aposentado retorna à carreira, a pedido ou ex-officio em cargo da mesma classe anteriormente ocupado, em vaga a ser preenchida pelo critério de merecimento.",
+            "§ 1º A reversão dependerá de prova de capacidade mediante inspeção médica e obedecerá ao limite máximo de sessenta anos de idade.",
+            "§ 2º Dar-se-á a reversão ex-officio quando insubsistentes as razões que determinaram a aposentadoria por invalidez, não havendo, neste caso, limite de idade.",
+            "§ 3º será tornada sem efeito a reversão de ofício e cassada a aposentadoria do servidor que, cientificado expressamente, não comparecer à inspeção médica ou não entrar em exercício no prazo legal.",
+            "§ 4º Para fins de reversão, o tempo de afastamento em decorrência de aposentadoria será computado para efeito de nova aposentadoria.",
+            "SUBSEÇÃO III",
+            "DO APROVEITAMENTO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-46",
+          "rotulo": "Art. 46",
+          "texto": [
+            "Art. 46. O aproveitamento é o retorno à carreira do servidor posto em disponibilidade, o qual dar-se-á, obrigatoriamente, na 1ª vaga da classe a que o mesmo pertencer.",
+            "§ 1º O aproveitamento terá preferência sobre as demais formas de provimento.",
+            "§ 2º No caso de mais de um concorrente à mesma vaga, dar-se-á o aproveitamento daquele que estiver há mais tempo em disponibilidade, e havendo empate, o de maior tempo na Defensoria Pública.",
+            "§ 3º O aproveitamento dependerá de prévia inspeção médica, caso em que, provada a incapacidade definitiva do servidor, este será aposentado.",
+            "§ 4º Tornar-se-á sem efeito o aproveitamento e cassada a disponibilidade, se o servidor não tomar posse no prazo legal ou não comparecer à inspeção médica.",
+            "CAPÍTULO XI",
+            "DA VACÂNCIA DOS CARGOS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-47",
+          "rotulo": "Art. 47",
+          "texto": [
+            "Art. 47. A vacância dos cargos do quadro auxiliar de servidores da Defensoria Pública dar-se-á em decorrência de:",
+            "I - exoneração;",
+            "II - demissão;",
+            "III - aposentadoria;",
+            "IV - disponibilidade;",
+            "V - falecimento.",
+            "Parágrafo único. Dar-se-á a vacância na data do fato ou da publicação do ato que lhe der causa.",
+            "CAPÍTULO XII",
+            "DOS DEVERES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-48",
+          "rotulo": "Art. 48",
+          "texto": [
+            "Art. 48. Além do exercício das atribuições do cargo, são deveres do servidor público:",
+            "I - lealdade e respeito às instituições constitucionais e administrativas;",
+            "II - assiduidade e pontualidade;",
+            "III - cumprimento de ordens superiores, representando quando manifestamente ilegais;",
+            "IV - desempenho, com zelo e presteza, dos trabalhos de sua incumbência;",
+            "V - sigilo sobre os assuntos da repartição;",
+            "VI - zelo pela economia do material e pela conservação do patrimônio sob sua guarda ou para sua utilização;",
+            "VII - urbanidade com companheiros de serviços e o Público-Geral;",
+            "VIII - cooperação e espírito de solidariedade com os companheiros de trabalho;",
+            "IX - conhecimento das leis, regulamentos, regimentos, instruções e ordens de serviços referentes às suas funções; e",
+            "X - procedimento compatível com a dignidade da função pública.",
+            "CAPÍTULO XIII",
+            "DAS VEDAÇÕES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-49",
+          "rotulo": "Art. 49",
+          "texto": [
+            "Art. 49. É vedado ao servidor público:",
+            "I - referir-se de modo depreciativo ou desrespeitoso em informação, parecer ou despacho, às autoridades e a atos da Defensoria Pública, podendo, porém, em trabalho assinado, criticá-los do ponto de vista doutrinário ou da organização do serviço;",
+            "II - censurar, por qualquer órgão de divulgação pública, as autoridades constituídas;",
+            "III - pleitear, como procurador ou intermediário junto às repartições públicas, salvo quando se tratar de percepção de vencimentos e proventos do cônjuge, companheiro ou parente consanguíneo ou afim, até segundo grau;",
+            "IV - exercer consultoria, assessoramento jurídico ou advocacia fora das atribuições inerentes ao seu cargo ou a função que esteja desempenhando;",
+            "V - retirar, modificar ou substituir, sem prévia autorização, qualquer documento de órgão estadual;",
+            "VI - empregar materiais e bens do Estado em serviço particular ou, sem autorização superior, retirar objetos de órgãos oficiais;",
+            "VII - valer-se do cargo para lograr proveito pessoal;",
+            "VIII - coagir ou aliciar subordinados com objetivo de natureza partidária;",
+            "IX - receber propinas, comissões, presentes e vantagens de qualquer espécie, em razão do cargo;",
+            "X - receber, a qualquer título e sob qualquer pretexto, honorários, percentagens ou custas processuais, em razão de suas atribuições;",
+            "XI - praticar a usura, em qualquer de suas formas;",
+            "XII - promover manifestações de apreço ou desapreço, mesmo para obsequiar superiores hierárquicos, e fazer circular ou subscrever lista de donativos na repartição;",
+            "XIII - cometer a pessoa estranha à repartição, fora dos casos previstos em lei, o desempenho de encargos de sua competência ou de seus subordinados.",
+            "XIV - participar da diretoria, gerência, administração, conselho-técnico ou administrativo de empresa ou sociedade:",
+            "a) contratante ou concessionária de serviço público;",
+            "b) fornecedora de equipamento ou material de qualquer natureza ou espécie, a Defensoria Pública;",
+            "c) com atividades relacionadas à natureza do cargo ou função pública exercida;",
+            "XV - exercer o comércio ou participar de sociedade comercial, exceto como acionistas, cotistas ou comanditário;",
+            "XVI - entreter-se, nos locais e horas de trabalho, em palestras, leituras ou atividades estranhas ao serviço;",
+            "XVII - atender pessoas estranhas ao serviço no local de trabalho, para tratar de assuntos particulares;",
+            "XVIII - incitar ou praticar atos de sabotagem contra o serviço público; e",
+            "XIX - ausentar-se do Estado, mesmo para estudo ou missão oficial de qualquer natureza, com ou sem ônus para os cofres públicos, sem autorização expressa do Defensor Público-Geral ou do Chefe Imediato.",
+            "CAPÍTULO XIV",
+            "DOS CARGOS DE PROVIMENTO EM COMISSÃO E",
+            "DA FUNÇÃO GRATIFICADA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-50",
+          "rotulo": "Art. 50",
+          "texto": [
+            "Art. 50. Os cargos de provimento em comissão da Defensoria Pública do Estado do Amazonas, nomeados e exonerados por Ato do Defensor Público-Geral, tem natureza de direção, chefia e assessoramento e são de provimento provisório, sendo exercidos por profissionais com comprovada capacidade técnica, idoneidade moral e aptidão para as atribuições do cargo. (Redação dada pela Lei nº 4.831/2019)",
+            "§ 1º Fica estabelecido que o número de cargos de Assessor de Defensor Público é igual ao número de Defensores Públicos de 1ª Classe.",
+            "§ 2º O provimento do cargo de Assessor de Defensor Público será precedido da indicação de nome pelo respectivo Defensor Público de 1ª Classe, e os Assessores do Defensor Público-Geral serão de livre escolha deste, porém, em ambos os casos, obedecido os ditames do artigo 51.",
+            "§ 3º Quando a nomeação recair sobre bacharel em Direito não integrante do Quadro Administrativo da Defensoria Pública do Amazonas, este subordinar-se-á às leis e normas do pessoal administrativo da Defensoria Pública do Amazonas.",
+            "§ 4º O servidor não efetivo, nomeado para cargo comissionado no âmbito da Defensoria Pública do Estado do Amazonas, perceberá a remuneração fixada no Anexo V desta Lei, podendo cumular com seu vencimento básico de seu órgão de origem na hipótese de ser cedido por outro órgão público à Defensoria Pública do Estado do Amazonas.",
+            "§ 5º Em caso de vacância do órgão de atuação, por morte ou aposentadoria do titular, caberá ao Defensor Público-Geral a mantença da nomeação ou a indicação e livre nomeação de outro bacharel em direito para a devida substituição, até que o cargo de Defensor Público de 1ª Classe seja provido.",
+            "§ 6º Durante os afastamentos, por férias ou licenças de qualquer espécie, do Defensor Público de 1ª Classe ao qual está vinculado o Assessor, este passará a atuar junto ao substituto daquele, ainda que se tratar de Defensor Público convocado para o exercício de tal mister.",
+            "§ 7º Em caso de acumulação de Defensorias por um único membro, será este assessorado por ambos os Assessores de Defensor Público, respeitado o disposto no § 5.º deste artigo, quando tratar-se de vacância de uma das Defensorias Públicas."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-51",
+          "rotulo": "Art. 51",
+          "texto": [
+            "Art. 51. É absolutamente vedada a nomeação ou designação para o exercício do cargo de provimento em comissão ou função de confiança, no âmbito do quadro de pessoal administrativo da Defensoria Pública do Amazonas, e de seus órgãos, de parentes de membros da Defensoria Pública até o 4.º grau, consanguíneos ou afins, ou de servidores que estejam em cargo de Chefia ou Direção até o 4.º grau, consanguíneos ou afins.",
+            "Parágrafo único. A regra do caput deste artigo poderá ser flexibilizada na hipótese do ingresso do servidor ocorrer, exclusivamente, por concurso público administrativo da Defensoria Pública do Amazonas, porém a designação jamais poderá ser efetuada para cargo cuja chefia imediata for de parente até o quarto grau, consanguíneo ou afim."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-52",
+          "rotulo": "Art. 52",
+          "texto": [
+            "Art. 52. A função gratificada é exclusiva de servidores efetivos, para desempenho de encargo de chefia ou supervisão, mediante designação do Defensor Público-Geral.",
+            "Parágrafo único. O Corregedor-Geral da Defensoria Pública indicará ao Defensor Público-Geral os nomes para o provimento dos cargos em comissão e funções de confiança que lhe forem subordinados."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-53",
+          "rotulo": "Art. 53",
+          "texto": [
+            "Art. 53. As funções gratificadas, constantes do Anexo VIII, dividem-se conforme a simbologia FGS e FGD, indicando a primeira as que podem ser ocupadas apenas por servidores e a segunda por Defensores Públicos.",
+            "CAPÍTULO XV",
+            "DA RESPONSABILIDADE FUNCIONAL",
+            "SEÇÃO I",
+            "DISPOSIÇÕES GERAIS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-54",
+          "rotulo": "Art. 54",
+          "texto": [
+            "Art. 54. Os servidores da Defensoria Pública respondem penal, civil e administrativamente pelo exercício irregular de suas funções.",
+            "Parágrafo único. Qualquer pessoa pode representar ao Corregedor-Geral sobre os abusos, erros ou omissões dos servidores da Defensoria Pública.",
+            "SEÇÃO II",
+            "DAS SANÇÕES DISCIPLINARES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-55",
+          "rotulo": "Art. 55",
+          "texto": [
+            "Art. 55. São aplicáveis aos servidores da Defensoria Pública as seguintes sanções disciplinares:",
+            "I - advertência;",
+            "II - suspensão por até 90 dias;",
+            "III - demissão;",
+            "IV - cassação da aposentadoria ou da disponibilidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-56",
+          "rotulo": "Art. 56",
+          "texto": [
+            "Art. 56. Nenhuma penalidade será aplicada sem que se garanta ampla defesa."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-57",
+          "rotulo": "Art. 57",
+          "texto": [
+            "Art. 57. A aplicação de penas de suspensão, demissão ou cassação da aposentadoria ou da disponibilidade, será sempre precedida de processo administrativo disciplinar."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-58",
+          "rotulo": "Art. 58",
+          "texto": [
+            "Art. 58. Na aplicação das penas disciplinares, serão consideradas a natureza e a gravidade da infração e os danos dela resultantes para o serviço público, as circunstâncias agravantes ou atenuantes e os antecedentes funcionais."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-59",
+          "rotulo": "Art. 59",
+          "texto": [
+            "Art. 59. Serão consideradas circunstâncias agravantes a negligência reiterada para com os deveres, proibições e impedimentos funcionais, e a reincidência."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-60",
+          "rotulo": "Art. 60",
+          "texto": [
+            "Art. 60. Serão consideradas circunstâncias atenuantes a ausência de antecedentes disciplinares e a prestação de relevantes serviços à Defensoria Pública do Estado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-61",
+          "rotulo": "Art. 61",
+          "texto": [
+            "Art. 61. Quando se tratar de falta funcional que, por sua natureza e reduzida gravidade, não demande aplicação das penas previstas nesta Seção, será o servidor recomendado a abster-se da conduta praticada."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-62",
+          "rotulo": "Art. 62",
+          "texto": [
+            "Art. 62. A pena de advertência será aplicada, por escrito, de forma reservada, nos casos de violação dos deveres e vedações funcionais, quando o fato não justificar imposição de pena mais grave, incidindo nas seguintes hipóteses:",
+            "I - negligência no exercício da função;",
+            "II - desobediência às determinações e às instruções dos Órgãos da Administração Superior da Defensoria Pública do Estado e do Chefe Imediato;",
+            "III - descumprimento injustificado de designações oriundas dos Órgãos da Administração Superior da Defensoria Pública do Estado e do Chefe Imediato;",
+            "IV - inobservância dos deveres inerentes ao cargo, quando o fato não se enquadrar nos incisos anteriores."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-63",
+          "rotulo": "Art. 63",
+          "texto": [
+            "Art. 63. A suspensão será aplicada em caso de reincidência em falta punida com advertência, ou quando a infração dos deveres e vedações funcionais, pela gravidade, justificar a sua imposição.",
+            "§ 1º A suspensão também será aplicada nas hipóteses de prática, pelo servidor, de infração que constitua crime contra a administração pública ou ato de improbidade administrativa, que não implique na perda da função pública.",
+            "§ 2º A suspensão acarretará a perda dos direitos e vantagens decorrentes do exercício do cargo, não podendo ter início durante o período de férias ou de licença.",
+            "§ 3º Quando houver conveniência para o serviço, o Defensor Público-Geral poderá converter a suspensão em multa, no valor de 50% (cinquenta por cento) por dia de vencimento, permanecendo o servidor no exercício de suas funções."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-64",
+          "rotulo": "Art. 64",
+          "texto": [
+            "Art. 64. A pena de demissão será aplicada nos casos de:",
+            "I - crime contra a administração pública, assim definido na Lei Penal;",
+            "II - abandono de cargo;",
+            "III - inassiduidade habitual;",
+            "IV - incontinência pública ou escandalosa e prática de jogos proibidos;",
+            "V - insubordinação grave em serviço;",
+            "VI - ofensa física em serviço contra funcionário ou particular, salvo em legítima defesa e em estrito cumprimento do dever legal;",
+            "VII - aplicação irregular de dinheiro público;",
+            "VIII - revelação de fato ou informação de natureza sigilosa que o funcionário conheça em razão do cargo;",
+            "IX - corrupção passiva, nos termos da Lei Penal;",
+            "X - lesão aos cofres públicos e dilapidação do patrimônio estadual;",
+            "XI - transgressão de quaisquer dos itens IV, V, VI, VII e IX do artigo 49 desta Lei.",
+            "§ 1º Considera-se abandono de cargo a ausência ao serviço, sem justa causa, por mais de trinta dias consecutivos.",
+            "§ 2º Entende-se como inassiduidade habitual a falta ao serviço sem causa justificada, por sessenta dias intercalados durante o período de doze meses."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-65",
+          "rotulo": "Art. 65",
+          "texto": [
+            "Art. 65. A cassação da aposentadoria terá lugar se ficar comprovado que o servidor praticou, quando ainda em exercício do cargo, falta suscetível de determinar demissão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-66",
+          "rotulo": "Art. 66",
+          "texto": [
+            "Art. 66. Será cassada a disponibilidade quando o servidor, nessa situação, investiu-se ilegalmente em cargo ou função pública.",
+            "Parágrafo único. Será igualmente cassada a disponibilidade do funcionário que não assumir no prazo legal o exercício do cargo em que for aproveitado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-67",
+          "rotulo": "Art. 67",
+          "texto": [
+            "Art. 67. Caracteriza a reincidência, para os efeitos previstos neste Capítulo, o cometimento pelo servidor público de infração disciplinar, após a aplicação de penalidade definitiva por outra infração administrativa.",
+            "Parágrafo único. Na hipótese em que haja transcorrido período igual ou superior a 02 (dois) anos, contado do cumprimento da penalidade pela infração anterior, a reincidência deixa de operar os efeitos previstos nesta Seção, desde que o servidor apresente o pedido de reabilitação."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-68",
+          "rotulo": "Art. 68",
+          "texto": [
+            "Art. 68. Constarão obrigatoriamente do seu assentamento individual as penalidades disciplinares impostas ao servidor."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-69",
+          "rotulo": "Art. 69",
+          "texto": [
+            "Art. 69. Prescreverá:",
+            "I - em dois meses, a falta sujeita à advertência;",
+            "II - em dois anos, a falta sujeita à pena de suspensão; e",
+            "III - em cinco anos, a falta sujeita às penas de demissão, cassação de aposentadoria ou disponibilidade.",
+            "Parágrafo único. A falta prevista em Lei Penal como crime prescreverá juntamente com ele."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-70",
+          "rotulo": "Art. 70",
+          "texto": [
+            "Art. 70. A prescrição começa a contar da data em que a autoridade tomar conhecimento da existência da falta.",
+            "§ 1º O curso de prescrição interrompe-se pela abertura do competente procedimento administrativo.",
+            "§ 2º O curso da prescrição suspende-se enquanto não resolvida em outro processo de qualquer natureza, questão de que dependa o reconhecimento da infração."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-71",
+          "rotulo": "Art. 71",
+          "texto": [
+            "Art. 71. São competentes para aplicar as penas disciplinares:",
+            "I - o Governador do Estado, no caso de cassação da aposentadoria;",
+            "II - o Defensor Público-Geral do Estado, nos demais casos.",
+            "SEÇÃO III",
+            "DO PROCESSO DISCIPLINAR",
+            "SUBSEÇÃO I",
+            "DAS DISPOSIÇÕES PRELIMINARES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-72",
+          "rotulo": "Art. 72",
+          "texto": [
+            "Art. 72. A apuração das infrações disciplinares praticadas pelos servidores da Defensoria Pública será feita mediante sindicância ou processo administrativo.",
+            "SUBSEÇÃO II",
+            "DA SINDICÂNCIA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-73",
+          "rotulo": "Art. 73",
+          "texto": [
+            "Art. 73. A Sindicância, sempre de caráter sigiloso, será instaurada nos seguintes casos:",
+            "I - para apuração de falta funcional punida com advertência, e;",
+            "II - como preliminar do processo administrativo disciplinar, quando não houver elementos suficientes para se concluir pela existência de falta ou de sua autoria."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-74",
+          "rotulo": "Art. 74",
+          "texto": [
+            "Art. 74. São competentes para ordenar a instauração de sindicância: o Defensor Público-Geral, o Conselho Superior e o Corregedor-Geral."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-75",
+          "rotulo": "Art. 75",
+          "texto": [
+            "Art. 75. A sindicância será instaurada, através de despacho motivado, indicando os membros que farão parte da Comissão Sindicante, sendo um deles o Presidente; as razões da instauração, e o prazo de conclusão, que não poderá ser superior a 60 (sessenta) dias, prorrogável por igual período, salvo motivo de força maior."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-76",
+          "rotulo": "Art. 76",
+          "texto": [
+            "Art. 76. A Comissão Sindicante deverá colher todas as informações necessárias, ouvido o sindicado, as testemunhas e informantes, se houver, bem como proceder a juntada de quaisquer documentos capazes de esclarecer o ocorrido.",
+            "Parágrafo único. As declarações do sindicado serão consideradas também como meio de defesa."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-77",
+          "rotulo": "Art. 77",
+          "texto": [
+            "Art. 77. Encerrada a fase cognitiva, a Comissão Sindicante determinará diligências que entender cabíveis ou fará relatório conclusivo, facultando ao sindicado o prazo de 05 (cinco) dias para se pronunciar.",
+            "Parágrafo único. Encerrada a sindicância, o Presidente da Comissão Sindicante encaminhará os autos ao Defensor Público-Geral do Estado, propondo as medidas cabíveis."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-78",
+          "rotulo": "Art. 78",
+          "texto": [
+            "Art. 78. Ao Defensor Público-Geral do Estado, entendendo suficientemente esclarecidos os fatos, caberá então a adoção de uma das seguintes medidas:",
+            "I - determinar o arquivamento da sindicância, se julgar improcedente a imputação feita ao sindicado;",
+            "II - aplicar a sanção pertinente, caso entenda caracterizada infração, e;",
+            "III - determinar a instauração de processo administrativo disciplinar, nas hipóteses de infração disciplinar que cuja apuração o exigirem."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-79",
+          "rotulo": "Art. 79",
+          "texto": [
+            "Art. 79. Da decisão proferida pelo Defensor Público-Geral caberá recurso, com efeito suspensivo, ao Conselho Superior da Defensoria Pública, no prazo de 10 (dez) dias, contados da intimação da decisão, a ser processado na forma do regimento interno do Conselho Superior da Defensoria Pública do Estado.",
+            "SUBSEÇÃO III",
+            "DO PROCESSO ADMINISTRATIVO DISCIPLINAR"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-80",
+          "rotulo": "Art. 80",
+          "texto": [
+            "Art. 80. O Processo Administrativo Disciplinar será instaurado para a apuração das faltas punidas com suspensão, demissão ou cassação da aposentadoria ou da disponibilidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-81",
+          "rotulo": "Art. 81",
+          "texto": [
+            "Art. 81. O processo administrativo disciplinar será instaurado:",
+            "I - pelo Defensor Público-Geral quando autorizado pelo Conselho Superior;",
+            "II - por deliberação do Conselho Superior, e;",
+            "III - por solicitação do Corregedor-Geral, mediante autorização do Conselho Superior."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-82",
+          "rotulo": "Art. 82",
+          "texto": [
+            "Art. 82. A portaria de instauração do processo administrativo disciplinar conterá exposição sucinta dos fatos imputados, sua capitulação legal e a indicação dos componentes da Comissão Processante."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-83",
+          "rotulo": "Art. 83",
+          "texto": [
+            "Art. 83. A Comissão Processante a que se refere o artigo anterior será composta por no mínimo 03 (três) membros, entre Defensores e Servidores, todos de classe igual ou superior à do indiciado, presidida pelo Corregedor-Geral da Instituição, que poderá ser substituído por um dos Subcorregedores.",
+            "Parágrafo único. Os membros da Comissão Processante, quando necessário, poderão ser dispensados do exercício de suas funções na Defensoria Pública até entrega do relatório."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-84",
+          "rotulo": "Art. 84",
+          "texto": [
+            "Art. 84. A Comissão Processante deverá iniciar seus trabalhos dentro de 05 (cinco) dias a contar de sua constituição, devendo concluí-los em 60 (sessenta) dias, a partir da citação do indiciado, os quais poderão ser prorrogados, a critério do Defensor Público-Geral, por igual prazo por solicitação do Presidente da Comissão Processante."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-85",
+          "rotulo": "Art. 85",
+          "texto": [
+            "Art. 85. À Comissão Processante serão assegurados todos os meios necessários ao desempenho de suas funções.",
+            "Parágrafo único. Os órgãos estaduais e municipais deverão atender com a máxima presteza as solicitações da Comissão, inclusive requisição de técnicos e peritos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-86",
+          "rotulo": "Art. 86",
+          "texto": [
+            "Art. 86. O Presidente da Comissão Processante designará dia e hora para a audiência de interrogatório, determinando a citação do indiciado.",
+            "§ 1º A citação será feita pessoalmente, com a antecedência mínima de 48 (quarenta e oito) horas, devendo o mandado ser acompanhado de cópia da portaria inicial.",
+            "§ 2º Achando-se ausente do lugar em que se encontrar a Comissão Processante, o indiciado será citado por via postal, em carta registrada com aviso de recebimento, cujo comprovante se juntará ao processo.",
+            "§ 3º Não encontrado o indiciado, e ignorado o seu paradeiro, a citação far-se-á, com o prazo de 15 (quinze) dias, inserto por 03 (três) vezes no Diário Oficial do Estado.",
+            "§ 4º O prazo a que se refere o parágrafo anterior será contado da publicação do último edital, certificando o Secretário da Comissão Processante a data da publicação e juntando exemplar do Diário Oficial do Estado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-87",
+          "rotulo": "Art. 87",
+          "texto": [
+            "Art. 87. O indiciado ao mudar de residência, deverá comunicar à Comissão Processante o local onde poderá ser encontrado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-88",
+          "rotulo": "Art. 88",
+          "texto": [
+            "Art. 88. Na audiência de interrogatório, o indiciado indicará seu defensor, e, se não o quiser ou não puder fazê-lo, o Presidente da Comissão Processante solicitará ao Defensor Público-Geral que designe Defensor Público para promover sua defesa.",
+            "§ 1º Não comparecendo o indiciado, apesar de regularmente citado, prosseguirá o processo à revelia, com a presença do Defensor constituído ou nomeado na forma deste artigo.",
+            "§ 2º A qualquer tempo, a Comissão Processante poderá proceder ao interrogatório do indiciado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-89",
+          "rotulo": "Art. 89",
+          "texto": [
+            "Art. 89. O indiciado, ou seu Defensor, no prazo de 05 (cinco) dias, contado da audiência designada para o interrogatório, poderá apresentar defesa prévia, juntar prova documental, requerer diligências e arrolar testemunhas, até o máximo de 08 (oito).",
+            "Parágrafo único. Será assegurado ao indiciado o direito de participar, pessoalmente ou por seu Defensor, dos atos procedimentais, podendo inclusive, requerer provas, contraditar e reinquirir testemunhas, oferecer quesitos e indicar assistentes técnicos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-90",
+          "rotulo": "Art. 90",
+          "texto": [
+            "Art. 90. Findo o prazo do artigo anterior, o Presidente da Comissão Processante, dentro de 48 (quarenta e oito) horas, designará audiência para inquirição da vítima, se houver, e das testemunhas e informantes arrolados.",
+            "§ 1º Se as testemunhas de defesa não forem encontradas, e o indiciado, no prazo de 03 (três) dias, não indicar outras em substituição, prosseguir-se-á nos demais termos do processo.",
+            "§ 2º No caso de mais de um indiciado, cada um deles será ouvido separadamente, podendo ser promovida acareação, sempre que divergirem em suas declarações."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-91",
+          "rotulo": "Art. 91",
+          "texto": [
+            "Art. 91. As testemunhas serão intimadas a depor mediante mandado expedido pelo Presidente da Comissão Processante, devendo apor seus cientes na segunda via, a qual será anexada ao processo.",
+            "Parágrafo único. Se a testemunha for servidor público, a expedição do mandado será acompanhada de requisição ao chefe da repartição onde servir, com a indicação do dia, hora e local em que se procederá à inquirição."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-92",
+          "rotulo": "Art. 92",
+          "texto": [
+            "Art. 92. Serão assegurados transporte e diárias:",
+            "I - ao Defensor Público e ao servidor convocados para prestarem depoimentos, fora da sede de sua repartição, na condição de indiciado, informante ou testemunha;",
+            "II - aos membros da Comissão Processante e ao Secretário da mesma, quando obrigados a se deslocarem da sede dos trabalhos para a realização de missão essencial ao esclarecimento dos fatos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-93",
+          "rotulo": "Art. 93",
+          "texto": [
+            "Art. 93. O depoimento será prestado oralmente e reduzido a termo, não sendo lícito à testemunha trazê-lo por escrito, sendo-lhe, porém, facultada breve consulta a apontamentos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-94",
+          "rotulo": "Art. 94",
+          "texto": [
+            "Art. 94. Ao ser inquirida uma testemunha, as demais não poderão estar presentes, a fim de evitar-se que uma ouça o depoimento da outra."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-95",
+          "rotulo": "Art. 95",
+          "texto": [
+            "Art. 95. A testemunha somente poderá eximir-se de depor nos casos previstos na Lei Penal.",
+            "Parágrafo único. No caso de serem arrolados como testemunhas o Governador do Estado, o Vice-Governador do Estado, os Secretários de Estado, o Procurador-Geral do Estado, os Chefes das Casas Civil e Militar, bem como os Presidentes ou Diretores-presidentes das entidades da Administração Pública Estadual Direta e Indireta, e as autoridades federais, estaduais ou municipais de níveis hierárquicos a eles assemelhados, o depoimento será colhido em dia, hora e local previamente ajustado entre o Presidente da comissão e a autoridade arrolada."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-96",
+          "rotulo": "Art. 96",
+          "texto": [
+            "Art. 96. Não sendo possível concluir a instrução na mesma audiência, o Presidente marcará a continuação para outra data, intimando o indiciado e as testemunhas e informantes que devam depor."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-97",
+          "rotulo": "Art. 97",
+          "texto": [
+            "Art. 97. Durante o processo, poderá o Presidente, ouvidos os demais membros da Comissão Processante, ordenar qualquer diligência que seja requerida ou que julgue necessária ao esclarecimento do fato.",
+            "Parágrafo único. Quando houver dúvida sobre a sanidade mental do indiciado, a Comissão proporá ao Defensor Público-Geral do Estado que ele seja submetido a exame por junta médica, da qual participe, pelo menos, um médico psiquiatra, preferencialmente do quadro do órgão de perícia oficial do Estado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-98",
+          "rotulo": "Art. 98",
+          "texto": [
+            "Art. 98. A Comissão poderá conhecer de acusações novas contra o indiciado ou de denúncia contra outro servidor que não figure na portaria.",
+            "Parágrafo único. Neste caso, a Comissão Processante representará ao Defensor Público-Geral do Estado, sobre a necessidade de expedir aditamento à portaria."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-99",
+          "rotulo": "Art. 99",
+          "texto": [
+            "Art. 99. Constará dos autos a folha de serviço do indiciado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-100",
+          "rotulo": "Art. 100",
+          "texto": [
+            "Art. 100. Encerrada a instrução, o indiciado, dentro de 02 (dois) dias, terá vista dos autos para oferecer alegações escritas, no prazo de 10 (dez) dias.",
+            "Parágrafo único. Havendo mais de um indiciado, os prazos de defesa serão distintos e sucessivos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-101",
+          "rotulo": "Art. 101",
+          "texto": [
+            "Art. 101. Decorrido o prazo estabelecido no artigo anterior, a Comissão Processante, em 15 (quinze) dias, remeterá os autos do Processo Administrativo Disciplinar ao Defensor Público-Geral do Estado, com relatório conclusivo, o qual especificará, se for o caso, as disposições legais transgredidas e as sanções aplicáveis.",
+            "Parágrafo único. Se houver divergência entre os membros da Comissão Processante, no relatório deverão constar as suas razões."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-102",
+          "rotulo": "Art. 102",
+          "texto": [
+            "Art. 102. Ao Defensor Público-Geral, ao receber o processo, caberá então uma das seguintes medidas:",
+            "I - julgar improcedente a imputação feita ao servidor, determinando o arquivamento do processo;",
+            "II - devolver o processo à Comissão para a realização de diligências que entender indispensáveis à decisão;",
+            "III - aplicar ao acusado a penalidade que entender cabível, quando de sua competência;",
+            "IV - sendo a sanção cabível a de cassação de aposentadoria, encaminhar o processo ao Governador do Estado.",
+            "Parágrafo único. Da decisão proferida caberá recurso, com efeito suspensivo, ao Conselho Superior da Defensoria Pública, no prazo de 10 (dez) dias, contados da intimação da decisão, a ser processado na forma do regimento interno do Conselho Superior da Defensoria Pública do Estado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-103",
+          "rotulo": "Art. 103",
+          "texto": [
+            "Art. 103. Ao determinar a instauração do Procedimento Administrativo Disciplinar ou no curso deste, o Defensor Público-Geral poderá ordenar o afastamento provisório do indiciado de suas funções, com decisão fundamentada, desde que necessária a medida para a garantia de regular apuração dos fatos.",
+            "§ 1º O afastamento será determinado pelo prazo de trinta dias, prorrogável, no mínimo, por igual período.",
+            "§ 2º O afastamento dar-se-á sem prejuízo dos direitos e vantagens do indiciado, constituindo medida acautelatória, sem caráter de sanção."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-104",
+          "rotulo": "Art. 104",
+          "texto": [
+            "Art. 104. Aplicam-se supletivamente ao procedimento disciplinar de que cuida esta Seção, no que couber, as normas da legislação processual penal e as da legislação aplicável aos servidores civis do Estado.",
+            "SUBSEÇÃO IV",
+            "DO PEDIDO DE RECONSIDERAÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-105",
+          "rotulo": "Art. 105",
+          "texto": [
+            "Art. 105. Das decisões proferidas pelo Governador do Estado caberá pedido de reconsideração, sem efeito suspensivo, no prazo de dez dias.",
+            "SUBSEÇÃO V",
+            "DA REVISÃO DISCIPLINAR"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-106",
+          "rotulo": "Art. 106",
+          "texto": [
+            "Art. 106. Admitir-se-á, a qualquer tempo, a revisão do processo administrativo, sempre que forem alegados vícios insanáveis no procedimento ou quando se aduzirem fatos novos ou circunstâncias susceptíveis de provar a inocência ou de justificar a imposição de pena mais branda."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-107",
+          "rotulo": "Art. 107",
+          "texto": [
+            "Art. 107. A revisão poderá ser requerida pelo próprio interessado, ou, se falecido ou interdito, o seu cônjuge, ascendente, descendente ou irmão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-108",
+          "rotulo": "Art. 108",
+          "texto": [
+            "Art. 108. O pedido de revisão, devidamente instruído, inclusive com o rol das testemunhas, será dirigido à autoridade que impôs a penalidade, a quem caberá decidir sobre sua admissibilidade.",
+            "§ 1º No caso de indeferimento liminar de parte do Defensor Público-Geral do Estado, caberá recurso ou pedido de reconsideração ao Conselho Superior da Defensoria Pública do Estado, no prazo de 10 (dez) dias, a contar da intimação da decisão.",
+            "§ 2º Na hipótese de admissão da revisão, será apensado ao pedido o processo original e o Defensor Público-Geral do Estado constituirá a respectiva Comissão de Revisão, composta por no mínimo 03 (três) membros, entre Defensores e Servidores, todos de classe igual ou superior à do punido, que não tenham participado do processo disciplinar, a qual, concluirá a instrução, no prazo máximo de quinze dias, e relatará o processo em dez dias, encaminhando à autoridade competente, que decidirá dentro de trinta dias.",
+            "§ 3º Não se admitirá a reiteração do pedido pelo mesmo motivo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-109",
+          "rotulo": "Art. 109",
+          "texto": [
+            "Art. 109. Julgada procedente a revisão, tornar-se-á sem efeito o ato punitivo ou aplicada a penalidade adequada, restabelecendo-se os direitos atingidos pela punição, na sua plenitude.",
+            "§ 1º Procedente a revisão, o requerente será ressarcido dos prejuízos que tiver sofrido.",
+            "§ 2º Julgada improcedente a revisão, caberá recurso ao Conselho Superior da Defensoria Pública, no prazo de 10 (dez) dias, contados da intimação da decisão, a ser processado na forma do regimento interno do Conselho Superior da Defensoria Pública do Estado.",
+            "§ 3º Nas hipóteses de pedido de revisão de sanção imposta pelo Governador do Estado, o Defensor Público-Geral do Estado encaminhará ao mesmo o processo para decisão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-110",
+          "rotulo": "Art. 110",
+          "texto": [
+            "Art. 110. Dois anos após o trânsito em julgado da decisão que impuser penalidade disciplinar, poderá o infrator, desde que não tenha reincidido, requerer sua reabilitação ao Conselho Superior da Defensoria Pública.",
+            "§ 1º A reabilitação deferida terá por fim cancelar a penalidade imposta, sem qualquer efeito sobre a reincidência e a promoção.",
+            "§ 2º Não se aplica o disposto neste artigo às penalidades de demissão ou cassação da aposentadoria ou da disponibilidade.",
+            "CAPÍTULO XVI",
+            "DISPOSIÇÕES FINAIS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-111",
+          "rotulo": "Art. 111",
+          "texto": [
+            "Art. 111. O servidor que, na data de publicação desta Lei, se encontrar em licença para tratar de interesse particular ou à disposição, sem ônus para a sua instituição, será enquadrado por ocasião do seu retorno ao serviço."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-112",
+          "rotulo": "Art. 112",
+          "texto": [
+            "Art. 112. O servidor que, na data da publicação desta Lei, estiver à disposição, com ônus para a sua instituição, afastado por licença à gestante ou para tratamento de sua própria saúde, exercendo mandato sindical, ou qualquer outro tipo de afastamento, será enquadrado normalmente."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-113",
+          "rotulo": "Art. 113",
+          "texto": [
+            "Art. 113. O enquadramento do servidor nos novos cargos obedece, rigorosamente, aos requisitos profissionais exigidos para o cargo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-114",
+          "rotulo": "Art. 114",
+          "texto": [
+            "Art. 114. O enquadramento não pode acarretar redução de vencimento."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-115",
+          "rotulo": "Art. 115",
+          "texto": [
+            "Art. 115. Os cargos de provimento em comissão existentes atualmente na Defensoria Pública do Estado do Amazonas são absorvidos por este regramento e passarão a ser exclusivamente os constantes do anexo V da presente Lei, e suas atribuições e requisitos serão fixadas por Ato do Defensor Público-Geral."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-116",
+          "rotulo": "Art. 116",
+          "texto": [
+            "Art. 116. O Anexo II, “PARTE II: FUNÇÕES GRATIFICADAS”, da Lei Complementar Estadual n. 01, de 30 de março de 1990, passa a vigorar na forma do Anexo VIII da presente Lei e suas atribuições são as fixadas no Anexo IX."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-117",
+          "rotulo": "Art. 117",
+          "texto": [
+            "Art. 117. Este Plano de Carreiras e Vencimentos será revisado após 02 (dois) anos, contados de sua efetiva implantação."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-118",
+          "rotulo": "Art. 118",
+          "texto": [
+            "Art. 118. As despesas decorrentes desta Lei são custeadas com recursos consignados no orçamento da Defensoria Pública para os exercícios de 2015 e seguintes e dependem das disponibilidades orçamentária e financeira."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-119",
+          "rotulo": "Art. 119",
+          "texto": [
+            "Art. 119. Aplicam-se, subsidiariamente, aos servidores do quadro administrativo da Defensoria Pública do Estado do Amazonas, as normas do Estatuto dos Funcionários Públicos Civis do Estado do Amazonas que não colidirem com esta Lei."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-120",
+          "rotulo": "Art. 120",
+          "texto": [
+            "Art. 120. Esta Lei entra em vigor no primeiro dia do mês subsequente a data da sua publicação."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "anexos",
+          "rotulo": "Anexos",
+          "texto": [
+            "ANEXOS (resumo das tabelas; texto completo na lei que deu a última redação)",
+            "Anexo I – Estrutura de cargos e carreiras: nível superior (Analista Jurídico, Social, em Gestão Especializado, em Saúde, Técnico e em Gestão Especializado em TI de Defensoria), nível médio (Assistente Técnico e Assistente Técnico em TI de Defensoria) e nível fundamental (Auxiliar I e Auxiliar II de Defensoria), com especialidades e quantitativos. (Redação original)",
+            "Anexo II – Descrição dos cargos (atribuições de cada cargo efetivo). (Redação original)",
+            "Anexo III – Tabela de transposição dos cargos antigos para os novos. Anexo IV – Tempo de serviço para enquadramento inicial (00 a 03 anos = A-2 … acima de 35 anos = C-6). (Redação original)",
+            "Anexo V – Cargos comissionados: DPE-6 R$ 17.447,43 (1 Diretor-Geral, 3 Assessor Executivo); DPE-5 R$ 14.678,37 (15 Diretor, 1 Ouvidor-Geral, 1 Chefe da Assessoria Militar, 10 Chefe de Gabinete); DPE-4 R$ 10.675,18 (26 Diretor Adjunto, 1 Sub Ouvidor-Geral, 1 Chefe de Cerimonial, 2 Chefe Militar Adjunto, 2 Chefe Adjunto de Cerimonial); DPE-3 R$ 7.005,58 (36 Assessor de Defensor, 17 Assessor da Administração Superior, 42 Assessor Jurídico); DPE-2 R$ 5.671,19 (62 Assessor Técnico I, 4 Assessor de Cerimonial e Imprensa I); DPE-1 R$ 3.335,99 (50 Assessor Técnico II, 6 Assessor de Cerimonial e Imprensa II); DPE-0 R$ 2.000,60 (24 Assessor Militar). (Redação dada pela Lei nº 8.345/2026; redações anteriores: LC nº 180/2017, Leis nº 4.597/2018, 4.831/2019, 5.715/2021, 7.053/2024 e 7.233/2024. Obs.: a Lei nº 7.053/2024 fixara o DPE-0 em R$ 2.001,60; a Lei nº 8.345/2026 traz R$ 2.000,60)",
+            "Anexo VI – Cargos em extinção após a vacância: Analista Técnico de Defensoria (Analista Técnico); Auxiliar I (Auxiliar Administrativo, Motorista); Auxiliar II (Auxiliar Operacional, Auxiliar de Serviços Gerais, Vigia). (Redação original)",
+            "Anexo VII – Vantagens que serão nominalmente identificadas (códigos 0003-Adicional Tempo Serv. a 0747-Adicional de Triênio). (Redação dada pela LC nº 180/2017)",
+            "Anexo VIII – Funções gratificadas: FGD-8 R$ 10.532,00 (1 Coordenadoria de Estágio Acadêmico); FGD-7 R$ 7.339,18 (3 Coordenadoria-Geral); FGD-6 R$ 6.671,98 (16 Coordenadoria de Interior, 5 de Projetos e Programas, 4 Acadêmica); FGD-5 R$ 5.337,59 (14 Coordenadoria Temática, 8 Coordenadoria Administrativa FGD-4/FGS-5); FGD-4 R$ 4.670,39 (3 Sub Coordenadoria-Geral); FGD-3 R$ 4.003,19 (24 Gerência de Unidade ou Núcleo, 11 Assessoramento Superior); FGD-2/FGS-2 R$ 3.335,99 (16 Assessoramento Especial, 15 Chefia de Setor); FGS-1 R$ 2.668,79 (12 Assessoramento Direto, 61 Subgerência de Unidade ou Núcleo). (Redação dada pela Lei nº 8.345/2026; anteriores: Leis nº 4.831/2019, 5.715/2021, 7.053/2024 e 7.233/2024)",
+            "Anexo IX – Descrição das funções gratificadas (atribuições de cada FGD/FGS, incluída a Coordenadoria de Estágio Acadêmico, FGD-8, e a Coordenadoria Acadêmica, FGD-6). (Redação dada pela Lei nº 7.233/2024)",
+            "Anexo X – Tabelas de vencimento (classes A, B e C; padrões 1 a 6), a partir de 1º/08/2024: Analista Jurídico e Analista em Saúde – A1 R$ 8.006,38 a C6 R$ 10.247,91; Analista Social – A1 R$ 6.966,49 a C6 R$ 8.916,88; Analista em Gestão Especializado, Analista Técnico e Analista em Gestão Especializado em TI – A1 R$ 6.430,59 a C6 R$ 8.230,96; Assistente Técnico e Assistente Técnico em TI – A1 R$ 4.713,02 a C6 R$ 6.032,51; Auxiliar I – A1 R$ 4.143,80 a C6 R$ 5.303,92; Auxiliar II – A1 R$ 3.767,08 a C6 R$ 4.821,75. (Redação dada pela Lei nº 7.053/2024, reajuste de 16,3162%; anteriores: LC nº 180/2017 e Lei nº 5.715/2021)",
+            "Anexo XI – Requisitos e atribuições dos cargos de provimento em comissão (Diretor-Geral a Assessor Militar; Assessor de Cerimonial I e II passaram a se chamar Assessor de Cerimonial e Imprensa I e II). (Incluído pela Lei nº 4.831/2019; redação dada pela Lei nº 8.345/2026; anterior: Lei nº 5.499/2021)",
+            "Anexo XII – Adicional do art. 31, XI (níveis e valores): nível 1 R$ 250 … nível 13 R$ 5.000 (escala de R$ 250 em R$ 250 até o nível 5 = R$ 1.250, depois de R$ 500 em R$ 500). (Incluído pela Lei nº 4.831/2019)",
+            "Observação: a Lei nº 7.233/2024 (dezembro de 2024) deu nova redação aos Anexos V e VIII repetindo os valores de 2021, sem o reajuste da Lei nº 7.053/2024 (setembro de 2024); a Lei nº 8.345/2026 voltou a fixar os valores reajustados. A Lei nº 7.233/2024 também criou, fora do texto da Lei nº 4.077, 67 cargos de Assistente Defensorial de 4ª Classe (AD-DPE1, R$ 2.868,04)."
+          ],
+          "status": "vigente"
         }
       ],
       "atual": null,
-      "integral": false,
+      "integral": true,
       "dataPublicacao": "2014-09-11",
       "conferida": "2026-12-12",
       "originais": [
         "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2014/8531/8531_texto_integral.pdf",
-        "https://sapl.al.am.leg.br/norma/14943",
-        "https://diario.imprensaoficial.am.gov.br/portal/edicoes/download/18121"
+        "https://sapl.al.am.leg.br/norma/9881",
+        "https://sapl.al.am.leg.br/norma/10088",
+        "https://sapl.al.am.leg.br/norma/10430",
+        "https://sapl.al.am.leg.br/norma/11364",
+        "https://sapl.al.am.leg.br/norma/11629",
+        "https://sapl.al.am.leg.br/norma/13409",
+        "https://sapl.al.am.leg.br/norma/13621",
+        "https://sapl.al.am.leg.br/norma/14943"
       ],
       "temas": []
     },
