@@ -4,7 +4,7 @@ Este repositório é o **Banco Unificado FCC**, o app de estudos do Robson para 
 
 ## Regras do dono (não quebre)
 
-1. **Visual preservado:** laranja (#e07a2f, cabeçalho em laranja escuro #bf5a1c/#9a4512), papel creme (#f6efe4) e verde só para acerto, com o mascote original (`mascote.webp` e `avatar.webp`). Não troque o mascote por emoji, outro personagem ou outra imagem. (O Robson trocou o verde-oliva/dourado pelo laranja em 12/12/2026.)
+1. **Visual preservado:** laranja suave (#e8935c, cabeçalho #eda06e→#c66f3b), papel creme (#f6efe4) e verde só para acerto, com o mascote original (`mascote.webp` e `avatar.webp`). Não troque o mascote por emoji, outro personagem ou outra imagem. (O Robson trocou o verde-oliva/dourado pelo laranja em 12/12/2026.)
 2. **Nenhum recurso existente pode ser removido, alterado ou substituído sem autorização expressa do Robson.** Se o pedido dele exigir isso, faça só o que ele pediu e diga o que mudou.
 3. **Só questões de provas reais de bancas.** É proibido criar questões por IA. Não invente enunciado, alternativa, gabarito ou jurisprudência.
 4. **Lei atualizada:** questões com legislação desatualizada ficam bloqueadas (`status_legislativo` = `desatualizada` ou `alterada_por_lei`). As que estão `pendente_revisao` ficam fora dos simulados até alguém validar.

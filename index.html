@@ -12,7 +12,7 @@
    PICTURE: o mascote original com o balão de fala; na questão, a própria questão grande
    COLOUR and TYPE: laranja #e07a2f (acento) e laranja escuro #bf5a1c no cabeçalho, papel creme #f6efe4, verde só para acerto; Lora no título, Nunito Sans no texto
    LAYOUT: grade de cartões que vira coluna única no celular; barra de ferramentas fixa embaixo na questão */
-:root{color-scheme:light;--g9:#9a4512;--g8:#bf5a1c;--g7:#b0541a;--g1:#fde9d6;--ok:#2e7d32;--okb:#43a047;--gold:#e07a2f;--gold2:#fde9d6;--bg:#f6efe4;--card:#fffdf8;--line:#e7dccb;--ink:#2a2420;--mut:#6e6259;--bad:#c62828;--badbg:#fdecea;--yb:#fff6d8;--yl:#ecc94b;--pc:#fff;--fs:17px}
+:root{color-scheme:light;--g9:#b25d2a;--g8:#cc7340;--g7:#a9572a;--g1:#fdeee2;--ok:#2e7d32;--okb:#43a047;--gold:#e8935c;--gold2:#fdeee2;--bg:#f6efe4;--card:#fffdf8;--line:#e7dccb;--ink:#2a2420;--mut:#6e6259;--bad:#c62828;--badbg:#fdecea;--yb:#fff6d8;--yl:#ecc94b;--pc:#fff;--fs:17px}
 :root[data-theme=dark]{color-scheme:dark;--g7:#f39a55;--gold:#f39a55;--g1:#3d2a1a;--ok:#6fcf7a;--okb:#4caf50;--gold2:#3d2a1a;--bg:#18130f;--card:#231b15;--line:#3b2e24;--ink:#f3ece4;--mut:#b5a89b;--bad:#ff8a80;--badbg:#3a1d1a;--yb:#3a3216;--yl:#8a7524;--pc:#0f1712}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
@@ -110,7 +110,7 @@ body.lei-full .lei-leitor>.lei-chips{display:none!important}
 <body>
 <style>
 /* cabeçalho */
-.top{background:radial-gradient(120% 140% at 20% 0,#e07a2f 0,var(--g9) 60%);color:#fff;padding:10px max(3vw,12px) 0}
+.top{background:radial-gradient(120% 140% at 20% 0,#eda06e 0,#c66f3b 65%);color:#fff;padding:10px max(3vw,12px) 0}
 .tin{max-width:1240px;margin:0 auto}
 .tr{display:flex;align-items:center;gap:12px}
 .logo{width:58px;height:58px;border:2.5px solid #fff;border-radius:16px;display:grid;place-items:center;font:italic 700 34px/1 Lora,serif;flex:none;padding-bottom:4px}
@@ -537,6 +537,21 @@ details.meta>summary.qi{font-size:15px;color:var(--g7);font-weight:800;width:max
 .semh.hoje{color:var(--g9);font-size:16px}details.sempass{margin:4px 0}details.sempass>summary{cursor:pointer;list-style:none}details.sempass>summary::-webkit-details-marker{display:none}details.cinfo>summary{font-size:14px;color:var(--g7);font-weight:800;cursor:pointer}
 @media (max-width:400px){.nav button{font-size:11.5px!important;padding:7px 2px 9px!important}.nav .nbal{right:-2px!important;font-size:10px!important}}
 .h2,.hm.h2{max-width:900px;margin-left:auto;margin-right:auto}
+.lp-hero{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(135deg,#eda06e,#d27a45);color:#fff;text-align:left;box-shadow:0 6px 16px rgba(204,115,64,.25)}
+.lp-ring{position:relative;width:66px;height:66px;flex:none}.lp-ring svg{width:100%;height:100%}.lp-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px}
+.lp-ht{flex:1;display:flex;flex-direction:column;line-height:1.25}.lp-ht small{opacity:.9;font-weight:700;font-size:13px}.lp-ht b{font-size:18px}.lp-ht span{font-size:13.5px;opacity:.92}.lp-hero>svg{width:22px;height:22px}
+.lp-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}.lp-kp>div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center}.lp-kp b{display:block;font-size:19px;color:var(--g7);line-height:1.2}.lp-kp b small{font-size:12px;color:var(--mut)}.lp-kp span{font-size:11.5px;color:var(--mut)}
+.lp-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.lp-ch b{font-size:16px}.lp-ch>span{font-weight:900;color:var(--g7)}
+.lp-bar{display:block;height:10px;border-radius:6px;background:var(--line);overflow:hidden}.lp-bar>i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#f0aa7a,var(--gold))}.lp-bar.lp-mini{height:5px;margin-top:5px;max-width:240px}
+.lp-ciclo p{margin:8px 0 0;font-size:13px}
+.lp-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.lp-row:first-child{border-top:0}
+.lp-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none;background:var(--line);color:var(--mut)}.lp-row.on .lp-n{background:var(--gold);color:#fff}.lp-row.ok .lp-n{background:var(--ok);color:#fff}.lp-n svg{width:16px;height:16px}
+.lp-info{flex:1;display:flex;flex-direction:column;border:0;background:none;padding:0;text-align:left;color:inherit;min-width:0}.lp-info b{font-size:15px}.lp-info small{color:var(--mut);font-size:12.5px}
+.lp-row.on{background:var(--gold2);border-radius:12px;padding:10px 8px;margin:2px -8px;border-top-color:transparent}
+.lp-go{flex:none;color:var(--mut)}.lp-go em{font-style:normal;font-weight:800;color:#fff;background:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px}.lp-go svg{width:18px;height:18px}
+.lp-ord{display:none;gap:4px}.lp-list.reord .lp-ord{display:flex}.lp-list.reord .lp-go{display:none}.lp-ord button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}.lp-ord button:disabled{opacity:.3}
+details.lp-mais>summary{cursor:pointer;font-weight:800;color:var(--g7)}details.lp-mais .row{margin-top:10px}
+@media (max-width:420px){.lp-kp b{font-size:16px}.lp-ht b{font-size:16px}}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3513,23 +3528,27 @@ function leiPainel(e) {
   const total=andamentos.reduce((n,a)=>n+a.total,0),feitos=andamentos.reduce((n,a)=>n+a.lidas,0),meta=leiPref(e,'meta',10);
   const podeOrdenar=!lidas.some(k=>k.startsWith(c+'/'));
   const cicloNome=LEI_MODOS[c-1]||'Releitura integral';
+  const pct=total?Math.round(feitos*100/total):0,proximo=ativa&&(ultimoArt||leiProximoArt(e,ativa)),R=34,CC=2*Math.PI*R;
+  const am=ativa?andamentos[fila.indexOf(ativa)]:null;
   pageWrap('home','Lei Seca — Ler e Reler',leiNav()+`
-    <div class="card"><p>Versão de prova com corte em ${br(leiAcervo.corte)}. ${leiFonte(leiAcervo.edital,'Edital oficial')}</p>
-      <div class="kp"><div><b>${unicas}</b><span>artigos únicos lidos</span></div><div><b>${lidas.length-unicas}</b><span>releituras</span></div>
-      <div><b>${Object.keys(e.ciclos).length}/${meta}</b><span>ciclos completos</span></div><div><b>${durTxt(segundos)}</b><span>tempo de leitura</span></div></div>
-      <h3>Ciclo ${c} · ${cicloNome}</h3><p>${feitos}/${total} dispositivos já disponíveis lidos · ${andamentos.filter(a=>a.completa).length}/${fila.length} normas concluídas.</p>
-      <progress max="${Math.max(1,total)}" value="${feitos}" aria-label="Progresso do conteúdo disponível"></progress>
-      ${ativa?`<p><b>${esc(ativa.nome)}</b>${ultimoArt?' · '+esc(ultimoArt.rotulo):''}</p><button class="btn gold" data-go="${leiRota(ativa,ultimoArt||leiProximoArt(e,ativa))}">Continuar de onde parei</button>`:''}
-      <div class="row"><label>Meta de ciclos <input class="inp" id="lei-meta" type="number" inputmode="numeric" min="1" max="100" value="${meta}"></label><button class="btn ghost" data-act="lei-meta">Salvar meta</button></div>
-    </div>
-    <div class="card"><h3>Ordem do ciclo</h3>${fila.map((n,i)=>{
-      const a=andamentos[i],estado=a.completa?'Concluída':n===ativa?'Em leitura':'Aguardando';
-      return `<div class="srow"><div class="si"><b>${i+1}. ${esc(n.nome)}</b><p class="mut">${estado} · ${a.lidas}/${a.total}${n.integral?'':' · consolidação pendente'}</p>
-       <progress max="${Math.max(1,a.total)}" value="${a.lidas}" aria-label="Progresso de ${esc(n.nome)}"></progress></div>
-       <button class="sm" data-go="${leiRota(n,n===ativa?leiProximoArt(e,n):null)}">${n===ativa?'Ler':'Consultar'}</button>
-       ${podeOrdenar?`<button class="sm" data-act="lei-ordem" data-id="${n.id}" data-inc="-1" aria-label="Subir ${esc(n.nome)}" ${i?'':'disabled'}>↑</button><button class="sm" data-act="lei-ordem" data-id="${n.id}" data-inc="1" aria-label="Descer ${esc(n.nome)}" ${i<fila.length-1?'':'disabled'}>↓</button>`:''}</div>`;
-    }).join('')}</div>
-    <div class="card"><h3>Leitura offline e progresso</h3><div class="row"><button class="btn ghost" data-act="lei-offline">Baixar para ler offline</button><button class="btn ghost" data-act="lei-exportar">Exportar progresso</button><label>Importar progresso <input type="file" id="lei-importar" accept=".json,application/json"></label></div><p class="mut" id="lei-offline-status"></p></div>`);
+    ${ativa?`<button class="lp-hero" data-go="${leiRota(ativa,proximo)}">
+      <span class="lp-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${am&&am.total?am.lidas/am.total*CC:0} ${CC}" transform="rotate(-90 40 40)"/></svg><b>${am&&am.total?Math.round(am.lidas*100/am.total):0}%</b></span>
+      <span class="lp-ht"><small>Continuar de onde parei</small><b>${esc(ativa.nome)}</b><span>${proximo?esc(proximo.rotulo)+' · ':''}${am?am.lidas+' de '+am.total+' lidos':''}</span></span>${ic('cr')}</button>`:''}
+    <div class="lp-kp"><div><b>${unicas}</b><span>artigos lidos</span></div><div><b>${lidas.length-unicas}</b><span>releituras</span></div><div><b>${Object.keys(e.ciclos).length}<small>/${meta}</small></b><span>ciclos</span></div><div><b>${durTxt(segundos)}</b><span>de leitura</span></div></div>
+    <div class="card lp-ciclo"><div class="lp-ch"><b>Ciclo ${c} · ${cicloNome}</b><span>${pct}%</span></div>
+      <span class="lp-bar"><i style="width:${pct}%"></i></span>
+      <p class="mut">${feitos} de ${total} dispositivos · ${andamentos.filter(a=>a.completa).length} de ${fila.length} normas concluídas · versão de prova (corte ${br(leiAcervo.corte)}) · ${leiFonte(leiAcervo.edital,'edital')}</p></div>
+    <div class="card"><div class="lp-ch"><b>Ordem do ciclo</b>${podeOrdenar?`<button class="sm" data-act="lei-reord">↕ Reordenar</button>`:''}</div>
+    <div class="lp-list ${leiPref(e,'reord',false)&&podeOrdenar?'reord':''}">${fila.map((n,i)=>{
+      const a=andamentos[i],st=a.completa?'ok':n===ativa?'on':'esp',p=a.total?Math.round(a.lidas*100/a.total):0;
+      return `<div class="lp-row ${st}"><span class="lp-n">${a.completa?ic('ck'):i+1}</span>
+       <button class="lp-info" data-go="${leiRota(n,n===ativa?leiProximoArt(e,n):null)}"><b>${esc(n.nome)}</b><small>${a.completa?'Concluída':n===ativa?'Em leitura':'Aguardando'} · ${a.lidas}/${a.total}${n.integral?'':' · texto em consolidação'}</small><span class="lp-bar lp-mini"><i style="width:${p}%"></i></span></button>
+       <span class="lp-ord"><button data-act="lei-ordem" data-id="${n.id}" data-inc="-1" aria-label="Subir ${esc(n.nome)}" ${i?'':'disabled'}>↑</button><button data-act="lei-ordem" data-id="${n.id}" data-inc="1" aria-label="Descer ${esc(n.nome)}" ${i<fila.length-1?'':'disabled'}>↓</button></span>
+       <span class="lp-go">${n===ativa?'<em>Ler</em>':ic('cr')}</span></div>`;
+    }).join('')}</div></div>
+    <details class="card lp-mais"><summary>⚙ Meta, leitura offline e backup</summary>
+      <div class="row"><label>Meta de ciclos <input class="inp" id="lei-meta" type="number" inputmode="numeric" min="1" max="100" value="${meta}" style="max-width:90px"></label><button class="btn ghost" data-act="lei-meta">Salvar meta</button></div>
+      <div class="row"><button class="btn ghost" data-act="lei-offline">Baixar para ler offline</button><button class="btn ghost" data-act="lei-exportar">Exportar progresso</button><label class="btn ghost">Importar progresso <input type="file" id="lei-importar" accept=".json,application/json" hidden></label></div><p class="mut" id="lei-offline-status"></p></details>`);
   $('lei-importar').addEventListener('change',async ev=>{
     try{
       const f=ev.target.files[0];
@@ -3805,6 +3824,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){leiSalvarT
 window.addEventListener('pagehide',()=>{leiSalvarTempo();leiSalvarPosicao()});
 
 async function leiAcao(acao,el) {
+  if(acao==='lei-reord'){const e0=leiEstado();e0.preferencias.reord={v:!leiPref(e0,'reord',false),t:Date.now()};leiGravar(e0);document.querySelector('.lp-list')?.classList.toggle('reord',e0.preferencias.reord.v);return}
   if(acao==='lei-nota-i'){el.classList.toggle('open');return}
   if(acao==='lei-lembrar'){const e0=leiEstado(),on=!leiPref(e0,'lembrar',false);e0.preferencias.lembrar={v:on,t:Date.now()};leiGravar(e0);$('lei-texto')?.classList.toggle('lei-lembrar',on);el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);toast(on?'Toque nas palavras escondidas para lembrar':'Texto completo');return}
   leiSalvarTempo();
