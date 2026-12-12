@@ -577,6 +577,7 @@ body.lei-full .lei-side{background:rgba(255,255,255,.6)!important;border-color:r
 body.lei-full .lei-texto{font-family:var(--rd)!important;color:#2b2723!important;line-height:1.85!important}
 body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 .alt.cut .qtext{color:var(--mut)}
+.alt.oth{display:none}.othb{display:block;width:100%;margin:2px 0 10px;border:1.5px dashed var(--line);background:transparent;border-radius:12px;padding:10px;font-weight:800;color:var(--g7);font-size:14.5px}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -4509,6 +4510,7 @@ function ghUndo(){const b=LS.get(P+'gh-bkp',null);if(!b)return;LS.set(P+'qupd',b
   const log=LS.get(P+'synclog',[]);log.push({quando:new Date().toLocaleString('pt-BR'),resumo:'Desfeita a atualização de '+b.quando});LS.set(P+'synclog',log.slice(-50));toast('Atualização desfeita ✓',1);setTimeout(()=>location.reload(),1000)}
 
 /* ---------- original do caderno e explicação por IA ---------- */
+const OUTRAS=new Set();
 const OG=new Set(),REV=new Set();
 function origHTML(seg,pg){if(!seg||!pg)return'<p class="mut">Imagem do caderno indisponível.</p>';return seg.map(([pi,y0,y1])=>{const a=Math.max(0,y0-22),b=y1+28;return`<div class="og" style="aspect-ratio:2400/${b-a}"><img loading="lazy" src="pag/${esc(pg)}-${pad2(pi+1)}.webp" alt="Trecho do caderno original, página ${pi+1}" style="margin-top:-${(a/24).toFixed(3)}%"></div>`}).join('')+'<p class="leg">Imagem do caderno original da FCC (é a referência em caso de diferença no texto).</p>'}
 function iaBox(qi){const c=LS.get(P+'exp-'+qi,null);if(c)return`<div class="iab"><h4>🤖 Comentário gerado por IA</h4><div style="white-space:pre-wrap">${fmtAI(c)}</div><p class="leg">Não é comentário oficial da FCC. Confira o fundamento na lei.</p></div>`;return`<button class="btn ghost" data-act="iaexp" hidden style="margin-top:12px">🤖 Explicar as alternativas (IA)</button>`}
@@ -4554,7 +4556,7 @@ function questao(m){
   ${rl?`<div class="row" style="margin:-4px 0 12px"><button class="sm" data-act="ink" id="inkb">✏️ Escrever no enunciado</button><button class="sm" data-act="inkclr">Apagar escrita</button></div>`:''}
   ${q.it?`<div class="lgd"><span><i style="color:var(--okb)">V</i>Verdadeiro</span><span><i style="color:#e53935">F</i>Falso</span><span>${ic('zz')}Marcar (zigue-zague = F)</span></div>`:''}
   <div class="alts">${q.o.map((t,k)=>{let c='';const isSel=S.ans[qi]===k;if(isSel)c+=' sel';if(cut[k])c+=' cut';
-    if(shown){c=c.replace(' sel','');if(k===q.a)c+=' ok';else if(k===sent)c+=' bad'}
+    if(shown){c=c.replace(' sel','');if(k===q.a)c+=' ok';else if(k===sent)c+=' bad';else if(!q.anulada&&!OUTRAS.has(qi))c+=' oth'}
     const temCorrecoes=shown&&!q.anulada&&k!==q.a;
     const legado=q.err?.[k];
     const ajustes=temCorrecoes?(CORRECOES_ALTERNATIVAS[q.id]?.[k]||(legado&&legado!=='*'?[[legado,'']]:[])):[];
@@ -4563,6 +4565,7 @@ function questao(m){
     const status=shown?(k===q.a?'<div class="exp"><b>Gabarito oficial.</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown?(k===q.a?ic('ck'):k===sent?ic('x'):ic('x')):isSel?ic('ck'):ic('x');
     return`<div class="alt${c}" data-k="${k}"><span class="lt">${L[k]}</span><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="${cut[k]?'Desfazer risco da':'Riscar a'} alternativa ${L[k]}">${right}</button></div>`}).join('')}</div>
+  ${shown&&!q.anulada?`<button class="othb" data-act="outras">${OUTRAS.has(qi)?'▴ Esconder as outras alternativas':`▾ Ver as outras alternativas (${[0,1,2,3,4].filter(k=>k!==q.a&&k!==sent).length})`}</button>`:''}
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
   ${sent!==undefined&&!shown&&g!=='pend'?'<div class="gabh pend">Resposta confirmada. Modo simulado: o gabarito aparece ao finalizar.</div>':''}
   ${shown?(q.anulada?'<div class="gabh an">Questão anulada no gabarito definitivo: ponto atribuído a todos. Não entra no caderno de erros.</div>':ok?'<div class="gabh ok">✅ Você acertou!</div>':`<div class="gabh bad">Gabarito: ${L[q.a]} · Você marcou: ${L[sent]}</div>`):''}
@@ -4715,6 +4718,7 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='outras'&&SET&&S){const qi=SET.qs[S.cur];OUTRAS.has(qi)?OUTRAS.delete(qi):OUTRAS.add(qi);questao($('qm'));return}
   if(a==='why'&&SET&&S){const qi=SET.qs[S.cur],w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao($('qm'));toast(S.why[qi]?'Motivo salvo no caderno de erros':'Motivo removido');return}
   if(a==='quick')return quickSet(el.dataset.k,+el.dataset.n||20);
   if(a==='menu'){const m=$('mnu');if(m){m.hidden=!m.hidden;el.setAttribute('aria-expanded',!m.hidden)}return}
