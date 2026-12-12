@@ -28,6 +28,7 @@ const Q = new Map(banco.questoes.map(q => [q.id, q]));
 // ---------- 1. Leis: baixar e comparar ----------
 function htmlParaTexto(h) {
   return h.replace(/\s+/g, ' ').replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(strike|s|del)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ') // texto riscado no Planalto = redação revogada
     .replace(/<(br|p|div|tr|li|h\d)[^>]*>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
