@@ -8,6 +8,7 @@
     {
       "id": "lc80",
       "nome": "LC Federal 80/1994",
+      "guia": {"resumo": "Organiza a Defensoria Pública e estabelece normas gerais para a atuação da instituição, suas funções e os direitos das pessoas assistidas.", "cobranca": "Distinguir princípios, objetivos e funções institucionais e reconhecer exemplos de orientação jurídica e solução extrajudicial. Priorize os arts. 1º a 4º-A."},
       "fonte": "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html",
       "nota": "Texto articulado da edição atualizada da Câmara. Dispositivos vetados e revogados identificados na fonte.",
       "prova": [
@@ -1888,6 +1889,7 @@
     {
       "id": "lc01",
       "nome": "LC Estadual 01/1990",
+      "guia": {"resumo": "Organiza a Defensoria Pública do Amazonas e disciplina seus órgãos, atribuições e a carreira de defensor público.", "cobranca": "Identificar quem indica, nomeia e substitui o Defensor Público-Geral e reconhecer a ordem das classes da carreira. Comece pelos arts. 8º e 42."},
       "fonte": "https://sapl.al.am.leg.br/norma/796",
       "nota": "Art. 8º, § 2º, e art. 42 conferidos nos atos oficiais. Falta fechar a consolidação do estatuto com as LC 267/2024 e 288/2026.",
       "prova": [
@@ -1925,6 +1927,7 @@
     {
       "id": "l4077",
       "nome": "Lei AM 4.077/2014",
+      "guia": {"resumo": "Institui o quadro de servidores auxiliares da DPE-AM e o plano de cargos, carreiras e remunerações.", "cobranca": "No art. 31, diferenciar o adicional de desempenho da gratificação por comarca de difícil provimento. Atenção à natureza indenizatória, à incorporação e aos valores por nível."},
       "fonte": "https://sapl.al.am.leg.br/norma/8531",
       "nota": "Dispositivos do art. 31 conferidos. Falta consolidar os demais artigos e anexos após as alterações.",
       "prova": [
@@ -1956,6 +1959,7 @@
     {
       "id": "l1762",
       "nome": "Lei AM 1.762/1986",
+      "guia": {"resumo": "É o estatuto dos servidores públicos civis do Amazonas. Trata de ingresso, direitos, deveres e disciplina funcional.", "cobranca": "Distinguir formas de provimento e vacância e relacionar deveres, proibições e penalidades. Confira os requisitos e prazos na redação aplicável à prova."},
       "fonte": "https://sapl.al.am.leg.br/norma/6213",
       "nota": "Texto original localizado. A redação consolidada e a alteração pela Lei 8.197/2026 ainda precisam de conferência.",
       "prova": [],
@@ -1972,6 +1976,7 @@
     {
       "id": "cf",
       "nome": "Constituição Federal",
+      "guia": {"resumo": "Organiza o Estado e os Poderes, protege direitos fundamentais e disciplina a Administração Pública e a Defensoria.", "cobranca": "Aplicar as exceções à inviolabilidade do domicílio, distinguir regras de acesso a cargos e identificar o papel da Defensoria. Comece pelos arts. 5º, 37 e 134."},
       "fonte": "https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142",
       "nota": "Recorte para estudo. Na versão de prova foram retirados acréscimos da EC 142/2026 e ficaram pendentes os arts. 22, 40 e 103-B afetados por substituições posteriores ao corte. A consulta atual mostra a edição da Câmara até a EC 142/2026.",
       "prova": [
@@ -7831,6 +7836,7 @@
     {
       "id": "ec45",
       "nome": "EC 45/2004",
+      "guia": {"resumo": "Reforma o Judiciário, cria o Conselho Nacional de Justiça e altera dispositivos sobre autonomia institucional.", "cobranca": "Identificar a autonomia das Defensorias estaduais e a iniciativa de sua proposta orçamentária no art. 134, § 2º, da Constituição."},
       "fonte": "https://legis.senado.leg.br/norma/540648/publicacao/15713656",
       "nota": "Ato original da Reforma do Judiciário. Em matérias alteradas posteriormente, consulte a Constituição na versão de prova.",
       "prova": [
@@ -8152,6 +8158,7 @@
     {
       "id": "ec80",
       "nome": "EC 80/2014",
+      "guia": {"resumo": "Reforça o papel constitucional da Defensoria, explicita seus princípios e acrescenta ao ADCT uma regra sobre a distribuição de defensores.", "cobranca": "Associar a atuação judicial e extrajudicial aos princípios de unidade, indivisibilidade e independência funcional. No ADCT, observar demanda e população."},
       "fonte": "https://www2.camara.leg.br/legin/fed/emecon/2014/emendaconstitucional-80-4-junho-2014-778857-publicacaooriginal-144316-pl.html",
       "nota": "Ato promulgado sobre a Defensoria e o ADCT. O prazo do ADCT é disposição transitória da emenda.",
       "prova": [
@@ -8207,6 +8214,7 @@
     {
       "id": "ceam",
       "nome": "Constituição do Amazonas",
+      "guia": {"resumo": "Organiza o Estado do Amazonas e prevê regras sobre seus Poderes, administração e instituições estaduais.", "cobranca": "Identificar quais regras estaduais tratam da organização e da autonomia da Defensoria e distinguir competências estaduais das federais."},
       "fonte": "https://sapl.al.am.leg.br/norma/10048",
       "nota": "Edição oficial em PDF compilada até a EC estadual 137/2024. Alterações posteriores precisam ser consolidadas até o corte.",
       "prova": [],
@@ -8222,6 +8230,7 @@
     {
       "id": "l14133",
       "nome": "Lei 14.133/2021",
+      "guia": {"resumo": "Estabelece as regras gerais de licitação e contratação pública, do planejamento até a execução e a aplicação de sanções.", "cobranca": "Distinguir modalidades de critérios de julgamento e aplicar dispensa ou inexigibilidade em casos práticos. Priorize também registro de preços, fiscalização, alterações contratuais e sanções."},
       "fonte": "https://www2.camara.leg.br/legin/fed/lei/2021/lei-14133-1-abril-2021-791222-normaatualizada-pl.html",
       "nota": "Texto articulado atualizado na edição oficial consultada, com a alteração da Lei 15.471/2026 publicada em 21/07/2026. Regulamentos e valores atualizados por decreto exigem conferência própria.",
       "prova": [
@@ -11187,6 +11196,7 @@
     {
       "id": "correlatas",
       "nome": "Normas complementares",
+      "guia": {"resumo": "Reúne normas de apoio aos temas do edital. O Decreto-Lei 200/1967 ajuda a estudar a organização da Administração Federal.", "cobranca": "Distinguir administração direta de indireta e reconhecer as entidades previstas nos arts. 4º e 5º do Decreto-Lei 200/1967."},
       "fonte": "https://transparencia.defensoria.am.def.br/atos-normativos/leis/",
       "nota": "Seleção de normas estaduais ainda em conferência. O exemplo federal abaixo complementa organização administrativa.",
       "prova": [

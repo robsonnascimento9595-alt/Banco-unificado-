@@ -60,6 +60,9 @@ details.pmh>summary{cursor:pointer;list-style:none;display:flex;justify-content:
 .lei-texto table.lei-qd{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92em}.lei-texto .lei-qd th,.lei-texto .lei-qd td{border:1px solid var(--line,#ddd);padding:8px 10px;text-align:left;vertical-align:top}.lei-texto .lei-qd th{background:rgba(0,0,0,.05)}
 .lei-texto .lei-peg{border-left:4px solid #d9a33a;background:#fff6dd;padding:10px 12px;border-radius:0 8px 8px 0;margin:12px 0}.lei-texto .lei-peg ul{margin:6px 0 0;padding-left:20px}
 .lei-escuro .lei-texto .lei-peg{background:rgba(217,163,58,.15)}
+.lei-guia{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.94rem}
+.lei-guia summary{font-weight:700;cursor:pointer}
+.lei-guia p{margin:.45em 0 0}
 .lei-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lei-top h3{margin:0;flex:1 1 auto;font-size:17px}
 .lei-leitor:not(.lei-opc-on) .lei-x{display:none}
 .lei-leitor .lei-fnome,.lei-rail{display:none}
@@ -3637,6 +3640,11 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
     <div class="card lei-leitor ${tema==='escuro'?'lei-escuro':''}" style="--lei-fonte:${tamanho}px;--lei-brilho:${leiPref(e,'brilho',100)/100}">
       <div class="lei-top"><h3>${esc(n.nome)}</h3>${a?`<span class="lei-pos"><span><b>${i+1}</b> de ${artigos.length}</span><small>${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</small></span>`:''}${a?`<span class="lei-prog" aria-hidden="true"><i style="width:${Math.round((i+1)*100/artigos.length)}%"></i></span>`:''}<span class="lei-tbtn">${a?`<button class="btn gold sm" data-act="lei-cheia" aria-label="Tela cheia">⛶<span class="tx"> Tela cheia</span></button>`:''}<button class="sm" data-act="lei-opc" aria-expanded="false" aria-label="Opções">⚙<span class="tx"> Opções</span></button></span></div>
       <nav class="lei-chips" aria-label="Leis disponíveis">${leiAcervo.normas.filter(x=>x.prova.length||(x.atual||[]).length).map(x=>`<button class="${x.id===n.id?'on':''}" data-go="${leiRota(x,x.id===n.id?a:(leiAtiva(e)?.id===x.id?leiProximoArt(e,x):null),x.prova.length?'prova':'atual')}" ${x.id===n.id?'aria-current="true"':''}>${esc(x.nome)}</button>`).join('')}</nav><p class="lei-x">${v==='prova'?'Versão de prova · '+br(leiAcervo.corte):'Consulta atual · '+br(n.conferida)} · ${podeMarcar?'Lei ativa no ciclo '+c:'Consulta livre'}</p>
+      ${n.guia?`<details class="lei-guia" ${i===0?'open':''}>
+        <summary>Resumo da norma e o que a FCC pode cobrar</summary>
+        <p><b>O que trata.</b> ${esc(n.guia.resumo)}</p>
+        <p><b>Na prova.</b> ${esc(n.guia.cobranca)}</p>
+      </details>`:''}
       <div class="row lei-x"><button class="sm" data-go="${leiRota(n,a,'prova',consulta)}" ${v==='prova'?'disabled':''}>Versão de prova</button><button class="sm" data-go="${leiRota(n,a,'atual',consulta)}" ${v==='atual'||!n.atual?'disabled':''}>Consulta atual</button></div>
       <p class="mut lei-x">${esc(n.nota)} ${leiFonte(a?.fonte||n.fonte,'Fonte oficial')}.</p>
       ${n.originais.length?`<details class="lei-x"><summary>Originais e alterações oficiais</summary>${n.originais.map((url,i)=>`<p>${leiFonte(url,'Documento '+(i+1))}</p>`).join('')}</details>`:''}
