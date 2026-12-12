@@ -3339,12 +3339,38 @@ const REFERENCIAS_TREINO = {
   'Q01-21':'Constituição Federal, art. 14, §§ 1º e 2º',
   'Q01-25':'Constituição Federal, art. 16'
 };
+// Citações verificadas quando o cadastro traz apenas a explicação ou classifica a questão como teórica.
+const REFERENCIAS_QUESTOES = {
+  'fcc-al-ms-2026-25-t002-q42':'Lei 14.133/2021, art. 156',
+  'fcc-al-ms-2026-25-t002-q67':'Lei 12.527/2011, art. 8º, caput',
+  'fcc-cpu-pe-2026-48-t004-q54':'Constituição Federal, art. 41, § 3º',
+  'fcc-mpe-pi-2025-10-t002-q47':'Constituição Federal, art. 5º, XXV'
+};
+const LEITURAS_COMPLEMENTARES_QUESTOES = {
+  'fcc-mpe-ap-2026-a01-t003-q21':'Decreto federal 9.203/2017, art. 2º, I',
+  'fcc-mpe-ap-2026-a01-t003-q26':'Constituição Federal, art. 74, e Decreto federal 9.203/2017, art. 17',
+  'fcc-mpe-ap-2026-a01-t003-q27':'Lei 14.133/2021, art. 11, I e II',
+  'fcc-trt-15-2025-25-t005-q42':'Decreto federal 11.246/2022, arts. 19 e 21',
+  'fcc-trt-1-2025-r18-t001-q42':'Constituição Federal, arts. 70 e 74',
+  'fcc-al-ms-2026-25-t002-q41':'Lei 4.717/1965, art. 2º, d, e Lei 9.784/1999, art. 50',
+  'fcc-al-ms-2026-25-t002-q48':'Constituição Federal, art. 37, caput',
+  'fcc-al-ms-2026-25-t002-q61':'Decreto-Lei 200/1967, arts. 4º, I, e 10',
+  'fcc-al-ms-2026-25-t002-q71':'Decreto federal 9.203/2017, art. 3º, V e VI',
+  'fcc-al-ms-2026-25-t002-q73':'Lei 13.460/2017, arts. 18 e 19',
+  'fcc-al-ms-2026-25-t002-q77':'Constituição Federal, art. 37, caput',
+  'fcc-al-ms-2026-25-t002-q79':'Lei 13.460/2017, arts. 13 e 18',
+  'fcc-cpu-pe-2026-48-t004-q59':'LC 101/2000, arts. 48 e 49',
+  'fcc-mpe-pi-2025-10-t002-q44':'Lei 9.784/1999, art. 2º',
+  'fcc-mpe-pi-2025-10-t002-q58':'Constituição Federal, art. 37, caput',
+  'fcc-mpe-se-2026-11-t001-q48':'Constituição Federal, art. 37, caput'
+};
 function referenciaQuestaoHTML(q) {
-  let referencia=REFERENCIAS_TREINO[q.id];
+  let referencia=REFERENCIAS_QUESTOES[q.id]||REFERENCIAS_TREINO[q.id];
+  const texto=q.fundamentacao_legal||'';
+  const inicio=texto.split(/\s+[—–]\s+|\.\s+(?=[A-ZÀ-Ú])|;\s+(?=[a-zà-ú])/u)[0];
   if(!referencia&&q.status_legislativo!=='nao_se_aplica'&&q.status_legislativo!=='pendente_revisao'){
-    // A fundamentação guarda a citação antes da explicação, que só deve aparecer na correção.
-    const inicio=(q.fundamentacao_legal||'').split(/\s+[—–]\s+|\.\s+(?=[A-ZÀ-Ú])|;\s+(?=[a-zà-ú])/u)[0];
-    if(/\barts?\.\s*\d|^Súmula\s+\d|^STF, Tema\s+\d/u.test(inicio)){
+    // Mostra apenas a citação. A explicação fica para a correção.
+    if(/\barts?\.\s*\d|^Súmula\s+\d|^STF, Tema\s+\d|^MCASP\b/u.test(inicio)){
       referencia=inicio.replace(/^CF\b/,'Constituição Federal').replace(/^Doutrina e /,'').replace(/\.$/,'');
     }else{
       const norma=/^(?:Lei(?: Complementar)?|Decreto(?:-Lei)?|EC)\s+[\d.]+\/\d{4}/i.exec(inicio);
@@ -3352,12 +3378,14 @@ function referenciaQuestaoHTML(q) {
     }
   }
   if(!referencia&&/^(?:Lei(?: Complementar)?|Decreto(?:-Lei)?|EC)\s+[\d.]+\/\d{4}$/i.test(q.t||''))referencia=q.t+' · artigo não cadastrado';
-  const tema=q.topic||((q.t&&q.t!=='Geral')?q.t:q.m);
-  if(!referencia&&!tema)return '';
-  const leitura=q.id==='fcc-mpe-ap-2026-a01-t003-q21'
-    ?' · Leitura complementar: <a href="https://www2.camara.leg.br/legin/fed/decret/2017/decreto-9203-22-novembro-2017-785782-normaatualizada-pe.html" target="_blank" rel="noopener noreferrer">Decreto federal 9.203/2017, art. 2º, I</a>'
-    :'';
-  return `<p class="referencia-questao mut"><b>${referencia?'Referência':'Assunto'}</b> · ${esc(referencia||tema)}${leitura}</p>`;
+  const tema=q.topic||((q.t&&q.t!=='Geral')?q.t:q.m)||'Assunto não cadastrado';
+  const complementar=LEITURAS_COMPLEMENTARES_QUESTOES[q.id];
+  const base=referencia||complementar;
+  const rotulo=referencia?'Referência':complementar?'Leitura complementar':'Base';
+  const situacao=q.status_legislativo==='pendente_revisao'?'Referência legal em revisão'
+    :q.status_legislativo==='nao_se_aplica'||q.topic||/^Doutrina\b/u.test(inicio)?'Conteúdo teórico, sem artigo específico'
+    :'Artigo ainda não cadastrado';
+  return `<p class="referencia-questao mut"><b>Assunto</b> · ${esc(tema)} · <b>${rotulo}</b> · ${esc(base||situacao)}</p>`;
 }
 function prioridadeQuestaoHTML(q,autoral=false) {
   const alta=autoral||q.m==='Língua Portuguesa'||q.m==='Legislação Institucional'
