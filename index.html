@@ -3547,6 +3547,9 @@ function quiz(){
 function questao(m){
   {const q0=QB[SET.qs[S.cur]];if(q0&&(q0.orig||q0.fmt)&&!OG.has('x'+q0.id)){OG.add(q0.id);OG.add('x'+q0.id)}}
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],sent=S.sent[qi],g=gab(q),shown=sent!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
+  const apoio=q.txt?txOf(q.txt):null;
+  const apoioVisivel=apoio&&(apoio.t?.trim()||apoio.seg?.length
+    ||(apoio.cab&&!/^Atenção: (?:Para responder às questões de números \d+ a \d+, considere a Constituição Federal de 1988|Considere a Constituição Federal de 1988 para responder às questões de números \d+ a \d+)\.$/i.test(apoio.cab.trim())));
   const rl=q.m==='Raciocínio Lógico'||q.ink,prevTxt=S.cur>0&&(QB[SET.qs[S.cur-1]]||{}).txt===q.txt;
   const mk=S.mk[qi]||{},sk=S.sk[qi]||{},cut=S.cut[qi]||{},vx=S.vx[qi]||{},ok=shown&&isOk(q,sent),x=q.x||[];
   const pv=PROVAS[q.prova]||{};const badge=g==='prov'?'<span class="chip w">Gabarito preliminar</span>':g==='pend'?`<span class="chip b">${pv.gabarito==='a_confirmar'?'Gabarito a confirmar':'Correção pendente'}</span>`:g==='pos'?'<span class="chip">Gabarito pós-recursos</span>':g==='prop'?'<span class="chip">Comentário didático</span>':'<span class="chip">Gabarito definitivo</span>';
@@ -3556,7 +3559,7 @@ function questao(m){
   <div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 ${OG.has(qi)?'Esconder':'Ver'} no caderno original</button>${q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':''}</div>
   <div id="ogw" ${OG.has(qi)?'':'hidden'}>${OG.has(qi)?origHTML(q.seg,q.pg):''}</div>
   <div class="tt"><span>${esc(fonteLonga(q))}</span><span style="margin-left:auto">Simulado: <b id="tm">${fmt(SET.dur-S.used)}</b></span><button data-act="pause">${S.paused&&!S.fin?'▶ Continuar':'⏸ Pausar'}</button></div></details>
-  ${q.txt&&txOf(q.txt)?(()=>{const T=txOf(q.txt);return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
+  ${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
   ${(q.img||[]).map((src,i)=>/^data:image\//.test(src)?`<img class="qimg" src="${esc(src)}" alt="Imagem ${i+1} da questão">`:'').join('')}
   ${prioridadeQuestaoHTML(q)}
   <div class="stemwrap" id="sw"><div class="stem ${rl?'rl':''}">${stemHTML(q)}</div><canvas id="ink"></canvas></div>
