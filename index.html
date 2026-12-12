@@ -2717,6 +2717,13 @@ function words(text,zone,ctr){ctr=ctr||{i:0};return toks(text).map(t=>/^\s+$/.te
 // Ajustes conferidos no texto de apoio ou no dispositivo citado na explicação.
 // Uma lista vazia indica que a alternativa inteira deve ser explicada por nota.
 const CORRECOES_ALTERNATIVAS = {
+  'fcc-trt-15-2025-25-t005-q32': [
+    [['não podia','podia']],
+    [['não podia','podia']],
+    [['não podia','podia']],
+    [['a única exceção','uma das exceções']],
+    null
+  ],
   'fcc-mpe-ap-2026-a01-t003-q02': [null,null,null,null,[]],
   'fcc-mpe-ap-2026-a01-t003-q09': [
     null,
@@ -2727,6 +2734,13 @@ const CORRECOES_ALTERNATIVAS = {
   ]
 };
 const NOTAS_ALTERNATIVAS = {
+  'fcc-trt-15-2025-25-t005-q32': [
+    'Incompleta. Flagrante e desastre são exceções, mas faltou a prestação de socorro, que permitia a entrada de Matias. A E traz a regra completa.',
+    'Incompleta. A determinação judicial permite a entrada durante o dia, mas prestar socorro é outra exceção e pode ocorrer à noite, sem ordem judicial. A E inclui as duas hipóteses.',
+    'Incompleta. Apresenta a regra geral sem nenhuma exceção. Matias podia entrar para prestar socorro. A E inclui as exceções do art. 5º, XI.',
+    'O erro está em “a única exceção”. Prestar socorro permite a entrada, mas também há flagrante delito, desastre e determinação judicial durante o dia.',
+    'Completa. O art. 5º, XI, permite a entrada sem consentimento em flagrante delito, desastre, para prestar socorro ou, durante o dia, por determinação judicial. Matias entrou para prestar socorro.'
+  ],
   'fcc-mpe-ap-2026-a01-t003-q09': [
     'O art. 7º, VI e VIII, garante os dois direitos descritos.',
     'O aviso prévio tem mínimo de trinta dias (art. 7º, XXI).',
