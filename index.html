@@ -223,7 +223,10 @@ details.apoio summary{padding:12px;font-weight:900;color:var(--g7);min-height:46
 .w{border-radius:3px}
 .w.my{background:#ffe866;color:#111}.w.mg{background:#9ff0b4;color:#111}.w.mp{background:#ffc0dd;color:#111}.w.mb{background:#a9d4ff;color:#111}
 .w.st{text-decoration:line-through;text-decoration-color:#e0201a;text-decoration-thickness:2.5px}
-.w.eu{text-decoration:underline;text-decoration-color:#e0201a;text-decoration-thickness:2.5px;text-underline-offset:3px}
+.erro-trecho{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.acerto-trecho{color:var(--okb);font-weight:650}
+.nota-alternativa{margin:6px 0 0;color:var(--mut);font-size:.82em;line-height:1.35}
+
 .alts{display:flex;flex-direction:column;gap:9px}
 .alt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid #d9d0bb;border-radius:12px;padding:9px 6px 9px 10px;touch-action:pan-y}
 :root[data-theme=dark] .alt{border-color:var(--line)}
@@ -232,7 +235,7 @@ details.apoio summary{padding:12px;font-weight:900;color:var(--g7);min-height:46
 .alt .cutb{flex:none;width:42px;height:38px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center;opacity:.35}
 .alt .cutb svg{width:22px;height:22px}
 .alt.cut .cutb{opacity:1;color:#5d594d}
-.alt.cut .qtext{color:var(--mut);text-decoration:line-through;text-decoration-color:#8a8576;text-decoration-thickness:1.5px}
+.alt.cut:not(.corrigida) .qtext{color:var(--mut);text-decoration:line-through;text-decoration-color:#8a8576;text-decoration-thickness:1.5px}
 .alt.cut .lt{opacity:.55}
 .alt.sel{background:#dcefd4;border-color:var(--okb)}.alt.sel .lt{background:var(--ok);border-color:var(--ok);color:#fff}
 :root[data-theme=dark] .alt.sel{background:#24402d}
@@ -2701,7 +2704,52 @@ const CAP={};const use=n=>{if(!CAP[n])CAP[n]=(window.claude&&window.claude.use?w
 /* ---------- palavras ---------- */
 const toks=t=>String(t).split(/(\s+)/).filter(x=>x!=='');
 function words(text,zone,ctr){ctr=ctr||{i:0};return toks(text).map(t=>/^\s+$/.test(t)?(t.includes('\n')?t.replace(/[^\n]/g,'').replace(/\n/g,'<br>'):' '):`<span class="w" data-z="${zone}" data-i="${ctr.i++}">${esc(t)}</span>`).join('')}
-function errSet(text,err){if(!err)return null;if(err==='*')return'all';const a=text.indexOf(err);if(a<0)return null;const b=a+err.length,set=new Set();let pos=0,i=0;toks(text).forEach(t=>{if(/^\s+$/.test(t)){pos+=t.length;return}if(pos<b&&pos+t.length>a)set.add(i);i++;pos+=t.length});return set}
+// Ajustes conferidos no texto de apoio ou no dispositivo citado na explicação.
+// Uma lista vazia indica que a alternativa inteira deve ser explicada por nota.
+const CORRECOES_ALTERNATIVAS = {
+  'fcc-mpe-ap-2026-a01-t003-q02': [null,null,null,null,[]],
+  'fcc-mpe-ap-2026-a01-t003-q09': [
+    null,
+    [['no máximo','no mínimo']],
+    [['voluntário ou involuntário','involuntário']],
+    [['oito','seis'],['sempre','preferencialmente']],
+    [['no máximo','no mínimo']]
+  ]
+};
+const NOTAS_ALTERNATIVAS = {
+  'fcc-mpe-ap-2026-a01-t003-q09': [
+    'O art. 7º, VI e VIII, garante os dois direitos descritos.',
+    'O aviso prévio tem mínimo de trinta dias (art. 7º, XXI).',
+    'O seguro-desemprego é devido em caso de desemprego involuntário (art. 7º, II).',
+    'Nos turnos ininterruptos de revezamento, a regra é de seis horas, salvo negociação coletiva. O descanso é preferencialmente aos domingos (art. 7º, XIV e XV).',
+    'A hora extra tem adicional de pelo menos 50% (art. 7º, XVI).'
+  ]
+};
+function palavrasCorrigidas(texto,zona,ajustes) {
+  let fim=0;
+  const intervalos=ajustes.flatMap(([erro,correcao])=>{
+    if(!erro||erro==='*')return [];
+    const inicio=texto.indexOf(erro,fim);
+    if(inicio<0)return [];
+    fim=inicio+erro.length;
+    return [{inicio,fim,correcao}];
+  });
+  let pos=0,indice=0;
+  return toks(texto).map(t=>{
+    const inicio=pos;
+    pos+=t.length;
+    if(/^\s+$/.test(t))return t.includes('\n')?t.replace(/[^\n]/g,'').replace(/\n/g,'<br>'):' ';
+    let html='', cursor=inicio;
+    for(const trecho of intervalos){
+      if(trecho.inicio>=pos||trecho.fim<=inicio)continue;
+      const a=Math.max(inicio,trecho.inicio),b=Math.min(pos,trecho.fim);
+      html+=esc(texto.slice(cursor,a))+`<del class="erro-trecho">${esc(texto.slice(a,b))}</del>`;
+      if(b===trecho.fim&&trecho.correcao)html+=` <ins class="acerto-trecho">${esc(trecho.correcao)}</ins>`;
+      cursor=b;
+    }
+    return `<span class="w" data-z="${zona}" data-i="${indice++}">${html+esc(texto.slice(cursor,pos))}</span>`;
+  }).join('');
+}
 function stemHTML(q){
   if(!q.it)return words(q.e,'s');
   const ctr={i:0},out=[];let items=[];const flush=()=>{if(items.length){out.push(`<div class="its">${items.join('')}</div>`);items=[]}};
@@ -3470,7 +3518,7 @@ function questao(m){
   const rl=q.m==='Raciocínio Lógico'||q.ink,prevTxt=S.cur>0&&(QB[SET.qs[S.cur-1]]||{}).txt===q.txt;
   const mk=S.mk[qi]||{},sk=S.sk[qi]||{},cut=S.cut[qi]||{},vx=S.vx[qi]||{},ok=shown&&isOk(q,sent),x=q.x||[];
   const pv=PROVAS[q.prova]||{};const badge=g==='prov'?'<span class="chip w">Gabarito preliminar</span>':g==='pend'?`<span class="chip b">${pv.gabarito==='a_confirmar'?'Gabarito a confirmar':'Correção pendente'}</span>`:g==='pos'?'<span class="chip">Gabarito pós-recursos</span>':g==='prop'?'<span class="chip">Comentário didático</span>':'<span class="chip">Gabarito definitivo</span>';
-  const cm=k=>x[k]?esc(x[k]):'<span class="nocm">Comentário ainda não preparado.</span>';
+  const nota=k=>NOTAS_ALTERNATIVAS[q.id]?.[k]||x[k];
   const order=shown?[q.a].concat([0,1,2,3,4].filter(k=>k!==q.a)):[];
   m.innerHTML=`<div class="qcard"><details class="meta" ${OG.has(qi)?'open':''}><summary>Detalhes da questão · fonte e tempo</summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
   <div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 ${OG.has(qi)?'Esconder':'Ver'} no caderno original</button>${q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':''}</div>
@@ -3483,12 +3531,17 @@ function questao(m){
   ${q.it?`<div class="lgd"><span><i style="color:var(--okb)">V</i>Verdadeiro</span><span><i style="color:#e53935">F</i>Falso</span><span>${ic('zz')}Marcar (zigue-zague = F)</span></div>`:''}
   <div class="alts">${q.o.map((t,k)=>{let c='';const isSel=S.ans[qi]===k;if(isSel)c+=' sel';if(cut[k])c+=' cut';
     if(shown){c=c.replace(' sel','');if(k===q.a)c+=' ok';else if(k===sent)c+=' bad'}
-    const ex=shown?(q.x?`<div class="exp">${k===q.a?'<b>Certa.</b> ':k===sent?'<b>Você marcou. Errada.</b> ':'<b>Errada.</b> '}${cm(k)}</div>`:(k===q.a?'<div class="exp"><b>Gabarito oficial.</b></div>':k===sent?'<div class="exp"><b>Você marcou. Errada.</b></div>':'')):'';
+    const temCorrecoes=shown&&!q.anulada&&k!==q.a;
+    const legado=q.err?.[k];
+    const ajustes=temCorrecoes?(CORRECOES_ALTERNATIVAS[q.id]?.[k]||(legado&&legado!=='*'?[[legado,'']]:[])):[];
+    if(ajustes.length)c+=' corrigida';
+    const explicacao=shown&&!q.anulada&&nota(k)?`<p class="nota-alternativa">${esc(nota(k))}</p>`:'';
+    const status=shown?(k===q.a?'<div class="exp"><b>Gabarito oficial.</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown?(k===q.a?ic('ck'):k===sent?ic('x'):ic('x')):isSel?ic('ck'):ic('x');
-    return`<div class="alt${c}" data-k="${k}"><span class="lt">${L[k]}</span><div class="body"><div class="qtext">${words(t,'a'+k)}</div>${ex}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="${cut[k]?'Desfazer risco da':'Riscar a'} alternativa ${L[k]}">${right}</button></div>`}).join('')}</div>
+    return`<div class="alt${c}" data-k="${k}"><span class="lt">${L[k]}</span><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="${cut[k]?'Desfazer risco da':'Riscar a'} alternativa ${L[k]}">${right}</button></div>`}).join('')}</div>
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
   ${sent!==undefined&&!shown&&g!=='pend'?'<div class="gabh pend">Resposta confirmada. Modo simulado: o gabarito aparece ao finalizar.</div>':''}
-  ${shown?(q.anulada?'<div class="gabh an">Questão anulada no gabarito definitivo: ponto atribuído a todos. Não entra no caderno de erros.</div>':ok?'<div class="gabh ok">✅ Você acertou!</div>':`<div class="gabh bad">Gabarito: ${L[q.a]} · Você marcou: ${L[sent]}</div><p class="leg">Sublinhado em vermelho = onde está o erro.</p>`):''}
+  ${shown?(q.anulada?'<div class="gabh an">Questão anulada no gabarito definitivo: ponto atribuído a todos. Não entra no caderno de erros.</div>':ok?'<div class="gabh ok">✅ Você acertou!</div>':`<div class="gabh bad">Gabarito: ${L[q.a]} · Você marcou: ${L[sent]}</div>`):''}
   ${shown&&q.p?`<div class="peg"><h4>⚠️ Pegadinha da FCC</h4>${esc(q.p)}</div>`:''}
   ${shown&&q.s?`<div class="simp"><h4>💡 Me explique simples</h4>${safeHTML(q.s)}</div>`:''}
   ${shown&&q.c?`<div class="cur"><h4>💭 Curiosidade</h4>${esc(q.c)}</div>`:''}
@@ -3502,7 +3555,7 @@ function questao(m){
   <div class="tb"><div class="tbi">${toolbar(q)}</div></div>`;
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
-  if(shown&&!ok&&q.err&&q.err[sent]!==undefined){const es=errSet(q.o[sent],q.err[sent]);if(es)m.querySelectorAll(`.w[data-z="a${sent}"]`).forEach(w=>{if(es==='all'||es.has(+w.dataset.i))w.classList.add('eu')})}
+
   setupInk(qi);setupItems(qi);if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="avatar.webp" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
