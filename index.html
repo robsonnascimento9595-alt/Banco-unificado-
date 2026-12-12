@@ -3813,11 +3813,11 @@ function leiAnotSetup(){
   const msg=document.createElement('p');msg.className='lei-anotmsg';msg.setAttribute('aria-live','polite');t.insertAdjacentElement('beforebegin',msg);
   const key=P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
   let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,collapsed:innerWidth<480},LS.get(prefKey,{}));
-  let tool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0;
+  let tool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false;
   const clone=x=>JSON.parse(JSON.stringify(x));
   const savePref=()=>LS.set(prefKey,config);
-  const status=()=>{msg.textContent=(tool==='read'?'Leitura · role normalmente.':'Anotação · '+(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||''))+ (marks.length?' · '+marks.length+' anotação(ões) salva(s) nesta disposição.':Object.keys(layouts).some(k=>k!==layout&&layouts[k]?.length)?' · Há desenhos salvos em outro tamanho/orientação ou modo de leitura.':'');};
-  const persist=()=>{layouts[layout]=clone(marks);if(!LS.set(key,layouts)){toast('Sem espaço para salvar os desenhos. Exporte um backup e libere espaço.');return false}return true};
+  const status=()=>{msg.textContent=(tool==='read'?'Leitura · role normalmente.':'Anotação · '+(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||''))+ (marks.length?' · '+marks.length+(unsaved?' anotação(ões) ainda não salva(s).':' anotação(ões) salva(s) nesta disposição.'):Object.keys(layouts).some(k=>k!==layout&&layouts[k]?.length)?' · Há desenhos salvos em outro tamanho/orientação ou modo de leitura.':'');};
+  const persist=()=>{layouts[layout]=clone(marks);if(!LS.set(key,layouts)){unsaved=true;toast('Sem espaço para salvar os desenhos neste aparelho.');return false}unsaved=false;return true};
   function paintOne(s){
     const el=document.createElementNS(NS,s.tool==='text'?'text':'path');
     if(s.tool==='text'){el.setAttribute('x',s.points[0][0]);el.setAttribute('y',s.points[0][1]);el.setAttribute('fill',s.color);el.setAttribute('font-size',s.size);el.setAttribute('font-family','sans-serif');el.textContent=s.text;}
@@ -3841,7 +3841,7 @@ function leiAnotSetup(){
     const mode=document.body.classList.contains('lei-full')?'esquema':leiPref(leiEstado(),'modo','esquema');
     const next=mode+'-'+w+'x'+hh+'-'+getComputedStyle(t).fontSize;
     svg.setAttribute('viewBox','0 0 '+w+' '+hh);
-    if(layout!==next){layout=next;marks=clone(layouts[layout]||[]);undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
+    if(layout!==next){layout=next;marks=clone(layouts[layout]||[]);unsaved=false;undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
   }
   function changed(before){undo.push(before);if(undo.length>30)undo.shift();redo=[];persist();draw();ui()}
   function point(ev){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return [Math.round(Math.max(0,Math.min(v.width,(ev.clientX-r.left)*v.width/r.width))*10)/10,Math.round(Math.max(0,Math.min(v.height,(ev.clientY-r.top)*v.height/r.height))*10)/10]}
@@ -4001,7 +4001,7 @@ function leiEsquema(a,marca,novos=[]){
 
 function leiFullTexto(){const l=leiLeitor,t=$('lei-texto');if(!l?.a||!t||!document.body.classList.contains('lei-full'))return;
   if(leiPref(l.e,'modo','esquema')!=='esquema')t.innerHTML=leiTextoFormatado(l.n,l.a,l.v,l.e.marcas[l.ch]?.v||{},'esquema',false)}
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('lei-full')){document.body.classList.remove('lei-full');if(leiLeitor?.a&&leiPref(leiEstado(),'modo','esquema')!=='esquema')leiAbrirLeitor(leiEstado(),leiLeitor.n,leiLeitor.a.id,leiLeitor.v)}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('lei-full')){document.body.classList.remove('lei-full');if(leiLeitor?.a&&leiPref(leiEstado(),'modo','esquema')!=='esquema')leiAbrirLeitor(leiEstado(),leiLeitor.n,leiLeitor.a.id,leiLeitor.v,location.hash.endsWith('/consulta'))}});
 window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#lei-seca/ler/')&&document.body.classList.contains('lei-full')){document.body.classList.remove('lei-full');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}});
 
 document.addEventListener('click',ev=>{const b=ev.target.closest('.lei-lembrar b');if(b&&!ev.target.closest('[data-act]'))b.classList.toggle('rev')});
