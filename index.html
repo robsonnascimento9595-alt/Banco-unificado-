@@ -2671,6 +2671,7 @@ function weakMats(){const lg=LS.get(P+'log',[]),b={};lg.forEach(x=>{if(!x.m)retu
 const SK=r=>P+'st-'+r;
 function stQs(r){const st=LS.get(SK(r),null);return st&&st.qs&&st.qs.length?st.qs.filter(i=>QB[i]):null}
 function getSet(r){
+  if(r.startsWith('dpe-sab-'))return dpeSabadoSet(r.slice('dpe-sab-'.length));
   if(r.startsWith('dpe-am-treino-')){
     const grupo=r.slice('dpe-am-treino-'.length);
     if(Object.hasOwn(DPE_AM_GERAIS,grupo)){
@@ -2819,10 +2820,10 @@ function render(){
   let r=location.hash.slice(1)||'home';
   if(first){first=false;if(r!=='meu-cronograma'&&!r.startsWith('meu-cronograma/')&&r!=='dpe-am-gerais'){r='home';try{history.replaceState(null,'','#home')}catch(e){}}}
   route=r;SET=getSet(r);hideHL();closeDlg();TOOL=null;FOC=null;
-  if(SET&&SET.qs.length){S=Object.assign(blank(),LS.get(SK(r),{}));if(SET.dyn)S.qs=SET.qs;if(S.cur>=SET.qs.length)S.cur=0;
+  if(SET&&SET.qs.length){S=Object.assign(blank(),LS.get(SK(r),{}));if(SET.dyn)S.qs=SET.qs;if(SET.kind==='dpe-sab'){S.mode='final';S.paused=S.fin}if(S.cur>=SET.qs.length)S.cur=0;
     LS.set(P+'last',r);
     if(SET.kind==='rr'){const l=LS.get(P+'rrlist',[]);if(!l.includes(r)){l.unshift(r);LS.set(P+'rrlist',l.slice(0,60))}}
-    save();quiz()}
+    if(!dpeAtualizaTempo()){save();quiz()}}
   else{const empty=!!SET;S=null;SET=null;route='';if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else (PAGES[r]||home)();
     if(empty)toast(r==='rev-erros'?'Nenhum erro pendente para revisar 👏':r==='rev-esp'?'Nada vencido na revisão espaçada hoje 👏':'Ainda não há questões importadas aqui')}
   window.scrollTo(0,0)}
@@ -3162,7 +3163,8 @@ function home(){
   <div class="pc op" data-go="${og&&og.qs.length?'opgab-'+td:'simulados'}"><h3>${ic('rocket')}Operação Gabarito</h3><div class="mt">Meta: ${ogs?ogs.done:0}/60</div>
   <div class="donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--ok)" stroke-width="11" stroke-dasharray="${fill} ${C}"/></svg><div><b>${dom==null?'—':dom+'%'}</b><span>de domínio</span></div></div></div>
   </div>${cont}</section>
-  <main class="hm">${planoAtalho()}${sh('layers','Comece por aqui')}<div class="g4">
+  <main class="hm">${planoAtalho()}
+  <section class="card"><button class="lnk" data-go="simulados">${ic('list')}<span style="flex:1"><b>Simulado de sábado · DPE-AM</b><br><span class="mut">60 questões · 3 horas</span></span>${ic('cr')}</button></section>${sh('layers','Comece por aqui')}<div class="g4">
   <button class="sc dk" data-go="questoes">${ic('book')}<span><b>Resolver Questões</b><small>Escolha por matéria</small></span>${arw}</button>
   <button class="sc" data-go="simulados">${ic('list')}<span><b>Simulado</b><small>Módulo com tempo e correção completa</small></span>${arw}</button>
   <button class="sc" data-go="revisoes">${ic('cap')}<span><b>Revisão dos Erros</b><small>Suas questões para reforço</small></span>${arw}</button>
@@ -3195,8 +3197,9 @@ function drawEvo(box,days){if(!box)return;const data=evoData(days||14);
 
 /* ---------- linhas de conjuntos ---------- */
 function srow(r,s,extra){const sc=score(r,s),started=sc.done||Object.keys(sc.st.ans).length;
+  const ocultar=s.kind==='dpe-sab'&&!sc.st.fin;
   const stt=sc.st.fin?'Finalizado':started?'Em andamento · '+sc.done+'/'+sc.n:'Não iniciado';
-  return`<div class="srow"><div class="si"><b>${esc(s.title)}</b><div class="mut">${s.qs.length} questões · ${durTxt(s.dur)} · ${stt}</div>${extra||''}</div><div class="scr"><div class="g">✔ ${sc.ok}</div><div class="r">✘ ${sc.bad}</div><div class="mut">${sc.done?sc.pct+'%':'—'}</div></div><button class="fz" data-go="${r}" ${s.qs.length?'':'disabled'}>${sc.st.fin?'Ver':started?'Seguir':'Fazer'}</button></div>`}
+  return`<div class="srow"><div class="si"><b>${esc(s.title)}</b><div class="mut">${s.qs.length} questões · ${durTxt(s.dur)} · ${stt}</div>${extra||''}</div><div class="scr"><div class="g">✔ ${ocultar?'—':sc.ok}</div><div class="r">✘ ${ocultar?'—':sc.bad}</div><div class="mut">${!ocultar&&sc.done?sc.pct+'%':'—'}</div></div><button class="fz" data-go="${r}" ${s.qs.length?'':'disabled'}>${sc.st.fin?'Ver':started?'Seguir':'Fazer'}</button></div>`}
 function provaRow(p){const r='prova-'+p.id,s=getSet(r),n=s.qs.length;
   const g=`<span class="tag ${p.gabarito==='definitivo'||p.gabarito==='pos_recursos'?'ok':p.gabarito==='preliminar'?'w':'n'}">${GABTXT[p.gabarito]||'Correção pendente'}</span>`;
   if(!n)return`<div class="srow"><div class="si"><b>${esc(p.banca+' · '+p.concurso+' '+p.ano)}</b><div class="mut">${esc(p.cargo||'')} · 0 de ${p.total||'?'} questões importadas</div><div>${g} <span class="tag w">Aguardando PDFs</span></div></div><button class="fz" disabled>Fazer</button></div>`;
@@ -3213,12 +3216,91 @@ function questoesPage(){const bas=mats('basicas'),esp=mats('especificas');
   <div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="montar">Montar simulado</button><button class="btn ghost" data-go="favs">${ic('bm')}Favoritas (${getSet('favs').qs.length})</button><button class="btn ghost" data-go="busca">${ic('search')}Buscar</button><button class="btn ghost" data-go="importar">Importar questões</button></div>`)}
 
 /* ---------- simulados ---------- */
+
+/* ---------- simulado de sábado da DPE-AM ---------- */
+const DPE_SAB_RETIFICACAO='https://www.concursosfcc.com.br/concursos/dpeam124/edital_02_2026_retificacao_assinado.pdf';
+const DPE_SAB_INICIO='2026-12-12';
+const DPE_SAB_DURACAO=3*3600;
+const dataManaus=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Manaus',year:'numeric',month:'2-digit',day:'2-digit'}).format();
+const diaDaSemana=data=>new Date(data+'T12:00:00Z').getUTCDay();
+const rotaSabado=data=>'dpe-sab-'+data;
+function dpeUltimoSabado(data=dataManaus()) {
+  return addDays(data,-((diaDaSemana(data)+1)%7));
+}
+function dpeSabadoSet(data) {
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(data)||data<DPE_SAB_INICIO||data>dataManaus()||diaDaSemana(data)!==6)return null;
+  const apta=q=>simOk(q)&&!q.anulada&&PROVAS[q.prova].banca==='FCC';
+  const comuns=Object.keys(DPE_AM_GERAIS).map(g=>dpeAmQuestoes(g).filter(apta));
+  const idsComuns=new Set(comuns.flat().map(q=>q.id));
+  const especificas=QL.filter(q=>apta(q)&&!idsComuns.has(q.id));
+  // Assuntos recorrentes nos cadernos do banco ganham espaço, com rotação dos demais.
+  const port=comuns[0], adm=especificas.filter(q=>q.m==='Direito Administrativo');
+  const grupos=[
+    [5,port.filter(q=>q.t==='Interpretação de texto')],
+    [7,port.filter(q=>q.t!=='Interpretação de texto')],
+    [4,comuns[1]],[4,comuns[2]],
+    [4,adm.filter(q=>q.t==='Licitações e contratos')],
+    [9,adm.filter(q=>q.t!=='Licitações e contratos')],
+    [13,especificas.filter(q=>q.m==='Direito Constitucional')],
+    [14,especificas.filter(q=>['Administração Pública','Gestão de Pessoas','Orçamento Público'].includes(q.m))]
+  ];
+  const gravadas=LS.get(SK(rotaSabado(data)),{})?.qs;
+  const rnd=seeded(Number(data.replace(/-/g,'')));
+  function selecionar(pool,n) {
+    const porAssunto=new Map();
+    for(const q of shuffle(pool,rnd)){
+      const assunto=q.t||q.m;
+      if(!porAssunto.has(assunto))porAssunto.set(assunto,[]);
+      porAssunto.get(assunto).push(q);
+    }
+    const filas=[...porAssunto.values()], escolhidas=[];
+    for(let i=0;escolhidas.length<n&&i<pool.length;i++){
+      for(const fila of filas)if(fila[i]&&escolhidas.length<n)escolhidas.push(fila[i]);
+    }
+    return escolhidas.map(q=>q.id);
+  }
+  const suficientes=grupos.every(([n,pool])=>pool.length>=n);
+  const qs=gravadas?.length===60?(gravadas.every(id=>QB[id]&&apta(QB[id]))?gravadas:[])
+    :suficientes?grupos.flatMap(([n,pool])=>selecionar(pool,n)):[];
+  return {title:'DPE-AM · Simulado de sábado · '+br(data),kind:'dpe-sab',dur:DPE_SAB_DURACAO,qs,dyn:1};
+}
+function dpeSabadoCard() {
+  const data=dpeUltimoSabado(), rota=rotaSabado(data), set=dpeSabadoSet(data);
+  const anteriores=lsKeys().filter(k=>k.startsWith(SK('dpe-sab-'))&&k!==SK(rota))
+    .sort().reverse().map(k=>k.slice(SK('').length)).flatMap(r=>{
+      const s=getSet(r);
+      return s?.qs.length?[srow(r,s)]:[];
+    });
+  const aviso=diaDaSemana(dataManaus())===6?'Edição liberada hoje.':'Próxima edição em '+br(addDays(data,7))+'.';
+  return `<section class="card"><h2>Simulado de sábado · DPE-AM</h2>
+    <p>Assistente Técnico Administrativo · ${aviso} São 60 questões da FCC, com 3 horas e gabarito ao finalizar.</p>
+    <p class="mut">Conhecimentos Gerais: 12 de Português, 4 de Legislação da Defensoria e 4 de Conhecimentos Jurídicos e Institucionais. Os 40 itens de Específicos são distribuídos em 13 de Direito Administrativo, 13 de Constitucional e 14 de Administração, incluindo orçamento. Essa divisão interna é de treino.</p>
+    <p class="mut">A seleção dá espaço a interpretação de texto e licitações, assuntos recorrentes nas provas cadastradas, e alterna os demais temas. Legislação da Defensoria ainda tem cobertura concentrada nos dispositivos constitucionais. <a href="${DPE_SAB_RETIFICACAO}" target="_blank" rel="noopener noreferrer">Retificação oficial</a></p>
+    ${set?.qs.length?srow(rota,set):'<p class="mut">Edição indisponível. Verifique a cobertura do banco para os blocos exigidos.</p>'}
+    ${anteriores.length?`<details><summary>Edições anteriores iniciadas</summary>${anteriores.join('')}</details>`:''}</section>`;
+}
+function dpeNotaSabado() {
+  const acertos=ids=>ids.filter(id=>S.sent[id]!==undefined&&isOk(QB[id],S.sent[id])).length;
+  const g=acertos(SET.qs.slice(0,20)),e=acertos(SET.qs.slice(20));
+  const nota=(g/20*10+2*e/40*10)/3;
+  return `<section class="card"><h3>Nota ponderada DPE-AM</h3><p><b>${nota.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}/10</b> · Geral ${g}/20 (peso 1) · Específico ${e}/40 (peso 2)</p><p class="mut">O edital prevê nota mínima de 6,00 para habilitação. A classificação depende da prova oficial.</p></section>`;
+}
+function dpeAtualizaTempo() {
+  if(SET?.kind!=='dpe-sab'||S.fin)return false;
+  S.usadoDesde??=Date.now();
+  S.used=Math.min(SET.dur,Math.max(S.used,Math.floor((Date.now()-S.usadoDesde)/1000)));
+  if(S.used<SET.dur)return false;
+  S.tab='r';
+  finalize();
+  return true;
+}
+
 function simPage(){const td=today().replace(/-/g,''),st=stats(),og=getSet('opgab-'+td),ad=getSet('adapt-'+td);
   const rrs=[...new Set(['rr-'+td].concat(LS.get(P+'rrlist',[])))].map(r=>[r,getSet(r)]).filter(x=>x[1]&&x[1].qs.length).sort((x,y)=>y[0].localeCompare(x[0]));
   const rk={};st.t.forEach(x=>{if(!x.m)return;const b=rk[x.m]=rk[x.m]||{ok:0,n:0};b.n++;if(x.ok)b.ok++});
   const rank=Object.entries(rk).map(([m,b])=>[m,b,Math.round(b.ok*100/b.n)]).sort((a,b)=>b[2]-a[2]||b[1].n-a[1].n);
   const cs=Object.entries(LS.get(P+'cust',{})).sort((a,b)=>b[0]-a[0]);
-  pageWrap('simulados','Simulados',`${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Montar meu simulado</div><p class="mut">Escolha prova original, matéria, assunto ou sorteio, e a quantidade.</p><button class="btn gold" data-go="montar">Montar simulado</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
+  pageWrap('simulados','Simulados',`${dpeSabadoCard()}${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Montar meu simulado</div><p class="mut">Escolha prova original, matéria, assunto ou sorteio, e a quantidade.</p><button class="btn gold" data-go="montar">Montar simulado</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('rocket')}Operação Gabarito</div><p class="mut">60 questões sorteadas do banco (o tamanho da prova), uma nova por dia. O “domínio” na tela inicial é o seu % de acerto nela.</p>${og&&og.qs.length?srow('opgab-'+td,og):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('target')}Simulado adaptativo</div><p class="mut">20 questões, puxando primeiro as matérias em que você mais erra e as questões que já errou.</p>${ad&&ad.qs.length?srow('adapt-'+td,ad):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Simulados por concurso</div>${PL().length?PL().map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
@@ -3725,6 +3807,9 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(SET?.kind==='dpe-sab'&&!S.fin&&['mode','pause','duvida','copyq'].includes(a))return toast('Disponível após finalizar o simulado.');
+  if(SET?.kind==='dpe-sab'&&!S.fin&&dpeAtualizaTempo())return;
+  if(SET?.kind==='dpe-sab'&&S.fin&&a==='send')return toast('Este simulado já foi finalizado.');
   if(a==='vplay')return vidPlay(el.dataset.v);
   if(a==='vseen'){const m=LS.get(P+'vseen',{});if(el.checked)m[el.dataset.v]=1;else delete m[el.dataset.v];LS.set(P+'vseen',m);return}
   if(a.startsWith('plano-'))return planoAcao(a,el);
@@ -3788,6 +3873,7 @@ function act(a,el,ev){
   if(a==='rv'){const l=LS.get(P+'rvl',[]),ix=l.findIndex(x=>x.r===route&&x.q===qi);if(S.rv[qi]){delete S.rv[qi];if(ix>=0)l.splice(ix,1);toast('Desmarcada')}else{S.rv[qi]=1;if(ix<0)l.push({r:route,q:qi});toast('🔖 Marcada para revisão')}LS.set(P+'rvl',l);save();quiz();return}
   if(a==='why'){const w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi&&l[i].r===route){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao(m);return}
   if(a==='send'){const q=QB[qi],k=S.ans[qi];if(k===undefined)return toast('Marque uma alternativa');const firstSend=S.sent[qi]===undefined&&!(S.logged||{})[qi];S.sent[qi]=k;S.day=today();
+    if(SET.kind==='dpe-sab'){save();quiz();toast('Resposta guardada · gabarito no final');return}
     if(!canCorrect(q)){save();quiz();toast('Resposta guardada · correção pendente');return}
     const ok=isOk(q,k);
     if(firstSend){S.logged=S.logged||{};S.logged[qi]=1;const lg=LS.get(P+'log',[]);lg.push({d:today(),ok:ok?1:0,m:q.m,t:q.t||'',q:qi});LS.set(P+'log',lg.slice(-8000))}
@@ -3806,7 +3892,19 @@ function act(a,el,ev){
   if(a==='reset'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Toque de novo para apagar tudo';return}
     SET.qs.forEach(i=>{LS.del(P+'pad-'+route+'-'+i);LS.del(P+'ink-'+route+'-'+i)});LS.del(SK(route));if(SET.dyn){render();toast('Nova rodada');return}S=blank();save();quiz();toast('Recomeçado do zero');return}
   if(a==='goq'){S.cur=+el.dataset.i;S.tab='q';save();quiz();return}}
-function finalize(){S.fin=true;S.paused=true;S.day=S.day||today();save();
+function finalize(){
+  if(SET.kind==='dpe-sab'&&!S.fin){
+    const lg=LS.get(P+'log',[]);
+    for(const id of SET.qs){
+      const k=S.sent[id],q=QB[id];
+      if(k===undefined)continue;
+      const ok=isOk(q,k);
+      lg.push({d:today(),ok:ok?1:0,m:q.m,t:q.t||'',q:id});
+      if(!ok)logErr(id,k);
+    }
+    LS.set(P+'log',lg.slice(-8000));
+  }
+  S.fin=true;S.paused=true;S.day=S.day||today();save();
   if(SET.kind==='mat'&&SET.key){const sc=score(route,SET,S),ms=LS.get(P+'matst',{});ms[SET.key]={pct:sc.n?Math.round(sc.ok*100/sc.n):0,day:today()};LS.set(P+'matst',ms)}
   quiz();toast('Finalizado')}
 
@@ -3816,10 +3914,11 @@ function mapa(m){
   <div class="actions">${S.fin?'':'<button class="btn" data-act="fin">Finalizar</button>'}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div></div>`}
 
 function resultado(m){const sc=score(route,SET,S),n=SET.qs.length,blankN=SET.qs.filter(i=>S.sent[i]===undefined).length;
-  if(!S.fin){m.innerHTML=`<div class="card"><h2>Finalizar?</h2><p>Você respondeu ${n-blankN} de ${n}.${blankN?` <b style="color:var(--bad)">${blankN} em branco.</b>`:''}</p><button class="btn" data-act="fin2">Finalizar</button><p class="mut">Até agora: ${sc.ok} certas e ${sc.bad} erradas.</p></div>`;return}
+  if(!S.fin){m.innerHTML=`<div class="card"><h2>Finalizar?</h2><p>Você respondeu ${n-blankN} de ${n}.${blankN?` <b style="color:var(--bad)">${blankN} em branco.</b>`:''}</p><button class="btn" data-act="fin2">Finalizar</button>${SET.kind==='dpe-sab'?'':`<p class="mut">Até agora: ${sc.ok} certas e ${sc.bad} erradas.</p>`}</div>`;return}
   const byM={};SET.qs.forEach(qi=>{const q=QB[qi];if(!canCorrect(q))return;const b=byM[q.m]=byM[q.m]||{ok:0,n:0};b.n++;if(S.sent[qi]!==undefined&&isOk(q,S.sent[qi]))b.ok++});
   const nc=SET.qs.filter(i=>canCorrect(QB[i])).length,wrong=SET.qs.map((qi,i)=>[qi,i]).filter(([qi])=>S.sent[qi]!==undefined&&canCorrect(QB[qi])&&!isOk(QB[qi],S.sent[qi]));
   m.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="big">${sc.ok}/${nc}</div><div class="mut">acertos</div></div><div><div class="big">${nc?Math.round(sc.ok*100/nc):0}%</div><div class="mut">de acerto</div></div><div><div class="big" style="font-size:28px">${fmt(S.used)}</div><div class="mut">tempo usado</div></div></div>${blankN?`<p class="mut">${blankN} em branco contam como erro.</p>`:''}${nc<n?`<p class="mut">${n-nc} questão(ões) com correção pendente ficaram fora da nota.</p>`:''}</div>
+  ${SET.kind==='dpe-sab'?dpeNotaSabado():''}
   <div class="card"><table class="pv"><tr><th>Disciplina</th><th class="n">Acertos</th><th>Situação</th></tr>${Object.entries(byM).map(([k,b])=>{const p=Math.round(b.ok*100/b.n);return`<tr><td>${esc(k)}</td><td class="n">${b.ok}/${b.n} · ${p}%</td><td>${p>=80?'<span class="tag ok">Concluído</span>':'<span class="tag bad">Refazer em 48h</span>'}</td></tr>`}).join('')}</table></div>
   <div class="card"><b>Questões erradas</b>${wrong.length?wrong.map(([qi,i])=>`<button class="lnk" data-act="goq" data-i="${i}"><span style="flex:1">Q${i+1} · ${esc(QB[qi].m)} · ${esc(QB[qi].t||'')}</span>›</button>`).join(''):'<p class="mut">Nenhuma. 👏</p>'}</div>
   <div class="actions">${wrong.length?'<button class="btn gold" data-go="rev-erros">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
@@ -3827,7 +3926,7 @@ function resultado(m){const sc=score(route,SET,S),n=SET.qs.length,blankN=SET.qs.
 /* ---------- cronômetros e tempo de estudo ---------- */
 let tick=0;setInterval(()=>{if(document.visibilityState!=='visible')return;
   if(RED&&RED.run){RED.secs++;const t=$('rtm');if(t)t.textContent=mmss(RED.secs);const r=LS.get(P+'tred',{}),td=today();r[td]=(r[td]||0)+1;LS.set(P+'tred',r)}
-  if(!SET||!S||S.fin||S.paused)return;const qi=SET.qs[S.cur];S.used++;S.qt[qi]=(S.qt[qi]||0)+1;
+  if(!SET||!S||S.fin||S.paused)return;const qi=SET.qs[S.cur];if(SET.kind==='dpe-sab'){if(dpeAtualizaTempo())return}else S.used++;S.qt[qi]=(S.qt[qi]||0)+1;
   const t=$('tm');if(t){t.textContent=fmt(SET.dur-S.used);if(S.used>=SET.dur)t.style.color='var(--bad)'}const q=$('qtm');if(q)q.textContent=mmss(S.qt[qi]);
   const tm=LS.get(P+'time',{}),td=today();tm[td]=(tm[td]||0)+1;LS.set(P+'time',tm);if(++tick%5===0)save()},1000);
 document.addEventListener('visibilitychange',save);window.addEventListener('pagehide',()=>{save();if(RED&&RED.texto&&RED.texto.trim())saveRed(true)});
