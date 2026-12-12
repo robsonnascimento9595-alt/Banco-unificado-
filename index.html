@@ -39,6 +39,9 @@ details.pmh>summary{cursor:pointer;list-style:none;display:flex;justify-content:
 .lei-escuro .mut{color:#dad4bd}
 .lei-escuro a{color:#d8df9c}
 .lei-novo{color:#936018;font-weight:700}
+.lei-redacao-nova,.lei-redacao-nova .lei-n{color:#142c50;font-weight:700}
+.lei-escuro .lei-redacao-nova,.lei-escuro .lei-redacao-nova .lei-n{color:#bcd1f2}
+.lei-selo-new{display:block;width:max-content;margin:0 0 .25rem;padding:.12em .45em;border-radius:4px;background:#e5edf8;color:#142c50;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.06em}
 .lei-escuro .lei-novo{color:#f4bc71}
 .lei-pinta-amarelo{background:#f5e38e;color:#262215}
 .lei-pinta-azul{background:#bddef4;color:#21314a}
@@ -3411,6 +3414,27 @@ function leiPainel(e) {
     }catch(_){toast('Arquivo de progresso inválido.');}
   });
 }
+function leiNovidades(n,a,v) {
+  const confirmada=leiAcervo.radar.some(r=>r.norma===n.id&&r.artigo===a.id&&(v==='atual'||r.data<=leiAcervo.corte));
+  const inteiro=confirmada&&n.id==='lc01'&&a.id==='art-42';
+  const linhas=a.texto.map(t=>{
+    if(inteiro)return 2;
+    if(confirmada&&n.id==='l4077'&&a.id==='art-31')return /^[a-z]\)/.test(t)?2:1;
+    if(confirmada&&n.id==='lc01'&&a.id==='art-8')return 1;
+    if(v==='prova'&&(/Emenda Constitucional nº 142, de 2026/.test(t)||(n.id==='cf'&&a.id==='art-7'&&/Emenda Constitucional nº 141, de 2026/.test(t))))return 0;
+    return /\([^()]*(?:redaç[ãa]o dada|acrescid[oa]|inclu[ií]d[oa])[^()]*\b2026\b[^()]*\)/i.test(t)?1:0;
+  });
+  return {inteiro,linhas};
+}
+const leiSeloNovo='<span class="lei-selo-new">NEW</span>';
+function leiTrechoNovo(html,nivel) {
+  return nivel?`<span class="lei-redacao-nova">${nivel===1?leiSeloNovo:''}${html}</span>`:html;
+}
+function leiTextoFormatado(n,a,v,marca,modo,auto) {
+  const novos=leiNovidades(n,a,v);
+  if(modo==='esquema')return leiEsquema(a,marca,novos.linhas);
+  return a.texto.map((t,k)=>`<p>${leiTrechoNovo(leiParagrafo(t,marca,modo,auto),novos.linhas[k])}</p>`).join('');
+}
 function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   leiSelecao='';
   const artigos=v==='prova'?n.prova:(n.atual||[]);
@@ -3421,7 +3445,8 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   const lido=podeMarcar&&e.leituras[lc]?.v;
   const ultimo=leiPref(e,'ultimo:'+c,null);
   const tema=leiPref(e,'tema','claro'),tamanho=leiPref(e,'fonte',18),modo=leiPref(e,'modo','esquema');
-  const texto=!a?'':modo==='esquema'?leiEsquema(a,marca):a.texto.map(t=>`<p>${leiParagrafo(t,marca,modo,leiPref(e,'auto',true))}</p>`).join('');
+  const texto=a?leiTextoFormatado(n,a,v,marca,modo,leiPref(e,'auto',true)):'';
+  const artigoNovo=a&&leiNovidades(n,a,v).inteiro;
   const novidade=a&&leiAcervo.radar.find(r=>r.norma===n.id&&r.artigo===a.id&&(v==='atual'||r.data<=leiAcervo.corte));
   const ids=a?(leiAcervo.questoes[n.id+'/'+a.id]||[]).filter(id=>QB[id]&&simOk(QB[id])):[];
   const ultLeitura=Object.entries(e.leituras).filter(([k,d])=>k.startsWith(c+'/'+n.id+'/')&&d.v).sort(([,a],[,b])=>b.t-a.t)[0];
@@ -3439,11 +3464,11 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
         <button class="sm" data-go="lei-seca/prioritarios/${n.id}">Artigos prioritários desta norma</button>
         <details><summary>Sumário e busca</summary><label>Buscar nesta norma <input id="lei-busca" class="inp" type="search" placeholder="Artigo ou expressão"></label><div id="lei-sumario"></div></details>
         <div class="lei-rail" aria-label="Ferramentas de leitura"><button data-act="lei-cheia" title="Sair da tela cheia" aria-label="Sair da tela cheia">✕</button><button data-act="lei-fonte" data-inc="-1" aria-label="Diminuir fonte">A−</button><button data-act="lei-fonte" data-inc="1" aria-label="Aumentar fonte">A+</button><button data-act="lei-tema" aria-label="Modo claro ou escuro">☾</button><button data-go="${leiRota(n,artigos[i-1],v)}" ${i?'':'disabled'} aria-label="Artigo anterior">‹</button><button data-go="${leiRota(n,artigos[i+1],v)}" ${i<artigos.length-1?'':'disabled'} aria-label="Próximo artigo">›</button>${podeMarcar&&!lido?'<button data-act="lei-lido" aria-label="Marcar como lido">✓</button>':''}</div>
-        <p class="lei-fnome">${esc(n.nome)} · ${i+1} de ${artigos.length} · ${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</p><h3 class="lei-art">${esc(a.rotulo)}</h3>${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
-        ${novidade?`<p class="lei-novo">⚠ NOVO · ${esc(novidade.titulo)} <button class="sm" data-go="lei-seca/radar">Ver no Radar</button></p>`:''}
+        <p class="lei-fnome">${esc(n.nome)} · ${i+1} de ${artigos.length} · ${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</p><h3 class="lei-art ${artigoNovo?'lei-redacao-nova':''}">${artigoNovo?leiSeloNovo:''}${esc(a.rotulo)}</h3>${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
+        ${novidade?`<p class="lei-novo">${esc(novidade.titulo)} <button class="sm" data-go="lei-seca/radar">Ver no Radar</button></p>`:''}
         <div class="lei-hlbar" id="lei-hl" hidden>${Object.entries(LEI_CORES).map(([cor,t])=>`<button class="lei-pinta-${cor}" data-act="lei-cor" data-id="${cor}" title="${esc(t)}" aria-label="Marcar: ${esc(t)}"></button>`).join('')}<button class="lei-hlx" data-act="lei-apaga" aria-label="Apagar marca">Apagar</button></div><div class="lei-texto" id="lei-texto">${modo==='questoes'?'':texto}</div>
         ${(modo==='integral'||modo==='esquema')&&i<artigos.length-1?'<details id="lei-continuo"><summary>Leitura contínua</summary><div></div></details>':''}
-        ${modo==='lacunas'?`<details><summary>Revelar o texto literal</summary><div class="lei-texto">${a.texto.map(t=>`<p>${esc(t)}</p>`).join('')}</div></details>`:''}
+        ${modo==='lacunas'?`<details><summary>Revelar o texto literal</summary><div class="lei-texto"> ${leiTextoFormatado(n,a,v,marca,'integral',false)}</div></details>`:''}
         ${modo==='questoes'||ids.length?`<details ${modo==='questoes'?'open':''}><summary>Questões FCC vinculadas (${ids.length})</summary>${ids.map(id=>`<button class="lnk" data-go="q-${slug(id)}">${esc(fonte(QB[id]))}</button>`).join('')||'<p class="mut">Nenhuma questão real vinculada a este artigo.</p>'}</details>`:''}
         <details ${modo==='destaques'?'open':''}><summary>Marcações e anotação pessoal</summary><p class="mut">Selecione um trecho do texto e escolha uma cor. A marca fica na versão deste artigo.</p><div class="row">${Object.entries(LEI_CORES).map(([cor,t])=>`<button class="sm lei-pinta-${cor}" data-act="lei-cor" data-id="${cor}" aria-pressed="${marca.cor===cor}">${t}</button>`).join('')}<button class="sm" data-act="lei-sem-cor">Limpar cores do artigo</button></div>
          ${marca.trecho?`<p class="mut">Trecho salvo: ${esc(marca.trecho)}</p>`:''}<label>Anotação <textarea id="lei-nota" class="inp" maxlength="2000">${esc(marca.nota||'')}</textarea></label><div class="row"><button class="sm" data-act="lei-nota">Salvar anotação</button><button class="sm lei-pinta-roxo" data-act="lei-erro">${e.erros[ch]?.v?'Remover erro pessoal':'Marcar erro pessoal'}</button></div></details>
@@ -3466,7 +3491,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
     continuo?.addEventListener('toggle',()=>{
       const corpo=continuo.lastElementChild;
       if(continuo.open&&!corpo.childNodes.length)corpo.innerHTML=artigos.slice(i+1).map(a=>
-        `<section class="lei-texto"><h4>${esc(a.rotulo)}</h4><p class="mut">${esc(a.status)}</p>${leiPref(leiEstado(),'modo','esquema')==='esquema'?leiEsquema(a,{}):a.texto.map(t=>`<p>${esc(t)}</p>`).join('')}<button class="sm" data-go="${leiRota(n,a,v,consulta)}">Abrir ${esc(a.rotulo)}</button></section>`).join('');
+        `<section class="lei-texto"><h4>${leiNovidades(n,a,v).inteiro?leiTrechoNovo(esc(a.rotulo),1):esc(a.rotulo)}</h4><p class="mut">${esc(a.status)}</p>${leiTextoFormatado(n,a,v,{},leiPref(e,'modo','esquema'),false)}<button class="sm" data-go="${leiRota(n,a,v,consulta)}">Abrir ${esc(a.rotulo)}</button></section>`).join('');
     });
     const busca=$('lei-busca');
     function sumario(){
@@ -3486,17 +3511,17 @@ function leiNegrito(t){return esc(t).replace(/\s*(\((?:[^()]*?(?:acrescid|altera
 function leiLinha(t,marca){
   const marcado=(marca.trechos||[]).some(({trecho})=>trecho&&t.includes(trecho));
   return marcado?leiParagrafo(t,marca,'integral',false):leiNegrito(t)}
-function leiEsquema(a,marca){
+function leiEsquema(a,marca,novos=[]){
   const out=[];let lista=null,sub=null;
   const fecha=()=>{if(sub){lista.push('<ul class="lei-sub">'+sub.join('')+'</ul>');sub=null}if(lista){out.push('<ul class="lei-lst">'+lista.join('')+'</ul>');lista=null}};
-  a.texto.forEach((t,k)=>{let m;
-    if(k===0&&(m=/^(Art\.\s*[\dº°]+[º°]?(?:-[A-Z])?\.?)\s*(.*)$/i.exec(t))){fecha();out.push(`<div class="lei-cx"><b>${esc(m[1])}</b> ${leiLinha(m[2],marca)}</div>`)}
+  a.texto.forEach((t,k)=>{let m;const marcar=html=>leiTrechoNovo(html,novos[k]);
+    if(k===0&&(m=/^(Art\.\s*[\dº°]+[º°]?(?:-[A-Z])?\.?)\s*(.*)$/i.exec(t))){fecha();out.push(`<div class="lei-cx">${marcar(`<b>${esc(m[1])}</b> ${leiLinha(m[2],marca)}`)}</div>`)}
     else if((m=/^([IVXLC]+)\s*[-–—]\s*(.*)$/.exec(t))){if(sub){lista.push('<ul class="lei-sub">'+sub.join('')+'</ul>');sub=null}lista=lista||[];
       const v=(marca.trechos||[]).some(({trecho})=>trecho&&m[2].includes(trecho))?null:/^([a-záéíóúâêôãõç]+(?:ar|er|ir|or)(?:-se)?)(\b.*)$/i.exec(m[2]);
-      lista.push(`<li><span class="lei-n">${m[1]}</span>${v?`<b>${esc(v[1])}</b>${leiLinha(v[2],marca)}`:leiLinha(m[2],marca)}</li>`)}
-    else if(lista&&(m=/^([a-z])\)\s*(.*)$/.exec(t))){sub=sub||[];sub.push(`<li><span class="lei-n">${m[1]})</span>${leiLinha(m[2],marca)}</li>`)}
-    else if((m=/^(§\s*\d+[º°]?|Parágrafo único)\.?\s*(.*)$/i.exec(t))){fecha();out.push(`<div class="lei-par"><b>${esc(m[1])}</b> ${leiLinha(m[2],marca)}</div>`)}
-    else{fecha();out.push(`<p>${leiLinha(t,marca)}</p>`)}});
+      lista.push(`<li>${marcar(`<span class="lei-n">${m[1]}</span>${v?`<b>${esc(v[1])}</b>${leiLinha(v[2],marca)}`:leiLinha(m[2],marca)}`)}</li>`)}
+    else if(lista&&(m=/^([a-z])\)\s*(.*)$/.exec(t))){sub=sub||[];sub.push(`<li>${marcar(`<span class="lei-n">${m[1]})</span>${leiLinha(m[2],marca)}`)}</li>`)}
+    else if((m=/^(§\s*\d+[º°]?|Parágrafo único)\.?\s*(.*)$/i.exec(t))){fecha();out.push(`<div class="lei-par">${marcar(`<b>${esc(m[1])}</b> ${leiLinha(m[2],marca)}`)}</div>`)}
+    else{fecha();out.push(`<p>${marcar(leiLinha(t,marca))}</p>`)}});
   fecha();
   if(a.funcao)out.unshift(`<div class="lei-fun"><b>Em resumo:</b> ${esc(a.funcao)}</div>`);
   if(Array.isArray(a.quadro)&&a.quadro.length)out.push(`<table class="lei-qd"><thead><tr><th>Tema</th><th>Regra</th></tr></thead><tbody>${a.quadro.map(r=>`<tr><td><b>${esc(r[0]||'')}</b></td><td>${leiNegrito(r[1]||'')}</td></tr>`).join('')}</tbody></table>`);
@@ -3504,7 +3529,7 @@ function leiEsquema(a,marca){
   return out.join('')}
 
 function leiFullTexto(){const l=leiLeitor,t=$('lei-texto');if(!l?.a||!t||!document.body.classList.contains('lei-full'))return;
-  if(leiPref(l.e,'modo','esquema')!=='esquema')t.innerHTML=leiEsquema(l.a,l.e.marcas[l.ch]?.v||{})}
+  if(leiPref(l.e,'modo','esquema')!=='esquema')t.innerHTML=leiTextoFormatado(l.n,l.a,l.v,l.e.marcas[l.ch]?.v||{},'esquema',false)}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('lei-full')){document.body.classList.remove('lei-full');if(leiLeitor?.a&&leiPref(leiEstado(),'modo','esquema')!=='esquema')leiAbrirLeitor(leiEstado(),leiLeitor.n,leiLeitor.a.id,leiLeitor.v)}});
 window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#lei-seca/ler/')&&document.body.classList.contains('lei-full')){document.body.classList.remove('lei-full');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}});
 function leiParagrafo(texto,marca,modo,auto) {
