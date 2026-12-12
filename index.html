@@ -3249,7 +3249,7 @@ function leiGravar(e) {
 }
 const leiPref=(e,k,padrao)=>e.preferencias[k]?.v??padrao;
 const leiCiclo=e=>{let n=1;while(e.ciclos[n])n++;return n};
-const leiRota=(n,a,v='prova')=>'lei-seca/ler/'+n.id+'/'+(a?.id||'inicio')+'/'+v;
+const leiRota=(n,a,v='prova',consulta=false)=>'lei-seca/ler/'+n.id+'/'+(a?.id||'inicio')+'/'+v+(consulta?'/consulta':'');
 const leiMarcavel=a=>a.status!=='vetado/revogado';
 const leiChaveArt=(n,a,v)=>[n.id,a.id,v].join('/');
 const leiChaveLeitura=(c,n,a)=>c+'/'+leiChaveArt(n,a,'prova');
@@ -3290,19 +3290,83 @@ function leiPagina(rota='lei-seca') {
     return;
   }
   leiSalvarTempo();
-  const e=leiEstado(),[,aba,norma,artigo,versao]=rota.split('/');
+  const e=leiEstado(),[,aba,norma,artigo,versao,modo]=rota.split('/');
   if(aba==='ler'){
     const n=leiAcervo.normas.find(n=>n.id===norma);
-    if(n)return leiAbrirLeitor(e,n,artigo,versao==='atual'?'atual':'prova');
+    if(n)return leiAbrirLeitor(e,n,artigo,versao==='atual'?'atual':'prova',modo==='consulta');
   }
+  if(aba==='prioritarios')return leiPrioritarios(norma);
   if(aba==='historico')return leiHistorico(e);
   if(aba==='marcacoes')return leiMarcacoes(e);
   if(aba==='radar')return leiRadar(e);
   if(aba==='biblioteca')return leiBiblioteca();
   leiPainel(e);
 }
+
+// Seleção editorial pelo conteúdo do cargo A. A frequência abaixo vem do banco.
+const DPE_ARTIGOS_PRIORITARIOS = {
+  lc80:[[1,'Papel da Defensoria'],[3,'Princípios institucionais'],['3-a','Objetivos'],[4,'Funções institucionais'],['4-a','Direitos dos assistidos']],
+  lc01:[[8,'Substituição do Defensor Público-Geral'],[42,'Classes da carreira']],
+  l4077:[[31,'Adicional de desempenho e comarca de difícil provimento']],
+  cf:[[5,'Direitos e garantias fundamentais'],[37,'Administração Pública'],[134,'Defensoria Pública'],[1,'Fundamentos da República'],[3,'Objetivos fundamentais'],[7,'Direitos sociais dos trabalhadores'],[12,'Nacionalidade'],[14,'Direitos políticos'],[165,'PPA, LDO e LOA']],
+  ec45:[[1,'Alterações constitucionais, incluindo a autonomia da Defensoria estadual']],
+  ec80:[[1,'Defensoria e princípios institucionais'],[2,'Defensores na unidade jurisdicional']],
+  l14133:[[5,'Princípios'],[6,'Definições'],[11,'Objetivos da licitação'],[17,'Fases da licitação'],[18,'Fase preparatória'],[28,'Modalidades'],[33,'Critérios de julgamento'],[54,'Publicidade do edital'],[71,'Encerramento, anulação e revogação'],[72,'Instrução da contratação direta'],[74,'Inexigibilidade'],[75,'Dispensa'],[78,'Procedimentos auxiliares'],[82,'Registro de preços'],[92,'Cláusulas dos contratos'],[117,'Fiscalização contratual'],[124,'Alteração dos contratos'],[125,'Limites de acréscimos e supressões'],[155,'Infrações'],[156,'Sanções'],[165,'Recursos']]
+};
+function leiIncidenciaFCC() {
+  const contagem=new Map();
+  const elegiveis=new Set(QL.filter(q=>{
+    const p=PROVAS[q.prova];
+    return p?.banca==='FCC'&&p.ano>=2025&&p.ano<=2026&&simOk(q)&&!q.anulada;
+  }).map(q=>q.id));
+  const somar=(chave,id)=>{
+    if(!contagem.has(chave))contagem.set(chave,new Set());
+    contagem.get(chave).add(id);
+  };
+  Object.entries(leiAcervo.questoes||{}).forEach(([chave,ids])=>{
+    ids.filter(id=>elegiveis.has(id)).forEach(id=>somar(chave,id));
+  });
+  const normas=[
+    ['cf',/^(?:CF|Constituição Federal),\s*arts?\.\s*(\d+(?:-[A-Z])?)/i],
+    ['lc80',/^LC(?: Federal)?\s+80\/1994,\s*arts?\.\s*(\d+(?:-[A-Z])?)/i],
+    ['l14133',/^Lei\s+14\.133\/2021,\s*arts?\.\s*(\d+(?:-[A-Z])?)/i]
+  ];
+  for(const id of elegiveis){
+    const texto=QB[id].fundamentacao_legal||'';
+    for(const [norma,regex] of normas){
+      const m=regex.exec(texto);
+      if(m){somar(norma+'/art-'+m[1].toLowerCase(),id);break;}
+    }
+  }
+  return contagem;
+}
+function leiPrioritarios(norma) {
+  const n=leiAcervo.normas.find(x=>x.id===norma);
+  const contagem=leiIncidenciaFCC();
+  const linhas=(n?[n]:leiAcervo.normas).flatMap(lei=>{
+    const temas=new Map((DPE_ARTIGOS_PRIORITARIOS[lei.id]||[]).map(([num,tema])=>['art-'+num,tema]));
+    return lei.prova.filter(artigo=>leiMarcavel(artigo)&&(temas.has(artigo.id)||contagem.has(lei.id+'/'+artigo.id)))
+      .map(artigo=>({lei,artigo,tema:temas.get(artigo.id),total:contagem.get(lei.id+'/'+artigo.id)?.size||0}));
+  });
+  const item=({lei,artigo,tema,total})=>`<button class="lnk" data-go="${leiRota(lei,artigo,'prova',true)}">
+    <span style="flex:1"><b>${esc(lei.nome)} · ${esc(artigo.rotulo)}</b>${tema?`<br><span class="mut">${esc(tema)}</span>`:''}
+    ${total?`<br><span class="mut">${total} ${total===1?'questão vinculada':'questões vinculadas'} da FCC</span>`:''}</span>${ic('cr')}</button>`;
+  const frequentes=linhas.filter(l=>l.total).sort((a,b)=>b.total-a.total);
+  const prioridades=linhas.filter(l=>l.tema);
+  pageWrap('home','Artigos prioritários',leiNav('prioritarios')+`
+    <section class="card"><p>${n?esc(n.nome):'Legislação da DPE-AM'} · versão de prova</p>
+      <label>Norma <select id="lei-prior-filtro" class="inp"><option value="">Todas as normas</option>
+        ${leiAcervo.normas.map(x=>`<option value="${x.id}" ${x===n?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></label></section>
+    <section class="card"><h3>Importantes para o edital</h3><p class="mut">Seleção de leitura dos assuntos do cargo de Assistente Técnico Administrativo.</p>
+      ${prioridades.map(item).join('')||'<p class="mut">Os artigos prioritários desta norma ainda estão em conferência.</p>'}</section>
+    <section class="card"><h3>Mais cobrados no banco FCC</h3>
+      <p class="mut">Questões ativas de 2025 e 2026, contadas uma vez por artigo. A contagem usa os vínculos cadastrados e o primeiro artigo explícito da fundamentação.</p>
+      ${frequentes.map(item).join('')||'<p class="mut">Ainda não há questões da FCC vinculadas a artigos desta norma.</p>'}</section>`);
+  $('lei-prior-filtro').addEventListener('change',ev=>go('lei-seca/prioritarios'+(ev.target.value?'/'+ev.target.value:'')));
+}
+
 function leiNav(aba='') {
-  return `<nav class="row lei-nav" aria-label="Lei Seca">${[['','Meu ciclo'],['historico','Histórico'],['marcacoes','Marcações'],['radar','Radar legislativo'],['biblioteca','Biblioteca']].map(([id,t])=>
+  return `<nav class="row lei-nav" aria-label="Lei Seca">${[['','Meu ciclo'],['prioritarios','Artigos prioritários'],['historico','Histórico'],['marcacoes','Marcações'],['radar','Radar legislativo'],['biblioteca','Biblioteca']].map(([id,t])=>
     `<button class="btn ${id===aba?'gold':'ghost'}" data-go="lei-seca${id?'/'+id:''}" ${id===aba?'aria-current="page"':''}>${t}</button>`).join('')}</nav>`;
 }
 function leiPainel(e) {
@@ -3341,11 +3405,11 @@ function leiPainel(e) {
     }catch(_){toast('Arquivo de progresso inválido.');}
   });
 }
-function leiAbrirLeitor(e,n,artigo,v) {
+function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   leiSelecao='';
   const artigos=v==='prova'?n.prova:(n.atual||[]);
   const i=Math.max(0,artigos.findIndex(a=>a.id===artigo)),a=artigos[i];
-  const ativa=leiAtiva(e)?.id===n.id, c=leiCiclo(e);
+  const ativa=!consulta&&leiAtiva(e)?.id===n.id, c=leiCiclo(e);
   const ch=a&&leiChaveArt(n,a,v),lc=a&&leiChaveLeitura(c,n,a),marca=e.marcas[ch]?.v||{};
   const podeMarcar=ativa&&v==='prova'&&a&&leiMarcavel(a);
   const lido=podeMarcar&&e.leituras[lc]?.v;
@@ -3358,7 +3422,7 @@ function leiAbrirLeitor(e,n,artigo,v) {
   pageWrap('home','Lei Seca — Ler e Reler',leiNav()+`
     <div class="card lei-leitor ${tema==='escuro'?'lei-escuro':''}" style="--lei-fonte:${tamanho}px">
       <div class="lei-top"><h3>${esc(n.nome)}</h3>${a?`<span class="lei-pos"><span><b>${i+1}</b> de ${artigos.length}</span><small>${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</small></span>`:''}${a?`<button class="btn gold sm" data-act="lei-cheia">⛶ Tela cheia</button>`:''}<button class="sm" data-act="lei-opc" aria-expanded="false">⚙ Opções</button></div><p class="lei-x">${v==='prova'?'Versão de prova · '+br(leiAcervo.corte):'Consulta atual · '+br(n.conferida)} · ${podeMarcar?'Lei ativa no ciclo '+c:'Consulta livre'}</p>
-      <div class="row lei-x"><button class="sm" data-go="${leiRota(n,a)}" ${v==='prova'?'disabled':''}>Versão de prova</button><button class="sm" data-go="${leiRota(n,a,'atual')}" ${v==='atual'||!n.atual?'disabled':''}>Consulta atual</button></div>
+      <div class="row lei-x"><button class="sm" data-go="${leiRota(n,a,'prova',consulta)}" ${v==='prova'?'disabled':''}>Versão de prova</button><button class="sm" data-go="${leiRota(n,a,'atual',consulta)}" ${v==='atual'||!n.atual?'disabled':''}>Consulta atual</button></div>
       <p class="mut lei-x">${esc(n.nota)} ${leiFonte(a?.fonte||n.fonte,'Fonte oficial')}.</p>
       ${n.originais.length?`<details class="lei-x"><summary>Originais e alterações oficiais</summary>${n.originais.map((url,i)=>`<p>${leiFonte(url,'Documento '+(i+1))}</p>`).join('')}</details>`:''}
       ${a?`<div class="row lei-x"><button class="sm" data-act="lei-fonte" data-inc="-1" aria-label="Diminuir fonte">A−</button><button class="sm" data-act="lei-fonte" data-inc="1" aria-label="Aumentar fonte">A+</button>
@@ -3366,6 +3430,7 @@ function leiAbrirLeitor(e,n,artigo,v) {
         <label>Velocidade <select id="lei-vel"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.3">1,3×</option></select></label></div>
         <div class="row lei-x"><label>Modo <select id="lei-modo" class="inp">${[['esquema','Esquematizado'],['integral','Integral (texto corrido)'],['destaques','Destaques'],['lacunas','Lacunas'],['questoes','Questões vinculadas']].map(([k,t])=>`<option value="${k}" ${modo===k?'selected':''}>${t}</option>`).join('')}</select></label>
         <label><input id="lei-auto" type="checkbox" ${leiPref(e,'auto',true)?'checked':''}> Destaques automáticos</label></div>
+        <button class="sm" data-go="lei-seca/prioritarios/${n.id}">Artigos prioritários desta norma</button>
         <details><summary>Sumário e busca</summary><label>Buscar nesta norma <input id="lei-busca" class="inp" type="search" placeholder="Artigo ou expressão"></label><div id="lei-sumario"></div></details>
         <div class="lei-rail" aria-label="Ferramentas de leitura"><button data-act="lei-cheia" title="Sair da tela cheia" aria-label="Sair da tela cheia">✕</button><button data-act="lei-fonte" data-inc="-1" aria-label="Diminuir fonte">A−</button><button data-act="lei-fonte" data-inc="1" aria-label="Aumentar fonte">A+</button><button data-act="lei-tema" aria-label="Modo claro ou escuro">☾</button><button data-go="${leiRota(n,artigos[i-1],v)}" ${i?'':'disabled'} aria-label="Artigo anterior">‹</button><button data-go="${leiRota(n,artigos[i+1],v)}" ${i<artigos.length-1?'':'disabled'} aria-label="Próximo artigo">›</button>${podeMarcar&&!lido?'<button data-act="lei-lido" aria-label="Marcar como lido">✓</button>':''}</div>
         <p class="lei-fnome">${esc(n.nome)} · ${i+1} de ${artigos.length} · ${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</p><h3 class="lei-art">${esc(a.rotulo)}</h3>${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
@@ -3376,7 +3441,7 @@ function leiAbrirLeitor(e,n,artigo,v) {
         ${modo==='questoes'||ids.length?`<details ${modo==='questoes'?'open':''}><summary>Questões FCC vinculadas (${ids.length})</summary>${ids.map(id=>`<button class="lnk" data-go="q-${slug(id)}">${esc(fonte(QB[id]))}</button>`).join('')||'<p class="mut">Nenhuma questão real vinculada a este artigo.</p>'}</details>`:''}
         <details ${modo==='destaques'?'open':''}><summary>Marcações e anotação pessoal</summary><p class="mut">Selecione um trecho do texto e escolha uma cor. A marca fica na versão deste artigo.</p><div class="row">${Object.entries(LEI_CORES).map(([cor,t])=>`<button class="sm lei-pinta-${cor}" data-act="lei-cor" data-id="${cor}" aria-pressed="${marca.cor===cor}">${t}</button>`).join('')}<button class="sm" data-act="lei-sem-cor">Limpar cores do artigo</button></div>
          ${marca.trecho?`<p class="mut">Trecho salvo: ${esc(marca.trecho)}</p>`:''}<label>Anotação <textarea id="lei-nota" class="inp" maxlength="2000">${esc(marca.nota||'')}</textarea></label><div class="row"><button class="sm" data-act="lei-nota">Salvar anotação</button><button class="sm lei-pinta-roxo" data-act="lei-erro">${e.erros[ch]?.v?'Remover erro pessoal':'Marcar erro pessoal'}</button></div></details>
-        <div class="row"><button class="sm" data-go="${leiRota(n,artigos[i-1],v)}" ${i?'':'disabled'}>Anterior</button><button class="sm" data-go="${leiRota(n,artigos[i+1],v)}" ${i<artigos.length-1?'':'disabled'}>Próximo</button>
+        <div class="row"><button class="sm" data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'}>Anterior</button><button class="sm" data-go="${leiRota(n,artigos[i+1],v,consulta)}" ${i<artigos.length-1?'':'disabled'}>Próximo</button>
           ${podeMarcar?`<button class="btn gold" data-act="lei-lido" ${lido?'disabled':''}>${lido?'Lido neste ciclo':'Marcar como lido'}</button>`:''}
           ${ativa&&v==='prova'&&ultLeitura?'<button class="sm" data-act="lei-desfazer">Desfazer última leitura desta lei</button>':''}</div>`
         :'<p class="mut">Texto literal pendente de consolidação. Consulte a fonte oficial.</p>'}
@@ -3395,13 +3460,13 @@ function leiAbrirLeitor(e,n,artigo,v) {
     continuo?.addEventListener('toggle',()=>{
       const corpo=continuo.lastElementChild;
       if(continuo.open&&!corpo.childNodes.length)corpo.innerHTML=artigos.slice(i+1).map(a=>
-        `<section class="lei-texto"><h4>${esc(a.rotulo)}</h4><p class="mut">${esc(a.status)}</p>${leiPref(leiEstado(),'modo','esquema')==='esquema'?leiEsquema(a,{}):a.texto.map(t=>`<p>${esc(t)}</p>`).join('')}<button class="sm" data-go="${leiRota(n,a,v)}">Abrir ${esc(a.rotulo)}</button></section>`).join('');
+        `<section class="lei-texto"><h4>${esc(a.rotulo)}</h4><p class="mut">${esc(a.status)}</p>${leiPref(leiEstado(),'modo','esquema')==='esquema'?leiEsquema(a,{}):a.texto.map(t=>`<p>${esc(t)}</p>`).join('')}<button class="sm" data-go="${leiRota(n,a,v,consulta)}">Abrir ${esc(a.rotulo)}</button></section>`).join('');
     });
     const busca=$('lei-busca');
     function sumario(){
       const palavra=norm(busca.value.trim());
       $('lei-sumario').innerHTML=artigos.filter(a=>!palavra||norm(a.rotulo+' '+a.texto.join(' ')).includes(palavra))
-        .map(a=>`<button class="sm" data-go="${leiRota(n,a,v)}">${esc(a.rotulo)}${e.leituras[leiChaveLeitura(c,n,a)]?.v&&v==='prova'?' ✓':''}</button>`).join('')||'<p>Nenhum dispositivo encontrado.</p>';
+        .map(a=>`<button class="sm" data-go="${leiRota(n,a,v,consulta)}">${esc(a.rotulo)}${e.leituras[leiChaveLeitura(c,n,a)]?.v&&v==='prova'?' ✓':''}</button>`).join('')||'<p>Nenhum dispositivo encontrado.</p>';
     }
     busca.addEventListener('input',sumario);sumario();
     $('lei-modo').addEventListener('change',ev=>leiAjuste('modo',ev.target.value));
