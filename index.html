@@ -6,7 +6,7 @@
 <title>Banco Unificado</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d27a45"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Banco Unificado FCC: aplicativo de estudos para concursos com banco com 540 questões de 9 provas reais da FCC (versão 10) (com a imagem do caderno original de cada questão), uma questão por tela, cronômetro, marca-texto, riscos, anotações, professor particular com mascote, simulados, revisões, painel de desempenho e atualização do banco por arquivos JSON com status legislativo. Visual verde-oliva, creme e dourado, com cabeçalho verde, cartões arredondados e um mascote de óculos acenando na tela inicial.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: acolhedor, premium e organizado, como na imagem de referência do usuário
    IDEA: uma mesa de estudo: cabeçalho laranja, papel creme, o mascote acenando
@@ -568,6 +568,15 @@ body.lei-full .lei-side.l{left:0;top:32%}body.lei-full .lei-side.r{top:50%}
 :root[data-theme=dark] .snav,:root[data-theme=dark] .snav.r{background:rgba(35,27,21,.6)!important;border-color:rgba(243,154,85,.25)!important}
 .lei-side{width:28px!important;height:58px!important;font-size:24px!important;background:rgba(255,253,248,.55)!important;border-color:rgba(169,87,42,.18)!important;box-shadow:none!important;opacity:.75}.lei-side:active{opacity:1;background:var(--gold2)!important}
 body.lei-full .lei-side{background:rgba(255,255,255,.6)!important;border-color:rgba(0,0,0,.08)!important}
+/* leitura longa: Literata (serifa feita para ler em tela), linhas mais soltas e tinta um pouco mais suave */
+:root{--rd:"Literata",Georgia,"Times New Roman",serif;--rdink:#2f2823}
+:root[data-theme=dark]{--rdink:#ece4da}
+.stem,.alt .qtext,.alt .body .qtext,.tx,.apoio .tx,.lei-texto,.nota-alternativa,.exp,.simp,.peg,.cur,.rc,.er-item p,.lei-leitor .lei-texto p,.lei-texto li{font-family:var(--rd)!important;color:var(--rdink);font-optical-sizing:auto;letter-spacing:.005em;word-spacing:.03em;font-variant-ligatures:common-ligatures}
+.stem{line-height:1.7}.alt .qtext{line-height:1.6}.tx{line-height:1.8!important}
+.lei-texto{line-height:1.8!important;max-width:68ch}.lei-texto b{font-weight:700}
+body.lei-full .lei-texto{font-family:var(--rd)!important;color:#2b2723!important;line-height:1.85!important}
+body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
+.alt.cut .qtext{color:var(--mut)}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
