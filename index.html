@@ -2577,7 +2577,7 @@ const LBLOCK=['desatualizada','alterada_por_lei'];
 const simOk=q=>!!q&&canCorrect(q)&&q.status_legislativo!=='pendente_revisao';
 // Recorte de estudo pelo Anexo II da DPE-AM, cargo de Assistente Técnico Administrativo.
 const DPE_TOPICOS = {
-  'Direito Administrativo': new Set(['Processo administrativo','Organização administrativa','Licitações e contratos','Controle da Administração','Serviços públicos','Atos administrativos','Princípios','Agentes públicos']),
+  'Direito Administrativo': new Set(['Organização administrativa','Licitações e contratos','Controle da Administração','Serviços públicos','Atos administrativos','Princípios','Agentes públicos']),
   'Administração Pública': new Set(['Governança e transparência','Comportamento organizacional','Gestão de processos','Gestão da qualidade','Estrutura organizacional','Planejamento','Teorias da administração','Gestão estratégica e indicadores','Modelos de administração pública','Atendimento e simplificação'])
 };
 // Exceções conferidas no enunciado quando a classificação original é ampla ou imprecisa.
@@ -2588,7 +2588,6 @@ const DPE_ASSUNTOS_CORRELATOS = new Set([
   'fcc-al-ms-2026-25-t002-q76','fcc-al-ms-2026-25-t002-q77','fcc-al-ms-2026-25-t002-q79',
   'fcc-trt-15-2025-25-t005-q44','fcc-trt-15-2025-25-t005-q46','fcc-trt-15-2025-25-t005-q47',
   'fcc-trt-1-2025-r18-t001-q40','fcc-trt-1-2025-r18-t001-q43',
-  'fcc-cpu-pe-2026-48-t004-q23','fcc-cpu-pe-2026-48-t004-q26','fcc-cpu-pe-2026-48-t004-q28',
   'fcc-cpu-pe-2026-48-t004-q41','fcc-cpu-pe-2026-48-t004-q48','fcc-cpu-pe-2026-48-t004-q49',
   'fcc-cpu-pe-2026-48-t004-q50','fcc-cpu-pe-2026-48-t004-q51','fcc-cpu-pe-2026-48-t004-q54',
   'fcc-cpu-pe-2026-48-t004-q57',
@@ -2598,6 +2597,16 @@ const DPE_ASSUNTOS_CORRELATOS = new Set([
   'fcc-trt-6-2025-f06-t005-q48'
 ]);
 const DPE_ASSUNTOS_FORA = new Set([
+  // Composição, provimento e competências específicas de tribunais, além de detalhes de outras carreiras.
+  'fcc-trt-15-2025-25-t005-q31','fcc-trt-6-2025-f06-t005-q36',
+  'fcc-trt-1-2025-r18-t001-q36','fcc-al-ms-2026-25-t002-q26','fcc-al-ms-2026-25-t002-q35','fcc-al-ms-2026-25-t002-q37',
+  'fcc-mpe-pi-2025-10-t002-q26','fcc-mpe-pi-2025-10-t002-q27',
+  'fcc-mpe-se-2026-11-t001-q27','fcc-mpe-se-2026-11-t001-q30',
+  // Temas periféricos ao recorte de direitos fundamentais, inclusão e administração geral.
+  'fcc-mpe-al-2026-14-t004-q35','fcc-mpe-al-2026-14-t004-q39',
+  'fcc-trt-15-2025-25-t005-q19','fcc-trt-6-2025-f06-t005-q22','fcc-trt-6-2025-f06-t005-q25',
+  'fcc-trt-1-2025-r18-t001-q25','fcc-mpe-al-2026-14-t004-q46',
+  'fcc-trt-6-2025-f06-t005-q37','fcc-trt-6-2025-f06-t005-q41',
   'fcc-al-ms-2026-25-t002-q54','fcc-mpe-al-2026-14-t004-q44','fcc-mpe-al-2026-14-t004-q45',
   'fcc-mpe-pi-2025-10-t002-q32','fcc-mpe-pi-2025-10-t002-q41','fcc-mpe-se-2026-11-t001-q33',
   'fcc-trt-1-2025-r18-t001-q21','fcc-trt-1-2025-r18-t001-q24',
@@ -3175,7 +3184,7 @@ const pageWrap=(on,title,body)=>{$('app').innerHTML=top(on)+`<main><h2>${title}<
 function matBlock(list,title,icon){return`<div class="card"><div class="sh" style="margin-top:0">${ic(icon)}${title}</div>${list.length?list.map(m=>{const r='mt-'+slug(m),s=getSet(r),t=matStatus(slug(m)),ass=[...new Set(QL.filter(q=>q.m===m).map(q=>q.t||'Geral'))];
   return srow(r,s,(t?`<span class="tag ${t[0]}">${t[1]}</span>`:'')+(ass.length>1?`<details class="ant"><summary>Assuntos (${ass.length})</summary>${ass.map(a=>srow('as-'+slug(m)+'--'+slug(a),getSet('as-'+slug(m)+'--'+slug(a)))).join('')}</details>`:''))}).join(''):'<div class="empty">Nenhuma questão importada ainda.</div>'}</div>`}
 function questoesPage(){const bas=mats('basicas'),esp=mats('especificas');
-  pageWrap('questoes','Resolver questões',`<p class="mut">${QL.length} questões reais para a DPE-AM · conhecimentos gerais, específicos e temas correlatos. Regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
+  pageWrap('questoes','Resolver questões',`<p class="mut">${QL.length} questões reais prioritárias para a DPE-AM · conhecimentos gerais e específicos. Regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
   ${matBlock(bas,'Matérias Básicas','books')}${matBlock(esp,'Matérias Específicas','scale')}
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Por concurso</div>${PL().length?PL().map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
   <div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="montar">Montar simulado</button><button class="btn ghost" data-go="favs">${ic('bm')}Favoritas (${getSet('favs').qs.length})</button><button class="btn ghost" data-go="busca">${ic('search')}Buscar</button><button class="btn ghost" data-go="importar">Importar questões</button></div>`)}
