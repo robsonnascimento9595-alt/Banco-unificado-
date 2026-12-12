@@ -152,6 +152,9 @@ label.lb{display:block;font-weight:800;font-size:14.5px;margin:10px 0 4px}
 #toast.ok{background:var(--ok);color:#fff;font-size:19px}
 .dlg{position:fixed;inset:0;z-index:70;background:rgba(15,20,10,.5);display:flex;align-items:flex-end;justify-content:center}
 .dlg[hidden]{display:none}
+.dpe-edital-dialog{max-width:calc(100% - 24px);border:1px solid var(--line);border-radius:18px;color:var(--ink)}
+.dpe-edital-dialog::backdrop{background:rgba(15,20,10,.5)}
+.dpe-edital-dialog li{margin-bottom:.55em}
 .dlgb{background:var(--card);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px 22px}
 @media (min-width:760px){.dlg{align-items:center}.dlgb{border-radius:22px}}
 .dlgb pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:10px;font:14px/1.5 "Nunito Sans",system-ui,sans-serif;max-height:30vh;overflow:auto}
@@ -168,6 +171,39 @@ table.pv td.n,table.pv th.n{text-align:right;white-space:nowrap;font-variant-num
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t.tHead&&t.tHead.rows[0].cells[i]?t.tHead.rows[0].cells[i].textContent:'')}}).observe(document,{childList:true,subtree:true})</script>
 <div id="toast" role="status"></div>
 <div class="dlg" id="dlg" hidden><div class="dlgb" id="dlgb"></div></div>
+<dialog class="dlgb dpe-edital-dialog" id="dpe-especificas" aria-labelledby="dpe-especificas-titulo">
+  <form method="dialog" class="row" style="justify-content:space-between">
+    <h2 id="dpe-especificas-titulo">O que cai nas Específicas</h2>
+    <button class="btn ghost" autofocus>Fechar</button>
+  </form>
+  <p class="mut">DPE-AM · Assistente Técnico Administrativo · 40 questões de Conhecimentos Específicos.</p>
+  <h3>Noções de Direito Administrativo</h3>
+  <ul>
+    <li><b>Organização administrativa.</b> Princípios, espécies, formas e características. Centralização, descentralização, concentração e desconcentração. Administração direta e indireta. Autarquias, fundações, empresas públicas, sociedades de economia mista, agências reguladoras, entidades paraestatais e organizações sociais.</li>
+    <li><b>Atos administrativos.</b> Conceito, requisitos, mérito, atributos, classificação, teoria dos motivos determinantes, anulação, revogação e discricionariedade.</li>
+    <li><b>Serviços públicos.</b> Conceito, classificação, regulamentação e controle. Permissão, concessão e autorização. Parcerias público-privadas.</li>
+    <li><b>Licitações públicas e contratos administrativos.</b></li>
+    <li><b>Controle da Administração.</b> Conceito, tipos e formas. Controle interno e externo, prévio, concomitante e posterior. Controle parlamentar, pelos tribunais de contas e jurisdicional. Meios de controle jurisdicional.</li>
+  </ul>
+  <h3>Noções de Direito Constitucional</h3>
+  <ul>
+    <li><b>Princípios fundamentais e direitos.</b> Princípios fundamentais da Constituição, direitos e deveres individuais e coletivos, direitos sociais, nacionalidade e direitos políticos.</li>
+    <li><b>Administração Pública.</b> Disposições gerais e servidores públicos.</li>
+    <li><b>Organização dos Poderes.</b> Conceito, separação, independência e harmonia. Legislativo, Executivo, disposições gerais do Judiciário e processo legislativo.</li>
+    <li><b>Organização do Estado.</b> Organização político-administrativa, União, estados, municípios, Distrito Federal, territórios e intervenção.</li>
+    <li><b>Tributação, orçamento e ordem econômica.</b> Sistema Tributário Nacional, finanças públicas e princípios gerais da atividade econômica.</li>
+  </ul>
+  <h3>Noções de Administração</h3>
+  <ul>
+    <li><b>Funções e planejamento.</b> Planejamento, organização, direção e controle. Avaliação de desempenho. Planejamento estratégico, tático e operacional.</li>
+    <li><b>Gestão pública e pessoas.</b> Modelos patrimonialista, burocrático e gerencial, qualidade na Administração Pública, cultura organizacional, motivação, liderança, governança e accountability.</li>
+    <li><b>Estrutura e processos.</b> Atos administrativos, administração direta, indireta e fundacional, administração e fluxo de processos.</li>
+    <li><b>Orçamento público.</b> Conceitos, princípios, PPA, LDO e LOA na Constituição.</li>
+    <li><b>Licitações e contratos.</b> Lei 14.133/2021 e regulamentação pertinente. Conceito, finalidade, princípios, objeto, obrigatoriedade, dispensa, inexigibilidade, vedações, modalidades, procedimentos, anulação, revogação, sanções, pregão presencial e eletrônico e registro de preços.</li>
+    <li><b>Administração de materiais.</b> Materiais e patrimônio, dimensionamento e controle de estoques, classificação e localização de materiais.</li>
+  </ul>
+  <p><a href="https://www.concursosfcc.com.br/concursos/dpeam124/edital_de_abertura_dpeam_servidores_revisado_30_10_2026__2_.pdf" target="_blank" rel="noopener noreferrer">Edital oficial · Anexo II</a></p>
+</dialog>
 
 <style>
 /* início */
@@ -3392,7 +3428,7 @@ function leiPrioritarios(norma) {
 
 function leiNav(aba='') {
   return `<nav class="row lei-nav" aria-label="Lei Seca">${[['','Meu ciclo'],['prioritarios','Artigos prioritários'],['historico','Histórico'],['marcacoes','Marcações'],['radar','Radar legislativo'],['biblioteca','Biblioteca']].map(([id,t])=>
-    `<button class="btn ${id===aba?'gold':'ghost'}" data-go="lei-seca${id?'/'+id:''}" ${id===aba?'aria-current="page"':''}>${t}</button>`).join('')}</nav>`;
+    `<button class="btn ${id===aba?'gold':'ghost'}" data-go="lei-seca${id?'/'+id:''}" ${id===aba?'aria-current="page"':''}>${t}</button>`).join('')}<button class="btn ghost" data-act="dpe-especificas" aria-haspopup="dialog">O que cai nas Específicas</button></nav>`;
 }
 function leiPainel(e) {
   const c=leiCiclo(e),fila=leiFila(e),ativa=leiAtiva(e),andamentos=fila.map(n=>leiAndamento(e,n));
@@ -4474,6 +4510,7 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='dpe-especificas')return $('dpe-especificas').showModal();
   if(a.startsWith('lei-'))return leiAcao(a,el);
   if(SET?.kind==='dpe-sab'&&!S.fin&&['mode','pause','duvida','copyq'].includes(a))return toast('Disponível após finalizar o simulado.');
   if(SET?.kind==='dpe-sab'&&!S.fin&&dpeAtualizaTempo())return;
