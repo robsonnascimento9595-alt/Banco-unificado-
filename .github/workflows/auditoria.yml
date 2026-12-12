@@ -1,0 +1,44 @@
+name: Robô de auditoria diária
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # todo dia ~01:17 em Manaus
+  workflow_dispatch: {}     # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auditoria
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Baixar leis oficiais e procurar erros
+        run: node ferramentas/auditoria.mjs
+      - name: Salvar relatório e leis no repositório
+        run: |
+          git config user.name "robô de auditoria"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A AUDITORIA.md dados/auditoria.json dados/fontes dados/banco.json
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -m "🤖 Auditoria diária $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
+      - name: Avisar no GitHub (issue)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ERROS=$(node -e "console.log(require('./dados/auditoria.json').erro)")
+          TITULO="🤖 Auditoria diária: erros encontrados"
+          NUM=$(gh issue list --state open --search "in:title \"$TITULO\"" --json number -q '.[0].number')
+          if [ "$ERROS" -gt 0 ]; then
+            if [ -n "$NUM" ]; then gh issue edit "$NUM" --body-file AUDITORIA.md; gh issue comment "$NUM" --body "Atualizado em $(date -u +%F): $ERROS erro(s)."
+            else gh issue create --title "$TITULO" --body-file AUDITORIA.md; fi
+          elif [ -n "$NUM" ]; then gh issue close "$NUM" --comment "Tudo certo em $(date -u +%F). ✅"; fi

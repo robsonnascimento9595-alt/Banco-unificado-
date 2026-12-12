@@ -1,0 +1,75 @@
+{
+ "data": "2026-12-12",
+ "erro": 1,
+ "alerta": 9,
+ "info": 1,
+ "mudancas": [],
+ "achados": [
+  {
+   "nivel": "info",
+   "area": "Leis",
+   "onde": "-",
+   "msg": "Rodado sem internet: leis não foram baixadas."
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-trt-15-2025-25-t005-q19",
+   "msg": "alternativa E: símbolo solto (provável erro de OCR) → \"&\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-trt-15-2025-25-t005-q33",
+   "msg": "alternativa B: símbolo solto (provável erro de OCR) → \"&\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-trt-15-2025-25-t005-q34",
+   "msg": "enunciado: palavra deformada pelo OCR → \"brasilgira\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-trt-15-2025-25-t005-q34",
+   "msg": "alternativa B: palavra deformada pelo OCR → \"liver\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-trt-15-2025-25-t005-q38",
+   "msg": "alternativa E: símbolo solto (provável erro de OCR) → \"&\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-trt-15-2025-25-t005-q54",
+   "msg": "alternativa A: símbolo solto (provável erro de OCR) → \"&\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-trt-15-2025-25-t005-q54",
+   "msg": "alternativa B: símbolo solto (provável erro de OCR) → \"&\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-mpe-pi-2025-10-t002-q29",
+   "msg": "enunciado: palavra repetida → \"nas nas\""
+  },
+  {
+   "nivel": "erro",
+   "area": "Banco",
+   "onde": "fcc-mpe-se-2026-11-t001-q06",
+   "msg": "Duas alternativas iguais (se a prova diferencia por sublinhado/negrito, o destaque se perdeu na digitação)."
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-trt-6-2025-f06-t005-q30",
+   "msg": "enunciado: espaço duplo → \"\""
+  }
+ ]
+}

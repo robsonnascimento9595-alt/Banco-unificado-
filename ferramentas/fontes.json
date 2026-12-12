@@ -1,0 +1,23 @@
+{
+  "_leia": "Leis que o robô baixa todo dia da fonte oficial. 'busca' = expressão (regex) que identifica a lei no campo fundamentacao_legal das questões. As normas do dados/lei-seca.json entram automaticamente.",
+  "fontes": [
+    {"id":"cf","nome":"Constituição Federal","url":"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm","busca":"\\bCF\\b|Constitui[çc][ãa]o Federal|\\bADCT\\b"},
+    {"id":"l8112","nome":"Lei 8.112/1990","url":"https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm","busca":"8\\.112"},
+    {"id":"l8429","nome":"Lei 8.429/1992 (Improbidade)","url":"https://www.planalto.gov.br/ccivil_03/leis/l8429.htm","busca":"8\\.429"},
+    {"id":"l9784","nome":"Lei 9.784/1999 (Processo administrativo)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9784.htm","busca":"9\\.784"},
+    {"id":"l14133","nome":"Lei 14.133/2021 (Licitações)","url":"https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm","busca":"14\\.133"},
+    {"id":"l12527","nome":"Lei 12.527/2011 (LAI)","url":"https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm","busca":"12\\.527|\\bLAI\\b"},
+    {"id":"l13709","nome":"Lei 13.709/2018 (LGPD)","url":"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm","busca":"13\\.709|\\bLGPD\\b"},
+    {"id":"lc80","nome":"LC 80/1994 (Defensoria)","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm","busca":"LC\\s*(Federal\\s*)?80|Complementar\\s*(n[ºo°.]\\s*)?80"},
+    {"id":"dl200","nome":"Decreto-Lei 200/1967","url":"https://www.planalto.gov.br/ccivil_03/decreto-lei/del0200.htm","busca":"Decreto-Lei 200"},
+    {"id":"l8987","nome":"Lei 8.987/1995 (Concessões)","url":"https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm","busca":"8\\.987"},
+    {"id":"l11079","nome":"Lei 11.079/2004 (PPP)","url":"https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm","busca":"11\\.079"},
+    {"id":"l13460","nome":"Lei 13.460/2017 (Usuário de serviço público)","url":"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm","busca":"13\\.460"}
+  ],
+  "recursos": [
+    "mascote.webp", "data-act=\"send\"", "Copiar erros", "Finalizar", "Recomeçar do zero",
+    "CORRECOES_ALTERNATIVAS", "NOTAS_ALTERNATIVAS", "palavrasCorrigidas", "Caderno de erros",
+    "Revisão Relâmpago", "Banco Unificado FCC", "lei-seca", "meu-cronograma", "pendente_revisao",
+    "data-act=\"outras\"", "manifest.webmanifest"
+  ]
+}

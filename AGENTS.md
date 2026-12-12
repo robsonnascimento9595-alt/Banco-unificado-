@@ -103,3 +103,11 @@ Cada artigo (`normas[].prova[]`) aceita três campos opcionais, mostrados abaixo
 ## Recursos que só funcionam dentro do Claude
 
 O app também está publicado no Claude. Lá ele usa `window.claude.use(...)` para sincronizar na nuvem, ditado e leitura em voz alta. No GitHub Pages esses recursos respondem `null` e ficam escondidos. Isso é esperado, não é erro: não remova esse código.
+
+## 🤖 Robô de auditoria diária (GitHub Actions)
+- Arquivos: `.github/workflows/auditoria.yml`, `ferramentas/auditoria.mjs`, `ferramentas/fontes.json`.
+- Todo dia baixa o texto oficial das leis (`fontes.json` + fontes do `dados/lei-seca.json`) para `dados/fontes/*.txt`, compara com o dia anterior e, se um artigo mudou, marca como `pendente_revisao` as questões cuja `fundamentacao_legal` cita aquela lei.
+- Também confere erros das IAs: gabarito × gabarito oficial, alternativas iguais/vazias, OCR, trecho riscado inexistente, "Correta" na alternativa errada, recursos protegidos removidos, sintaxe do app.
+- Resultado: `AUDITORIA.md`, `dados/auditoria.json` (aparece na página Avisos) e uma issue no GitHub quando há erro.
+- **Antes de mexer no banco, leia `AUDITORIA.md` e corrija os 🔴.** Para ler lei, use `dados/fontes/<id>.txt` (texto oficial do dia), não a memória.
+- Ao criar recurso novo que deve ser protegido, acrescente um texto único dele em `recursos` no `fontes.json`.
