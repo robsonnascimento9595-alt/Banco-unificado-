@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Banco Unificado</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d27a45"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Banco Unificado FCC: aplicativo de estudos para concursos com banco com 540 questões de 9 provas reais da FCC (versão 10) (com a imagem do caderno original de cada questão), uma questão por tela, cronômetro, marca-texto, riscos, anotações, professor particular com mascote, simulados, revisões, painel de desempenho e atualização do banco por arquivos JSON com status legislativo. Visual verde-oliva, creme e dourado, com cabeçalho verde, cartões arredondados e um mascote de óculos acenando na tela inicial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -4786,6 +4787,8 @@ window.addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setT
 document.addEventListener('keydown',e=>{if(!SET||S.tab!=='q'||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||!$('dlg').hidden)return;if(e.key==='ArrowRight')act('next');if(e.key==='ArrowLeft')act('prev')});
 (async()=>{try{const r=await fetch('dados/banco.json');if(!r.ok)throw new Error(r.status);const j=await r.json();BANK.provas=j.provas||[];BANK.textos=j.textos||{};BANK.questoes=j.questoes||[];BANK.relatorio=j.relatorio||[];BANK.versao=j.versao||BANK.versao;BANK.gerado=j.gerado||'';const bv=LS.get(P+'bankfull',0);if(BANK.versao>=9&&bv<BANK.versao){const bk={};['qimp','qupd','pupd','tupd'].forEach(k=>{bk[k]=LS.get(P+k,null)});LS.set(P+'bkp-antes-v'+BANK.versao,bk);IMP.provas=[];IMP.questoes=[];IMP.textos={};LS.set(P+'qimp',IMP);['qupd','pupd','tupd'].forEach(k=>LS.set(P+k,{}));[QUPD,PUPD,TUPD].forEach(o=>Object.keys(o).forEach(x=>delete o[x]));LS.set(P+'bankfull',BANK.versao)}}catch(e){LOADERR=1}buildBank();render();if(LOADERR)toast('Não consegui carregar o arquivo de questões. Recarregue a página.')})();
 }
+
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('lei-offline.js').catch(()=>{}))}catch(_){}
 </script>
 </body>
 </html>
