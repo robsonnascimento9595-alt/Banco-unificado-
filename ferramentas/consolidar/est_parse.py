@@ -10,8 +10,9 @@ if ini: T=T[T.index(ini):]
 if fim and fim in T: T=T[:T.index(fim)]
 skip=re.compile(r'ASSEMBLEIA LEGISLATIVA DO ESTADO|Mário Ypiranga|Parque Dez|Fone:|PODER LEGISLATIVO|CNPJ|^\s*\d+\s*$')
 ROM=r'(?:XL|L?X{0,3})(?:IX|IV|V?I{0,3})'
-START=re.compile(r'^(Art\.?\s*\d|§\s*\d|Par[áa]grafo [úu]nico|[a-z]\)\s|(?=[IVXL])'+ROM+r'\s*[-–—]|(CAP[ÍI]TULO|T[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|LIVRO)\b)',re.I)
-def is_head(l): return bool(re.match(r'^(CAP[ÍI]TULO|T[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|LIVRO)\b',l,re.I)) or (l.upper()==l and re.search('[A-Z]{3}',l) and len(l)<140 and not re.match(r'^(?=[IVXL])'+ROM+r'\s*[-–—]',l))
+HEAD=r'(CAP[ÍI]TULO|T[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O|LIVRO)\b|(Cap[íi]tulo|T[íi]tulo|Se[çc][ãa]o|Subse[çc][ãa]o)\s+([IVXL]+|[ÚU]nic)'
+START=re.compile(r'^(Art\.?\s*\d|§\s*\d|Par[áa]grafo [úu]nico|PAR[ÁA]GRAFO [ÚU]NICO|[a-z]\)\s|(?=[IVXL])'+ROM+r'\s*[-–—]|'+HEAD+')')
+def is_head(l): return bool(re.match('^(?:'+HEAD+')',l)) or (not re.match(r'^(§|Art|\d|\()',l) and l.upper()==l and re.search('[A-Z]{3}',l) and len(l)<140 and not re.match(r'^(?=[IVXL])'+ROM+r'\s*[-–—]',l))
 paras=[]
 for raw in T.split('\n'):
   if skip.search(raw): continue
@@ -19,11 +20,14 @@ for raw in T.split('\n'):
   if not l: continue
   if not paras or START.match(l) or is_head(l) or is_head(paras[-1]): paras.append(l)
   else: paras[-1]+=' '+l
-def clean(s): return re.sub(r'\s+',' ',s).strip()
+def clean(s):
+  s=re.sub(r'\s*www\.ale\.am\.gov\.br','',s)
+  s=re.sub(r'\s*\(Obs\. Lei[^)]*\)','',s)
+  return re.sub(r'\s+',' ',s).strip()
 arts=[];cur=None;heads=[]
 for p in paras:
   p=clean(p)
-  m=re.match(r'^Art\.?\s*(\d+)\s*[\.º°o]*\s*(?:-\s*([A-Z])(?=[\s.]))?\s*[-–.]?\s*(.*)$',p)
+  m=re.match(r'^Art\.?\s*(\d+)\s*[\.º°o]*(?:-([A-Z])(?=[\s.]))?\s*[-–.]?\s*(.*)$',p)
   if m:
     n=m.group(1)+('-'+m.group(2) if m.group(2) else '')
     cur={'n':n,'dft':False,'heads':heads,'u':[['caput',m.group(3)]]}; heads=[]; arts.append(cur); continue

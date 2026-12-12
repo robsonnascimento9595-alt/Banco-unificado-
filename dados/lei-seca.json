@@ -5132,25 +5132,2186 @@
         "cobranca": "Distinguir formas de provimento e vacância e relacionar deveres, proibições e penalidades. Confira os requisitos e prazos na redação aplicável à prova."
       },
       "fonte": "https://sapl.al.am.leg.br/norma/6213",
-      "nota": "Art. 37-A conferido na Lei 8.197/2026, publicada em 28/04/2026. A consolidação da íntegra do estatuto ainda está pendente.",
+      "nota": "Texto consolidado artigo por artigo: base = PDF oficial do SAPL (texto publicado em 1986), aplicando em ordem cronológica e com texto literal as leis que o alteraram: as transcritas na seção \"Alterações\" do próprio PDF oficial (Leis 1.869/1988, 1.897/1989, 1.899/1989, 2.293/1994, 2.400/1996, 2.452/1997 e 2.531/1999) e as registradas no SAPL (Lei 3.835/2012, LC 152/2015, LC 155/2015 e Lei 8.197/2026). A Lei 1.221/1976, listada na ficha, não altera o Estatuto: é ele que a alterou (art. 212). Cada dispositivo alterado traz a lei que deu a redação; onde a lei alteradora reescreveu o artigo sem repetir um parágrafo, ou inverteu temas (arts. 48 e 49), isso está anotado. Decretos regulamentares transcritos no PDF não foram tratados como alteração. Atenção: muitas regras do Estatuto foram substituídas pela Constituição e por leis posteriores sem alteração expressa do texto — confira sempre a fonte em caso de dúvida.",
       "prova": [
+        {
+          "id": "art-1",
+          "rotulo": "Art. 1º",
+          "texto": [
+            "Art. 1º Esta Lei dispõe sobre o regime jurídico dos funcionários Públicos Civis do Estado do Amazonas.",
+            "Parágrafo único. As disposições desta Lei, salvo norma legal expressa, não se aplicam nos servidores regidos por legislação especial."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-2",
+          "rotulo": "Art. 2º",
+          "texto": [
+            "Art. 2º Para efeito desta Lei:",
+            "I - Funcionário é a pessoa legalmente investida em cargo público;",
+            "II - Cargo é a designação do conjunto de atribuições e responsabilidades cometidos a um funcionário identificando-se pelas características de criação por lei, denominação própria, número certo e pagamento pelos cofres do Estado;",
+            "III - Classe é o conjunto de cargos de igual denominação e com atribuições, responsabilidades e padrões de vencimento;",
+            "IV - Série de Classes é o conjunto de classes da mesma denominação dispostas, hierarquicamente, de acordo com o grau de complexidade das atribuições, nível de responsabilidade, e constitui a linha natural de promoção do funcionário.",
+            "V - Lotação é o numero de cargos e funções gratificadas fixado para cada repartição, ou ainda o número de servidores que devem ter exercício em cada unidade administrativa."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-3",
+          "rotulo": "Art. 3º",
+          "texto": [
+            "Art. 3º Ao funcionário não serão atribuídas responsabilidades ou cometidos serviços alheios aos definidos em lei ou regulamento como típicos do seu cargo, exceto funções gratificadas, comissões ou mandatos em órgão de deliberação coletiva do Estado ou de que o Estado participe."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-4",
+          "rotulo": "Art. 4º",
+          "texto": [
+            "Art. 4º É vedada a prestação de serviços gratuitos, salvo no desempenho de função transitória de natureza especial ou na participação em comissões ou grupos de trabalho.",
+            "TÍTULO II",
+            "DO PROVIMENTO E DA VACÂNCIA",
+            "DOS CARGOS PÚBLICOS",
+            "CAPÍTULO I",
+            "DO PROVIMENTO",
+            "SEÇÃO I",
+            "DAS DISPOSIÇÕES GERAIS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-5",
+          "rotulo": "Art. 5º",
+          "texto": [
+            "Art. 5º São formas de provimento dos cargos públicos:",
+            "I - Nomeação;",
+            "II - Promoção;",
+            "III - Acesso;",
+            "IV - Readmissão;",
+            "V - Reintegração;",
+            "VI - Reversão;",
+            "VII - Transferência; e",
+            "IX - Readaptação. (o texto oficial passa do inciso VII ao IX; não há inciso VIII)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-6",
+          "rotulo": "Art. 6º",
+          "texto": [
+            "Art. 6º Lei ou regulamento estabelecerá as qualificações para o provimento e as atribuições dos cargos públicos em geral.",
+            "SEÇÃO II",
+            "DA NOMEAÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-7",
+          "rotulo": "Art. 7º",
+          "texto": [
+            "Art. 7º A nomeação será feita:",
+            "I - Em caráter efetivo;",
+            "II - Em comissão, quando se tratar de cargo que, por lei, assim deva ser provido;",
+            "III - Em substituição, nos casos de impedimento do titular do cargo em comissão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-8",
+          "rotulo": "Art. 8º",
+          "texto": [
+            "Art. 8º A nomeação em caráter efetivo dependerá, sempre, de prévia habilitação em concurso público de provas ou de provas e títulos, devendo obedecer, obrigatoriamente, à ordem de classificação dos concursados para cada cargo, observados ainda o prazo de validade do concurso e o número de vagas existentes."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-9",
+          "rotulo": "Art. 9º",
+          "texto": [
+            "Art. 9º Ressalvados os casos previstos em lei, é exigida a idade mínima de dezoito e a máxima de sessenta anos completos, na data do encerramento da inscrição em concurso público.",
+            "Parágrafo único. Não dependerá de limite de idade a inscrição em concurso do ocupante de cargo público estadual de provimento efetivo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-10",
+          "rotulo": "Art. 10",
+          "texto": [
+            "Art. 10. Dentre os candidatos aprovados, os classificados até o limite de vagas, existentes à época do edital, têm assegurado o direito a nomeação, no prazo de validade do concurso.",
+            "Parágrafo único. Os demais candidatos aprovados serão nomeados à medida que ocorrerem vagas, dentro do prazo de validade do concurso."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-11",
+          "rotulo": "Art. 11",
+          "texto": [
+            "Art. 11. O regulamento ou edital do concurso indicará o respectivo prazo de validade, que não poderá ser superior a quatro anos, incluídas as prorrogações."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-12",
+          "rotulo": "Art. 12",
+          "texto": [
+            "Art. 12. O cargo em comissão será sempre de livre escolha do Governador, dos Presidentes dos Poderes Legislativo ou Judiciário e dos Tribunais e dos Tribunais de Contas.",
+            "SEÇÃO III",
+            "DA PROMOÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-13",
+          "rotulo": "Art. 13",
+          "texto": [
+            "Art. 13. Promoção é a forma pela qual o funcionário progride na série de classes, e consiste na passagem da referência em que se encontra, para a imediatamente superior, observadas as normas constantes de Regulamento próprio."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-14",
+          "rotulo": "Art. 14",
+          "texto": [
+            "Art. 14. A promoção pode ocorrer mediante avanço horizontal e vertical."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-15",
+          "rotulo": "Art. 15",
+          "texto": [
+            "Art. 15. A promoção vertical consiste na passagem de referência final de uma classe para a inicial da classe imediatamente superior, dentro da mesma série de classes, e dependerá da existência da vaga. (o texto oficial passa do art. 15 ao art. 17; não há art. 16)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-17",
+          "rotulo": "Art. 17",
+          "texto": [
+            "Art. 17. As promoções obedecerão aos critérios de antigüidade e de merecimento, alternadamente, sendo a primeira sempre por antigüidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-18",
+          "rotulo": "Art. 18",
+          "texto": [
+            "Art. 18. A promoção por antigüidade recairá no funcionário com mais tempo de efetivo exercício na referência, apurado em dias.",
+            "Parágrafo único. Havendo empate, terá preferência sucessivamente, o funcionário:",
+            "I - de maior tempo na classe;",
+            "II - de maior tempo na série de classe;",
+            "III - de maior tempo no serviço público estadual;",
+            "IV - de maior tempo no serviço público;",
+            "V - mais idoso."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-19",
+          "rotulo": "Art. 19",
+          "texto": [
+            "Art. 19. O merecimento obedecerá a critérios pelos quais serão aferidos os graus de pontualidade, assiduidade, eficiência, espirito de colaboração ético-profissicional e cumprimento dos deveres por parte do funcionário."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-20",
+          "rotulo": "Art. 20",
+          "texto": [
+            "Art. 20. O interstício para a promoção horizontal será de dezoito meses."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-21",
+          "rotulo": "Art. 21",
+          "texto": [
+            "Art. 21. Para efeito de promoção vertical, o interstício, na classe, será de vinte e quatro meses."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-22",
+          "rotulo": "Art. 22",
+          "texto": [
+            "Art. 22. Somente por antigüidade será promovido o funcionário em exercício de mandato legislativo.",
+            "SEÇÃO IV",
+            "DO ACESSO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-23",
+          "rotulo": "Art. 23",
+          "texto": [
+            "Art. 23. O acesso é o ato pelo qual o funcionário obtém, mediante processo seletivo, elevação de uma série de classes ou classe singular para outra do mesmo ou de outro grupo, na jurisdição do mesmo ou de outro órgão integrante da Administração Direta.",
+            "§ 1º Quando se tratar de série de classes, o acesso só poderá ocorrer para a classe inicial de carreira.",
+            "§ 2º O acesso procederá ao concurso público."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-24",
+          "rotulo": "Art. 24",
+          "texto": [
+            "Art. 24. O processo seletivo exigirá concurso interno, de caráter competitivo e eliminatório no qual serão indispensáveis nível de conhecimento compatível com atividade própria do cargo a ser provido, formalidades e condições idênticas às estabelecidas para o concurso público, exceto limite de idade.",
+            "Parágrafo único. Somente poderá inscrever-se, no concurso interno, funcionário com mais de três anos de serviço público estadual, sob regime deste Estatuto, e com habilitação profissional ou escolaridade exigida para o ingresso na classe em concorrência.",
+            "SEÇÃO V",
+            "DA READMISSÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-25",
+          "rotulo": "Art. 25",
+          "texto": [
+            "Art. 25. Readmissão é o ato pelo qual o funcionário exonerado reingressa no serviço público, sem direito a ressarcimento de qualquer espécie e sempre por conveniência da administração.",
+            "Parágrafo único. A readmissão dependerá da existência de vaga e far-se-á no cargo anteriormente ocupado pelo funcionário exonerado ou, se transformado, no cargo resultante da transformação.",
+            "SEÇÃO",
+            "DA REINTEGRAÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-26",
+          "rotulo": "Art. 26",
+          "texto": [
+            "Art. 26. Reintegração é o ato pelo qual o demitido reingressa no serviço público, em decorrência de decisão administrativa ou judicial transitada em julgado, com o ressarcimento de todos os direitos e vantagens, bem como dos prejuízos resultantes da demissão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-27",
+          "rotulo": "Art. 27",
+          "texto": [
+            "Art. 27. Deferido o pedido por decisão administrativa ou transitada em julgado a sentença, será expedido o ato de reintegração.",
+            "§ 1º Se o cargo houver sido transformado, a reintegração dar-se-á no cargo resultante da transformação.",
+            "§ 2º Se extinto o cargo antes ocupado, a reintegração ocorrerá no cargo de vencimento equivalente, respeitada a habilitação profissional.",
+            "§ 3º Se inviáveis as soluções nos parágrafos precedentes, será restabelecido automaticamente o cargo anterior, no qual se dará a reintegração.",
+            "SEÇÃO VII",
+            "DA REVERSÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-28",
+          "rotulo": "Art. 28",
+          "texto": [
+            "Art. 28. Reversão é o ato pelo qual o aposentado reingressa no serviço público, a pedido ou “ex-offício”.",
+            "§ 1º A reversão “ex-offício” ocorrerá quando insubsistentes as razões que determinaram a aposentadoria por invalidez.",
+            "§ 2º A reversão somente poderá se efetivar quando, em inspeção médica ficar comprovada a capacidade para o exercício do cargo.",
+            "§ 3º Será tornada sem efeito a reversão “ex-offício” e cassada a aposentadoria do funcionário que não tomar posse ou não entrar no exercício dentro de prazo legal."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-29",
+          "rotulo": "Art. 29",
+          "texto": [
+            "Art. 29. A reversão far-se-á no mesmo cargo ou em cargo resultante da transformação.",
+            "Parágrafo único. Em casos especiais, a juízo da Administração, poderá o aposentado reverter em outro cargo de igual vencimento, respeitados os requisitos para o respectivo provimento.",
+            "SEÇÃO VIII",
+            "DO APROVEITAMENTO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-30",
+          "rotulo": "Art. 30",
+          "texto": [
+            "Art. 30. O retorno à atividade do servidor em disponibilidade far-se-á mediante adequado aproveitamento em cargo de atribuições e vencimentos compatíveis com o anteriormente ocupado, se existente vaga e mediante comprovação, por junta médica oficial, da capacidade física e mental do aproveitando. (Redação dada pela Lei nº 2.531/1999)",
+            "Parágrafo único. O aproveitamento de servidor de que trata este artigo somente ocorrerá, mediante solicitação devidamente fundamentada do órgão interessado e autorização expressa do Chefe do Poder Executivo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-31",
+          "rotulo": "Art. 31",
+          "texto": [
+            "Art. 31. Será tornado sem efeito o aproveitamento e cassada a disponibilidade se o servidor não entrar em exercício no prazo de trinta dias contados da publicação do ato, salvo doença comprovada por junta médica oficial. (Redação dada pela Lei nº 2.531/1999)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-32",
+          "rotulo": "Art. 32",
+          "texto": [
+            "Art. 32. O aproveitamento precederá a realização de concurso público destinado ao provimento de cargo que atenda as condições do artigo 30. (Redação dada pela Lei nº 2.531/1999)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-33",
+          "rotulo": "Art. 33",
+          "texto": [
+            "Art. 33. Será aposentado no cargo que ocupava o funcionário em disponibilidade que, em inspeção médica, for julgado definitivamente incapaz para o serviço público.",
+            "SEÇÃO IX",
+            "DA TRANSFERÊNCIA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-34",
+          "rotulo": "Art. 34",
+          "texto": [
+            "Art. 34. Transferência é o ato pelo qual o funcionário estável passa de um cargo para outro, de quadro diverso, ambos de provimento afetivo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-35",
+          "rotulo": "Art. 35",
+          "texto": [
+            "Art. 35. A transferência ocorrerá a pedido do funcionário ou “ex-offício”, atendidos, sempre, a conveniência do cargo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-36",
+          "rotulo": "Art. 36",
+          "texto": [
+            "Art. 36. A transferência será feita para cargo de mesmo padrão de vencimento ou de igual remuneração, ressalvados os casos de transferência a pedido, quando o vencimento ou a remuneração poderá ser inferior.",
+            "SEÇÃO X",
+            "DA READAPTAÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-37",
+          "rotulo": "Art. 37",
+          "texto": [
+            "Art. 37. Readaptação é a investidura em cargo de atribuições e responsabilidades compatíveis com a limitação que tenha o funcionário sofrido em sua capacidades física ou mental, apurada por junta médica oficial.",
+            "Parágrafo único. A redução ou o aumento de vencimento que acaso decorrer da readaptação serão disciplinados em regulamento."
+          ],
+          "status": "vigente"
+        },
         {
           "id": "art-37-a",
           "rotulo": "Art. 37-A",
           "texto": [
-            "Art. 37-A. A pessoa com fibromialgia terá prioridade na Readaptação Permanente, por se tratar de doença crônica sem cura conhecida.",
-            "Parágrafo único. Considera-se pessoa com fibromialgia aquela diagnosticada por médico, preferencialmente reumatologista, de acordo com os critérios estabelecidos pela Sociedade Brasileira de Reumatologia ou órgão equivalente."
+            "Art. 37-A A pessoa com fibromialgia terá prioridade na Readaptação Permanente, por se tratar de doença crônica sem cura conhecida. (Incluído pela Lei nº 8.197/2026)",
+            "Parágrafo único. Considera-se pessoa com fibromialgia aquela diagnosticada por médico, preferencialmente reumatologista, de acordo com os critérios estabelecidos pela Sociedade Brasileira de Reumatologia ou órgão equivalente.",
+            "CAPÍTULO II",
+            "DA POSSE"
           ],
-          "status": "vigente",
-          "fonte": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/14792/8197.pdf"
+          "status": "vigente"
+        },
+        {
+          "id": "art-38",
+          "rotulo": "Art. 38",
+          "texto": [
+            "Art. 38. Posse é o ato de investidura em cargo público.",
+            "§ 1º A posse será formalizada com a assinatura do termo pela autoridade competente e pelo empossado.",
+            "§ 2º Não haverá posse nos casos de promoção, acesso, substituição, reintegração, transferência e readaptação."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-39",
+          "rotulo": "Art. 39",
+          "texto": [
+            "Art. 39. A posse em cargo público depende de prévia inspeção médica, para comprovar se o candidato satisfaz os requisitos físicos mentais exigidos para o desempenho do cargo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-40",
+          "rotulo": "Art. 40",
+          "texto": [
+            "Art. 40. Poderá haver posse mediante procuração quando se tratar de funcionário ausente do Estado, em missão da Administração ou ainda em casos especiais, a juízo da autoridade competente."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-41",
+          "rotulo": "Art. 41",
+          "texto": [
+            "Art. 41. A posse ocorrerá no prazo de trinta dias, contados da Publicação do ato de provimento do Diário Oficial do Estado.",
+            "§ 1º O prazo previsto neste artigo poderá ser prorrogado por igual período, a juízo da autoridade competente para empossar.",
+            "§ 2º Quando o funcionário não tomar posse no prazo legal, o ato de provimento será tornado sem efeito."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-42",
+          "rotulo": "Art. 42",
+          "texto": [
+            "Art. 42. São requisitos para posse: (Redação dada pela Lei nº 2.531/1999)",
+            "I - nacionalidade brasileira ou estrangeira, esta quando admitida por legislação federal específica;",
+            "II - idade mínima de dezoito anos;",
+            "III - exercício pleno dos direitos políticos;",
+            "IV - quitação com o serviço militar, quando o empossando for do sexo masculino;",
+            "V - sanidade física e mental atestada por junta médica oficial;",
+            "VI - preenchimento das condições especiais prescritas para o cargo;",
+            "VII - declaração de bens e valores que constituem o patrimônio do empossando.",
+            "§ 1º O servidor, no ato de posse, declarará expressamente se ocupa outro cargo ou emprego público, especificando cada um deles com os respectivos horários, se for o caso, ou comprovará haver requerido exoneração ou dispensa, na hipótese de acumulação não-permitida.",
+            "§ 2º Na hipótese de o empossando perceber proventos, fará declaração correspondente, indicando o cargo em que se deu a inatividade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-43",
+          "rotulo": "Art. 43",
+          "texto": [
+            "Art. 43. São competentes para dar posse:",
+            "I - O Chefe do Poder Executivo, aos Secretários de Estado e demais autoridades que lhes sejam diretamente subordinadas, e o responsável pelo órgão de pessoal, nos demais casos;",
+            "II - Quando se tratar de funcionário dos Poderes Legislativos e Judiciários, dos Tribunais de Contas do Estado e dos Municípios, ou ainda das autarquias, as autoridades designadas em regimento interno, lei orgânica ou regulamento.",
+            "Parágrafo único. A autoridade que empossar verificará, sob pena de responsabilidade, de forma satisfeitas as condições legais para investidura no cargo.",
+            "CAPÍTULO III",
+            "DO EXERCÍCIO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-44",
+          "rotulo": "Art. 44",
+          "texto": [
+            "Art. 44. Exercício é o desempenho das atribuições do cargo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-45",
+          "rotulo": "Art. 45",
+          "texto": [
+            "Art. 45. O exercício começará no prazo máximo de trinta dias, contados da data da posse.",
+            "Parágrafo único. Tornar-se sem efeito o ato de provimento, se o funcionário não entrar em exercício no prazo legal."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-46",
+          "rotulo": "Art. 46",
+          "texto": [
+            "Art. 46. O funcionário que deva ter exercício em outro órgão terá quinze dias, contados do desligamento do órgão de origem, para assumir o cargo.",
+            "CAPÍTULO IV",
+            "DO ESTÁGIO PROBATÓRIO E DA ESTABILIDADE",
+            "SEÇÃO I",
+            "DO ESTÁGIO PROBATÓRIO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-47",
+          "rotulo": "Art. 47",
+          "texto": [
+            "Art. 47. Ao entrar em exercício, o servidor nomeado para cargo de provimento efetivo ficará sujeito a estágio probatório por período de três anos, durante o qual seu desempenho será avaliado por comissão especialmente constituída para essa finalidade. (Redação dada pela Lei nº 2.531/1999; a nova redação não reproduziu o parágrafo único original)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-48",
+          "rotulo": "Art. 48",
+          "texto": [
+            "Art. 48. Cumprindo satisfatoriamente o estágio probatório, o servidor adquirirá estabilidade no serviço público após o terceiro ano de efetivo exercício. (Redação dada pela Lei nº 2.531/1999; na redação original o art. 48 tratava da exoneração do não aprovado e o art. 49 da estabilidade — a lei inverteu os temas)",
+            "SEÇÃO II",
+            "DA ESTABILIDADE"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-49",
+          "rotulo": "Art. 49",
+          "texto": [
+            "Art. 49. O servidor não aprovado no estágio será exonerado, salvo se já estável no serviço público, hipótese em que será reconduzido ao cargo de que era titular ou aproveitado em outro de atribuições e vencimentos compatíveis com o anteriormente ocupado, se aquele se encontrar provido. (Redação dada pela Lei nº 2.531/1999)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-50",
+          "rotulo": "Art. 50",
+          "texto": [
+            "Art. 50. O servidor público estável só perderá o cargo: (Redação dada pela Lei nº 2.531/1999)",
+            "I - em virtude de sentença judicial transitada em julgado;",
+            "II - mediante processo administrativo em que lhe seja assegurada ampla defesa;",
+            "III - mediante procedimento de avaliação periódica de desempenho, na forma de lei complementar federal, assegurada ampla defesa.",
+            "CAPÍTULO V",
+            "DA SUBSTITUIÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-51",
+          "rotulo": "Art. 51",
+          "texto": [
+            "Art. 51. Haverá substituição nos casos de impedimento legal ou afastamento de titular de cargo em comissão, função gratificada ou função de confiança. (Redação dada pela Lei nº 2.531/1999)",
+            "§ 1º A substituição de que trata este artigo será remunerada, qualquer que seja a natureza do afastamento, desde que por período superior a trinta dias consecutivos, paga na proporção dos dias de efetiva substituição que excederem o referido período.",
+            "§ 2º Em nenhuma hipótese haverá remuneração por substituição automática, entendida esta como a que integra a função própria do cargo de que o servidor for titular.",
+            "CAPÍTULO VI",
+            "DA RELOTAÇÃO, DA DISPOSIÇÃO E DA REMOÇÃO (denominação dada pela LC nº 152/2015)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-52",
+          "rotulo": "Art. 52",
+          "texto": [
+            "Art. 52. Os servidores públicos do Estado do Amazonas poderão ser relotados, postos à disposição ou removidos, de acordo com as normas previstas neste artigo e nas regulamentações específicas, sem prejuízo das normas fixadas para carreiras específicas. (Redação dada pela LC nº 152/2015)",
+            "§ 1º A Relotação é o ato, de competência exclusiva do Governador do Estado, pelo qual o servidor é movimentado com o cargo, em caráter definitivo, para outro órgão ou entidade integrante do Poder Executivo Estadual, respeitando as áreas específicas e condicionada à existência do cargo no Quadro de Pessoal do órgão ou entidade pleiteado, independente da existência de vagas.",
+            "§ 2º As Disposições de servidores civis do Poder Executivo - compreendendo as Administrações Direta, Autárquica e Fundacional - para o Poder Legislativo, o Poder Judiciário, o Ministério Público Estadual, o Tribunal de Contas do Estado e para outros órgãos ou entidades da Administração Federal, de outros Estados, do Distrito Federal ou das Administrações Municipais, serão concedidas, por ato do Governador, mediante a satisfação dos seguintes requisitos:",
+            "I - o ato concessivo somente será editado se a requisição referir o exercício de cargo em comissão ou função de confiança; (Redação dada pela LC nº 155/2015)",
+            "II - operar-se-ão, como regra geral, sem quaisquer ônus para o órgão ou entidade de origem e pelo prazo de doze meses, prorrogável a critério do Chefe do Poder Executivo;",
+            "III - operar-se-ão, excepcionalmente, com ônus para o órgão de origem:",
+            "a) quando o servidor optar pela remuneração de seu cargo efetivo ou emprego, estabelecendo-se, no próprio ato, o compromisso de ressarcimento ao Estado do Amazonas, que deverá incluir o ressarcimento da remuneração bruta, bem como dos encargos sociais;",
+            "b) desde que presente a reciprocidade de tratamento pelo órgão de destino em situações similares.",
+            "IV - (Revogado pela LC nº 155/2015)",
+            "§ 3º As disposições de servidores civis do Poder Executivo terão caráter automático, quando o servidor for nomeado para cargo de provimento em comissão em órgão ou entidade diverso do de sua lotação, no âmbito do Poder Executivo, respeitado o direito de opção quanto aos vencimentos. (Redação dada pela LC nº 155/2015)",
+            "§ 4º Os servidores civis do Poder Executivo Estadual poderão ser colocados à disposição de órgão da Administração Direta ou entidade da Administração Indireta do Poder Executivo Estadual diverso do de sua lotação, sem ônus para o órgão de origem, independente da nomeação para exercício de cargo de confiança ou de provimento em comissão, passando o servidor, a partir da edição do respectivo ato, a integrar a folha de pessoal do outro organismo, inclusive para efeito de pagamento do vencimento do cargo efetivo, em caso de opção, na forma estatutária. (Incluído pela LC nº 155/2015)",
+            "§ 5º A Remoção é o ato pelo qual o servidor é deslocado de um órgão ou entidade para outro, dentro da mesma repartição, podendo ser feita a seu pedido, por permuta, ou 'ex-officio'. (Incluído pela LC nº 155/2015)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-53",
+          "rotulo": "Art. 53",
+          "texto": [
+            "Art. 53. Os procedimentos para a concessão da relotação, da disposição e da remoção de servidores serão definidos em regulamento próprio. (Redação dada pela LC nº 152/2015)",
+            "CAPÍTULO VII",
+            "DA VACÂNCIA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-54",
+          "rotulo": "Art. 54",
+          "texto": [
+            "Art. 54. A vacância de cargo público decorrerá de :",
+            "I - Exoneração;",
+            "II - Demissão;",
+            "III - Acesso;",
+            "IV - Promoção;",
+            "V - Transferência;",
+            "VI - Readaptação;",
+            "VII - Aposentadoria; e",
+            "VIII - Falecimento."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-55",
+          "rotulo": "Art. 55",
+          "texto": [
+            "Art. 55. Dar-se-á exoneração:",
+            "I - A pedido do funcionário;",
+            "II - “Ex-Offício”.",
+            "a) quando se tratar de cargo em comissão e não ocorrer a hipótese do item I;",
+            "b) quando o funcionário não entrar em exercício dentro do prazo legal;",
+            "c) quando não satisfeitas as condições do estágio probatório.",
+            "TÍTULO III",
+            "CAPÍTULO ÚNICO",
+            "DO TEMPO DE SERVIÇO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-56",
+          "rotulo": "Art. 56",
+          "texto": [
+            "Art. 56. Será considerado como de efetivo exercício o afastamento do funcionário em virtude de :",
+            "I - Férias;",
+            "II - Casamento, até oito dias;",
+            "III - Falecimento do cônjuge ou parente consangüíneo ou afim, até o segundo grau, não excedente a oito dias;",
+            "IV - Serviços obrigatórios por lei;",
+            "V - Licença, salvo a que determinar a perda do vencimento;",
+            "VI - Faltas justificadas, até o máximo de três por mês, na forma prevista no artigo 86 deste Estatuto;",
+            "VII - Missão ou estudo fora da sede de exercício, quando autorizado o afastamento pela autoridade competente;",
+            "VIII - Trânsito em decorrência de mudança da sede de exercício, até quinze dias;",
+            "IX - Competições esportivas em que represente o Brasil ou o Estado do Amazonas;",
+            "X - Prestação de concurso público;",
+            "XI - Disposição ou exercício de cargo de confiança no serviço público."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-57",
+          "rotulo": "Art. 57",
+          "texto": [
+            "Art. 57. O tempo de serviço do funcionário afastado para exercício de mandato eletivo federal, estadual ou municipal, será contado para todos os efeitos legais, exceto para promoção por merecimento."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-58",
+          "rotulo": "Art. 58",
+          "texto": [
+            "Art. 58. Para efeito de aposentadoria, disponibilidade e adicional, será computado integralmente:",
+            "I - O tempo de serviço federal, estadual ou municipal;",
+            "II - O tempo de serviço ativo nas Forças Armadas prestado durante a paz computado em dobro quando em operação de guerra.",
+            "III - O tempo de serviço prestado em autarquia;",
+            "IV - O tempo de serviço prestado à instituição ou empresa de caráter privado, que houver sido transformada em estabelecimento de serviço público. VETADO",
+            "V - O tempo de licença especial não gozada, contada em dobro; e",
+            "VI - O tempo de licença para tratamento de saúde.",
+            "Parágrafo único. VETADO."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-59",
+          "rotulo": "Art. 59",
+          "texto": [
+            "Art. 59. O tempo em que o funcionário esteve em disponibilidade ou aposentado será considerado, exclusivamente, para nova aposentadoria ou disponibilidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-60",
+          "rotulo": "Art. 60",
+          "texto": [
+            "Art. 60. O cômputo do tempo de serviço será feito em dias.",
+            "§ 1º O número de dias será convertido em anos, considerado o ano como de trezentos e sessenta e cinco dias.",
+            "§ 2º Para efeito de aposentadoria ou disponibilidade a fração do ano superior a cento e oitenta dias será arredondada para um ano.",
+            "§ 3º O tempo de serviço será computado à vista de documentação expedida na forma da lei, incluindo o prestado à União, Estados, Municípios VETADO, bem como o relativo a mandato eletivo.",
+            "§ 4º Somente após verificada a inexistência de documentos bastantes na repartição do interessado e no Arquivo Geral correspondente, admitir-se-á a comprovação de tempo de serviço através de justificação judicial."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-61",
+          "rotulo": "Art. 61",
+          "texto": [
+            "Art. 61. É vedada a acumulação de tempo de serviço prestado concorrente e simultaneamente em dois ou mais cargos ou funções da União, do Estados, do Distrito Federal, Territórios, Municípios e Autarquias.",
+            "TÍTULO IV",
+            "DOS DIREITOS E VANTAGENS",
+            "CAPITULO I",
+            "DA FÉRIAS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-62",
+          "rotulo": "Art. 62",
+          "texto": [
+            "Art. 62. O funcionário gozará férias anuais de trinta dias, percebendo sem qualquer prejuízo financeiro, um valor correspondente a um terço da remuneração mensal. (Redação dada pela Lei nº 1.897/1989)",
+            "§ 1º Somente depois do primeiro ano de exercício, o funcionário terá direito a férias.",
+            "§ 2º É vedado levar á conta de férias qualquer falta ao serviço.",
+            "§ 3º O órgão de pessoal de cada repartição organizará, no mês de novembro, a escala de férias para o exercício seguinte.",
+            "§ 4º Atendida a conveniência do serviço público, observar-se-á na organização da escala, quando possível, o interesse do funcionário.",
+            "§ 5º A escala de férias poderá ser alterada por necessidade de serviço."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-63",
+          "rotulo": "Art. 63",
+          "texto": [
+            "Art. 63. Poderão ser acumuladas até três períodos de férias, por imperiosa necessidade do serviço, declarada por escrito pelo chefe imediato do funcionário e, quando for o caso, reconhecida pelo titular da Secretária de Estado ou da Autarquia competente, ou ainda, pelo Presidente do Poder Legislativo ou do Judiciário e dos Tribunais de Contas.",
+            "§ 1º A declaração constante do “caput” deste artigo será formulada até dez dias antes da data prevista para início do gozo de férias.",
+            "§ 2º A acumulação de períodos de férias não autoriza a acumulação do valor das férias anuais remuneradas a que se refere o “caput” do artigo anterior, que será pago obedecendo rigorosamente a escala antes estabelecida. (Redação dada pela Lei nº 1.897/1989)",
+            "§ 3º O período de férias acumuladas com base neste artigo será incluído na escala do ano seguinte, imediatamente após o período normal, VETADO."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-64",
+          "rotulo": "Art. 64",
+          "texto": [
+            "Art. 64. Durante as férias o funcionário terá direito a todas as vantagens do cargo, como se em efetivo exercício estivesse.",
+            "CAPÍTULO II",
+            "DAS LICENÇAS",
+            "SEÇÃO I",
+            "DISPOSIÇÕES GERAIS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-65",
+          "rotulo": "Art. 65",
+          "texto": [
+            "Art. 65. Conceder-se-á, nos termos e condições de regulamento, licença:",
+            "I - Para tratamento de saúde;",
+            "II - Por motivo de doença em pessoa da família;",
+            "III - A gestante;",
+            "IV - Por motivo de afastamento do cônjuge, funcionário civil, militar, ou servidor de autarquia;",
+            "V - Para tratamento de interesse particular;",
+            "VI - Para serviço militar obrigatório; e",
+            "VII - Especial."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-66",
+          "rotulo": "Art. 66",
+          "texto": [
+            "Art. 66. A licença, concedida dentro de sessenta dias, após o término da anterior, será considerada como prorrogada.",
+            "Parágrafo único. Para efeito do disposto neste artigo, somente serão levadas em consideração as licenças da mesma espécie."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-67",
+          "rotulo": "Art. 67",
+          "texto": [
+            "Art. 67. O funcionário não poderá permanecer licenciado por prazo superior a vinte e quatro meses, consecutivos, salvo nos casos dos itens IV, V e VI do artigo 65.",
+            "SEÇÃO II",
+            "DA LICENÇA PARA TRATAMENTO DE SAÚDE"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-68",
+          "rotulo": "Art. 68",
+          "texto": [
+            "Art. 68. A licença para tratamento de saúde depende de inspeção médica e será concedida sem prejuízo da remuneração."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-69",
+          "rotulo": "Art. 69",
+          "texto": [
+            "Art. 69. Quando a inspeção médica verificar redução da capacidade física do funcionário, ou estado de saúde a impossibilitar ou desaconselhar o exercício das funções inerentes ao seu cargo, e não se configurar necessidade de aposentadoria nem licença, poderá o funcionário ser readaptado na forma do artigo 37."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-70",
+          "rotulo": "Art. 70",
+          "texto": [
+            "Art. 70. O funcionário licenciado para tratamento de saúde não poderá dedicar-se a qualquer atividade remunerada, sob pena de imediata suspensão da licença, com perda total de vencimento e vantagens, até reassumir o cargo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-71",
+          "rotulo": "Art. 71",
+          "texto": [
+            "Art. 71. O funcionário acidentado em serviço que necessite de tratamento especializado, não atendido pelo sistema, médica-assistencial previdenciário, será tratado em instituição indicada por junta médica oficial, por conta dos cofres públicos.",
+            "SEÇÃO III",
+            "DA LICENÇA POR MOTIVO DE DOENÇA",
+            "EM PESSOA DA FAMÍLIA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-72",
+          "rotulo": "Art. 72",
+          "texto": [
+            "Art. 72. O funcionário poderá obter licença por motivo de doença em parente consangüíneo ou afim até segundo grau, e do cônjuge ou companheiro, quando provado que a sua assistência pessoal é indispensável e não pode ser prestada sem se afastar da repartição.",
+            "Parágrafo único. A licença dependerá de inspeção por junta médica oficial e será concedida com vencimento ou remuneração integral até um ano, reduzida para dois terços quando exceder esse prazo.",
+            "SEÇÃO IV",
+            "DA LICENÇA Á GESTANTE"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-73",
+          "rotulo": "Art. 73",
+          "texto": [
+            "Art. 73. Será concedida à funcionária gestante, mediante inspeção médica, licença por quatro meses, com vencimento ou remuneração.",
+            "§ 1º Salvo parecer médico em contrário, a licença será concedida a partir do início do oitavo mês de gestação.",
+            "§ 2º No caso de nascimento prematuro, a licença terá início a partir do dia do parto.",
+            "SEÇÃO V",
+            "DA LICENÇA PARA ACOMPANHAR O CÔNJUGE"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-74",
+          "rotulo": "Art. 74",
+          "texto": [
+            "Art. 74. O funcionário terá direito à licença, sem remuneração, para acompanhar o cônjuge removido ou transferido para outro ponto do território nacional ou para o exterior, ou eleito para exercer mandato eletivo.",
+            "Parágrafo único. Existindo no novo local de residência, repartição estadual, o funcionário nele terá exercício, enquanto perdurar aquela situação.",
+            "SEÇÃO VI",
+            "DA LICENÇA PARA TRATAMENTO",
+            "DE INTERESSE PARTICULARES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-75",
+          "rotulo": "Art. 75",
+          "texto": [
+            "Art. 75. A critério da Administração, ao servidor poderá ser concedida licença para tratar de interesses particulares, por período fixado no ato concessivo e sempre sem remuneração. (Redação dada pela Lei nº 2.531/1999)",
+            "§ 1º O servidor aguardará em exercício a concessão da licença.",
+            "§ 2º A licença de que trata este artigo poderá ser interrompida a qualquer tempo, a pedido do servidor ou a critério da Administração.",
+            "§ 3º A licença poderá ser prorrogada por requerimento do servidor interessado, pessoalmente ou por procurador com poderes especiais, observado o disposto no caput deste artigo.",
+            "§ 4º A licença suspende o vínculo do servidor com a Administração, não se computando o tempo correspondente para qualquer efeito, inclusive o de estágio probatório.",
+            "SEÇÃO VII",
+            "DA LICENÇA PARA SERVIÇO MILITAR",
+            "OBRIGATÓRIO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-76",
+          "rotulo": "Art. 76",
+          "texto": [
+            "Art. 76. Ao funcionário convocado para o serviço militar e outras obrigações de segurança nacional será concedida licença remunerada.",
+            "§ 1º Da remuneração descontar-se-á a importância que o funcionário perceber pelo serviço militar.",
+            "§ 2º A licença será concedida à vista de documento que prove a incorporação.",
+            "§ 3º Ocorrido o desligamento do serviço militar o funcionário terá prazo de trinta dias para reassumir o exercício do cargo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-77",
+          "rotulo": "Art. 77",
+          "texto": [
+            "Art. 77. Ao funcionário oficial da reserva das Forças Armadas será concedida licença remunerada, durante os estágios previstos pelos regulamentos militares quando pelo serviço militar não perceber vantagem pecuniária. (o PDF oficial traz \"Art. -\" sem número; é o art. 77 pela sequência)",
+            "Parágrafo único. Quando o estágio for remunerado, assegurar-se-á ao funcionário o direito de opção.",
+            "SEÇÃO VIII",
+            "DA LICENÇA ESPECIAL"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-78",
+          "rotulo": "Art. 78",
+          "texto": [
+            "Art. 78. Após cada quinquênio de efetivo exercício, o funcionário fará jus à licença especial de três meses, com todos os direitos e vantagens do seu cargo efetivo, podendo acumular o período de dois qüinqüênios.",
+            "§ 1º Não será concedida licença especial se houver o funcionário, no qüinqüênio correspondente:",
+            "I - Sofrido pena de multa ou suspensão;",
+            "II - Faltado ao serviço sem justificação;",
+            "III - Gozado licença:",
+            "a) Para tratamento de saúde, por prazo superior a cento e oitenta dias, consecutivos ou não;",
+            "b) Para tratamento de saúde em pessoa da família, por prazo superior a cento e vinte dias, consecutivos ou não;",
+            "c) Para tratamento de interesses particulares;",
+            "d) Por motivo de afastamento do cônjuge, funcionário civil ou militar, por prazo superior a sessenta dias, consecutivos ou não.",
+            "§ 2º Cessada a interrupção prevista neste artigo, recomeçará a contagem de qüinqüênio, a partir da data da reassunção do funcionário ao exercício do cargo.",
+            "§ 3º As faltas injustificadas ao serviço retardarão a concessão da licença prevista neste artigo, na proporção de um (um) mês para cada falta. (Incluído pela Lei nº 2.400/1996)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-79",
+          "rotulo": "Art. 79",
+          "texto": [
+            "Art. 79. O funcionário efetivo, ocupante de cargo em comissão ou função gratificada, terá direito à percepção, durante o período de licença especial, das vantagens financeiras do cargo em comissão ou da função gratificada que ocupar.",
+            "CAPÍTULO III",
+            "DO VENCIMENTO E A REMUNERAÇÃO",
+            "SEÇÃO I",
+            "DAS DISPOSIÇÕES PRELIMINARES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-80",
+          "rotulo": "Art. 80",
+          "texto": [
+            "Art. 80. Considera-se: (Redação dada pela Lei nº 2.531/1999)",
+            "I - vencimento, a retribuição pecuniária mensal, com valor fixado em lei, devida na Administração Pública Direta, Autárquica e Fundacional de qualquer dos Poderes do Estado, pelo efetivo exercício de cargo público;",
+            "II - vencimentos, a soma do vencimento básico com as vantagens permanentes relativas ao cargo público."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-81",
+          "rotulo": "Art. 81",
+          "texto": [
+            "Art. 81. Remuneração é a soma do vencimento com as vantagens criadas por lei, inclusive as de caráter individual e as relativas à natureza ou ao local de trabalho. (Redação dada pela Lei nº 2.531/1999)",
+            "Parágrafo único. Em se tratando de cargo comissionado ao qual seja atribuída gratificação distinta da de representação, o servidor que o ocupar optará por uma delas."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-82",
+          "rotulo": "Art. 82",
+          "texto": [
+            "Art. 82. (Revogado pela Lei nº 2.531/1999, art. 30; o art. 1º da mesma lei extinguiu o adicional pelo exercício de cargo ou função de confiança aqui previsto)"
+          ],
+          "status": "vetado/revogado"
+        },
+        {
+          "id": "art-83",
+          "rotulo": "Art. 83",
+          "texto": [
+            "Art. 83. Perderá o vencimento do cargo efetivo o funcionário.",
+            "I - Nomeado para cargo em comissão, salvo se por ele optar ou acumular legalmente;",
+            "II - Cumprindo mandato eletivo remuneração federal, estadual ou municipal, ressalvado, em relação ao último, o direito de opção ou de acumulação legal;",
+            "III - Licenciado na forma do artigo 65, itens IV e V."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-84",
+          "rotulo": "Art. 84",
+          "texto": [
+            "Art. 84. O funcionário perderá:",
+            "I - O vencimento ou remuneração do dia, se não comparecer ao serviço, salvo por motivo legal ou por doença comprovada, de acordo com as disposições deste Estatuto;",
+            "II - Um terço do vencimento ou remuneração do dia, se comparecer ao serviço na hora seguinte ao início do expediente ou dele se retirar antes da hora regulamentar, ou ainda, ausentar-se, sem autorização, por mais de sessenta minutos;",
+            "III - Um terço do vencimento ou remuneração durante o afastamento por motivo de prisão preventiva, pronúncia por crime comum ou denuncia por crime funcional, ou ainda, condenação por crime inafiançável em processo em que não haja pronúncia, tendo direito à diferença se absolvido;",
+            "IV - Um terço do vencimento ou remuneração, durante o período de afastamento em virtude de condenação, por sentença definitiva, à pena que não acarrete a perda do cargo.",
+            "Parágrafo único. Para efeitos deste artigo, serão levadas em conta as gratificações percebidas pelo funcionário."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-85",
+          "rotulo": "Art. 85",
+          "texto": [
+            "Art. 85. Nenhum funcionário perceberá vencimento inferior ao salário-mínimo fixado para o Estado do Amazonas."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-86",
+          "rotulo": "Art. 86",
+          "texto": [
+            "Art. 86. Serão abonadas até três faltas, durante o mês , por motivo de doença comprovada mediante atestado passado por médico ou dentista do serviço oficial particular.",
+            "Parágrafo único. Para os efeitos deste artigo, o funcionário apresentará o atestado no primeiro dia em que retornar ao serviço."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-87",
+          "rotulo": "Art. 87",
+          "texto": [
+            "Art. 87. O vencimento, as gratificações e os proventos não sofrerão descontos além dos previstos em lei, nem serão objeto do arresto, seqüestro ou penhora, salvo quando se tratar de :",
+            "I - Prestação de alimentos determinada judicialmente;",
+            "II - Reposição ou indenização devida à Fazenda do Estado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-88",
+          "rotulo": "Art. 88",
+          "texto": [
+            "Art. 88. As reposições e as indenizações à Fazenda do Estado serão descontadas em parcelas mensais e sucessivas, aquelas não excedentes da décima parte do valor da remuneração e as outras, em no máximo seis vezes. (Redação dada pela Lei nº 2.531/1999; a nova redação não reproduziu o parágrafo único original)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-89",
+          "rotulo": "Art. 89",
+          "texto": [
+            "Art. 89. Os vencimentos e proventos devidos ao funcionário falecido não serão considerados herança, devendo ser pagos, independentemente de ordem judicial, ao cônjuge ou companheiro ou, na falta deste, aos legítimos herdeiros.",
+            "SEÇÃO II",
+            "DAS GRATIFICAÇÕES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-90",
+          "rotulo": "Art. 90",
+          "texto": [
+            "Art. 90. Poderão ser concedidas ao funcionário, na forma regulamentar, as seguintes gratificações:",
+            "I - De função;",
+            "II - De representação;",
+            "III - (Revogado pela Lei nº 2.531/1999, art. 30; o art. 4º da mesma lei extinguiu o adicional por tempo de serviço, respeitadas as situações constituídas)",
+            "IV - De produtividade ou de prêmio por produção;",
+            "V - Pela prestação de serviços extraordinários;",
+            "VI - Pela execução de trabalhos de natureza especial, com visto de vida ou de saúde;",
+            "VII - Pela participação em órgão de deliberação coletiva.",
+            "VIII - Pela participação como membro ou auxiliar de comissão examinadora de concurso;",
+            "IX - Pela prestação de serviço em regime de tempo integral ou tempo integral com dedicação exclusiva; (V. art. 7º da Lei nº 1.839/1988: \"É vedada a percepção cumulativa da gratificação de produtividade ou de prêmio por produção com a gratificação pela prestação de serviço em regime de tempo integral ou tempo integral com dedicação exclusiva, a que se referem os incisos IV e IX, respectivamente, da Lei nº 1.762, de 14 de novembro de 1986.\")",
+            "X - Pela participação em comissão, grupo de trabalho ou grupo especial de assessoramento técnico, de caráter transitório;",
+            "XI - Pelo exercício em determinadas zonas ou locais; e",
+            "XII - Pelo exercício do magistério em cursos especiais de treinamento de funcionários, se realizado o trabalho fora das horas de expediente.",
+            "§ 1º Os percentuais de atribuição das gratificações previstas nos incisos deste artigo, à serem fixados por ato legal, somente incidirão, para efeito de cálculo das referidas vantagens, sobre o valor do vencimento do cargo efetivo do funcionário. (Incluído pela Lei nº 1.869/1988)",
+            "§ 2º O percentual para percepção da gratificação pela prestação de serviço em regime de tempo integral com dedicação exclusiva, não poderá ser superior a 60% (sessenta por cento) e a gratificação pela participação em comissão, grupo de trabalho ou grupo especial de assessoramento técnico, de caráter transitório, não poderá ter percentual de atribuição acima de 100% (cem por cento). (Incluído pela Lei nº 1.869/1988)",
+            "§ 3º (Revogado pela Lei nº 1.899/1989)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-91",
+          "rotulo": "Art. 91",
+          "texto": [
+            "Art. 91. A função gratificada é a vantagem pecuniária atribuída pelo exercício de encargos de chefia, assessoramento ou secretariado e outros julgados necessários.",
+            "§ 1º Em havendo recursos orçamentários, o Poder Executivo poderá criar funções gratificadas, previstas em regulamento próprio, onde se estabelecerá também competência para designação.",
+            "§ 2º A dispensa da função gratificada cabe à autoridade competente para a designação."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-92",
+          "rotulo": "Art. 92",
+          "texto": [
+            "Art. 92. A gratificação por serviço extraordinário destina-se a remunerar o trabalho executado fora do período normal de expediente.",
+            "§ 1º A gratificação será paga por hora de trabalho, prorrogado ou antecipado, na mesma razão de cada hora do período normal de trabalho.",
+            "§ 2º Ressalvados os casos de convocação de emergência, o serviço extraordinário não excederá de noventa horas mensais.",
+            "§ 3º É vedado conceder gratificações por serviços extraordinários com o objetivo de remunerar outros serviços ou encargos.",
+            "§ 4º O exercício de cargo em comissão ou função gratificada impede o pagamento de gratificação por serviços extraordinários."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-93",
+          "rotulo": "Art. 93",
+          "texto": [
+            "Art. 93. Para o serviço extraordinário noturno, o valor da gratificação será acrescido de vinte e cinco por cento."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-94",
+          "rotulo": "Art. 94",
+          "texto": [
+            "Art. 94. (Revogado pela Lei nº 2.531/1999, art. 30)",
+            "SEÇÃO III",
+            "DA AJUDA DE CUSTO"
+          ],
+          "status": "vetado/revogado"
+        },
+        {
+          "id": "art-95",
+          "rotulo": "Art. 95",
+          "texto": [
+            "Art. 95. A administração pagará ajuda de custo ao funcionário que, no interesse do serviço, passar a ter exercício em nova sede.",
+            "§ 1º A ajuda de custo destina-se a indenizar ao funcionário as despesas de viagem e de nova instalação.",
+            "§ 2º O transporte do funcionário, sua família e um serviçal, ocorrerá por conta do Estado.",
+            "§ 3º O nomeado para cargo em comissão, que não seja funcionário do Estado e não resida na sede designada, também fará jus aos benefícios deste artigo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-96",
+          "rotulo": "Art. 96",
+          "texto": [
+            "Art. 96. A ajuda de custo é calculada sobre a remuneração do cargo efetivo ou do cargo em comissão.",
+            "Parágrafo único. A ajuda de custo não excederá a importância correspondente a três meses de remuneração."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-97",
+          "rotulo": "Art. 97",
+          "texto": [
+            "Art. 97. Não será concedida ajuda de custo.",
+            "I - Quando o funcionário for posto à disposição de outro órgão;",
+            "II - Quando o funcionário for transferido ou removido a pedido, mesmo por permuta; e",
+            "III - Quando o funcionário deixar a sede ou voltar em virtude de mandato eletivo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-98",
+          "rotulo": "Art. 98",
+          "texto": [
+            "Art. 98. Restituirá a ajuda de custo, sem prejuízo da pena disciplinar cabível:",
+            "I - O funcionário que não se deslocar para a nova sede dentro do prazo fixado, salvo por motivo devidamente comprovado;",
+            "II - Quando retornar ou pedir exoneração antes de completar cento e oitenta dias de exercício na nova sede.",
+            "Parágrafo único. Se o funcionário regressar por ordem superior, ou por comprovado motivo de força maior não haverá restituição."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-99",
+          "rotulo": "Art. 99",
+          "texto": [
+            "Art. 99. O transporte do funcionário inclui as passagens e, no limite estabelecido em regulamento próprio, as bagagens.",
+            "Parágrafo único. O funcionário será obrigado a repor a importância correspondente ao transporte irregularmente requisitado, além de sofrer a pena disciplinar cabível.",
+            "SEÇÃO IV",
+            "DAS DIÁRIAS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-100",
+          "rotulo": "Art. 100",
+          "texto": [
+            "Art. 100. O funcionário, que a serviço se deslocar da sede em caráter eventual e transitório, fará jus a diárias correspondente ao período de afastamento, para cobrir as despesas de alimentação e pousada.",
+            "§ 1º Entende-se por sede o lugar onde o funcionário reside.",
+            "§ 2º Não serão pagas diárias ao funcionário removido ou transferido, quando designado para função gratificada ou nomeado para cargo em comissão.",
+            "§ 3º Não caberá pagamento de diárias quando a viagem do funcionário constituir exigência inerente ao cargo ou função."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-101",
+          "rotulo": "Art. 101",
+          "texto": [
+            "Art. 101. Será paga diária especial ao funcionário designado para serviços intensivos de campo, em qualquer lugar do Estado.",
+            "Parágrafo único. A diária especial de campo é devida a partir da entrada em serviço, obedecendo seu pagamento aos valores fixados por ato governamental."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-102",
+          "rotulo": "Art. 102",
+          "texto": [
+            "Art. 102. O funcionário que, indevidamente, receber diárias, restituirá de uma só vez igual importância, sujeito ainda à punição disciplinar."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-103",
+          "rotulo": "Art. 103",
+          "texto": [
+            "Art. 103. Será punido com suspensão e, na reincidência, com demissão, o funcionário que, indevidamente, conceder diárias.",
+            "SEÇÃO V",
+            "DO SALÁRIO-FAMÍLIA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-104",
+          "rotulo": "Art. 104",
+          "texto": [
+            "Art. 104. O salário-família é devido por dependente, menor de 21 anos, do funcionário, ativo ou inativo.",
+            "§ 1º A cada dependente corresponderá uma cota de salário-família.",
+            "§ 2º A cota do salário-família destinada a dependente inválido será paga em dobro."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-105",
+          "rotulo": "Art. 105",
+          "texto": [
+            "Art. 105. Não será devido o salário-família quando o dependente passar a perceber qualquer rendimento, em importância igual ou superior à do salário-mínimo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-106",
+          "rotulo": "Art. 106",
+          "texto": [
+            "Art. 106. Quando o pai e a mãe forem funcionários e viverem em comum, o salário-família será pago a um deles apenas; se não viverem em comum, será pago ao que tiver os dependentes sob sua guarda ou; se ambos os tiverem, será concedido a um e a outro, de acordo com a distribuição dos dependentes."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-107",
+          "rotulo": "Art. 107",
+          "texto": [
+            "Art. 107. O salário-família é devido mesmo quando o, funcionário não receber vencimentos ou proventos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-108",
+          "rotulo": "Art. 108",
+          "texto": [
+            "Art. 108. O salário-família não está sujeito a qualquer imposto ou taxa, nem servirá de base para qualquer contribuição, mesmo para a previdência social."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-109",
+          "rotulo": "Art. 109",
+          "texto": [
+            "Art. 109. Fica assegurada, nas mesmas bases e condições, ao cônjuge sobrevivente ou ao responsável legal pelos filhos do casal, a percepção do salário-família a que tinha direito o funcionário ativo ou inativo, falecido."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-110",
+          "rotulo": "Art. 110",
+          "texto": [
+            "Art. 110. Quando o funcionário, em regime de acumulação legal, ocupar mais de um cargo , só perceberá o salário-família por um dos cargos.",
+            "SEÇÃO VI",
+            "DO AUXÍLIO-DOENÇA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-111",
+          "rotulo": "Art. 111",
+          "texto": [
+            "Art. 111. Ao funcionário será devido um mês de vencimento, a título de auxílio-doença, após cada período de doze meses consecutivos de licença para tratamento de saúde, em conseqüência das doenças previstas no item I, letra “b” , do artigo 132, quando a inspeção médica não concluir pela necessidade imediata de aposentadoria."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-112",
+          "rotulo": "Art. 112",
+          "texto": [
+            "Art. 112. O auxílio-doença será concedido a partir do dia imediato ao término do período referido no artigo anterior, até o máximo de dois períodos.",
+            "SEÇÃO VII",
+            "DO AUXÍLIO-FUNERAL"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-113",
+          "rotulo": "Art. 113",
+          "texto": [
+            "Art. 113. Será pago auxílio-funeral correspondente a um mês de vencimento, remuneração ou provento, mediante prova da despesa, a quem providenciou o sepultamento do funcionário falecido.",
+            "§ 1º O vencimento, remuneração ou provento corresponderá àquele do funcionário, no momento do óbito.",
+            "§ 2º Em caso de acumulação legal de cargos do Estado, o auxílio-funeral corresponderá ao pagamento do cargo de maior vencimento ou remuneração do funcionário.",
+            "§ 3º A despesa com auxílio-funeral correrá à conta da dotação orçamentária própria do cargo, que não será provido antes de decorridos trinta dias da vacância.",
+            "CAPÍTULO IV",
+            "DAS CONCESSÕES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-114",
+          "rotulo": "Art. 114",
+          "texto": [
+            "Art. 114. Sem prejuízo da remuneração e qualquer outro direito ou vantagem, o funcionário poderá faltar ao serviço até oito dias consecutivos, por motivo de :",
+            "I - Casamento; ou",
+            "II - Falecimento do cônjuge ou companheiro, pais, filhos ou irmãos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-115",
+          "rotulo": "Art. 115",
+          "texto": [
+            "Art. 115. Ao funcionário estudante será permitido ausentando-se do serviço, sem prejuízo do vencimento, remuneração ou vantagem, para submeter-se a prova ou exame, mediante apresentação de atestado fornecido pelo estabelecimento de ensino."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-116",
+          "rotulo": "Art. 116",
+          "texto": [
+            "Art. 116. Poderá o funcionário ser autorizado para estudo ou aperfeiçoamento fora do Estado, a critério do Chefe do Poder a cujo Quadro de Pessoal integre, e por prazo não superior a três anos, sem prejuízo do vencimento ou remuneração.",
+            "§ 1º O funcionário, amparado por este artigo, ficará obrigado a prestar serviço ao Estado, pelo menos por período igual ao de seu afastamento.",
+            "§ 2º Não cumprida a obrigação de que trata o parágrafo anterior, o funcionário indenizará os cofres públicos da importância despendida pelo Estado, como custeio da viagem de estudo ou aperfeiçoamento.",
+            "CAPÍTULO V",
+            "DA ASSISTÊNCIA E DA PREVIDÊNCIA SOCIAL"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-117",
+          "rotulo": "Art. 117",
+          "texto": [
+            "Art. 117. O Estado prestará assistência ao funcionário e à sua família através de instituição própria criada por lei.",
+            "CAPÍTULO VI",
+            "DO DIREITO DE PETIÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-118",
+          "rotulo": "Art. 118",
+          "texto": [
+            "Art. 118. É assegurado ao funcionário o direito de requerer, representar, pedir reconsideração e recorrer, desde que o faça dentro das normas de urbanidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-119",
+          "rotulo": "Art. 119",
+          "texto": [
+            "Art. 119. O requerimento é cabível para defesa de direito ou de interesse legítimo e será dirigido à autoridade competente em razão da matéria."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-120",
+          "rotulo": "Art. 120",
+          "texto": [
+            "Art. 120. A representação é cabível contra abuso de autoridade ou desvio de poder, encaminhada pela via hierárquica, será obrigatoriamente apreciada pela autoridade superior àquela contra a qual é interposta."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-121",
+          "rotulo": "Art. 121",
+          "texto": [
+            "Art. 121. Caberá pedido de reconsideração dirigido à autoridade que houver expedido o ato ou proferido a primeira decisão, quando contiver novos argumentos.",
+            "Parágrafo único. O prazo para apresentação do pedido de reconsideração é de quinze dias a contar da ciência do ato, da decisão ou da publicação oficial."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-122",
+          "rotulo": "Art. 122",
+          "texto": [
+            "Art. 122. O recurso é cabível contra indeferimento de pedido de reconsideração e contra decisões sobre recursos sucessivamente interpostos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-123",
+          "rotulo": "Art. 123",
+          "texto": [
+            "Art. 123. O recurso será dirigido à autoridade imediatamente superior à que tiver expedido o ato ou proferido a decisão recorrida.",
+            "§ 1º O recurso será interposto por intermédio da autoridade recorrida, que poderá reconsiderar a decisão, ou mantendo-a, encaminhá-la à autoridade superior.",
+            "§ 2º É de trinta dias o prazo para a interposição de recurso, a contar da publicação ou ciência, pelo interessado, da decisão recorrida."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-124",
+          "rotulo": "Art. 124",
+          "texto": [
+            "Art. 124. O direito de pleitear na esfera administrativa prescreverá:",
+            "I - Em cinco anos, quando aos atos de demissão, cassação de aposentadoria ou disponibilidade e aos referentes a matéria patrimonial;",
+            "II - Em cento e vinte dias, nos demais casos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-125",
+          "rotulo": "Art. 125",
+          "texto": [
+            "Art. 125. Os prazos de prescrição estabelecidos no artigo anterior, contar-se-ão da data da publicação, no órgão oficial, do ato impugnado, ou da data da ciência pelo interessado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-126",
+          "rotulo": "Art. 126",
+          "texto": [
+            "Art. 126. Os pedidos de reconsideração e os recursos, quando cabíveis, e apresentados dentro do prazo, interrompem a prescrição até duas vezes, determinando a contagem de novos prazos a partir da data da publicação de despacho denegatório ou restritivo ao pedido."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-127",
+          "rotulo": "Art. 127",
+          "texto": [
+            "Art. 127. O ingresso em juízo não implica necessariamente suspensão, na instância administrativa, de pleito formulado pelo funcionário.",
+            "CAPÍTULO VII",
+            "DA DISPONIBILIDADE"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-128",
+          "rotulo": "Art. 128",
+          "texto": [
+            "Art. 128. Disponibilidade é o ato pelo qual o funcionário estável fica afastado de qualquer atividade, no serviço público em virtude da extinção ou declaração da desnecessidade do seu cargo.",
+            "Parágrafo único. O funcionário em disponibilidade perceberá proventos proporcionais ao seu tempo de serviço, mais as vantagens incorporáveis à data da inativação e o salário-família."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-129",
+          "rotulo": "Art. 129",
+          "texto": [
+            "Art. 129. Restabelecido o cargo, mesmo modificada a sua denominação, será nele aproveitado, com prioridade, o funcionário em disponibilidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-130",
+          "rotulo": "Art. 130",
+          "texto": [
+            "Art. 130. O funcionário em disponibilidade poderá ser aposentado, preenchidos os requisitos legais.",
+            "CAPÍTULO VIII",
+            "DA APOSENTADORIA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-131",
+          "rotulo": "Art. 131",
+          "texto": [
+            "Art. 131. O funcionário será aposentado:",
+            "I - Compulsoriamente, aos setenta anos de idade;",
+            "II - Voluntariamente;",
+            "a) aos trinta e cinco anos de serviço, se do sexo masculino;",
+            "b) aos trinta anos de serviço, se do sexo feminino; e",
+            "III - Por invalidez."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-132",
+          "rotulo": "Art. 132",
+          "texto": [
+            "Art. 132. Os proventos de aposentadoria serão:",
+            "I - Integrais, quando o funcionário:",
+            "a) Aposentar-se voluntariamente por tempo de serviço;",
+            "b) invalidar-se por acidente ocorrido em serviço, moléstia profissional, ou quando acometido de tuberculose ativa, alienação mental, esclerose múltipla, neoplasia maligna, cegueira posterior ao ingresso no serviço público, hanseníase, cardiopatia grave, doença de Parkinson, paralisia irreversível e incapacitante, espondiloartrose anquilosante, nefropatia grave, estados avançados do mal de Paget (osteite deformante), Síndrome de Imonudeficiência Adquirida - AIDS, acidente vascular e outras que a lei indicar, com base na medicina especializada. (Redação dada pela Lei nº 2.531/1999) (antes, a Lei nº 2.452/1997 já havia incluído nesta alínea a \"Síndrome da Imunodeficiência Adquirida-AIDS e acidente vascular\")",
+            "II - Proporcionais, fora das hipóteses previstas no item anterior.",
+            "Parágrafo único. Os proventos proporcionais não serão inferiores a cinqüenta por cento do vencimento e vantagens percebidas na atividade, e, em caso nenhum inferiores ao salário-mínimo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-133",
+          "rotulo": "Art. 133",
+          "texto": [
+            "Art. 133. Para efeitos deste Estatuto, considera-se acidente em serviço o evento danoso que tiver como causa imediata o exercício das atribuições inerentes ao cargo.",
+            "§ 1º Equipara-se ao acidente em serviço a agressão física sofrida e não provocada pelo funcionário, no exercício das suas atribuições.",
+            "§ 2º A prova do acidente será formalizada em processo especial, no prazo de oito dias, prorrogável, quando as circunstâncias o exigirem, por período que a autoridade competente considerar necessário."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-134",
+          "rotulo": "Art. 134",
+          "texto": [
+            "Art. 134. Entende-se por doença profissional a proveniente das condições do serviço ou de fatos nele ocorridos, devendo o laudo médico estabelecer-lhes rigorosa caracterização."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-135",
+          "rotulo": "Art. 135",
+          "texto": [
+            "Art. 135. A aposentadoria compulsória será automática e o funcionário deixará o exercício do cargo no dia que atingir a idade limite, devendo o ato retroagir aquela data."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-136",
+          "rotulo": "Art. 136",
+          "texto": [
+            "Art. 136. A aposentadoria por invalidez será precedida de licença para tratamento de saúde, por período não excedente a vinte e quatro meses, salvo quando o laudo médico declarar logo incapacidade definitiva para o serviço público."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-137",
+          "rotulo": "Art. 137",
+          "texto": [
+            "Art. 137. Aposentadoria produzirá efeito com a publicação do ato no órgão oficial."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-138",
+          "rotulo": "Art. 138",
+          "texto": [
+            "Art. 138. No caso do item II do artigo 131 o funcionário aguardará em exercício a publicação do ato de aposentadoria."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-139",
+          "rotulo": "Art. 139",
+          "texto": [
+            "Art. 139. (Revogado pela Lei nº 2.531/1999, art. 30; o parágrafo único já havia sido revogado pela Lei nº 2.293/1994)"
+          ],
+          "status": "vetado/revogado"
+        },
+        {
+          "id": "art-140",
+          "rotulo": "Art. 140",
+          "texto": [
+            "Art. 140. O funcionário ao se aposentar passará à inatividade:",
+            "I - Com vencimento do cargo em comissão, da função de confiança ou função gratificada que houver exercido, sem interrupção, por no mínimo cinco anos;",
+            "II - Com as vantagens do item anterior, desde que o exercício de cargo ou função de confiança tenha somado um período de dez anos, consecutivos ou não.",
+            "§ 1º No caso do item II deste artigo, quando mais de um cargo ou função tenha sido exercido, serão atribuídas as vantagens do cargo ou função de maior valor, desde que lhe corresponda o exercício mínimo de um ano.",
+            "§ 2º VETADO."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-141",
+          "rotulo": "Art. 141",
+          "texto": [
+            "Art. 141. Os proventos da inatividade serão revistos sempre na mesma base percentual do aumento concedido aos funcionários em atividade, ou de categoria igual ou equivalente.",
+            "§ 1º VETADO.",
+            "§ 2º O funcionário aposentado com proventos proporcionais, quando acometidos de doença prevista na letra “b” inciso I, do artigo 132, positivada em inspeção médica, passará a ter proventos integrais."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-142",
+          "rotulo": "Art. 142",
+          "texto": [
+            "Art. 142. Será acrescido aos proventos da aposentadoria o valor correspondentes às gratificações “prolabore” desde que o funcionário venha percebendo dita vantagem há mais de cinco anos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-143",
+          "rotulo": "Art. 143",
+          "texto": [
+            "Art. 143. O cálculo dos proventos da aposentadoria terá por base o vencimento mensal do cargo, acrescido das vantagens incorporáveis por lei.",
+            "TÍTULO V",
+            "DO REGIME DISCIPLINAR",
+            "CAPÍTULO I",
+            "DA ACUMULAÇÃO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-144",
+          "rotulo": "Art. 144",
+          "texto": [
+            "Art. 144. É vedada a acumulação remunerada de cargo com outro cargo, emprego ou função públicos, abrangendo a Administração Direta, Autarquias, Fundações, Empresas Públicas, Sociedades de Economia Mista, suas subsidiárias, e sociedades controladas, direta ou indiretamente, pelo poder público, exceto, quando houver compatibilidade de horários: (Redação dada pela Lei nº 2.531/1999)",
+            "I - a de dois cargos ou empregos de professor;",
+            "II - a de um cargo ou de emprego de professor com outro técnico ou científico;",
+            "III - a de dois cargos ou empregos privativos de médico.",
+            "Parágrafo único. É vedada a percepção simultânea de proventos com a remuneração de cargo, emprego ou função pública, ressalvadas as hipóteses de acumulação permitida na atividade, de exercício de mandato eletivo, de cargo em comissão ou de contrato para a prestação de serviços de natureza técnica ou especializada."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-145",
+          "rotulo": "Art. 145",
+          "texto": [
+            "Art. 145. O reconhecimento da licitude da acumulação de cargos fica condicionado à comprovação da compatibilidade de horários a ser declarada pelo servidor em ato próprio perante os órgãos ou entidades a que pertencer. (Redação dada pela Lei nº 2.531/1999)",
+            "Parágrafo único. A qualquer tempo a Administração poderá solicitar declaração do servidor atestando que não acumula cargos, empregos ou funções em órgão da União, Estado e Municípios."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-146",
+          "rotulo": "Art. 146",
+          "texto": [
+            "Art. 146. As acumulações e a percepção de proventos vedadas pelo art. 144 serão apuradas em processo sumário, nos termos do artigo 174 deste Estatuto, por meio de comissão constituída em caráter transitório ou permanente. (Redação dada pela Lei nº 2.531/1999; a nova redação não reproduziu o parágrafo único original)"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-147",
+          "rotulo": "Art. 147",
+          "texto": [
+            "Art. 147. Transitada em julgado a decisão do processo sumário que concluir pela acumulação ou pela percepção de proventos vedadas pelo art. 144, o servidor: (Redação dada pela Lei nº 2.531/1999)",
+            "I - optará, no prazo de 05 (cinco) dias, por um dos cargos, empregos ou funções exercidos, ou pelos proventos, se patenteada a boa fé;",
+            "II - será demitido do cargo ou cargos estaduais ilegalmente ocupados, ou terá cassada a aposentadoria ou a disponibilidade, nos casos de má-fé comprovada."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-148",
+          "rotulo": "Art. 148",
+          "texto": [
+            "Art. 148. As autoridades que tiverem conhecimento de qualquer acumulação indevida, comunicarão o fato, sob pena de responsabilidade, ao órgão de Pessoal, para os fins indicados no artigo 146.",
+            "CAPÍTULO II",
+            "DOS DEVERES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-149",
+          "rotulo": "Art. 149",
+          "texto": [
+            "Art. 149. Além do exercício das atribuições do cargo, são deveres do funcionário:",
+            "I - Lealdade e respeito às instituições constitucionais e administrativas;",
+            "II - Assiduidade e pontualidade;",
+            "III - Cumprimento de ordens superiores, representando quando manifestamente ilegais;",
+            "IV - Desempenho, com zelo e presteza, dos trabalhos de sua incumbência;",
+            "V - Sigilo sobre os assuntos da repartição;",
+            "VI - Zelo pela economia do material e pela conservação do patrimônio sob sua guarda ou para sua utilização.",
+            "VII - Urbanidade com companheiros de serviços e público geral;",
+            "VIII - Cooperação e espírito de solidariedade com os companheiros de trabalho;",
+            "IX - Conhecimento da leis, regulamentos, regimentos, instruções e ordens de serviços referentes às suas funções; e",
+            "X - Procedimento compatível com dignidade da função pública.",
+            "CAPÍTULO III",
+            "DAS PROIBIÇÕES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-150",
+          "rotulo": "Art. 150",
+          "texto": [
+            "Art. 150. Ao funcionário é proibido:",
+            "I - Referir-se de modo depreciativo ou desrespeitoso em informação, parecer ou despacho, às autoridades e a atos da Administração Pública, podendo, porém , em trabalho assinado, criticá-los do ponto de vista doutrinário ou da organização do serviço;",
+            "II - Censurar, por qualquer órgão de divulgação pública, as autoridades constituídas;",
+            "III - Pleitear, como procurador ou intermediário junto às repartições públicas, salvo quando se tratar de percepção de vencimentos e proventos do cônjuge companheiro ou parente consangüíneo ou afim, até segundo grau;",
+            "IV - Retirar, modificar ou substituir, sem prévia autorização, qualquer documento de órgão estadual;",
+            "V - Empregar materiais e bens do Estado em serviço particular ou, sem autorização superior, retirar objetos de órgãos oficiais;",
+            "VI - Valer-se do cargo para lograr proveito pessoal;",
+            "VII - Coagir ou aliciar subordinados com objetivo de natureza partidária;",
+            "VIII - Receber propinas, comissões, presentes e vantagens de qualquer espécie, em razão do cargo;",
+            "IX - Praticar a usura, em qualquer de suas formas;",
+            "X - Promover manifestações de apreço ou desapreço, mesmo para obsequiar superiores hierárquicos, e fazer circular ou subscrever lista de donativos na repartição;",
+            "XI - Cometer a pessoa estranha à repartição, fora dos casos previstos em Lei, o desempenho de encargos de sua competência ou de seus subordinados.",
+            "XII - Participar da diretoria gerência, administração, conselho-técnico ou administrativo de empresa ou sociedade:",
+            "a) Contratante ou concessionária de serviço público;",
+            "b) Fornecedora de equipamento ou material de qualquer natureza ou espécie, a qualquer órgão estadual;",
+            "c) Com atividades relacionadas à natureza do cargo ou função pública exercida;",
+            "XIII - Exercer o comércio ou participar de sociedade comercial, exceto como acionistas, cotistas ou comanditário;",
+            "XIV - Entreter-se, nos locais e horas de trabalho, em palestras, leituras ou atividades estranhas ao serviço;",
+            "XV - Atender pessoas estranhas ao serviço no local de trabalho, para tratar de assuntos particulares;",
+            "XVI - Incitar greves ou delas participar ou praticar atos de sabotagem contra o serviço público;",
+            "XVII - Fundar sindicato de funcionário ou dele participar; e",
+            "XVIII - Ausentar-se do Estado, mesmo para estudo ou missão oficial de qualquer natureza, com ou sem ônus para os cofres públicos, sem autorização expressa do Chefe do Poder a cujo Quadro de Pessoal integre.",
+            "CAPÍTULO IV",
+            "DAS RESPONSABILIDADES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-151",
+          "rotulo": "Art. 151",
+          "texto": [
+            "Art. 151. Pelo exercício irregular de suas atribuições, o funcionário responde civil, penal e administrativamente."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-152",
+          "rotulo": "Art. 152",
+          "texto": [
+            "Art. 152. A responsabilidade civil decorre de procedimento doloso ou culposo, que importe em prejuízo à Fazenda Pública ou a terceiros.",
+            "§ 1º A indenização de prejuízo causado à Fazenda Pública será liquidada mediante desconto em prestações mensais, não superiores à décima parte do vencimento ou remuneração, à falta de outros bens que respondam pela reposição.",
+            "§ 2º Tratando-se de danos causados a terceiros, responderá o funcionário perante a Fazenda Pública, em ação regressiva, proposta depois de transitada em julgado a decisão que houver condenado a Fazenda a indenizar o prejudicado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-153",
+          "rotulo": "Art. 153",
+          "texto": [
+            "Art. 153. A responsabilidade penal abrange os crimes e contravenções imputados ao funcionário, nesta qualidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-154",
+          "rotulo": "Art. 154",
+          "texto": [
+            "Art. 154. A responsabilidade administrativa resulta de omissões ou atos praticados no desempenho do cargo ou função."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-155",
+          "rotulo": "Art. 155",
+          "texto": [
+            "Art. 155. As sanções civis, penais e disciplinares poderão acumular-se, umas e outras, independentes entre si, bem assim as instâncias cível, penal e administrativa.",
+            "CAPÍTULO V",
+            "DAS PENALIDADES"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-156",
+          "rotulo": "Art. 156",
+          "texto": [
+            "Art. 156. São penas disciplinares:",
+            "I - Repreensão;",
+            "II - Suspensão;",
+            "III - Demissão; e",
+            "IV - Cassação de aposentadoria ou disponibilidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-157",
+          "rotulo": "Art. 157",
+          "texto": [
+            "Art. 157. Na aplicação das penas disciplinares serão consideradas a natureza e a gravidade da infração, os danos que dela resultarem para o serviço público e os antecedentes funcionais do culpado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-158",
+          "rotulo": "Art. 158",
+          "texto": [
+            "Art. 158. A pena de repreensão será aplicada por escrito, nos casos de indisciplina ou falta de cumprimentos dos deveres funcionais."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-159",
+          "rotulo": "Art. 159",
+          "texto": [
+            "Art. 159. A pena de suspensão, que não excederá a noventa dias, será aplicada em casos de falta grave ou reincidência.",
+            "Parágrafo único. O funcionário suspenso perderá, durante o período de cumprimento da pena, todos os direitos e vantagens decorrentes do exercício do cargo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-160",
+          "rotulo": "Art. 160",
+          "texto": [
+            "Art. 160. As penas de repreensão e suspensão até cinco dias serão aplicadas de imediato pela autoridade que tiver conhecimento direto de falta cometida.",
+            "§ 1º O ato punitivo será motivado e terá efeito imediato, mas provisório, assegurando-se ao funcionário o direito de oferecer defesa por escrito, no prazo de três dias.",
+            "§ 2º A defesa prevista no parágrafo anterior é independente de autuação e será apresentada mediante recibo, diretamente pelo funcionário à autoridade que aplicou a pena.",
+            "§ 3º As penalidades aplicadas nas condições deste artigo, somente serão confirmadas mediante novo ato, após a apreciação da defesa, ou pelo decurso do prazo para tanto estabelecido, se tal direito não for exercido pelo funcionário.",
+            "§ 4º Somente se confirmada a penalidade constará no assentamento individual do funcionário."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-161",
+          "rotulo": "Art. 161",
+          "texto": [
+            "Art. 161. A pena de demissão será aplicada nos casos de:",
+            "I - Crime contra a administração pública, assim definido na Lei Penal;",
+            "II - Abandono de cargo;",
+            "III - Inassiduidade habitual;",
+            "IV - Incontinência pública ou escandalosa e prática de jogos proibidos;",
+            "V - Insubordinação grave em serviço;",
+            "VI - Ofensa física em serviço contra funcionário ou particular, salvo em legítima defesa e em estrito cumprimento do dever legal;",
+            "VII - Aplicação irregular de dinheiro público;",
+            "VIII - Revelação de fato ou informação de natureza sigilosa que o funcionário conheça em razão do cargo;",
+            "IX - Corrupção passiva, nos termos da Lei Penal;",
+            "X - Lesão aos cofres públicos e dilapidação do patrimônio estadual;",
+            "XI - ocorrência de qualquer das vedações previstas no art. 144, se provada a má-fé; (Redação dada pela Lei nº 2.531/1999)",
+            "XII - Transgressão de quaisquer dos itens IV, V, VI, VII e IX do artigo 150.",
+            "§ 1º Considera-se abandono de cargo a ausência ao serviço, sem justa causa, por mais de trinta dias consecutivos.",
+            "§ 2º Entende-se como inassiduidade habitual a falta ao serviço sem causa justificada, por sessenta dias intercaladas durante o período de doze meses."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-162",
+          "rotulo": "Art. 162",
+          "texto": [
+            "Art. 162. O ato de imposição de penalidade mencionará sempre a causa da sanção e o fundamento legal."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-163",
+          "rotulo": "Art. 163",
+          "texto": [
+            "Art. 163. São competentes para aplicação das penalidades disciplinares:",
+            "I - Governador;",
+            "II - O Secretário de Estado ou autoridade diretamente subordinada ao Governador e os dirigentes de autarquias, nos casos de suspensão por mais trinta dias; e",
+            "III - Os chefes de unidades administrativas, na forma regimental, nos casos de repreensão ou suspensão até trinta dias.",
+            "Parágrafo único. Quando se tratar de funcionário dos Poderes Legislativo e Judiciário, e dos Tribunais de Contas do Estado e dos Municípios, as penalidades serão aplicadas pelas autoridades designadas em regimento interno, lei orgânica ou regulamento."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-164",
+          "rotulo": "Art. 164",
+          "texto": [
+            "Art. 164. Constarão obrigatoriamente do seu assentamento individual as penalidades disciplinares impostas ao funcionário."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-165",
+          "rotulo": "Art. 165",
+          "texto": [
+            "Art. 165. Além da pena judicial cabível, serão consideradas como de suspensão os dias em que o funcionário deixar de atender, sem motivo justificado, à convocação do júri e outros serviços obrigatórios previstos em lei."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-166",
+          "rotulo": "Art. 166",
+          "texto": [
+            "Art. 166. Será cassada a aposentadoria ou a disponibilidade do inativo que praticou, quando em atividade, falta punível com demissão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-167",
+          "rotulo": "Art. 167",
+          "texto": [
+            "Art. 167. Será cassada a disponibilidade quando o funcionário, nessa situação, investiu-se ilegalmente em cargo ou função pública, ou aceitou comissão, emprego ou pensão de Estado estrangeiro, sem prévia e expressa autorização do Presidente da República.",
+            "Parágrafo único. Será igualmente cassada a disponibilidade do funcionário que não assumir no prazo legal o exercício do cargo em que for aproveitado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-168",
+          "rotulo": "Art. 168",
+          "texto": [
+            "Art. 168. Prescreverá:",
+            "I - Em dois meses, a falta sujeita à repreensão;",
+            "II - Em dois anos, a falta sujeita à pena de suspensão; e",
+            "III - Em cinco anos, a falta sujeita às penas de demissão, cassação de aposentadoria ou disponibilidade.",
+            "Parágrafo único. Também a falta, prevista em Lei Penal como crime, prescreverá juntamente com ele."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-169",
+          "rotulo": "Art. 169",
+          "texto": [
+            "Art. 169. A prescrição começa a contar da data em que autoridade tomar conhecimento da existência da falta.",
+            "Parágrafo único. O curso de prescrição interrompe-se pela abertura do competente procedimento administrativo.",
+            "CAPÍTULO VI",
+            "DA PRISÃO ADMINISTRATIVA E DA",
+            "SUSPENSÃO PREVENTIVA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-170",
+          "rotulo": "Art. 170",
+          "texto": [
+            "Art. 170. Cabe dentro das respectivas competências ao Secretário de Estado e demais chefes de órgãos diretamente subordinados ao Governador, ordenar a prisão administrativa, mediante despacho fundamentado, de todo e qualquer responsável por dinheiro ou valores pertencentes à Fazenda Estadual ou que se acharem sob sua guarda, nos casos de alcance, remissão ou omissão em efetuar as entradas nos devidos prazos.",
+            "§ 1º Em se tratando de funcionários dos Poderes Legislativo e Judiciário, e dos Tribunais de Contas do Estado e dos Municípios, a prisão administrativa será ordenada pelas autoridades designadas em regimento interno, lei orgânica ou regulamento.",
+            "§ 2º Ordenada a prisão, será ela comunicada imediatamente à autoridade judiciária competente.",
+            "§ 3º A prisão administrativa não excederá de noventa dias, podendo, no entanto, ser revogada, a critério da autoridade que a decretou, sem prejuízo do processo disciplinar e penas cabíveis, se o funcionário ressarcir os danos causados ao erário público ou oferecer garantia idônea.",
+            "§ 4º No curso do processo disciplinar compete ao Presidente da Comissão suscitar a prisão administrativa do indiciado, perante a autoridade competente para decretá-la, nos casos legalmente cabíveis."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-171",
+          "rotulo": "Art. 171",
+          "texto": [
+            "Art. 171. A suspensão preventiva até trinta dias será ordenada pelo chefe da unidade administrativa, mediante despacho fundamentado, se o afastamento do funcionário for necessário, para que não venha a influir na apuração da falta cometida.",
+            "§ 1º Caberá ao Secretário de Estado ou às autoridades designadas em regimento interno, lei orgânica ou regulamento, prorrogar, até noventa dias, o prazo de suspensão já ordenada, mas cumprida a penalidade, cessarão os respectivos efeitos, ainda que o processo disciplinar não esteja concluso.",
+            "§ 2º A suspensão preventiva do funcionário não impede a decretação de sua prisão administrativa."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-172",
+          "rotulo": "Art. 172",
+          "texto": [
+            "Art. 172. Durante o período da prisão administrativa ou da suspensão preventiva, o funcionário perderá um terço do vencimento ou remuneração.",
+            "Parágrafo único. Reconhecida sua inocência, o funcionário terá direito à diferença de remuneração e à contagem, para todos os efeitos, do período correspondente à prisão administrativa ou suspensão preventiva.",
+            "CAPÍTULO VII",
+            "DO PROCESSO DISCIPLINAR",
+            "SEÇÃO I",
+            "DAS DISPOSIÇÕES GERAIS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-173",
+          "rotulo": "Art. 173",
+          "texto": [
+            "Art. 173. A autoridade que tiver ciência de irregularidade no serviço público é obrigada a tomar providências para apurar os fatos e responsabilidades.",
+            "§ 1º As providências de apuração começarão logo após o conhecimento dos fatos e serão tomadas na unidade onde eles ocorreram, devendo consistir, no mínimo, em relatório circunstanciado sobre as possíveis irregularidades.",
+            "§ 2º A averiguação preliminar será cometida a um só funcionário ou a uma comissão.",
+            "SEÇÃO II",
+            "DO PROCESSO SUMÁRIO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-174",
+          "rotulo": "Art. 174",
+          "texto": [
+            "Art. 174. Instaura-se o processo sumário quando a falta disciplinar, pela gravidade ou natureza, não motivar demissão, ressalvado o disposto nos artigos 146 e 160. (Redação dada pela Lei nº 2.531/1999)",
+            "Parágrafo único. Concluída a instrução, a decisão do processo sumário será tomada após 05 (cinco) dias do prazo para o servidor apresentar a sua defesa.",
+            "SEÇÃO III",
+            "DA SINDICÂNCIA"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-175",
+          "rotulo": "Art. 175",
+          "texto": [
+            "Art. 175. A sindicância constitui a peça preliminar e informativa do inquérito administrativo, devendo ser instaurada quando os fatos não estiverem definidos ou faltarem elementos indicativos da autoria."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-176",
+          "rotulo": "Art. 176",
+          "texto": [
+            "Art. 176. A sindicância não comporta a contraditório e tem caráter sigiloso, devendo obrigatoriamente serem ouvidos, no entanto, os envolvidos nos fatos."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-177",
+          "rotulo": "Art. 177",
+          "texto": [
+            "Art. 177. O relatório da sindicância conterá descrição articulada dos fatos e proposta objetivo ante as ocorrências verificadas, recomendando o arquivamento do feito ou a abertura do inquérito administrativo.",
+            "Parágrafo único. Quando recomendar abertura do inquérito administrativo. o relatório deverá apontar os dispositivos legais infringidos e a autoria do infrator."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-178",
+          "rotulo": "Art. 178",
+          "texto": [
+            "Art. 178. A sindicância deverá estar conclusa dentro de trinta dias, prazo prorrogável mediante justificação fundamentada.",
+            "SEÇÃO IV",
+            "DO INQUÉRITO ADMINISTRATIVO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-179",
+          "rotulo": "Art. 179",
+          "texto": [
+            "Art. 179. Instaura-se inquérito administrativo quando a falta disciplinar, por sua gravidade ou natureza, possa determinar a aplicação da penas de suspensão, por mais de trinta dias, demissão, cassação de aposentadoria ou disponibilidade.",
+            "Parágrafo único. No inquérito administrativo é assegurado o amplo e irrestrito exercício do direito de defesa."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-180",
+          "rotulo": "Art. 180",
+          "texto": [
+            "Art. 180. Além do Governador, dos Presidentes dos Poderes Legislativo, Judiciário, dos Tribunais de Contas e do Secretário de Estado, são competentes para determinar a instauração do inquérito disciplinar os dirigentes dos órgãos diretamente subordinados ao Chefe do Poder Executivo e os dirigentes de autarquias, respeitadas as atribuições estabelecidas em regulamento, regimento interno ou lei orgânica."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-181",
+          "rotulo": "Art. 181",
+          "texto": [
+            "Art. 181. O inquérito administrativo será conduzido por uma Comissão, permanente ou especial, composta por cinco funcionários estáveis.",
+            "§ 1º Entre os membros da Comissão, dois, no mínimo serão Bacharéis em Direito.",
+            "§ 2º A Comissão obedecerá a regimento próprio e o mandato de seus membros será de 02 (dois) anos, admitida a recondução. (Redação dada pela Lei nº 3.835/2012, com efeitos desde 1º/01/2011)",
+            "§ 3º A Comissão procederá a todas as diligências necessárias, recorrendo, quando aconselhável, a técnicos ou peritos.",
+            "§ 4º Os órgãos estaduais responderão com a máxima presteza às solicitações da Comissão, devendo comunicar a impossibilidade de atendimento, em caso de força maior.",
+            "§ 5º Terá caráter urgente e prioritário e expedição de documentos necessários à instrução do inquérito administrativo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-182",
+          "rotulo": "Art. 182",
+          "texto": [
+            "Art. 182. O inquérito administrativo começará no prazo de cinco dias, contados do recebimento dos autos pelas Comissão, e terminará no prazo de noventa dias.",
+            "Parágrafo único. O prazo para conclusão do inquérito poderá ser prorrogado, mediante justificação fundamentada e a juízo da autoridade competente."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-183",
+          "rotulo": "Art. 183",
+          "texto": [
+            "Art. 183. Recebidos os autos, a Comissão formalizará o indiciamento do funcionário, apontado o dispositivo legal infringido.",
+            "§ 1º A citação será pessoal e contará com a transcrição do indiciamento, bem como data, hora e local marcados para o interrogatório.",
+            "§ 2º Não sendo encontrado o indiciado, ou ignorando-se o seu paradeiro, a citação será feita por editais, publicados no órgão oficial, durante três dias consecutivos.",
+            "§ 3º Se o indiciado não comparecer, será decretada a sua revelia e designado um defensor dativo, de preferência Bacharel em Direito, ou funcionário da mesma classe e categoria, para a promoção da defesa."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-184",
+          "rotulo": "Art. 184",
+          "texto": [
+            "Art. 184. Nenhum funcionário será processado sem assistência de defensor habilitado.",
+            "Parágrafo único. Se o funcionário não constituir, advogado, ser-lhe-á designado um defensor dativo, na forma do disposto no artigo anterior."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-185",
+          "rotulo": "Art. 185",
+          "texto": [
+            "Art. 185. O indiciado estará presente a todas as diligências do inquérito e poderá intervir em qualquer ato da Comissão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-186",
+          "rotulo": "Art. 186",
+          "texto": [
+            "Art. 186. Para todas as provas e diligências será intimada a defesa, com antecedência mínima de quarenta e oito horas."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-187",
+          "rotulo": "Art. 187",
+          "texto": [
+            "Art. 187. Realizadas as provas da Comissão, a defesa será intimada para apresentar, em três dias, as provas que pretender produzir."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-188",
+          "rotulo": "Art. 188",
+          "texto": [
+            "Art. 188. Encerrada a instrução, dar-se-á vista ao defensor para apresentação, por escrito e no prazo de dez dias, das razões de defesa do indiciado.",
+            "§ 1º Havendo dois ou mais indiciados, o prazo será comum de vinte dias.",
+            "§ 2º O prazo de defesa será prorrogado pelo dobro, para diligências reputadas imprescindíveis.",
+            "§ 3º Compete ao Presidente da Comissão indeferir, mediante despacho fundamentado, as diligências de caráter procrastinatório ou manifestamente desnecessárias."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-189",
+          "rotulo": "Art. 189",
+          "texto": [
+            "Art. 189. As certidões de repartições públicas, necessárias á defesa, serão fornecidas sem qualquer ônus, a requerimento do defensor, dirigido ao Presidente da Comissão."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-190",
+          "rotulo": "Art. 190",
+          "texto": [
+            "Art. 190. Produzida a defesa escrita, a Comissão apresentará o relatório no prazo de dez dias."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-191",
+          "rotulo": "Art. 191",
+          "texto": [
+            "Art. 191. No relatório da Comissão serão apreciadas, as provas colhidas e as razões da defesa, justificando-se, com fundamento objetivo, a absolvição ou punição, e indicando-se, neste caso, a pena cabível e seu embasamento legal.",
+            "Parágrafo único. A Comissão poderá sugerir outras medidas que se fizerem necessárias á defesa do interesse público."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-192",
+          "rotulo": "Art. 192",
+          "texto": [
+            "Art. 192. Recebidos os autos com o relatório, a autoridade competente proferirá a decisão por despacho fundamentado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-193",
+          "rotulo": "Art. 193",
+          "texto": [
+            "Art. 193. O funcionário só poderá requerer exoneração após a conclusão do processo disciplinar, e se reconhecida a sua inocência."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-194",
+          "rotulo": "Art. 194",
+          "texto": [
+            "Art. 194. As decisões serão publicados no Diário Oficial, dentro do prazo de oito dias, a contar da data do despacho final."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-195",
+          "rotulo": "Art. 195",
+          "texto": [
+            "Art. 195. Quando ao funcionário se imputar crime praticado na esfera administrativa, a autoridade que determinou a instauração do inquérito administrativo providenciará para se instaurar, simultaneamente, o inquérito policial.",
+            "CAPÍTULO VIII",
+            "DA REVISÃO DO PROCESSO"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-196",
+          "rotulo": "Art. 196",
+          "texto": [
+            "Art. 196. A qualquer tempo poderá ser requerida a revisão do processo administrativo de que haja resultado pena disciplinar, quando forem aduzidos fatos ou circunstâncias suscetíveis de justificar a inocência do punido.",
+            "§ 1º Não constitui fundamento para revisão a simples alegado de injustiça da penalidade.",
+            "§ 2º Ocorrendo o falecimento do punido, o pedido de revisão poderá ser formulado pelo cônjuge ou parente até segundo grau."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-197",
+          "rotulo": "Art. 197",
+          "texto": [
+            "Art. 197. A revisão processar-se-á apensa ao processo original."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-198",
+          "rotulo": "Art. 198",
+          "texto": [
+            "Art. 198. O pedido de revisão será dirigido à autoridade que tiver proferido a decisão.",
+            "§ 1º A revisão será realizada por uma Comissão composta de três funcionários estáveis, de categoria igual ou superior à do punido.",
+            "§ 2º Estarão impedidos de integrar a Comissão revisora os funcionários que constituíram a Comissão que concluiu pela aplicação da penalidade ao requerente."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-199",
+          "rotulo": "Art. 199",
+          "texto": [
+            "Art. 199. Conclusos os trabalhos de Comissão, em prazo não excedentes a sessenta dias, será o Processo, com o respectivo relatório, encaminhado à autoridade competente para julgamento.",
+            "Parágrafo único. Caberá entretanto, aos Chefes dos Poderes o julgamento, quando do processo revisto houver resultado pena de demissão, cassação de aposentadoria ou disponibilidade."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-200",
+          "rotulo": "Art. 200",
+          "texto": [
+            "Art. 200. Julgada procedente a revisão, a autoridade competente determinará a redução ou anulação da pena.",
+            "Parágrafo único. A decisão será sempre fundamentada e publicada no órgão oficial do Estado."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-201",
+          "rotulo": "Art. 201",
+          "texto": [
+            "Art. 201. Aplicam-se ao processo de revisão, no que couberem, as disposições concernentes ao processo disciplinar.",
+            "TÍTULO VI",
+            "DISPOSIÇÕES GERAIS E TRANSITÓRIAS"
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-202",
+          "rotulo": "Art. 202",
+          "texto": [
+            "Art. 202. O dia do Funcionário Público será comemorado a 28 de outubro."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-203",
+          "rotulo": "Art. 203",
+          "texto": [
+            "Art. 203. Salvo disposição em contrário, a contagem do tempo e dos prazos previstos neste Estatuto será feita em dias corridos, excluindo-se o dia do começo e incluindo-se o do seu término.",
+            "Parágrafo único. Considerar-se-á prorrogado o prazo até o primeiro dia útil, se o término coincidir com sábado, domingo, feriado ou dia em que não haja expediente, ou este não prossiga até a hora normal do encerramento."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-204",
+          "rotulo": "Art. 204",
+          "texto": [
+            "Art. 204. São isentos de quaisquer tributos as certidões e outros documentos relacionados com o serviço público e de interesse do funcionário."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-205",
+          "rotulo": "Art. 205",
+          "texto": [
+            "Art. 205. O Governador determinar o número de horas diárias de trabalho das várias categorias de funcionários nas repartições estaduais.",
+            "Parágrafo único. Em se tratando de funcionários dos Poderes Legislativo e Judiciário, a providência do que trata este artigo constará de regulamento administrativo."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-206",
+          "rotulo": "Art. 206",
+          "texto": [
+            "Art. 206. Nos dias úteis somente por Decreto do Governador deixarão de funcionar as repartições públicas estaduais ou será suspenso o expediente."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-207",
+          "rotulo": "Art. 207",
+          "texto": [
+            "Art. 207. Os atos de provimento de cargos públicos, das designações para funções gratificadas, bem com todo os demais relativos a direitos, vantagens, concessões e licenças, só produzirão efeitos após publicados no órgão oficial."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-208",
+          "rotulo": "Art. 208",
+          "texto": [
+            "Art. 208. Para os efeitos deste Lei, e quando nela não definida, é considerada pessoa da família do funcionário quem viva às suas expensas e conste de seu assentamento individual."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-209",
+          "rotulo": "Art. 209",
+          "texto": [
+            "Art. 209. Para fins de percepção dos benefícios previstos na legislação, obrigatoriamente são contribuintes da Previdência Social do Estado os funcionários regidos por este Estatuto, ressalvados os ocupantes de cargo em Comissão vinculados a outro sistema previdenciário público."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-210",
+          "rotulo": "Art. 210",
+          "texto": [
+            "Art. 210. Nos órgãos da Administração pública, cujo Quadro de Pessoal for regido por este Estatuto, na hipótese de existência de servidores vinculados a outro regime jurídico, estes poderão optar pelo regime disciplinado nesta Lei, obedecendo aos seguintes procedimento:",
+            "I - A opção deverá ser manifestada expressamente, no prazo de trinta dias contados da data da vigência deste Estatuto.",
+            "II - Após a opção o servidor deverá ser submetido a processo seletivo, regulamentado por Decreto do Governador.",
+            "§ 1º Para fins do estabelecido neste artigo, os Chefes dos Poderes acrescerão ao Quadro Estatutário dos órgãos, os cargos necessários ao enquadramento dos servidores aprovados no processo seletivo.",
+            "§ 2º O enquadramento do servidor no regime deste Lei deverá ocorrer no cargo de igual denominação e vencimento do emprego ou função que ocupava no outro regime.",
+            "§ 3º O disposto neste artigo não se aplica aos titulares de empregos e funções do Magistério."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-211",
+          "rotulo": "Art. 211",
+          "texto": [
+            "Art. 211. O Poder Executivo expedirá os atos complementares necessários à plena execução das disposições da presente Lei."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-212",
+          "rotulo": "Art. 212",
+          "texto": [
+            "Art. 212. Ficam revogados o artigo 12 da Lei nº 1221, de 30/12/1976, a Lei nº 701, de 30/12/1967, com suas alterações, e demais disposições em contrário."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-213",
+          "rotulo": "Art. 213",
+          "texto": [
+            "Art. 213. Esta Lei entrará em vigor na data de sua publicação, e terá efeitos a partir de 28 de outubro de 1986."
+          ],
+          "status": "vigente"
         }
       ],
       "atual": null,
-      "integral": false,
+      "integral": true,
       "dataPublicacao": null,
       "conferida": "2026-12-12",
       "originais": [
         "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/1986/6213/6213_texto_integral.pdf",
+        "https://sapl.al.am.leg.br/norma/8290",
+        "https://sapl.al.am.leg.br/norma/947",
+        "https://sapl.al.am.leg.br/norma/950",
         "https://sapl.al.am.leg.br/norma/14792",
         "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/14792/8197.pdf"
       ],
