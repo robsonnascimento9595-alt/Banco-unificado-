@@ -165,5 +165,7 @@ for (const nivel of ['erro', 'alerta', 'info']) {
   for (const a of g) md += `- **${a.area}** · \`${a.onde}\` — ${a.msg}\n`;
   md += '\n';
 }
+const pendentes = achados.filter(a => a.nivel !== 'info');
+if (pendentes.length) md += `## 📋 Comando para as IAs (Claude e ChatGPT)\n\n\`\`\`\nCorrija os itens 🔴 e 🟡 desta AUDITORIA.md no repositório Banco-unificado-, seguindo o AGENTS.md:\n1. Antes de mexer: git pull. Se outra IA já corrigiu o item, pule.\n2. OCR, alternativas iguais e texto de prova: confira na imagem da prova (pasta pag/, campo "pg" e "seg" da questão) e copie EXATAMENTE o que está lá. Nunca invente nem "melhore" o texto.\n3. Lei que mudou: leia a redação nova em dados/fontes/<id>.txt, confira gabarito, correções (CORRECOES_ALTERNATIVAS) e explicações (NOTAS_ALTERNATIVAS). Se continuar certa, volte status_legislativo para "atualizada" e registre em historico_revisoes; se ficou errada, deixe "pendente_revisao" e explique em fundamentacao_legal.\n4. Não remova nem troque nenhum recurso, cor ou o mascote.\n5. O que não der para confirmar: não altere; anote no fim do commit.\n6. Teste (node ferramentas/auditoria.mjs --sem-rede deve ficar sem os itens corrigidos), faça commit e push.\n\`\`\`\n`;
 gravar('AUDITORIA.md', md);
 console.log(`Auditoria ${hoje}: ${cont.erro} erros, ${cont.alerta} alertas, ${cont.info} avisos.`);
