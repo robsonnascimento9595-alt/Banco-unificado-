@@ -79,6 +79,7 @@ body.lei-full .lei-rail button:active{background:#e8f0fe}
 body.lei-full .lei-escuro.lei-leitor,body.lei-full:has(.lei-escuro){background:#1f1f1f}
 body.lei-full .lei-escuro.lei-leitor .lei-texto,body.lei-full .lei-escuro .lei-art,body.lei-full .lei-escuro .lei-texto b{color:#e8eaed}
 body.lei-full .lei-escuro .lei-rail{background:#2b2b2b;border-color:#444}
+.lei-top .lei-pos{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:4px 10px;border:1.5px solid var(--line,#e3dcc8);border-radius:12px;font-size:14px;margin-right:auto}.lei-top .lei-pos b{font-size:16px}.lei-top .lei-pos small{color:var(--mut);font-size:12px}.lei-top h3{flex:0 1 auto}
 </style>
 </head>
 <body>
@@ -3356,7 +3357,7 @@ function leiAbrirLeitor(e,n,artigo,v) {
   const ultLeitura=Object.entries(e.leituras).filter(([k,d])=>k.startsWith(c+'/'+n.id+'/')&&d.v).sort(([,a],[,b])=>b.t-a.t)[0];
   pageWrap('home','Lei Seca — Ler e Reler',leiNav()+`
     <div class="card lei-leitor ${tema==='escuro'?'lei-escuro':''}" style="--lei-fonte:${tamanho}px">
-      <div class="lei-top"><h3>${esc(n.nome)}</h3>${a?`<button class="btn gold sm" data-act="lei-cheia">⛶ Tela cheia</button>`:''}<button class="sm" data-act="lei-opc" aria-expanded="false">⚙ Opções</button></div><p class="lei-x">${v==='prova'?'Versão de prova · '+br(leiAcervo.corte):'Consulta atual · '+br(n.conferida)} · ${podeMarcar?'Lei ativa no ciclo '+c:'Consulta livre'}</p>
+      <div class="lei-top"><h3>${esc(n.nome)}</h3>${a?`<span class="lei-pos"><span><b>${i+1}</b> de ${artigos.length}</span><small>${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</small></span>`:''}${a?`<button class="btn gold sm" data-act="lei-cheia">⛶ Tela cheia</button>`:''}<button class="sm" data-act="lei-opc" aria-expanded="false">⚙ Opções</button></div><p class="lei-x">${v==='prova'?'Versão de prova · '+br(leiAcervo.corte):'Consulta atual · '+br(n.conferida)} · ${podeMarcar?'Lei ativa no ciclo '+c:'Consulta livre'}</p>
       <div class="row lei-x"><button class="sm" data-go="${leiRota(n,a)}" ${v==='prova'?'disabled':''}>Versão de prova</button><button class="sm" data-go="${leiRota(n,a,'atual')}" ${v==='atual'||!n.atual?'disabled':''}>Consulta atual</button></div>
       <p class="mut lei-x">${esc(n.nota)} ${leiFonte(a?.fonte||n.fonte,'Fonte oficial')}.</p>
       ${n.originais.length?`<details class="lei-x"><summary>Originais e alterações oficiais</summary>${n.originais.map((url,i)=>`<p>${leiFonte(url,'Documento '+(i+1))}</p>`).join('')}</details>`:''}
@@ -3367,7 +3368,7 @@ function leiAbrirLeitor(e,n,artigo,v) {
         <label><input id="lei-auto" type="checkbox" ${leiPref(e,'auto',true)?'checked':''}> Destaques automáticos</label></div>
         <details><summary>Sumário e busca</summary><label>Buscar nesta norma <input id="lei-busca" class="inp" type="search" placeholder="Artigo ou expressão"></label><div id="lei-sumario"></div></details>
         <div class="lei-rail" aria-label="Ferramentas de leitura"><button data-act="lei-cheia" title="Sair da tela cheia" aria-label="Sair da tela cheia">✕</button><button data-act="lei-fonte" data-inc="-1" aria-label="Diminuir fonte">A−</button><button data-act="lei-fonte" data-inc="1" aria-label="Aumentar fonte">A+</button><button data-act="lei-tema" aria-label="Modo claro ou escuro">☾</button><button data-go="${leiRota(n,artigos[i-1],v)}" ${i?'':'disabled'} aria-label="Artigo anterior">‹</button><button data-go="${leiRota(n,artigos[i+1],v)}" ${i<artigos.length-1?'':'disabled'} aria-label="Próximo artigo">›</button>${podeMarcar&&!lido?'<button data-act="lei-lido" aria-label="Marcar como lido">✓</button>':''}</div>
-        <p class="lei-fnome">${esc(n.nome)}</p><h3 class="lei-art">${esc(a.rotulo)}</h3>${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
+        <p class="lei-fnome">${esc(n.nome)} · ${i+1} de ${artigos.length} · ${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</p><h3 class="lei-art">${esc(a.rotulo)}</h3>${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
         ${novidade?`<p class="lei-novo">⚠ NOVO · ${esc(novidade.titulo)} <button class="sm" data-go="lei-seca/radar">Ver no Radar</button></p>`:''}
         <div class="lei-texto" id="lei-texto">${modo==='questoes'?'':texto}</div>
         ${(modo==='integral'||modo==='esquema')&&i<artigos.length-1?'<details id="lei-continuo"><summary>Leitura contínua</summary><div></div></details>':''}
