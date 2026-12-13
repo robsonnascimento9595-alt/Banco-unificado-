@@ -112,7 +112,11 @@ body.lei-full .lei-leitor>.lei-chips{display:none!important}
 
 /* Lei seca: barra lateral de anotação manual */
 .lei-leitor.lei-anotavel{padding-left:64px}
-.lei-texto.lei-desenhavel{position:relative;isolation:isolate;touch-action:manipulation}
+.lei-texto.lei-desenhavel,.q-anot-area.lei-desenhavel{position:relative;isolation:isolate;touch-action:manipulation}
+.q-anot-area{display:flow-root;min-width:0}.q-anot-host.lei-anotavel{position:relative}
+@media(max-width:1080px){.q-anot-host.lei-anotavel{padding-left:max(54px,env(safe-area-inset-left))}}
+@media(max-width:460px){.q-anot-host.lei-anotavel{padding-left:48px;padding-right:10px}.q-anot-host .lei-anotbar{left:3px;width:40px;padding:3px 2px}.q-anot-host .lei-anotbar button{width:33px;min-height:30px}.q-anot-host .lei-anotbar .lei-anotcor{width:26px;min-height:23px}}
+.q-anot-host>.lei-anotmsg{margin:0 0 8px}.q-anot-host .lei-desenho-svg.ativo{cursor:crosshair}
 .lei-desenho-svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4}
 .lei-desenho-svg.ativo{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .lei-desenho-svg *{pointer-events:none}
@@ -3945,6 +3949,7 @@ function leiDiagAdaptar(sess,v,id,resultado){
   }
 }
 function leiDiagPagina(n){
+  leiAnotStop();
   const d=leiDiagEstado(),reg=d[n.id]||{historico:{}},v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
   const voltar=`<button class="sm" data-go="lei-seca">‹ Lei Seca</button>`;
   const sess=reg.sessao;
@@ -3969,14 +3974,15 @@ function leiDiagPagina(n){
   }
   const {q,sig}=v.get(pend),apoio=q.txt?txOf(q.txt):null;
   const feito=sess.fila.filter(id=>Object.hasOwn(sess.respostas,id)).length;
-  pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card"><h3>${esc(n.nome)} · ${feito+1}/${sess.fila.length}</h3><p class="mut">${esc(fonte(q))}${gab(q)==='prov'?' · gabarito preliminar':''} · Sem consulta</p>
-  ${apoio?`<details open><summary>Texto de apoio</summary><div style="white-space:pre-wrap;font-family:Literata,serif">${esc([apoio.cab,apoio.t].filter(Boolean).join('\n'))}</div>${apoio.seg?.length?origHTML(apoio.seg,q.pg):''}</details>`:''}
+  pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card q-anot-host"><h3>${esc(n.nome)} · ${feito+1}/${sess.fila.length}</h3><p class="mut">${esc(fonte(q))}${gab(q)==='prov'?' · gabarito preliminar':''} · Sem consulta</p>
+  <div class="q-anot-area">${apoio?`<details open><summary>Texto de apoio</summary><div style="white-space:pre-wrap;font-family:Literata,serif">${apoio.cab?esc(apoio.cab)+'<br>':''}${words(apoio.t||'','tx')}</div>${apoio.seg?.length?origHTML(apoio.seg,q.pg):''}</details>`:''}
   ${q.seg&&q.pg?`<details><summary>Ver caderno original da FCC</summary>${origHTML(q.seg,q.pg)}</details>`:''}
-  <div class="stem" style="white-space:pre-wrap">${esc(q.e)}</div>
+  <div class="stem" style="white-space:pre-wrap">${q.it?stemHTML(q).replace(/<button class="vb"[^>]*><\/button>/g,''):words(q.e,'s')}</div>
   ${(q.img||[]).filter(src=>typeof src==='string'&&/^data:image\//.test(src)).map(src=>`<img class="qimg" src="${esc(src)}" alt="Imagem da questão">`).join('')}
-  <div style="display:grid;gap:9px;margin:15px 0">${q.o.map((t,k)=>`<label class="card" style="margin:0;padding:10px;display:flex;gap:10px;align-items:flex-start;font-family:Literata,serif"><input type="radio" name="ld-alt" value="${k}"><span>${'ABCDE'[k]}) ${esc(t)}</span></label>`).join('')}</div>
+  <div style="display:grid;gap:9px;margin:15px 0">${q.o.map((t,k)=>`<label class="card" style="margin:0;padding:10px;display:flex;gap:10px;align-items:flex-start;font-family:Literata,serif"><input type="radio" name="ld-alt" value="${k}"><span>${'ABCDE'[k]}) ${words(t,'a'+k)}</span></label>`).join('')}</div></div>
   <p><b>Qual a sua segurança na resposta?</b></p><div style="display:flex;gap:12px;flex-wrap:wrap">${[['alta','Tenho certeza'],['media','Estou em dúvida'],['baixa','Estou chutando']].map(([k,t])=>`<label><input type="radio" name="ld-conf" value="${k}"> ${t}</label>`).join('')}</div>
   <button class="btn gold" id="ld-confirmar" style="margin-top:14px">Confirmar e avançar</button><p class="mut">O resultado aparece ao concluir. Você pode sair e continuar depois.</p></section>`);
+  questaoAnotSetup(q.id,'diagnostico',document.querySelector('.q-anot-host'));
   $('ld-confirmar').onclick=()=>{
     const k=document.querySelector('input[name="ld-alt"]:checked'),c=document.querySelector('input[name="ld-conf"]:checked');
     if(!k||!c)return toast('Escolha uma alternativa e o grau de certeza.');
@@ -4203,14 +4209,14 @@ function leiHighRange(mark,geometry){
   const row=candidates.filter(p=>Math.abs(cy(p)-cy(nearest))<=font*.46).sort((a,b)=>a.i-b.i);
   const covered=row.filter(p=>Math.min(p.r,b.x+b.w)-Math.max(p.x,b.x)>=Math.min(3,(p.r-p.x)*.25));
   if(!covered.length)return null;
-  return {start:covered[0].i,end:covered.at(-1).i,first:covered[0].word,last:covered.at(-1).word,mode:geometry.mode};
+  return {start:covered[0].i,end:covered.at(-1).i,first:covered[0].word,last:covered.at(-1).word,mode:geometry.mode,...(covered[0].key&&covered.at(-1).key?{startKey:covered[0].key,endKey:covered.at(-1).key}:{})};
 }
 function leiHighSegments(range,geometry){
   if(!range||range.mode!==geometry?.mode)return null;
-  const words=geometry.words||[],first=words[range.start],last=words[range.end];
+  const words=geometry.words||[],start=range.startKey?words.findIndex(p=>p?.key===range.startKey):range.start,end=range.endKey?words.findIndex(p=>p?.key===range.endKey):range.end,first=words[start],last=words[end];
   if(!first||!last||first.word!==range.first||last.word!==range.last)return null;
   const rows=[],font=geometry.font||18;
-  for(let i=range.start;i<=range.end;i++){
+  for(let i=start;i<=end;i++){
     const p=words[i];if(!p)continue;
     const y=(p.y+p.b)/2;let row=rows.find(r=>Math.abs(r.y-y)<=font*.46);
     if(!row){row={x:p.x,r:p.r,y,n:0};rows.push(row)}
@@ -4230,8 +4236,9 @@ function leiAnotSyncProject(record,target){
   const font=(target.font||18)/(src.font||18);
   const a=record.anchor;
   let sx=target.w/src.w,sy=target.h/src.h,ox=0,oy=0;
-  if(a&&src.mode===target.mode&&target.words?.[a.i]?.word===a.word){
-    const p=target.words[a.i];sx=sy=font;ox=p.x-a.x*font;oy=p.y-a.y*font;
+  const p=a&&(a.key?target.words?.find(w=>w?.key===a.key):target.words?.[a.i]);
+  if(a&&p&&src.mode===target.mode&&p.word===a.word){
+    sx=sy=font;ox=p.x-a.x*font;oy=p.y-a.y*font;
   }
   const transform=p=>[Math.round((p[0]*sx+ox)*10)/10,Math.round((p[1]*sy+oy)*10)/10];
   s.points=s.points.map(transform);if(s.rawPoints)s.rawPoints=s.rawPoints.map(transform);if(s.highSegments)s.highSegments=s.highSegments.map(seg=>seg.map(transform));
@@ -4256,7 +4263,7 @@ function leiAnotSyncAnchor(mark,target){
   const b=mark.tool==='text'?leiAnotTextBounds(mark):leiAnotBounds(mark.points),x=b.x+b.w/2,y=b.y+b.h/2;
   let best=null,dist=Infinity;
   for(const p of target.words){if(!p)continue;const d=Math.hypot(Math.max(p.x-x,0,x-p.r),Math.max(p.y-y,0,y-p.b));if(d<dist){best=p;dist=d}}
-  return best&&dist<=Math.max(55,target.font*3)?{i:best.i,word:best.word,x:best.x,y:best.y}:null;
+  return best&&dist<=Math.max(55,target.font*3)?{i:best.i,word:best.word,x:best.x,y:best.y,...(best.key?{key:best.key}:{})}:null;
 }
 function leiAnotInkJoin(group,mark){
   if(!group.length)return true;
@@ -4422,21 +4429,21 @@ function leiAnotStop(){
   if(!leiAnot)return;
   leiAnot.stop();leiAnot=null;
 }
-function leiAnotSetup(){
+function leiAnotSetup(context=null){
   leiAnotStop();
-  const l=leiLeitor,t=$('lei-texto'),reader=t?.closest('.lei-leitor');
-  if(!l?.a||!t||!reader||!t.textContent.trim())return;
+  const l=leiLeitor,t=context?.area||$('lei-texto'),reader=context?.host||t?.closest('.lei-leitor');
+  if((!context&&!l?.a)||!t||!reader||!t.textContent.trim())return;
   reader.classList.add('lei-anotavel');t.classList.add('lei-desenhavel');
   const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
   svg.setAttribute('class','lei-desenho-svg');svg.setAttribute('aria-hidden','true');t.append(svg);
-  const bar=document.createElement('aside');bar.className='lei-anotbar';bar.setAttribute('aria-label','Ferramentas de anotação da Lei Seca');
+  const bar=document.createElement('aside');bar.className='lei-anotbar';bar.setAttribute('aria-label',context?'Ferramentas de anotação da questão':'Ferramentas de anotação da Lei Seca');
   const button=(label,title,attr,val,extra='')=>'<button type="button" '+attr+'="'+val+'" title="'+title+'" aria-label="'+title+'" '+extra+'>'+label+'</button>';
   bar.innerHTML='<button type="button" class="lei-bargrip" data-la-action="toggle" title="Arraste para mover; toque para abrir mais ferramentas" aria-label="Mover barra ou abrir ferramentas" aria-expanded="false">⠿</button>'+
     LEI_ANOT_TOOLS.filter(([k])=>['read','pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'aria-pressed="false"')).join('')+
     button('↶','Desfazer','data-la-action','undo')+button('↷','Refazer','data-la-action','redo')+
     LEI_ANOT_TOOLS.filter(([k])=>!['read','pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'data-anot-hide aria-pressed="false"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+LEI_ANOT_COLORS.map((c,i)=>button('', ['Preto','Vermelho','Azul','Roxo','Amarelo','Verde'][i],'data-la-color',c,'data-anot-hide class="lei-anotcor" style="--ac:'+c+'"')).join('')+
-    '<div class="lei-anotdiv" data-anot-hide></div>'+button('Aa','Converter escrita recente em caligrafia bonita','data-la-action','ink-convert','data-anot-hide')+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('♲','Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
+    '<div class="lei-anotdiv" data-anot-hide></div>'+button('Aa','Converter escrita recente em caligrafia bonita','data-la-action','ink-convert','data-anot-hide')+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('♲',context?'Limpar desenhos desta questão':'Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
   reader.append(bar);
   const opts=document.createElement('div');opts.className='lei-anotopts';opts.hidden=true;opts.innerHTML='<b>Ajustar anotação</b><label>Cor do traço / texto <input type="color" id="lei-anot-cor"></label><label>Espessura <b id="lei-anot-lv"></b><input type="range" id="lei-anot-larg" min="1" max="32"></label><label>Opacidade <b id="lei-anot-ov"></b><input type="range" id="lei-anot-op" min="10" max="100"></label><div id="lei-anot-smooth-group"><label>Suavização da escrita <select id="lei-anot-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label><small>Reduz o tremido sem alterar as palavras.</small><label>Caligrafia bonita <select id="lei-anot-inkmode"><option value="off">Desligada</option><option value="manual">Manual</option><option value="auto">Automática quando disponível</option></select></label><small>No modo automático, texto reconhecido é convertido sem perguntar; use desfazer se necessário. Sem suporte nativo em português, os traços permanecem; Aa permite conversão manual.</small><label><input type="checkbox" id="lei-anot-smart"> Corrigir formas desenhadas com a caneta</label><label>Sensibilidade <select id="lei-anot-rec"><option value="normal">Normal</option><option value="strong">Forte</option></select></label></div><label><input type="checkbox" id="lei-anot-pressure"> Pressão forte da caneta = borracha</label><label>Pressão para apagar <b id="lei-anot-pv"></b><input type="range" id="lei-anot-pt" min="55" max="95" step="5"></label><div id="lei-anot-text-group" hidden><label>Fonte <select id="lei-anot-font"><option value="clean">Limpa</option><option value="serif">Serifada</option><option value="hand">Cursiva do sistema</option><option value="pretty">Manuscrita (Caveat)</option></select></label><label>Tamanho do texto <b id="lei-anot-tv"></b><input type="range" id="lei-anot-ts" min="12" max="48"></label></div><div id="lei-anot-fill-group" hidden><label><input type="checkbox" id="lei-anot-fill"> Fundo colorido</label><label>Cor do fundo <input type="color" id="lei-anot-fc"></label><label>Opacidade do fundo <b id="lei-anot-fv"></b><input type="range" id="lei-anot-fo" min="0" max="100"></label><button type="button" class="sm" id="lei-anot-apply">Aplicar à última forma / texto</button></div><p>Use ☝ para rolar, selecionar palavras e ler normalmente.</p><button type="button" class="sm" id="lei-anot-fechar">Fechar e desenhar</button>';reader.append(opts);
   const quick=document.createElement('section');quick.className='lei-anotquick';quick.hidden=true;quick.setAttribute('aria-label','Editar desenho selecionado');
@@ -4464,13 +4471,13 @@ function leiAnotSetup(){
   reader.append(quick);
   const inkBox=document.createElement('div');inkBox.className='lei-inkbox';inkBox.hidden=true;inkBox.innerHTML='<button type="button" data-ink="convert" title="Converter escrita recente">Aa · Converter</button><button type="button" data-ink="dismiss" aria-label="Ocultar conversão">×</button><div class="lei-inkedit" hidden><label for="lei-ink-value">Caligrafia bonita</label><input id="lei-ink-value" type="text" maxlength="250" placeholder="Confirme ou escreva a palavra"><small id="lei-ink-help"></small><div id="lei-ink-pred"></div><button type="button" data-ink="confirm">Confirmar</button><button type="button" data-ink="cancel">Cancelar</button></div>';reader.append(inkBox);
   const msg=document.createElement('p');msg.className='lei-anotmsg';msg.setAttribute('aria-live','polite');t.insertAdjacentElement('beforebegin',msg);
-  const key=P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
+  const key=context?P+'q-desenho-'+context.id:P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
   let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:true,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,inkMode:'auto',collapsed:true},LS.get(prefKey,{}));
   config.collapsed=true;
   let tool='read',previousTool='read',layout='',layouts=LS.get(key,{})||{},shared=null,geometry=null,projected=new Map(),syncCounter=0,marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,quickOpen='',lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false,inkGroup=[],inkTime=0,inkTimer=0,inkVersion=0,inkPred=[],inkBusy=false,inkNativeUnavailable=false;
   const clone=x=>JSON.parse(JSON.stringify(x));
   const savePref=()=>{if(tool!=='erase')config.lastTool=tool;return LS.set(prefKey,config)};
-  const status=()=>{msg.textContent=(pressureActive?'Borracha por pressão · solte a caneta para voltar.':tool==='read'?'Leitura · role normalmente.':'Anotação · '+(marks[selected]?'Objeto selecionado: arraste para mover ou use as alças.':(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||'')))+ (marks.length?' · '+marks.length+(unsaved?' anotação(ões) ainda não salva(s).':' anotação(ões) compartilhada(s) entre os modos de tela.'):'');};
+  const status=()=>{msg.textContent=(pressureActive?'Borracha por pressão · solte a caneta para voltar.':tool==='read'?(context?'Leitura · role e marque alternativas normalmente.':'Leitura · role normalmente.'):'Anotação · '+(marks[selected]?'Objeto selecionado: arraste para mover ou use as alças.':(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||'')))+ (marks.length?' · '+marks.length+(unsaved?' anotação(ões) ainda não salva(s).':' anotação(ões) compartilhada(s) entre os modos de tela.'):'');};
   const persist=()=>{if(!geometry)return false;const old=new Map((shared?.records||[]).map(r=>[r.id,r]));shared={version:1,records:marks.map(s=>{const id=s._syncId||(s._syncId='ink-'+Date.now().toString(36)+'-'+(++syncCounter)+'-'+Math.random().toString(36).slice(2,7));const mark=clone(s);delete mark._syncId;const existing=old.get(id);if(existing&&projected.get(id)===JSON.stringify(mark))return existing;return {id,layout:{key:geometry.key,mode:geometry.mode,w:geometry.w,h:geometry.h,font:geometry.font},anchor:leiAnotSyncAnchor(mark,geometry),mark}})};projected=new Map(marks.map(s=>{const mark=clone(s);delete mark._syncId;return [s._syncId,JSON.stringify(mark)]}));layouts._sharedV1=shared;if(!LS.set(key,layouts)){unsaved=true;toast('Sem espaço para salvar os desenhos neste aparelho.');return false}unsaved=false;return true};
   const inkEdit=inkBox.querySelector('.lei-inkedit'),inkField=inkBox.querySelector('#lei-ink-value'),inkHelp=inkBox.querySelector('#lei-ink-help'),inkChoices=inkBox.querySelector('#lei-ink-pred');
   function resetInk(){clearTimeout(inkTimer);inkTimer=0;inkVersion++;inkGroup=[];inkPred=[];inkBusy=false;inkBox.hidden=true;inkEdit.hidden=true}
@@ -4648,14 +4655,18 @@ function leiAnotSetup(){
     $('lei-anot-apply').disabled=!marks.some(s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool);status()
   }
   function textGeometry(w,hh,mode,next){
-    const r=t.getBoundingClientRect(),words=[],walker=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);
+    const r=t.getBoundingClientRect(),words=[],walker=document.createTreeWalker(t,NodeFilter.SHOW_TEXT),wordParts=new Map();
     let node,idx=0;const range=document.createRange();
     while((node=walker.nextNode())){
       if(svg.contains(node)||!node.nodeValue?.trim())continue;
+      const span=context&&node.parentElement?.closest('.w[data-z][data-i]');
+      if(context&&node.parentElement?.closest('ins.acerto-trecho'))continue;
+      const base=span?span.dataset.z+':'+span.dataset.i:null;
       for(const m of node.nodeValue.matchAll(/\S+/gu)){
         range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);
         const box=range.getBoundingClientRect();const i=idx++;
-        if(box.width>0&&box.height>0)words.push({i,word:m[0],x:box.left-r.left,y:box.top-r.top,r:box.right-r.left,b:box.bottom-r.top});
+        const part=base?(wordParts.get(base)||0):0;if(base)wordParts.set(base,part+1);
+        if(box.width>0&&box.height>0)words.push({i,word:m[0],x:box.left-r.left,y:box.top-r.top,r:box.right-r.left,b:box.bottom-r.top,...(base?{key:base+':'+part}:{})});
       }
     }
     // Word offsets are stable between normal and full screen when the text format is unchanged.
@@ -4666,9 +4677,10 @@ function leiAnotSetup(){
     if(!t.isConnected)return;
     const r=t.getBoundingClientRect(),w=Math.round(r.width),hh=Math.round(r.height);
     if(w<1||hh<1)return;
-    const mode=leiPref(leiEstado(),'modo','esquema');
+    const mode=context?'questao':leiPref(leiEstado(),'modo','esquema');
     const legacyKey=mode+'-'+w+'x'+hh+'-'+getComputedStyle(t).fontSize;
-    const next=legacyKey+(document.body.classList.contains('lei-full')?'|full':'|normal');
+    const variant=context?'|'+context.variant+'|'+[...t.querySelectorAll('details,.alt')].map(el=>el.tagName==='DETAILS'?(el.open?'1':'0'):(el.classList.contains('oth')?'0':'1')).join(''):(document.body.classList.contains('lei-full')?'|full':'|normal');
+    const next=legacyKey+variant;
     svg.setAttribute('viewBox','0 0 '+w+' '+hh);
     if(layout!==next){resetInk();lastTap=null;readTap=null;deselect();pressureActive=false;layout=next;geometry=textGeometry(w,hh,mode,next);if(!shared){shared=layouts._sharedV1?.version===1&&Array.isArray(layouts._sharedV1.records)?clone(layouts._sharedV1):leiAnotSyncMigrate(layouts);layouts._sharedV1=shared;if(shared.records.length&&!LS.set(key,layouts))unsaved=true}let anchored=false;for(const r of shared.records)if(!r.anchor&&r.layout?.key===legacyKey){r.layout.key=next;r.anchor=leiAnotSyncAnchor(r.mark,geometry);anchored=true}if(anchored&&!LS.set(key,layouts))unsaved=true;
       // Repair previous wavy highlights in their original geometry when possible.
@@ -4686,7 +4698,7 @@ function leiAnotSetup(){
     const next={index:i,p,type:ev.pointerType,time:performance.now()};
     if(leiAnotDoubleTap(lastTap,next)){
       lastTap=null;
-      if(tool==='read'){tool='move';readRestore=true;ui()}
+      if(tool==='read'){context?.onActivate?.();tool='move';readRestore=true;ui()}
       window.getSelection()?.removeAllRanges();selectMark(i,true);return true;
     }
     lastTap=next;return false;
@@ -4753,7 +4765,7 @@ function leiAnotSetup(){
         if(aligned)draft={...aligned,rawPoints:draft.points};
         else{const straight=leiAnotStraight(draft.points,config.recognition);if(straight)draft={...draft,rawPoints:draft.points,points:straight}}
       }
-      if(draft){if(marks.length<400){marks.push(draft);if(wasPen)rememberInk(draft);else resetInk();deselect();}else toast('Limite de 400 desenhos nesta disposição do artigo.')}
+      if(draft){if(marks.length<400){marks.push(draft);if(wasPen)rememberInk(draft);else resetInk();deselect();}else toast(context?'Limite de 400 desenhos nesta questão.':'Limite de 400 desenhos nesta disposição do artigo.')}
     }
     draft=null;drag=null;if(tool==='erase'){tool=previousTool;savePref()}if(JSON.stringify(before)!==JSON.stringify(marks))changed(before);else{draw();ui();selectionUI()}
   }
@@ -4761,13 +4773,13 @@ function leiAnotSetup(){
     const b=ev.target.closest('button');if(!b)return;ev.stopPropagation();const action=b.dataset.laAction;
     if(action==='ink-convert'){if(!validInk())return toast('Escreva primeiro uma palavra com a caneta.');predictInk(true);return}
     if(action==='toggle'&&barSuppress){barSuppress=false;return}
-    if(b.dataset.laTool){if(b.dataset.laTool!=='pen')resetInk();lastTap=null;readRestore=false;deselect();draw();const next=b.dataset.laTool;if(next==='erase'&&tool!=='erase')previousTool=tool;if(next==='erase'&&tool==='erase')tool=previousTool;else tool=next;if(tool==='high'&&config.color==='#202124')config.color='#e5a221';opts.hidden=true;ui();savePref();return}
+    if(b.dataset.laTool){if(b.dataset.laTool!=='read')context?.onActivate?.();if(b.dataset.laTool!=='pen')resetInk();lastTap=null;readRestore=false;deselect();draw();const next=b.dataset.laTool;if(next==='erase'&&tool!=='erase')previousTool=tool;if(next==='erase'&&tool==='erase')tool=previousTool;else tool=next;if(tool==='high'&&config.color==='#202124')config.color='#e5a221';opts.hidden=true;ui();savePref();return}
     if(b.dataset.laColor){config.color=b.dataset.laColor;savePref();ui();return}
     if(action==='toggle'){config.collapsed=!config.collapsed;if(config.collapsed)opts.hidden=true;savePref();ui();return}
     if(action==='options'){lastTap=null;deselect();draw();opts.hidden=!opts.hidden;fitOptions();return}
     if(action==='undo'&&undo.length){resetInk();deselect();redo.push(clone(marks));marks=undo.pop();persist();draw();ui();return}
     if(action==='redo'&&redo.length){resetInk();deselect();undo.push(clone(marks));marks=redo.pop();persist();draw();ui();return}
-    if(action==='clear'&&marks.length&&window.confirm('Apagar apenas os desenhos desta disposição do artigo? As marcações de texto permanecem.')){const before=clone(marks);deselect();marks=[];changed(before)}
+    if(action==='clear'&&marks.length&&window.confirm(context?'Apagar apenas os desenhos desta questão? As marcações e respostas permanecem.':'Apagar apenas os desenhos desta disposição do artigo? As marcações de texto permanecem.')){const before=clone(marks);deselect();marks=[];changed(before)}
   });
   const barGrip=bar.querySelector('.lei-bargrip');
   barGrip.addEventListener('pointerdown',ev=>{
@@ -4803,8 +4815,16 @@ function leiAnotSetup(){
   svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   svg.addEventListener('contextmenu',ev=>{if(tool!=='read')ev.preventDefault()});
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel();fitBar();fitOptions()};window.addEventListener('resize',resized);
-  leiAnot={refresh(){measure();ui();fitPanel();fitBar();fitOptions()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);t.removeEventListener('pointerdown',readDown);t.removeEventListener('pointerup',readUp);t.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  leiAnot={refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);t.removeEventListener('pointerdown',readDown);t.removeEventListener('pointerup',readUp);t.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
+}
+
+// Reutiliza integralmente o motor de anotação da Lei Seca em todas as questões.
+function questaoAnotSetup(id,variant,host){
+  const area=host?.querySelector('.q-anot-area');if(!area)return;
+  leiAnotSetup({id,variant,host,area,onActivate(){
+    inkOn=false;const sw=$('sw'),b=$('inkb');sw?.classList.remove('inkon');if(b)b.textContent='✏️ Escrever no enunciado';
+  }});
 }
 
 function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
@@ -5683,6 +5703,7 @@ async function iaExplain(qi){const s=await use('sample'),box=$('iaexp');if(!s||!
 
 /* ---------- tela da questão ---------- */
 function quiz(){
+  leiAnotStop();
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],done=SET.qs.filter(i=>S.sent[i]!==undefined).length,fav=LS.get(P+'fav',[]).some(x=>x.q===qi);
   $('app').innerHTML=`<header class="qh"><div class="qhr"><button class="ib" data-go="home" aria-label="Voltar ao início">${ic('back')}</button><div class="qht"><b>${esc(S.tab==='q'?q.m:SET.title)}</b><small>${esc(S.tab==='q'?fonte(q):SET.title)}</small></div>
   <button class="ib ${fav?'on':''}" data-act="fav" aria-label="Favoritar">${ic('bm')}</button><div class="mw"><button class="ib" data-act="aa" aria-label="Tamanho da letra">Aa</button><div class="mn" id="aa" hidden><div class="mrow"><button data-act="fs-">A−</button><button data-act="fs+">A+</button></div></div></div>
@@ -5694,6 +5715,7 @@ function quiz(){
   if(S.tab==='m')mapa(m);else if(S.tab==='e')m.innerHTML=errBody();else if(S.tab==='r')resultado(m);else questao(m)}
 
 function questao(m){
+  leiAnotStop();
   {const q0=QB[SET.qs[S.cur]];if(q0&&(q0.orig||q0.fmt)&&!OG.has('x'+q0.id)){OG.add(q0.id);OG.add('x'+q0.id)}}
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],sent=S.sent[qi],g=gab(q),shown=sent!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
   const apoio=q.txt?txOf(q.txt):null;
@@ -5704,11 +5726,11 @@ function questao(m){
   const pv=PROVAS[q.prova]||{};const badge=g==='prov'?'<span class="chip w">Gabarito preliminar</span>':g==='pend'?`<span class="chip b">${pv.gabarito==='a_confirmar'?'Gabarito a confirmar':'Correção pendente'}</span>`:g==='pos'?'<span class="chip">Gabarito pós-recursos</span>':g==='prop'?'<span class="chip">Comentário didático</span>':'<span class="chip">Gabarito definitivo</span>';
   const nota=k=>NOTAS_ALTERNATIVAS[q.id]?.[k]||x[k];
   const order=shown?[q.a].concat([0,1,2,3,4].filter(k=>k!==q.a)):[];
-  m.innerHTML=`<div class="qcard"><details class="meta" ${OG.has(qi)?'open':''}><summary class="qi" aria-label="Detalhes da questão: fonte e tempo">ⓘ <span>fonte e tempo</span></summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
+  m.innerHTML=`<div class="qcard q-anot-host"><details class="meta" ${OG.has(qi)?'open':''}><summary class="qi" aria-label="Detalhes da questão: fonte e tempo">ⓘ <span>fonte e tempo</span></summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
   <div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 ${OG.has(qi)?'Esconder':'Ver'} no caderno original</button>${q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':''}</div>
   <div id="ogw" ${OG.has(qi)?'':'hidden'}>${OG.has(qi)?origHTML(q.seg,q.pg):''}</div>
   <div class="tt"><span>${esc(fonteLonga(q))}</span><span style="margin-left:auto">Simulado: <b id="tm">${fmt(SET.dur-S.used)}</b></span><button data-act="pause">${S.paused&&!S.fin?'▶ Continuar':'⏸ Pausar'}</button></div></details>
-  ${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
+  <div class="q-anot-area">${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
   ${(q.img||[]).map((src,i)=>/^data:image\//.test(src)?`<img class="qimg" src="${esc(src)}" alt="Imagem ${i+1} da questão">`:'').join('')}
   ${fccSelo(q)}${prioridadeQuestaoHTML(q)}
   ${referenciaQuestaoHTML(q)}
@@ -5725,7 +5747,7 @@ function questao(m){
     const status=shown?(k===q.a?'<div class="exp"><b>Gabarito oficial.</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown?(k===q.a?ic('ck'):k===sent?ic('x'):ic('x')):isSel?ic('ck'):ic('x');
     return`<div class="alt${c}" data-k="${k}"><span class="lt">${L[k]}</span><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="${cut[k]?'Desfazer risco da':'Riscar a'} alternativa ${L[k]}">${right}</button></div>`}).join('')}</div>
-  ${shown&&!q.anulada?`<button class="othb" data-act="outras">${OUTRAS.has(qi)?'▴ Esconder as outras alternativas':`▾ Ver as outras alternativas (${[0,1,2,3,4].filter(k=>k!==q.a&&k!==sent).length})`}</button>`:''}
+  </div>${shown&&!q.anulada?`<button class="othb" data-act="outras">${OUTRAS.has(qi)?'▴ Esconder as outras alternativas':`▾ Ver as outras alternativas (${[0,1,2,3,4].filter(k=>k!==q.a&&k!==sent).length})`}</button>`:''}
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
   ${sent!==undefined&&!shown&&g!=='pend'?'<div class="gabh pend">Resposta confirmada. Modo simulado: o gabarito aparece ao finalizar.</div>':''}
   ${shown?(q.anulada?'<div class="gabh an">Questão anulada no gabarito definitivo: ponto atribuído a todos. Não entra no caderno de erros.</div>':ok?'<div class="gabh ok">✅ Você acertou!</div>':`<div class="gabh bad">Gabarito: ${L[q.a]} · Você marcou: ${L[sent]}</div>`):''}
@@ -5747,7 +5769,7 @@ function questao(m){
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
-  setupInk(qi);setupItems(qi);if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
+  setupInk(qi);setupItems(qi);questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="avatar.webp" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
   if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;
@@ -5947,7 +5969,7 @@ function act(a,el,ev){
   if(a==='mode'){S.mode=S.mode==='final'?'hora':'final';save();quiz();toast(S.mode==='final'?'Modo simulado: gabarito ao finalizar':'Modo aprendizagem: gabarito na hora');return}
   if(a==='audio'){LS.set(P+'audio',!LS.get(P+'audio',false));toast(LS.get(P+'audio',false)?'Vou ler a correção quando você errar':'Áudio desligado');quiz();return}
   if(a==='fav'){const l=LS.get(P+'fav',[]),ix=l.findIndex(x=>x.q===qi);if(ix>=0){l.splice(ix,1);toast('Tirada das favoritas')}else{l.push({r:route,q:qi});toast('⭐ Favoritada')}LS.set(P+'fav',l);quiz();return}
-  if(a==='tool'){TOOL=TOOL===el.dataset.t?null:el.dataset.t;if((TOOL==='v'||TOOL==='f')&&FOC){const it=document.querySelector(`.it[data-k="${FOC}"]`);if(it){setVX(qi,it,TOOL==='v'?'v':'x',true);TOOL=null;return}}
+  if(a==='tool'){leiAnot?.read();TOOL=TOOL===el.dataset.t?null:el.dataset.t;if((TOOL==='v'||TOOL==='f')&&FOC){const it=document.querySelector(`.it[data-k="${FOC}"]`);if(it){setVX(qi,it,TOOL==='v'?'v':'x',true);TOOL=null;return}}
     document.querySelector('.tbi').innerHTML=toolbar(QB[qi]);if(TOOL)toast({elim:'Toque nas alternativas para eliminar',mark:'Toque nas palavras para marcar',v:'Toque no item verdadeiro',f:'Toque no item falso'}[TOOL]);return}
   if(a==='vb'){const it=el.closest('.it'),v=(S.vx[qi]||{})[it.dataset.k];snap(qi);const vx=S.vx[qi]=S.vx[qi]||{};if(!v)vx[it.dataset.k]='v';else if(v==='v')vx[it.dataset.k]='x';else delete vx[it.dataset.k];save();questao(m);return}
   if(a==='notes'){openNotes(qi,'txt');return}
@@ -5976,7 +5998,7 @@ function act(a,el,ev){
     const h=document.querySelector('#qm .gabh');if(h)h.scrollIntoView({block:'center',behavior:'smooth'});return}
   if(a==='clr'){snap(qi);delete S.mk[qi];delete S.sk[qi];delete S.cut[qi];delete S.vx[qi];save();questao(m);return}
   if(a==='copyq'){const q=QB[qi],s=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi];copy(`[${q.m}] ${q.e}\nCerta: ${q.a==null?'(gabarito pendente)':L[q.a]+') '+q.o[q.a]}`+(s===undefined?'\nMarquei: (em branco)':s===q.a?`\nMarquei: ${L[s]}) (acertei)`:`\nMarquei: ${L[s]}) ${q.o[s]}`));return}
-  if(a==='ink'){inkOn=!inkOn;$('sw').classList.toggle('inkon',inkOn);el.textContent=inkOn?'✋ Parar de escrever':'✏️ Escrever no enunciado';return}
+  if(a==='ink'){leiAnot?.read();inkOn=!inkOn;$('sw').classList.toggle('inkon',inkOn);el.textContent=inkOn?'✋ Parar de escrever':'✏️ Escrever no enunciado';return}
   if(a==='inkclr'){INK&&INK.clear();return}
   if(a==='fin'){const b=SET.qs.filter(i=>S.sent[i]===undefined).length;S.tab='r';save();quiz();if(b)toast(b+' questão(ões) em branco');return}
   if(a==='fin2'){finalize();return}
