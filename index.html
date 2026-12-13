@@ -3210,6 +3210,7 @@ const PAGES={home,questoes:questoesPage,simulados:simPage,redacao:redPage,reviso
 function render(){
   leiSairLeitor();save();stopVoice();
   let r=location.hash.slice(1)||'home';
+  if(retornoQuestaoLei&&!r.startsWith('lei-seca'))retornoQuestaoLei=null;
   if(first){first=false;if(r!=='meu-cronograma'&&!r.startsWith('meu-cronograma/')&&r!=='dpe-am-gerais'&&r!=='lei-seca'&&!r.startsWith('lei-seca/')){r='home';try{history.replaceState(null,'','#home')}catch(e){}}}
   route=r;SET=getSet(r);hideHL();closeDlg();TOOL=null;FOC=null;
   if(SET&&SET.qs.length){S=Object.assign(blank(),estadoConjunto(r));if(SET.dyn)S.qs=SET.qs;if(SET.kind==='dpe-sab'){S.mode='final';S.paused=S.fin}if(S.cur>=SET.qs.length)S.cur=0;
@@ -3555,6 +3556,35 @@ const LEITURAS_COMPLEMENTARES_QUESTOES = {
   'fcc-mpe-pi-2025-10-t002-q58':'Constituição Federal, art. 37, caput',
   'fcc-mpe-se-2026-11-t001-q48':'Constituição Federal, art. 37, caput'
 };
+let retornoQuestaoLei=null;
+function referenciasLeiQuestao(q,acervo){
+  if(!q||!acervo||['pendente_revisao','nao_se_aplica'].includes(q.status_legislativo))return [];
+  const chaves=new Set(Object.entries(acervo.questoes||{}).filter(([,ids])=>ids.includes(q.id)).map(([k])=>k));
+  const fonte=REFERENCIAS_QUESTOES[q.id]||REFERENCIAS_TREINO[q.id]||q.fundamentacao_legal||'';
+  const regras=[['cf',/(?:^|;\s*| e )(?:(?:CF|Constituição Federal)(?: de 1988)?),?\s*arts?\.\s*(\d+(?:-[A-Z])?)/gi],['lc80',/(?:^|;\s*| e )(?:LC(?: Federal)?|Lei Complementar(?: Federal)?)\s+80\/1994,?\s*arts?\.\s*(\d+(?:-[A-Z])?)/gi],['l14133',/(?:^|;\s*| e )Lei\s+14\.133\/2021,?\s*arts?\.\s*(\d+(?:-[A-Z])?)/gi]];
+  for(const [n,re] of regras)for(const m of fonte.matchAll(re))chaves.add(n+'/art-'+m[1].toLowerCase());
+  return [...chaves].flatMap(k=>{const [id,aid]=k.split('/'),n=acervo.normas.find(n=>n.id===id),a=n?.prova.find(a=>a.id===aid&&a.texto?.length&&leiMarcavel(a));return a?[{n,a}]:[]});
+}
+async function abrirLeiDaQuestao(){
+  if(!SET||!S)return;
+  const id=SET.qs[S.cur],q=QB[id],r=route;
+  if(S.sent[id]===undefined||!canCorrect(q)||(S.mode==='final'&&!S.fin))return;
+  if(!leiAcervo){try{leiCarregando??=leiBuscarAcervo().then(a=>{leiAcervo=a}).finally(()=>{leiCarregando=null});await leiCarregando}catch(e){return toast('Não foi possível carregar a Lei Seca. Tente novamente.')}}
+  if(route!==r||SET?.qs[S.cur]!==id)return;
+  const refs=referenciasLeiQuestao(q,leiAcervo);
+  if(!refs.length)return toast('Artigo ainda não vinculado ao leitor. Consulte a fundamentação disponível.');
+  retornoQuestaoLei={r,id,modo:modoEstudo()};save();
+  if(refs.length===1){const {n,a}=refs[0];go(leiRota(n,a,'prova',true));return}
+  dlg('<h3>Dispositivos vinculados</h3>'+refs.map(({n,a})=>'<button class="lnk" data-go="'+leiRota(n,a,'prova',true)+'">'+esc(n.nome+' · '+a.rotulo)+'</button>').join('')+'<button class="btn ghost" data-act="close">Cancelar</button>');
+}
+function voltarQuestaoLei(){
+  const ctx=retornoQuestaoLei;if(!ctx)return;
+  retornoQuestaoLei=null;
+  if(modoEstudo()!==ctx.modo)trocarModo(ctx.modo);
+  const set=getSet(ctx.r);
+  if(!set?.qs.includes(ctx.id))return go('q-'+slug(ctx.id));
+  const st=Object.assign(blank(),estadoConjunto(ctx.r));st.cur=set.qs.indexOf(ctx.id);st.tab='q';LS.set(SK(ctx.r),st);go(ctx.r);
+}
 function referenciaQuestaoHTML(q) {
   let referencia=REFERENCIAS_QUESTOES[q.id]||REFERENCIAS_TREINO[q.id];
   const texto=q.fundamentacao_legal||'';
@@ -4285,7 +4315,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   const novidade=a&&leiAcervo.radar.find(r=>r.norma===n.id&&r.artigo===a.id&&(v==='atual'||r.data<=leiAcervo.corte));
   const ids=a?[...(leiIncidenciaFCC().get(n.id+'/'+a.id)||[])].filter(id=>noEscopo(QB[id])):[];
   const ultLeitura=Object.entries(e.leituras).filter(([k,d])=>k.startsWith(c+'/'+n.id+'/')&&d.v).sort(([,a],[,b])=>b.t-a.t)[0];
-  pageWrap('home','Lei Seca — Ler e Reler',leiNav()+`
+  pageWrap('home','Lei Seca — Ler e Reler',leiNav()+(retornoQuestaoLei?'<button class="btn ghost" data-act="q-lei-voltar">‹ Voltar à questão</button>':'')+`
     <div class="card lei-leitor ${tema==='escuro'?'lei-escuro':''}" style="--lei-fonte:${tamanho}px;--lei-brilho:${leiPref(e,'brilho',100)/100}">
       <div class="lei-top"><h3>${esc(n.nome)}</h3>${a?`<span class="lei-pos"><span><b>${i+1}</b> de ${artigos.length}</span><small>${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</small></span>`:''}${a?`<span class="lei-prog" aria-hidden="true"><i style="width:${Math.round((i+1)*100/artigos.length)}%"></i></span>`:''}<span class="lei-tbtn">${a?`<button class="btn gold sm" data-act="lei-cheia" aria-label="Tela cheia">⛶<span class="tx"> Tela cheia</span></button>`:''}<button class="sm" data-act="lei-opc" aria-expanded="false" aria-label="Opções">⚙<span class="tx"> Opções</span></button></span></div>
       <nav class="lei-chips" aria-label="Leis disponíveis">${leiAcervo.normas.filter(x=>x.prova.length||(x.atual||[]).length).map(x=>`<button class="${x.id===n.id?'on':''}" data-go="${leiRota(x,x.id===n.id?a:(leiAtiva(e)?.id===x.id?leiProximoArt(e,x):null),x.prova.length?'prova':'atual')}" ${x.id===n.id?'aria-current="true"':''}>${esc(x.nome)}</button>`).join('')}</nav><p class="lei-x">${v==='prova'?'Versão de prova · '+br(leiAcervo.corte):'Consulta atual · '+br(n.conferida)} · ${podeMarcar?'Lei ativa no ciclo '+c:'Consulta livre'}</p>
@@ -5197,6 +5227,7 @@ function questao(m){
   ${shown?`<div id="iaexp">${iaBox(qi)}</div>`:''}
   ${shown&&q.r?`<details class="rc"><summary>Resolução completa</summary><div style="white-space:pre-wrap">${esc(q.r)}</div></details>`:''}
   ${shown?legHTML(q):''}
+  ${shown&&!q.anulada&&!['nao_se_aplica','pendente_revisao'].includes(q.status_legislativo)&&(q.fundamentacao_legal||REFERENCIAS_QUESTOES[q.id]||REFERENCIAS_TREINO[q.id])?'<div class="row" style="margin:8px 0"><button class="sm" data-act="q-lei">Consultar artigo na Lei Seca</button></div>':''}
   ${shown&&!ok?`<div class="why"><b>Por que errei?</b><div class="row" style="margin-top:8px">${MOTIVOS.map(w=>`<button class="${S.why[qi]===w?'on':''}" data-act="why" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`:''}
   ${shown&&!ok&&S.why[qi]?'<p class="mut">Próximo passo: '+esc(MOTIVO_TREINO[S.why[qi]]||'Refaça o assunto.')+'</p>':''}
   ${confiancaHTML(qi,shown,q)}
@@ -5343,6 +5374,8 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='q-lei')return abrirLeiDaQuestao();
+  if(a==='q-lei-voltar')return voltarQuestaoLei();
   if(a==='conf-q'&&SET&&S){const id=SET.qs[S.cur],c=el.dataset.conf;if(!S.fin&&!Object.hasOwn(S.sent,id)&&Object.hasOwn(CONFIANCA_Q,c)){S.conf=S.conf||{};S.conf[id]=S.conf[id]===c?undefined:c;save();questao($('qm'))}return}
    if(a==='outras'&&SET&&S){const qi=SET.qs[S.cur];OUTRAS.has(qi)?OUTRAS.delete(qi):OUTRAS.add(qi);questao($('qm'));return}
   if(a==='why'&&SET&&S){const qi=SET.qs[S.cur],w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi&&l[i].r===route&&l[i].k===S.sent[qi]){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao($('qm'));toast(S.why[qi]?'Motivo salvo no caderno de erros':'Motivo removido');return}
