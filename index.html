@@ -5769,7 +5769,7 @@ function questao(m){
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
-  setupInk(qi);setupItems(qi);questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
+  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="avatar.webp" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
   if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;
