@@ -3888,15 +3888,15 @@ function leiDiagBotoes(n){
   const reg=leiDiagEstado()[n.id],v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
   return `<div class="lei-diag-acoes" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-basis:100%;padding-left:40px">
     ${s.nota!==null?`<small class="mut">${s.nota}% domínio estimado · ${s.avaliados.length}/${s.linhas.length} artigos avaliados</small><button class="sm" data-go="lei-seca/foco/${n.id}">Ler pontos a fortalecer (${s.fracos.length})</button>`:''}
-    <button class="sm" data-go="lei-seca/diagnostico/${n.id}">${reg?.sessao?'Continuar diagnóstico':s.nota!==null?'Reavaliar conhecimento':'Fazer diagnóstico'}</button>
+    <button class="sm" data-go="lei-seca/diagnostico/${n.id}">${reg?.sessao?'Continuar diagnóstico':s.nota!==null||reg?.ultimaSessao?'Ver resultado e reavaliar':'Fazer diagnóstico'}</button>
     <button class="sm" data-go="${leiRota(n,null,'prova',true)}">${s.nota===null?'Ler':'Consultar texto disponível'}</button></div>`;
 }
-function leiDiagFila(v,reg,s,{artigo,motivo}={}){
-  const h=reg?.historico||{},ids=[],enunciados=new Set();
+function leiDiagFila(v,reg,s,{artigo,motivo,excluir=new Set()}={}){
+  const h=reg?.historico||{},ids=[],enunciados=new Set([...excluir].filter(id=>v.has(id)).map(id=>leiDiagDuplicata(v.get(id).q)));
   const linhas=s.linhas.filter(x=>!artigo||x.a.id===artigo).sort((x,y)=>
     Number(y.vencida)-Number(x.vencida)||Number(y.fraco)-Number(x.fraco)||
     Number(x.nota!==null)-Number(y.nota!==null)||y.peso-x.peso);
-  const grupos=linhas.map(x=>x.itens.filter(it=>h[it.q.id]?.sig!==it.sig&&(!motivo||it.distrator===motivo))
+  const grupos=linhas.map(x=>x.itens.filter(it=>!excluir.has(it.q.id)&&h[it.q.id]?.sig!==it.sig&&(!motivo||it.distrator===motivo))
     .sort((a,b)=>Number(gab(b.q)!=='prov')-Number(gab(a.q)!=='prov')).map(it=>it.q.id));
   while(ids.length<30&&grupos.some(g=>g.length)){
     for(const g of grupos){
@@ -3918,17 +3918,17 @@ function leiDiagInicio(n,opcoes){
   if(reg.sessao)return go('lei-seca/diagnostico/'+n.id);
   const fila=leiDiagFila(v,reg,s,opcoes);
   if(!fila.length)return toast('Não há questões novas e validadas para esta seleção.');
-  reg.sessao={fila,respostas:{},inicio:Date.now(),candidatos:[...v].filter(([id,it])=>reg.historico?.[id]?.sig!==it.sig&&(!opcoes?.motivo||it.distrator===opcoes.motivo)).map(([id])=>id),assinaturas:Object.fromEntries(fila.map(id=>[id,v.get(id).sig]))};
+  reg.sessao={fila,respostas:{},inicio:Date.now(),filtro:opcoes||{},candidatos:[...v].filter(([id,it])=>reg.historico?.[id]?.sig!==it.sig&&(!opcoes?.artigo||it.a.id===opcoes.artigo)&&(!opcoes?.motivo||it.distrator===opcoes.motivo)).map(([id])=>id),assinaturas:Object.fromEntries(fila.map(id=>[id,v.get(id).sig]))};
   d[n.id]=reg;
   if(leiDiagGravar(d)){
-    if(route==='lei-seca/diagnostico/'+n.id)leiDiagPagina(n);
+    if(location.hash==='#lei-seca/diagnostico/'+n.id)leiDiagPagina(n);
     else go('lei-seca/diagnostico/'+n.id);
   }
 }
 function leiDiagAdaptar(sess,v,id,resultado){
   const atual=v.get(id);
   const indice=sess.fila.indexOf(id);
-  const pendentes=sess.fila.slice(indice+1).filter(k=>!Object.hasOwn(sess.respostas,k));
+  const pendentes=sess.fila.slice(indice+1).filter(k=>!Object.hasOwn(sess.respostas,k)&&sess.assinaturas[k]===v.get(k)?.sig);
   const inseguro=resultado.k!==atual.q.a||resultado.c!=='alta';
   const nivel={facil:1,media:2,dificil:3};
   const d=nivel[atual.dificuldade];
@@ -3948,20 +3948,81 @@ function leiDiagAdaptar(sess,v,id,resultado){
     if(extra){sess.fila.splice(indice+1,0,extra);sess.assinaturas[extra]=v.get(extra).sig}
   }
 }
-function leiDiagPagina(n){
+function leiDiagPrepararSessao(reg,v,s){
+  const original=reg.sessao;
+  const sess={...original,fila:[...original.fila],assinaturas:{...original.assinaturas}};
+  let pendentes=0;
+  for(const id of sess.fila){
+    if(Object.hasOwn(sess.respostas,id))continue;
+    const item=v.get(id);
+    if(item&&(!original.assinaturas||sess.assinaturas[id]===item.sig)){
+      sess.assinaturas[id]=item.sig;
+      pendentes++;
+    }
+  }
+  const faltam=sess.fila.length-Object.keys(sess.respostas).length-pendentes;
+  if(faltam>0){
+    const usadas=new Set(sess.fila);
+    const candidatos=leiDiagFila(v,reg,s,{...sess.filtro,excluir:usadas}).slice(0,faltam);
+    let pos=0;
+    sess.fila=sess.fila.map(id=>{
+      if(Object.hasOwn(sess.respostas,id)||(v.has(id)&&sess.assinaturas[id]===v.get(id).sig))return id;
+      const novo=candidatos[pos++];
+      if(!novo)return id;
+      sess.assinaturas[novo]=v.get(novo).sig;
+      return novo;
+    });
+  }
+  const pend=sess.fila.find(id=>v.has(id)&&sess.assinaturas[id]===v.get(id).sig&&!Object.hasOwn(sess.respostas,id));
+  return {sess,pend};
+}
+function leiDiagResultado(r){
+  const avaliadas=r.acertos+r.erros;
+  const percentual=avaliadas?Math.round(100*r.acertos/avaliadas):null;
+  return `<section class="card" id="ld-resultado" tabindex="-1"><h3>Diagnóstico concluído</h3>
+    ${percentual===null?'<p>Nenhuma resposta pôde ser avaliada nesta sessão.</p>':`<h2>${percentual}% de acertos nesta sessão</h2><p>${r.acertos} de ${avaliadas} questões avaliadas.</p>`}
+    ${r.excluidas?`<p>${r.excluidas} questão(ões) ficaram fora da nota por atualização do banco ou falta de substitutas.</p>`:''}
+    </section>`;
+}
+function leiDiagPagina(n,finalizado=false){
   leiAnotStop();
-  const d=leiDiagEstado(),reg=d[n.id]||{historico:{}},v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
   const voltar=`<button class="sm" data-go="lei-seca">‹ Lei Seca</button>`;
-  const sess=reg.sessao;
-  const pend=sess?.fila.find(id=>v.has(id)&&(!sess.assinaturas||sess.assinaturas[id]===v.get(id).sig)&&!Object.hasOwn(sess.respostas,id));
+  if(LOADERR||!BANK.questoes.length){
+    pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card">
+      <p>O banco de questões não carregou. A sessão salva fica disponível para continuar.</p>
+      <button class="btn gold" id="ld-recarregar">Recarregar banco de questões</button></section>`);
+    $('ld-recarregar').onclick=()=>location.reload();
+    return;
+  }
+  const d=leiDiagEstado(),reg=d[n.id]||{historico:{}},v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
+  const {sess,pend}=reg.sessao?leiDiagPrepararSessao(reg,v,s):{};
+  const feito=sess?Object.keys(sess.respostas).length:0;
   if(sess&&!pend){
-    const h=reg.historico||{};for(const [id,x] of Object.entries(sess.respostas))if(v.get(id)?.sig===x.sig)h[id]=x;
-    reg.historico=h;reg.ultima=Date.now();delete reg.sessao;d[n.id]=reg;
-    if(leiDiagGravar(d)){go('lei-seca/foco/'+n.id);return}
+    const h=reg.historico||{};
+    let acertos=0,erros=0;
+    for(const [id,x] of Object.entries(sess.respostas)){
+      const item=v.get(id);
+      if(!h[id]||item?.sig===x.sig)h[id]=x;
+      if(item?.sig!==x.sig)continue;
+      if(x.k===item.q.a)acertos++;
+      else erros++;
+    }
+    reg.historico=h;
+    reg.ultima=Date.now();
+    reg.ultimaSessao={acertos,erros,excluidas:sess.fila.length-acertos-erros};
+    delete reg.sessao;
+    d[n.id]=reg;
+    if(leiDiagGravar(d))return leiDiagPagina(n,true);
+    pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+leiDiagResultado(reg.ultimaSessao)+`<section class="card">
+      <p>O resultado foi calculado. Tente salvá-lo novamente neste aparelho.</p>
+      <button class="btn gold" id="ld-salvar">Salvar resultado</button></section>`);
+    $('ld-salvar').onclick=()=>leiDiagPagina(n);
+    return;
   }
   if(!sess||!pend){
     const novos=leiDiagFila(v,reg,s).length;
-    pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card"><h3>${esc(n.nome)}</h3>
+    const resultado=reg.ultimaSessao?leiDiagResultado(reg.ultimaSessao):'';
+    pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+resultado+`<section class="card"><h3>${esc(n.nome)}</h3>
       ${s.nota===null?'<p>Ainda não avaliado.</p>':leiDiagIndicadores(s)}
       <p>${v.size} questões elegíveis de ${s.provas} provas FCC · ${s.linhas.filter(x=>x.itens.length).length}/${s.linhas.length} artigos com questão disponível · até ${novos} questões novas na sessão.</p>
       ${s.invalidadas?`<p>${s.invalidadas} respostas pedem reavaliação por revisão do texto, do vínculo ou do gabarito.</p>`:''}
@@ -3970,26 +4031,32 @@ function leiDiagPagina(n){
       ${s.nota!==null?`<button class="btn ghost" data-go="lei-seca/foco/${n.id}">Ler pontos a fortalecer</button>`:''}
       ${!novos?'<p class="mut">Sem novas questões reais e validadas para uma medição independente.</p>':''}
       </section>`+leiDiagAmostra(v)+leiDiagPraticaExterna(n)+leiDiagMetodo());
-    $('ld-iniciar').onclick=()=>leiDiagInicio(n);return;
+    $('ld-iniciar').onclick=()=>leiDiagInicio(n);
+    if(finalizado)$('ld-resultado')?.focus();
+    return;
   }
   const {q,sig}=v.get(pend),apoio=q.txt?txOf(q.txt):null;
-  const feito=sess.fila.filter(id=>Object.hasOwn(sess.respostas,id)).length;
-  pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card q-anot-host"><h3>${esc(n.nome)} · ${feito+1}/${sess.fila.length}</h3><p class="mut">${esc(fonte(q))}${gab(q)==='prov'?' · gabarito preliminar':''} · Sem consulta</p>
+  const restantes=sess.fila.filter(id=>v.has(id)&&sess.assinaturas[id]===v.get(id).sig&&!Object.hasOwn(sess.respostas,id)).length;
+  pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card q-anot-host"><h3>${esc(n.nome)} · ${feito+1}/${feito+restantes}</h3><p class="mut">${esc(fonte(q))}${gab(q)==='prov'?' · gabarito preliminar':''} · Sem consulta</p>
   <div class="q-anot-area">${apoio?`<details open><summary>Texto de apoio</summary><div style="white-space:pre-wrap;font-family:Literata,serif">${apoio.cab?esc(apoio.cab)+'<br>':''}${words(apoio.t||'','tx')}</div>${apoio.seg?.length?origHTML(apoio.seg,q.pg):''}</details>`:''}
   ${q.seg&&q.pg?`<details><summary>Ver caderno original da FCC</summary>${origHTML(q.seg,q.pg)}</details>`:''}
   <div class="stem" style="white-space:pre-wrap">${q.it?stemHTML(q).replace(/<button class="vb"[^>]*><\/button>/g,''):words(q.e,'s')}</div>
   ${(q.img||[]).filter(src=>typeof src==='string'&&/^data:image\//.test(src)).map(src=>`<img class="qimg" src="${esc(src)}" alt="Imagem da questão">`).join('')}
   <div style="display:grid;gap:9px;margin:15px 0">${q.o.map((t,k)=>`<label class="card" style="margin:0;padding:10px;display:flex;gap:10px;align-items:flex-start;font-family:Literata,serif"><input type="radio" name="ld-alt" value="${k}"><span>${'ABCDE'[k]}) ${words(t,'a'+k)}</span></label>`).join('')}</div></div>
   <p><b>Qual a sua segurança na resposta?</b></p><div style="display:flex;gap:12px;flex-wrap:wrap">${[['alta','Tenho certeza'],['media','Estou em dúvida'],['baixa','Estou chutando']].map(([k,t])=>`<label><input type="radio" name="ld-conf" value="${k}"> ${t}</label>`).join('')}</div>
-  <button class="btn gold" id="ld-confirmar" style="margin-top:14px">Confirmar e avançar</button><p class="mut">O resultado aparece ao concluir. Você pode sair e continuar depois.</p></section>`);
+  <button class="btn gold" id="ld-confirmar" style="margin-top:14px">${restantes===1?'Finalizar diagnóstico':'Confirmar e avançar'}</button><p class="mut">O resultado aparece ao concluir. Você pode sair e continuar depois.</p></section>`);
   questaoAnotSetup(q.id,'diagnostico',document.querySelector('.q-anot-host'));
   $('ld-confirmar').onclick=()=>{
     const k=document.querySelector('input[name="ld-alt"]:checked'),c=document.querySelector('input[name="ld-conf"]:checked');
     if(!k||!c)return toast('Escolha uma alternativa e o grau de certeza.');
-    const cur=leiDiagEstado(),rr=cur[n.id];if(!rr?.sessao||Object.hasOwn(rr.sessao.respostas,pend))return leiDiagPagina(n);
+    const cur=leiDiagEstado(),rr=cur[n.id];
+    if(!rr?.sessao)return leiDiagPagina(n);
+    const atual=leiDiagPrepararSessao(rr,v,leiDiagResumo(n,v,rr));
+    if(atual.pend!==pend)return leiDiagPagina(n);
+    rr.sessao=atual.sess;
     rr.sessao.respostas[pend]={k:+k.value,c:c.value,t:Date.now(),sig};
     leiDiagAdaptar(rr.sessao,v,pend,rr.sessao.respostas[pend]);
-    if(leiDiagGravar(cur)){leiDiagPagina(n);window.scrollTo(0,0)}
+    if(leiDiagGravar(cur)){window.scrollTo(0,0);leiDiagPagina(n)}
   };
 }
 function leiDiagTrechos(a,h){
