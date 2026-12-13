@@ -13697,12 +13697,38 @@
         "cobranca": "Identificar quais regras estaduais tratam da organização e da autonomia da Defensoria e distinguir competências estaduais das federais."
       },
       "fonte": "https://sapl.al.am.leg.br/norma/10048",
-      "nota": "Edição oficial em PDF compilada até a EC estadual 137/2024. Alterações posteriores precisam ser consolidadas até o corte.",
-      "prova": [],
+      "nota": "Recorte inicial: Seção IV, Da Defensoria Pública, arts. 102 e 103 (EC estadual 77/2013). Conferido na compilação oficial da ALEAM e nas ECs estaduais 138 a 144, que não alteram esses dispositivos. Os demais artigos ainda não estão consolidados para o corte do edital.",
+      "prova": [
+        {
+          "id": "art-102",
+          "rotulo": "Art. 102",
+          "texto": [
+            "Art. 102. A Defensoria Pública é instituição permanente, essencial à função jurisdicional do Estado, incumbindo-lhe, como expressão e instrumento do regime democrático, fundamentalmente, a orientação jurídica, a promoção dos direitos humanos e a defesa, em todos os graus, judicial e extrajudicial, dos direitos individuais e coletivos, de forma integral e gratuita, aos necessitados, assim considerados na forma do inciso LXXIV, do art. 5º, da Constituição Federal.",
+            "§ 1º À Defensoria Pública do Estado, nos termos dos arts. 134 e 168, da Constituição Federal, é assegurada autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária dentro dos limites estabelecidos na lei de diretrizes orçamentárias e subordinação ao disposto no art. 99, § 2º, da Constituição Federal.",
+            "§ 2º A Defensoria Pública do Estado organizar-se-á mediante lei complementar, de iniciativa do Defensor Público-Geral do Estado, com a observância dos princípios institucionais, garantias, prerrogativas e vedações previstos em lei complementar.",
+            "§ 3º Compete, privativamente, à Defensoria Pública a proposição legislativa para criação e extinção de seus cargos e serviços auxiliares, organizados em quadro próprio, assim como propor a fixação das respectivas remunerações.",
+            "§ 4º A Defensoria Pública do Estado tem por chefe o Defensor Público-Geral, nomeado pelo Governador do Estado, dentre membros estáveis da Carreira e maiores de 35 (trinta e cinco) anos, escolhidos em lista tríplice formada pelo voto direto, secreto, plurinominal e obrigatório de seus membros, para mandato de 2 (dois) anos, permitida uma recondução.",
+            "§ 5º Caso o Governador não efetive a nomeação do Defensor Público-Geral nos 15 (quinze) dias que se seguirem ao recebimento da lista tríplice, será investido automaticamente no cargo o Defensor Público mais votado para exercício do mandato."
+          ],
+          "status": "vigente"
+        },
+        {
+          "id": "art-103",
+          "rotulo": "Art. 103",
+          "texto": [
+            "Art. 103. É vedado aos membros da Defensoria Pública Estadual o exercício da advocacia privada, assegurando-lhes, dentre outras previstas em lei, as seguintes garantias:",
+            "I – a independência funcional no desempenho de suas atribuições;",
+            "II – a inamovibilidade;",
+            "III – a irredutibilidade dos subsídios; e",
+            "IV – a estabilidade, no termos do art. 112."
+          ],
+          "status": "vigente"
+        }
+      ],
       "atual": null,
       "integral": false,
       "dataPublicacao": null,
-      "conferida": "2026-12-12",
+      "conferida": "2026-12-13",
       "originais": [
         "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2018/10048/constituicao_atualizada_-_compilada_ate_a_ec_137.pdf"
       ],
