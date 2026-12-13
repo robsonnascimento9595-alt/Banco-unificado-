@@ -4001,9 +4001,9 @@ function leiAnotSetup(){
   const bar=document.createElement('aside');bar.className='lei-anotbar';bar.setAttribute('aria-label','Ferramentas de anotação da Lei Seca');
   const button=(label,title,attr,val,extra='')=>'<button type="button" '+attr+'="'+val+'" title="'+title+'" aria-label="'+title+'" '+extra+'>'+label+'</button>';
   bar.innerHTML='<button type="button" class="lei-bargrip" data-la-action="toggle" title="Arraste para mover; toque para abrir mais ferramentas" aria-label="Mover barra ou abrir ferramentas" aria-expanded="false">⠿</button>'+
-    LEI_ANOT_TOOLS.filter(([k])=>['pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'aria-pressed="false"')).join('')+
+    LEI_ANOT_TOOLS.filter(([k])=>['read','pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'aria-pressed="false"')).join('')+
     button('↶','Desfazer','data-la-action','undo')+button('↷','Refazer','data-la-action','redo')+
-    LEI_ANOT_TOOLS.filter(([k])=>!['pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'data-anot-hide aria-pressed="false"')).join('')+
+    LEI_ANOT_TOOLS.filter(([k])=>!['read','pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'data-anot-hide aria-pressed="false"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+LEI_ANOT_COLORS.map((c,i)=>button('', ['Preto','Vermelho','Azul','Roxo','Amarelo','Verde'][i],'data-la-color',c,'data-anot-hide class="lei-anotcor" style="--ac:'+c+'"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('♲','Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
   reader.append(bar);
@@ -4033,7 +4033,7 @@ function leiAnotSetup(){
   const key=P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
   let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:true,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,collapsed:true},LS.get(prefKey,{}));
   config.collapsed=true;
-  let tool=LEI_ANOT_TOOLS.some(x=>x[0]===config.lastTool&&x[0]!=='erase')?config.lastTool:'read',previousTool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,quickOpen='',lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false;
+  let tool='read',previousTool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,quickOpen='',lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false;
   const clone=x=>JSON.parse(JSON.stringify(x));
   const savePref=()=>{if(tool!=='erase')config.lastTool=tool;return LS.set(prefKey,config)};
   const status=()=>{msg.textContent=(pressureActive?'Borracha por pressão · solte a caneta para voltar.':tool==='read'?'Leitura · role normalmente.':'Anotação · '+(marks[selected]?'Objeto selecionado: arraste para mover ou use as alças.':(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||'')))+ (marks.length?' · '+marks.length+(unsaved?' anotação(ões) ainda não salva(s).':' anotação(ões) salva(s) nesta disposição.'):Object.keys(layouts).some(k=>k!==layout&&layouts[k]?.length)?' · Há desenhos salvos em outro tamanho/orientação ou modo de leitura.':'');};
