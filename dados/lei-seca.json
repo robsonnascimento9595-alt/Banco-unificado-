@@ -17052,5 +17052,123 @@
       "fcc-al-ms-2026-25-t002-q42",
       "fcc-al-ms-2026-25-t002-q50"
     ]
+  },
+  "diagnostico": {
+    "fcc-mpe-ap-2026-a01-t003-q29": {
+      "norma": "l14133",
+      "artigo": "art-6",
+      "assunto": "Ata de registro de preços",
+      "dificuldade": "media",
+      "complementares": [
+        "art-53",
+        "art-82",
+        "art-86"
+      ],
+      "inciso": "XLVI"
+    },
+    "fcc-mpe-ap-2026-a01-t003-q35": {
+      "norma": "l14133",
+      "artigo": "art-152",
+      "assunto": "Arbitragem em contratos",
+      "dificuldade": "facil",
+      "complementares": [
+        "art-151"
+      ],
+      "paragrafo": "caput"
+    },
+    "fcc-trt-15-2025-25-t005-q36": {
+      "norma": "l14133",
+      "artigo": "art-6",
+      "assunto": "Serviços contratados por escopo",
+      "dificuldade": "media",
+      "complementares": [
+        "art-111"
+      ],
+      "inciso": "XVII",
+      "distrator": "Interpretação"
+    },
+    "fcc-al-ms-2026-25-t002-q50": {
+      "norma": "l14133",
+      "artigo": "art-156",
+      "assunto": "Cabimento da advertência",
+      "dificuldade": "dificil",
+      "complementares": [
+        "art-155",
+        "art-157",
+        "art-158"
+      ],
+      "paragrafo": "§ 2º",
+      "distrator": "Exceção"
+    },
+    "fcc-mpe-al-2026-14-t004-q48": {
+      "norma": "l14133",
+      "artigo": "art-106",
+      "assunto": "Prazo inicial de serviços e fornecimentos contínuos",
+      "dificuldade": "media",
+      "complementares": [
+        "art-107"
+      ],
+      "paragrafo": "caput",
+      "distrator": "Prazo"
+    },
+    "fcc-mpe-pi-2025-10-t002-q38": {
+      "norma": "l14133",
+      "artigo": "art-24",
+      "assunto": "Sigilo do orçamento e órgãos de controle",
+      "dificuldade": "media",
+      "complementares": [
+        "art-13",
+        "art-54"
+      ],
+      "inciso": "I",
+      "distrator": "Exceção"
+    },
+    "fcc-mpe-pi-2025-10-t002-q39": {
+      "norma": "l14133",
+      "artigo": "art-125",
+      "assunto": "Limites de acréscimo em alteração unilateral",
+      "dificuldade": "dificil",
+      "complementares": [
+        "art-124"
+      ],
+      "paragrafo": "caput",
+      "distrator": "Interpretação"
+    },
+    "fcc-mpe-pi-2025-10-t002-q40": {
+      "norma": "l14133",
+      "artigo": "art-135",
+      "assunto": "Repactuação e mão de obra",
+      "dificuldade": "dificil",
+      "complementares": [
+        "art-130",
+        "art-131",
+        "art-133",
+        "art-136"
+      ],
+      "paragrafo": "caput",
+      "distrator": "Interpretação"
+    },
+    "fcc-mpe-se-2026-11-t001-q38": {
+      "norma": "l14133",
+      "artigo": "art-74",
+      "assunto": "Inexigibilidade para profissional artístico",
+      "dificuldade": "media",
+      "complementares": [
+        "art-75"
+      ],
+      "inciso": "II",
+      "distrator": "Exceção"
+    },
+    "fcc-trt-6-2025-f06-t005-q39": {
+      "norma": "l14133",
+      "artigo": "art-165",
+      "assunto": "Efeito do acolhimento de recurso",
+      "dificuldade": "media",
+      "complementares": [
+        "art-168"
+      ],
+      "paragrafo": "§ 3º",
+      "distrator": "Exceção"
+    }
   }
 }

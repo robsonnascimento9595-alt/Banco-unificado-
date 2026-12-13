@@ -95,6 +95,9 @@
     "lei-desenho-svg",
     "Ferramentas de anotação da Lei Seca",
     "LEI_DIAG_CHAVE",
-    "Ler pontos a fortalecer"
+    "Ler pontos a fortalecer",
+    "LEI_DIAG_PESOS",
+    "Revisões internas vencidas",
+    "leiDiagDispositivo"
   ]
 }

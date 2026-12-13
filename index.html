@@ -3789,70 +3789,166 @@ const LEI_DIAG_CHAVE=P+'lei-diagnostico-v1';
 const leiDiagEstado=()=>LS.get(LEI_DIAG_CHAVE,{});
 function leiDiagGravar(d){if(LS.set(LEI_DIAG_CHAVE,d))return true;toast('Não foi possível salvar o diagnóstico neste aparelho.');return false}
 function leiDiagHash(t){let h=2166136261;for(const c of String(t))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36)}
+function leiDiagCitacao(q){
+  return (q.fundamentacao_legal||'').split(/\s+[—–]\s+/)[0].replace(/\s*\([^()]*\)\s*\.?$/,'').trim();
+}
+function leiDiagDispositivo(citacao){
+  const m=citacao.match(/\bart\.\s*(\d+(?:-[a-z])?)\s*[º°]?(?:,\s*(caput|parágrafo único|§\s*\d+\s*[º°]?))?(?:,\s*(?:inciso\s+)?([IVXLCDM]+))?(?:,\s*(?:alínea\s+)?[“"']?([a-z])[”"']?)?\s*\.?$/iu);
+  if(!m)return null;
+  const [ ,num,paragrafo,inciso,alinea]=m;
+  return {artigo:'art-'+num.toLowerCase(),paragrafo,inciso:inciso?.toUpperCase(),alinea};
+}
 function leiDiagVinculos(n){
-  const out=new Map();
+  const out=new Map(),duplicatas=new Set();
   for(const q of QL){
-    if(PROVAS[q.prova]?.banca!=='FCC'||!simOk(q)||q.anulada||!Number.isInteger(q.a)||q.a<0||q.a>4||q.status_legislativo!=='atualizada'||!['def','pos','prov'].includes(gab(q)))continue;
-    const refs=referenciasLeiQuestao(q,leiAcervo);
-    if(refs.length!==1||refs[0].n.id!==n.id)continue;
-    const a=refs[0].a;
-    if(!a.texto?.length||!leiMarcavel(a))continue;
-    // Só um dispositivo comprovadamente vinculado. Sem atribuir erro a artigos apenas correlatos.
-    const sig=leiDiagHash(JSON.stringify([q.a,q.e,q.o,q.status_legislativo,a.texto]));
-    out.set(q.id,{q,a,sig});
+    const prova=PROVAS[q.prova],gabarito=gab(q);
+    if(prova?.banca!=='FCC'||prova.ano<2022||prova.ano>2026||!simOk(q)||q.anulada||!Number.isInteger(q.a)||q.a<0||q.a>4||q.status_legislativo!=='atualizada'||!['def','pos','prov'].includes(gabarito))continue;
+    const curado=leiAcervo.diagnostico?.[q.id];
+    const refs=curado?[]:referenciasLeiQuestao(q,leiAcervo);
+    if(curado?curado.norma!==n.id:refs.length!==1||refs[0].n.id!==n.id)continue;
+    const a=curado?n.prova.find(a=>a.id===curado.artigo):refs[0].a;
+    if(!a?.texto?.length||!leiMarcavel(a))continue;
+    const citacao=leiDiagCitacao(q);
+    // The shared reader also accepts approximate links. A diagnosis cannot
+    // turn the first article in a plural or multi-norm citation into evidence.
+    if(!curado&&/\barts\.|\bart\..*\bart\./i.test(citacao))continue;
+    const extra=leiDiagDispositivo(citacao);
+    const dispositivo=curado||(extra?.artigo===a.id?extra:{artigo:a.id});
+    const chave=leiDiagDuplicata(q);
+    if(duplicatas.has(chave))continue;
+    duplicatas.add(chave);
+    const sig=leiDiagHash(JSON.stringify([q.a,q.e,q.o,q.status_legislativo,a.texto,...(curado?[curado,n.prova.filter(p=>curado.complementares.includes(p.id)).map(p=>p.texto)]:[])]));
+    out.set(q.id,{q,a,sig,dispositivo,dificuldade:curado?.dificuldade||q.dificuldade_estimada,distrator:curado?.distrator||q.tipo_distrator});
   }
   return out;
 }
-function leiDiagPeso(n,a){return (DPE_ARTIGOS_PRIORITARIOS[n.id]||[]).some(([num])=>'art-'+num===a.id)?2:1}
+const LEI_DIAG_PESOS=Object.freeze({fcc:40,edital:30,recente:20,alteracao:10});
+const LEI_DIAG_INTERVALOS=[1,3,7,15,30];
+const LEI_DIAG_DIA=86400000;
+const LEI_DIAG_MOTIVOS=['Troca de palavras','Competência','Prazo','Exceção','Desconhecimento','Legislação desatualizada','Interpretação','Falta de atenção','Chute'];
+
 function leiDiagNota(ok,c){return ok?(c==='alta'?100:c==='media'?70:25):0}
-function leiDiagResumo(n,v,registro){
-  const hist=registro?.historico||{};
-  const grupos=new Map();
-  for(const [id,it] of v){const h=hist[id];if(!h||h.sig!==it.sig)continue;const l=grupos.get(it.a.id)||[];l.push({...h,id,q:it.q});grupos.set(it.a.id,l)}
+function leiDiagResumo(n,v,registro,agora=Date.now()){
+  const grupos=new Map(),amostra=new Map(),provas=new Set(),vistos=new Set();
+  let invalidadas=0;
+  for(const [id,it] of v){
+    const chave=it.a.id;
+    if(!amostra.has(chave))amostra.set(chave,[]);
+    amostra.get(chave).push(it);
+    provas.add(it.q.prova);
+    const h=registro?.historico?.[id];
+    if(!h)continue;
+    vistos.add(id);
+    if(h.sig!==it.sig){invalidadas++;continue}
+    if(!grupos.has(chave))grupos.set(chave,[]);
+    grupos.get(chave).push({...h,id,q:it.q,dispositivo:it.dispositivo,distrator:it.distrator,dificuldade:it.dificuldade});
+  }
+  invalidadas+=Object.keys(registro?.historico||{}).filter(id=>!vistos.has(id)).length;
+  const max=Math.max(1,...[...amostra.values()].map(a=>a.length));
   const linhas=n.prova.filter(a=>leiMarcavel(a)&&a.texto?.length).map(a=>{
-    const h=grupos.get(a.id)||[],peso=leiDiagPeso(n,a);
-    const nota=h.length?h.reduce((s,x)=>s+leiDiagNota(x.k===x.q.a,x.c),0)/h.length:null;
-    return {a,h,peso,nota,fraco:nota!==null&&nota<90,consolidado:h.length>=3&&nota>=90&&new Set(h.map(x=>new Date(x.t).toISOString().slice(0,10))).size>=2&&h.every(x=>x.k===x.q.a&&x.c==='alta')};
+    const h=(grupos.get(a.id)||[]).sort((x,y)=>y.t-x.t),itens=amostra.get(a.id)||[];
+    const edital=(DPE_ARTIGOS_PRIORITARIOS[n.id]||[]).some(([num])=>'art-'+num===a.id);
+    const radar=(leiAcervo.radar||[]).filter(r=>r.norma===n.id&&r.artigo===a.id&&r.vigencia&&r.vigencia<=leiAcervo.corte);
+    const rec=itens.filter(it=>PROVAS[it.q.prova].ano>=2025).length;
+    const w=LEI_DIAG_PESOS;
+    const peso=w.fcc*itens.length/max+w.edital*Number(edital)+w.recente*(itens.length?rec/itens.length:0)+w.alteracao*Number(radar.length>0);
+    const falhou=x=>x.k!==x.q.a||x.c!=='alta';
+    const erro=h.find(falhou),sequencia=erro?h.slice(0,h.indexOf(erro)):h;
+    const dias=new Set(sequencia.map(x=>Math.floor(x.t/LEI_DIAG_DIA)));
+    const consolidado=sequencia.length>=3&&dias.size>=2;
+    const fraco=Boolean(erro&&!consolidado);
+    const fator=x=>({facil:.9,media:1,dificil:1.1})[x.dificuldade]||1;
+    const nota=h.length?h.reduce((sum,x)=>sum+fator(x)*leiDiagNota(x.k===x.q.a,x.c),0)/h.reduce((sum,x)=>sum+fator(x),0):null;
+    const inicio=erro?.t||h.at(-1)?.t;
+    const marcos=inicio?LEI_DIAG_INTERVALOS.map(d=>({d,em:inicio+d*LEI_DIAG_DIA})).filter(m=>!sequencia.some(x=>x.t>=m.em)):[];
+    const vencida=marcos.some(m=>m.em<=agora);
+    const recorrente=new Set(itens.map(it=>it.q.prova)).size>=3;
+    const prioridade=edital&&recorrente&&fraco?'Máxima':edital&&(recorrente||radar.length)?'Alta':provas.size<2||!itens.length?'Incidência desconhecida':edital&&itens.length>=2?'Média':edital?'Baixa':'Edital a confirmar';
+    return {a,h,peso,nota,fraco,consolidado,itens,radar,prioridade,marcos,vencida};
   });
-  const avaliados=linhas.filter(x=>x.nota!==null),peso=avaliados.reduce((s,x)=>s+x.peso,0);
-  const totalPeso=linhas.reduce((s,x)=>s+x.peso,0);
-  return {linhas,avaliados,nota:peso?Math.round(avaliados.reduce((s,x)=>s+x.nota*x.peso,0)/peso):null,
-    cobertura:totalPeso?Math.round(100*peso/totalPeso):0,fracos:avaliados.filter(x=>x.fraco),total:avaliados.reduce((s,x)=>s+x.h.length,0),
-    acertos:avaliados.reduce((s,x)=>s+x.h.filter(h=>h.k===h.q.a).length,0)};
+  const avaliados=linhas.filter(x=>x.nota!==null);
+  const peso=avaliados.reduce((sum,x)=>sum+x.peso,0),totalPeso=linhas.reduce((sum,x)=>sum+x.peso,0);
+  return {linhas,avaliados,provas:provas.size,invalidadas,
+    nota:avaliados.length?Math.round(avaliados.reduce((sum,x)=>sum+x.nota,0)/avaliados.length):null,
+    preparo:peso?Math.round(avaliados.reduce((sum,x)=>sum+x.nota*x.peso,0)/peso):null,
+    cobertura:linhas.length?Math.round(100*avaliados.length/linhas.length):0,
+    coberturaPeso:totalPeso?Math.round(100*peso/totalPeso):0,
+    fracos:avaliados.filter(x=>x.fraco),total:avaliados.reduce((sum,x)=>sum+x.h.length,0),
+    acertos:avaliados.reduce((sum,x)=>sum+x.h.filter(h=>h.k===h.q.a).length,0)};
+}
+function leiDiagIndicadores(s){
+  return `<p><b>${s.nota}% domínio estimado</b> · ${Math.round(100*s.acertos/s.total)}% de acertos (${s.acertos}/${s.total}) · ${s.preparo??'—'}${s.preparo===null?'':'%'} de preparação ponderada na parte avaliada.</p>
+    <p>${s.avaliados.length}/${s.linhas.length} artigos avaliados · cobertura de ${s.cobertura}% do texto disponível e ${s.coberturaPeso}% do peso estimado.</p>`;
 }
 function leiDiagBotoes(n){
   const reg=leiDiagEstado()[n.id],v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
   return `<div class="lei-diag-acoes" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-basis:100%;padding-left:40px">
-  ${s.nota!==null?`<b style="color:var(--ok);font-size:15px">${s.nota}% domínio estimado</b><small class="mut"> · ${s.avaliados.length}/${s.linhas.length} artigos avaliados · cobertura ${s.cobertura}%</small><button class="sm" data-go="lei-seca/foco/${n.id}">Ler pontos a fortalecer (${s.fracos.length})</button>`:''}
-  <button class="sm" data-go="lei-seca/diagnostico/${n.id}">${reg?.sessao?'Continuar diagnóstico':s.nota!==null?'Reavaliar':'Fazer diagnóstico'}</button>
-  ${s.nota!==null?`<button class="sm" data-go="${leiRota(n,null,'prova',true)}">Lei completa / recorte disponível</button>`:''}</div>`;
+    ${s.nota!==null?`<small class="mut">${s.nota}% domínio estimado · ${s.avaliados.length}/${s.linhas.length} artigos avaliados</small><button class="sm" data-go="lei-seca/foco/${n.id}">Ler pontos a fortalecer (${s.fracos.length})</button>`:''}
+    <button class="sm" data-go="lei-seca/diagnostico/${n.id}">${reg?.sessao?'Continuar diagnóstico':s.nota!==null?'Reavaliar conhecimento':'Fazer diagnóstico'}</button>
+    <button class="sm" data-go="${leiRota(n,null,'prova',true)}">${s.nota===null?'Ler':'Consultar texto disponível'}</button></div>`;
 }
-function leiDiagFila(v,reg,s){
-  const grupos=new Map(),h=reg?.historico||{},rank=new Map(s.linhas.map(x=>[x.a.id,x]));
-  for(const [id,it] of v){
-    if(h[id]?.sig===it.sig)continue;
-    const list=grupos.get(it.a.id)||[];list.push(id);grupos.set(it.a.id,list);
+function leiDiagFila(v,reg,s,{artigo,motivo}={}){
+  const h=reg?.historico||{},ids=[],enunciados=new Set();
+  const linhas=s.linhas.filter(x=>!artigo||x.a.id===artigo).sort((x,y)=>
+    Number(y.vencida)-Number(x.vencida)||Number(y.fraco)-Number(x.fraco)||
+    Number(x.nota!==null)-Number(y.nota!==null)||y.peso-x.peso);
+  const grupos=linhas.map(x=>x.itens.filter(it=>h[it.q.id]?.sig!==it.sig&&(!motivo||it.distrator===motivo))
+    .sort((a,b)=>Number(gab(b.q)!=='prov')-Number(gab(a.q)!=='prov')).map(it=>it.q.id));
+  while(ids.length<30&&grupos.some(g=>g.length)){
+    for(const g of grupos){
+      if(ids.length===30)break;
+      const id=g.shift();
+      if(!id)continue;
+      const chave=leiDiagDuplicata(v.get(id).q);
+      if(enunciados.has(chave))continue;
+      enunciados.add(chave);ids.push(id);
+    }
   }
-  const ordem=[...grupos.keys()].sort((a,b)=>{
-    const x=rank.get(a),y=rank.get(b);
-    return Number(x?.nota!==null)-Number(y?.nota!==null)|| (x?.nota??0)-(y?.nota??0)||(y?.peso||1)-(x?.peso||1);
-  });
-  const ids=[];while(ids.length<30&&ordem.some(a=>grupos.get(a).length)){
-    for(const a of ordem){if(ids.length>=30)break;const id=grupos.get(a).shift();if(id)ids.push(id)}
-  }return ids;
+  return ids;
 }
-function leiDiagInicio(n){
+function leiDiagDuplicata(q){
+  return [q.e,...q.o.slice().sort()].map(t=>t.normalize('NFC').replace(/\s+/g,' ').trim().toLowerCase()).join('|');
+}
+function leiDiagInicio(n,opcoes){
   const d=leiDiagEstado(),reg=d[n.id]||{historico:{}},v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
-  const fila=leiDiagFila(v,reg,s);
-  if(!fila.length)return toast('Não há questões novas e validadas vinculadas a esta norma.');
-  reg.sessao={fila,respostas:{},inicio:Date.now()};d[n.id]=reg;
-  if(leiDiagGravar(d))leiDiagPagina(n);
+  if(reg.sessao)return go('lei-seca/diagnostico/'+n.id);
+  const fila=leiDiagFila(v,reg,s,opcoes);
+  if(!fila.length)return toast('Não há questões novas e validadas para esta seleção.');
+  reg.sessao={fila,respostas:{},inicio:Date.now(),candidatos:[...v].filter(([id,it])=>reg.historico?.[id]?.sig!==it.sig&&(!opcoes?.motivo||it.distrator===opcoes.motivo)).map(([id])=>id),assinaturas:Object.fromEntries(fila.map(id=>[id,v.get(id).sig]))};
+  d[n.id]=reg;
+  if(leiDiagGravar(d)){
+    if(route==='lei-seca/diagnostico/'+n.id)leiDiagPagina(n);
+    else go('lei-seca/diagnostico/'+n.id);
+  }
+}
+function leiDiagAdaptar(sess,v,id,resultado){
+  const atual=v.get(id);
+  const indice=sess.fila.indexOf(id);
+  const pendentes=sess.fila.slice(indice+1).filter(k=>!Object.hasOwn(sess.respostas,k));
+  const inseguro=resultado.k!==atual.q.a||resultado.c!=='alta';
+  const nivel={facil:1,media:2,dificil:3};
+  const d=nivel[atual.dificuldade];
+  const atende=k=>{
+    const item=v.get(k);
+    return item&&item.a.id===atual.a.id&&(inseguro||(d&&nivel[item.dificuldade]>d));
+  };
+  const seguem=pendentes.filter(atende);
+  const proxima=inseguro&&atual.distrator?seguem.find(k=>v.get(k).distrator&&v.get(k).distrator!==atual.distrator)||seguem[0]:seguem[0];
+  // Preserve the initial coverage. Move an already selected follow-up, or append one if room remains.
+  if(proxima){
+    sess.fila.splice(sess.fila.indexOf(proxima),1);
+    sess.fila.splice(indice+1,0,proxima);
+  }else if(sess.fila.length<30&&!sess.fila.some(k=>k!==id&&atende(k))){
+    const chaves=new Set(sess.fila.filter(k=>v.has(k)).map(k=>leiDiagDuplicata(v.get(k).q)));
+    const extra=(sess.candidatos||[]).find(k=>!sess.fila.includes(k)&&atende(k)&&!chaves.has(leiDiagDuplicata(v.get(k).q)));
+    if(extra){sess.fila.splice(indice+1,0,extra);sess.assinaturas[extra]=v.get(extra).sig}
+  }
 }
 function leiDiagPagina(n){
   const d=leiDiagEstado(),reg=d[n.id]||{historico:{}},v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
   const voltar=`<button class="sm" data-go="lei-seca">‹ Lei Seca</button>`;
   const sess=reg.sessao;
-  const pend=sess?.fila.find(id=>v.has(id)&&!Object.hasOwn(sess.respostas,id));
+  const pend=sess?.fila.find(id=>v.has(id)&&(!sess.assinaturas||sess.assinaturas[id]===v.get(id).sig)&&!Object.hasOwn(sess.respostas,id));
   if(sess&&!pend){
     const h=reg.historico||{};for(const [id,x] of Object.entries(sess.respostas))if(v.get(id)?.sig===x.sig)h[id]=x;
     reg.historico=h;reg.ultima=Date.now();delete reg.sessao;d[n.id]=reg;
@@ -3860,7 +3956,15 @@ function leiDiagPagina(n){
   }
   if(!sess||!pend){
     const novos=leiDiagFila(v,reg,s).length;
-    pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card"><h3>${esc(n.nome)}</h3><p>${s.nota===null?'Ainda não avaliado':`Domínio estimado: <b>${s.nota}%</b> · ${s.acertos}/${s.total} acertos brutos`}</p><p class="mut">Questões reais FCC, vigentes e com gabarito identificado. Até 30 por sessão, cobrindo artigos diferentes primeiro. Acertos seguros valem 100, com dúvida 70, no chute 25; erros valem zero. Artigos prioritários do edital têm peso 2, os demais peso 1. A média considera somente artigos avaliados; a cobertura aparece separadamente.</p><p>${v.size} questão(ões) elegível(is) · ${novos} inédita(s) para a próxima sessão.</p><button class="btn gold" id="ld-iniciar" ${novos?'':'disabled'}>Iniciar diagnóstico</button>${s.nota!==null?`<button class="btn ghost" data-go="lei-seca/foco/${n.id}">Ver pontos a fortalecer</button>`:''}${!novos?'<p class="mut">Sem novas questões vinculadas. Os dispositivos não testados não serão considerados dominados. É necessário ampliar o banco para uma nova medição independente.</p>':''}</section>`);
+    pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card"><h3>${esc(n.nome)}</h3>
+      ${s.nota===null?'<p>Ainda não avaliado.</p>':leiDiagIndicadores(s)}
+      <p>${v.size} questões elegíveis de ${s.provas} provas FCC · ${s.linhas.filter(x=>x.itens.length).length}/${s.linhas.length} artigos com questão disponível · até ${novos} questões novas na sessão.</p>
+      ${s.invalidadas?`<p>${s.invalidadas} respostas pedem reavaliação por revisão do texto, do vínculo ou do gabarito.</p>`:''}
+      <button class="btn gold" id="ld-iniciar" ${novos?'':'disabled'}>${s.nota===null?'Iniciar diagnóstico':'Reavaliar conhecimento'}</button>
+      <button class="sm" data-go="${leiRota(n,null,'prova',true)}">Ler</button>
+      ${s.nota!==null?`<button class="btn ghost" data-go="lei-seca/foco/${n.id}">Ler pontos a fortalecer</button>`:''}
+      ${!novos?'<p class="mut">Sem novas questões reais e validadas para uma medição independente.</p>':''}
+      </section>`+leiDiagAmostra(v)+leiDiagMetodo());
     $('ld-iniciar').onclick=()=>leiDiagInicio(n);return;
   }
   const {q,sig}=v.get(pend),apoio=q.txt?txOf(q.txt):null;
@@ -3871,13 +3975,14 @@ function leiDiagPagina(n){
   <div class="stem" style="white-space:pre-wrap">${esc(q.e)}</div>
   ${(q.img||[]).filter(src=>typeof src==='string'&&/^data:image\//.test(src)).map(src=>`<img class="qimg" src="${esc(src)}" alt="Imagem da questão">`).join('')}
   <div style="display:grid;gap:9px;margin:15px 0">${q.o.map((t,k)=>`<label class="card" style="margin:0;padding:10px;display:flex;gap:10px;align-items:flex-start;font-family:Literata,serif"><input type="radio" name="ld-alt" value="${k}"><span>${'ABCDE'[k]}) ${esc(t)}</span></label>`).join('')}</div>
-  <p><b>Qual a sua segurança na resposta?</b></p><div style="display:flex;gap:12px;flex-wrap:wrap">${[['alta','Tenho certeza'],['media','Estou em dúvida'],['baixa','Chutei']].map(([k,t])=>`<label><input type="radio" name="ld-conf" value="${k}"> ${t}</label>`).join('')}</div>
+  <p><b>Qual a sua segurança na resposta?</b></p><div style="display:flex;gap:12px;flex-wrap:wrap">${[['alta','Tenho certeza'],['media','Estou em dúvida'],['baixa','Estou chutando']].map(([k,t])=>`<label><input type="radio" name="ld-conf" value="${k}"> ${t}</label>`).join('')}</div>
   <button class="btn gold" id="ld-confirmar" style="margin-top:14px">Confirmar e avançar</button><p class="mut">O resultado aparece ao concluir. Você pode sair e continuar depois.</p></section>`);
   $('ld-confirmar').onclick=()=>{
     const k=document.querySelector('input[name="ld-alt"]:checked'),c=document.querySelector('input[name="ld-conf"]:checked');
     if(!k||!c)return toast('Escolha uma alternativa e o grau de certeza.');
     const cur=leiDiagEstado(),rr=cur[n.id];if(!rr?.sessao||Object.hasOwn(rr.sessao.respostas,pend))return leiDiagPagina(n);
     rr.sessao.respostas[pend]={k:+k.value,c:c.value,t:Date.now(),sig};
+    leiDiagAdaptar(rr.sessao,v,pend,rr.sessao.respostas[pend]);
     if(leiDiagGravar(cur)){leiDiagPagina(n);window.scrollTo(0,0)}
   };
 }
@@ -3887,10 +3992,11 @@ function leiDiagTrechos(a,h){
   const n=a.id.match(/^art-(\d+(?:-[a-z])?)$/i);if(!n)return null;
   const indices=new Set();
   for(const x of h.filter(x=>x.k!==x.q.a||x.c!=='alta')){
-    const ref=(x.q.fundamentacao_legal||'').split(/[;—]/)[0];
-    const m=ref.match(/\bart\.\s*(\d+(?:-[a-z])?)\s*[º°]?\s*,?\s*(caput|parágrafo único|§\s*\d+\s*[º°]?|inciso\s+[IVXLCDM]+)\b/i);
-    if(!m||m[1].toLowerCase()!==n[1].toLowerCase())return null;
-    let token=m[2].trim(),re;
+    const {paragrafo,inciso,alinea}=x.dispositivo||{};
+    // Use the whole article when a lower-level element needs hierarchical context.
+    if(alinea||(paragrafo&&inciso)||(!paragrafo&&!inciso))return null;
+    const token=paragrafo||'inciso '+inciso;
+    let re;
     if(/^caput$/i.test(token)){if(a.texto.length>1&&/:\s*$/.test(a.texto[0]))return null;indices.add(0);continue}
     if(/^inciso/i.test(token)){const roman=token.split(/\s+/)[1];re=new RegExp('^\\s*'+roman+'\\s*[-–—.)]','i')}
     else if(/^parágrafo/i.test(token))re=/^\s*parágrafo único\b/i;
@@ -3905,25 +4011,73 @@ function leiDiagTrechos(a,h){
   }
   return indices.size?[...indices].sort((a,b)=>a-b):null;
 }
+function leiDiagAmostra(v){
+  if(!v.size)return '';
+  const provas=new Map();
+  for(const {q} of v.values())provas.set(q.prova,(provas.get(q.prova)||0)+1);
+  return `<details class="card"><summary>Composição da amostra FCC</summary>
+  <p class="mut">Questões reais com referência elegível nesta norma. A ausência de questões na amostra não exclui conteúdo do edital.</p>
+  ${[...provas].map(([id,total])=>{
+    const p=PROVAS[id];
+    return `<p>${esc(p.banca)} · ${p.ano} · ${esc(p.concurso)} · ${esc(p.cargo)} · ${total} questões · gabarito ${esc(p.gabarito.replaceAll('_',' '))}</p>`;
+  }).join('')}</details>`;
+}
+function leiDiagMetodo(){
+  return `<details class="card"><summary>Como os indicadores são calculados</summary>
+  <p>Aproveitamento bruto é a proporção de respostas corretas. Para estimar domínio, um acerto com certeza, dúvida ou chute vale 100, 70 ou 25. Um erro vale zero. Questões com dificuldade estimada recebem fatores 0,9, 1 ou 1,1. Cada artigo avaliado contribui com sua média; a consolidação exige três acertos seguros seguidos em pelo menos dois dias UTC, em questões diferentes. Uma nova resposta insegura reabre o ponto fraco.</p>
+  <p>Preparação ponderada usa 40% de incidência FCC na amostra, 30% de relevância no roteiro do edital, 20% da proporção de questões de 2025–2026 em cada artigo e 10% de alterações registradas no radar até o corte. A incidência é normalizada pelo maior valor da norma; as médias usam apenas os artigos avaliados. A cobertura informa quanto do texto e do peso disponível foi avaliado. O banco ainda tem pouca classificação de dificuldade e vários artigos sem questões vinculadas.</p>
+  <p>Os resultados são provisórios onde falta evidência e descrevem esta amostra de estudo.</p></details>`;
+}
 function leiDiagFoco(n){
   const reg=leiDiagEstado()[n.id],v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
   if(s.nota===null)return leiDiagPagina(n);
-  const fracos=s.fracos.sort((a,b)=>a.nota-b.nota||b.peso-a.peso);
+  const fracos=s.fracos.sort((a,b)=>Number(b.vencida)-Number(a.vencida)||b.peso-a.peso||a.nota-b.nota);
   const nao=s.linhas.filter(x=>x.nota===null),consol=s.avaliados.filter(x=>x.consolidado).length;
+  const formatar=data=>new Date(data).toLocaleDateString('pt-BR');
+  const fila=linha=>leiDiagFila(v,reg,s,{artigo:linha.a.id});
   pageWrap('home','Lei Seca · Leitura direcionada',leiNav()+`<button class="sm" data-go="lei-seca">‹ Lei Seca</button>
-    <section class="card"><h3>${esc(n.nome)}</h3><h2 style="color:var(--ok);margin:0">${s.nota}% · domínio estimado</h2><p>${s.acertos}/${s.total} acertos brutos · ${s.avaliados.length}/${s.linhas.length} artigos avaliados · cobertura ponderada ${s.cobertura}%.</p>
-    <p class="mut">${100-s.nota} pontos percentuais até 100% na amostra, não uma porcentagem de artigos. ${consol} artigo(s) com evidência de consolidação; os demais têm resultado provisório.</p>
-    <span class="lp-bar"><i style="width:${s.nota}%"></i></span>
-    <p><b>${fracos.length} artigo(s) a fortalecer</b></p><div class="row"><button class="btn gold" data-go="lei-seca/diagnostico/${n.id}">Reavaliar com novas questões</button><button class="sm" data-go="${leiRota(n,null,'prova',true)}">Lei completa / recorte</button></div></section>
-    ${fracos.map(({a,h,nota})=>{
+    <section class="card"><h3>${esc(n.nome)}</h3>${leiDiagIndicadores(s)}
+    <p class="mut">${consol} artigo(s) com evidência de consolidação. ${s.avaliados.length-consol} resultado(s) provisório(s).</p>
+    ${s.invalidadas?`<p>${s.invalidadas} respostas anteriores pedem reavaliação por revisão da base.</p>`:''}
+    <p><b>${fracos.length} artigo(s) a fortalecer</b></p><div class="row"><button class="btn gold" data-go="lei-seca/diagnostico/${n.id}">Reavaliar conhecimento</button><button class="sm" data-go="${leiRota(n,null,'prova',true)}">Consultar texto disponível</button></div></section>
+    <details class="card"><summary>Revisões internas vencidas (${s.avaliados.filter(x=>x.vencida).length})</summary>
+    <p class="mut">Marcos em 1, 3, 7, 15 e 30 dias. Uma nova resposta segura em questão inédita comprova a revisão.</p>
+    ${s.avaliados.filter(x=>x.vencida).map(x=>`<p>${esc(x.a.rotulo)} · ${x.marcos.filter(m=>m.em<=Date.now()).map(m=>m.d+' d').join(', ')} · ${fila(x).length?`<button class="sm" data-ld-art="${esc(x.a.id)}">Revisar</button>`:'Sem questões novas'} </p>`).join('')||'<p>Nenhuma revisão vencida.</p>'}</details>
+    ${fracos.map(linha=>{
+      const {a,h,nota,itens,radar,prioridade,marcos}=linha;
       const pontos=leiDiagTrechos(a,h),texto=pontos?[...new Set([0,...pontos])].map(i=>a.texto[i]):a.texto;
-      return `<section class="card"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%</h3><p class="mut">${pontos?'Trechos vinculados explicitamente e caput para contexto.':'Artigo integral: o vínculo disponível não permite recortar com segurança.'}</p>
+      return `<section class="card"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%</h3>
+      <p>${esc(prioridade)} · ${itens.length} questões FCC em ${new Set(itens.map(it=>it.q.prova)).size} provas</p>
+      <p class="mut">${pontos?'Trechos explicitamente vinculados com caput para contexto.':'Artigo integral: a referência disponível não permite recortar com segurança.'} ${marcos.length?'Próxima revisão pendente: '+formatar(marcos[0].em)+'.':''}</p>
+      ${radar.map(r=>r.pegadinha?`<p><b>Ponto de atenção do radar</b> · ${esc(r.pegadinha)}</p>`:'').join('')}
       <div class="lei-texto" style="font-family:Literata,serif;white-space:pre-wrap">${texto.map(t=>`<p>${leiNegrito(t)}</p>`).join('')}</div>
-      <details><summary>Questões que apontaram a deficiência</summary>${h.filter(x=>x.k!==x.q.a||x.c!=='alta').map(x=>`<p><b>${esc(fonte(x.q))}</b> · ${x.k===x.q.a?'Acerto com dúvida ou chute':'Erro'}<br>${esc(x.q.fundamentacao_legal||'')}<br><button class="sm" data-go="q-${slug(x.id)}">Revisar questão e distratores</button></p>`).join('')}</details>
-      <button class="sm" data-go="${leiRota(n,a,'prova',true)}">Abrir no leitor para marcar e anotar</button></section>`
-    }).join('')||'<section class="card"><p>Nenhuma lacuna detectada nos artigos avaliados. Isso não comprova domínio da lei inteira.</p></section>'}
-    <details class="card"><summary>Não avaliados (${nao.length}) — não confundidos com domínio</summary><p class="mut">Ainda sem evidência suficiente. Não entram na leitura dos erros nem na média de domínio.</p>${nao.map(x=>`<button class="lnk" data-go="${leiRota(n,x.a,'prova',true)}">${esc(x.a.rotulo)}${[...v.values()].some(it=>it.a.id===x.a.id)?' · aguardando diagnóstico':' · sem questão vinculada'}</button>`).join('')}</details>
-    <p class="mut">A leitura não aumenta a nota automaticamente. O domínio muda com novas respostas. Versão de prova do acervo · ${esc(leiAcervo.corte)}.</p>`);
+      <details><summary>Respostas e justificativas</summary>${h.filter(x=>x.k!==x.q.a||x.c!=='alta').map(x=>{
+        const motivo=x.motivo??(x.distrator||(x.c==='baixa'?'Chute':''));
+        return `<p><b>${esc(fonte(x.q))}</b> · ${x.k===x.q.a?'Acerto com dúvida ou chute':'Erro'}<br>${esc(x.q.fundamentacao_legal||'')}
+          <br><button class="sm" data-go="q-${slug(x.id)}">Revisar questão e distratores</button>
+          <br><label>Motivo <select class="inp" data-ld-motivo="${esc(x.id)}"><option value="">A confirmar</option>
+            ${LEI_DIAG_MOTIVOS.map(m=>`<option ${motivo===m?'selected':''}>${esc(m)}</option>`).join('')}</select></label>
+          ${motivo&&leiDiagFila(v,reg,s,{motivo}).length?`<button class="sm" data-ld-treino="${esc(motivo)}">Treinar este distrator</button>`:''}</p>`;
+      }).join('')}</details>
+      <button class="sm" data-ld-art="${esc(a.id)}" ${fila(linha).length?'':'disabled'}>Resolver questões deste dispositivo</button>
+      ${fila(linha).length?'':'<small class="mut">Sem questão inédita vinculada.</small>'}
+      <button class="sm" data-go="${leiRota(n,a,'prova',true)}">Abrir no leitor para marcar e anotar</button></section>`;
+    }).join('')||'<section class="card"><p>Nenhum ponto a fortalecer identificado nas respostas disponíveis.</p></section>'}
+    <details class="card"><summary>Artigos ainda não avaliados (${nao.length})</summary>${nao.map(x=>`<button class="lnk" data-go="${leiRota(n,x.a,'prova',true)}">${esc(x.a.rotulo)}${x.itens.length?' · aguardando diagnóstico':' · sem questão vinculada'}</button>`).join('')}</details>
+    <p class="mut">Marcar a leitura ou anotar o texto não altera o domínio. Versão de prova do acervo · ${esc(leiAcervo.corte)}.</p>`+leiDiagMetodo());
+  document.querySelectorAll('[data-ld-art]').forEach(b=>b.onclick=()=>leiDiagInicio(n,{artigo:b.dataset.ldArt}));
+  document.querySelectorAll('[data-ld-treino]').forEach(b=>b.onclick=()=>leiDiagInicio(n,{motivo:b.dataset.ldTreino}));
+  document.querySelectorAll('[data-ld-motivo]').forEach(el=>el.onchange=()=>{
+    const dados=leiDiagEstado(),h=dados[n.id]?.historico?.[el.dataset.ldMotivo];
+    if(!h)return;
+    h.motivo=el.value;
+    const indice=[...document.querySelectorAll('details')].indexOf(el.closest('details'));
+    if(leiDiagGravar(dados)){
+      leiDiagFoco(n);
+      const painel=document.querySelectorAll('details')[indice];
+      if(painel)painel.open=true;
+    }
+  });
 }
 
 function leiPainel(e) {
