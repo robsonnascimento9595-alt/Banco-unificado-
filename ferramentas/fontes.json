@@ -93,6 +93,8 @@
     "manifest.webmanifest",
     "leiAnotSetup",
     "lei-desenho-svg",
-    "Ferramentas de anotação da Lei Seca"
+    "Ferramentas de anotação da Lei Seca",
+    "LEI_DIAG_CHAVE",
+    "Ler pontos a fortalecer"
   ]
 }
