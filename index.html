@@ -136,9 +136,17 @@ body.lei-full .lei-rail{left:auto;right:6px;top:20%;transform:none}body.lei-full
 @media(max-height:650px){.lei-anotbar{max-height:65dvh}.lei-anotbar button{min-height:30px}.lei-anotbar .lei-anotcor{min-height:22px}}
 
  
-.lei-anotquick{position:fixed;z-index:100;right:12px;bottom:78px;width:min(285px,calc(100vw - 80px));max-height:65dvh;overflow:auto;background:var(--card,#fff);color:var(--ink,#29231e);border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 4px 20px #0003;padding:10px;font:13px system-ui,sans-serif}
-.lei-anotquick[hidden],.lei-anotquick [hidden]{display:none!important}.laq-head,.laq-row{display:flex;align-items:center;gap:5px;justify-content:space-between}.lei-anotquick button{border:1px solid var(--line,#ddd);border-radius:8px;background:var(--card,#fff);color:inherit;padding:6px 8px;min-height:34px}.lei-anotquick label{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:6px 0}.lei-anotquick input[type=range]{width:52%}.lei-anotquick select{max-width:60%}.lei-escuro .lei-anotquick{background:#292929;color:#eee}
-body.lei-full .lei-leitor>.lei-anotquick:not([hidden]){display:block!important}.lei-anotbar .lei-bargrip{cursor:grab;touch-action:none;font-size:23px;border-bottom:1px solid var(--line,#ddd);border-radius:6px}.lei-anotbar .lei-bargrip:active{cursor:grabbing}.lei-anotbar.recolhida{overflow:visible}.lei-anotbar button[hidden]{display:none!important}.laq-grip{flex:1;min-width:0;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;padding:7px 2px;display:flex;align-items:center;gap:5px}.laq-head button{flex:none;min-width:34px}
+.lei-anotquick{position:fixed;z-index:100;right:12px;top:45%;width:42px;max-height:90dvh;overflow:visible;background:var(--card,#fff);color:var(--ink,#29231e);border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 3px 12px #0002;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:13px system-ui,sans-serif}
+.lei-anotquick[hidden],.lei-anotquick [hidden]{display:none!important}
+.lei-anotquick>button{width:32px;height:34px;min-height:32px;border:0;background:none;color:inherit;border-radius:7px;display:grid;place-items:center;padding:0;touch-action:manipulation;cursor:pointer}
+.lei-anotquick>button.on{background:var(--gold2,#fce6d7);outline:1px solid var(--gold,#e8935c)}
+.lei-anotquick>button.laq-grip{cursor:grab;touch-action:none;border-bottom:1px solid var(--line,#ddd);border-radius:5px}
+.lei-anotquick>button:focus-visible{outline:2px solid var(--gold,#e8935c)}
+.laq-pop{position:fixed;z-index:101;width:min(188px,calc(100vw - 58px));background:var(--card,#fff);color:inherit;border:1px solid var(--line,#ddd);border-radius:10px;padding:9px;box-shadow:0 3px 15px #0002;display:grid;gap:7px;max-height:65dvh;overflow:auto}
+.laq-pop label,.laq-row{display:flex;align-items:center;justify-content:space-between;gap:6px}.laq-pop input[type=range],.laq-pop select{width:100%;min-width:0}.laq-pop button{border:1px solid var(--line,#ddd);border-radius:7px;background:var(--card,#fff);color:inherit;min-height:34px;padding:4px 9px}
+.lei-escuro .lei-anotquick,.lei-escuro .laq-pop{background:#292929;color:#eee}
+@media(max-height:460px){.lei-anotquick>button{height:27px;min-height:27px}}
+body.lei-full .lei-leitor>.lei-anotquick:not([hidden]){display:flex!important}.lei-anotbar .lei-bargrip{cursor:grab;touch-action:none;font-size:23px;border-bottom:1px solid var(--line,#ddd);border-radius:6px}.lei-anotbar .lei-bargrip:active{cursor:grabbing}.lei-anotbar.recolhida{overflow:visible}.lei-anotbar button[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -3932,21 +3940,39 @@ function leiAnotSetup(){
   const bar=document.createElement('aside');bar.className='lei-anotbar';bar.setAttribute('aria-label','Ferramentas de anotação da Lei Seca');
   const button=(label,title,attr,val,extra='')=>'<button type="button" '+attr+'="'+val+'" title="'+title+'" aria-label="'+title+'" '+extra+'>'+label+'</button>';
   bar.innerHTML='<button type="button" class="lei-bargrip" data-la-action="toggle" title="Arraste para mover; toque para abrir mais ferramentas" aria-label="Mover barra ou abrir ferramentas" aria-expanded="false">⠿</button>'+
-    LEI_ANOT_TOOLS.filter(([k])=>['pen','high'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'aria-pressed="false"')).join('')+
+    LEI_ANOT_TOOLS.filter(([k])=>['pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'aria-pressed="false"')).join('')+
     button('↶','Desfazer','data-la-action','undo')+button('↷','Refazer','data-la-action','redo')+
-    LEI_ANOT_TOOLS.filter(([k])=>!['pen','high'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'data-anot-hide aria-pressed="false"')).join('')+
+    LEI_ANOT_TOOLS.filter(([k])=>!['pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'data-anot-hide aria-pressed="false"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+LEI_ANOT_COLORS.map((c,i)=>button('', ['Preto','Vermelho','Azul','Roxo','Amarelo','Verde'][i],'data-la-color',c,'data-anot-hide class="lei-anotcor" style="--ac:'+c+'"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('♲','Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
   reader.append(bar);
   const opts=document.createElement('div');opts.className='lei-anotopts';opts.hidden=true;opts.innerHTML='<b>Ajustar anotação</b><label>Cor do traço / texto <input type="color" id="lei-anot-cor"></label><label>Espessura <b id="lei-anot-lv"></b><input type="range" id="lei-anot-larg" min="1" max="32"></label><label>Opacidade <b id="lei-anot-ov"></b><input type="range" id="lei-anot-op" min="10" max="100"></label><div id="lei-anot-smooth-group"><label>Suavização da escrita <select id="lei-anot-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label><small>Reduz o tremido sem alterar as palavras.</small><label><input type="checkbox" id="lei-anot-smart"> Corrigir formas desenhadas com a caneta</label><label>Sensibilidade <select id="lei-anot-rec"><option value="normal">Normal</option><option value="strong">Forte</option></select></label></div><label><input type="checkbox" id="lei-anot-pressure"> Pressão forte da caneta = borracha</label><label>Pressão para apagar <b id="lei-anot-pv"></b><input type="range" id="lei-anot-pt" min="55" max="95" step="5"></label><div id="lei-anot-text-group" hidden><label>Fonte <select id="lei-anot-font"><option value="clean">Limpa</option><option value="serif">Serifada</option><option value="hand">Cursiva (se disponível)</option></select></label><label>Tamanho do texto <b id="lei-anot-tv"></b><input type="range" id="lei-anot-ts" min="12" max="48"></label></div><div id="lei-anot-fill-group" hidden><label><input type="checkbox" id="lei-anot-fill"> Fundo colorido</label><label>Cor do fundo <input type="color" id="lei-anot-fc"></label><label>Opacidade do fundo <b id="lei-anot-fv"></b><input type="range" id="lei-anot-fo" min="0" max="100"></label><button type="button" class="sm" id="lei-anot-apply">Aplicar à última forma / texto</button></div><p>Use ☝ para rolar, selecionar palavras e ler normalmente.</p><button type="button" class="sm" id="lei-anot-fechar">Fechar e desenhar</button>';reader.append(opts);
   const quick=document.createElement('section');quick.className='lei-anotquick';quick.hidden=true;quick.setAttribute('aria-label','Editar desenho selecionado');
-  quick.innerHTML='<div class="laq-head"><span class="laq-grip" title="Arraste para mover o painel">⠿ <b id="laq-name">Editar desenho</b></span><button type="button" data-laq="minimize" aria-label="Recolher painel" title="Recolher painel para a lateral">−</button><button type="button" data-laq="done" aria-label="Fechar edição">✕</button></div><div class="laq-row"><button type="button" data-laq="smaller">− Tamanho</button><button type="button" data-laq="larger">+ Tamanho</button><button type="button" data-laq="delete">Apagar</button></div><label>Contorno <input type="color" id="laq-border"></label><label>Espessura <input type="range" id="laq-width" min="1" max="32"></label><div id="laq-fillgroup"><label><input type="checkbox" id="laq-fill"> Preencher</label><label>Fundo <input type="color" id="laq-color"></label><label>Opacidade <input type="range" id="laq-opacity" min="0" max="100"></label></div><label>Corrigir como <select id="laq-convert"><option value="">Escolher forma</option><option value="rect">Retângulo</option><option value="square">Quadrado</option><option value="circle">Círculo</option><option value="ellipse">Elipse</option><option value="arrow">Seta</option><option value="line">Linha</option><option value="pen">Traço original (se disponível)</option></select></label>';
+  const qIcon=(name,path)=>'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+  const qBtn=(id,label,icon)=>'<button type="button" data-laq-open="'+id+'" title="'+label+'" aria-label="'+label+'" aria-expanded="false">'+icon+'</button>';
+  const qPop=(id,label,html)=>'<div class="laq-pop" data-laq-pop="'+id+'" hidden><b>'+label+'</b>'+html+'</div>';
+  quick.innerHTML='<button type="button" class="laq-grip" title="Arraste para mover as configurações" aria-label="Mover barra de edição">'+qIcon('move','<circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/>')+'</button>'+
+    qBtn('border','Cor do contorno',qIcon('border','<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 17h16" stroke-width="3"/>'))+
+    qBtn('fill','Preenchimento',qIcon('fill','<path d="m3 12 8-8 8 8-8 8-8-8Z"/><path d="M3 12h16M20 15c-3 3-3 5 0 6 3-1 3-3 0-6Z"/>'))+
+    qBtn('width','Espessura',qIcon('width','<path d="M4 6h16M4 12h16" /><path d="M4 18h16" stroke-width="4"/>'))+
+    qBtn('opacity','Opacidade do fundo',qIcon('opacity','<path d="M12 3c-4 5-7 8-7 12a7 7 0 0 0 14 0c0-4-3-7-7-12Z"/><path d="M12 9v13"/>'))+
+    qBtn('shape','Alterar formato',qIcon('shape','<rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16" cy="16" r="5"/>'))+
+    qBtn('size','Tamanho',qIcon('size','<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/>'))+
+    qBtn('delete','Excluir objeto',qIcon('delete','<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>'))+
+    '<button type="button" data-laq="done" title="Fechar edição" aria-label="Fechar edição">'+qIcon('close','<path d="m6 6 12 12M18 6 6 18"/>')+'</button>'+
+    qPop('border','Contorno','<label>Cor <input type="color" id="laq-border"></label>')+
+    qPop('fill','Preenchimento','<label><input type="checkbox" id="laq-fill"> Preencher</label><label>Cor <input type="color" id="laq-color"></label>')+
+    qPop('width','Espessura','<input aria-label="Espessura" type="range" id="laq-width" min="1" max="32">')+
+    qPop('opacity','Opacidade do fundo','<input aria-label="Opacidade" type="range" id="laq-opacity" min="0" max="100">')+
+    qPop('shape','Corrigir como','<select aria-label="Formato" id="laq-convert"><option value="">Escolher forma</option><option value="rect">Retângulo</option><option value="square">Quadrado</option><option value="circle">Círculo</option><option value="ellipse">Elipse</option><option value="arrow">Seta</option><option value="line">Linha</option><option value="pen">Traço original (se disponível)</option></select>')+
+    qPop('size','Tamanho','<div class="laq-row"><button type="button" data-laq="smaller">−</button><button type="button" data-laq="larger">+</button></div>')+
+    qPop('delete','Excluir este objeto?','<button type="button" data-laq="delete">Excluir</button>');
   reader.append(quick);
   const msg=document.createElement('p');msg.className='lei-anotmsg';msg.setAttribute('aria-live','polite');t.insertAdjacentElement('beforebegin',msg);
   const key=P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
   let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:true,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,collapsed:true},LS.get(prefKey,{}));
   config.collapsed=true;
-  let tool=LEI_ANOT_TOOLS.some(x=>x[0]===config.lastTool&&x[0]!=='erase')?config.lastTool:'read',previousTool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false;
+  let tool=LEI_ANOT_TOOLS.some(x=>x[0]===config.lastTool&&x[0]!=='erase')?config.lastTool:'read',previousTool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,quickOpen='',lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false;
   const clone=x=>JSON.parse(JSON.stringify(x));
   const savePref=()=>{if(tool!=='erase')config.lastTool=tool;return LS.set(prefKey,config)};
   const status=()=>{msg.textContent=(pressureActive?'Borracha por pressão · solte a caneta para voltar.':tool==='read'?'Leitura · role normalmente.':'Anotação · '+(marks[selected]?'Objeto selecionado: arraste para mover ou use as alças.':(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||'')))+ (marks.length?' · '+marks.length+(unsaved?' anotação(ões) ainda não salva(s).':' anotação(ões) salva(s) nesta disposição.'):Object.keys(layouts).some(k=>k!==layout&&layouts[k]?.length)?' · Há desenhos salvos em outro tamanho/orientação ou modo de leitura.':'');};
@@ -3991,7 +4017,7 @@ function leiAnotSetup(){
   function positionPanel(x,y){
     if(quick.hidden)return;
     const r=quick.getBoundingClientRect(),left=Math.max(8,Math.min(innerWidth-r.width-8,x)),top=Math.max(8,Math.min(innerHeight-r.height-78,y));
-    quick.style.left=left+'px';quick.style.top=top+'px';quick.style.right='auto';quick.style.bottom='auto';
+    quick.style.left=left+'px';quick.style.top=top+'px';quick.style.right='auto';quick.style.bottom='auto';quick.style.transform='none';fitQuickPop();
   }
   function positionBar(x,y,remember=false){
     const r=bar.getBoundingClientRect(),p=leiAnotFloatingPosition(x,y,r.width,r.height,innerWidth,innerHeight);
@@ -4014,21 +4040,36 @@ function leiAnotSetup(){
     if(quick.hidden)return;
     const r=quick.getBoundingClientRect();positionPanel(r.left,r.top);
   }
+  function fitQuickPop(){
+    if(quick.hidden||!quickOpen)return;
+    const pop=quick.querySelector('[data-laq-pop="'+quickOpen+'"]'),btn=quick.querySelector('[data-laq-open="'+quickOpen+'"]');if(!pop||!btn||pop.hidden)return;
+    const r=quick.getBoundingClientRect(),b=btn.getBoundingClientRect(),p=pop.getBoundingClientRect();
+    const x=r.left-p.width-8>=6?r.left-p.width-8:r.right+8;
+    const pos=leiAnotFloatingPosition(x,b.top,p.width,p.height,innerWidth,innerHeight);
+    pop.style.left=pos.x+'px';pop.style.top=pos.y+'px';
+  }
+  function toggleQuickPop(id){
+    quickOpen=quickOpen===id?'':id;
+    quick.querySelectorAll('[data-laq-pop]').forEach(p=>p.hidden=p.dataset.laqPop!==quickOpen);
+    quick.querySelectorAll('[data-laq-open]').forEach(b=>{const on=b.dataset.laqOpen===quickOpen;b.setAttribute('aria-expanded',String(on));b.classList.toggle('on',on)});
+    fitQuickPop();
+  }
+  function closeQuickPop(){if(quickOpen)toggleQuickPop(quickOpen)}
   function selectionUI(){
     const s=marks[selected];
     quick.hidden=!s||panelMin;if(!s)return;
-    $('laq-name').textContent=({pen:'Traço livre',rect:'Retângulo',square:'Quadrado',circle:'Círculo',ellipse:'Elipse',arrow:'Seta',line:'Linha',text:'Texto'})[s.tool]||'Editar desenho';
     $('laq-border').value=s.color||'#202124';$('laq-width').value=Math.min(32,s.size||3);
-    $('laq-fillgroup').hidden=!(LEI_ANOT_SHAPES.has(s.tool)||s.tool==='text');
+    const fillable=LEI_ANOT_SHAPES.has(s.tool)||s.tool==='text';
+    for(const id of ['fill','opacity'])quick.querySelector('[data-laq-open="'+id+'"]').hidden=!fillable;
+    if(!fillable&&['fill','opacity'].includes(quickOpen))closeQuickPop();
     $('laq-fill').checked=!!s.fill;$('laq-color').value=s.fillColor||config.fillColor;$('laq-opacity').value=Math.round((s.fillOpacity??.3)*100);$('laq-convert').value='';
-    if(!quick.hidden){if(config.quickPos&&Number.isFinite(config.quickPos.x)&&Number.isFinite(config.quickPos.y))positionPanel(config.quickPos.x,config.quickPos.y);else fitPanel()}
+    if(!quick.hidden){if(config.quickBarPos&&Number.isFinite(config.quickBarPos.x)&&Number.isFinite(config.quickBarPos.y))positionPanel(config.quickBarPos.x,config.quickBarPos.y);else positionPanel(innerWidth-quick.offsetWidth-12,Math.max(8,(innerHeight-quick.offsetHeight)*.55))}
   }
-  function deselect(){selected=-1;panelMin=true;quick.hidden=true}
+  function deselect(){selected=-1;panelMin=true;closeQuickPop();quick.hidden=true}
   function editSelected(fn){if(!marks[selected])return;const before=clone(marks);marks[selected]=fn(marks[selected]);changed(before)}
-  function selectMark(i,open=false){selected=i;panelMin=!open;opts.hidden=true;draw();selectionUI()}
-  quick.addEventListener('click',ev=>{const action=ev.target.closest('[data-laq]')?.dataset.laq;if(!action)return;ev.stopPropagation();
+  function selectMark(i,open=false){closeQuickPop();selected=i;panelMin=!open;opts.hidden=true;draw();selectionUI()}
+  quick.addEventListener('click',ev=>{const opener=ev.target.closest('[data-laq-open]');if(opener){ev.stopPropagation();if(marks[selected])toggleQuickPop(opener.dataset.laqOpen);return}const action=ev.target.closest('[data-laq]')?.dataset.laq;if(!action)return;ev.stopPropagation();
     if(action==='done'){deselect();lastTap=null;if(readRestore){tool='read';readRestore=false;savePref();ui()}draw();return}
-    if(action==='minimize'){panelMin=true;lastTap=null;selectionUI();return}
     if(action==='delete'&&marks[selected]){const before=clone(marks);marks.splice(selected,1);deselect();changed(before);return}
     if(action==='smaller'||action==='larger'){const v=svg.viewBox.baseVal;editSelected(s=>leiAnotScale(s,action==='larger'?1.15:1/1.15,v.width,v.height))}
   });
@@ -4039,7 +4080,7 @@ function leiAnotSetup(){
     panelDrag={id:ev.pointerId,x:ev.clientX-r.left,y:ev.clientY-r.top};grip.setPointerCapture(ev.pointerId);
   });
   grip.addEventListener('pointermove',ev=>{if(panelDrag?.id!==ev.pointerId)return;ev.preventDefault();positionPanel(ev.clientX-panelDrag.x,ev.clientY-panelDrag.y)});
-  const finishPanel=ev=>{if(panelDrag?.id!==ev.pointerId)return;panelDrag=null;const r=quick.getBoundingClientRect();config.quickPos={x:r.left,y:r.top};savePref()};
+  const finishPanel=ev=>{if(panelDrag?.id!==ev.pointerId)return;panelDrag=null;const r=quick.getBoundingClientRect();config.quickBarPos={x:r.left,y:r.top};savePref()};
   grip.addEventListener('pointerup',finishPanel);grip.addEventListener('pointercancel',finishPanel);grip.addEventListener('lostpointercapture',finishPanel);
   quick.addEventListener('change',ev=>{
     const el=ev.target;if(!marks[selected])return;
@@ -4178,11 +4219,22 @@ function leiAnotSetup(){
   opts.addEventListener('input',ev=>{const el=ev.target,high=tool==='high';if(el.id==='lei-anot-cor')config.color=el.value;if(el.id==='lei-anot-larg')config[high?'high':'pen']=+el.value;if(el.id==='lei-anot-op')config[high?'highOpacity':'opacity']=+el.value;if(el.id==='lei-anot-smooth')config.smooth=+el.value;if(el.id==='lei-anot-smart')config.smart=el.checked;if(el.id==='lei-anot-rec')config.recognition=el.value;if(el.id==='lei-anot-pressure')config.pressureErase=el.checked;if(el.id==='lei-anot-pt')config.pressureThreshold=+el.value/100;if(el.id==='lei-anot-fill')config.fill=el.checked;if(el.id==='lei-anot-fc')config.fillColor=el.value;if(el.id==='lei-anot-fo')config.fillOpacity=+el.value;if(el.id==='lei-anot-font')config.textFont=el.value;if(el.id==='lei-anot-ts')config.textSize=+el.value;savePref();ui()});
   $('lei-anot-apply').onclick=()=>{const matches=s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool;const i=marks.map(matches).lastIndexOf(true);if(i<0)return;const before=clone(marks);marks[i]={...marks[i],color:config.color,size:tool==='text'?config.textSize:config.pen,opacity:config.opacity/100,fill:config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};changed(before);toast('Estilo atualizado')};
   $('lei-anot-fechar').onclick=()=>opts.hidden=true;
+  function dismissOutside(ev){
+    if(quick.hidden||!marks[selected]||quick.contains(ev.target))return;
+    if(svg.contains(ev.target)){
+      const p=point(ev),v=svg.viewBox.baseVal;
+      if(leiAnotEditHit(marks[selected],p)||leiAnotHandles(marks[selected],v.width,v.height).some(q=>leiAnotDist([q.x,q.y],p)<=16))return;
+    }
+    deselect();lastTap=null;
+    if(readRestore){tool='read';readRestore=false;savePref()}
+    draw();ui();
+  }
+  document.addEventListener('pointerdown',dismissOutside,true);
   t.addEventListener('pointerdown',readDown);t.addEventListener('pointerup',readUp);const cancelRead=()=>{readTap=null;lastTap=null};t.addEventListener('pointercancel',cancelRead);
   svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   svg.addEventListener('contextmenu',ev=>{if(tool!=='read')ev.preventDefault()});
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel();fitBar();fitOptions()};window.addEventListener('resize',resized);
-  leiAnot={refresh(){measure();ui();fitPanel();fitBar();fitOptions()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);t.removeEventListener('pointerdown',readDown);t.removeEventListener('pointerup',readUp);t.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  leiAnot={refresh(){measure();ui();fitPanel();fitBar();fitOptions()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);document.removeEventListener('pointerdown',dismissOutside,true);t.removeEventListener('pointerdown',readDown);t.removeEventListener('pointerup',readUp);t.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
 
