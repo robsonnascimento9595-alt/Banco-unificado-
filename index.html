@@ -3877,7 +3877,7 @@ function leiAnotBounds(points){
   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);
   return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y};
 }
-// Only nearby recent pen strokes form a candidate; no drawing is deleted without confirmation.
+// Share article annotations across view layouts; conversion retains undo history.
 function leiAnotLayoutInfo(key){
   const m=/^(.*)-(\d+)x(\d+)-([\d.]+)px$/.exec(key);
   return m?{mode:m[1],w:+m[2],h:+m[3],font:+m[4]}:null;
@@ -4148,7 +4148,7 @@ function leiAnotSetup(){
     const result=await leiAnotNativeInk(group);
     if(version!==inkVersion||!validInk()||!inkBox.isConnected)return;
     inkBusy=false;inkPred=result;
-    if(result.length){if(!open&&config.inkMode==='auto'&&inkEdit.hidden&&activeId===null&&tool==='pen'&&/[\p{L}]{2}/u.test(result[0])){commitInk(result[0],true);return}if(open||!inkEdit.hidden){if(!inkField.value.trim())inkField.value=result[0];renderInkChoices();inkEdit.hidden=false;inkHelp.textContent='Confirme ou edite o texto.';showInk()}}
+    if(result.length){if(!open&&config.inkMode==='auto'&&inkEdit.hidden&&activeId===null&&selected<0&&tool==='pen'&&/[\p{L}]{2}/u.test(result[0])){commitInk(result[0],true);return}if(open||!inkEdit.hidden){if(!inkField.value.trim())inkField.value=result[0];renderInkChoices();inkEdit.hidden=false;inkHelp.textContent='Confirme ou edite o texto.';showInk()}}
     else if(open){inkHelp.textContent='Não foi possível reconhecer. Digite ou use o teclado manuscrito.'}
   }
   function rememberInk(mark){
@@ -4322,9 +4322,10 @@ function leiAnotSetup(){
     const r=t.getBoundingClientRect(),w=Math.round(r.width),hh=Math.round(r.height);
     if(w<1||hh<1)return;
     const mode=leiPref(leiEstado(),'modo','esquema');
-    const next=mode+'-'+w+'x'+hh+'-'+getComputedStyle(t).fontSize;
+    const legacyKey=mode+'-'+w+'x'+hh+'-'+getComputedStyle(t).fontSize;
+    const next=legacyKey+(document.body.classList.contains('lei-full')?'|full':'|normal');
     svg.setAttribute('viewBox','0 0 '+w+' '+hh);
-    if(layout!==next){resetInk();lastTap=null;readTap=null;deselect();pressureActive=false;layout=next;geometry=textGeometry(w,hh,mode,next);if(!shared){shared=layouts._sharedV1?.version===1&&Array.isArray(layouts._sharedV1.records)?clone(layouts._sharedV1):leiAnotSyncMigrate(layouts);layouts._sharedV1=shared;if(shared.records.length&&!LS.set(key,layouts))unsaved=true}for(const r of shared.records)if(!r.anchor&&r.layout?.key===next)r.anchor=leiAnotSyncAnchor(r.mark,geometry);marks=shared.records.map(r=>({...leiAnotSyncProject(r,geometry),_syncId:r.id}));projected=new Map(marks.map(s=>{const mark=clone(s);delete mark._syncId;return [s._syncId,JSON.stringify(mark)]}));undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
+    if(layout!==next){resetInk();lastTap=null;readTap=null;deselect();pressureActive=false;layout=next;geometry=textGeometry(w,hh,mode,next);if(!shared){shared=layouts._sharedV1?.version===1&&Array.isArray(layouts._sharedV1.records)?clone(layouts._sharedV1):leiAnotSyncMigrate(layouts);layouts._sharedV1=shared;if(shared.records.length&&!LS.set(key,layouts))unsaved=true}let anchored=false;for(const r of shared.records)if(!r.anchor&&r.layout?.key===legacyKey){r.layout.key=next;r.anchor=leiAnotSyncAnchor(r.mark,geometry);anchored=true}if(anchored&&!LS.set(key,layouts))unsaved=truemarks=shared.records.map(r=>({...leiAnotSyncProject(r,geometry),_syncId:r.id}));projected=new Map(marks.map(s=>{const mark=clone(s);delete mark._syncId;return [s._syncId,JSON.stringify(mark)]}));undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
   }
   function changed(before){undo.push(before);if(undo.length>30)undo.shift();redo=[];persist();draw();ui();selectionUI()}
   function point(ev){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return [Math.round(Math.max(0,Math.min(v.width,(ev.clientX-r.left)*v.width/r.width))*10)/10,Math.round(Math.max(0,Math.min(v.height,(ev.clientY-r.top)*v.height/r.height))*10)/10]}
