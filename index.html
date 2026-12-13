@@ -112,7 +112,7 @@ body.lei-full .lei-leitor>.lei-chips{display:none!important}
 
 /* Lei seca: barra lateral de anotação manual */
 .lei-leitor.lei-anotavel{padding-left:64px}
-.lei-texto.lei-desenhavel{position:relative;isolation:isolate}
+.lei-texto.lei-desenhavel{position:relative;isolation:isolate;touch-action:manipulation}
 .lei-desenho-svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4}
 .lei-desenho-svg.ativo{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .lei-desenho-svg *{pointer-events:none}
@@ -3896,6 +3896,17 @@ function leiAnotResize(s,handle,dx,dy,w,h){
   if(Math.abs((r-x)-(d-y))>.5){if(kind==='square')kind='rect';if(kind==='circle')kind='ellipse'}
   return {...s,tool:kind,points:s.points.map(transform),...(s.rawPoints?{rawPoints:s.rawPoints.map(transform)}:{})};
 }
+function leiAnotEditHit(s,p){
+  if(leiAnotHit(s,p))return true;
+  if(!LEI_ANOT_SHAPES.has(s.tool))return false;
+  const b=leiAnotBounds(s.points);
+  if(!b.w||!b.h)return false;
+  if(s.tool==='ellipse'||s.tool==='circle')return ((p[0]-b.x-b.w/2)/(b.w/2))**2+((p[1]-b.y-b.h/2)/(b.h/2))**2<=1;
+  return p[0]>=b.x&&p[0]<=b.x+b.w&&p[1]>=b.y&&p[1]<=b.y+b.h;
+}
+function leiAnotDoubleTap(last,next){
+  return !!last&&last.index===next.index&&last.type===next.type&&next.time-last.time>=0&&next.time-last.time<=380&&leiAnotDist(last.p,next.p)<=24;
+}
 function leiAnotPressure(ev,enabled,threshold){return !!enabled&&ev.pointerType==='pen'&&Number.isFinite(ev.pressure)&&ev.pressure>=threshold&&ev.pressure<=1}
 function leiAnotStop(){
   if(!leiAnot)return;
@@ -3913,7 +3924,7 @@ function leiAnotSetup(){
   bar.innerHTML=button('☰','Recolher ou abrir ferramentas','data-la-action','toggle')+
     LEI_ANOT_TOOLS.map(([k,s,title])=>button(s,title,'data-la-tool',k,'data-anot-hide aria-pressed="false"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+LEI_ANOT_COLORS.map((c,i)=>button('', ['Preto','Vermelho','Azul','Roxo','Amarelo','Verde'][i],'data-la-color',c,'data-anot-hide class="lei-anotcor" style="--ac:'+c+'"')).join('')+
-    '<div class="lei-anotdiv" data-anot-hide></div>'+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('☷','Editar forma selecionada','data-la-action','edit-shape','data-anot-hide hidden aria-expanded="false"')+button('↶','Desfazer','data-la-action','undo','data-anot-hide')+button('↷','Refazer','data-la-action','redo','data-anot-hide')+button('♲','Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
+    '<div class="lei-anotdiv" data-anot-hide></div>'+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('↶','Desfazer','data-la-action','undo','data-anot-hide')+button('↷','Refazer','data-la-action','redo','data-anot-hide')+button('♲','Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
   reader.append(bar);
   const opts=document.createElement('div');opts.className='lei-anotopts';opts.hidden=true;opts.innerHTML='<b>Ajustar anotação</b><label>Cor do traço / texto <input type="color" id="lei-anot-cor"></label><label>Espessura <b id="lei-anot-lv"></b><input type="range" id="lei-anot-larg" min="1" max="32"></label><label>Opacidade <b id="lei-anot-ov"></b><input type="range" id="lei-anot-op" min="10" max="100"></label><div id="lei-anot-smooth-group"><label>Suavização da escrita <select id="lei-anot-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label><small>Reduz o tremido sem alterar as palavras.</small><label><input type="checkbox" id="lei-anot-smart"> Corrigir formas desenhadas com a caneta</label><label>Sensibilidade <select id="lei-anot-rec"><option value="normal">Normal</option><option value="strong">Forte</option></select></label></div><label><input type="checkbox" id="lei-anot-pressure"> Pressão forte da caneta = borracha</label><label>Pressão para apagar <b id="lei-anot-pv"></b><input type="range" id="lei-anot-pt" min="55" max="95" step="5"></label><div id="lei-anot-text-group" hidden><label>Fonte <select id="lei-anot-font"><option value="clean">Limpa</option><option value="serif">Serifada</option><option value="hand">Cursiva (se disponível)</option></select></label><label>Tamanho do texto <b id="lei-anot-tv"></b><input type="range" id="lei-anot-ts" min="12" max="48"></label></div><div id="lei-anot-fill-group" hidden><label><input type="checkbox" id="lei-anot-fill"> Fundo colorido</label><label>Cor do fundo <input type="color" id="lei-anot-fc"></label><label>Opacidade do fundo <b id="lei-anot-fv"></b><input type="range" id="lei-anot-fo" min="0" max="100"></label><button type="button" class="sm" id="lei-anot-apply">Aplicar à última forma / texto</button></div><p>Use ☝ para rolar, selecionar palavras e ler normalmente.</p><button type="button" class="sm" id="lei-anot-fechar">Fechar e desenhar</button>';reader.append(opts);
   const quick=document.createElement('section');quick.className='lei-anotquick';quick.hidden=true;quick.setAttribute('aria-label','Editar desenho selecionado');
@@ -3922,7 +3933,7 @@ function leiAnotSetup(){
   const msg=document.createElement('p');msg.className='lei-anotmsg';msg.setAttribute('aria-live','polite');t.insertAdjacentElement('beforebegin',msg);
   const key=P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
   let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:true,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,collapsed:innerWidth<480},LS.get(prefKey,{}));
-  let tool=LEI_ANOT_TOOLS.some(x=>x[0]===config.lastTool&&x[0]!=='erase')&&!config.collapsed?config.lastTool:'read',previousTool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=false,panelDrag=null;
+  let tool=LEI_ANOT_TOOLS.some(x=>x[0]===config.lastTool&&x[0]!=='erase')&&!config.collapsed?config.lastTool:'read',previousTool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,lastTap=null,readTap=null,readRestore=false;
   const clone=x=>JSON.parse(JSON.stringify(x));
   const savePref=()=>{if(tool!=='erase')config.lastTool=tool;return LS.set(prefKey,config)};
   const status=()=>{msg.textContent=(pressureActive?'Borracha por pressão · solte a caneta para voltar.':tool==='read'?'Leitura · role normalmente.':'Anotação · '+(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||''))+ (marks.length?' · '+marks.length+(unsaved?' anotação(ões) ainda não salva(s).':' anotação(ões) salva(s) nesta disposição.'):Object.keys(layouts).some(k=>k!==layout&&layouts[k]?.length)?' · Há desenhos salvos em outro tamanho/orientação ou modo de leitura.':'');};
@@ -3974,8 +3985,7 @@ function leiAnotSetup(){
     const r=quick.getBoundingClientRect();positionPanel(r.left,r.top);
   }
   function selectionUI(){
-    const s=marks[selected],edit=bar.querySelector('[data-la-action=edit-shape]');
-    edit.hidden=!s;edit.classList.toggle('on',!!s&&panelMin);edit.setAttribute('aria-expanded',String(!!s&&!panelMin));
+    const s=marks[selected];
     quick.hidden=!s||panelMin;if(!s)return;
     $('laq-name').textContent=({pen:'Traço livre',rect:'Retângulo',square:'Quadrado',circle:'Círculo',ellipse:'Elipse',arrow:'Seta',line:'Linha',text:'Texto'})[s.tool]||'Editar desenho';
     $('laq-border').value=s.color||'#202124';$('laq-width').value=Math.min(32,s.size||3);
@@ -3983,12 +3993,12 @@ function leiAnotSetup(){
     $('laq-fill').checked=!!s.fill;$('laq-color').value=s.fillColor||config.fillColor;$('laq-opacity').value=Math.round((s.fillOpacity??.3)*100);$('laq-convert').value='';
     if(!quick.hidden){if(config.quickPos&&Number.isFinite(config.quickPos.x)&&Number.isFinite(config.quickPos.y))positionPanel(config.quickPos.x,config.quickPos.y);else fitPanel()}
   }
-  function deselect(){selected=-1;panelMin=false;quick.hidden=true;const b=bar.querySelector('[data-la-action=edit-shape]');b.hidden=true;b.classList.remove('on');b.setAttribute('aria-expanded','false')}
+  function deselect(){selected=-1;panelMin=true;quick.hidden=true}
   function editSelected(fn){if(!marks[selected])return;const before=clone(marks);marks[selected]=fn(marks[selected]);changed(before)}
-  function selectMark(i){selected=i;panelMin=false;opts.hidden=true;draw();selectionUI()}
+  function selectMark(i,open=false){selected=i;panelMin=!open;opts.hidden=true;draw();selectionUI()}
   quick.addEventListener('click',ev=>{const action=ev.target.closest('[data-laq]')?.dataset.laq;if(!action)return;ev.stopPropagation();
-    if(action==='done'){deselect();draw();return}
-    if(action==='minimize'){panelMin=true;selectionUI();return}
+    if(action==='done'){deselect();lastTap=null;if(readRestore){tool='read';readRestore=false;savePref();ui()}draw();return}
+    if(action==='minimize'){panelMin=true;lastTap=null;selectionUI();return}
     if(action==='delete'&&marks[selected]){const before=clone(marks);marks.splice(selected,1);deselect();changed(before);return}
     if(action==='smaller'||action==='larger'){const v=svg.viewBox.baseVal;editSelected(s=>leiAnotScale(s,action==='larger'?1.15:1/1.15,v.width,v.height))}
   });
@@ -4033,29 +4043,51 @@ function leiAnotSetup(){
     const mode=leiPref(leiEstado(),'modo','esquema');
     const next=mode+'-'+w+'x'+hh+'-'+getComputedStyle(t).fontSize;
     svg.setAttribute('viewBox','0 0 '+w+' '+hh);
-    if(layout!==next){deselect();pressureActive=false;layout=next;marks=clone(layouts[layout]||[]);unsaved=false;undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
+    if(layout!==next){lastTap=null;readTap=null;deselect();pressureActive=false;layout=next;marks=clone(layouts[layout]||[]);unsaved=false;undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
   }
   function changed(before){undo.push(before);if(undo.length>30)undo.shift();redo=[];persist();draw();ui();selectionUI()}
   function point(ev){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return [Math.round(Math.max(0,Math.min(v.width,(ev.clientX-r.left)*v.width/r.width))*10)/10,Math.round(Math.max(0,Math.min(v.height,(ev.clientY-r.top)*v.height/r.height))*10)/10]}
   function hit(p){for(let i=marks.length-1;i>=0;i--)if(leiAnotHit(marks[i],p))return i;return -1}
+  function editHit(p){for(let i=marks.length-1;i>=0;i--)if(leiAnotEditHit(marks[i],p))return i;return -1}
+  function tapObject(i,p,ev){
+    if(i<0){lastTap=null;return false}
+    const next={index:i,p,type:ev.pointerType,time:performance.now()};
+    if(leiAnotDoubleTap(lastTap,next)){
+      lastTap=null;
+      if(tool==='read'){tool='move';readRestore=true;config.collapsed=false;ui()}
+      window.getSelection()?.removeAllRanges();selectMark(i,true);return true;
+    }
+    lastTap=next;return false;
+  }
+  function readDown(ev){
+    if(tool!=='read'||ev.button>0||ev.target.closest('button,input,select,textarea,a'))return;
+    const p=point(ev),i=editHit(p);readTap=i>=0?{id:ev.pointerId,p,i,time:performance.now()}:null;
+  }
+  function readUp(ev){
+    if(tool!=='read'||readTap?.id!==ev.pointerId)return;
+    const r=readTap;readTap=null;const p=point(ev);
+    if(leiAnotDist(r.p,p)>9||performance.now()-r.time>450||editHit(p)!==r.i){lastTap=null;return}
+    if(tapObject(r.i,p,ev)){ev.preventDefault();ev.stopPropagation()}
+  }
   function down(ev){
     if(tool==='read'||activeId!==null||ev.button>0||!layout)return;
     ev.preventDefault();window.getSelection()?.removeAllRanges();activeId=ev.pointerId;svg.setPointerCapture(ev.pointerId);
-    const p=point(ev),before=clone(marks);
+    const p=point(ev),before=clone(marks),tapIndex=editHit(p);
     if(marks[selected]&&tool!=='erase'&&!leiAnotPressure(ev,config.pressureErase,config.pressureThreshold)){
       const v=svg.viewBox.baseVal,handles=leiAnotHandles(marks[selected],v.width,v.height);
       const nearest=handles.map(q=>({...q,dist:leiAnotDist([q.x,q.y],p)})).sort((a,b)=>a.dist-b.dist)[0];
-      if(nearest&&nearest.dist<=16){drag={before,resize:selected,handle:nearest.k,start:p};return}
+      if(nearest&&nearest.dist<=16){lastTap=null;drag={before,resize:selected,handle:nearest.k,start:p};return}
     }
     deselect();pressureActive=tool!=='erase'&&leiAnotPressure(ev,config.pressureErase,config.pressureThreshold);
-    if(tool==='erase'||pressureActive){drag={before};ui();const ix=hit(p);if(ix>=0)marks.splice(ix,1);draw();return}
-    if(tool==='move'){const ix=hit(p);drag={before,ix,start:p};if(ix>=0)selectMark(ix);return}
-    const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?config.high:config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};drag={before,start:p};draw();
+    if(tool==='erase'||pressureActive){lastTap=null;drag={before};ui();const ix=hit(p);if(ix>=0)marks.splice(ix,1);draw();return}
+    if(tool==='move'){const ix=editHit(p);drag={before,ix,start:p,tapIndex,time:performance.now(),travel:0};if(ix>=0)selectMark(ix,false);else draw();return}
+    const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?config.high:config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};drag={before,start:p,tapIndex,time:performance.now(),travel:0};draw();
   }
   function move(ev){
     if(ev.pointerId!==activeId||!drag)return;ev.preventDefault();const p=point(ev);
+    if(drag.start)drag.travel=Math.max(drag.travel||0,leiAnotDist(drag.start,p));
     if(drag.resize!==undefined){const v=svg.viewBox.baseVal;marks[drag.resize]=leiAnotResize(drag.before[drag.resize],drag.handle,p[0]-drag.start[0],p[1]-drag.start[1],v.width,v.height);draw();return}
-    if(tool!=='erase'&&!pressureActive&&leiAnotPressure(ev,config.pressureErase,config.pressureThreshold)){pressureActive=true;draft=null;deselect();ui()}
+    if(tool!=='erase'&&!pressureActive&&leiAnotPressure(ev,config.pressureErase,config.pressureThreshold)){pressureActive=true;lastTap=null;draft=null;deselect();ui()}
     if(tool==='erase'||pressureActive){const i=hit(p);if(i>=0){marks.splice(i,1);draw()}else draw();return}
     if(tool==='move'){if(drag.ix>=0){const src=drag.before[drag.ix],dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];marks[drag.ix]={...src,points:src.points.map(a=>[Math.round((a[0]+dx)*10)/10,Math.round((a[1]+dy)*10)/10])};draw()}return}
     if(!draft||tool==='text')return;
@@ -4065,24 +4097,29 @@ function leiAnotSetup(){
   }
   function up(ev){
     if(ev.pointerId!==activeId||!drag)return;ev.preventDefault();
-    const before=drag.before, canceled=ev.type==='pointercancel';activeId=null;pressureActive=false;
-    if(canceled){marks=before;draft=null;drag=null;deselect();if(tool==='erase'){tool=previousTool;savePref()}draw();ui();return}
+    const before=drag.before, canceled=ev.type==='pointercancel',wasPressure=pressureActive;activeId=null;pressureActive=false;
+    if(canceled){lastTap=null;marks=before;draft=null;drag=null;deselect();if(tool==='erase'){tool=previousTool;savePref()}draw();ui();return}
+    if(!wasPressure&&tool!=='erase'&&drag.resize===undefined&&drag.tapIndex>=0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=450&&editHit(drag.start)===drag.tapIndex){
+      const i=drag.tapIndex,p=point(ev);marks=before;draft=null;drag=null;
+      if(!tapObject(i,p,ev)){if(tool==='move')selectMark(i,false);else{deselect();draw()}}
+      ui();return;
+    }
+    lastTap=null;
     if(draft){
       if(tool==='text'){const value=window.prompt('Escreva sua anotação:','');if(value?.trim())draft.text=value.trim().slice(0,250);else draft=null}
       else if(!['pen','high'].includes(tool))draft.points=leiAnotPoints(tool,drag.start,point(ev));
       else {const end=point(ev),last=draft.points.at(-1);if(Math.hypot(last[0]-end[0],last[1]-end[1])>=1&&draft.points.length<2500)draft.points.push(end)}
       if(draft&&draft.tool==='pen'&&config.smart){const shape=leiAnotRecognize(draft.points,config.recognition);if(shape)draft={...draft,rawPoints:draft.points,...shape,fill:!!config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100}}
-      if(draft){if(marks.length<400){marks.push(draft);if(LEI_ANOT_SHAPES.has(draft.tool)||['arrow','line'].includes(draft.tool)||(draft.tool==='pen'&&config.smart&&draft.points.length>=3&&(()=>{const b=leiAnotBounds(draft.points);return Math.min(b.w,b.h)>=15&&Math.max(b.w,b.h)>=35&&leiAnotDist(draft.points[0],draft.points.at(-1))<=Math.hypot(b.w,b.h)*.65})())){selected=marks.length-1;opts.hidden=true;}}else toast('Limite de 400 desenhos nesta disposição do artigo.')}
+      if(draft){if(marks.length<400){marks.push(draft);deselect();}else toast('Limite de 400 desenhos nesta disposição do artigo.')}
     }
     draft=null;drag=null;if(tool==='erase'){tool=previousTool;savePref()}if(JSON.stringify(before)!==JSON.stringify(marks))changed(before);else{draw();ui();selectionUI()}
   }
   bar.addEventListener('click',ev=>{
     const b=ev.target.closest('button');if(!b)return;ev.stopPropagation();const action=b.dataset.laAction;
-    if(b.dataset.laTool){deselect();draw();const next=b.dataset.laTool;if(next==='erase'&&tool!=='erase')previousTool=tool;if(next==='erase'&&tool==='erase')tool=previousTool;else tool=next;if(tool==='high'&&config.color==='#202124')config.color='#e5a221';opts.hidden=!(LEI_ANOT_SHAPES.has(tool)||tool==='text');ui();savePref();return}
+    if(b.dataset.laTool){lastTap=null;readRestore=false;deselect();draw();const next=b.dataset.laTool;if(next==='erase'&&tool!=='erase')previousTool=tool;if(next==='erase'&&tool==='erase')tool=previousTool;else tool=next;if(tool==='high'&&config.color==='#202124')config.color='#e5a221';opts.hidden=true;ui();savePref();return}
     if(b.dataset.laColor){config.color=b.dataset.laColor;savePref();ui();return}
     if(action==='toggle'){config.collapsed=!config.collapsed;if(config.collapsed){tool='read';opts.hidden=true;deselect();draw()}savePref();ui();return}
-    if(action==='edit-shape'&&marks[selected]){panelMin=!panelMin;opts.hidden=true;selectionUI();return}
-    if(action==='options'){deselect();draw();opts.hidden=!opts.hidden;return}
+    if(action==='options'){lastTap=null;deselect();draw();opts.hidden=!opts.hidden;return}
     if(action==='undo'&&undo.length){deselect();redo.push(clone(marks));marks=undo.pop();persist();draw();ui();return}
     if(action==='redo'&&redo.length){deselect();undo.push(clone(marks));marks=redo.pop();persist();draw();ui();return}
     if(action==='clear'&&marks.length&&window.confirm('Apagar apenas os desenhos desta disposição do artigo? As marcações de texto permanecem.')){const before=clone(marks);deselect();marks=[];changed(before)}
@@ -4090,10 +4127,11 @@ function leiAnotSetup(){
   opts.addEventListener('input',ev=>{const el=ev.target,high=tool==='high';if(el.id==='lei-anot-cor')config.color=el.value;if(el.id==='lei-anot-larg')config[high?'high':'pen']=+el.value;if(el.id==='lei-anot-op')config[high?'highOpacity':'opacity']=+el.value;if(el.id==='lei-anot-smooth')config.smooth=+el.value;if(el.id==='lei-anot-smart')config.smart=el.checked;if(el.id==='lei-anot-rec')config.recognition=el.value;if(el.id==='lei-anot-pressure')config.pressureErase=el.checked;if(el.id==='lei-anot-pt')config.pressureThreshold=+el.value/100;if(el.id==='lei-anot-fill')config.fill=el.checked;if(el.id==='lei-anot-fc')config.fillColor=el.value;if(el.id==='lei-anot-fo')config.fillOpacity=+el.value;if(el.id==='lei-anot-font')config.textFont=el.value;if(el.id==='lei-anot-ts')config.textSize=+el.value;savePref();ui()});
   $('lei-anot-apply').onclick=()=>{const matches=s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool;const i=marks.map(matches).lastIndexOf(true);if(i<0)return;const before=clone(marks);marks[i]={...marks[i],color:config.color,size:tool==='text'?config.textSize:config.pen,opacity:config.opacity/100,fill:config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};changed(before);toast('Estilo atualizado')};
   $('lei-anot-fechar').onclick=()=>opts.hidden=true;
+  t.addEventListener('pointerdown',readDown);t.addEventListener('pointerup',readUp);const cancelRead=()=>{readTap=null;lastTap=null};t.addEventListener('pointercancel',cancelRead);
   svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   svg.addEventListener('contextmenu',ev=>{if(tool!=='read')ev.preventDefault()});
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel()};window.addEventListener('resize',resized);
-  leiAnot={refresh(){measure();ui();fitPanel()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  leiAnot={refresh(){measure();ui();fitPanel()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);t.removeEventListener('pointerdown',readDown);t.removeEventListener('pointerup',readUp);t.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
 
