@@ -2931,7 +2931,35 @@ const PL=()=>Object.values(PROVAS);
 const BAS=['Português','Raciocínio Lógico','Informática'];
 const mats=g=>[...new Set(pool().filter(q=>!g||q.grupo===g).map(q=>q.m))];
 const MATS=[['port','Português'],['rlm','Raciocínio Lógico'],['info','Informática'],['const','Constitucional'],['adm','Administrativo'],['civil','Civil / LINDB']];
-const MOTIVOS=['Não sabia o conteúdo','Confundi conceitos','Falta de atenção','Caí na pegadinha','Interpretação do texto','Erro de cálculo','Chutei / tempo'];
+const CONFIANCA_Q={certeza:'Tenho certeza',duvida:'Estou em dúvida',chute:'Foi um chute'};
+const MOTIVO_TREINO={'Não sabia o conteúdo':'Releia a fundamentação ou teoria e refaça os erros.','Confundi conceitos':'Compare os conceitos nas justificativas das alternativas.','Falta de atenção':'Treine comandos negativos, exceções e palavras restritivas.','Caí na pegadinha':'Faça o treino de distratores FCC.','Interpretação do texto':'Identifique o comando e volte ao trecho que sustenta a resposta.','Erro de cálculo':'Refaça a conta por etapas e confira o resultado.','Chutei / tempo':'Resolva novamente sem pressa e registre sua confiança.','Troquei a resposta correta':'Revise por que mudou a alternativa antes de confirmar.'};
+function acertosInseguros(log){
+  const m=new Map();for(const x of log)if(x.q)m.set(x.q,x);
+  return [...m.values()].filter(x=>x.ok&&!QB[x.q]?.anulada&&['duvida','chute'].includes(x.conf)).map(x=>x.q);
+}
+function distratorTags(q){
+  if(PROVAS[q.prova]?.banca!=='FCC')return [];
+  const tags=[],e=norm(q.e),alternativas=(q.o||[]).map(norm);
+  if(/\b(exceto|incorret[ao]s?|nao se (?:inclui|aplica|admite|enquadra)|nao (?:esta|constitui|corresponde|representa|podera|pode|deve))\b/.test(e))tags.push('Comando negativo / exceção');
+  if(alternativas.some(a=>/\b(sempre|nunca|somente|apenas|exclusivamente|em qualquer caso|em nenhuma hipotese|obrigatoriamente|vedad[ao]s?|independentemente)\b/.test(a)))tags.push('Termos absolutos / restritivos');
+  if(q.it||/\bI\s*[. –-].*\bII\s*[. –-]/s.test(q.e))tags.push('Combinação de itens');
+  if(alternativas.filter(a=>/\b\d+\b/.test(a)).length>=3)tags.push('Números ou prazos');
+  if(q.p)tags.push('Pegadinha comentada');
+  return tags;
+}
+function confiancaHTML(qi,shown,q){
+  const c=(S.confSent||{})[qi]||(!Object.hasOwn(S.sent,qi)?S.conf?.[qi]:null);
+  if(!Object.hasOwn(S.sent,qi)&&!S.fin)return '<div class="why"><b>Qual sua confiança?</b> <small class="mut">Opcional · antes de confirmar</small><div class="row" style="margin-top:6px">'+Object.entries(CONFIANCA_Q).map(([k,t])=>'<button type="button" class="'+(c===k?'on':'')+'" aria-pressed="'+(c===k)+'" data-act="conf-q" data-conf="'+k+'">'+esc(t)+'</button>').join('')+'</div></div>';
+  if(!c)return '';
+  return '<p class="mut">Confiança registrada: <b>'+esc(CONFIANCA_Q[c]||c)+'</b>'+(shown&&!q.anulada&&isOk(q,S.sent[qi])&&c!=='certeza'?' · Acerto com dúvida ou chute.':'')+'</p>';
+}
+function diagnosticoHTML(){
+  const l=errosEscopo().filter(e=>!e.res),counts={};
+  for(const e of l)if(e.why)counts[e.why]=(counts[e.why]||0)+1;
+  const itens=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  return '<details class="card"><summary><b>Diagnóstico dos erros</b></summary><p class="mut">Motivos dos erros pendentes deste modo. '+l.filter(e=>!e.why).length+' sem diagnóstico.</p>'+ (itens.length?itens.map(([m,n])=>'<p><b>'+esc(m)+' · '+n+'</b><br>'+esc(MOTIVO_TREINO[m]||'Refaça as questões deste motivo.')+'</p><button class="sm" data-act="quick" data-k="motivo" data-motivo="'+esc(m)+'" data-n="20">Treinar este motivo</button>').join(''):'<p class="mut">Marque o motivo após errar para receber recomendações.</p>')+'</details>';
+}
+const MOTIVOS=['Não sabia o conteúdo','Confundi conceitos','Falta de atenção','Caí na pegadinha','Interpretação do texto','Erro de cálculo','Chutei / tempo','Troquei a resposta correta'];
 
 function gab(q){const p=PROVAS[q.prova]||{};if(q.anulada)return'def';if(q.a==null||p.gabarito==='aguardando'||p.gabarito==='pendente'||p.gabarito==='a_confirmar')return'pend';return p.gabarito==='preliminar'?'prov':p.gabarito==='definitivo'?'def':p.gabarito==='pos_recursos'?'pos':'prop'}
 const canCorrect=q=>gab(q)!=='pend';
@@ -2957,7 +2985,7 @@ function estadoConjunto(r){
   const velho=LS.get(P+'st-'+r,null);if(!velho?.qs?.length)return {};
   const ids=velho.qs.filter(id=>noEscopo(QB[id]));if(!ids.length)return {};
   const st={...velho,qs:ids,cur:Math.max(0,ids.indexOf(velho.qs[velho.cur]))};
-  for(const k of ['ans','sent','mk','sk','cut','vx','hist','why','rv','qt','us','logged'])if(velho[k])st[k]=Object.fromEntries(Object.entries(velho[k]).filter(([id])=>ids.includes(id)));
+  for(const k of ['ans','sent','mk','sk','cut','vx','hist','why','rv','qt','us','logged','conf','confSent'])if(velho[k])st[k]=Object.fromEntries(Object.entries(velho[k]).filter(([id])=>ids.includes(id)));
   if(ids.length!==velho.qs.length)st.used=Object.values(st.qt||{}).reduce((a,b)=>a+b,0);
   return st;
 }
@@ -2997,7 +3025,7 @@ function getSetOriginal(r){
     const T={rr:'Revisão Relâmpago ',opgab:'Operação Gabarito ',adapt:'Simulado adaptativo '}[m[1]];
     return{title:T+dd,kind:m[1],dyn:1,dur:m[1]==='opgab'?3*3600:m[1]==='rr'?30*60:20*180,date:dd+'/'+d.slice(0,4),qs}}
   return null}
-const blank=()=>({ans:{},sent:{},cur:0,used:0,paused:false,fin:false,tab:'q',mk:{},sk:{},cut:{},vx:{},hist:{},why:{},rv:{},qt:{},us:{},day:'',mode:'hora'});
+const blank=()=>({ans:{},sent:{},cur:0,used:0,paused:false,fin:false,tab:'q',mk:{},sk:{},cut:{},vx:{},hist:{},why:{},conf:{},confSent:{},rv:{},qt:{},us:{},day:'',mode:'hora'});
 let route='',S=null,SET=null,TOOL=null,FOC=null;
 function save(){if(!S||!route)return;LS.set(SK(route),S)}
 
@@ -3148,11 +3176,14 @@ function vidPlay(id){if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;const box=documen
 let FCCINC=null;
 function fccSelo(q){if(!FCCINC){FCCINC={};QL.forEach(x=>{if((PROVAS[x.prova]||{}).banca!=='FCC')return;const k=x.m+'|'+(x.t||'');FCCINC[k]=(FCCINC[k]||0)+1})}
   const n=FCCINC[q.m+'|'+(q.t||'')]||0;return n>=5?`<div class="fcc-selo">${ic('fire')}Cai muito na FCC · ${n} questões deste assunto no banco</div>`:''}
-function quickSet(k,n){const lg=logEscopo(),done=new Set(lg.map(x=>x.q)),wr=new Set(errAll().filter(e=>!e.res).map(e=>e.q));
+function quickSet(k,n,motivo=''){const lg=logEscopo(),done=new Set(lg.map(x=>x.q)),wr=new Set(errAll().filter(e=>!e.res).map(e=>e.q));
   let l=treinoPool().filter(q=>simOk(q)&&canCorrect(q)&&!q.anulada);let t='';
   if(k==='new'){l=l.filter(q=>!done.has(q.id));t='Questões não feitas'}
   else if(k==='err'){l=l.filter(q=>wr.has(q.id));t='Meus erros'}
-  else t='Rápidas';
+  else if(k==='motivo'){const ids=new Set(errosEscopo().filter(e=>!e.res&&e.why===motivo).map(e=>e.q));l=l.filter(q=>ids.has(q.id));t='Diagnóstico · '+motivo}
+   else if(k==='inseguro'){const ids=new Set(acertosInseguros(lg));l=l.filter(q=>ids.has(q.id));t='Acertos com dúvida ou chute'}
+   else if(k==='distrator'){l=l.filter(q=>distratorTags(q).length);t='Distratores FCC'}
+   else t='Rápidas';
   if(!l.length)return toast(k==='err'?'Nenhum erro pendente 👏':'Nenhuma questão nessa escolha');
   l=shuffle(l,seeded(Date.now()%2147483647)).sort((a,b)=>Number(PROVAS[b.prova]?.banca==='FCC')-Number(PROVAS[a.prova]?.banca==='FCC')).slice(0,n);
   const id=String(Date.now()),c=LS.get(P+'cust',{});c[id]={title:t+' ('+l.length+')',qs:l.map(q=>q.id),dur:l.length*3*60};LS.set(P+'cust',c);go('cust-'+id)}
@@ -4691,7 +4722,8 @@ function matBlock(list,title,icon){const wm=weakMats();return`<div class="card">
 function questoesPage(){const bas=mats('basicas'),esp=mats('especificas');
   const lg0=logEscopo(),feitas0=new Set(lg0.map(x=>x.q)),novas0=treinoPool().filter(q=>simOk(q)&&canCorrect(q)&&!feitas0.has(q.id)).length,err0=new Set(errosEscopo().filter(e=>!e.res&&simOk(QB[e.q])&&(!estudoSoLidos()||estudoLido(QB[e.q]))).map(e=>e.q)).size;
   pageWrap('questoes','Resolver questões',seletorEstudo()+estudoMarcacoes()+`<div class="qchips"><button data-act="quick" data-k="new" data-n="20">${ic('play')}Só não feitas <b>${novas0}</b></button><button data-act="quick" data-k="err" data-n="30">${ic('cap')}Só erradas <b>${err0}</b></button><button data-go="favs">${ic('bm')}Favoritas <b>${getSet('favs').qs.length}</b></button><button data-go="montar">${ic('con')}Banca e ano</button></div>
-  <p class="mut">${pool().length} questões neste modo · regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
+  <div class="card"><b>Treino direcionado</b><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="quick" data-k="distrator" data-n="20">Distratores FCC (${treinoPool().filter(q=>simOk(q)&&!q.anulada&&distratorTags(q).length).length})</button><button class="btn ghost" data-act="quick" data-k="inseguro" data-n="20">Acertos inseguros (${treinoPool().filter(q=>simOk(q)&&!q.anulada&&acertosInseguros(logEscopo()).includes(q.id)).length})</button></div><p class="mut">Distratores: seleção de questões reais por sinais no enunciado ou alternativas, não por classificação oficial. Acertos inseguros continuam valendo pontos.</p></div>
+   <p class="mut">${pool().length} questões neste modo · regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
   ${matBlock(bas,'Matérias Básicas','books')}${matBlock(esp,'Matérias Específicas','scale')}
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Por concurso</div>${PL().some(p=>pool().some(q=>q.prova===p.id))?PL().filter(p=>pool().some(q=>q.prova===p.id)).map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
   <div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="montar">Montar simulado</button><button class="btn ghost" data-go="favs">${ic('bm')}Favoritas (${getSet('favs').qs.length})</button><button class="btn ghost" data-go="busca">${ic('search')}Buscar</button><button class="btn ghost" data-go="importar">Importar questões</button></div>`)}
@@ -4894,7 +4926,7 @@ function errBody(){const all=errosEscopo(),td=today(),pend=all.filter(e=>!e.res)
 function copyErr(){const all=errosEscopo(),td=today(),list=erF==='hoje'?all.filter(e=>e.day===td):all;
   if(!list.length)return toast('Nenhum erro para copiar');
   copy(list.map((e,n)=>{const q=QB[e.q];return`${n+1}) [${q.m}] ${q.e}\nCerta: ${L[q.a]}) ${q.o[q.a]}\nMarquei: ${L[e.k]}) ${q.o[e.k]}`}).join('\n\n'))}
-function errosPage(){pageWrap('revisoes','Caderno de erros',seletorEstudo()+errBody())}
+function errosPage(){pageWrap('revisoes','Caderno de erros',seletorEstudo()+diagnosticoHTML()+errBody())}
 
 /* ---------- perfil, backup e sincronização ---------- */
 function backupData(cloud){const o={};lsKeys().forEach(k=>{if(k===P+'bkp-v2'||k===P+'lei-dispositivo')return;if(cloud&&/^bu3-(pad|ink)-/.test(k))return;try{o[k]=localStorage.getItem(k)}catch(e){}});return JSON.stringify({app:'banco-unificado',versao:4,quando:new Date().toString(),dados:o})}
@@ -5166,6 +5198,9 @@ function questao(m){
   ${shown&&q.r?`<details class="rc"><summary>Resolução completa</summary><div style="white-space:pre-wrap">${esc(q.r)}</div></details>`:''}
   ${shown?legHTML(q):''}
   ${shown&&!ok?`<div class="why"><b>Por que errei?</b><div class="row" style="margin-top:8px">${MOTIVOS.map(w=>`<button class="${S.why[qi]===w?'on':''}" data-act="why" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`:''}
+  ${shown&&!ok&&S.why[qi]?'<p class="mut">Próximo passo: '+esc(MOTIVO_TREINO[S.why[qi]]||'Refaça o assunto.')+'</p>':''}
+  ${confiancaHTML(qi,shown,q)}
+  ${shown&&!q.anulada&&distratorTags(q).length?`<details class="peg"><summary>Treino de distratores · sinais para conferir</summary><p>${distratorTags(q).map(esc).join(' · ')}</p><p class="mut">Pistas de atenção, não regras de gabarito. Confira as justificativas disponíveis de cada alternativa.</p></details>`:''}
   <div class="actions"><button class="btn" data-act="send">${sent!==undefined?'Confirmar de novo':'Confirmar resposta'}</button></div>
   <details class="meta mais"><summary>Mais opções</summary><div class="actions">${S.fin?'':'<button class="btn ghost" data-act="fin">Finalizar</button>'}<button class="btn ghost" data-act="prev" ${S.cur?'':'disabled'}>‹ Anterior</button><button class="btn ghost" data-act="next" ${S.cur<n-1?'':'disabled'}>Próxima ›</button></div></details></div>
   <button class="snav l" data-act="prev" aria-label="Anterior" ${S.cur?'':'disabled'}>${ic('cl')}</button><button class="snav r" data-act="${S.cur<n-1?'next':'fin'}" aria-label="${S.cur<n-1?'Próxima':'Finalizar'}" ${S.cur<n-1||!S.fin?'':'disabled'}>${ic(S.cur<n-1?'cr':'ck')}</button>
@@ -5308,11 +5343,12 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
-  if(a==='outras'&&SET&&S){const qi=SET.qs[S.cur];OUTRAS.has(qi)?OUTRAS.delete(qi):OUTRAS.add(qi);questao($('qm'));return}
-  if(a==='why'&&SET&&S){const qi=SET.qs[S.cur],w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao($('qm'));toast(S.why[qi]?'Motivo salvo no caderno de erros':'Motivo removido');return}
+  if(a==='conf-q'&&SET&&S){const id=SET.qs[S.cur],c=el.dataset.conf;if(!S.fin&&!Object.hasOwn(S.sent,id)&&Object.hasOwn(CONFIANCA_Q,c)){S.conf=S.conf||{};S.conf[id]=S.conf[id]===c?undefined:c;save();questao($('qm'))}return}
+   if(a==='outras'&&SET&&S){const qi=SET.qs[S.cur];OUTRAS.has(qi)?OUTRAS.delete(qi):OUTRAS.add(qi);questao($('qm'));return}
+  if(a==='why'&&SET&&S){const qi=SET.qs[S.cur],w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi&&l[i].r===route&&l[i].k===S.sent[qi]){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao($('qm'));toast(S.why[qi]?'Motivo salvo no caderno de erros':'Motivo removido');return}
   if(a==='estudo-modo'){trocarModo(el.dataset.modo==='dpe'?'dpe':'geral');erM='';render();return}
   if(a==='estudo-sabado'){trocarModo('dpe');go('simulados');return}
-  if(a==='quick')return quickSet(el.dataset.k,+el.dataset.n||20);
+  if(a==='quick')return quickSet(el.dataset.k,+el.dataset.n||20,el.dataset.motivo||'');
   if(a==='menu'){const m=$('mnu');if(m){m.hidden=!m.hidden;el.setAttribute('aria-expanded',!m.hidden)}return}
   if(a==='dpe-especificas')return $('dpe-especificas').showModal();
   if(a.startsWith('lei-'))return leiAcao(a,el);
@@ -5386,11 +5422,11 @@ function act(a,el,ev){
   if(a==='undo'){undo(qi);return}
   if(a==='rv'){const l=LS.get(P+'rvl',[]),ix=l.findIndex(x=>x.r===route&&x.q===qi);if(S.rv[qi]){delete S.rv[qi];if(ix>=0)l.splice(ix,1);toast('Desmarcada')}else{S.rv[qi]=1;if(ix<0)l.push({r:route,q:qi});toast('🔖 Marcada para revisão')}LS.set(P+'rvl',l);save();quiz();return}
   if(a==='why'){const w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi&&l[i].r===route){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao(m);return}
-  if(a==='send'){const q=QB[qi],k=S.ans[qi];if(k===undefined)return toast('Marque uma alternativa');const firstSend=S.sent[qi]===undefined&&!(S.logged||{})[qi];S.sent[qi]=k;S.day=today();
+  if(a==='send'){const q=QB[qi],k=S.ans[qi];if(k===undefined)return toast('Marque uma alternativa');const firstSend=S.sent[qi]===undefined&&!(S.logged||{})[qi];if(firstSend){S.confSent=S.confSent||{};if(S.conf?.[qi])S.confSent[qi]=S.conf[qi]}S.sent[qi]=k;S.day=today();
     if(SET.kind==='dpe-sab'){save();quiz();toast('Resposta guardada · gabarito no final');return}
     if(!canCorrect(q)){save();quiz();toast('Resposta guardada · correção pendente');return}
     const ok=isOk(q,k);
-    if(firstSend){S.logged=S.logged||{};S.logged[qi]=1;const lg=LS.get(P+'log',[]);lg.push({d:today(),ok:ok?1:0,m:q.m,t:q.t||'',q:qi});LS.set(P+'log',lg.slice(-8000))}
+    if(firstSend){S.logged=S.logged||{};S.logged[qi]=1;const lg=LS.get(P+'log',[]);lg.push({d:today(),ok:ok?1:0,m:q.m,t:q.t||'',q:qi,...(S.confSent?.[qi]?{conf:S.confSent[qi]}:{})});LS.set(P+'log',lg.slice(-8000))}
     if(!ok)logErr(qi,k);
     if(ok&&SET.kind==='rev'){const l=errAll();l.forEach(e=>{if(e.q===qi)e.res=1});LS.set(P+'err',l)}
     if(SET.kind==='esp'&&firstSend){const s=LS.get(P+'srs',{}),c=s[qi]||{l:0};if(ok){c.l++;if(c.l>=INT.length)delete s[qi];else{c.due=addDays(today(),INT[c.l]);s[qi]=c}}LS.set(P+'srs',s)}
@@ -5413,7 +5449,7 @@ function finalize(){
       const k=S.sent[id],q=QB[id];
       if(k===undefined)continue;
       const ok=isOk(q,k);
-      lg.push({d:today(),ok:ok?1:0,m:q.m,t:q.t||'',q:id});
+      lg.push({d:today(),ok:ok?1:0,m:q.m,t:q.t||'',q:id,...(S.confSent?.[id]?{conf:S.confSent[id]}:{})});
       if(!ok)logErr(id,k);
     }
     LS.set(P+'log',lg.slice(-8000));
