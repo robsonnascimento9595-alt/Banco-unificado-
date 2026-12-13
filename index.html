@@ -3964,7 +3964,7 @@ function leiDiagPagina(n){
       <button class="sm" data-go="${leiRota(n,null,'prova',true)}">Ler</button>
       ${s.nota!==null?`<button class="btn ghost" data-go="lei-seca/foco/${n.id}">Ler pontos a fortalecer</button>`:''}
       ${!novos?'<p class="mut">Sem novas questões reais e validadas para uma medição independente.</p>':''}
-      </section>`+leiDiagAmostra(v)+leiDiagMetodo());
+      </section>`+leiDiagAmostra(v)+leiDiagPraticaExterna(n)+leiDiagMetodo());
     $('ld-iniciar').onclick=()=>leiDiagInicio(n);return;
   }
   const {q,sig}=v.get(pend),apoio=q.txt?txOf(q.txt):null;
@@ -4022,6 +4022,15 @@ function leiDiagAmostra(v){
     return `<p>${esc(p.banca)} · ${p.ano} · ${esc(p.concurso)} · ${esc(p.cargo)} · ${total} questões · gabarito ${esc(p.gabarito.replaceAll('_',' '))}</p>`;
   }).join('')}</details>`;
 }
+function leiDiagPraticaExterna(n){
+  const provas=(leiAcervo.pratica_externa||[]).filter(p=>p.norma===n.id);
+  if(!provas.length)return '';
+  return `<details class="card"><summary>Prática complementar em caderno oficial</summary>
+  <p class="mut">Resolução no caderno da banca. Essas questões ficam fora dos indicadores e das estatísticas da FCC.</p>
+  ${provas.map(p=>`<p><b>${esc(p.banca)} · ${p.ano} · ${esc(p.prova)}</b></p>
+    <ul>${p.questoes.map(q=>`<li>Questão ${q.numero} · ${esc(q.referencia)} · ${esc(q.assunto)}</li>`).join('')}</ul>
+    <p>${leiFonte(p.caderno,'Caderno oficial')} · ${leiFonte(p.gabarito,'Gabarito definitivo')}</p>`).join('')}</details>`;
+}
 function leiDiagMetodo(){
   return `<details class="card"><summary>Como os indicadores são calculados</summary>
   <p>Aproveitamento bruto é a proporção de respostas corretas. Para estimar domínio, um acerto com certeza, dúvida ou chute vale 100, 70 ou 25. Um erro vale zero. Questões com dificuldade estimada recebem fatores 0,9, 1 ou 1,1. Cada artigo avaliado contribui com sua média; a consolidação exige três acertos seguros seguidos em pelo menos dois dias UTC, em questões diferentes. Uma nova resposta insegura reabre o ponto fraco.</p>
@@ -4064,7 +4073,7 @@ function leiDiagFoco(n){
       <button class="sm" data-go="${leiRota(n,a,'prova',true)}">Abrir no leitor para marcar e anotar</button></section>`;
     }).join('')||'<section class="card"><p>Nenhum ponto a fortalecer identificado nas respostas disponíveis.</p></section>'}
     <details class="card"><summary>Artigos ainda não avaliados (${nao.length})</summary>${nao.map(x=>`<button class="lnk" data-go="${leiRota(n,x.a,'prova',true)}">${esc(x.a.rotulo)}${x.itens.length?' · aguardando diagnóstico':' · sem questão vinculada'}</button>`).join('')}</details>
-    <p class="mut">Marcar a leitura ou anotar o texto não altera o domínio. Versão de prova do acervo · ${esc(leiAcervo.corte)}.</p>`+leiDiagMetodo());
+    <p class="mut">Marcar a leitura ou anotar o texto não altera o domínio. Versão de prova do acervo · ${esc(leiAcervo.corte)}.</p>`+leiDiagPraticaExterna(n)+leiDiagMetodo());
   document.querySelectorAll('[data-ld-art]').forEach(b=>b.onclick=()=>leiDiagInicio(n,{artigo:b.dataset.ldArt}));
   document.querySelectorAll('[data-ld-treino]').forEach(b=>b.onclick=()=>leiDiagInicio(n,{motivo:b.dataset.ldTreino}));
   document.querySelectorAll('[data-ld-motivo]').forEach(el=>el.onchange=()=>{

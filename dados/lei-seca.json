@@ -17170,5 +17170,37 @@
       "paragrafo": "§ 3º",
       "distrator": "Exceção"
     }
-  }
+  },
+  "pratica_externa": [
+    {
+      "norma": "l14133",
+      "banca": "FGV",
+      "ano": 2025,
+      "prova": "DPE-RO · Técnico Administrativo, Classe A · tipo 1",
+      "caderno": "https://conhecimento.fgv.br/sites/default/files/concursos/tecnico-administrativo-classe-acnm001-tipo-1.pdf",
+      "gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-defintivo-dpe-ro_0.pdf",
+      "questoes": [
+        {
+          "numero": 61,
+          "referencia": "Art. 25, § 9º, I",
+          "assunto": "Exigência de percentual de mão de obra"
+        },
+        {
+          "numero": 62,
+          "referencia": "Art. 5º",
+          "assunto": "Princípios das contratações"
+        },
+        {
+          "numero": 63,
+          "referencia": "Art. 169, II",
+          "assunto": "Segunda linha de defesa"
+        },
+        {
+          "numero": 64,
+          "referencia": "Art. 124, I, a e b, e II, a",
+          "assunto": "Alteração unilateral e consensual"
+        }
+      ]
+    }
+  ]
 }
