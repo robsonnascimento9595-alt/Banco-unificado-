@@ -98,6 +98,8 @@
     "Ler pontos a fortalecer",
     "LEI_DIAG_PESOS",
     "Revisões internas vencidas",
-    "leiDiagDispositivo"
+    "leiDiagDispositivo",
+    "questaoAnotSetup",
+    "Ferramentas de anotação da questão"
   ]
 }
