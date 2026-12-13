@@ -3910,6 +3910,29 @@ function leiAnotFit(kind,b){
  let start=[b.x,b.y],end=[b.x+b.w,b.y+b.h];if(kind==='square'||kind==='circle'){const s=(b.w+b.h)/2;start=[b.x+(b.w-s)/2,b.y+(b.h-s)/2];end=[start[0]+s,start[1]+s]}
  return {tool:kind,points:leiAnotPoints(kind,start,end)};
 }
+// Fit a straight stroke even with small repeated lateral tremors.
+function leiAnotStraight(raw,level='strong'){
+  if(level==='off'||raw.length<2)return null;
+  const a=raw[0],z=raw.at(-1),d=leiAnotDist(a,z),strong=level==='strong';
+  if(d<(strong?30:38))return null;
+  const ux=(z[0]-a[0])/d,uy=(z[1]-a[1])/d;
+  const p=leiAnotResample(raw,64);
+  let sum=0,peak=0,back=0,prev=0;
+  for(const q of p){
+    const x=q[0]-a[0],y=q[1]-a[1],along=x*ux+y*uy,across=Math.abs(-x*uy+y*ux);
+    sum+=across;peak=Math.max(peak,across);
+    if(along<prev)back+=prev-along;prev=along;
+  }
+  // Reject loops, large bends and substantial reversals; don't require low path length.
+  if(peak>Math.max(5,Math.min(strong?26:15,d*(strong?.19:.10)))||
+     sum/p.length>Math.max(3,Math.min(strong?13:8,d*(strong?.10:.06)))||
+     back>d*(strong?.30:.17))return null;
+  // Align near-horizontal/vertical gestures, keep other intended angles.
+  const round=x=>Math.round(x*10)/10;
+  if(Math.abs(uy)<=.14){const y=round(p.reduce((s,q)=>s+q[1],0)/p.length);return [[a[0],y],[z[0],y]]}
+  if(Math.abs(ux)<=.14){const x=round(p.reduce((s,q)=>s+q[0],0)/p.length);return [[x,a[1]],[x,z[1]]]}
+  return [a,z];
+}
 function leiAnotRecognize(raw,level='strong'){
  if(level==='off'||raw.length<3)return null;
  const p=leiAnotResample(raw),b=leiAnotBounds(p),short=Math.min(b.w,b.h),long=Math.max(b.w,b.h),diag=Math.hypot(b.w,b.h),strong=level==='strong';if(long<25)return null;
@@ -3935,8 +3958,7 @@ function leiAnotRecognize(raw,level='strong'){
   if(sectors.size>=6&&ovalError<(strong?.34:.22))return leiAnotFit(equal?'circle':'ellipse',b);
   if(strong&&sides.size===4&&rectError<.20)return leiAnotFit(equal?'square':'rect',b);
  }
- const start=p[0],end=p.at(-1),d=leiAnotDist(start,end);
- if(d>=42&&d/len>.93){const err=p.reduce((s,q)=>s+Math.abs((q[0]-start[0])*(end[1]-start[1])-(q[1]-start[1])*(end[0]-start[0]))/d,0)/p.length;if(err<Math.max(2,d*.045))return {tool:'line',points:[start,end]}}
+ const straight=leiAnotStraight(raw,level);if(straight)return {tool:'line',points:straight};
  return null;
 }
 function leiAnotScale(s,f,w,h){
@@ -4246,6 +4268,7 @@ function leiAnotSetup(){
       else if(!['pen','high'].includes(tool))draft.points=leiAnotPoints(tool,drag.start,point(ev));
       else {const end=point(ev),last=draft.points.at(-1);if(Math.hypot(last[0]-end[0],last[1]-end[1])>=1&&draft.points.length<2500)draft.points.push(end)}
       if(draft&&draft.tool==='pen'&&config.smart){const shape=leiAnotRecognize(draft.points,config.recognition);if(shape)draft={...draft,rawPoints:draft.points,...shape,fill:!!config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100}}
+      if(draft&&draft.tool==='high'&&config.smart){const straight=leiAnotStraight(draft.points,config.recognition);if(straight)draft={...draft,rawPoints:draft.points,points:straight}}
       if(draft){if(marks.length<400){marks.push(draft);deselect();}else toast('Limite de 400 desenhos nesta disposição do artigo.')}
     }
     draft=null;drag=null;if(tool==='erase'){tool=previousTool;savePref()}if(JSON.stringify(before)!==JSON.stringify(marks))changed(before);else{draw();ui();selectionUI()}
