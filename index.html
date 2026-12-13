@@ -3878,6 +3878,43 @@ function leiAnotBounds(points){
   return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y};
 }
 // Only nearby recent pen strokes form a candidate; no drawing is deleted without confirmation.
+function leiAnotLayoutInfo(key){
+  const m=/^(.*)-(\d+)x(\d+)-([\d.]+)px$/.exec(key);
+  return m?{mode:m[1],w:+m[2],h:+m[3],font:+m[4]}:null;
+}
+function leiAnotSyncProject(record,target){
+  const src=record.layout,s=JSON.parse(JSON.stringify(record.mark));if(!src||!target||src.key===target.key)return s;
+  const font=(target.font||18)/(src.font||18);
+  const a=record.anchor;
+  let sx=target.w/src.w,sy=target.h/src.h,ox=0,oy=0;
+  if(a&&src.mode===target.mode&&target.words?.[a.i]?.word===a.word){
+    const p=target.words[a.i];sx=sy=font;ox=p.x-a.x*font;oy=p.y-a.y*font;
+  }
+  const transform=p=>[Math.round((p[0]*sx+ox)*10)/10,Math.round((p[1]*sy+oy)*10)/10];
+  s.points=s.points.map(transform);if(s.rawPoints)s.rawPoints=s.rawPoints.map(transform);
+  if(s.tool==='text')s.size=Math.max(8,Math.min(96,s.size*font));else s.size=Math.max(1,s.size*font);
+  // Keep an entire annotation within the visible article rather than clipping it.
+  const b=s.tool==='text'?leiAnotTextBounds(s):leiAnotBounds(s.points);
+  const dx=b.w>target.w?-b.x:b.x<0?-b.x:b.x+b.w>target.w?target.w-b.x-b.w:0;
+  const dy=b.h>target.h?-b.y:b.y<0?-b.y:b.y+b.h>target.h?target.h-b.y-b.h:0;
+  if(dx||dy){const shift=p=>[p[0]+dx,p[1]+dy];s.points=s.points.map(shift);if(s.rawPoints)s.rawPoints=s.rawPoints.map(shift)}
+  return s;
+}
+function leiAnotSyncMigrate(layouts){
+  const records=[];
+  for(const [key,items] of Object.entries(layouts)){
+    const l=leiAnotLayoutInfo(key);if(!l||!Array.isArray(items))continue;
+    for(const mark of items){if(!mark?.points?.length)continue;records.push({id:'legacy-'+records.length,layout:{...l,key},mark:JSON.parse(JSON.stringify(mark))})}
+  }
+  return {version:1,records};
+}
+function leiAnotSyncAnchor(mark,target){
+  if(!target.words?.length)return null;
+  const b=mark.tool==='text'?leiAnotTextBounds(mark):leiAnotBounds(mark.points),x=b.x+b.w/2,y=b.y+b.h/2;
+  let best=null,dist=Infinity;
+  for(const p of target.words){if(!p)continue;const d=Math.hypot(Math.max(p.x-x,0,x-p.r),Math.max(p.y-y,0,y-p.b));if(d<dist){best=p;dist=d}}
+  return best&&dist<=Math.max(55,target.font*3)?{i:best.i,word:best.word,x:best.x,y:best.y}:null;
+}
 function leiAnotInkJoin(group,mark){
   if(!group.length)return true;
   const b=leiAnotBounds(group.flatMap(s=>s.rawPoints||s.points)),c=leiAnotBounds(mark.rawPoints||mark.points);
@@ -4057,7 +4094,7 @@ function leiAnotSetup(){
     '<div class="lei-anotdiv" data-anot-hide></div>'+LEI_ANOT_COLORS.map((c,i)=>button('', ['Preto','Vermelho','Azul','Roxo','Amarelo','Verde'][i],'data-la-color',c,'data-anot-hide class="lei-anotcor" style="--ac:'+c+'"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+button('Aa','Converter escrita recente em caligrafia bonita','data-la-action','ink-convert','data-anot-hide')+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('♲','Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
   reader.append(bar);
-  const opts=document.createElement('div');opts.className='lei-anotopts';opts.hidden=true;opts.innerHTML='<b>Ajustar anotação</b><label>Cor do traço / texto <input type="color" id="lei-anot-cor"></label><label>Espessura <b id="lei-anot-lv"></b><input type="range" id="lei-anot-larg" min="1" max="32"></label><label>Opacidade <b id="lei-anot-ov"></b><input type="range" id="lei-anot-op" min="10" max="100"></label><div id="lei-anot-smooth-group"><label>Suavização da escrita <select id="lei-anot-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label><small>Reduz o tremido sem alterar as palavras.</small><label>Caligrafia bonita <select id="lei-anot-inkmode"><option value="off">Desligada</option><option value="manual">Manual</option><option value="auto">Automática quando disponível</option></select></label><small>Reconhecimento em português depende do navegador. Use Converter Aa para confirmar ou escrever pelo teclado manuscrito.</small><label><input type="checkbox" id="lei-anot-smart"> Corrigir formas desenhadas com a caneta</label><label>Sensibilidade <select id="lei-anot-rec"><option value="normal">Normal</option><option value="strong">Forte</option></select></label></div><label><input type="checkbox" id="lei-anot-pressure"> Pressão forte da caneta = borracha</label><label>Pressão para apagar <b id="lei-anot-pv"></b><input type="range" id="lei-anot-pt" min="55" max="95" step="5"></label><div id="lei-anot-text-group" hidden><label>Fonte <select id="lei-anot-font"><option value="clean">Limpa</option><option value="serif">Serifada</option><option value="hand">Cursiva do sistema</option><option value="pretty">Manuscrita (Caveat)</option></select></label><label>Tamanho do texto <b id="lei-anot-tv"></b><input type="range" id="lei-anot-ts" min="12" max="48"></label></div><div id="lei-anot-fill-group" hidden><label><input type="checkbox" id="lei-anot-fill"> Fundo colorido</label><label>Cor do fundo <input type="color" id="lei-anot-fc"></label><label>Opacidade do fundo <b id="lei-anot-fv"></b><input type="range" id="lei-anot-fo" min="0" max="100"></label><button type="button" class="sm" id="lei-anot-apply">Aplicar à última forma / texto</button></div><p>Use ☝ para rolar, selecionar palavras e ler normalmente.</p><button type="button" class="sm" id="lei-anot-fechar">Fechar e desenhar</button>';reader.append(opts);
+  const opts=document.createElement('div');opts.className='lei-anotopts';opts.hidden=true;opts.innerHTML='<b>Ajustar anotação</b><label>Cor do traço / texto <input type="color" id="lei-anot-cor"></label><label>Espessura <b id="lei-anot-lv"></b><input type="range" id="lei-anot-larg" min="1" max="32"></label><label>Opacidade <b id="lei-anot-ov"></b><input type="range" id="lei-anot-op" min="10" max="100"></label><div id="lei-anot-smooth-group"><label>Suavização da escrita <select id="lei-anot-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label><small>Reduz o tremido sem alterar as palavras.</small><label>Caligrafia bonita <select id="lei-anot-inkmode"><option value="off">Desligada</option><option value="manual">Manual</option><option value="auto">Automática quando disponível</option></select></label><small>No modo automático, texto reconhecido é convertido sem perguntar; use desfazer se necessário. Sem suporte nativo em português, os traços permanecem; Aa permite conversão manual.</small><label><input type="checkbox" id="lei-anot-smart"> Corrigir formas desenhadas com a caneta</label><label>Sensibilidade <select id="lei-anot-rec"><option value="normal">Normal</option><option value="strong">Forte</option></select></label></div><label><input type="checkbox" id="lei-anot-pressure"> Pressão forte da caneta = borracha</label><label>Pressão para apagar <b id="lei-anot-pv"></b><input type="range" id="lei-anot-pt" min="55" max="95" step="5"></label><div id="lei-anot-text-group" hidden><label>Fonte <select id="lei-anot-font"><option value="clean">Limpa</option><option value="serif">Serifada</option><option value="hand">Cursiva do sistema</option><option value="pretty">Manuscrita (Caveat)</option></select></label><label>Tamanho do texto <b id="lei-anot-tv"></b><input type="range" id="lei-anot-ts" min="12" max="48"></label></div><div id="lei-anot-fill-group" hidden><label><input type="checkbox" id="lei-anot-fill"> Fundo colorido</label><label>Cor do fundo <input type="color" id="lei-anot-fc"></label><label>Opacidade do fundo <b id="lei-anot-fv"></b><input type="range" id="lei-anot-fo" min="0" max="100"></label><button type="button" class="sm" id="lei-anot-apply">Aplicar à última forma / texto</button></div><p>Use ☝ para rolar, selecionar palavras e ler normalmente.</p><button type="button" class="sm" id="lei-anot-fechar">Fechar e desenhar</button>';reader.append(opts);
   const quick=document.createElement('section');quick.className='lei-anotquick';quick.hidden=true;quick.setAttribute('aria-label','Editar desenho selecionado');
   const qIcon=(name,path)=>'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
   const qBtn=(id,label,icon)=>'<button type="button" data-laq-open="'+id+'" title="'+label+'" aria-label="'+label+'" aria-expanded="false">'+icon+'</button>';
@@ -4086,14 +4123,15 @@ function leiAnotSetup(){
   const key=P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
   let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:true,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,inkMode:'auto',collapsed:true},LS.get(prefKey,{}));
   config.collapsed=true;
-  let tool='read',previousTool='read',layout='',layouts=LS.get(key,{})||{},marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,quickOpen='',lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false,inkGroup=[],inkTime=0,inkTimer=0,inkVersion=0,inkPred=[],inkBusy=false,inkNativeUnavailable=false;
+  let tool='read',previousTool='read',layout='',layouts=LS.get(key,{})||{},shared=null,geometry=null,projected=new Map(),syncCounter=0,marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,quickOpen='',lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false,inkGroup=[],inkTime=0,inkTimer=0,inkVersion=0,inkPred=[],inkBusy=false,inkNativeUnavailable=false;
   const clone=x=>JSON.parse(JSON.stringify(x));
   const savePref=()=>{if(tool!=='erase')config.lastTool=tool;return LS.set(prefKey,config)};
-  const status=()=>{msg.textContent=(pressureActive?'Borracha por pressão · solte a caneta para voltar.':tool==='read'?'Leitura · role normalmente.':'Anotação · '+(marks[selected]?'Objeto selecionado: arraste para mover ou use as alças.':(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||'')))+ (marks.length?' · '+marks.length+(unsaved?' anotação(ões) ainda não salva(s).':' anotação(ões) salva(s) nesta disposição.'):Object.keys(layouts).some(k=>k!==layout&&layouts[k]?.length)?' · Há desenhos salvos em outro tamanho/orientação ou modo de leitura.':'');};
-  const persist=()=>{layouts[layout]=clone(marks);if(!LS.set(key,layouts)){unsaved=true;toast('Sem espaço para salvar os desenhos neste aparelho.');return false}unsaved=false;return true};
+  const status=()=>{msg.textContent=(pressureActive?'Borracha por pressão · solte a caneta para voltar.':tool==='read'?'Leitura · role normalmente.':'Anotação · '+(marks[selected]?'Objeto selecionado: arraste para mover ou use as alças.':(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||'')))+ (marks.length?' · '+marks.length+(unsaved?' anotação(ões) ainda não salva(s).':' anotação(ões) compartilhada(s) entre os modos de tela.'):'');};
+  const persist=()=>{if(!geometry)return false;const old=new Map((shared?.records||[]).map(r=>[r.id,r]));shared={version:1,records:marks.map(s=>{const id=s._syncId||(s._syncId='ink-'+Date.now().toString(36)+'-'+(++syncCounter)+'-'+Math.random().toString(36).slice(2,7));const mark=clone(s);delete mark._syncId;const existing=old.get(id);if(existing&&projected.get(id)===JSON.stringify(mark))return existing;return {id,layout:{key:geometry.key,mode:geometry.mode,w:geometry.w,h:geometry.h,font:geometry.font},anchor:leiAnotSyncAnchor(mark,geometry),mark}})};projected=new Map(marks.map(s=>{const mark=clone(s);delete mark._syncId;return [s._syncId,JSON.stringify(mark)]}));layouts._sharedV1=shared;if(!LS.set(key,layouts)){unsaved=true;toast('Sem espaço para salvar os desenhos neste aparelho.');return false}unsaved=false;return true};
   const inkEdit=inkBox.querySelector('.lei-inkedit'),inkField=inkBox.querySelector('#lei-ink-value'),inkHelp=inkBox.querySelector('#lei-ink-help'),inkChoices=inkBox.querySelector('#lei-ink-pred');
   function resetInk(){clearTimeout(inkTimer);inkTimer=0;inkVersion++;inkGroup=[];inkPred=[];inkBusy=false;inkBox.hidden=true;inkEdit.hidden=true}
   function validInk(){return inkGroup.length>0&&inkGroup.every(s=>marks.includes(s))}
+  function commitInk(value,automatic=false){if(!validInk())return false;const v=svg.viewBox.baseVal,o=leiAnotInkObject(inkGroup,value,v.width,v.height);if(!o)return false;const before=clone(marks),group=new Set(inkGroup),at=marks.findIndex(s=>group.has(s));marks=marks.filter(s=>!group.has(s));marks.splice(at,0,o);resetInk();deselect();changed(before);if(!automatic)toast('Caligrafia convertida · use desfazer para recuperar os traços.');return true}
   function showInk(){
     if(!validInk()||config.inkMode==='off')return;
     inkBox.hidden=false;
@@ -4110,7 +4148,7 @@ function leiAnotSetup(){
     const result=await leiAnotNativeInk(group);
     if(version!==inkVersion||!validInk()||!inkBox.isConnected)return;
     inkBusy=false;inkPred=result;
-    if(result.length){if(!inkField.value.trim()||inkEdit.hidden)inkField.value=result[0];renderInkChoices();inkEdit.hidden=false;inkHelp.textContent='Você quis escrever isto? Confirme ou edite.';showInk()}
+    if(result.length){if(!open&&config.inkMode==='auto'&&inkEdit.hidden&&activeId===null&&tool==='pen'&&/[\p{L}]{2}/u.test(result[0])){commitInk(result[0],true);return}if(open||!inkEdit.hidden){if(!inkField.value.trim())inkField.value=result[0];renderInkChoices();inkEdit.hidden=false;inkHelp.textContent='Confirme ou edite o texto.';showInk()}}
     else if(open){inkHelp.textContent='Não foi possível reconhecer. Digite ou use o teclado manuscrito.'}
   }
   function rememberInk(mark){
@@ -4121,7 +4159,7 @@ function leiAnotSetup(){
     if(!validInk()||Date.now()-inkTime>12000||!leiAnotInkJoin(inkGroup,mark)||inkGroup.length>=60)resetInk();
     clearTimeout(inkTimer);inkVersion++;inkBusy=false;inkPred=[];inkField.value='';inkEdit.hidden=true;inkBox.hidden=true;
     inkGroup.push(mark);inkTime=Date.now();
-    if(config.inkMode==='auto')inkTimer=setTimeout(()=>{if(!validInk()||activeId!==null||tool!=='pen')return;showInk();if(inkGroup.length>=2||(mark.tool==='pen'&&b.w>=45&&b.h>=10))predictInk(false)},2200);
+    if(config.inkMode==='auto')inkTimer=setTimeout(()=>{if(!validInk()||activeId!==null||tool!=='pen')return;if(inkGroup.length>=2||(mark.tool==='pen'&&b.w>=45&&b.h>=10))predictInk(false)},2200);
   }
   inkBox.addEventListener('click',ev=>{
     const action=ev.target.closest('[data-ink]')?.dataset.ink;if(!action)return;ev.stopPropagation();
@@ -4129,10 +4167,7 @@ function leiAnotSetup(){
     if(action==='convert'){predictInk(true);return}
     if(action==='confirm'){
       if(!validInk())return resetInk();
-      const v=svg.viewBox.baseVal,o=leiAnotInkObject(inkGroup,inkField.value,v.width,v.height);if(!o)return toast('Informe a palavra antes de confirmar.');
-      const before=clone(marks),group=new Set(inkGroup),at=marks.findIndex(s=>group.has(s));
-      marks=marks.filter(s=>!group.has(s));marks.splice(at,0,o);
-      resetInk();deselect();changed(before);toast('Caligrafia convertida · use desfazer para recuperar os traços.');
+      if(!commitInk(inkField.value))toast('Informe a palavra antes de confirmar.');
     }
   });
   function paintOne(s){
@@ -4267,6 +4302,21 @@ function leiAnotSetup(){
     $('lei-anot-fill').checked=!!config.fill;$('lei-anot-fc').value=config.fillColor;$('lei-anot-fo').value=config.fillOpacity;$('lei-anot-fv').textContent=config.fillOpacity+'%';
     $('lei-anot-apply').disabled=!marks.some(s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool);status()
   }
+  function textGeometry(w,hh,mode,next){
+    const r=t.getBoundingClientRect(),words=[],walker=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);
+    let node,idx=0;const range=document.createRange();
+    while((node=walker.nextNode())){
+      if(svg.contains(node)||!node.nodeValue?.trim())continue;
+      for(const m of node.nodeValue.matchAll(/\S+/gu)){
+        range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);
+        const box=range.getBoundingClientRect();const i=idx++;
+        if(box.width>0&&box.height>0)words.push({i,word:m[0],x:box.left-r.left,y:box.top-r.top,r:box.right-r.left,b:box.bottom-r.top});
+      }
+    }
+    // Word offsets are stable between normal and full screen when the text format is unchanged.
+    const indexed=[];for(const p of words)indexed[p.i]=p;
+    return {key:next,mode,w,h:hh,font:parseFloat(getComputedStyle(t).fontSize)||18,words:indexed};
+  }
   function measure(){
     if(!t.isConnected)return;
     const r=t.getBoundingClientRect(),w=Math.round(r.width),hh=Math.round(r.height);
@@ -4274,7 +4324,7 @@ function leiAnotSetup(){
     const mode=leiPref(leiEstado(),'modo','esquema');
     const next=mode+'-'+w+'x'+hh+'-'+getComputedStyle(t).fontSize;
     svg.setAttribute('viewBox','0 0 '+w+' '+hh);
-    if(layout!==next){resetInk();lastTap=null;readTap=null;deselect();pressureActive=false;layout=next;marks=clone(layouts[layout]||[]);unsaved=false;undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
+    if(layout!==next){resetInk();lastTap=null;readTap=null;deselect();pressureActive=false;layout=next;geometry=textGeometry(w,hh,mode,next);if(!shared){shared=layouts._sharedV1?.version===1&&Array.isArray(layouts._sharedV1.records)?clone(layouts._sharedV1):leiAnotSyncMigrate(layouts);layouts._sharedV1=shared;if(shared.records.length&&!LS.set(key,layouts))unsaved=true}for(const r of shared.records)if(!r.anchor&&r.layout?.key===next)r.anchor=leiAnotSyncAnchor(r.mark,geometry);marks=shared.records.map(r=>({...leiAnotSyncProject(r,geometry),_syncId:r.id}));projected=new Map(marks.map(s=>{const mark=clone(s);delete mark._syncId;return [s._syncId,JSON.stringify(mark)]}));undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
   }
   function changed(before){undo.push(before);if(undo.length>30)undo.shift();redo=[];persist();draw();ui();selectionUI()}
   function point(ev){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return [Math.round(Math.max(0,Math.min(v.width,(ev.clientX-r.left)*v.width/r.width))*10)/10,Math.round(Math.max(0,Math.min(v.height,(ev.clientY-r.top)*v.height/r.height))*10)/10]}
