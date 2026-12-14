@@ -1307,9 +1307,56 @@
     }catch(_){return undefined;}
   }
 
+
+  // Match the hierarchical legal reference, not merely a keyword or a repeated Roman numeral.
+  function reviewDevice(texto,d){
+    const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[º°]/g,'').replace(/\s+/g,'').replace(/\.$/,'');
+    const par=norm(d?.paragrafo),inc=String(d?.inciso||'').toUpperCase(),ali=String(d?.alinea||'').toLowerCase();
+    if(!par&&!inc&&!ali)return null;
+    if(par==='caput'&&!inc&&!ali)return {index:0,ref:'caput',text:texto[0]};
+    if(ali&&!inc)return null;
+    let currentPar='caput',currentInc='',hits=[];
+    for(let i=1;i<texto.length;i++){
+      const t=texto[i],pm=t.match(/^\s*(§\s*\d+[º°]?(?:-[A-Z])?|Parágrafo único)\b/i)||t.match(/^\s*(§\s*\d+[º°]?(?:-[A-Z])?|Parágrafo único)/i);
+      const im=t.match(/^\s*([IVXLCDM]+(?:-[A-Z])?)\s*[-–—.)]/),am=t.match(/^\s*([a-z])\)/);
+      if(pm){currentPar=norm(pm[1]);currentInc='';if(par===currentPar&&!inc&&!ali)hits.push({index:i,ref:d.paragrafo,text:t});continue;}
+      if(im){currentInc=im[1];if(inc===currentInc&&!ali&&currentPar===(par||'caput'))hits.push({index:i,ref:[d.paragrafo,'inciso '+inc].filter(Boolean).join(', '),text:t});continue;}
+      if(am&&ali===am[1]&&inc===currentInc&&currentPar===(par||'caput'))hits.push({index:i,ref:[d.paragrafo,'inciso '+inc,'alínea '+ali].filter(Boolean).join(', '),text:t});
+    }
+    return hits.length===1?hits[0]:null;
+  }
+  function personalLawReview(ctx){
+    if(ctx.kind!=='lei'||ctx.simpleOnly)return [];
+    try{
+      const [nid,aid,edition]=ctx.key.slice(ctx.key.indexOf(':')+1).split('/');
+      const n=leiAcervo?.normas.find(x=>x.id===nid),original=n?.prova.find(x=>x.id===aid),actual=edition==='atual'?n?.atual?.find(x=>x.id===aid):original;
+      if(!original||!actual)return [];
+      const record=leiDiagEstado()[nid]||{},history=record.historico||{},errors=typeof errAll==='function'?errAll():[];
+      const latest=new Map();for(const e of errors){if(!e||e.res||!Number.isInteger(e.k)||e.k<0||e.k>4)continue;const q=QB[e.q];if(q?.id)latest.set(q.id,e);}
+      const results=[],clip=(x,max=350)=>String(x??'').replace(/\s+/g,' ').trim().slice(0,max);
+      const letters='ABCDE';
+      for(const [id,it] of leiDiagVinculos(n)){
+        if(it.a.id!==aid||it.emRevisao)continue;
+        const q=it.q,d=it.dispositivo||{},device=reviewDevice(original.texto,d),currentDevice=reviewDevice(actual.texto,d);
+        // A changed device is not a reliable basis for a personal warning.
+        if(device&&(!currentDevice||currentDevice.text!==device.text))continue;
+        if(!device&&JSON.stringify(original.texto)!==JSON.stringify(actual.texto))continue;
+        const h=history[id],e=latest.get(id),valid=h&&h.sig===it.sig&&Number.isInteger(h.k)&&h.k>=0&&h.k<5&&['alta','media','baixa'].includes(h.c);
+        let k,confidence='',reason='',source='';
+        if(valid){if(h.k===q.a&&h.c==='alta')continue;k=h.k;confidence=h.c;reason=clip(h.motivo,120);source='diagnóstico';if(!reason&&e?.k===k)reason=clip(e.why,120);}
+        else if(e&&e.k!==q.a){k=e.k;reason=clip(e.why,120);source='caderno de erros';}
+        else continue;
+        if(k===q.a&&confidence==='alta')continue;
+        results.push({id,fonte:clip(fonteLonga(q),220),questao:q.num,origem:source,dispositivo:device?.ref||'artigo (sem vínculo específico seguro)',ordem:currentDevice?.index??actual.texto.length,trecho:device?clip(device.text,1100):'',resultado:k!==q.a?'erro':confidence==='baixa'?'acerto por chute':'acerto com dúvida',certeza:confidence==='alta'?'tinha certeza':confidence==='media'?'estava em dúvida':confidence==='baixa'?'declarou chute':'não registrada',motivo_declarado:reason||'não registrado',marcou:letters[k],correta:letters[q.a],assunto:clip(d.assunto||q.t,160),enunciado:clip(q.e,500),alternativa_marcada:clip(q.o?.[k],450),alternativa_correta:clip(q.o?.[q.a],450),comentario_marcada:clip(q.x?.[k],450),comentario_correta:clip(q.x?.[q.a],450),fundamento:clip(q.fundamentacao_legal,400),gabarito:gab(q)==='prov'?'preliminar':'validado'});
+      }
+      // Keep evidence in legal order; never fabricate a missing exact reference.
+      return results.sort((a,b)=>a.ordem-b.ordem||Number(b.resultado==='erro')-Number(a.resultado==='erro')).slice(0,40);
+    }catch(_){return [];}
+  }
+
   function open(ctx,button,autoStart=false,preload=false){
     const resume=autoStart?readLawResume(ctx):null;
-    const requested={...ctx,...(resume&&!ctx.simpleOnly?{resumeLaw:{index:resume.index,text:resume.text,ref:resume.ref}}:{}),explainOnStart:autoStart&&ctx.kind==='lei'&&!ctx.simpleOnly,...(ctx.kind==='lei'&&autoStart?{fechamento:closingEvidence(ctx),mnemonicos:mnemonicKnown(ctx).map(({name,meaning,scope})=>({name,meaning,scope}))}:{})};
+    const requested={...ctx,...(resume&&!ctx.simpleOnly?{resumeLaw:{index:resume.index,text:resume.text,ref:resume.ref}}:{}),explainOnStart:autoStart&&ctx.kind==='lei'&&!ctx.simpleOnly,...(ctx.kind==='lei'&&autoStart?{fechamento:closingEvidence(ctx),revisaoPessoal:personalLawReview(ctx),mnemonicos:mnemonicKnown(ctx).map(({name,meaning,scope})=>({name,meaning,scope}))}:{})};
     if(panel){if(!preload&&quickEnd)quickEnd.hidden=false;if(autoStart){lawPlaybackPaused=false;resetLawProgress(ctx,resume?.index??-1);if(!ctx.simpleOnly){resetSimpleRetry();clearSimpleSelection();}hideSimpleChoice();clearFollow();if(resume&&!ctx.simpleOnly)paintLawPart(resume.el);article=requested;const note=panel.querySelector('.bu-professor-context');if(note)note.textContent=ctx.norma+' — '+ctx.artigo;if(!frameReady){pendingAutoStart=true;showPanel(true);return;}try{const f=frame?.contentWindow;const ok=ctx.kind==='lei'?f?.professorTrocarContexto?.(requested):f?.professorIniciar?.();if(ok){showPanel(false);return;}}catch(_){}showPanel(true);}else if(!preload)showPanel(panel.classList.contains('bu-professor-hidden'));return;}
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io'){
       alert('O professor por voz está disponível na versão GitHub Pages do Banco Unificado.');return;
@@ -1338,7 +1385,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=leigo67',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=erros68',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
