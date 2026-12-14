@@ -25,14 +25,36 @@
     t=t.replace(/\b(vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa) e (um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove)\b/g,(_,a,b)=>String(nums[a]+units[b]));
     t=t.replace(/\b(?:dezesseis|dezasseis|dezessete|dezassete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|quinze|quatorze|catorze|treze|doze|onze|dez|nove|oito|sete|seis|cinco|quatro|tres|dois|duas)\b/g,w=>String(nums[w]));
     t=t.replace(/\bobrigatoriamente\b/g,'obrigatorio').replace(/\bfacultativamente\b/g,'facultativo').replace(/\b(?:nao (?:sabe|sabem) ler(?: nem escrever)?|iletrad[oa]s?)\b/g,'analfabeto').replace(/\b(?:opcional|nao obrigatori[oa])\b/g,'facultativo').replace(/\b(?:votar|votacao|votos)\b/g,'voto').replace(/\b(?:idos[oa]s?)\b/g,'idade');
-    return (t.match(/[a-z]+|\d+/g)||[]).filter(w=>!followStop.has(w)&&(/^\d+$/.test(w)||w.length>=4)).map(w=>/^\d+$/.test(w)?w:w.replace(/(?:mente|coes|cao)$/,'c').replace(/[oa]s?$/,'').replace(/s$/,''));
+
+    t=t.replace(/\b(?:nao (?:e |sao |sera |serao )?(?:obrigatori[oa]s?|obrigad[oa]s?)|nao (?:precisa|precisam|tem|têm) (?:de )?votar|vota se quiser|fica a criterio|por opcao|opcionais)\b/g,'facultativo')
+      .replace(/\b(?:obrigad[oa]s?|obrigacao|tem que votar|precisa votar|deve votar)\b/g,'obrigatorio')
+      .replace(/\b(?:nao (?:consegue|conseguem|sabe|sabem) (?:ler|escrever)(?: nem escrever)?|sem alfabetizacao)\b/g,'analfabeto')
+      .replace(/\b(?:16 ou 17|16 e 17|17 anos|17 de idade)\b/g,'16 18')
+      .replace(/\b(?:prazo|periodo) de\b/g,'prazo')
+      .replace(/\b(?:proibicao|proibid[oa]s?|nao permitid[oa]s?)\b/g,'vedado')
+      .replace(/\b(?:permitid[oa]s?|autorizad[oa]s?)\b/g,'permitido')
+      .replace(/\b(?:remuneracao|vencimentos?|salarios?)\b/g,'remuneracao')
+      .replace(/\b(?:mandato eletivo|cargo eletivo)\b/g,'mandato')
+      .replace(/\b(?:falecimento|falecer|morrer)\b/g,'morte')
+      .replace(/\b(?:renovacao|renovar|prorrogar|prorrogacao)\b/g,'prorrogacao');
+    return (t.match(/[a-z]+|\d+/g)||[]).filter(w=>!followStop.has(w)&&(/^\d+$/.test(w)||w.length>=4)).map(w=>/^\d+$/.test(w)?w:w.replace(/(?:mente|coes|cao)$/,'c').replace(/(?:idades|idade)$/,'id').replace(/[oa]s?$/,'').replace(/s$/,''));
   }
   function ownText(el){const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement?.closest('.lei-selo-new,.lei-nota,ul,ol')&&n.parentElement.closest('ul,ol')!==el.closest('ul,ol')?NodeFilter.FILTER_REJECT:n.parentElement?.closest('.lei-selo-new,.lei-nota')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);return nodes;}
-  function matchFollow(query,candidates){
-    const terms=followWords(query).slice(-22);if(!terms.length)return null;
+  function followRef(text,candidates){
+    const s=String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const ord={primeiro:'I',segundo:'II',terceiro:'III',quarto:'IV',quinto:'V',sexto:'VI',setimo:'VII',oitavo:'VIII',nono:'IX',decimo:'X',um:'I',dois:'II',tres:'III','1':'I','2':'II','3':'III','4':'IV','5':'V','6':'VI','7':'VII','8':'VIII','9':'IX','10':'X'};
+    const m=[...s.matchAll(/\b(inciso|alinea|paragrafo)\s+(?:numero\s+)?(primeiro|segundo|terceiro|quarto|quinto|sexto|setimo|oitavo|nono|decimo|um|dois|tres|unico|[ivxlc]+|\d+|[a-z])\b/g)].pop();
+    if(!m)return null;
+    const value=m[2],label=m[1]==='inciso'?(ord[value]||value.toUpperCase()):m[1]==='alinea'?value:m[1]==='paragrafo'?(value==='unico'?'unico':String(Object.keys(ord).slice(0,10).indexOf(value)>=0?Object.keys(ord).slice(0,10).indexOf(value)+1:value)):'';
+    const matches=candidates.filter(c=>c.ref===m[1]+':'+label);return matches.length===1?matches[0]:null;
+  }
+  function matchFollow(query,candidates,recent=''){
+    const terms=followWords(query).slice(-22),fresh=followWords(recent).slice(-12);
+    if(!terms.length&&!fresh.length)return null;
     const freq=new Map();for(const c of candidates)for(const w of c.words)freq.set(w,(freq.get(w)||0)+1);
-    const scored=candidates.map(c=>{let score=0,distinct=new Set(),specific=false;for(let i=0;i<terms.length;i++){const w=terms[i];if(!c.words.has(w)||distinct.has(w))continue;distinct.add(w);const rare=freq.get(w)===1;const numeric=/^\d+$/.test(w);if(rare&&(numeric||w.length>=5))specific=true;score+=(numeric?4:rare?2.5:1)*(0.6+0.4*(i+1)/terms.length);}return {c,score,distinct:distinct.size,specific};}).sort((a,b)=>b.score-a.score);
-    const best=scored[0],second=scored[1];if(!best||best.score<2.2||(!best.specific&&best.distinct<2)||(second&&best.score-second.score<0.65))return null;return best.c;
+    function rank(ts){return candidates.map(c=>{let score=0,distinct=new Set(),specific=false;for(let i=ts.length-1;i>=0;i--){const w=ts[i];if(!c.words.has(w)||distinct.has(w))continue;distinct.add(w);const rare=freq.get(w)===1,numeric=/^\d+$/.test(w);if(rare&&(numeric||w.length>=5))specific=true;score+=(numeric?4:rare?3:1)*(0.35+0.65*(i+1)/ts.length);}return {c,score,distinct:distinct.size,specific};}).sort((a,b)=>b.score-a.score);}
+    function pick(scores){const b=scores[0],n=scores[1];return b&&b.score>=1.9&&(b.specific||b.distinct>=2)&&(!n||b.score-n.score>=0.6)?b.c:null;}
+    return followRef(recent,candidates)||pick(rank(fresh))||followRef(query,candidates)||pick(rank(terms));
   }
   function followSpeech(d){
     if(!article||article.kind!=='lei'||d.key!==article.key||typeof d.text!=='string'||d.text.length>2500)return;
@@ -41,8 +63,12 @@
     else if(current?.key===article.key)root=document.getElementById('lei-texto');
     if(!root||!root.getClientRects().length||root.closest('[hidden]')){clearFollow();return;}
     const elements=Array.from(root.querySelectorAll(':scope > p,:scope > .lei-cx,:scope > .lei-par,:scope > ul.lei-lst li'));
-    const candidates=elements.map(el=>{const nodes=ownText(el);return {el,nodes,words:new Set(followWords(nodes.map(n=>n.textContent).join(' ')))};}).filter(c=>c.words.size);
-    const hit=matchFollow(d.text,candidates);if(!hit){clearFollow();return;}
+    const candidates=elements.map(el=>{const nodes=ownText(el),text=nodes.map(n=>n.textContent).join(' ').trim();
+      const inc=text.match(/^([IVXLCDM]+)(?:\s*[-–—.)]|\s+)/),ali=text.match(/^([a-z])\s*\)/),par=text.match(/^§\s*(\d+)/),unico=/^Parágrafo único/i.test(text);
+      const ref=inc?'inciso:'+inc[1]:ali?'alinea:'+ali[1]:par?'paragrafo:'+par[1]:unico?'paragrafo:unico':'';
+      return {el,nodes,ref,words:new Set(followWords(text))};}).filter(c=>c.words.size);
+    const hit=matchFollow(d.text,candidates,typeof d.recent==='string'?d.recent.slice(-800):'');
+    if(!hit){if(followNode&&!root.contains(followNode))clearFollow();return;}
     if(followNode===hit.el)return;
     clearFollow();followNode=hit.el;
     if(window.CSS?.highlights&&typeof window.Highlight==='function'){
@@ -179,7 +205,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso21',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso22',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
