@@ -158,7 +158,7 @@ body.lei-full .lei-leitor>.lei-anotquick:not([hidden]){display:flex!important}.l
 body.lei-full .lei-leitor .bu-professor-btn{font-size:13px;color:var(--ink)}
 #bu-professor-panel{position:fixed;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:1000;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 90px);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 8px 30px #0003;overflow:hidden;padding:10px}
 #bu-professor-panel .bu-professor-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#bu-professor-panel .bu-professor-head strong{flex:1;font-size:15px}
+#bu-professor-panel .bu-professor-head strong{flex:1;font-size:15px}#bu-professor-panel .bu-study-tools{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#bu-professor-panel .bu-study-tools .bu-study-note{flex-basis:100%;margin:0}#bu-professor-panel iframe{max-height:calc(100dvh - 255px)}
 #bu-professor-panel button{font:700 13px/1.3 "Nunito Sans",system-ui,sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--g1);color:var(--ink)}
 #bu-professor-panel small{display:block;margin:5px 0;font-size:12px;color:var(--mut)}
 #bu-professor-panel iframe{display:block;width:100%;height:min(510px,calc(100dvh - 190px));border:0;border-radius:8px;background:#fffdf8}
@@ -640,6 +640,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
 <script src="professor-lei.js?v=9"></script>
+<script src="sync-privado.js?v=1"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -5575,9 +5576,10 @@ function errosPage(){pageWrap('revisoes','Caderno de erros',seletorEstudo()+'<di
 function backupData(cloud){const o={};lsKeys().forEach(k=>{if(k===P+'bkp-v2'||k===P+'lei-dispositivo')return;if(cloud&&/^bu3-(pad|ink)-/.test(k))return;try{o[k]=localStorage.getItem(k)}catch(e){}});return JSON.stringify({app:'banco-unificado',versao:4,quando:new Date().toString(),dados:o})}
 function perfilPage(){pageWrap('','Perfil e configurações',`<div class="card"><label class="lb" for="pn">Seu nome</label><input class="inp" id="pn" value="${esc(NOME())}"><label class="lb" for="pm">Meta diária de questões</label><input class="inp" id="pm" type="number" min="5" max="300" value="${meta()}"><div class="row" style="margin-top:10px"><button class="btn" data-act="psave">Salvar</button><button class="btn ghost" data-act="fs-">A−</button><button class="btn ghost" data-act="fs+">A+</button></div></div>
   <div class="card"><h2>Sincronizar entre aparelhos</h2><p class="mut" id="syst">Verificando se a sincronização está disponível…</p><div class="row" id="syb" hidden><button class="btn" data-act="push">Enviar meu progresso para a nuvem</button><button class="btn ghost" data-act="pull">Trazer progresso da nuvem</button></div><p class="mut">No GitHub Pages, o progresso é local ao navegador: não há nuvem automática. Para levar diagnóstico, respostas e anotações ao outro aparelho, baixe um backup completo abaixo. No Claude, use o mesmo login para a sincronização disponível lá.</p></div>
-  <div class="card"><h2>Backup</h2><p>Progresso, respostas, marcações, anotações e erros ficam salvos neste aparelho. Exporte para guardar uma cópia.</p><div class="row"><button class="btn" data-act="bkdown" id="bkdown">Baixar arquivo</button><button class="btn ghost" data-act="bkcopy">📋 Copiar backup</button></div>
+  <div class="card" id="bu-private-sync"></div><div class="card"><h2>Backup</h2><p>Progresso, respostas, marcações, anotações e erros ficam salvos neste aparelho. Exporte para guardar uma cópia.</p><div class="row"><button class="btn" data-act="bkdown" id="bkdown">Baixar arquivo</button><button class="btn ghost" data-act="bkcopy">📋 Copiar backup</button></div>
   <label class="lb" for="bkfile">Importar backup</label><input type="file" id="bkfile" accept=".json,.txt,application/json,text/plain" style="margin-bottom:10px"><textarea class="inp" id="bktxt" placeholder="Ou cole aqui o backup"></textarea><div class="row" style="margin-top:10px"><button class="btn warn" data-act="bkimp">Importar backup</button></div></div>
   <div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="importar">Importar questões</button><button class="btn ghost" data-go="sobre">Sobre o banco</button><button class="btn ghost" data-go="github">GitHub e atualizações</button><button class="btn gold" data-go="github">🤖 Editar com o ChatGPT</button></div>`);
+  window.BUSync?.mount($('bu-private-sync'));
   $('bkfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('bktxt').value=r.result;toast('Arquivo lido. Toque em Importar.')};r.readAsText(f)});
   use('downloads').then(d=>{const b=$('bkdown');if(d&&b)b.hidden=false});
   cloudDoc().then(c=>{const s=$('syst'),b=$('syb');if(!s)return;if(c){s.textContent='Disponível: seu progresso vai para um espaço privado só seu.'+(LS.get(P+'synced','')?' Último envio: '+LS.get(P+'synced',''):'');b.hidden=false}else s.textContent='Sem sincronização automática neste aparelho. Use Baixar arquivo no aparelho de origem; salve também o backup do aparelho de destino antes de importar.'})}
