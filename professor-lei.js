@@ -226,7 +226,7 @@
   }
   function boardNormalize(text,type){
     let t=String(text||'').replace(/\s+/g,' ').trim().replace(/^[,;:\s–—-]+|[;:\s]+$/g,'');
-    if(type==='formula'||type==='passo')t=t.replace(/(\d)\s+por cento\b/gi,'$1%').replace(/(\d)\s+(?:vezes|multiplicado por)\s+(?=\d)/gi,'$1 × ').replace(/(\d)\s+dividido por\s+(?=\d)/gi,'$1 ÷ ').replace(/(\d)\s+mais\s+(?=\d)/gi,'$1 + ').replace(/(\d)\s+menos\s+(?=\d)/gi,'$1 − ').replace(/(\d)\s+(?:igual a|é igual a)\s+(?=\d)/gi,'$1 = ');
+    if(type==='formula'||type==='passo')t=t.replace(/(\d)\s+por cento\b/gi,'$1%') .replace(/([\d%])\s+(?:vezes|multiplicado por)\s+(?=\d)/gi,'$1 × ').replace(/(\d)\s+dividido por\s+(?=\d)/gi,'$1 ÷ ').replace(/(\d)\s+mais\s+(?=\d)/gi,'$1 + ').replace(/(\d)\s+menos\s+(?=\d)/gi,'$1 − ').replace(/(\d)\s+(?:igual a|é igual a)\s+(?=\d)/gi,'$1 = ');
     return t.slice(0,420);
   }
   // Parse only deliberately dictated board blocks. The end marker allows equations with punctuation.
@@ -234,15 +234,22 @@
     const start=/\b(?:na\s+lousa|no\s+quadro)\s*[,:\s–—-]*(t[ií]tulo|assunto|regra|f[oó]rmula|passo|exemplo|aten[cç][aã]o|compara[cç][aã]o|macete)\s*[,:\s–—-]*/gi;
     const end=/\b(?:fim\s+(?:da\s+lousa|do\s+quadro)|fechou\s+o\s+quadro)\b[.!?]*/i;
     const types={'título':'titulo','titulo':'titulo','assunto':'titulo','regra':'regra','fórmula':'formula','formula':'formula','passo':'passo','exemplo':'exemplo','atenção':'atencao','atencao':'atencao','comparação':'comparacao','comparacao':'comparacao','macete':'macete'};
-    let rest=buffer,rows=[];
+    let rest=buffer,rows=[],pending=null;
     for(let i=0;i<20;i++){start.lastIndex=0;const m=start.exec(rest);if(!m){rest=rest.slice(-80);break;}const tail=rest.slice(start.lastIndex);start.lastIndex=0;const next=start.exec(tail),stop=end.exec(tail);
       const cut=stop&&(!next||stop.index<=next.index)?stop:next;
-      if(!cut){rest=rest.slice(m.index).slice(-950);break;}
+      if(!cut){const type=types[m[1].toLowerCase()]||'regra';const text=boardNormalize(tail.replace(/\s+\b(?:fim(?:\s+da(?:\s+lousa)?)?)$/i,''),type);if(text)pending={type,text};rest=rest.slice(m.index).slice(-950);break;}
       const type=types[m[1].toLowerCase()]||'regra',text=boardNormalize(tail.slice(0,cut.index),type);
       if(text.length>=2)rows.push({type,text});
       rest=tail.slice(cut.index+(cut===stop?stop[0].length:0));
     }
-    return {rows,rest};
+    return {rows,rest,pending};
+  }
+  function boardPreview(row){
+    if(!boardBody)return;
+    boardBody.querySelector('[data-board-preview]')?.remove();
+    if(!row)return;
+    if(!boardRows.length&&boardBody.firstChild?.tagName==='P')boardBody.replaceChildren();
+    boardLine(row,false);const el=boardBody.lastElementChild;el.dataset.boardPreview='1';el.style.opacity='.78';boardBody.scrollTop=boardBody.scrollHeight;
   }
   function boardAppend(row){
     if(!boardContext||!boardId(boardContext))return;
@@ -256,9 +263,9 @@
   function boardListen(d){
     if(!article?.board||d.key!==article.key||boardId(article)!==boardId(boardContext)||typeof d.chunk!=='string'||d.chunk.length>2500)return;
     boardShow(boardContext,true);
-    boardBuffer=(boardBuffer+' '+d.chunk).slice(-2200);
+    boardBuffer=(boardBuffer+d.chunk).slice(-2200);
     const parsed=boardParse(boardBuffer);boardBuffer=parsed.rest;
-    for(const row of parsed.rows)boardAppend(row);
+    boardPreview(null);for(const row of parsed.rows)boardAppend(row);boardPreview(parsed.pending);
   }
 
   const volumeKey='bu3-professor-volume-v1';let volume=40;try{const saved=localStorage.getItem(volumeKey);if(saved!==null&&saved.trim()!==''&&Number.isFinite(Number(saved)))volume=Math.max(0,Math.min(300,Math.round(Number(saved)/5)*5));}catch(_){}
@@ -306,7 +313,7 @@
     if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))placement(button,p.x,p.y);
     else placement(button,innerWidth-74,innerHeight*.62);
   }
-  function detach(){close();if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();quickMute=null;quickPause=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;}
+  function detach(){boardClose();close();if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();quickMute=null;quickPause=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;}
   function mount(ctx){
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io')return;
     if(current&&floating?.isConnected&&(current.key===ctx.key||(current.kind==='lei'&&ctx.kind==='lei'))){current=ctx;mnemonicRender(ctx);boardMount(ctx);return;}
@@ -353,7 +360,7 @@
   }
   window.addEventListener('resize',()=>{if(floating){const r=floating.getBoundingClientRect();placement(floating,r.left,r.top);}});
   function close(){
-    boardClose();mnemonicHide();mnemonicReset();clearFollow();
+    boardBuffer='';boardPreview(null);mnemonicHide();mnemonicReset();clearFollow();
     state('idle');showVolume(false);autoHidePending=false;inputFocused=false;frameReady=false;pendingAutoStart=false;
     if(frame){try{frame.contentWindow.professorEncerrar?.()}catch(_){}}
     if(panel){panel.remove();panel=null;}frame=null;article=null;
@@ -422,7 +429,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso27',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso28',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -441,7 +448,7 @@
     const d=e.data;if(!d)return;
     if(d.type==='bu-professor-follow'){followSpeech(d);try{mnemonicListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-board'){try{boardListen(d);}catch(_){}return;}
-    if(d.type==='bu-professor-follow-clear'){clearFollow();mnemonicReset();boardBuffer='';return;}
+    if(d.type==='bu-professor-follow-clear'){clearFollow();mnemonicReset();boardBuffer='';boardPreview(null);return;}
     if(d.type==='bu-professor-input-focus'){inputFocused=true;fitPanel(true);return;}
     if(d.type==='bu-professor-input-blur'){inputFocused=false;viewportChanged();return;}
     if(d.type==='bu-professor-speed'){if(typeof d.value==='number'&&Number.isFinite(d.value))updateSpeed(d.value,false);return;}

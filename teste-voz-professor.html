@@ -195,7 +195,7 @@ function scheduleSpeechFollow(s,part){
   // never move past the end of the audio already received.
   if(part===s.followLastPart)return;
   s.followLastPart=part;
-  const chunks=part.match(/[^.!?;:\n]+[.!?;:]?/g)||[part];
+  const chunks=law?.board?[part]:(part.match(/[^.!?;:\n]+[.!?;:]?/g)||[part]);
   const end=Math.max(now,s.next||now),start=Math.min(end,Math.max(now,s.followCursor??s.followAudioStart??now));
   const total=Math.max(1,chunks.reduce((n,t)=>n+t.length,0));let used=0;
   s.followTimers??=new Set();
