@@ -304,7 +304,7 @@
       const prev=groups.at(-1);
       if(row.type==='exemplo'){groups.push({kind:'example',row,notes:[]});continue;}
       if(prev?.kind==='example'&&['relacao','regra','passo','formula'].includes(row.type)){
-        const link=boardLink(prev.row.text,row.text);if(link&&prev.notes.length<8){prev.notes.push(link);continue;}
+        const link=boardLink(prev.row.text,row.text);if(link&&prev.notes.length<8){prev.notes.push({...link,source:row});continue;}
       }
       if(prev?.kind==='calculation'&&['formula','passo'].includes(row.type)){prev.rows.push(row);continue;}
       if(['formula','passo'].includes(row.type)){groups.push({kind:'calculation',rows:[row]});continue;}
@@ -470,8 +470,64 @@
   }
 
   // Small didactic SVGs derived from the stated concept, never from invented exam data.
+
+  // Transcrição natural: números falados, frações e razões. Sem depender de comandos da voz.
+  function boardNumericSpeech(text){
+    const units={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,catorze:14,quatorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100};
+    let t=boardNorm(text);
+    t=t.replace(/\b(vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa)\s+e\s+(um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove)\b/g,(_,a,b)=>String(units[a]+units[b]));
+    return t.replace(/\b(zero|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento)\b/g,w=>String(units[w]));
+  }
+  function boardRatioScenes(text,ctx){
+    if(ctx?.board!=='RLM'||!/razao|proporcao|regra de tres/.test(boardNorm(ctx.topic)))return [];
+    const raw=boardNorm(text),n=boardNumericSpeech(text),scenes=[];
+    const fractionWords={meio:2,meios:2,terco:3,tercos:3,quarto:4,quartos:4,quinto:5,quintos:5,sexto:6,sextos:6,setimo:7,setimos:7,oitavo:8,oitavos:8,nono:9,nonos:9,decimo:10,decimos:10};
+    const f=n.replace(/\b(\d+)\s+(meios?|tercos?|quartos?|quintos?|sextos?|setimos?|oitavos?|nonos?|decimos?)\b/g,(_,a,b)=>a+'/'+fractionWords[b]);
+    const values=[...f.matchAll(/\b(\d+)\s*(?:\/|sobre|dividido por)\s*(\d+)\b/g)].map(m=>[+m[1],+m[2]]).filter(([a,b])=>a>=0&&a<=10000&&b>0&&b<=10000);
+    if(values.length>=2&&/\b(?:igual|equivalen|proporcao)|=/.test(raw)){
+      const [a,b]=values[0],[c,d]=values[1];if(a*d===b*c)scenes.push({kind:'ratioEquality',a,b,c,d});
+    }else if(values.length===1&&/\b(?:razao|fracao|proporcao)\b/.test(raw))scenes.push({kind:'ratioPair',a:values[0][0],b:values[0][1]});
+    const ratio=n.match(/\b(\d+)\s*(?:para|:)\s*(\d+)\b/);
+    if(ratio&&/\b(?:razao|para cada|proporcao)\b/.test(raw)&&+ratio[2]>0&&+ratio[1]<=10000&&+ratio[2]<=10000)scenes.push({kind:'ratioPair',a:+ratio[1],b:+ratio[2]});
+    if(/\b(?:produto dos meios|produto dos extremos|multiplicacao cruzada|multiplicar em cruz|multiplique em cruz)\b/.test(raw))scenes.push({kind:'ratioCross'});
+    if(/\b(?:diretamente proporcionais|proporcionalidade direta|grandezas diretas|proporcao direta|direta e inversa|diretas e inversas)\b/.test(raw))scenes.push({kind:'ratioDirect'});
+    if(/\b(?:inversamente proporcionais|proporcionalidade inversa|grandezas inversas|proporcao inversa|direta e inversa|diretas e inversas)\b/.test(raw))scenes.push({kind:'ratioInverse'});
+    if(!scenes.length&&/\bproporcao\b/.test(raw)&&/\b(?:igualdade|relacao|equivalen|duas razoes)\b/.test(raw))scenes.push({kind:'ratioDefinition'});
+    if(!scenes.length&&/\brazao\b/.test(raw)&&/\b(?:comparacao|divisao|quociente)\b/.test(raw))scenes.push({kind:'ratioDefinitionSingle'});
+    return scenes;
+  }
+  function boardRatioFigure(q){
+    const blue='#9bdfff',yellow='#ffe499',green='#b8efc6',purple='#e6c4ff',red='#ffb6b6',white='#f8f0dc';
+    const titles={ratioPair:'Razão · comparação',ratioEquality:'Proporção · razões equivalentes',ratioCross:'Multiplicação cruzada',ratioDirect:'Grandezas diretamente proporcionais',ratioInverse:'Grandezas inversamente proporcionais',ratioDefinition:'Proporção',ratioDefinitionSingle:'Razão'};
+    const captions={ratioPair:'Os dois grupos representam as quantidades mencionadas na fala.',ratioEquality:'A igualdade é válida: os produtos cruzados são iguais.',ratioCross:'Macete: extremos e meios. Os denominadores precisam ser diferentes de zero.',ratioDirect:'Exemplo ilustrativo: ao dobrar a quantidade, dobra o preço, mantendo o preço unitário.',ratioInverse:'Exemplo ilustrativo: para o mesmo trabalho, dobrar o número de trabalhadores de mesma produtividade reduz o tempo à metade.',ratioDefinition:'Uma proporção é uma igualdade entre duas razões.',ratioDefinitionSingle:'Razão: quociente de duas quantidades; o denominador não pode ser zero.'};
+    const {add}=boardSvgFigure(titles[q.kind],captions[q.kind]);
+    const txt=(x,y,s,c=white,size=19)=>add('text',{x,y,fill:c,'font-size':size,'font-weight':700,'text-anchor':'middle'},String(s));
+    const line=(x1,y1,x2,y2,c=yellow,width=3)=>add('line',{x1,y1,x2,y2,stroke:c,'stroke-width':width,'stroke-linecap':'round'});
+    const box=(x,y,w,h,c=blue)=>add('rect',{x,y,width:w,height:h,rx:10,fill:'#ffffff08',stroke:c,'stroke-width':2});
+    const fraction=(x,y,a,b)=>{txt(x,y,a,blue,30);line(x-35,y+12,x+35,y+12,white);txt(x,y+45,b,yellow,30);};
+    const arrow=(x1,y1,x2,y2,c=yellow)=>{line(x1,y1,x2,y2,c,2);const angle=Math.atan2(y2-y1,x2-x1);for(const a of [-.55,.55])line(x2,y2,x2-9*Math.cos(angle+a),y2-9*Math.sin(angle+a),c,2);};
+    if(q.kind==='ratioPair'){
+      const {a,b}=q;txt(180,34,a+' : '+b,white,28);
+      for(const [i,n] of [a,b].entries()){const y=67+i*67,c=i?yellow:blue;txt(38,y+20,n,c,23);
+        if(n<=12){for(let j=0;j<n;j++){const x=75+(j%6)*35,yy=y+Math.floor(j/6)*24;add(i?'rect':'circle',i?{x:x-8,y:yy+3,width:17,height:17,rx:3,fill:c,stroke:c}:{cx:x,cy:yy+11,r:9,fill:c,stroke:c,'stroke-width':1});}}
+        else{const width=220*n/Math.max(a,b);add('rect',{x:75,y,width,height:23,rx:4,fill:c,stroke:c});}
+      }txt(180,211,a+' ÷ '+b,green,21);return;
+    }
+    if(['ratioEquality','ratioCross','ratioDefinition','ratioDefinitionSingle'].includes(q.kind)){
+      if(q.kind==='ratioDefinitionSingle'){fraction(180,81,'a','b');txt(180,175,'b ≠ 0',green,22);return;}
+      const [a,b,c,d]=q.a!==undefined?[q.a,q.b,q.c,q.d]:['a','b','c','d'];fraction(105,65,a,b);txt(180,84,'=',white,27);fraction(255,65,c,d);
+      if(q.kind==='ratioCross'){arrow(128,68,231,101,purple);arrow(128,101,231,68,yellow);txt(180,169,a+' × '+d+' = '+b+' × '+c,green,22);if(q.a!==undefined)txt(180,201,String(a*d)+' = '+String(b*c),green,23);}
+      else if(q.kind==='ratioEquality'){if(b<=12&&d<=12&&a<=b&&c<=d){for(const [i,pair] of [[a,b],[c,d]].entries()){const x=30+i*180,w=120/pair[1];for(let j=0;j<pair[1];j++)add('rect',{x:x+j*w,y:144,width:w,height:33,fill:j<pair[0]?blue:'#ffffff0a',stroke:yellow,'stroke-width':1.5});}}txt(180,207,a*d+' = '+b*c,green,23);}
+      else txt(180,182,'b ≠ 0   ·   d ≠ 0',green,19);return;
+    }
+    const direct=q.kind==='ratioDirect',left=direct?'Quantidade':'Trabalhadores',right=direct?'Preço (R$)':'Tempo (h)',a=direct?[1,2]:[2,4],b=direct?[5,10]:[8,4];
+    txt(94,28,left,blue,15);txt(266,28,right,yellow,15);
+    for(let i=0;i<2;i++){const y=45+i*66;box(45,y,98,47,blue);box(217,y,98,47,yellow);txt(94,y+32,a[i],blue,26);txt(266,y+32,b[i],yellow,26);}
+    arrow(28,89,28,117,green);arrow(332,direct?89:117,332,direct?117:89,direct?green:red);txt(180,100,'× 2',green,19);txt(180,194,direct?'Preço ÷ quantidade = constante':'Trabalhadores × tempo = constante',green,15);
+  }
+
   function boardVisualKind(text,ctx){
-    const n=boardNorm(text),topic=boardNorm(ctx?.topic);
+    const n=boardNumericSpeech(text),topic=boardNorm(ctx?.topic);
     if(ctx?.board==='RLM'){
       const f=n.match(/(?:^|[^\d])(\d{1,2})\s*(?:\/|sobre)\s*(\d{1,2})(?!\d)/);
       if(/frac|operacoes|numeros/.test(topic)&&f&&+f[2]>0&&+f[2]<=12&&+f[1]<=+f[2])return {kind:'fraction',a:+f[1],b:+f[2]};
@@ -530,7 +586,9 @@
   }
 
   function boardExtraFigure(row,ctx,seen){
-    const visual=boardVisualKind(row.text,ctx);if(visual){const key='visual:'+JSON.stringify(visual);if(!seen.has(key)){seen.add(key);boardConceptFigure(visual);}}
+    let illustrated=false;
+    for(const raw of boardRatioScenes(row.text,ctx)){let scene=raw;if(raw.kind==='ratioEquality')seen.lastProportion=raw;if(raw.kind==='ratioCross'&&seen.lastProportion)scene={...seen.lastProportion,kind:'ratioCross'};const key='ratio:'+JSON.stringify(scene);if(!seen.has(key)){seen.add(key);boardRatioFigure(scene);}illustrated=true;}
+    const visual=boardVisualKind(row.text,ctx);if(visual){const key='visual:'+JSON.stringify(visual);if(!seen.has(key)){seen.add(key);boardConceptFigure(visual);}illustrated=true;}
     if(ctx?.board==='RLM'&&/\bgeometria\b/.test(boardNorm(ctx.topic))){
       const g=boardGeometry(row.text);
       if(g){const keep=seen.geometry?.shape===g.shape&&!g.lengths.length&&seen.geometry.lengths.length;if(!keep){const key='geo:'+g.shape+':'+JSON.stringify(g.lengths);if(!seen.has(key)){seen.add(key);seen.geometry=g;boardGeometryFigure(g);}}}
@@ -539,13 +597,14 @@
       return;
     }
     if(ctx?.board==='RLM'&&/porcentagem/.test(boardNorm(ctx.topic))){
-      const m=boardNorm(row.text).match(/\b(\d+(?:[.,]\d+)?)\s*(?:%|por cento)/);
+      const m=boardNumericSpeech(row.text).match(/\b(\d+(?:[.,]\d+)?)\s*(?:%|por cento|por 100)/);
       if(m){const n=Number(m[1].replace(',','.'));if(n>=0&&n<=100&&!seen.has('percent:'+n)){seen.add('percent:'+n);const {add}=boardSvgFigure(n+'% de um todo','Barra de 100% · parte em azul: '+n+'%.');add('rect',{x:25,y:65,width:310,height:70,rx:8,fill:'#ffffff12',stroke:'#e9d48a','stroke-width':2});add('rect',{x:25,y:65,width:310*n/100,height:70,rx:4,fill:'#9bdfff'});add('text',{x:180,y:170,fill:'#f3d985','font-size':22,'text-anchor':'middle'},n+' / 100');}}
     }
     if(ctx?.board==='Informática'&&/excel|planilha/.test(boardNorm(ctx.topic))&&/\b[A-D][1-5]\b/i.test(row.text)&&!seen.has('sheet')){
       seen.add('sheet');const {add}=boardSvgFigure('Planilha · referência de células','Grade ilustrativa. As células mencionadas são realçadas; não representa dados da questão.');
       const refs=new Set((row.text.match(/\b[A-D][1-5]\b/gi)||[]).map(x=>x.toUpperCase()));for(let r=0;r<=5;r++)for(let c=0;c<=4;c++){const x=20+c*64,y=15+r*32,ref=String.fromCharCode(64+c)+r;add('rect',{x,y,width:64,height:32,fill:refs.has(ref)?'#9bdfff':r===0||c===0?'#496a54':'#ffffff08',stroke:'#b7cfbf','stroke-width':.8});if(r===0||c===0||refs.has(ref))add('text',{x:x+32,y:y+22,'text-anchor':'middle',fill:refs.has(ref)?'#153d60':'#fff4d6','font-size':13},r===0?(c?String.fromCharCode(64+c):''):c===0?String(r):ref);}
     }
+    return illustrated;
   }
 
   // Local lesson attempt; do not alter the question bank or existing study history.
@@ -615,11 +674,12 @@
   function boardRenderGroups(rows){
     const diagrams=new Set(),extra=new Set(),sets=boardIsSets(boardContext);let iconUsed=false;
     for(const group of boardPlan(rows)){
-      if(group.kind==='example'){boardExample(group);boardExtraFigure(group.row,boardContext,extra);}
+      if(group.kind==='example'){boardExample(group);boardExtraFigure(group.row,boardContext,extra);for(const note of group.notes)if(note.source)boardExtraFigure(note.source,boardContext,extra);}
       else if(group.kind==='calculation'){boardCalculation(group);for(const row of group.rows)boardExtraFigure(row,boardContext,extra);}
       else {
         const row=group.row;
-        boardExtraFigure(row,boardContext,extra);
+        const illustrated=boardExtraFigure(row,boardContext,extra);
+        if(illustrated&&boardRatioScenes(row.text,boardContext).length&&['regra','relacao','comparacao','passo'].includes(row.type))continue;
         // Use the diagram instead of repetitive prose when a set operation is introduced.
         const kinds=sets?boardSetKind(row.text):[];
         const fresh=kinds.filter(k=>!diagrams.has(k));
@@ -667,9 +727,12 @@
   function boardSketchTick(time){
     boardSketchFrame=0;
     const dt=boardSketchTime?Math.min(50,time-boardSketchTime):0;boardSketchTime=time;
-    for(const job of [...boardSketches]){
+    let active=false;for(const job of [...boardSketches]){
       if(!job.svg.isConnected){boardSketches.delete(job);continue;}
+      if(active){job.hand.style.visibility='hidden';continue;}
+      active=true;
       if(boardPaused||['listening','muted'].includes(floating?.dataset.state)){job.hand.style.visibility='hidden';continue;}
+      if(!job.started){job.started=true;const r=job.svg.closest('figure').getBoundingClientRect(),area=boardBody.getBoundingClientRect();if(r.top<area.top||r.bottom>area.bottom)boardBody.scrollTop+=r.top-area.top-8;}
       job.hand.style.visibility='visible';job.elapsed+=dt*Math.max(.75,speed);
       let elapsed=job.elapsed,step=null,part=1;
       for(const s of job.steps){if(elapsed>=s.duration){boardSketchFinish(s);elapsed-=s.duration;continue;}step=s;part=Math.min(1,elapsed/s.duration);break;}
@@ -728,7 +791,7 @@
     let job=boardWriteJobs.find(j=>j.el.isConnected&&j.progress<1);
     if(!job){boardWriteJobs=[];boardWriteTime=0;boardWriteHand?.remove();boardWriteHand=null;return;}
     const hand=boardWritingHand();
-    if(paused||board.hidden){hand.style.visibility='hidden';}
+    if(paused||board.hidden||boardSketches.size){hand.style.visibility='hidden';}
     else{if(!job.started){job.started=true;const r=job.el.getBoundingClientRect(),area=boardBody.getBoundingClientRect();if(r.bottom>area.bottom-24||r.top<area.top)boardBody.scrollTop+=r.top-area.top-Math.min(64,area.height/4);}job.progress=Math.min(1,job.progress+dt*Math.max(.75,speed)/job.duration);job.el.style.clipPath=job.progress===1?'':'inset(0 '+(100*(1-job.progress))+'% 0 0)';job.el.style.visibility='';
       const r=job.el.getBoundingClientRect(),b=board.getBoundingClientRect(),body=boardBody.getBoundingClientRect(),y=r.bottom-5;
       hand.style.visibility=y>=body.top&&y<=body.bottom?'visible':'hidden';hand.style.left=(r.left-b.left+r.width*job.progress-5)+'px';hand.style.top=(y-b.top-3)+'px';}
@@ -822,7 +885,7 @@
     else if(/\b(?:e|sao|significa|representa|consiste em|serve para|indica|expressa|refere-se|classifica-se|ocorre quando|deve|pode|nao pode|usa-se|utiliza-se|tem a funcao|e formado|sao formados)\b/.test(n)&&/(?:\s(?:é|são)\s|\b(?:significa|representa|consiste|serve|indica|expressa|refere|classifica|ocorre|deve|pode|usa-se|utiliza-se|tem a função)\b)/i.test(t)){type='regra';}
     else if(/\b(?:por exemplo|exemplo|observe a frase|considere a frase)\s*[:.!?]?\s*$/i.test(previous)){type='exemplo';}
     if(!type&&/\b(?:excecao|exceto|salvo|ressalva)\b/.test(n))type='excecao';
-    if(!type&&/\b(?:conjuncao|disjuncao|condicional|bicondicional|fra[cç][aã]o|phishing|processamento|retangul\w*|triangul\w*|quadrado|circulo|circunferencia|paralelepipedo|perimetro|superficie|conjunto|planilha|celula)\b/.test(n)&&t.length<250)type='regra';
+    if(!type&&/\b(?:razao|proporcao|proporcionais|produto dos meios|produto dos extremos|conjuncao|disjuncao|condicional|bicondicional|fra[cç][aã]o|phishing|processamento|retangul\w*|triangul\w*|quadrado|circulo|circunferencia|paralelepipedo|perimetro|superficie|conjunto|planilha|celula)\b/.test(n)&&t.length<250)type='regra';
     if(!type)return null;
     if(/\b(?:excecao|exceto|salvo|ressalva)\b/.test(n)&&!['exemplo','formula','macete'].includes(type))type='excecao';
     if(body.length<3)return null;
@@ -868,7 +931,7 @@
     if(boardRows.some(x=>x.type+':'+x.text.toLocaleLowerCase('pt-BR').replace(/[.!?]+$/,'').trim()===key))return;
     const wasEmpty=!boardRows.length;boardRows.push(row);if(boardRows.length>60){boardRows.shift();boardVisibleFrom=Math.max(0,boardVisibleFrom-1);if(boardPracticeAt>=0){boardPracticeAt=Math.max(0,boardPracticeAt-1);boardSaveAttempt();}}
     let saved=false;try{localStorage.setItem(boardId(boardContext),JSON.stringify(boardRows));saved=true;}catch(_){}
-    boardUpdateLabel();if(boardBody){boardPaint(true);if(!boardWriteJobs.length)boardBody.scrollTop=boardBody.scrollHeight;}
+    boardUpdateLabel();if(boardBody){boardPaint(true);if(!boardWriteJobs.length&&!boardSketches.size)boardBody.scrollTop=boardBody.scrollHeight;}
     if(boardStatus)boardStatus.textContent=saved?'Anotação salva automaticamente':'Sem espaço para salvar';
     if(boardIsSets(boardContext)&&['regra','relacao','comparacao','passo'].includes(row.type)){for(const k of boardSetKind(row.text)){const tip=boardSetInfo[k].tip;if(!boardRows.some(x=>x.type==='macete'&&x.text===tip))boardAppend({type:'macete',text:tip});}}
   }
@@ -877,7 +940,7 @@
     boardShow(boardContext,true);
     boardBuffer=(boardBuffer+d.chunk).slice(-2200);if(boardConfirmed)boardMarkDistractors((boardLastSpeech+' '+boardBuffer+' '+(d.recent||'')).slice(-800));
     const parsed=boardNaturalParse(boardBuffer,false,boardLastSpeech);boardBuffer=parsed.rest;boardLastSpeech=parsed.last;
-    boardPreview(null);for(const row of parsed.rows)boardAppend(row);if(!parsed.rows.length&&parsed.pending&&!boardWriteJobs.length&&!boardAwaiting())boardPreview(parsed.pending);
+    boardPreview(null);for(const row of parsed.rows)boardAppend(row);if(!parsed.rows.length&&parsed.pending&&!boardWriteJobs.length&&!boardSketches.size&&!boardAwaiting())boardPreview(parsed.pending);
     const subject=boardContext.board;const examples=boardRows.filter(r=>subject==='Português'?r.type==='exemplo':['exemplo','formula','passo','comparacao','relacao','regra'].includes(r.type)).slice(-8).map(r=>r.text);const focus=boardIdentifyFocus(d.chunk,examples,subject)||boardIdentifyFocus(d.recent||d.chunk,examples,subject)||boardIdentifyFocus((boardLastSpeech+' '+boardBuffer).slice(-250),examples,subject);if(focus)boardHighlight(focus);else if(boardFocus)boardHighlight(boardFocus);
   }
 
@@ -1042,7 +1105,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso43',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso44',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
