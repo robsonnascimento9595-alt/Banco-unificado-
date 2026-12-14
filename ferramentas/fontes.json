@@ -100,6 +100,8 @@
     "Revisões internas vencidas",
     "leiDiagDispositivo",
     "questaoAnotSetup",
-    "Ferramentas de anotação da questão"
+    "Ferramentas de anotação da questão",
+    "professor-lei.js",
+    "BUProfessor?.attach(leiLeitor)"
   ]
 }
