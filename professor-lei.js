@@ -280,7 +280,7 @@
     const dt=d.lastTick?Math.min(60,now-d.lastTick):0;d.lastTick=now;
     const task=d.queue[0];
     if(task){
-      task.at+=dt*Math.max(.75,speed||1);const f=Math.min(1,task.at/task.duration);let x,y;
+      task.at+=dt*Math.max(.75,speed||1)*Math.min(2.4,Math.max(1,d.queue.length/13));const f=Math.min(1,task.at/task.duration);let x,y;
       if(task.kind==='path'){const len=task.length*f;task.el.setAttribute('stroke-dashoffset',task.length-len);const point=task.el.getPointAtLength(len);x=point.x;y=point.y;}
       else if(task.kind==='reveal'){task.el.setAttribute('opacity',f);x=task.x;y=task.y;}else{task.el.textContent=task.str.slice(0,Math.ceil(task.str.length*f));x=task.x+task.el.getComputedTextLength();y=task.y-3;}
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.hand.setAttribute('transform','translate('+x+' '+y+') scale(.68)');d.hand.setAttribute('opacity',1);}
@@ -365,7 +365,7 @@
     return /(?:^|\/)art-84(?:\/|$)/i.test(ctx.key)&&/Constitui[cç][aã]o Federal/i.test(ctx.norma)&&/^I\s*[-–—.)]\s*nomear e exonerar os Ministros de Estado\b/i.test(n.text)&&/compete privativamente ao Presidente da Rep[uú]blica/i.test(ctx.texto.split('\n')[0]||'');
   }
   function dyn84Start(d,n){
-    d.special=true;d.specialShown=new Set();d.svg.setAttribute('viewBox','0 0 660 430');
+    d.special=true;d.specialShown=new Set();d.svg.setAttribute('viewBox','0 0 660 477');
     dynText(d,25,32,n.ref,'#b65a24',29);dynStroke(d,'M24 40 Q88 35 150 41','#e39854',170);
     dynText(d,25,66,'Nomear e exonerar os Ministros de Estado','#343c39',26);
     // Preserve the existing professor artwork rather than replacing the mascot.
@@ -378,7 +378,7 @@
     dynArrow(d,323,203,x,248);dynLabel(d,x-40,268,ok?'Nomear':'Exonerar',c,29);
     dynPerson(d,x,319,ok?'person':'removed');dynBadge(d,x+43,348,ok);
     dynLabel(d,x-70,389,'Ministro de Estado','#343c39',23);
-    if(d.specialShown.size===2){dynBuilding(d,577,281);dynLabel(d,535,329,'Ministérios','#a9572a',21);}
+    if(d.specialShown.size===2){dynBuilding(d,577,281);dynLabel(d,535,329,'Ministérios','#a9572a',21);dynFill(d,'M25 407 Q25 400 34 400 L624 400 Q635 400 635 410 L635 454 Q635 463 624 463 L34 463 Q25 463 25 454 Z','#fff0dc','#e3a15c',360);dynLabel(d,37,420,'Em resumo:','#b65a24',24);dynLabel(d,37,447,'O Presidente nomeia e exonera os Ministros de Estado.','#343c39',25);}
   }
   function dynIllustrate(d,n){
     d.special=false;
