@@ -640,7 +640,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=11"></script>
+<script src="professor-lei.js?v=12"></script>
 <script src="sync-privado.js?v=1"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -4169,6 +4169,7 @@ function leiDiagFoco(n){
     <p class="mut">Marcar a leitura ou anotar o texto não altera o domínio. Versão de prova do acervo · ${esc(leiAcervo.corte)}.</p>`+leiDiagPraticaExterna(n)+leiDiagMetodo());
   const focoCards=[...document.querySelectorAll('[data-bu-directed]')];
   const artigosFoco=new Map(fracos.map(x=>[String(x.a.id),x.a]));
+  const focoTexto=card=>Array.from(card?.querySelectorAll('.lei-texto > p')||[]).map(p=>p.textContent).join('\n');
   if(focoCards.length){
     const controller=new AbortController();buFocoAbort=controller;let pending=false;
     const focusRoute=location.hash;
@@ -4177,14 +4178,14 @@ function leiDiagFoco(n){
       const anchor=Math.min(innerHeight*.35,260);
       let best=null,dist=Infinity;
       for(const card of focoCards){const r=card.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)continue;const d=anchor<r.top?r.top-anchor:anchor>r.bottom?anchor-r.bottom:0;if(d<dist){best=card;dist=d;}}
-      const artigo=artigosFoco.get((best||focoCards[0]).dataset.buDirected);
-      if(artigo)window.BUProfessor?.directed(n,artigo);
+      const card=best||focoCards[0],artigo=artigosFoco.get(card.dataset.buDirected);
+      if(artigo)window.BUProfessor?.directed(n,artigo,{leitura:focoTexto(card)});
     };
     const schedule=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;selectVisible();});};
     window.addEventListener('scroll',schedule,{passive:true,signal:controller.signal});
     window.addEventListener('resize',schedule,{passive:true,signal:controller.signal});
     window.addEventListener('hashchange',()=>controller.abort(),{once:true,signal:controller.signal});
-    document.querySelectorAll('[data-bu-directed-talk]').forEach(b=>b.onclick=()=>{const a=artigosFoco.get(b.dataset.buDirectedTalk);if(a)window.BUProfessor?.directed(n,a,{explicit:true});});
+    document.querySelectorAll('[data-bu-directed-talk]').forEach(b=>b.onclick=()=>{const a=artigosFoco.get(b.dataset.buDirectedTalk);if(a)window.BUProfessor?.directed(n,a,{explicit:true,leitura:focoTexto(b.closest('[data-bu-directed]'))});});
     selectVisible();
   }
   document.querySelectorAll('[data-ld-art]').forEach(b=>b.onclick=()=>leiDiagInicio(n,{artigo:b.dataset.ldArt}));
@@ -5879,7 +5880,7 @@ function questao(m){
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
-  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'));if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
+  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'),[apoio?[apoio.cab||'',apoio.t||''].filter(Boolean).join('\n'):'',q.e,...q.o.map((t,i)=>L[i]+') '+t)].filter(Boolean).join('\n'));if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="professora-idle.svg" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
   if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;
