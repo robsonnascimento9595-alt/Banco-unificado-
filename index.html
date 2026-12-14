@@ -659,7 +659,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=69"></script>
+<script src="professor-lei.js?v=70"></script>
 <script src="sync-privado.js?v=diag2"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -4364,7 +4364,7 @@ function leiDiagFoco(n,retomar=''){
     ${fracos.map(linha=>{
       const {a,h,nota,itens,radar,prioridade,marcos}=linha;
       const historico=itens.some(it=>it.emRevisao),pontos=historico?null:leiDiagTrechos(a,h),texto=pontos?[...new Set([0,...pontos])].map(i=>a.texto[i]):a.texto;
-      return `<section class="card" data-bu-directed="${esc(a.id)}"><div class="row" style="align-items:center;justify-content:space-between"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%${historico?' (histórico)':''}</h3><button type="button" class="sm" data-bu-directed-talk="${esc(a.id)}" aria-label="Conversar com a professora sobre ${esc(a.rotulo)}"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:5px">Tirar dúvida</button><button type="button" class="sm" data-bu-directed-toggle="${esc(a.id)}" aria-expanded="${!focoRecolhidos.has(String(a.id))}" aria-controls="bu-foco-corpo-${esc(a.id)}">${focoRecolhidos.has(String(a.id))?'＋ Expandir':'− Minimizar'}</button></div>
+      return `<section class="card" data-bu-directed="${esc(a.id)}"><div class="row" style="align-items:center;justify-content:space-between"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%${historico?' (histórico)':''}</h3><button type="button" class="sm" data-bu-directed-talk="${esc(a.id)}" ${focoRecolhidos.has(String(a.id))?'disabled':''} aria-label="Conversar com a professora sobre ${esc(a.rotulo)}"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:5px">Tirar dúvida</button><button type="button" class="sm" data-bu-directed-toggle="${esc(a.id)}" aria-expanded="${!focoRecolhidos.has(String(a.id))}" aria-controls="bu-foco-corpo-${esc(a.id)}">${focoRecolhidos.has(String(a.id))?'＋ Expandir':'− Minimizar'}</button></div>
       <div class="row" style="gap:6px;flex-wrap:wrap"><small class="mut" data-bu-study-status>${esc(leiFocoStatus(leiEstado(),n.id,a.id))}</small><button type="button" class="sm" data-bu-study-parei>Parei aqui</button><button type="button" class="sm" data-bu-study-manual>${leiFocoRegistro(leiEstado(),n.id,a.id).manual?'Desmarcar estudado':'Marcar estudado'}</button></div>
        <div id="bu-foco-corpo-${esc(a.id)}" data-bu-directed-body ${focoRecolhidos.has(String(a.id))?'hidden style="display:none"':''}>
       <p>${esc(prioridade)} · ${itens.length} questões FCC em ${new Set(itens.map(it=>it.q.prova)).size} provas</p>
@@ -4393,27 +4393,47 @@ function leiDiagFoco(n,retomar=''){
   if(focoCards.length){
     const controller=new AbortController();buFocoAbort=controller;let pending=false;
     const focusRoute=location.hash;
+    const isExpanded=card=>!!card&&!card.querySelector('[data-bu-directed-body]')?.hidden;
+    function nextExpandedIndex(closed,index){for(let j=index+1;j<closed.length;j++)if(!closed[j])return j;return -1;}
+    const nextExpanded=card=>focoCards[nextExpandedIndex(focoCards.map(c=>!isExpanded(c)),focoCards.indexOf(card))]||null;
+    const focusCard=card=>{
+      if(!isExpanded(card))return;
+      const a=artigosFoco.get(card.dataset.buDirected);
+      requestAnimationFrame(()=>{
+        if(controller.signal.aborted||location.hash!==focusRoute||!isExpanded(card))return;
+        card.scrollIntoView({block:'start',behavior:'auto'});
+        if(a)window.BUProfessor?.directed(n,a,{leitura:focoTexto(card)});
+      });
+    };
     const selectVisible=()=>{
       if(controller.signal.aborted||location.hash!==focusRoute)return;
       const anchor=Math.min(innerHeight*.35,260);
       let best=null,dist=Infinity;
-      const expanded=focoCards.filter(card=>!card.querySelector('[data-bu-directed-body]')?.hidden);
-      const candidates=expanded.length?expanded:focoCards;
+      const candidates=focoCards.filter(isExpanded);
+      if(!candidates.length)return;
       for(const card of candidates){const r=card.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)continue;const d=anchor<r.top?r.top-anchor:anchor>r.bottom?anchor-r.bottom:0;if(d<dist){best=card;dist=d;}}
       const card=best||candidates[0],artigo=artigosFoco.get(card.dataset.buDirected);
       if(artigo)window.BUProfessor?.directed(n,artigo,{leitura:focoTexto(card)});
     };
     const schedule=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;selectVisible();});};
-    document.addEventListener('bu-professor-focus-tap',ev=>{const id=String(ev.detail?.id||'');const a=artigosFoco.get(id),card=focoCards.find(c=>c.dataset.buDirected===id);if(a&&card)window.BUProfessor?.directed(n,a,{leitura:focoTexto(card),selectTap:true});},{signal:controller.signal});
+    document.addEventListener('bu-professor-focus-tap',ev=>{const id=String(ev.detail?.id||'');const a=artigosFoco.get(id),card=focoCards.find(c=>c.dataset.buDirected===id);if(a&&isExpanded(card))window.BUProfessor?.directed(n,a,{leitura:focoTexto(card),selectTap:true});},{signal:controller.signal});
     window.addEventListener('scroll',schedule,{passive:true,signal:controller.signal});
     window.addEventListener('resize',schedule,{passive:true,signal:controller.signal});
     window.addEventListener('hashchange',()=>controller.abort(),{once:true,signal:controller.signal});
-    document.querySelectorAll('[data-bu-directed-talk]').forEach(b=>b.onclick=()=>{const a=artigosFoco.get(b.dataset.buDirectedTalk);if(a)window.BUProfessor?.directed(n,a,{explicit:true,leitura:focoTexto(b.closest('[data-bu-directed]'))});});
+    document.querySelectorAll('[data-bu-directed-talk]').forEach(b=>b.onclick=()=>{const card=b.closest('[data-bu-directed]'),a=artigosFoco.get(b.dataset.buDirectedTalk);if(a&&isExpanded(card))window.BUProfessor?.directed(n,a,{explicit:true,leitura:focoTexto(card)});});
     document.querySelectorAll('[data-bu-directed-toggle]').forEach(b=>b.onclick=()=>{
       const card=b.closest('[data-bu-directed]'),body=card?.querySelector('[data-bu-directed-body]');if(!body)return;
       const closed=!body.hidden;body.hidden=closed;body.style.display=closed?'none':'';
       const id=String(b.dataset.buDirectedToggle);if(closed)focoRecolhidos.add(id);else focoRecolhidos.delete(id);
-      b.setAttribute('aria-expanded',String(!closed));b.textContent=closed?'＋ Expandir':'− Minimizar';LS.set(focoFoldKey,[...focoRecolhidos]);schedule();
+      b.setAttribute('aria-expanded',String(!closed));b.textContent=closed?'＋ Expandir':'− Minimizar';
+      const talk=card.querySelector('[data-bu-directed-talk]');if(talk)talk.disabled=closed;
+      LS.set(focoFoldKey,[...focoRecolhidos]);
+      if(closed){
+        window.BUProfessor?.collapseDirected?.(n.id,id);
+        const next=nextExpanded(card);
+        if(next){focusCard(next);}
+        else{if(!focoCards.some(isExpanded))window.BUProfessor?.close();schedule();}
+      }else focusCard(card);
     });
     for(const card of focoCards){
       const id=card.dataset.buDirected;
@@ -4422,7 +4442,8 @@ function leiDiagFoco(n,retomar=''){
     }
     if(retomar){
       const card=focoCards.find(x=>x.dataset.buDirected===retomar);
-      if(card){if(card.querySelector('[data-bu-directed-body]')?.hidden)card.querySelector('[data-bu-directed-toggle]')?.click();requestAnimationFrame(()=>{if(controller.signal.aborted)return;card.scrollIntoView({block:'start'});const a=artigosFoco.get(retomar);if(a)window.BUProfessor?.directed(n,a,{leitura:focoTexto(card)});});}
+      // Restoring a saved position must never expand a manually minimized article.
+      if(card){const target=isExpanded(card)?card:nextExpanded(card);if(target)focusCard(target);}
     }
     selectVisible();
   }
