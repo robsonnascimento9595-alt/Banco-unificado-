@@ -1033,14 +1033,17 @@
   function placement(button,x,y){
     const margin=8,w=button.offsetWidth||60,h=button.offsetHeight||60;
     const left=Math.max(margin,Math.min(Math.max(margin,innerWidth-w-margin),x));
-    const top=Math.max(32,Math.min(Math.max(32,innerHeight-h-margin-76),y));
+    const playbackStep=Math.max(25,Math.min(36,Math.floor((innerHeight-32-h-margin-37)/4)));
+    const playbackSize=Math.min(32,playbackStep-3);
+    const top=Math.max(32,Math.min(Math.max(32,innerHeight-h-margin-37-4*playbackStep),y));
     button.style.left=left+'px';button.style.top=top+'px';button.style.right='auto';button.style.bottom='auto';
     const mx=left+w+5+32<=innerWidth?left+w+5:Math.max(2,left-37);
     const sideTop=Math.max(4,Math.min(innerHeight-104,top-22));
     for(const [i,control] of [quickMute,quickVolume,quickSpeed].entries())if(control){control.style.left=mx+'px';control.style.top=(sideTop+i*34)+'px';}
-    const playbackX=Math.max(4,Math.min(innerWidth-144,left+(w-140)/2));
-    for(const [j,control] of [quickBack10,quickPlayback,quickForward10,quickPause].entries())if(control){control.style.left=(playbackX+j*36)+'px';control.style.top=Math.min(innerHeight-36,top+h+5)+'px';}
-    if(quickEnd){quickEnd.style.left=Math.max(4,Math.min(innerWidth-80,left+(w-76)/2))+'px';quickEnd.style.top=Math.min(innerHeight-32,top+h+41)+'px';}
+    const endTop=top+h+5;
+    if(quickEnd){quickEnd.style.left=Math.max(4,Math.min(innerWidth-80,left+(w-76)/2))+'px';quickEnd.style.top=endTop+'px';}
+    const playbackX=Math.max(4,Math.min(innerWidth-playbackSize-4,left+(w-playbackSize)/2));
+    for(const [j,control] of [quickBack10,quickPlayback,quickForward10,quickPause].entries())if(control){control.style.width=playbackSize+'px';control.style.height=playbackSize+'px';control.style.left=playbackX+'px';control.style.top=(endTop+32+j*playbackStep)+'px';}
     if(volumeBox){const px=mx+32+6+176<=innerWidth?mx+38:Math.max(4,mx-182);volumeBox.style.left=px+'px';volumeBox.style.top=Math.max(4,Math.min(innerHeight-100,sideTop+30))+'px';}
     return {x:left,y:top};
   }
