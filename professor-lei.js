@@ -502,7 +502,7 @@
     ['direitos','Direitos e garantias',/\b(?:liberdad|direitos?|garantias?|reuniao|correspondencia|comunicac|sigilo)\w*/g],
     ['voto','Votação e deliberação',/\b(?:vot|quorum|maioria|dois tercos|tres quintos|deliber)\w*/g],
     ['congresso','Congresso Nacional',/\b(?:congresso nacional|camara dos deputados|senado federal|assembleia legislativa|parlamento)\b/g],
-    ['nomeacao','Nomeação e indicação',/\b(?:nomea|indic|designa|escolh|elege|eleic)\w*/g],
+    ['nomeacao','Nomeação e indicação',/\b(?:nomea|nomei|indic|designa|escolh|elege|eleic)\w*/g],
     ['exoneracao','Exoneração e afastamento',/\b(?:exoner|destitu|demiss|afast|dispens)\w*/g],
     ['documento','Atos e documentos',/\b(?:decret|sancion|promulg|publica|portaria|projeto de lei|edita|expede|regulament|document|certidao)\w*/g],
     ['veto','Veto, recusa e proibição',/\b(?:vet|rejeit|recus|proibid|vedad|imped)\w*/g],
@@ -621,9 +621,7 @@
     // Each composition is independent of the upper character cards.
     let variant=0;for(const c of opts.sentenceKey||'')variant=(Math.imul(variant,31)+c.charCodeAt(0))|0;
     const mode=(variant>>>0)%3;
-    storyPictureIcon(g,145,419,icons[0],mode===1?1.18:1.05);
-    storyPictureIcon(g,330,404,icons[1],mode===2?1.18:1.42);
-    storyPictureIcon(g,515,419,icons[2],mode===1?1.18:1.05);
+    if(mode===1){storyPictureIcon(g,158,402,icons[0],1.30);storyPictureIcon(g,360,423,icons[1],1.10);storyPictureIcon(g,528,407,icons[2],.95);}else if(mode===2){storyPictureIcon(g,125,430,icons[0],.95);storyPictureIcon(g,310,397,icons[1],1.55);storyPictureIcon(g,523,440,icons[2],1.1);}else{storyPictureIcon(g,145,419,icons[0],1.05);storyPictureIcon(g,330,404,icons[1],1.42);storyPictureIcon(g,515,419,icons[2],1.05);}
     if(/constituicao federal/i.test(dynNorm(d.ctx.norma))&&['defesa','sitio','intervencao','guerra','congresso','tratado'].includes(picture.kind))storyFlag(g,550,304);
     storyWords(g,picture.title,330,278,590,21,'#87562d',1);
     const short=String(phrase||'').trim().replace(/\s+/g,' ');
