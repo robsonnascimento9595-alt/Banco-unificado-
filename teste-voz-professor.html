@@ -180,7 +180,7 @@ function flowDrained(s,ahead=false){
   if(ahead&&(!s.nodes.size||s.next<=s.ctx.currentTime+.25||!f.hasAudio||!f.turnText.trim()||flowOutcome(f.turnText)!=='continue'||f.complete||f.paused||f.suppress||f.attempts>=2))return;
   f.closed=false;
   const t=f.turnText;f.turnText='';const audible=f.hasAudio;f.hasAudio=false;
-  if(!audible||!t.trim())return;
+  if(!audible||!t.trim()||f.suppress)return;
   const outcome=flowOutcome(t);
   if(outcome==='complete'){if(!f.complete&&embedded)window.parent.postMessage({type:'bu-professor-lei-study',key:f.key,lessonRun:law?.lessonRun,status:'concluido'},location.origin);f.complete=true;f.paused=false;return;}
   if(outcome==='paused'){f.paused=true;return;}
