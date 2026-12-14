@@ -3340,6 +3340,7 @@ function go(r){
 window.addEventListener('hashchange',render);
 const PAGES={home,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
+  document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
   leiSairLeitor(r);save();stopVoice();
   if(retornoQuestaoLei&&!r.startsWith('lei-seca'))retornoQuestaoLei=null;
@@ -6330,6 +6331,7 @@ async function iaExplain(qi){const s=await use('sample'),box=$('iaexp');if(!s||!
 
 /* ---------- tela da questão ---------- */
 function quiz(){
+  document.getElementById('bu-error-offer')?.remove();
   leiAnotStop();
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],done=SET.qs.filter(i=>S.sent[i]!==undefined).length,fav=LS.get(P+'fav',[]).some(x=>x.q===qi);
   $('app').innerHTML=`<header class="qh"><div class="qhr"><button class="ib" data-go="home" aria-label="Voltar ao início">${ic('back')}</button><div class="qht"><b>${esc(S.tab==='q'?q.m:SET.title)}</b><small>${esc(S.tab==='q'?fonte(q):SET.title)}</small></div>
@@ -6343,19 +6345,19 @@ function quiz(){
 
 const BU_ERROR_OFFER_DISMISSED=new Set();
 function buErrorOfferKey(qi,k){return JSON.stringify([route,qi,k]);}
-function buErrorOfferEligible(q,k,shown){return shown&&!q.anulada&&Number.isInteger(k)&&k>=0&&k<q.o.length&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&!isOk(q,k);}
+function buErrorOfferEligible(q,k,shown){return !!(shown&&q&&!q.anulada&&k!=null&&k!==''&&q.a!=null&&q.a!==''&&Number.isInteger(Number(k))&&Number(k)>=0&&Number(k)<q.o.length&&Number.isInteger(Number(q.a))&&Number(q.a)>=0&&Number(q.a)<q.o.length&&Number(k)!==Number(q.a));}
 function buErrorOffer(qi,q,k,force=false){
-  const host=$('qm');if(!host||S.tab!=='q'||!buErrorOfferEligible(q,k,S.sent[qi]===k&&canCorrect(q)&&(S.mode!=='final'||S.fin)&&(SET.kind!=='dpe-sab'||S.fin)))return false;
+  const host=$('qm');if(!host||!S||!SET||S.tab!=='q'||SET.qs[S.cur]!==qi||!host.querySelector('.gabh.bad')||!buErrorOfferEligible(q,k,true))return false;
   const key=buErrorOfferKey(qi,k);if(!force&&BU_ERROR_OFFER_DISMISSED.has(key))return false;
-  if(host.querySelector('#bu-error-offer'))return true;
+  if(document.getElementById('bu-error-offer'))return true;
   if(force)BU_ERROR_OFFER_DISMISSED.delete(key);
-  const card=document.createElement('aside');card.id='bu-error-offer';card.setAttribute('role','group');card.setAttribute('aria-label','Explicação do erro');card.style.cssText='position:fixed;z-index:950;width:min(278px,calc(100vw - 24px));padding:12px;background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:16px;box-shadow:0 5px 20px #0003;font:700 15px/1.4 "Nunito Sans",system-ui,sans-serif';
+  const card=document.createElement('aside');card.id='bu-error-offer';card.setAttribute('role','group');card.setAttribute('aria-label','Explicação do erro');card.style.cssText='position:fixed;z-index:2147483000;pointer-events:auto;isolation:isolate;width:min(300px,calc(100vw - 24px));padding:14px;background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:16px;box-shadow:0 5px 20px #0003;font:700 15px/1.4 "Nunito Sans",system-ui,sans-serif';
   const title=document.createElement('p');title.style.margin='0 0 10px';title.textContent='Quer que eu te explique por que a alternativa '+L[k]+' está errada e por que a '+L[q.a]+' está certa?';title.setAttribute('aria-live','polite');
   const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
   const yes=document.createElement('button'),no=document.createElement('button');yes.type=no.type='button';yes.className='sm';no.className='sm';yes.textContent='Sim, me explique';no.textContent='Agora não';yes.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';
-  actions.append(yes,no);card.append(title,actions);host.append(card);
+  actions.append(yes,no);card.append(title,actions);document.body.append(card);
   const place=()=>{const r=document.getElementById('bu-professor-float')?.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight;let left=r?(r.left>=w+14?r.left-w-10:r.right+w+12<=innerWidth?r.right+10:Math.min(Math.max(r.left,12),innerWidth-w-12)):innerWidth-w-12;let top=r?(left+w<=r.left||left>=r.right?r.top+(r.height-h)/2:r.top>=h+90?r.top-h-10:r.bottom+10):innerHeight-h-100;card.style.left=Math.max(12,Math.min(left,innerWidth-w-12))+'px';card.style.top=Math.max(76,Math.min(top,innerHeight-h-80))+'px';};
-  place();requestAnimationFrame(()=>{if(card.isConnected)place();});card.addEventListener('click',e=>e.stopPropagation());const dismiss=()=>{BU_ERROR_OFFER_DISMISSED.add(key);card.remove();};no.onclick=dismiss;yes.onclick=()=>{if(!card.isConnected||!SET||SET.qs[S.cur]!==qi||S.sent[qi]!==k){card.remove();return;}dismiss();stopVoice();if(window.BUProfessor?.explainError?.())return;
+  place();requestAnimationFrame(()=>{if(card.isConnected)place();});setTimeout(()=>{if(card.isConnected)place();},180);card.addEventListener('click',e=>e.stopPropagation());const dismiss=()=>{BU_ERROR_OFFER_DISMISSED.add(key);card.remove();};no.onclick=dismiss;yes.onclick=()=>{if(!card.isConnected||!SET||SET.qs[S.cur]!==qi||Number(S.sent[qi])!==Number(k)){card.remove();return;}dismiss();stopVoice();if(window.BUProfessor?.explainError?.())return;
     const panel=document.createElement('section');panel.className='simp';const head=document.createElement('h4');head.textContent='Explicação da resposta';panel.append(head);const parts=[];
     for(const [i,label] of [[k,'Por que está errada'],[q.a,'Por que está certa']]){const p=document.createElement('p'),b=document.createElement('b');b.textContent=L[i]+') '+label+': ';const note=NOTAS_ALTERNATIVAS[q.id]?.[i]||q.x?.[i]||'Comentário específico ainda não disponível.';p.append(b,document.createTextNode(note));panel.append(p);parts.push(b.textContent+note);}
     const listen=document.createElement('button');listen.type='button';listen.className='sm';listen.textContent='Ouvir explicação';listen.onclick=()=>speak(parts.join(' '));panel.append(listen);const anchor=host.querySelector('.gabh');if(anchor)anchor.after(panel);else host.append(panel);panel.scrollIntoView({block:'center',behavior:'smooth'});
@@ -6363,6 +6365,7 @@ function buErrorOffer(qi,q,k,force=false){
 }
 
 function questao(m){
+  document.getElementById('bu-error-offer')?.remove();
   leiAnotStop();
   {const q0=QB[SET.qs[S.cur]];if(q0&&(q0.orig||q0.fmt)&&!OG.has('x'+q0.id)){OG.add(q0.id);OG.add('x'+q0.id)}}
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],sent=S.sent[qi],g=gab(q),shown=sent!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
@@ -6399,7 +6402,7 @@ function questao(m){
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
   ${sent!==undefined&&!shown&&g!=='pend'?'<div class="gabh pend">Resposta confirmada. Modo simulado: o gabarito aparece ao finalizar.</div>':''}
   ${shown?(q.anulada?'<div class="gabh an">Questão anulada no gabarito definitivo: ponto atribuído a todos. Não entra no caderno de erros.</div>':ok?'<div class="gabh ok">✅ Você acertou!</div>':`<div class="gabh bad">Gabarito: ${L[q.a]} · Você marcou: ${L[sent]}</div>`):''}
-  ${buErrorOfferEligible(q,sent,shown)&&(SET.kind!=='dpe-sab'||S.fin)?'<div class="row" style="margin:8px 0"><button type="button" class="sm" data-act="bu-error-explain"><img src="professora-idle.svg" alt="" style="width:25px;height:25px;vertical-align:middle;margin-right:5px;border-radius:50%">Me explique o erro e o acerto</button></div>':''}
+  ${buErrorOfferEligible(q,sent,shown)?'<div class="row" style="margin:8px 0"><button type="button" class="sm" data-act="bu-error-explain"><img src="professora-idle.svg" alt="" style="width:25px;height:25px;vertical-align:middle;margin-right:5px;border-radius:50%">Me explique o erro e o acerto</button></div>':''}
   ${shown&&q.p?`<div class="peg"><h4>⚠️ Pegadinha da FCC</h4>${esc(q.p)}</div>`:''}
   ${shown&&q.s?`<div class="simp"><h4>💡 Me explique simples</h4>${safeHTML(q.s)}</div>`:''}
   ${shown&&q.c?`<div class="cur"><h4>💭 Curiosidade</h4>${esc(q.c)}</div>`:''}
@@ -6415,7 +6418,7 @@ function questao(m){
   <details class="meta mais"><summary>Mais opções</summary><div class="actions">${S.fin?'':'<button class="btn ghost" data-act="fin">Finalizar</button>'}<button class="btn ghost" data-act="prev" ${S.cur?'':'disabled'}>‹ Anterior</button><button class="btn ghost" data-act="next" ${S.cur<n-1?'':'disabled'}>Próxima ›</button></div></details></div>
   <button class="snav l" data-act="prev" aria-label="Anterior" ${S.cur?'':'disabled'}>${ic('cl')}</button><button class="snav r" data-act="${S.cur<n-1?'next':'fin'}" aria-label="${S.cur<n-1?'Próxima':'Finalizar'}" ${S.cur<n-1||!S.fin?'':'disabled'}>${ic(S.cur<n-1?'cr':'ck')}</button>
   <div class="tb"><div class="tbi">${toolbar(q)}</div></div>`;
-  if(buErrorOfferEligible(q,sent,shown)&&(SET.kind!=='dpe-sab'||S.fin))buErrorOffer(qi,q,sent);
+  if(buErrorOfferEligible(q,sent,shown))buErrorOffer(qi,q,sent);
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
