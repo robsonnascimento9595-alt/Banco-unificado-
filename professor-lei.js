@@ -226,7 +226,7 @@
   function dynTerms(n){
     const t=n.text, out=[], seen=new Set();
     const add=(s,type='idea')=>{s=s.trim().replace(/^[,;:\s]+|[,;:.\s]+$/g,'');const k=dynNorm(s);if(k.length<3||seen.has(k))return;seen.add(k);out.push({s,type});};
-    for(const m of t.matchAll(/\b(?:Presidente da República|Vice-Presidente(?: da República)?|Congresso Nacional|Senado Federal|Câmara dos Deputados|Supremo Tribunal Federal|Superior Tribunal de Justiça|Procurador-Geral da República|Defensor(?:a)? Público(?:a)?-Geral|Conselho Superior|Corregedor(?:a)?-Geral|Ministério Público|Governador(?: do Estado)?|Prefeito|Tribunal de Justiça|Ministros do STF|servidores públicos|autoridade competente|Defensoria Pública|Comissão|Conselho|candidato|servidor|beneficiário|interessado)\b/gi))add(m[0],'person');
+    for(const m of t.matchAll(/\b(?:Presidente da República|Vice-Presidente(?: da República)?|Congresso Nacional|Senado Federal|Câmara dos Deputados|Supremo Tribunal Federal|Superior Tribunal de Justiça|Procurador-Geral da República|Defensor(?:a)? Público(?:a)?-Geral|Conselho Superior|Corregedor(?:a)?-Geral|Ministério Público|Governador(?: do Estado)?|Prefeito|Tribunal de Justiça|Ministros do STF|Ministros de Estado|Ministro de Estado|servidores públicos|autoridade competente|Defensoria Pública|Comissão|Conselho|candidato|servidor|beneficiário|interessado)\b/gi))add(m[0],'person');
     for(const m of t.matchAll(/\b(?:\d+(?:[.,]\d+)?\s*(?:dias úteis|dias|meses|anos|horas|votos|por cento|%|vezes)|(?:dois terços|três quintos|maioria absoluta|maioria simples|maioria dos membros|um terço|metade dos membros|voto secreto|voto aberto|votação secreta|votação aberta))\b/gi))add(m[0],/vot|maioria|terços|quintos|metade|terço/i.test(m[0])?'vote':'time');
     for(const m of t.matchAll(/\b(?:não poderá|não será|é vedad[oa]|vedad[oa]|salvo|exceto|ressalvad[oa]|obrigatóri[oa]|facultativ[oa])\b[^,;.\n]{0,60}/gi))add(m[0],'warn');
     for(const s of n.chips||[])add(s,'person');
@@ -260,7 +260,7 @@
   function dynStroke(d,path,color='#34463f',duration=420){
     const el=dynSVG('path',{d:path,fill:'none',stroke:color,'stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'});
     d.ink.append(el);const length=el.getTotalLength();el.setAttribute('stroke-dasharray',length);el.setAttribute('stroke-dashoffset',length);
-    d.queue.push({el,length,duration,at:0,kind:'path'});
+    const task={el,length,duration,at:0,kind:'path'};d.queue.push(task);return task;
   }
   function dynText(d,x,y,s,color='#34463f',size=24){
     const words=String(s).split(/\s+/),lines=[];let line='';
@@ -282,9 +282,9 @@
     if(task){
       task.at+=dt*Math.max(.75,speed||1);const f=Math.min(1,task.at/task.duration);let x,y;
       if(task.kind==='path'){const len=task.length*f;task.el.setAttribute('stroke-dashoffset',task.length-len);const point=task.el.getPointAtLength(len);x=point.x;y=point.y;}
-      else{task.el.textContent=task.str.slice(0,Math.ceil(task.str.length*f));x=task.x+task.el.getComputedTextLength();y=task.y-3;}
+      else if(task.kind==='reveal'){task.el.setAttribute('opacity',f);x=task.x;y=task.y;}else{task.el.textContent=task.str.slice(0,Math.ceil(task.str.length*f));x=task.x+task.el.getComputedTextLength();y=task.y-3;}
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.hand.setAttribute('transform','translate('+x+' '+y+') scale(.68)');d.hand.setAttribute('opacity',1);}
-      if(f===1)d.queue.shift();
+      if(f===1){if(task.fill)task.el.setAttribute('fill',task.fill);d.queue.shift();}
     }else d.hand.setAttribute('opacity',0);
     d.raf=requestAnimationFrame(t=>dynTick(d,t));
   }
@@ -292,7 +292,7 @@
     dynStop(d);d.queue=[];d.ink.replaceChildren();d.svg.setAttribute('viewBox','0 0 660 360');d.y=108;d.terms=dynTerms(n);d.drawn=new Set();d.clarifying=false;
     dynText(d,24,35,n.ref,'#a9572a',27);dynStroke(d,'M24 43 Q85 39 155 44','#cf8350',250);
     const heading=n.label.replace(/…$/,'');
-    d.y=58+dynText(d,24,69,heading,'#293b34',23)+19;
+    if(dynArt84Example(d.ctx,n)){d.ink.replaceChildren();d.queue=[];dyn84Start(d,n);dyn84Branch(d,true);dyn84Branch(d,false);}else{d.y=58+dynText(d,24,69,heading,'#293b34',23)+19;dynIllustrate(d,n);}
     d.lastTick=0;d.raf=requestAnimationFrame(t=>dynTick(d,t));
   }
   function dynIcon(d,x,y,type){
@@ -315,6 +315,7 @@
   }
   function dynFollow(d,heard){
     const text=dynNorm(heard);
+    if(d.special){if(/nomea|escolh|coloca|designa/.test(text))dyn84Branch(d,true);if(/exoner|demit|dispens|retir|afast/.test(text))dyn84Branch(d,false);return;}
     for(const term of d.terms||[]){
       const key=dynNorm(term.s),words=key.split(' ').filter(w=>w.length>3);
       const match=term.type==='relation'?text.includes(dynNorm(term.a))&&text.includes(dynNorm(term.b))&&text.includes(dynNorm(term.verb).split(' ')[0]):text.includes(key)||(words.length>=2&&words.slice(0,3).every(w=>text.includes(w)));
@@ -322,8 +323,97 @@
     }
   }
 
+
+  // Compact illustrated callout over the literal article. No full-screen chrome.
+  diagramCSS.textContent += '#bu-law-diagram.ld-bubble{top:clamp(18px,8vh,90px);bottom:auto;width:min(850px,calc(100vw - 26px));max-height:none;overflow:visible;border:2px solid #f2b77e;border-radius:26px;background:#fffdf7;box-shadow:0 8px 30px #a36a3d45, inset 0 0 0 4px #fff1df;display:block}#bu-law-diagram.ld-bubble:after{content:"";position:absolute;bottom:-13px;left:calc(50% - 13px);width:24px;height:24px;background:#fffdf7;border-right:2px solid #f2b77e;border-bottom:2px solid #f2b77e;transform:rotate(45deg);border-bottom-right-radius:5px;pointer-events:none}#bu-law-diagram.ld-bubble .ld-head,#bu-law-diagram.ld-bubble .ld-toolbar,#bu-law-diagram.ld-bubble .ld-info,#bu-law-diagram.ld-bubble .ld-actions,#bu-law-diagram.ld-bubble .ld-caption,#bu-law-diagram.ld-bubble .ld-root,#bu-law-diagram.ld-bubble .ld-tree{display:none!important}#bu-law-diagram.ld-bubble .ld-body{padding:8px;max-height:64vh;overflow:auto;border-radius:24px;overscroll-behavior:contain}#bu-law-diagram.ld-bubble .ld-video{background:transparent;border:0;min-height:0;border-radius:18px;overflow:hidden}#bu-law-diagram.ld-bubble .ld-video svg{width:100%;height:auto;max-height:60vh;min-height:0;display:block}body.bu-law-bubble .lei-texto{opacity:.78}body.bu-law-bubble ::highlight(bu-professor-follow){background:#ffe0b6;color:#59320d}body.bu-law-bubble .bu-professor-follow-fallback{outline-color:#e9a34d!important;background-color:#ffe1b8!important}@media(max-width:480px){#bu-law-diagram.ld-bubble{width:calc(100vw - 16px);border-radius:20px;top:6vh}#bu-law-diagram.ld-bubble .ld-body{padding:5px;border-radius:18px;max-height:65vh}}@media(orientation:landscape) and (max-height:600px){#bu-law-diagram.ld-bubble{top:10px;width:min(680px,calc(100vw - 110px))}#bu-law-diagram.ld-bubble .ld-video svg{max-height:66vh}}';
+  function dynFill(d,path,fill,stroke='#343c39',duration=310){const task=dynStroke(d,path,stroke,duration);if(task)task.fill=fill;}
+  function dynPerson(d,x,y,role='person'){
+    // Hand-drawn bust, face and expression; the same figure is drawn line by line.
+    const c='#343c39',skin='#f4c49e',suit=role==='president'?'#525956':'#64706f',sad=role==='removed';
+    const xy=(a,b)=>String(x+a)+' '+String(y+b);
+    dynFill(d,'M'+xy(-39,44)+' Q'+xy(-35,17)+' '+xy(-16,15)+' L'+xy(0,26)+' L'+xy(16,15)+' Q'+xy(35,17)+' '+xy(39,44)+' Z',suit,c);
+    dynFill(d,'M'+xy(-13,15)+' L'+xy(0,37)+' L'+xy(13,15)+' L'+xy(0,22)+' Z','#fffdf5',c,200);
+    dynFill(d,'M'+xy(0,23)+' L'+xy(-4,31)+' L'+xy(0,43)+' L'+xy(4,31)+' Z','#ce7941',c,150);
+    dynFill(d,'M'+xy(-21,-4)+' Q'+xy(-30,-5)+' '+xy(-27,4)+' Q'+xy(-24,10)+' '+xy(-19,8)+' M'+xy(21,-4)+' Q'+xy(30,-5)+' '+xy(27,4)+' Q'+xy(24,10)+' '+xy(19,8),skin,c,180);
+    dynFill(d,'M'+xy(-22,-17)+' Q'+xy(-19,-34)+' '+xy(0,-34)+' Q'+xy(20,-34)+' '+xy(22,-17)+' L'+xy(19,5)+' Q'+xy(16,19)+' '+xy(0,20)+' Q'+xy(-16,19)+' '+xy(-19,5)+' Z',skin,c,340);
+    dynFill(d,'M'+xy(-22,-11)+' Q'+xy(-32,-37)+' '+xy(-9,-42)+' Q'+xy(17,-48)+' '+xy(26,-28)+' L'+xy(20,-8)+' L'+xy(15,-25)+' Q'+xy(-4,-16)+' '+xy(-14,-27)+' L'+xy(-20,-9)+' Z','#74503a',c,260);
+    dynStroke(d,'M'+xy(-10,-5)+' l1 1 M'+xy(10,-5)+' l1 1 M'+xy(0,-3)+' l-2 7 4 0 M'+xy(-7,11)+' Q'+xy(0,sad?3:17)+' '+xy(7,11),c,220);
+    if(role==='president'){dynFill(d,'M'+xy(19,17)+' L'+xy(30,23)+' L'+xy(-13,44)+' L'+xy(-27,44)+' Z','#6f9d57',c,230);dynStroke(d,'M'+xy(24,20)+' L'+xy(-20,43),'#efd16b',170);}
+  }
+  function dynBuilding(d,x,y){
+    const c='#65584d';
+    dynFill(d,'M'+(x-38)+' '+(y-16)+' L'+x+' '+(y-39)+' L'+(x+38)+' '+(y-16)+' Z','#f7d9b6',c,320);
+    for(let j=-24;j<=24;j+=16)dynStroke(d,'M'+(x+j)+' '+(y-12)+' v35',c,100);
+    dynStroke(d,'M'+(x-38)+' '+(y+23)+' h76 m-81 6 h86 M'+x+' '+(y-40)+' v-18 l20 5 -20 5',c,260);
+  }
+  function dynDoc(d,x,y){
+    dynFill(d,'M'+(x-24)+' '+(y-34)+' h33 l15 15 v53 h-48 Z','#fff2d8','#65584d',300);
+    dynStroke(d,'M'+(x+9)+' '+(y-34)+' v15 h15 M'+(x-15)+' '+(y-7)+' h29 m-29 12 h29 m-29 12 h21','#b47743',240);
+  }
+  function dynArrow(d,x1,y1,x2,y2,color='#d77a32'){
+    const dx=x2-x1,dy=y2-y1,a=Math.atan2(dy,dx),l=12;
+    const xa=x2-l*Math.cos(a-.55),ya=y2-l*Math.sin(a-.55),xb=x2-l*Math.cos(a+.55),yb=y2-l*Math.sin(a+.55);
+    dynStroke(d,'M'+x1+' '+y1+' Q'+(x1+dx*.58)+' '+(y1+dy*.2)+' '+x2+' '+y2+' M'+xa+' '+ya+' L'+x2+' '+y2+' L'+xb+' '+yb,color,420);
+  }
+  function dynBadge(d,x,y,ok){
+    const c=ok?'#467d48':'#b94e43';
+    dynFill(d,'M'+(x-15)+' '+y+' a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0',ok?'#cfe5b3':'#ffd2b5',c,180);
+    dynStroke(d,ok?'M'+(x-7)+' '+y+' l5 6 10 -12':'M'+(x-6)+' '+(y-6)+' l12 12 m0 -12 l-12 12',c,190);
+  }
+  function dynLabel(d,x,y,text,color='#343c39',size=25){return dynText(d,x,y,text,color,size);}
+  function dynArt84Example(ctx,n){
+    return /(?:^|\/)art-84(?:\/|$)/i.test(ctx.key)&&/Constitui[cç][aã]o Federal/i.test(ctx.norma)&&/^I\s*[-–—.)]\s*nomear e exonerar os Ministros de Estado\b/i.test(n.text)&&/compete privativamente ao Presidente da Rep[uú]blica/i.test(ctx.texto.split('\n')[0]||'');
+  }
+  function dyn84Start(d,n){
+    d.special=true;d.specialShown=new Set();d.svg.setAttribute('viewBox','0 0 660 430');
+    dynText(d,25,32,n.ref,'#b65a24',29);dynStroke(d,'M24 40 Q88 35 150 41','#e39854',170);
+    dynText(d,25,66,'Nomear e exonerar os Ministros de Estado','#343c39',26);
+    // Preserve the existing professor artwork rather than replacing the mascot.
+    const avatar=dynSVG('image',{x:27,y:141,width:94,height:94,href:'professora-idle.svg',opacity:0});d.ink.append(avatar);d.queue.push({el:avatar,kind:'reveal',duration:250,at:0,x:73,y:185});
+    dynPerson(d,323,127,'president');dynLabel(d,251,191,'Presidente da República','#343c39',24);
+  }
+  function dyn84Branch(d,ok){
+    const key=ok?'nomear':'exonerar';if(d.specialShown.has(key))return;d.specialShown.add(key);
+    const x=ok?209:443,c=ok?'#5b8544':'#ba5144';
+    dynArrow(d,323,203,x,248);dynLabel(d,x-40,268,ok?'Nomear':'Exonerar',c,29);
+    dynPerson(d,x,319,ok?'person':'removed');dynBadge(d,x+43,348,ok);
+    dynLabel(d,x-70,389,'Ministro de Estado','#343c39',23);
+    if(d.specialShown.size===2){dynBuilding(d,577,281);dynLabel(d,535,329,'Ministérios','#a9572a',21);}
+  }
+  function dynIllustrate(d,n){
+    d.special=false;
+    // Recover an expressly named authority from the governing caput, not a guess.
+    const cap=d.nodes[0]?.text||'',authority=cap.match(/compete\s+(?:privativamente\s+|exclusivamente\s+)?(?:ao|à|aos|às)\s+([^:;.]{4,85})\s*:/i)?.[1]?.trim();
+    const direct=n.text.replace(/^\s*(?:[IVXLCDM]+[-–—.) ]+|[a-z]\)\s*)/,'');
+    const action=direct.match(/^(nomear|exonerar|indicar|aprovar|rejeitar|autorizar|designar|eleger|julgar|fiscalizar|expedir|promulgar|sancionar|vetar|conceder|declarar|instituir|elaborar|encaminhar|apresentar|editar|publicar|organizar|convocar|determinar|estabelecer)\b/i)?.[1];
+    const people=d.terms.filter(t=>t.type==='person');
+    const obj=direct.match(/\b(?:lei(?:s)?|projetos? de lei|decretos?|regulamentos?|documentos?|certidões|processos?|recursos?|relatórios?|orçamento|contratos?|portarias?)\b/i)?.[0];
+    const rel=d.terms.find(t=>t.type==='relation');
+    if(rel){dynPerson(d,115,d.y+46);dynLabel(d,32,d.y+110,rel.a,'#343c39',22);dynArrow(d,180,d.y+45,460,d.y+45);dynLabel(d,220,d.y+32,rel.verb,'#a9572a',23);dynPerson(d,510,d.y+46);dynLabel(d,432,d.y+110,rel.b,'#343c39',22);d.y+=155;d.drawn.add(dynNorm(rel.s));}
+    else if(authority&&action&&n.index>0){
+      const target=people.find(t=>dynNorm(t.s)!==dynNorm(authority))?.s||obj;
+      dynPerson(d,122,d.y+40);dynLabel(d,28,d.y+103,authority,'#343c39',23);
+      if(target){dynArrow(d,188,d.y+40,464,d.y+40);dynLabel(d,235,d.y+23,action,'#a9572a',29);if(obj===target)dynDoc(d,510,d.y+40);else if(/tribunal|conselho|ministerio|defensoria/i.test(dynNorm(target)))dynBuilding(d,510,d.y+40);else dynPerson(d,510,d.y+40);dynLabel(d,417,d.y+103,target,'#343c39',23);}
+      else {dynLabel(d,228,d.y+48,action,'#a9572a',30);dynStroke(d,'M222 '+(d.y+56)+' q82 -6 152 0','#dc8c48',220);}
+      d.y+=152;
+    }else if(people.length||obj){if(people.length){dynPerson(d,100,d.y+45);dynLabel(d,160,d.y+38,people[0].s,'#343c39',26);d.drawn.add(dynNorm(people[0].s));}if(obj){dynDoc(d,515,d.y+43);dynLabel(d,425,d.y+108,obj,'#a9572a',23);}d.y+=145;}
+    // In every device, illustrate grounded requirements even if speech paraphrases them.
+    const useful=d.terms.filter(t=>['time','vote','warn'].includes(t.type)).slice(0,3);
+    for(const term of useful)dynAdd(d,term);
+    if(!people.length&&!obj&&!rel&&!action&&!useful.length){dynDoc(d,67,d.y+42);dynLabel(d,119,d.y+31,n.ref,'#a9572a',25);d.y+=90;}
+    d.svg.setAttribute('viewBox','0 0 660 '+Math.max(360,d.y+42));
+  }
+  function dynAnchor(d,index){
+    const root=lawRoot(d.ctx);if(!root)return;
+    const el=lawParts(root).find(e=>partText(e)===d.nodes[index].text.replace(/\s+/g,' ').trim())||lawParts(root)[index];
+    if(!el)return;
+    paintLawPart(el);saveLawResume(d.ctx,root,{el,ref:d.nodes[index].ref});
+    // The current literal device remains visible under the bubble, without jumping upwards.
+    requestAnimationFrame(()=>{if(diagramState!==d||d.sceneIndex!==index||!el.isConnected)return;const b=lawDiagram.getBoundingClientRect(),t=el.getBoundingClientRect();const h=visibleRect().h;if(t.top<b.bottom+24||t.bottom>h-18){const aim=b.bottom+32;const dy=t.top-aim;if(dy>20||index===0)window.scrollBy({top:dy,left:0,behavior:'auto'});}});
+  }
+
   function diagramClose(){
-    dynStop(diagramState);lawDiagram?.remove();lawDiagram=null;diagramState=null;
+    dynStop(diagramState);lawDiagram?.remove();lawDiagram=null;diagramState=null;document.body.classList.remove('bu-law-bubble');
   }
   function diagramButton(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;}
   function diagramSelect(index,scroll=false){
@@ -346,7 +436,7 @@
       d.tree.append(wrap);
     }
     diagramSelect(index,d.mode!=='dynamic');
-    if(d.sceneIndex!==index){d.sceneIndex=index;dynScene(d,d.nodes[index]);dynSave(d,index);}
+    if(d.sceneIndex!==index){d.sceneIndex=index;dynScene(d,d.nodes[index]);dynSave(d,index);dynAnchor(d,index);}
     d.counter.textContent=(index+1)+' / '+d.nodes.length+' dispositivos';
   }
   function diagramStart(index=0){
@@ -365,7 +455,7 @@
     if(!ctx||ctx.kind!=='lei'||!ctx.texto)return false;
     diagramClose();mount(ctx);if(!floating)return false;
     const nodes=diagramPlan(ctx);if(!nodes.length)return false;
-    const panel=document.createElement('aside');lawDiagram=panel;panel.id='bu-law-diagram';panel.setAttribute('role','region');panel.setAttribute('aria-label','Explicação dinâmica do artigo');
+    const panel=document.createElement('aside');lawDiagram=panel;panel.id='bu-law-diagram';panel.classList.add('ld-bubble');panel.setAttribute('role','region');panel.setAttribute('aria-label','Explicação dinâmica do artigo');
     const head=document.createElement('div');head.className='ld-head';const avatar=document.createElement('img');avatar.src='professora-idle.svg';avatar.alt='';
     const title=document.createElement('div');title.className='ld-title';title.textContent='Explicação dinâmica';const small=document.createElement('small');small.textContent=ctx.norma+' · '+ctx.artigo;title.append(small);
     const mini=diagramButton('−',()=>{panel.classList.toggle('ld-min');mini.textContent=panel.classList.contains('ld-min')?'+':'−';});mini.setAttribute('aria-label','Minimizar lousa');
@@ -377,7 +467,7 @@
     const counter=document.createElement('span');counter.style.marginLeft='auto';counter.style.fontSize='12px';counter.textContent='Preparando…';toolbar.append(dynamic,org,flow,counter);
     const info=document.createElement('div');info.className='ld-info';const ref=document.createElement('b');ref.textContent='Caput';const live=document.createElement('p');live.className='ld-live';live.textContent='Aguardando a professora…';const literalDetails=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Ver redação literal do dispositivo';const literal=document.createElement('p');literal.textContent=nodes[0].text;literalDetails.append(sum,literal);info.append(ref,live,literalDetails);
     const actions=document.createElement('div');actions.className='ld-actions';const pause=diagramButton('Ⅱ Pausar',async()=>{try{const b=await frame?.contentWindow?.professorAlternarPausa?.();if(typeof b==='boolean')pause.textContent=b?'▶ Continuar':'Ⅱ Pausar';}catch(_){}});const speedLabel=document.createElement('span');const speedShow=()=>{speedLabel.textContent=speed.toLocaleString('pt-BR')+'×';};speedShow();const seek=delta=>{try{const r=frame?.contentWindow?.professorBuscarAudio?.(delta);if(r?.message)live.textContent=r.message;}catch(_){live.textContent='Não foi possível mover o áudio.';}};actions.append(diagramButton('↶ Início',()=>diagramStart(0)),diagramButton('Onde parei',()=>{const saved=dynRead(diagramState);diagramStart(saved?.index??0);}),diagramButton('↶ 10 s',()=>seek(-10)),pause,diagramButton('10 s ↷',()=>seek(10)),diagramButton('−',()=>{updateSpeed(speed-.25);speedShow();}),speedLabel,diagramButton('+',()=>{updateSpeed(speed+.25);speedShow();}),diagramButton('Rever deste ponto',()=>diagramStart(diagramState?.selected||0)),diagramButton('Explicar simples',()=>{const node=diagramState?.nodes[diagramState.selected];if(node)quickSimplify(node.text.slice(0,4000));}),diagramButton('🎙 Perguntar',()=>{try{const on=frame?.contentWindow?.professorAlternarEscuta?.();if(typeof on==='boolean')state(on?'listening':'ready');}catch(_){}}),diagramButton('Tela cheia',()=>{panel.classList.toggle('ld-full');}),diagramButton('Encerrar',()=>close()));
-    panel.append(head,toolbar,body,info,actions);document.body.append(panel);
+    panel.append(head,toolbar,body,info,actions);document.body.append(panel);document.body.classList.add('bu-law-bubble');
     diagramState={ctx,nodes,tree,ref,live,literal,counter,selected:0,audioIndex:-1,revealed:new Set(),notes:new Map(),pause,svg,ink,hand,stage,mode:'dynamic',sceneIndex:-1,queue:[],raf:0,speedShow};
     const saved=dynRead(diagramState);diagramStart(saved&&!saved.complete?saved.index:0);return true;
   }
@@ -387,6 +477,7 @@
   }
 
   function jumpLawPosition(resume){
+    if(diagramState){const d=diagramState;diagramStart(resume?(dynRead(d)?.index??Math.max(0,d.audioIndex)):0);return true;}
     const ctx=current,root=lawRoot(ctx);if(ctx?.kind!=='lei'||!root)return false;
     if(!resume)fullRestartView(ctx,root);
     const parts=lawParts(root),saved=readLawResume(ctx);
@@ -1432,6 +1523,7 @@
       if(root&&root.contains(selection.focusNode))return selection.toString().trim().slice(0,4000);
     }
     if(simpleRetry?.key===current?.key&&current?.kind==='lei')return simpleRetry.excerpt;
+    if(diagramState?.ctx.key===current?.key&&diagramState.audioIndex>=0)return diagramState.nodes[diagramState.audioIndex].text.slice(0,4000);
     if(article?.key===current?.key&&followNode?.isConnected&&article.kind==='lei')return partText(followNode).slice(0,4000);
     return '';
   }
