@@ -268,7 +268,7 @@
     for(const w of words){if(line&&(line+' '+w).length>max){lines.push(line);line=w;}else line+=(line?' ':'')+w;}if(line)lines.push(line);
     for(const [j,str] of lines.entries()){
       const el=dynSVG('text',{x,y:y+j*(size+5),fill:color,'font-size':size,'font-family':'Caveat, cursive','font-weight':700});d.ink.append(el);
-      d.queue.push({el,str,x,y:y+j*(size+5),size,duration:Math.min(2800,Math.max(700,str.length*62)),at:0,kind:'text'});
+      d.queue.push({el,str,x,y:y+j*(size+5),size,duration:Math.min(1700,Math.max(300,str.length*37)),at:0,kind:'text'});
     }
     return Math.max(1,lines.length)*(size+5);
   }
@@ -280,7 +280,7 @@
     const dt=d.lastTick?Math.min(60,now-d.lastTick):0;d.lastTick=now;
     const task=d.queue[0];
     if(task){
-      task.at+=dt*.58*Math.max(.75,speed||1)*Math.min(1.45,Math.max(1,d.queue.length/18));const f=Math.min(1,task.at/task.duration);let x,y;
+      task.at+=dt*Math.max(.75,speed||1)*Math.min(2.8,Math.max(1,d.queue.length/12));const f=Math.min(1,task.at/task.duration);let x,y;
       if(task.kind==='path'){const len=task.length*f;task.el.setAttribute('stroke-dashoffset',task.length-len);const point=task.el.getPointAtLength(len);x=point.x;y=point.y;}
       else if(task.kind==='reveal'){task.el.setAttribute('opacity',f);x=task.x;y=task.y;}else{task.el.textContent=task.str.slice(0,Math.ceil(task.str.length*f));x=task.x+task.el.getComputedTextLength();y=task.y-3;}
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.hand.setAttribute('transform','translate('+x+' '+y+') scale(.68)');d.hand.setAttribute('opacity',1);}
@@ -357,9 +357,9 @@
     const xa=x2-l*Math.cos(a-.62),ya=y2-l*Math.sin(a-.62);
     const xb=x2-l*Math.cos(a+.62),yb=y2-l*Math.sin(a+.62);
     // Follow the main curve with the pen, then draw the arrowhead in two strokes.
-    dynStroke(d,'M'+x1+' '+y1+' Q'+cx+' '+cy+' '+x2+' '+y2,color,980);
-    dynStroke(d,'M'+x2+' '+y2+' Q'+(x2+(xa-x2)*.54)+' '+(y2+(ya-y2)*.45)+' '+xa+' '+ya,color,190);
-    dynStroke(d,'M'+x2+' '+y2+' Q'+(x2+(xb-x2)*.48)+' '+(y2+(yb-y2)*.54)+' '+xb+' '+yb,color,190);
+    dynStroke(d,'M'+x1+' '+y1+' Q'+cx+' '+cy+' '+x2+' '+y2,color,420);
+    dynStroke(d,'M'+x2+' '+y2+' Q'+(x2+(xa-x2)*.54)+' '+(y2+(ya-y2)*.45)+' '+xa+' '+ya,color,110);
+    dynStroke(d,'M'+x2+' '+y2+' Q'+(x2+(xb-x2)*.48)+' '+(y2+(yb-y2)*.54)+' '+xb+' '+yb,color,110);
   }
   function dynBadge(d,x,y,ok){
     const c=ok?'#467d48':'#b94e43';
@@ -407,17 +407,63 @@
     if(!people.length&&!obj&&!rel&&!action&&!useful.length){dynDoc(d,67,d.y+42);dynLabel(d,119,d.y+31,n.ref,'#a9572a',25);d.y+=90;}
     d.svg.setAttribute('viewBox','0 0 660 '+Math.max(360,d.y+42));
   }
+
+  // Independent literal-law caption: synchronized to audible device changes, not the drawing queue.
+  diagramCSS.textContent += '#bu-law-follow-footer{position:fixed;z-index:849;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:#eaf4ff;color:#154d88;border:1px solid #b5d5f4;border-radius:13px;padding:9px 14px;box-shadow:0 3px 12px #183c6520;font:500 clamp(14px,2.1vw,18px)/1.48 Literata,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:23vh;scrollbar-width:thin}#bu-law-follow-footer[hidden]{display:none!important}#bu-law-diagram.ld-bubble .ld-video{position:relative;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#bu-law-diagram.ld-bubble .ld-video:focus-visible{outline:2px solid #d88d48;outline-offset:-3px}#bu-law-diagram.ld-bubble .ld-video .ld-play-overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}#bu-law-diagram.ld-bubble .ld-video .ld-play-overlay[hidden]{display:none!important}#bu-law-diagram.ld-bubble .ld-video .ld-play-overlay span{display:grid;place-items:center;width:58px;height:58px;padding-left:3px;border-radius:50%;background:#75441ed9;color:#fff;font:26px system-ui;box-shadow:0 2px 12px #0003}body.bu-law-bubble ::highlight(bu-professor-follow){background:#c2e0ff;color:#154d88}body.bu-law-bubble .bu-professor-follow-fallback{outline-color:#76afe7!important;background-color:#c2e0ff!important}@media(orientation:landscape) and (max-height:600px){#bu-law-diagram.ld-bubble .ld-video svg{max-height:53vh}#bu-law-follow-footer{font-size:14px;max-height:25vh;padding:6px 10px}}';
+  function dynFooterLayout(d){
+    if(diagramState!==d||!lawDiagram?.isConnected||!d.footer?.isConnected)return;
+    const b=lawDiagram.getBoundingClientRect(),v=visibleRect();
+    const top=b.bottom+19,available=v.y+v.h-top-12;
+    d.footer.style.left=Math.max(v.x+8,b.left+4)+'px';
+    d.footer.style.width=Math.min(b.width-8,v.w-16)+'px';
+    d.footer.style.top=top+'px';
+    d.footer.style.maxHeight=Math.max(0,Math.min(v.h*.23,available))+'px';
+    d.footer.hidden=!d.footer.textContent||available<35;
+  }
+  function dynFooterUpdate(d,index){
+    const node=d.nodes[index];if(!node||!d.footer)return;
+    if(d.footer.textContent!==node.text){d.footer.textContent=node.text;d.footer.scrollTop=0;}
+    dynFooterLayout(d);
+  }
+  function dynBindFooter(d){
+    d.relayout=()=>dynFooterLayout(d);
+    if(typeof ResizeObserver==='function'){d.footerObserver=new ResizeObserver(d.relayout);d.footerObserver.observe(lawDiagram);}
+    window.addEventListener('resize',d.relayout);
+    window.visualViewport?.addEventListener('resize',d.relayout);
+    window.visualViewport?.addEventListener('scroll',d.relayout);
+  }
+  function dynPlaybackUI(d,paused){
+    if(!d?.stage)return;d.stage.setAttribute('aria-label',paused?'Continuar explicação':'Pausar explicação');
+    d.stage.setAttribute('aria-pressed',String(paused));if(d.playOverlay)d.playOverlay.hidden=!paused;
+  }
+  function dynBindPlayback(d){
+    const stage=d.stage;stage.tabIndex=0;stage.setAttribute('role','button');stage.setAttribute('aria-label','Pausar explicação');stage.setAttribute('aria-pressed','false');
+    let start=null,busy=false;
+    const toggle=async()=>{
+      if(busy||diagramState!==d||!article?.diagramMode||article.key!==d.ctx.key)return;
+      busy=true;
+      try{const paused=await frame?.contentWindow?.professorAlternarPausa?.();if(diagramState===d&&typeof paused==='boolean'){lawPlaybackPaused=paused;dynPlaybackUI(d,paused);}}catch(_){}finally{busy=false;}
+    };
+    stage.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)start={x:e.clientX,y:e.clientY,id:e.pointerId};});
+    stage.addEventListener('pointercancel',()=>{start=null;});
+    stage.addEventListener('pointerup',e=>{const s=start;start=null;if(s&&s.id===e.pointerId&&Math.hypot(e.clientX-s.x,e.clientY-s.y)<12){e.preventDefault();toggle();}});
+    stage.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();toggle();}});
+    stage.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)toggle();});
+  }
+
   function dynAnchor(d,index){
+    dynFooterUpdate(d,index);
     const root=lawRoot(d.ctx);if(!root)return;
     const el=lawParts(root).find(e=>partText(e)===d.nodes[index].text.replace(/\s+/g,' ').trim())||lawParts(root)[index];
     if(!el)return;
     paintLawPart(el);saveLawResume(d.ctx,root,{el,ref:d.nodes[index].ref});
-    // The current literal device remains visible under the bubble, without jumping upwards.
-    requestAnimationFrame(()=>{if(diagramState!==d||d.sceneIndex!==index||!el.isConnected)return;const b=lawDiagram.getBoundingClientRect(),t=el.getBoundingClientRect();const h=visibleRect().h;if(t.top<b.bottom+24||t.bottom>h-18){const aim=b.bottom+32;const dy=t.top-aim;if(dy>20||index===0)window.scrollBy({top:dy,left:0,behavior:'auto'});}});
+    // The independent footer shows the literal text even when the source is behind the video.
+    // Move the original page down only if the next device has left the viewport.
+    requestAnimationFrame(()=>{if(diagramState!==d||d.sceneIndex!==index||!el.isConnected)return;const t=el.getBoundingClientRect(),v=visibleRect();if(t.top>v.y+v.h-55)scrollLawDown(el);});
   }
 
   function diagramClose(){
-    dynStop(diagramState);lawDiagram?.remove();lawDiagram=null;diagramState=null;document.body.classList.remove('bu-law-bubble');
+    const d=diagramState;dynStop(d);d?.footerObserver?.disconnect();if(d?.relayout){window.removeEventListener('resize',d.relayout);window.visualViewport?.removeEventListener('resize',d.relayout);window.visualViewport?.removeEventListener('scroll',d.relayout);}d?.footer?.remove();lawDiagram?.remove();lawDiagram=null;diagramState=null;document.body.classList.remove('bu-law-bubble');
   }
   function diagramButton(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;}
   function diagramSelect(index,scroll=false){
@@ -441,11 +487,11 @@
     }
     diagramSelect(index,d.mode!=='dynamic');
     if(d.sceneIndex!==index){d.sceneIndex=index;dynScene(d,d.nodes[index]);dynSave(d,index);dynAnchor(d,index);}
-    d.counter.textContent=(index+1)+' / '+d.nodes.length+' dispositivos';
+    d.counter.textContent=(index+1)+' / '+d.nodes.length+' dispositivos';dynFooterUpdate(d,index);
   }
   function diagramStart(index=0){
     const d=diagramState;if(!d||!floating)return;
-    dynStop(d);d.sceneIndex=-1;d.ink.replaceChildren();d.hand.setAttribute('opacity',0);d.queue=[];d.audioIndex=-1;d.notes.clear();d.revealed.clear();d.tree.replaceChildren();d.counter.textContent='Preparando a explicação…';d.live.textContent='A professora começará pelo dispositivo selecionado.';
+    dynStop(d);if(d.footer){d.footer.hidden=true;d.footer.textContent='';}dynPlaybackUI(d,false);d.sceneIndex=-1;d.ink.replaceChildren();d.hand.setAttribute('opacity',0);d.queue=[];d.audioIndex=-1;d.notes.clear();d.revealed.clear();d.tree.replaceChildren();d.counter.textContent='Preparando a explicação…';d.live.textContent='A professora começará pelo dispositivo selecionado.';
     // Keep existing diagnostics, annotations, and original reader untouched.
     open({...d.ctx,restartLaw:true,orderedLaw:true,diagramMode:true,diagramStart:index,resumeLaw:null,simpleOnly:'',leitura:d.ctx.texto},floating,true);
   }
@@ -466,13 +512,14 @@
     const stop=diagramButton('×',()=>{close();});stop.setAttribute('aria-label','Fechar lousa e encerrar voz');head.append(avatar,title,mini,stop);
     const toolbar=document.createElement('div');toolbar.className='ld-toolbar';
     const body=document.createElement('div');body.className='ld-body';const caption=document.createElement('p');caption.className='ld-caption';caption.textContent='Estrutura do artigo · os ramos mostram a divisão dos dispositivos, não uma hierarquia de autoridade.';
-    const root=document.createElement('div');root.className='ld-root';root.textContent=ctx.artigo+' · '+nodes[0].label;const tree=document.createElement('div');tree.className='ld-tree';const stage=document.createElement('div');stage.className='ld-video';const svg=dynSVG('svg',{viewBox:'0 0 660 360',role:'img','aria-label':'Desenhos didáticos sincronizados com o dispositivo'});const ink=dynSVG('g'),hand=dynHand();svg.append(ink,hand);stage.append(svg);body.append(caption,stage,root,tree);
+    const root=document.createElement('div');root.className='ld-root';root.textContent=ctx.artigo+' · '+nodes[0].label;const tree=document.createElement('div');tree.className='ld-tree';const stage=document.createElement('div');stage.className='ld-video';const svg=dynSVG('svg',{viewBox:'0 0 660 360',role:'img','aria-label':'Desenhos didáticos sincronizados com o dispositivo'});const ink=dynSVG('g'),hand=dynHand();svg.append(ink,hand);stage.append(svg);const playOverlay=document.createElement('div');playOverlay.className='ld-play-overlay';playOverlay.hidden=true;playOverlay.setAttribute('aria-hidden','true');const playIcon=document.createElement('span');playIcon.textContent='▶';playOverlay.append(playIcon);stage.append(playOverlay);body.append(caption,stage,root,tree);
     const dynamic=diagramButton('Vídeo interativo',()=>mode('dynamic')),org=diagramButton('Organograma',()=>mode('org')),flow=diagramButton('Fluxograma',()=>mode('flow'));function mode(m){if(diagramState)diagramState.mode=m;stage.hidden=m!=='dynamic';root.hidden=tree.hidden=m==='dynamic';tree.classList.toggle('ld-flow',m==='flow');for(const [b,k] of [[dynamic,'dynamic'],[org,'org'],[flow,'flow']])b.setAttribute('aria-pressed',String(m===k));caption.textContent=m==='dynamic'?'Lousa animada · acompanhe a voz e os desenhos.':m==='flow'?'Fluxo de estudo · as setas indicam a ordem de explicação, não prazos ou etapas legais.':'Estrutura do artigo · os ramos mostram a divisão dos dispositivos, não uma hierarquia de autoridade.';}mode('dynamic');
     const counter=document.createElement('span');counter.style.marginLeft='auto';counter.style.fontSize='12px';counter.textContent='Preparando…';toolbar.append(dynamic,org,flow,counter);
     const info=document.createElement('div');info.className='ld-info';const ref=document.createElement('b');ref.textContent='Caput';const live=document.createElement('p');live.className='ld-live';live.textContent='Aguardando a professora…';const literalDetails=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Ver redação literal do dispositivo';const literal=document.createElement('p');literal.textContent=nodes[0].text;literalDetails.append(sum,literal);info.append(ref,live,literalDetails);
     const actions=document.createElement('div');actions.className='ld-actions';const pause=diagramButton('Ⅱ Pausar',async()=>{try{const b=await frame?.contentWindow?.professorAlternarPausa?.();if(typeof b==='boolean')pause.textContent=b?'▶ Continuar':'Ⅱ Pausar';}catch(_){}});const speedLabel=document.createElement('span');const speedShow=()=>{speedLabel.textContent=speed.toLocaleString('pt-BR')+'×';};speedShow();const seek=delta=>{try{const r=frame?.contentWindow?.professorBuscarAudio?.(delta);if(r?.message)live.textContent=r.message;}catch(_){live.textContent='Não foi possível mover o áudio.';}};actions.append(diagramButton('↶ Início',()=>diagramStart(0)),diagramButton('Onde parei',()=>{const saved=dynRead(diagramState);diagramStart(saved?.index??0);}),diagramButton('↶ 10 s',()=>seek(-10)),pause,diagramButton('10 s ↷',()=>seek(10)),diagramButton('−',()=>{updateSpeed(speed-.25);speedShow();}),speedLabel,diagramButton('+',()=>{updateSpeed(speed+.25);speedShow();}),diagramButton('Rever deste ponto',()=>diagramStart(diagramState?.selected||0)),diagramButton('Explicar simples',()=>{const node=diagramState?.nodes[diagramState.selected];if(node)quickSimplify(node.text.slice(0,4000));}),diagramButton('🎙 Perguntar',()=>{try{const on=frame?.contentWindow?.professorAlternarEscuta?.();if(typeof on==='boolean')state(on?'listening':'ready');}catch(_){}}),diagramButton('Tela cheia',()=>{panel.classList.toggle('ld-full');}),diagramButton('Encerrar',()=>close()));
     panel.append(head,toolbar,body,info,actions);document.body.append(panel);document.body.classList.add('bu-law-bubble');
-    diagramState={ctx,nodes,tree,ref,live,literal,counter,selected:0,audioIndex:-1,revealed:new Set(),notes:new Map(),pause,svg,ink,hand,stage,mode:'dynamic',sceneIndex:-1,queue:[],raf:0,speedShow};
+    const footer=document.createElement('aside');footer.id='bu-law-follow-footer';footer.setAttribute('aria-label','Redação literal do dispositivo em explicação');footer.setAttribute('aria-live','polite');footer.hidden=true;document.body.append(footer);
+    diagramState={ctx,nodes,tree,ref,live,literal,counter,selected:0,audioIndex:-1,revealed:new Set(),notes:new Map(),pause,svg,ink,hand,stage,footer,playOverlay,mode:'dynamic',sceneIndex:-1,queue:[],raf:0,speedShow};dynBindFooter(diagramState);dynBindPlayback(diagramState);
     const saved=dynRead(diagramState);diagramStart(saved&&!saved.complete?saved.index:0);return true;
   }
   function diagramFor(n,a,v='prova',focus=false){
@@ -1801,7 +1848,7 @@
     if(d.type==='bu-professor-board'){try{boardListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-board-practice'){if(d.key===boardContext?.key&&boardContext.kind==='aula'){boardNaturalFlush(d);boardPracticeAt=boardRows.length;boardPracticeDone=false;boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardEliminated.clear();boardSaveAttempt();boardPaint();boardControls();if(boardBody)boardBody.scrollTop=boardContext.practice?0:boardBody.scrollHeight;if(boardStatus)boardStatus.textContent=boardContext.practice?'Sua vez · escolha uma alternativa':'Sem questão oficial disponível';}return;}
     if(d.type==='bu-professor-board-end'){try{boardNaturalFlush(d);if(d.key===boardContext?.key&&d.complete&&boardPracticeAt>=0&&!boardAwaiting()){boardPracticeDone=true;boardSaveAttempt();boardPaint();}if(d.key===boardContext?.key&&d.complete&&!boardAwaiting()){boardFinished=true;boardControls();if(boardContext.kind==='aula')document.getElementById('bu-basic-board-slot')?.dispatchEvent(new CustomEvent('bu-basic-complete',{detail:{id:boardContext.qid}}));if(boardStatus)boardStatus.textContent='Assunto concluído · seta para avançar';}}catch(_){}return;}
-    if(d.type==='bu-professor-playback-pause'){if(d.key===article?.key){lawPlaybackPaused=d.paused===true;if(boardContext?.key===d.key){boardPaused=d.paused===true;boardControls();}if(d.paused)state('paused');}return;}
+    if(d.type==='bu-professor-playback-pause'){if(d.key===article?.key){lawPlaybackPaused=d.paused===true;if(diagramState?.ctx.key===d.key)dynPlaybackUI(diagramState,lawPlaybackPaused);if(boardContext?.key===d.key){boardPaused=d.paused===true;boardControls();}if(d.paused)state('paused');}return;}
     if(d.type==='bu-professor-board-pause'){if(d.key===boardContext?.key){boardPaused=d.paused===true;boardControls();}return;}
     if(d.type==='bu-professor-follow-clear'){if(article?.kind!=='lei')clearFollow();mnemonicReset();boardBuffer='';boardLastSpeech='';boardPreview(null);boardHighlight('');return;}
     if(d.type==='bu-professor-input-focus'){inputFocused=true;fitPanel(true);return;}
@@ -1810,7 +1857,7 @@
     if(d.type==='bu-professor-volume'){if(typeof d.value==='number'&&Number.isFinite(d.value))updateVolume(d.value,false);return;}
 
     if(d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
-    state(d.state);if(diagramState&&d.state==='speaking'&&!diagramState.clarifying)diagramState.hand.setAttribute('opacity',diagramState.queue.length?1:0);if(diagramState?.pause)diagramState.pause.textContent=d.state==='paused'?'▶ Continuar':'Ⅱ Pausar';
+    state(d.state);if(diagramState&&['paused','speaking','ready'].includes(d.state))dynPlaybackUI(diagramState,d.state==='paused'||lawPlaybackPaused);if(diagramState&&d.state==='speaking'&&!diagramState.clarifying)diagramState.hand.setAttribute('opacity',diagramState.queue.length?1:0);if(diagramState?.pause)diagramState.pause.textContent=d.state==='paused'?'▶ Continuar':'Ⅱ Pausar';
     if(d.state==='speaking'&&article?.board&&boardId(article)===boardId(boardContext))boardShow(boardContext,true);
     if(d.state==='error'||d.state==='ended'){resetSimpleRetry();hideSimpleChoice();clearSimpleSelection();if(d.state==='error'){autoHidePending=false;showPanel(true);}}
     if(d.state==='connecting')autoHidePending=true;
