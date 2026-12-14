@@ -90,7 +90,12 @@ function resumeAfterSimple(s){
   if(!task)return false;
   if(session!==s||task.key!==law?.key){s.simpleResume=null;return false;}
   if(!task.answerClosed||s.nodes.size||s.modelTurnActive||s.lessonPending||s.boardPaused||s.capture||s.muted||s.ignoreLessonAudio)return true;
+  if(task.confirm&&!task.approved){
+    if(!task.notified){task.notified=true;task.waiting=true;const f=currentFlow(s);if(f){f.paused=true;f.suppress=true;}if(embedded)window.parent.postMessage({type:'bu-professor-simple-choice',key:task.key,show:true},location.origin);status('Aguardando sua escolha para retomar a aula.','paused');}
+    return true;
+  }
   s.simpleResume=null;
+  if(task.confirm&&embedded)window.parent.postMessage({type:'bu-professor-simple-choice',key:task.key,show:false},location.origin);
   const f=currentFlow(s);
   if(f?.complete||s.boardStage?.phase==='done'||s.boardStage?.phase==='await-answer')return false;
   flowQuestion(s,false);
@@ -101,6 +106,13 @@ function resumeAfterSimple(s){
   sendLesson(s,prompt);
   return true;
 }
+window.professorEscolherRetomada=choice=>{
+  const s=session,task=s?.simpleResume;
+  if(!task?.waiting||task.key!==law?.key||!s.ready||s.muted)return false;
+  if(choice===false){if(embedded)window.parent.postMessage({type:'bu-professor-simple-choice',key:task.key,show:false},location.origin);status('Aula pausada. Toque em Continuar quando quiser.','paused');return true;}
+  if(choice!==true)return false;
+  task.approved=true;return resumeAfterSimple(s);
+};
 function flowDrained(s){
   if(resumeAfterSimple(s))return;
   const f=currentFlow(s);
@@ -215,6 +227,7 @@ function notifyBoardPause(s,paused){
 }
 async function toggleBoardPause(){
   const s=session;if(!s?.ready||s.muted||s.capture||s.ignoreLessonAudio||s.pauseBusy)return null;
+  if(s.simpleResume?.waiting){return window.professorEscolherRetomada(true)?false:null;}
   s.pauseBusy=true;
   try{
     if(s.boardPaused){
@@ -384,5 +397,5 @@ el('start').onclick=start;el('stop').onclick=()=>{if(session)finish(session,'Con
   waiting(s);
   return s.muted;
 }
-el('mute').onclick=toggleMute;el('pauseTalk').onclick=toggleCapture;window.professorAlternarEscuta=toggleCapture;window.professorAlternarMudo=toggleMute;el('textform').onsubmit=e=>{e.preventDefault();const s=session,t=el('msg').value.trim();if(!s?.ready||s.muted||s.boardPaused||!t||s.boardStage?.phase==='await-answer')return;s.simpleResume=null;if(s.capture){setCapture(s,false);send(s,{realtimeInput:{audioStreamEnd:true}});}flowQuestion(s);if(s.nodes.size||s.modelTurnActive)cutPlayback(s);send(s,{realtimeInput:{text:t+(currentFlow(s)&&!currentFlow(s).complete?'\nResponda ao pedido; se for uma dúvida, retome a explicação anterior no ponto interrompido. Se for pedido de pausa, aguarde.':'')}});el('msg').value='';};window.professorEnviarAtividade=(text,allowPaused=false,resumeLesson=false,anchor='')=>{const s=session;if(!s?.ready||s.muted||(s.boardPaused&&!allowPaused)||s.pauseBusy||s.boardStage?.phase==='await-answer'||typeof text!=='string'||!text.trim()||text.length>12000)return false;const f=currentFlow(s),prior=s.simpleResume;const shouldResume=resumeLesson&&(f&&!f.complete||law?.kind==='aula'&&s.boardStage?.phase!=='done');const point=prior?.anchor||(typeof anchor==='string'?anchor.slice(0,4000):'');const heard=prior?.heard||f?.heard||s.boardHeard||'';s.simpleResume=null;if(s.capture){setCapture(s,false);send(s,{realtimeInput:{audioStreamEnd:true}});}flowQuestion(s,true);if(s.boardPaused||s.nodes.size||s.modelTurnActive)cutPlayback(s);if(shouldResume)s.simpleResume={key:law.key,anchor:point,heard:heard.slice(-650),answerAudio:false,answerClosed:false};waiting(s);send(s,{realtimeInput:{text}});return true;};window.professorEncerrar=()=>{if(session)finish(session,'Conversa encerrada. Microfone desligado.');};window.addEventListener('pagehide',window.professorEncerrar);
+el('mute').onclick=toggleMute;el('pauseTalk').onclick=toggleCapture;window.professorAlternarEscuta=toggleCapture;window.professorAlternarMudo=toggleMute;el('textform').onsubmit=e=>{e.preventDefault();const s=session,t=el('msg').value.trim();if(!s?.ready||s.muted||s.boardPaused||!t||s.boardStage?.phase==='await-answer')return;s.simpleResume=null;if(s.capture){setCapture(s,false);send(s,{realtimeInput:{audioStreamEnd:true}});}flowQuestion(s);if(s.nodes.size||s.modelTurnActive)cutPlayback(s);send(s,{realtimeInput:{text:t+(currentFlow(s)&&!currentFlow(s).complete?'\nResponda ao pedido; se for uma dúvida, retome a explicação anterior no ponto interrompido. Se for pedido de pausa, aguarde.':'')}});el('msg').value='';};window.professorEnviarAtividade=(text,allowPaused=false,resumeLesson=false,anchor='')=>{const s=session;if(!s?.ready||s.muted||(s.boardPaused&&!allowPaused)||s.pauseBusy||s.boardStage?.phase==='await-answer'||typeof text!=='string'||!text.trim()||text.length>12000)return false;const f=currentFlow(s),prior=s.simpleResume;const shouldResume=resumeLesson&&(f&&!f.complete||law?.kind==='aula'&&s.boardStage?.phase!=='done');const point=prior?.anchor||(typeof anchor==='string'?anchor.slice(0,4000):'');const heard=prior?.heard||f?.heard||s.boardHeard||'';s.simpleResume=null;if(s.capture){setCapture(s,false);send(s,{realtimeInput:{audioStreamEnd:true}});}flowQuestion(s,true);if(s.boardPaused||s.nodes.size||s.modelTurnActive)cutPlayback(s);if(shouldResume)s.simpleResume={key:law.key,anchor:point,heard:heard.slice(-650),answerAudio:false,answerClosed:false,confirm:law.kind==='lei'};waiting(s);send(s,{realtimeInput:{text}});return true;};window.professorEncerrar=()=>{if(session)finish(session,'Conversa encerrada. Microfone desligado.');};window.addEventListener('pagehide',window.professorEncerrar);
 </script></body></html>
