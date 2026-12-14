@@ -638,7 +638,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=6"></script>
+<script src="professor-lei.js?v=7"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -5855,7 +5855,7 @@ function questao(m){
 
   questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'));if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
-  const prof=`<button data-act="duvida"><img src="professor-robo.svg" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
+  const prof=`<button data-act="duvida"><img src="professora-idle.svg" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
   if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;
   return undo+`<button class="${TOOL==='elim'?'on':''}" data-act="tool" data-t="elim">${ic('x','rx')}Eliminar</button><button class="${TOOL==='mark'?'on':''}" data-act="tool" data-t="mark">${ic('pen')}Marcar</button>`+notes}
 
@@ -5971,7 +5971,7 @@ const PROF_SYS=n=>`Você é o professor particular do ${n}, que estuda para conc
 Regras: 1) explique em passos curtos e concretos, sem fórmulas abstratas; em raciocínio lógico use método visual e faça um teste com um caso pequeno. 2) identifique o raciocínio incorreto do aluno e o erro de interpretação ou de atenção, quando houver. 3) dê um exemplo prático do dia a dia. 4) dê um macete de memorização. 5) cite o fundamento legal (lei e artigo) quando houver, ficando no texto literal; se não tiver certeza da redação atual, diga que é preciso conferir na lei. 6) aponte a pegadinha típica da FCC. Destaque com **negrito** palavras-chave, números e prazos. Não invente jurisprudência nem números. Texto simples, sem tabelas e sem títulos com #.`;
 let PROF={hist:[],qi:null,busy:false,ab:null};
 async function openProf(qi){const q=qi?QB[qi]:null;PROF.qi=qi||null;PROF.hist=qi?LS.get(P+'prof-'+qi,[]):LS.get(P+'prof-geral',[]);
-  dlg(`<div class="pf"><img src="professor-robo.svg" alt="Robô do professor"><div style="flex:1"><b>Professor particular</b><span class="mut" id="pst">Conectando…</span></div><button class="sm" data-act="close">Fechar ✕</button></div>
+  dlg(`<div class="pf"><img src="professora-idle.svg" alt="Mascote da professora"><div style="flex:1"><b>Professor particular</b><span class="mut" id="pst">Conectando…</span></div><button class="sm" data-act="close">Fechar ✕</button></div>
   ${q?`<p class="mut" style="margin:0 0 6px">Sobre: ${esc(q.m)} · ${esc(fonte(q))}</p>`:''}<div class="msgs" id="pms"></div>
   <div class="qk">${(q?['Por que errei?','Me explique do zero','Exemplo prático','Macete para memorizar','Qual o fundamento legal?','Onde está a pegadinha?']:['Como estudo hoje?','Me explique um assunto','Macete para memorizar']).map(t=>`<button data-pq="${esc(t)}">${esc(t)}</button>`).join('')}</div>
   <div class="pin"><textarea class="inp" id="pin" placeholder="Escreva sua dúvida…"></textarea><button class="ib" id="pmic" hidden aria-label="Falar a dúvida">${ic('mic')}</button><button class="ib" id="psend" style="background:var(--g7);color:#fff" aria-label="Enviar">${ic('send')}</button></div>
