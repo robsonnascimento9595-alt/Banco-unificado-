@@ -3976,10 +3976,37 @@ function leiDiagResumo(n,v,registro,agora=Date.now()){
     fracos:avaliados.filter(x=>x.fraco),total:avaliados.reduce((sum,x)=>sum+x.h.length,0),
     acertos:avaliados.reduce((sum,x)=>sum+x.h.filter(h=>h.k===h.q.a).length,0)};
 }
+function leiDiagRecuperarVinculo(n,id,h,original){
+  if(!h?.sig)return null;
+  for(const q of [QB[id],original]){
+    if(!q||!['pendente_revisao','atualizada'].includes(q.status_legislativo)||!Number.isInteger(q.a)||q.a<0||q.a>4||q.anulada)continue;
+    const prova=PROVAS[q.prova];if(prova?.banca!=='FCC'||prova.ano<2022||prova.ano>2026)continue;
+    const curado=leiAcervo.diagnostico?.[id];if(curado&&curado.norma!==n.id)continue;
+    const candidatos=curado?n.prova.filter(a=>a.id===curado.artigo):n.prova;
+    // A assinatura antiga inclui a questão, o gabarito e o texto exato do artigo.
+    // Só restaura uma associação comprovada; nunca libera a questão para novo teste.
+    for(const a of candidatos){
+      if(!a?.texto?.length||!leiMarcavel(a))continue;
+      const sig=leiDiagHash(JSON.stringify([q.a,q.e,q.o,'atualizada',a.texto,...(curado?[curado,n.prova.filter(p=>curado.complementares.includes(p.id)).map(p=>p.texto)]:[])]));
+      if(sig!==h.sig)continue;
+      const extra=leiDiagDispositivo(leiDiagCitacao(q));
+      return {q,a,sig,dispositivo:curado||(extra?.artigo===a.id?extra:{artigo:a.id}),emRevisao:true,dificuldade:curado?.dificuldade||q.dificuldade_estimada,distrator:curado?.distrator||q.tipo_distrator};
+    }
+  }
+  return null;
+}
 function leiDiagRoteiro(n,v,reg,atual=leiDiagResumo(n,v,reg)){
   const extra=new Map(v),historico=reg?.historico||{};
   if(atual.invalidadas)for(const [id,it] of leiDiagVinculos(n,true)){
     if(it.emRevisao&&!extra.has(id)&&historico[id]?.sig===it.sig)extra.set(id,it);
+  }
+  if(atual.invalidadas){
+    const originais=new Map(BANK.questoes.map(q=>[q.id,q]));
+    for(const [id,h] of Object.entries(historico)){
+      if(extra.get(id)?.sig===h.sig)continue;
+      const it=leiDiagRecuperarVinculo(n,id,h,originais.get(id));
+      if(it)extra.set(id,it);
+    }
   }
   const resumo=leiDiagResumo(n,extra,reg);
   return {resumo,atual,recuperadas:Math.max(0,resumo.total-atual.total)};
@@ -4004,7 +4031,7 @@ function leiDiagFila(v,reg,s,{artigo,motivo,excluir=new Set()}={}){
   const linhas=s.linhas.filter(x=>!artigo||x.a.id===artigo).sort((x,y)=>
     Number(y.vencida)-Number(x.vencida)||Number(y.fraco)-Number(x.fraco)||
     Number(x.nota!==null)-Number(y.nota!==null)||y.peso-x.peso);
-  const grupos=linhas.map(x=>x.itens.filter(it=>!excluir.has(it.q.id)&&h[it.q.id]?.sig!==it.sig&&(!motivo||it.distrator===motivo))
+  const grupos=linhas.map(x=>x.itens.filter(it=>v.has(it.q.id)&&!it.emRevisao&&!excluir.has(it.q.id)&&h[it.q.id]?.sig!==it.sig&&(!motivo||it.distrator===motivo))
     .sort((a,b)=>Number(gab(b.q)!=='prov')-Number(gab(a.q)!=='prov')).map(it=>it.q.id));
   while(ids.length<30&&grupos.some(g=>g.length)){
     for(const g of grupos){
@@ -4271,6 +4298,7 @@ function leiDiagFoco(n,retomar=''){
   const reg=leiDiagEstado()[n.id],v=leiDiagVinculos(n),roteiro=leiDiagRoteiro(n,v,reg),s=roteiro.resumo;
   if(s.nota===null){window.BUProfessor?.close();return leiDiagPagina(n);}
   const fracos=s.fracos.sort((a,b)=>Number(b.vencida)-Number(a.vencida)||b.peso-a.peso||a.nota-b.nota);
+  if(!retomar){const u=leiPref(leiEstado(),'foco-ultimo',null);if(u?.n===n.id&&fracos.some(x=>x.a.id===u.a))retomar=u.a;}
   const nao=s.linhas.filter(x=>x.nota===null),consol=s.avaliados.filter(x=>x.consolidado).length;
   const formatar=data=>new Date(data).toLocaleDateString('pt-BR');
   const fila=linha=>leiDiagFila(v,reg,s,{artigo:linha.a.id});
@@ -4295,7 +4323,7 @@ function leiDiagFoco(n,retomar=''){
       ${radar.map(r=>r.pegadinha?`<p><b>Ponto de atenção do radar</b> · ${esc(r.pegadinha)}</p>`:'').join('')}
       <div class="lei-texto" style="font-family:Literata,serif;white-space:pre-wrap">${texto.map(t=>`<p>${leiNegrito(t)}</p>`).join('')}</div>
       <details><summary>Respostas e justificativas</summary>${h.filter(x=>x.k!==x.q.a||x.c!=='alta').map(x=>{
-         if(!v.has(x.id))return `<p>Resposta histórica preservada · questão temporariamente bloqueada para revisão legislativa.</p>`;
+         if(!v.has(x.id)||v.get(x.id).sig!==x.sig)return `<p>Resposta histórica preservada · questão temporariamente bloqueada para revisão legislativa.</p>`;
         const motivo=x.motivo??(x.distrator||(x.c==='baixa'?'Chute':''));
         return `<p><b>${esc(fonte(x.q))}</b> · ${x.k===x.q.a?'Acerto com dúvida ou chute':'Erro'}<br>${esc(x.q.fundamentacao_legal||'')}
           <br><button class="sm" data-go="q-${slug(x.id)}">Revisar questão e distratores</button>
