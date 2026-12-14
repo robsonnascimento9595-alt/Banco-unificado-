@@ -640,7 +640,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=34"></script>
+<script src="professor-lei.js?v=35"></script>
 <script src="sync-privado.js?v=1"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -5412,7 +5412,7 @@ function basicLessonsPage(r='aulas-basicas'){
   const notes=()=>{try{return JSON.parse(localStorage.getItem('bu3-lousa-v1:'+encodeURIComponent('aula:'+key)+':aula')||'[]');}catch(_){return [];}};
   pageWrap('questoes',esc(t[1]),'<div class="row"><button class="btn ghost" data-go="aulas-basicas/'+subject+'">Voltar aos assuntos</button></div><section class="card"><h3>'+esc(m.name)+' · Aula '+(position+1)+'/'+m.topics.length+'</h3><p class="mut">'+esc(m.status)+'</p><p><b>O que você vai aprender</b></p><p>'+esc(t[2])+'</p><button id="bu-basic-start" class="btn gold">▶ Iniciar aula com lousa</button><div id="bu-basic-board-host" style="margin-top:12px"></div><p class="mut">A lousa salva as anotações faladas por assunto. A aula é gerada pela professora, não é uma questão oficial.</p></section><section class="card"><button id="bu-basic-done" class="btn ghost">'+(progress[key]?'✓ Aula concluída · desmarcar':'Marcar aula como concluída')+'</button>'+(next?'<button class="btn" data-go="aulas-basicas/'+subject+'/'+next[0]+'">Próximo assunto ›</button>':'')+'</section><div id="bu-basic-board-slot"></div>');
   const context='Matéria: '+m.name+'\nAssunto: '+t[1]+'\nObjetivos da aula: '+t[2]+'\nNível médio, preparação para concursos FCC. '+m.status+'.';
-  const meta={id:'aula:'+key,subject:m.name,topic:t[1]};
+  const meta={id:'aula:'+key,subject:m.name,topic:t[1],nextRoute:next?'aulas-basicas/'+subject+'/'+next[0]:''};
   window.BUProfessor?.lesson(context,meta,false);
   document.getElementById('bu-basic-start').onclick=()=>window.BUProfessor?.lesson(context,meta,true);
   document.getElementById('bu-basic-done').onclick=()=>{const state=LS.get(P+'aulas-basicas-v1',{});if(state[key])delete state[key];else state[key]=Date.now();LS.set(P+'aulas-basicas-v1',state);document.getElementById('bu-basic-done').textContent=state[key]?'✓ Aula concluída · desmarcar':'Marcar aula como concluída';};
