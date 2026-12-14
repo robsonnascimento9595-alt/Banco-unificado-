@@ -147,6 +147,15 @@
     mount({key:'coach',norma:'Diagnóstico',artigo:'Plano de estudo',texto:context,versao:'Histórico local',kind:'diagnostico',fonte:'',situacao:''});
     if(floating)open(current,floating);
   }
-  window.BUProfessor={attach,question,essay,coach,close:detach};
+  function directed(n,a,{explicit=false,routeKey=''}={}){
+    if(!n||!a||!Array.isArray(a.texto)||!a.texto.length)return;
+    const ctx={key:'foco:'+n.id+'/'+a.id,norma:String(n.nome||''),artigo:String(a.rotulo||''),texto:a.texto.join('\n'),versao:'Versão de prova · leitura direcionada',fonte:String(a.fonte||n.fonte||''),situacao:String(a.status||''),kind:'lei'};
+    // Scrolling never interrupts a connected lesson or changes the article in an open panel.
+    if(panel&&!explicit)return;
+    if(panel&&current?.key!==ctx.key&&explicit&&!window.confirm('Encerrar a conversa deste artigo e abrir a professora no novo artigo?'))return;
+    mount(ctx);
+    if(explicit&&floating){if(panel)showPanel(true);else open(current,floating);}
+  }
+  window.BUProfessor={attach,question,essay,coach,directed,close:detach};
   window.addEventListener('pagehide',close);
 })();
