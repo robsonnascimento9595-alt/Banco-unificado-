@@ -431,12 +431,12 @@
       if(measured){const ratio=g.lengths[0].n/g.lengths[1].n;w=ratio>=1?210:Math.max(65,130*ratio);h=ratio>=1?Math.max(50,210/ratio):130;h=Math.min(145,h);}
       const x=(360-w)/2,y=95-h/2;
       add('rect',{x,y,width:w,height:h,fill,stroke,'stroke-width':perimeter?5:3,rx:1});
-      if(area){for(let k=1;k<5;k++){add('line',{x1:x+w*k/5,x2:x+w*k/5,y1:y,y2:y+h,stroke:blue,opacity:.32});add('line',{x1:x,x2:x+w,y1:y+h*k/5,y2:y+h*k/5,stroke:blue,opacity:.32});}}
+      if(area){const cols=measured&&Number.isInteger(g.lengths[0].n)&&g.lengths[0].n<=12?g.lengths[0].n:5,rows=measured&&Number.isInteger(g.lengths[1].n)&&g.lengths[1].n<=12?g.lengths[1].n:5;for(let k=1;k<cols;k++)add('line',{x1:x+w*k/cols,x2:x+w*k/cols,y1:y,y2:y+h,stroke:blue,opacity:.4});for(let k=1;k<rows;k++)add('line',{x1:x,x2:x+w,y1:y+h*k/rows,y2:y+h*k/rows,stroke:blue,opacity:.4});}
       label(180,y-8,measured?fmt(g.lengths[0]):g.shape==='square'?'lado':'base',chalk);label(x+w+32,95,measured?fmt(g.lengths[1]):g.shape==='square'?'lado':'altura',chalk);
       if(perimeter){label(180,y+h+18,measured?fmt(g.lengths[0]):'base',chalk);label(x-30,95,measured?fmt(g.lengths[1]):'altura',chalk);}
       if(area)label(180,101,'superfície',white);
       if(perimeter||area){let formula=g.shape==='square'?(perimeter?'P = 4 × lado':'A = lado²'):(perimeter?'P = 2 × (base + altura)':'A = base × altura');
-        if(measured){const [a,b]=g.lengths;const result=perimeter?2*(a.n+b.n):a.n*b.n;formula=perimeter?'P = 2 × ('+a.n+' + '+b.n+') = '+result+' '+a.u:'A = '+a.n+' × '+b.n+' = '+result+' '+a.u+'²';}
+        if(measured){const [a,b]=g.lengths;const dec=n=>String(Number(n.toPrecision(12))).replace('.',',');const result=dec(perimeter?2*(a.n+b.n):a.n*b.n);formula=perimeter?'P = 2 × ('+dec(a.n)+' + '+dec(b.n)+') = '+result+' '+a.u:'A = '+dec(a.n)+' × '+dec(b.n)+' = '+result+' '+a.u+'²';}
         label(180,205,formula,chalk);}
     }else if(g.shape==='triangle'){
       add('path',{d:'M 65 163 L 180 30 L 295 163 Z',fill,stroke,'stroke-width':3});add('path',{d:'M 180 30 V 163',stroke:chalk,'stroke-width':2,'stroke-dasharray':'5 5'});label(197,105,'h',chalk);label(180,183,'base',chalk);if(area)label(180,211,'A = base × altura ÷ 2',chalk);if(perimeter)label(180,211,'P = soma dos três lados',chalk);
@@ -447,9 +447,9 @@
   function boardExtraFigure(row,ctx,seen){
     if(ctx?.board==='RLM'&&/\bgeometria\b/.test(boardNorm(ctx.topic))){
       const g=boardGeometry(row.text);
-      if(g){const key='geo:'+g.shape+':'+JSON.stringify(g.lengths);if(!seen.has(key)){seen.add(key);seen.geometry=g;boardGeometryFigure(g);}}
+      if(g){const keep=seen.geometry?.shape===g.shape&&!g.lengths.length&&seen.geometry.lengths.length;if(!keep){const key='geo:'+g.shape+':'+JSON.stringify(g.lengths);if(!seen.has(key)){seen.add(key);seen.geometry=g;boardGeometryFigure(g);}}}
       const n=boardNorm(row.text);
-      if(seen.geometry){for(const [stage,rx] of [['perimeter',/\bperimetro\b|\bcontorno\b/],['area',/\barea\b|\bsuperficie\b|\bmetros quadrados\b/]])if(rx.test(n)&&!seen.has('geo-stage:'+stage+':'+JSON.stringify(seen.geometry))){seen.add('geo-stage:'+stage+':'+JSON.stringify(seen.geometry));boardGeometryFigure(seen.geometry,stage);}}
+      if(seen.geometry&&seen.geometry.shape!=='box'){for(const [stage,rx] of [['perimeter',/\bperimetro\b|\bcontorno\b/],['area',/\barea\b|\bsuperficie\b|\bmetros quadrados\b/]])if(rx.test(n)&&!seen.has('geo-stage:'+stage+':'+JSON.stringify(seen.geometry))){seen.add('geo-stage:'+stage+':'+JSON.stringify(seen.geometry));boardGeometryFigure(seen.geometry,stage);}}
       return;
     }
     if(ctx?.board==='RLM'&&/porcentagem/.test(boardNorm(ctx.topic))){
@@ -802,7 +802,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso38',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso39',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
