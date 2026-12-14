@@ -2238,7 +2238,7 @@
     if(!quickMenu||!floating)return;
     quickMenu.hidden=!show;floating.setAttribute('aria-expanded',String(show));
     if(!show)showVolume(false);else{
-      const v=visibleRect(),r=floating.getBoundingClientRect(),minSpace=Math.min(215,Math.max(0,(v.h-r.height)/2-12));
+      const v=visibleRect(),r=floating.getBoundingClientRect(),minSpace=Math.min(155,Math.max(0,(v.h-r.height)/2-12));
       const y=Math.max(v.y+minSpace+6,Math.min(v.y+v.h-r.height-minSpace-6,r.top));
       placement(floating,r.left,y);positionQuickMenu();
     }
@@ -2285,8 +2285,10 @@
     quickSettings=document.createElement('button');quickSettings.type='button';quickSettings.id='bu-professor-menu-settings';quickSettings.textContent='⚙';quickSettings.title='Configurações e senha';quickSettings.setAttribute('aria-label',quickSettings.title);quickSettings.onclick=()=>{showQuickMenu(false);if(current){if(panel)showPanel(true);else open(current,button,false);}};
     quickTeach=document.createElement('button');quickTeach.type='button';quickTeach.id='bu-professor-menu-teach';quickTeach.textContent='Ensinar de volta';quickTeach.title='Explique a lei com suas palavras e receba uma correção';quickTeach.onclick=()=>{showQuickMenu(false);openTeachback();};
     const topStack=document.createElement('div'),bottomStack=document.createElement('div');topStack.className=bottomStack.className='bu-professor-stack';topStack.dataset.stack='up';bottomStack.dataset.stack='down';
-    topStack.append(quickSettings,quickVolume,quickSpeed,quickMute,quickLawStart,quickLawResume,quickStart);
-    bottomStack.append(quickTeach,quickSimple,quickBack10,quickPlayback,quickForward10,quickPause,quickEnd,volumeBox);
+    topStack.append(quickSettings,quickVolume,quickMute,quickLawStart,quickLawResume);
+    bottomStack.append(quickTeach,quickSimple,quickPlayback,quickEnd,volumeBox);
+    // Retain internal state handlers without exposing these unused commands.
+    for(const control of [quickSpeed,quickBack10,quickForward10,quickPause,quickStart])control?.remove();
     quickMenu.append(topStack,bottomStack);document.body.append(quickMenu);for(const b of [quickMute,quickPause,quickSimple,quickPlayback,quickBack10,quickForward10,quickEnd])b.hidden=false;quickEnd.disabled=true;
     updateVolume(volume,false);updateSpeed(speed,false);restorePosition(button);state('idle');
     let drag=null;
