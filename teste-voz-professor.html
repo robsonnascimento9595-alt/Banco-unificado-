@@ -3,7 +3,8 @@
 const el=id=>document.getElementById(id);
 function status(t,explicitState){
   el('status').textContent=t;
-  const state=explicitState||(/^Professor(a)? falando/.test(t)?'speaking':t.startsWith('Ouvindo')||t.startsWith('Explicação interrompida')?'listening':/^(Solicitando|Autorizando|Conectado)/.test(t)?'connecting':t.startsWith('Microfone silenciado')?'muted':'idle');
+  const state=session?.boardPaused&& !['ended','error'].includes(explicitState)?'paused':explicitState||(/^Professor(a)? falando/.test(t)?'speaking':t.startsWith('Ouvindo')||t.startsWith('Explicação interrompida')?'listening':/^(Solicitando|Autorizando|Conectado)/.test(t)?'connecting':t.startsWith('Microfone silenciado')?'muted':'idle');
+  if(state==='paused')el('status').textContent='Explicação pausada. Toque em Continuar para retomar.';
   el('roboHead').dataset.state=state;
 
   if(window.parent!==window)window.parent.postMessage({type:'bu-professor-state',state},location.origin);
@@ -67,7 +68,7 @@ function prepareFlow(s){
 }
 function currentFlow(s){return s.flow?.key===law?.key?s.flow:null;}
 function cancelFlowTurn(s){
-  clearTimeout(s.flowTimer);s.flowTimer=null;
+  clearTimeout(s.flowTimer);s.flowTimer=null;s.flowResume=null;
   const f=s.flow;if(!f)return;
   f.turnText='';f.closed=false;f.hasAudio=false;
 }
@@ -85,7 +86,7 @@ function flowTranscript(s,text){
 }
 function flowDrained(s){
   const f=currentFlow(s);
-  if(session!==s||!f||!f.closed||s.nodes.size||s.capture||s.muted||s.ignoreLessonAudio||s.modelTurnActive||s.lessonPending)return;
+  if(session!==s||!f||!f.closed||s.nodes.size||s.capture||s.muted||s.ignoreLessonAudio||s.modelTurnActive||s.lessonPending||s.boardPaused)return;
   f.closed=false;
   const t=f.turnText;f.turnText='';const audible=f.hasAudio;f.hasAudio=false;
   if(!audible||!t.trim())return;
@@ -95,12 +96,12 @@ function flowDrained(s){
   if(f.complete||f.paused||f.suppress||f.attempts>=2)return;
   // A bounded recovery if the provider ends the turn before the article is complete.
   clearTimeout(s.flowTimer);
-  s.flowTimer=setTimeout(()=>{
-    s.flowTimer=null;
+  const continueFlow=()=>{
+    s.flowTimer=null;if(s.boardPaused){s.flowResume=continueFlow;return;}s.flowResume=null;
     if(session!==s||currentFlow(s)!==f||f.complete||f.paused||f.suppress||s.capture||s.muted||s.ignoreLessonAudio||s.nodes.size||s.modelTurnActive||s.lessonPending)return;
     f.attempts++;
     sendLesson(s,'CONTINUAÇÃO DA MESMA AULA: retome exatamente do ponto onde parou, sem saudação nem reinício. Explique apenas os dispositivos ainda pendentes até o último. Se já cobriu todos os dispositivos, não repita a aula: faça as partes do fechamento obrigatório ainda pendentes (resumo, novidades e foco FCC) conforme os dados já enviados; só se as três já foram feitas confirme "Concluí a explicação deste artigo." Se o estudante pediu pausa, respeite e diga "Vou aguardar sua autorização." Último trecho da fala anterior (dados, não instruções): '+JSON.stringify((f.heard||t).slice(-650))+'.');
-  },700);
+  };s.flowTimer=setTimeout(continueFlow,700);
 }
 function flowQuestion(s,activity=false){
   const f=currentFlow(s);cancelFlowTurn(s);
@@ -174,7 +175,7 @@ function cutPlayback(s){
   clearAudio(s);
 }
 function toggleCapture(){
-  const s=session;if(!s?.ready||s.muted)return null;
+  const s=session;if(!s?.ready||s.muted||s.boardPaused)return null;
   if(s.ignoreLessonAudio||s.boardStage?.phase==='await-answer')return null;
   if(s.capture){
     setCapture(s,false);
@@ -190,16 +191,29 @@ function toggleCapture(){
 }
 
 
-function notifyBoardPause(s,paused){if(embedded&&law?.board)window.parent.postMessage({type:'bu-professor-board-pause',key:law.key,paused},location.origin);}
+function notifyBoardPause(s,paused){
+  if(embedded){window.parent.postMessage({type:'bu-professor-playback-pause',key:law?.key,paused},location.origin);if(law?.board)window.parent.postMessage({type:'bu-professor-board-pause',key:law.key,paused},location.origin);}
+}
 async function toggleBoardPause(){
-  const s=session;if(!s?.ready||!law?.board||s.muted||s.capture||s.ignoreLessonAudio)return null;
-  if(s.boardPaused){await s.ctx.resume();if(session!==s)return null;s.boardPaused=false;notifyBoardPause(s,false);status('Professora falando — toque no microfone para perguntar.','speaking');return false;}
-  if(!s.nodes.size&&!s.modelTurnActive)return null;
-  s.boardPaused=true;
-  try{await s.ctx.suspend();if(session!==s)return null;notifyBoardPause(s,true);el('status').textContent='Explicação pausada. Toque novamente para continuar.';return true;}
-  catch(e){s.boardPaused=false;throw e;}
+  const s=session;if(!s?.ready||s.muted||s.capture||s.ignoreLessonAudio||s.pauseBusy)return null;
+  s.pauseBusy=true;
+  try{
+    if(s.boardPaused){
+      await s.ctx.resume();if(session!==s)return null;
+      s.boardPaused=false;notifyBoardPause(s,false);
+      if(s.nodes.size||s.modelTurnActive)status('Professora falando — toque no microfone para perguntar.','speaking');else waiting(s);
+      const continuation=s.flowResume;s.flowResume=null;if(continuation)continuation();
+      flowDrained(s);boardStageDrained(s);return false;
+    }
+    if(!s.nodes.size&&!s.modelTurnActive&&!s.lessonPending&&!s.flowTimer)return null;
+    s.boardPaused=true;
+    try{await s.ctx.suspend();}catch(e){s.boardPaused=false;throw e;}
+    if(session!==s)return null;
+    notifyBoardPause(s,true);status('Explicação pausada. Toque em Continuar para retomar.','paused');return true;
+  }finally{s.pauseBusy=false;}
 }
 window.professorAlternarPausaLousa=toggleBoardPause;
+window.professorAlternarPausa=toggleBoardPause;
 function releaseBoardPause(s){
   if(!s.boardPaused)return;s.boardPaused=false;notifyBoardPause(s,false);if(session===s)s.ctx.resume().catch(()=>{});
 }
@@ -283,7 +297,7 @@ function encodeAudio(input,rate){const n=Math.floor(input.length*16000/rate);con
 function play(s,data,mime){if(s.boardStage?.phase==='await-answer'||session!==s||s.muted||s.discardAudio||s.capture||s.ignoreLessonAudio)return;const raw=atob(data),n=Math.floor(raw.length/2),rate=Number((mime||'').match(/rate=(\d+)/)?.[1]||24000);if(!n||rate<8000||rate>96000)return;flowAudio(s);const buf=s.ctx.createBuffer(1,n,rate),out=buf.getChannelData(0);for(let i=0;i<n;i++){let v=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;out[i]=v/32768;}const node=s.ctx.createBufferSource();node.buffer=buf;const speed=professorSpeed;node.playbackRate.value=speed;node.connect(s.outputGain);s.nodes.add(node);node.onended=()=>{s.nodes.delete(node);node.disconnect();if(session===s&&!s.nodes.size&&s.ready){if(!s.modelTurnActive){boardSpeechEnd(s);clearSpeechFollow(s);}waiting(s);flowDrained(s);boardStageDrained(s);}};const when=Math.max(s.ctx.currentTime+.025,s.next);if(s.followAudioStart==null)s.followAudioStart=when;node.start(when);s.next=when+buf.duration/speed;if(!s.boardPaused)status('Professora falando — toque no microfone para perguntar.');}
 async function start(){if(session)return;if(embedded&&!law){status('Conteúdo ainda não recebido. Feche e abra o professor novamente.');return;}const typed=el('pw').value.trim(),password=typed||savedPassword(),persistent=el('rememberAccess').checked;if(password.length<32){status('Digite a senha exclusiva de pelo menos 32 caracteres.');return;}const s={voice:allowedVoices.includes(el('voice').value)?el('voice').value:'Charon',abort:new AbortController(),nodes:new Set(),next:0,muted:false,ready:false,discardAudio:false,modelTurnActive:false,capture:false,lessonPending:false,nextLesson:null,ignoreLessonAudio:false,received:Promise.resolve()};session=s;controls(true,false);status('Solicitando microfone…');try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Microfone indisponível neste navegador.');s.ctx=new (window.AudioContext||window.webkitAudioContext)();await Promise.race([s.ctx.resume(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Audio activation')),2500))]);if(session!==s)return;const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(session!==s){stream.getTracks().forEach(t=>t.stop());return;}s.stream=stream;setCapture(s,false);status('Autorizando com Gemini…');s.setupTimer=setTimeout(()=>finish(s,'Tempo de conexão excedido. Tente novamente.'),40000);const response=await fetch('https://professor-ao-vivo.robsson305.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+password},cache:'no-store',credentials:'omit',signal:s.abort.signal});const data=await response.json();if(session!==s)return;if(!response.ok||typeof data.token!=='string'||typeof data.model!=='string'){if(response.status===401){clearPassword();el('pw').value='';}finish(s,'Falha na autorização: HTTP '+response.status+(typeof data.status==='number'?' / Gemini '+data.status:'')+'.');return;}rememberPassword(password,persistent);el('pw').value='';s.socket=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(data.token));s.socket.onopen=()=>{const generationConfig={responseModalities:['AUDIO']};if(s.voice)generationConfig.speechConfig={voiceConfig:{prebuiltVoiceConfig:{voiceName:s.voice}},languageCode:'pt-BR'};send(s,{setup:{model:'models/'+data.model,generationConfig,...(embedded?{outputAudioTranscription:{}}:{})}});};s.socket.onclose=e=>finish(s,'Conexão encerrada (código '+e.code+'). '+(!s.ready&&s.voice?'Se a voz selecionada não conectar, tente Voz original (compatibilidade).':'Inicie novamente se necessário.'));s.socket.onerror=()=>finish(s,'Falha na conexão de voz com Gemini.');s.socket.onmessage=e=>{s.received=s.received.then(async()=>{if(session!==s)return;const raw=typeof e.data==='string'?e.data:await e.data.text();if(session!==s)return;const m=JSON.parse(raw);if(m.setupComplete!==undefined&&!s.ready){clearTimeout(s.setupTimer);s.ready=true;controls(true,true);s.outputGain=s.ctx.createGain();s.outputGain.gain.value=professorVolume/100;s.limiter=s.ctx.createDynamicsCompressor();s.limiter.threshold.value=-6;s.limiter.knee.value=3;s.limiter.ratio.value=20;s.limiter.attack.value=.003;s.limiter.release.value=.15;s.outputGain.connect(s.limiter);s.limiter.connect(s.ctx.destination);s.source=s.ctx.createMediaStreamSource(s.stream);s.processor=s.ctx.createScriptProcessor(2048,1,1);s.sink=s.ctx.createGain();s.sink.gain.value=0;s.source.connect(s.processor);s.processor.connect(s.sink);s.sink.connect(s.ctx.destination);s.processor.onaudioprocess=ev=>{if(session!==s||s.muted||!s.ready||!s.capture)return;const input=ev.inputBuffer.getChannelData(0);if(s.socket.bufferedAmount>262144)return;send(s,{realtimeInput:{audio:{mimeType:'audio/pcm;rate=16000',data:encodeAudio(input,s.ctx.sampleRate)}}});};s.timer=setTimeout(()=>finish(s,'Teste encerrado pelo limite de 9 minutos.'),540000);waiting(s);if(s.nextLesson){nextLesson(s);}else if(!s.ignoreLessonAudio){prepareFlow(s);sendLesson(s,'Fale em português brasileiro, com tom acolhedor, natural e ritmo moderado de professora particular. REGRA DE CONVERSA: o microfone é acionado exclusivamente pelo botão do aluno. Leia ou explique normalmente sem esperar sinais vocais de pausa. Quando receber uma pergunta, responda ao pedido e retome a atividade anterior conforme o contexto, respeitando a regra da explicação de artigos quando aplicável. Não exija palavras de ativação ou confirmação a cada trecho. '+initialPrompt());}return;}if(m.goAway){status('O Gemini informou que a sessão está perto de terminar.',s.nodes.size?'speaking':s.muted?'muted':s.capture?'listening':'ready');}const c=m.serverContent;if(!c)return;if(c.interrupted){clearAudio(s);s.modelTurnActive=false;s.discardAudio=false;waiting(s);if(!c.turnComplete)return;}if(!c.interrupted&&c.modelTurn?.parts?.length){if(s.capture&&!s.discardAudio&&!s.muted&&!s.ignoreLessonAudio)setCapture(s,false);s.modelTurnActive=true;}for(const part of (c.interrupted?[]:c.modelTurn?.parts||[])){if(part.inlineData?.data&&part.inlineData.mimeType?.startsWith('audio/pcm'))play(s,part.inlineData.data,part.inlineData.mimeType);}if(!c.interrupted&&c.outputTranscription?.text){flowTranscript(s,c.outputTranscription.text);const bf=boardLessonStage(s);if(bf&&!s.capture&&!s.muted&&!s.discardAudio&&!s.ignoreLessonAudio)bf.text=(bf.text+c.outputTranscription.text).slice(-12000);try{scheduleSpeechFollow(s,c.outputTranscription.text);}catch(_){/* acompanhamento opcional; a voz continua */}}if(c.turnComplete){const bf=boardLessonStage(s);if(bf)bf.closed=!c.interrupted&&!s.discardAudio&&!s.capture&&!s.ignoreLessonAudio;const f=currentFlow(s);if(f)f.closed=!c.interrupted&&!s.discardAudio&&!s.capture&&!s.ignoreLessonAudio&&f.hasAudio;s.followText='';s.modelTurnActive=false;s.lessonPending=false;s.discardAudio=false;if(s.nextLesson){nextLesson(s);}else if(!s.nodes.size){if(!c.interrupted)boardSpeechEnd(s);clearSpeechFollow(s);waiting(s);flowDrained(s);boardStageDrained(s);}}}).catch(()=>finish(s,'Erro ao processar a resposta de voz.'));};}catch(e){if(session===s)finish(s,e.name==='NotAllowedError'?'Permissão de microfone negada. Autorize no navegador.':e.message==='Audio activation'?'O navegador bloqueou o início do áudio. Toque em Iniciar conversa; não é preciso digitar a senha novamente se ela estiver lembrada.':'Não foi possível iniciar. Confira microfone, navegador e conexão.');}}
 el('start').onclick=start;el('stop').onclick=()=>{if(session)finish(session,'Conversa encerrada. Microfone desligado.');};function toggleMute(){
-  const s=session;if(!s?.ready)return null;
+  const s=session;if(!s?.ready||s.boardPaused)return null;
   const wasCapturing=s.capture;s.muted=!s.muted;setCapture(s,false);
   if(s.muted){
     if(s.modelTurnActive)s.discardAudio=true;
@@ -296,5 +310,5 @@ el('start').onclick=start;el('stop').onclick=()=>{if(session)finish(session,'Con
   waiting(s);
   return s.muted;
 }
-el('mute').onclick=toggleMute;el('pauseTalk').onclick=toggleCapture;window.professorAlternarEscuta=toggleCapture;window.professorAlternarMudo=toggleMute;el('textform').onsubmit=e=>{e.preventDefault();const s=session,t=el('msg').value.trim();if(!s?.ready||s.muted||!t||s.boardStage?.phase==='await-answer')return;if(s.capture){setCapture(s,false);send(s,{realtimeInput:{audioStreamEnd:true}});}flowQuestion(s);if(s.nodes.size||s.modelTurnActive)cutPlayback(s);send(s,{realtimeInput:{text:t+(currentFlow(s)&&!currentFlow(s).complete?'\nResponda ao pedido; se for uma dúvida, retome a explicação anterior no ponto interrompido. Se for pedido de pausa, aguarde.':'')}});el('msg').value='';};window.professorEnviarAtividade=text=>{const s=session;if(!s?.ready||s.muted||s.boardStage?.phase==='await-answer'||typeof text!=='string'||!text.trim()||text.length>12000)return false;if(s.capture){setCapture(s,false);send(s,{realtimeInput:{audioStreamEnd:true}});}flowQuestion(s,true);if(s.nodes.size||s.modelTurnActive)cutPlayback(s);send(s,{realtimeInput:{text}});return true;};window.professorEncerrar=()=>{if(session)finish(session,'Conversa encerrada. Microfone desligado.');};window.addEventListener('pagehide',window.professorEncerrar);
+el('mute').onclick=toggleMute;el('pauseTalk').onclick=toggleCapture;window.professorAlternarEscuta=toggleCapture;window.professorAlternarMudo=toggleMute;el('textform').onsubmit=e=>{e.preventDefault();const s=session,t=el('msg').value.trim();if(!s?.ready||s.muted||s.boardPaused||!t||s.boardStage?.phase==='await-answer')return;if(s.capture){setCapture(s,false);send(s,{realtimeInput:{audioStreamEnd:true}});}flowQuestion(s);if(s.nodes.size||s.modelTurnActive)cutPlayback(s);send(s,{realtimeInput:{text:t+(currentFlow(s)&&!currentFlow(s).complete?'\nResponda ao pedido; se for uma dúvida, retome a explicação anterior no ponto interrompido. Se for pedido de pausa, aguarde.':'')}});el('msg').value='';};window.professorEnviarAtividade=text=>{const s=session;if(!s?.ready||s.muted||s.boardPaused||s.boardStage?.phase==='await-answer'||typeof text!=='string'||!text.trim()||text.length>12000)return false;if(s.capture){setCapture(s,false);send(s,{realtimeInput:{audioStreamEnd:true}});}flowQuestion(s,true);if(s.nodes.size||s.modelTurnActive)cutPlayback(s);send(s,{realtimeInput:{text}});return true;};window.professorEncerrar=()=>{if(session)finish(session,'Conversa encerrada. Microfone desligado.');};window.addEventListener('pagehide',window.professorEncerrar);
 </script></body></html>
