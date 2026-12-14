@@ -4296,6 +4296,7 @@ function leiDiagMetodo(){
 let buFocoAbort=null;
 
 function leiFocoRegistro(e,n,a){return leiPref(e,'foco-estudo:'+n+'/'+a,{});}
+function leiFocoConcluido(e,n,a){const d=leiFocoRegistro(e,n,a);return d.manual===true||d.voz==='concluido';}
 function leiFocoStatus(e,n,a){const d=leiFocoRegistro(e,n,a);return d.manual?'Estudado (manual)':d.voz==='concluido'?'Explicação concluída':d.voz==='iniciado'||d.parei?'Em andamento':'Não registrado';}
 function leiFocoSalvar(n,a,acao,modo='foco'){
   const norma=leiAcervo?.normas.find(x=>x.id===n);
@@ -4353,6 +4354,9 @@ function leiDiagFoco(n,retomar=''){
   const fila=linha=>leiDiagFila(v,reg,s,{artigo:linha.a.id});
   const focoFoldKey='bu3-lei-foco-recolhidos-v1:'+n.id;
   const focoRecolhidos=new Set(LS.get(focoFoldKey,[]) instanceof Array?LS.get(focoFoldKey,[]):[]);
+  // Recover already completed articles from older versions, regardless of the fold flag.
+  const focoEstadoInicial=leiEstado();for(const x of fracos)if(leiFocoConcluido(focoEstadoInicial,n.id,x.a.id))focoRecolhidos.add(String(x.a.id));
+  LS.set(focoFoldKey,[...focoRecolhidos]);
   pageWrap('home','Lei Seca · Leitura direcionada',leiNav()+`<button class="sm" data-go="lei-seca">‹ Lei Seca</button>
     <section class="card"><h3>${esc(n.nome)}</h3>${roteiro.atual.nota!==null?leiDiagIndicadores(roteiro.atual):'<p>Nota atual indisponível durante revisão legislativa.</p>'}${roteiro.recuperadas?`<p><b>Roteiro histórico recuperado: ${roteiro.recuperadas} respostas.</b> Pontos a fortalecer baseados em respostas anteriores à revisão. Questões em revisão continuam bloqueadas; consulte a versão de prova e a fonte oficial.</p>`:''}
     <p class="mut">${consol} artigo(s) com evidência de consolidação. ${s.avaliados.length-consol} resultado(s) provisório(s).</p>
@@ -4394,13 +4398,17 @@ function leiDiagFoco(n,retomar=''){
     const controller=new AbortController();buFocoAbort=controller;let pending=false;
     const focusRoute=location.hash;
     const isExpanded=card=>!!card&&!card.querySelector('[data-bu-directed-body]')?.hidden;
-    function nextExpandedIndex(closed,index){for(let j=index+1;j<closed.length;j++)if(!closed[j])return j;return -1;}
-    const nextExpanded=card=>focoCards[nextExpandedIndex(focoCards.map(c=>!isExpanded(c)),focoCards.indexOf(card))]||null;
-    const focusCard=card=>{
+    const isPending=card=>isExpanded(card)&&!leiFocoConcluido(leiEstado(),n.id,card.dataset.buDirected);
+    function nextPendingIndex(blocked,index){for(let j=index+1;j<blocked.length;j++)if(!blocked[j])return j;return -1;}
+    const nextExpanded=card=>focoCards[nextPendingIndex(focoCards.map(c=>!isPending(c)),focoCards.indexOf(card))]||null;
+    let focusedCard=null;
+    const focusCard=(card,remember=false)=>{
       if(!isExpanded(card))return;
+      focusedCard=card;
       const a=artigosFoco.get(card.dataset.buDirected);
+      if(remember&&isPending(card))leiFocoSalvar(n.id,card.dataset.buDirected,'parei');
       requestAnimationFrame(()=>{
-        if(controller.signal.aborted||location.hash!==focusRoute||!isExpanded(card))return;
+        if(controller.signal.aborted||location.hash!==focusRoute||focusedCard!==card||!isExpanded(card))return;
         card.scrollIntoView({block:'start',behavior:'auto'});
         if(a)window.BUProfessor?.directed(n,a,{leitura:focoTexto(card)});
       });
@@ -4409,8 +4417,11 @@ function leiDiagFoco(n,retomar=''){
       if(controller.signal.aborted||location.hash!==focusRoute)return;
       const anchor=Math.min(innerHeight*.35,260);
       let best=null,dist=Infinity;
-      const candidates=focoCards.filter(isExpanded);
+      const candidates=focoCards.filter(c=>isPending(c)||(c===focusedCard&&isExpanded(c)));
       if(!candidates.length)return;
+      if(focusedCard&&isExpanded(focusedCard)){
+        const r=focusedCard.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const a=artigosFoco.get(focusedCard.dataset.buDirected);if(a)window.BUProfessor?.directed(n,a,{leitura:focoTexto(focusedCard)});return;}
+      }
       for(const card of candidates){const r=card.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)continue;const d=anchor<r.top?r.top-anchor:anchor>r.bottom?anchor-r.bottom:0;if(d<dist){best=card;dist=d;}}
       const card=best||candidates[0],artigo=artigosFoco.get(card.dataset.buDirected);
       if(artigo)window.BUProfessor?.directed(n,artigo,{leitura:focoTexto(card)});
@@ -4421,31 +4432,38 @@ function leiDiagFoco(n,retomar=''){
     window.addEventListener('resize',schedule,{passive:true,signal:controller.signal});
     window.addEventListener('hashchange',()=>controller.abort(),{once:true,signal:controller.signal});
     document.querySelectorAll('[data-bu-directed-talk]').forEach(b=>b.onclick=()=>{const card=b.closest('[data-bu-directed]'),a=artigosFoco.get(b.dataset.buDirectedTalk);if(a&&isExpanded(card))window.BUProfessor?.directed(n,a,{explicit:true,leitura:focoTexto(card)});});
-    document.querySelectorAll('[data-bu-directed-toggle]').forEach(b=>b.onclick=()=>{
-      const card=b.closest('[data-bu-directed]'),body=card?.querySelector('[data-bu-directed-body]');if(!body)return;
-      const closed=!body.hidden;body.hidden=closed;body.style.display=closed?'none':'';
-      const id=String(b.dataset.buDirectedToggle);if(closed)focoRecolhidos.add(id);else focoRecolhidos.delete(id);
+    function setFold(card,closed,advance=true){
+      const body=card?.querySelector('[data-bu-directed-body]'),b=card?.querySelector('[data-bu-directed-toggle]');if(!body||!b)return;
+      body.hidden=closed;body.style.display=closed?'none':'';
+      const id=String(card.dataset.buDirected);if(closed)focoRecolhidos.add(id);else focoRecolhidos.delete(id);
       b.setAttribute('aria-expanded',String(!closed));b.textContent=closed?'＋ Expandir':'− Minimizar';
       const talk=card.querySelector('[data-bu-directed-talk]');if(talk)talk.disabled=closed;
       LS.set(focoFoldKey,[...focoRecolhidos]);
       if(closed){
+        if(focusedCard===card)focusedCard=null;
         window.BUProfessor?.collapseDirected?.(n.id,id);
-        const next=nextExpanded(card);
-        if(next){focusCard(next);}
-        else{if(!focoCards.some(isExpanded))window.BUProfessor?.close();schedule();}
-      }else focusCard(card);
+        if(advance){const next=nextExpanded(card)||focoCards.find(isPending);
+          if(next)focusCard(next,true);else{window.BUProfessor?.close();}}
+      }else focusCard(card,isPending(card));
+    }
+    document.querySelectorAll('[data-bu-directed-toggle]').forEach(b=>b.onclick=()=>{
+      const card=b.closest('[data-bu-directed]');if(card)setFold(card,isExpanded(card));
     });
+    // The global completion listener saves the real voice result before this listener.
+    window.addEventListener('bu-lei-estudo-professora',ev=>{
+      const d=ev.detail||{};if(d.status!=='concluido'||!String(d.key).startsWith('foco:'+n.id+'/'))return;
+      const id=String(d.key).split('/').pop(),card=focoCards.find(c=>c.dataset.buDirected===id);
+      if(card&&isExpanded(card)&&leiFocoConcluido(leiEstado(),n.id,id))setFold(card,true);
+    },{signal:controller.signal});
     for(const card of focoCards){
       const id=card.dataset.buDirected;
       card.querySelector('[data-bu-study-parei]').onclick=()=>{if(leiFocoSalvar(n.id,id,'parei'))toast('Ponto de estudo salvo.');};
-      card.querySelector('[data-bu-study-manual]').onclick=()=>{if(leiFocoSalvar(n.id,id,'manual'))toast('Registro de estudo atualizado.');};
+      card.querySelector('[data-bu-study-manual]').onclick=()=>{if(leiFocoSalvar(n.id,id,'manual')){if(leiFocoConcluido(leiEstado(),n.id,id)&&isExpanded(card))setFold(card,true);toast('Registro de estudo atualizado.');}};
     }
-    if(retomar){
-      const card=focoCards.find(x=>x.dataset.buDirected===retomar);
-      // Restoring a saved position must never expand a manually minimized article.
-      if(card){const target=isExpanded(card)?card:nextExpanded(card);if(target)focusCard(target);}
-    }
-    selectVisible();
+    const savedCard=retomar?focoCards.find(x=>x.dataset.buDirected===retomar):null;
+    // Resume only an unfinished, expanded article. Never reopen a completed one.
+    const resumeCard=isPending(savedCard)?savedCard:(savedCard?nextExpanded(savedCard):null)||focoCards.find(isPending);
+    if(resumeCard)focusCard(resumeCard,true);else window.BUProfessor?.close();
   }
   document.querySelectorAll('[data-ld-art]').forEach(b=>b.onclick=()=>leiDiagInicio(n,{artigo:b.dataset.ldArt}));
   document.querySelectorAll('[data-ld-treino]').forEach(b=>b.onclick=()=>leiDiagInicio(n,{motivo:b.dataset.ldTreino}));
