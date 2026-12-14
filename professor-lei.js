@@ -605,6 +605,14 @@
       if(e.seen.has(k)||!(t.includes(k)||(words.length>=2&&words.slice(0,3).every(w=>t.includes(w)))))continue;
       e.seen.add(k);e.pulse=380;changed=true;e.elapsed=Math.max(e.elapsed,e.delay+230);
     }
+    // Static symbols replace movement when a requirement is mentioned.
+    let ruleHit=null;
+    for(const rule of d.terms.filter(x=>['time','vote','warn'].includes(x.type))){
+      const k=storyRole(rule.s),at=t.lastIndexOf(k);
+      if(at<0||at+k.length<t.length-105||prev.lastIndexOf(k)===at&&t.startsWith(prev))continue;
+      if(!ruleHit||at>ruleHit.at)ruleHit={rule,at};
+    }
+    if(ruleHit&&!chosen){const label=newest?.label||d.castEntries?.find(x=>storyRole(x.actor)===d.focusKey)?.actor||'';storyIllustration(d,label,null,ruleHit.rule);changed=true;}
     if(changed)storyRun(d);
   }
 
