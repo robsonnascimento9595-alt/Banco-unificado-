@@ -163,8 +163,9 @@ body.lei-full .lei-leitor .bu-professor-btn{font-size:13px;color:var(--ink)}
 #bu-professor-panel small{display:block;margin:5px 0;font-size:12px;color:var(--mut)}
 #bu-professor-panel iframe{display:block;width:100%;height:min(510px,calc(100dvh - 190px));border:0;border-radius:8px;background:#fffdf8}
 #bu-professor-panel iframe[hidden]{display:none!important}
+#bu-professor-panel.bu-professor-hidden{visibility:hidden!important;pointer-events:none!important;opacity:0}
 #bu-professor-float{position:fixed;z-index:850;width:60px;height:60px;padding:0;border:2px solid #e8935c;border-radius:50%;background:var(--card);box-shadow:0 3px 12px #0003;touch-action:none;user-select:none;cursor:grab;display:grid;place-items:center}
-#bu-professor-float[data-state=speaking] img{animation:bu-robo-talk .65s ease-in-out infinite alternate}#bu-professor-float[data-state=listening]{box-shadow:0 0 0 4px #81ad9c66,0 3px 12px #0003}#bu-professor-float[data-state=connecting] img{animation:bu-robo-talk 1.2s ease-in-out infinite alternate}@keyframes bu-robo-talk{to{transform:translateY(-2px) scale(.94)}}@media(prefers-reduced-motion:reduce){#bu-professor-float img{animation:none!important}}#bu-professor-float:active{cursor:grabbing}#bu-professor-float img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}#bu-professor-float span{position:absolute;right:-2px;bottom:-2px;font:12px/1.3 system-ui;background:var(--card);border:1px solid var(--line);border-radius:50%;padding:3px;pointer-events:none}
+#bu-professor-float[data-state=speaking] img{animation:bu-robo-talk .65s ease-in-out infinite alternate}#bu-professor-float[data-state=listening]{box-shadow:0 0 0 4px #81ad9c66,0 3px 12px #0003}#bu-professor-float[data-state=connecting] img{animation:bu-robo-talk 1.2s ease-in-out infinite alternate}@keyframes bu-robo-talk{to{transform:translateY(-2px) scale(.94)}}@media(prefers-reduced-motion:reduce){#bu-professor-float img{animation:none!important}}#bu-professor-float:active{cursor:grabbing}#bu-professor-float img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}#bu-professor-float .bu-professor-mic{position:absolute;right:-2px;bottom:-2px;font:12px/1.3 system-ui;background:var(--card);border:1px solid var(--line);border-radius:50%;padding:3px;pointer-events:none}#bu-professor-float .bu-professor-status{position:absolute;left:50%;top:-27px;transform:translateX(-50%);font:700 11px/1.3 system-ui;white-space:nowrap;padding:4px 8px;border-radius:10px;background:#f9edda;color:#69452c;border:1px solid #e2bb91;pointer-events:none}#bu-professor-float .bu-professor-status:empty{display:none}#bu-professor-float[data-state=listening] .bu-professor-status{background:#e2f0e7;color:#28513d;border-color:#91bba3}#bu-professor-float[data-state=speaking] .bu-professor-status{background:#ffe0bd;color:#77401a}#bu-professor-float[data-state=muted] .bu-professor-status,#bu-professor-float[data-state=error] .bu-professor-status{background:#eee;color:#444;border-color:#bbb}
 </style>
 </head>
 <body>
@@ -637,7 +638,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=5"></script>
+<script src="professor-lei.js?v=6"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
