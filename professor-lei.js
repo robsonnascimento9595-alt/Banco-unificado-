@@ -216,7 +216,7 @@
     ,'#bu-board .bu-board-chalk-hand{filter:drop-shadow(2px 3px 2px #0005)}#bu-board .bu-board-visual svg{overflow:visible}#bu-board .bu-board-visual{position:relative}#bu-board .bu-board-visual figcaption{font-size:.75em}#bu-board .bu-board-visual svg text{font-family:system-ui,sans-serif}'
 
     ,'#bu-board .bu-board-line[data-semantic="green"]{color:#b8efc6}#bu-board .bu-board-line[data-semantic="red"]{color:#ffb6b6;border-color:#f48b94}#bu-board .bu-board-line[data-semantic="orange"]{color:#ffd1a2;border:1.5px solid #f5a75e;border-radius:14px;padding:10px 14px}#bu-board .bu-board-line[data-semantic="blue"]{color:#b5e4ff}#bu-board .bu-board-line[data-semantic="purple"]{color:#e6c4ff;border-color:#bd9cf4}#bu-board .bu-board-line[data-semantic="yellow"],#bu-board .bu-board-number{color:#ffe499}#bu-board .bu-board-line[data-semantic] small{color:inherit}#bu-board .bu-board-word.bu-board-focus{color:#8edbff!important}'
-    ,'#bu-board .bu-board-writing-hand{position:absolute;width:47px;height:55px;z-index:7;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px #0006)}#bu-board .bu-board-practice-option{display:block;width:100%;text-align:left;font:inherit;font-weight:500;color:#f8f2df;background:#1d4539;white-space:normal}#bu-board .bu-board-practice-option:disabled{opacity:1;cursor:default}#bu-board .bu-board-practice-option.is-selected{border:2px solid #a5dfff;box-shadow:0 0 0 1px #a5dfff}#bu-board .bu-board-practice-option.is-wrong{background:#793c44;color:#ffe1de;border-color:#ffb6b6}#bu-board .bu-board-practice-option.is-answer{background:#a4e6b8;color:#123c28;border-color:#a4e6b8}#bu-board button.bu-board-confirm{background:#e7c46f;color:#21332a;font-weight:800}#bu-board button.bu-board-confirm:disabled{opacity:.45}#bu-board .bu-board-color-key{display:flex;gap:5px 10px;flex-wrap:wrap;justify-content:center;font:10px/1.3 system-ui;padding:5px;color:#c9dfcf;border-bottom:1px solid #6a918355}#bu-board .bu-board-color-key span{white-space:nowrap}'
+    ,'#bu-board .bu-board-word{display:inline-block;max-width:100%;overflow-wrap:anywhere}#bu-board .bu-board-writing-hand{position:absolute;width:47px;height:55px;z-index:7;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px #0006)}#bu-board .bu-board-practice-option{display:block;width:100%;text-align:left;font:inherit;font-weight:500;color:#f8f2df;background:#1d4539;white-space:normal}#bu-board .bu-board-practice-option:disabled{opacity:1;cursor:default}#bu-board .bu-board-practice-option.is-selected{border:2px solid #a5dfff;box-shadow:0 0 0 1px #a5dfff}#bu-board .bu-board-practice-option.is-wrong{background:#793c44;color:#ffe1de;border-color:#ffb6b6}#bu-board .bu-board-practice-option.is-answer{background:#a4e6b8;color:#123c28;border-color:#a4e6b8}#bu-board button.bu-board-confirm{background:#e7c46f;color:#21332a;font-weight:800}#bu-board button.bu-board-confirm:disabled{opacity:.45}#bu-board .bu-board-color-key{display:flex;gap:5px 10px;flex-wrap:wrap;justify-content:center;font:10px/1.3 system-ui;padding:5px;color:#c9dfcf;border-bottom:1px solid #6a918355}#bu-board .bu-board-color-key span{white-space:nowrap}'
     ,'@media(max-width:680px){#bu-board .bu-board-head{flex-wrap:wrap}#bu-board .bu-board-actions{gap:4px;padding:5px}#bu-board .bu-board-actions button{font-size:11px;padding:4px 8px;min-height:30px}#bu-board .bu-board-color-key{font-size:9px}}@media(max-height:520px) and (orientation:landscape){#bu-board .bu-board-lines{padding-top:6px;padding-bottom:6px}#bu-board .bu-board-head{padding:4px 7px}#bu-board .bu-board-foot{padding:3px 6px}#bu-board .bu-board-color-key{display:none}}'
   ].join('');
   (document.head||document.documentElement).append(boardStyle);
@@ -461,7 +461,69 @@
       add('circle',{cx:180,cy:100,r:70,fill,stroke,'stroke-width':perimeter?5:3});add('path',{d:'M 180 100 H 250',stroke:chalk,'stroke-width':3});add('circle',{cx:180,cy:100,r:3,fill:chalk});label(215,91,'r',chalk);if(area)label(180,205,'A = πr²',chalk);if(perimeter)label(180,205,'C = 2πr',chalk);
     }else{add('path',{d:'M 95 70 H 220 V 173 H 95 Z M 95 70 L 145 30 H 270 V 132 L 220 173 M 220 70 L 270 30',fill:'none',stroke:blue,'stroke-width':3});label(180,205,'V = comprimento × largura × altura',chalk);}
   }
+
+  // Small didactic SVGs derived from the stated concept, never from invented exam data.
+  function boardVisualKind(text,ctx){
+    const n=boardNorm(text),topic=boardNorm(ctx?.topic);
+    if(ctx?.board==='RLM'){
+      const f=n.match(/(?:^|[^\d])(\d{1,2})\s*(?:\/|sobre)\s*(\d{1,2})(?!\d)/);
+      if(/frac|operacoes|numeros/.test(topic)&&f&&+f[2]>0&&+f[2]<=12&&+f[1]<=+f[2])return {kind:'fraction',a:+f[1],b:+f[2]};
+      if(/logica|proposic|tabelas|equivalen/.test(topic)){
+        if(/\bconjuncao\b/.test(n))return {kind:'truth',op:'and'};
+        if(/\bdisjuncao\b/.test(n)&&!/\bexclusiv/.test(n))return {kind:'truth',op:'or'};
+        if(/\bcondicional\b/.test(n)&&!/\bbicondicional\b/.test(n))return {kind:'truth',op:'if'};
+        if(/\bbicondicional\b/.test(n))return {kind:'truth',op:'iff'};
+      }
+      if(/probabilidade/.test(topic)&&/\bdado\b/.test(n)&&/\b(?:seis faces|seis resultados|6 faces|6 resultados|dado comum|dado honesto)\b/.test(n))return {kind:'dice'};
+    }
+    if(ctx?.board==='Informática'){
+      if(/\bentrada\b/.test(n)&&/\bprocessamento\b/.test(n)&&/\bsaida\b/.test(n))return {kind:'flow'};
+      if(/seguranca/.test(topic)&&/\bphishing\b/.test(n)&&/\b(?:mensagem|email|link|fraude)\b/.test(n))return {kind:'phishing'};
+      if(/arquivo|windows/.test(topic)&&/\bpasta\b/.test(n)&&/\barquivo\b/.test(n))return {kind:'folder'};
+    }
+    return null;
+  }
+  function boardConceptFigure(data){
+    const ink='#e9f4e4',blue='#9bdfff',yellow='#f3d985',green='#b8efc6',red='#ffb6b6';
+    const line=(add,x1,y1,x2,y2,color=yellow)=>add('line',{x1,y1,x2,y2,stroke:color,'stroke-width':2.5,'stroke-linecap':'round'});
+    const text=(add,x,y,t,color=ink,size=16)=>add('text',{x,y,fill:color,'text-anchor':'middle','font-size':size,'font-weight':650},t);
+    const rect=(add,x,y,w,h,fill='#ffffff08',stroke=blue)=>add('rect',{x,y,width:w,height:h,rx:7,fill,stroke,'stroke-width':2});
+    const arrow=(add,x1,y,x2)=>{line(add,x1,y,x2,y);add('path',{d:'M '+(x2-7)+' '+(y-5)+' L '+x2+' '+y+' L '+(x2-7)+' '+(y+5),fill:'none',stroke:yellow,'stroke-width':2});};
+    if(data.kind==='fraction'){
+      const {a,b}=data,{add}=boardSvgFigure(a+'/'+b+' do todo','Frações: '+b+' partes iguais; '+a+' partes selecionadas.');
+      const w=300/b;for(let j=0;j<b;j++)rect(add,30+j*w,73,w,61,j<a?'#75c9ed':'#ffffff08',yellow);
+      text(add,180,53,a+' partes selecionadas',blue);text(add,180,170,b+' partes iguais',yellow);return;
+    }
+    if(data.kind==='truth'){
+      const name={and:'Conjunção · E',or:'Disjunção inclusiva · OU',if:'Condicional · SE… ENTÃO',iff:'Bicondicional · SE E SOMENTE SE'}[data.op],symbol={and:'P ∧ Q',or:'P ∨ Q',if:'P → Q',iff:'P ↔ Q'}[data.op];
+      const {add}=boardSvgFigure(name,'Tabela-verdade · V = verdadeiro, F = falso.');
+      for(const [i,label] of ['P','Q',symbol].entries()){rect(add,40+i*92,10,92,37,'#396453');text(add,86+i*92,34,label,yellow,15);}
+      [[true,true],[true,false],[false,true],[false,false]].forEach(([a,b],r)=>{const z=data.op==='and'?a&&b:data.op==='or'?a||b:data.op==='if'?!a||b:a===b;[a,b,z].forEach((val,c)=>{rect(add,40+c*92,47+r*39,92,39,c===2?(val?'#345f43':'#713e47'):'#ffffff08');text(add,86+c*92,72+r*39,val?'V':'F',c===2?(val?green:red):ink);});});return;
+    }
+    if(data.kind==='dice'){
+      const {add}=boardSvgFigure('Dado comum · espaço amostral','Seis resultados possíveis. Em um dado honesto, são equiprováveis.');
+      const dots={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+      for(let k=1;k<=6;k++){const x=48+(k-1)%3*105,y=14+Math.floor((k-1)/3)*100;rect(add,x,y,54,54,'#e8f1e6',yellow);for(const [dx,dy] of dots[k])add('circle',{cx:x+27+dx*14,cy:y+27+dy*14,r:4,fill:'#173b30'});text(add,x+27,y+75,String(k),yellow);}return;
+    }
+    if(data.kind==='flow'){
+      const {add}=boardSvgFigure('Fluxo do computador','Esquema conceitual: entrada → processamento → saída.');
+      for(const [i,t] of ['Entrada','Processar','Saída'].entries()){rect(add,12+i*120,69,94,70,i===1?'#355a44':'#ffffff08');text(add,59+i*120,109,t,i===1?green:blue,13);if(i<2)arrow(add,108+i*120,104,130+i*120);}
+      return;
+    }
+    if(data.kind==='phishing'){
+      const {add}=boardSvgFigure('Phishing · atenção ao link','Esquema de prevenção: mensagem suspeita → verificar origem antes de clicar.');
+      rect(add,23,61,103,68);add('path',{d:'M 25 64 L 74 100 L 124 64',stroke:blue,'stroke-width':2,fill:'none'});text(add,74,153,'Mensagem',blue,14);arrow(add,132,95,180);
+      add('path',{d:'M 228 39 L 300 65 L 291 132 Q 270 164 228 183 Q 186 164 165 132 L 156 65 Z',fill:'#345f43',stroke:green,'stroke-width':3});text(add,228,100,'Verificar',green);text(add,228,123,'origem',green);return;
+    }
+    if(data.kind==='folder'){
+      const {add}=boardSvgFigure('Pasta e arquivos','Uma pasta organiza arquivos e pode conter outras pastas.');
+      add('path',{d:'M 34 65 H 92 L 109 82 H 158 V 153 H 34 Z',fill:'#ac8e4f',stroke:yellow,'stroke-width':3});text(add,96,122,'Pasta',ink);arrow(add,164,109,202);
+      for(let i=0;i<2;i++){const x=215+i*60;add('path',{d:'M '+x+' 62 h 31 l 11 11 v 63 h -42 Z',fill:'#e3f2e8',stroke:blue,'stroke-width':2});line(add,x+8,88,x+34,88,'#2a6b59');line(add,x+8,101,x+34,101,'#2a6b59');}text(add,266,157,'Arquivos',blue,14);
+    }
+  }
+
   function boardExtraFigure(row,ctx,seen){
+    const visual=boardVisualKind(row.text,ctx);if(visual){const key='visual:'+JSON.stringify(visual);if(!seen.has(key)){seen.add(key);boardConceptFigure(visual);}}
     if(ctx?.board==='RLM'&&/\bgeometria\b/.test(boardNorm(ctx.topic))){
       const g=boardGeometry(row.text);
       if(g){const keep=seen.geometry?.shape===g.shape&&!g.lengths.length&&seen.geometry.lengths.length;if(!keep){const key='geo:'+g.shape+':'+JSON.stringify(g.lengths);if(!seen.has(key)){seen.add(key);seen.geometry=g;boardGeometryFigure(g);}}}
@@ -513,7 +575,7 @@
     const h=document.createElement('h3');h.textContent=q?'Agora, questão oficial da FCC':'Questão oficial indisponível';el.append(h);
     const tag=document.createElement('small');tag.textContent=q?q.source+' · gabarito '+q.status:'Não há questão oficial da FCC disponível no banco para este assunto. Nenhuma questão será criada.';el.append(tag);
     if(q){
-      const provenance=document.createElement('details'),summary=document.createElement('summary'),ref=document.createElement('p');summary.textContent='Referência do caderno e gabarito';ref.textContent=q.officialSource+' · '+q.officialAnswer;provenance.append(summary,ref);el.append(provenance);
+      const provenance=document.createElement('details'),summary=document.createElement('summary'),ref=document.createElement('p');summary.textContent='Referência do caderno e gabarito';ref.textContent=q.officialSource+(boardConfirmed?' · '+q.officialAnswer:'');provenance.append(summary,ref);el.append(provenance);
       if(q.support){const d=document.createElement('details'),s=document.createElement('summary'),t=document.createElement('p');s.textContent='Texto de apoio';t.textContent=q.support;d.append(s,t);el.append(d);}
       const st=document.createElement('p');st.textContent=q.statement;el.append(st);
       const instruction=document.createElement('p');instruction.textContent=boardConfirmed?'Sua resposta: '+boardConfirmed:'Sua vez! Marque uma alternativa e confirme. A professora aguardará.';el.append(instruction);
@@ -645,7 +707,7 @@
     if(!job){boardWriteJobs=[];boardWriteTime=0;boardWriteHand?.remove();boardWriteHand=null;return;}
     const hand=boardWritingHand();
     if(paused||board.hidden){hand.style.visibility='hidden';}
-    else{job.progress=Math.min(1,job.progress+dt/job.duration);job.el.style.clipPath=job.progress===1?'':'inset(0 '+(100*(1-job.progress))+'% 0 0)';job.el.style.visibility='';
+    else{if(!job.started){job.started=true;const r=job.el.getBoundingClientRect(),area=boardBody.getBoundingClientRect();if(r.bottom>area.bottom-24||r.top<area.top)boardBody.scrollTop+=r.top-area.top-Math.min(64,area.height/4);}job.progress=Math.min(1,job.progress+dt*Math.max(.75,speed)/job.duration);job.el.style.clipPath=job.progress===1?'':'inset(0 '+(100*(1-job.progress))+'% 0 0)';job.el.style.visibility='';
       const r=job.el.getBoundingClientRect(),b=board.getBoundingClientRect(),body=boardBody.getBoundingClientRect(),y=r.bottom-5;
       hand.style.visibility=y>=body.top&&y<=body.bottom?'visible':'hidden';hand.style.left=(r.left-b.left+r.width*job.progress-5)+'px';hand.style.top=(y-b.top-3)+'px';}
     boardWriteRAF=requestAnimationFrame(boardWritingTick);
@@ -656,14 +718,14 @@
     for(const el of boardBody.querySelectorAll('.bu-board-word')){
       if(el.closest('[data-board-preview]'))continue;
       const parent=el.parentElement,base=(parent?.textContent||'')+'|'+el.textContent;const occurrence=counts.get(base)||0;counts.set(base,occurrence+1);const key=base+'|'+occurrence;
-      let job=boardWriting.get(key);if(!job){job={progress:animate?0:1,duration:Math.max(38,Math.min(145,(30+el.textContent.length*8)/Math.max(.75,speed)))};boardWriting.set(key,job);}job.el=el;
+      let job=boardWriting.get(key);if(!job){job={progress:animate?0:1,duration:Math.max(35,Math.min(115,25+el.textContent.length*5))};boardWriting.set(key,job);}job.el=el;
       if(job.progress<1){el.style.clipPath='inset(0 '+(100*(1-job.progress))+'% 0 0)';jobs.push(job);}
     }
     boardWriteJobs=jobs;if(boardWriting.size>6000){for(const [k,j] of boardWriting)if(!j.el.isConnected)boardWriting.delete(k);}
     if(jobs.length&&!boardWriteRAF){boardWriteTime=0;boardWriteRAF=requestAnimationFrame(boardWritingTick);}
   }
 
-  function boardPaint(animate=false){if(!boardBody)return;const previous=[...boardBody.querySelectorAll('.bu-board-visual')];boardBody.replaceChildren();const rows=boardRows.slice(boardVisibleFrom);if(!rows.length){const empty=document.createElement('p');empty.textContent='A professora escreverá aqui as regras, fórmulas e exemplos importantes enquanto explica.';empty.style.color='#d0d9c8';boardBody.append(empty);}else if(boardPracticeAt<0)boardRenderGroups(rows);else {const split=Math.max(0,boardPracticeAt-boardVisibleFrom);boardRenderGroups(rows.slice(0,split));boardPracticeCard();boardRenderGroups(rows.slice(split));}if(!rows.length&&boardPracticeAt>=0)boardPracticeCard();boardSketchRestore(previous,animate);boardWritingSync(animate);boardHighlight(boardFocus);boardRedraw();}
+  function boardPaint(animate=false){if(!boardBody)return;const previous=[...boardBody.querySelectorAll('.bu-board-visual')];boardBody.replaceChildren();const rows=boardRows.slice(boardVisibleFrom);if(boardAwaiting()){boardPracticeCard();boardSketchStop();boardWritingReset();return;}if(!rows.length){const empty=document.createElement('p');empty.textContent='A professora escreverá aqui as regras, fórmulas e exemplos importantes enquanto explica.';empty.style.color='#d0d9c8';boardBody.append(empty);}else if(boardPracticeAt<0)boardRenderGroups(rows);else {const split=Math.max(0,boardPracticeAt-boardVisibleFrom);boardRenderGroups(rows.slice(0,split));boardPracticeCard();boardRenderGroups(rows.slice(split));}if(!rows.length&&boardPracticeAt>=0)boardPracticeCard();boardSketchRestore(previous,animate);boardWritingSync(animate);boardHighlight(boardFocus);boardRedraw();}
   function boardShow(ctx,automatic=false){
     if(!boardId(ctx)||boardId(ctx)!==boardId(boardContext))return;
     if(automatic&&boardOpened)return;boardOpened=true;
@@ -738,7 +800,7 @@
     else if(/\b(?:e|sao|significa|representa|consiste em|serve para|indica|expressa|refere-se|classifica-se|ocorre quando|deve|pode|nao pode|usa-se|utiliza-se|tem a funcao|e formado|sao formados)\b/.test(n)&&/(?:\s(?:é|são)\s|\b(?:significa|representa|consiste|serve|indica|expressa|refere|classifica|ocorre|deve|pode|usa-se|utiliza-se|tem a função)\b)/i.test(t)){type='regra';}
     else if(/\b(?:por exemplo|exemplo|observe a frase|considere a frase)\s*[:.!?]?\s*$/i.test(previous)){type='exemplo';}
     if(!type&&/\b(?:excecao|exceto|salvo|ressalva)\b/.test(n))type='excecao';
-    if(!type&&/\b(?:retangul\w*|triangul\w*|quadrado|circulo|circunferencia|paralelepipedo|perimetro|superficie|conjunto|planilha|celula)\b/.test(n)&&t.length<250)type='regra';
+    if(!type&&/\b(?:conjuncao|disjuncao|condicional|bicondicional|fra[cç][aã]o|phishing|processamento|retangul\w*|triangul\w*|quadrado|circulo|circunferencia|paralelepipedo|perimetro|superficie|conjunto|planilha|celula)\b/.test(n)&&t.length<250)type='regra';
     if(!type)return null;
     if(/\b(?:excecao|exceto|salvo|ressalva)\b/.test(n)&&!['exemplo','formula','macete'].includes(type))type='excecao';
     if(body.length<3)return null;
@@ -784,16 +846,16 @@
     if(boardRows.some(x=>x.type+':'+x.text.toLocaleLowerCase('pt-BR').replace(/[.!?]+$/,'').trim()===key))return;
     const wasEmpty=!boardRows.length;boardRows.push(row);if(boardRows.length>60){boardRows.shift();boardVisibleFrom=Math.max(0,boardVisibleFrom-1);if(boardPracticeAt>=0){boardPracticeAt=Math.max(0,boardPracticeAt-1);boardSaveAttempt();}}
     let saved=false;try{localStorage.setItem(boardId(boardContext),JSON.stringify(boardRows));saved=true;}catch(_){}
-    boardUpdateLabel();if(boardBody){boardPaint(true);boardBody.scrollTop=boardBody.scrollHeight;}
+    boardUpdateLabel();if(boardBody){boardPaint(true);if(!boardWriteJobs.length)boardBody.scrollTop=boardBody.scrollHeight;}
     if(boardStatus)boardStatus.textContent=saved?'Anotação salva automaticamente':'Sem espaço para salvar';
     if(boardIsSets(boardContext)&&['regra','relacao','comparacao','passo'].includes(row.type)){for(const k of boardSetKind(row.text)){const tip=boardSetInfo[k].tip;if(!boardRows.some(x=>x.type==='macete'&&x.text===tip))boardAppend({type:'macete',text:tip});}}
   }
   function boardListen(d){
-    if(!article?.board||d.key!==article.key||boardId(article)!==boardId(boardContext)||typeof d.chunk!=='string'||d.chunk.length>2500)return;
+    if(boardAwaiting()||!article?.board||d.key!==article.key||boardId(article)!==boardId(boardContext)||typeof d.chunk!=='string'||d.chunk.length>2500)return;
     boardShow(boardContext,true);
     boardBuffer=(boardBuffer+d.chunk).slice(-2200);
     const parsed=boardNaturalParse(boardBuffer,false,boardLastSpeech);boardBuffer=parsed.rest;boardLastSpeech=parsed.last;
-    boardPreview(null);for(const row of parsed.rows)boardAppend(row);if(!parsed.rows.length&&parsed.pending&&!boardWriteJobs.length)boardPreview(parsed.pending);
+    boardPreview(null);for(const row of parsed.rows)boardAppend(row);if(!parsed.rows.length&&parsed.pending&&!boardWriteJobs.length&&!boardAwaiting())boardPreview(parsed.pending);
     const subject=boardContext.board;const examples=boardRows.filter(r=>subject==='Português'?r.type==='exemplo':['exemplo','formula','passo','comparacao','relacao','regra'].includes(r.type)).slice(-8).map(r=>r.text);const focus=boardIdentifyFocus(d.chunk,examples,subject)||boardIdentifyFocus(d.recent||d.chunk,examples,subject)||boardIdentifyFocus((boardLastSpeech+' '+boardBuffer).slice(-250),examples,subject);if(focus)boardHighlight(focus);else if(boardFocus)boardHighlight(boardFocus);
   }
 
@@ -889,7 +951,7 @@
   }
   window.addEventListener('resize',()=>{if(floating){const r=floating.getBoundingClientRect();placement(floating,r.left,r.top);}});
   function close(){
-    boardBuffer='';boardLastSpeech='';boardPreview(null);boardHighlight('');mnemonicHide();mnemonicReset();clearFollow();
+    boardBuffer='';boardLastSpeech='';boardPreview(null);boardHighlight('');boardSketchStop();boardWritingReset();mnemonicHide();mnemonicReset();clearFollow();
     state('idle');showVolume(false);autoHidePending=false;inputFocused=false;frameReady=false;pendingAutoStart=false;
     if(frame){try{frame.contentWindow.professorEncerrar?.()}catch(_){}}
     if(panel){panel.remove();panel=null;}frame=null;article=null;
@@ -958,7 +1020,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso41',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso42',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -983,7 +1045,7 @@
     const d=e.data;if(!d)return;
     if(d.type==='bu-professor-follow'){followSpeech(d);try{mnemonicListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-board'){try{boardListen(d);}catch(_){}return;}
-    if(d.type==='bu-professor-board-practice'){if(d.key===boardContext?.key&&boardContext.kind==='aula'){boardNaturalFlush(d);boardPracticeAt=boardRows.length;boardPracticeDone=false;boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardSaveAttempt();boardPaint();boardControls();if(boardBody)boardBody.scrollTop=boardBody.scrollHeight;if(boardStatus)boardStatus.textContent=boardContext.practice?'Sua vez · escolha uma alternativa':'Sem questão oficial disponível';}return;}
+    if(d.type==='bu-professor-board-practice'){if(d.key===boardContext?.key&&boardContext.kind==='aula'){boardNaturalFlush(d);boardPracticeAt=boardRows.length;boardPracticeDone=false;boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardSaveAttempt();boardPaint();boardControls();if(boardBody)boardBody.scrollTop=boardContext.practice?0:boardBody.scrollHeight;if(boardStatus)boardStatus.textContent=boardContext.practice?'Sua vez · escolha uma alternativa':'Sem questão oficial disponível';}return;}
     if(d.type==='bu-professor-board-end'){try{boardNaturalFlush(d);if(d.key===boardContext?.key&&d.complete&&boardPracticeAt>=0&&!boardAwaiting()){boardPracticeDone=true;boardSaveAttempt();boardPaint();}if(d.key===boardContext?.key&&d.complete&&!boardAwaiting()){boardFinished=true;boardControls();if(boardContext.kind==='aula')document.getElementById('bu-basic-board-slot')?.dispatchEvent(new CustomEvent('bu-basic-complete',{detail:{id:boardContext.qid}}));if(boardStatus)boardStatus.textContent='Assunto concluído · seta para avançar';}}catch(_){}return;}
     if(d.type==='bu-professor-board-pause'){if(d.key===boardContext?.key){boardPaused=d.paused===true;boardControls();}return;}
     if(d.type==='bu-professor-follow-clear'){clearFollow();mnemonicReset();boardBuffer='';boardLastSpeech='';boardPreview(null);boardHighlight('');return;}
