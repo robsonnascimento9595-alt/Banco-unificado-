@@ -268,7 +268,7 @@
     for(const w of words){if(line&&(line+' '+w).length>max){lines.push(line);line=w;}else line+=(line?' ':'')+w;}if(line)lines.push(line);
     for(const [j,str] of lines.entries()){
       const el=dynSVG('text',{x,y:y+j*(size+5),fill:color,'font-size':size,'font-family':'Caveat, cursive','font-weight':700});d.ink.append(el);
-      d.queue.push({el,str,x,y:y+j*(size+5),size,duration:Math.min(1700,Math.max(300,str.length*37)),at:0,kind:'text'});
+      d.queue.push({el,str,x,y:y+j*(size+5),size,duration:Math.min(2800,Math.max(700,str.length*62)),at:0,kind:'text'});
     }
     return Math.max(1,lines.length)*(size+5);
   }
@@ -280,7 +280,7 @@
     const dt=d.lastTick?Math.min(60,now-d.lastTick):0;d.lastTick=now;
     const task=d.queue[0];
     if(task){
-      task.at+=dt*Math.max(.75,speed||1)*Math.min(2.4,Math.max(1,d.queue.length/13));const f=Math.min(1,task.at/task.duration);let x,y;
+      task.at+=dt*.58*Math.max(.75,speed||1)*Math.min(1.45,Math.max(1,d.queue.length/18));const f=Math.min(1,task.at/task.duration);let x,y;
       if(task.kind==='path'){const len=task.length*f;task.el.setAttribute('stroke-dashoffset',task.length-len);const point=task.el.getPointAtLength(len);x=point.x;y=point.y;}
       else if(task.kind==='reveal'){task.el.setAttribute('opacity',f);x=task.x;y=task.y;}else{task.el.textContent=task.str.slice(0,Math.ceil(task.str.length*f));x=task.x+task.el.getComputedTextLength();y=task.y-3;}
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.hand.setAttribute('transform','translate('+x+' '+y+') scale(.68)');d.hand.setAttribute('opacity',1);}
@@ -351,9 +351,15 @@
     dynStroke(d,'M'+(x+9)+' '+(y-34)+' v15 h15 M'+(x-15)+' '+(y-7)+' h29 m-29 12 h29 m-29 12 h21','#b47743',240);
   }
   function dynArrow(d,x1,y1,x2,y2,color='#d77a32'){
-    const dx=x2-x1,dy=y2-y1,a=Math.atan2(dy,dx),l=12;
-    const xa=x2-l*Math.cos(a-.55),ya=y2-l*Math.sin(a-.55),xb=x2-l*Math.cos(a+.55),yb=y2-l*Math.sin(a+.55);
-    dynStroke(d,'M'+x1+' '+y1+' Q'+(x1+dx*.58)+' '+(y1+dy*.2)+' '+x2+' '+y2+' M'+xa+' '+ya+' L'+x2+' '+y2+' L'+xb+' '+yb,color,420);
+    const dx=x2-x1,dy=y2-y1,l=12;
+    const cx=x1+dx*.49,cy=y1+dy*.20+Math.min(12,Math.hypot(dx,dy)*.07);
+    const a=Math.atan2(y2-cy,x2-cx);
+    const xa=x2-l*Math.cos(a-.62),ya=y2-l*Math.sin(a-.62);
+    const xb=x2-l*Math.cos(a+.62),yb=y2-l*Math.sin(a+.62);
+    // Follow the main curve with the pen, then draw the arrowhead in two strokes.
+    dynStroke(d,'M'+x1+' '+y1+' Q'+cx+' '+cy+' '+x2+' '+y2,color,980);
+    dynStroke(d,'M'+x2+' '+y2+' Q'+(x2+(xa-x2)*.54)+' '+(y2+(ya-y2)*.45)+' '+xa+' '+ya,color,190);
+    dynStroke(d,'M'+x2+' '+y2+' Q'+(x2+(xb-x2)*.48)+' '+(y2+(yb-y2)*.54)+' '+xb+' '+yb,color,190);
   }
   function dynBadge(d,x,y,ok){
     const c=ok?'#467d48':'#b94e43';
@@ -368,8 +374,6 @@
     d.special=true;d.specialShown=new Set();d.svg.setAttribute('viewBox','0 0 660 477');
     dynText(d,25,32,n.ref,'#b65a24',29);dynStroke(d,'M24 40 Q88 35 150 41','#e39854',170);
     dynText(d,25,66,'Nomear e exonerar os Ministros de Estado','#343c39',26);
-    // Preserve the existing professor artwork rather than replacing the mascot.
-    const avatar=dynSVG('image',{x:27,y:141,width:94,height:94,href:'professora-idle.svg',opacity:0});d.ink.append(avatar);d.queue.push({el:avatar,kind:'reveal',duration:250,at:0,x:73,y:185});
     dynPerson(d,323,127,'president');dynLabel(d,251,191,'Presidente da República','#343c39',24);
   }
   function dyn84Branch(d,ok){
