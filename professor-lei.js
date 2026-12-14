@@ -368,8 +368,15 @@
       storyAdd(q,'circle',{cx:-7,cy:-35,r:1.8,fill:'#293238'});storyAdd(q,'circle',{cx:7,cy:-35,r:1.8,fill:'#293238'});
       storyAdd(q,'path',{d:'M-5 -26 Q0 -22 6 -26',fill:'none',stroke:'#754637','stroke-width':1.7,'stroke-linecap':'round'});
     };
-    if(collective){figure(-25,-3,.65,true);figure(25,-3,.65,true);figure(0,-1,.78,false);storyAdd(g,'rect',{x:-46,y:12,width:92,height:20,rx:4,fill:'#b99069'});storyAdd(g,'rect',{x:-46,y:12,width:92,height:5,rx:2,fill:'#d7b390'});}
-    else figure(0,-2,.94,false);
+    if(/congresso|senado|camara|assembleia/.test(dynNorm(label))){
+      storyAdd(g,'rect',{x:-width/2+6,y:-56,width:width-12,height:89,rx:10,fill:'#476f91'});
+      storyAdd(g,'rect',{x:-22,y:-52,width:44,height:14,rx:3,fill:'#c7dce8'});
+      figure(-30,-15,.48,true);figure(0,-15,.48,false);figure(30,-15,.48,true);
+      storyAdd(g,'rect',{x:-48,y:1,width:96,height:8,rx:2,fill:'#c6a17a'});
+      figure(-20,8,.49,false);figure(20,8,.49,true);
+      storyAdd(g,'rect',{x:-43,y:22,width:86,height:10,rx:3,fill:'#e0bf96'});
+    }else if(collective){figure(-25,-3,.65,true);figure(25,-3,.65,true);figure(0,-1,.78,false);storyAdd(g,'rect',{x:-46,y:12,width:92,height:20,rx:4,fill:'#b99069'});storyAdd(g,'rect',{x:-46,y:12,width:92,height:5,rx:2,fill:'#d7b390'});}
+    else {figure(0,-2,.94,false);if(/presidente da republica|vice presidente da republica/.test(storyRole(label))){storyAdd(g,'rect',{x:width/2-29,y:-47,width:19,height:12,rx:1,fill:'#409359'});storyAdd(g,'path',{d:'M'+(width/2-20)+' -46 l8 5 -8 5 -8 -5Z',fill:'#f5d44f'});storyAdd(g,'circle',{cx:width/2-20,cy:-41,r:3,fill:'#3766a4'});}}
     storyWords(g,label,0,52,width-12,15,'#293d46',3);
     return e;
   }
@@ -648,7 +655,7 @@
       rect(235,323,190,47,'#d5e6e7',7);storyPictureIcon(g,330,347,'vote',.42);
       for(let i=0;i<5;i++){person(145+i*92,392,i,.80);rect(111+i*92,417,68,19,'#d5a676',4);}
       for(let i=0;i<4;i++){person(191+i*92,469,i+1,.72);rect(158+i*92,491,66,19,'#e0bb91',4);}
-      for(let i=0;i<5;i++){const x=130+i*92;rect(x,369,30,17,i%2?'#a4cbbc':'#c8dbad',3);storyAdd(g,'text',{x:x+15,y:381,'text-anchor':'middle','font-size':10,'font-weight':800,fill:'#275443'},'✓');}
+      for(let i=0;i<5;i++){const x=130+i*92;rect(x,369,30,17,'#d8e7ee',3);storyAdd(g,'path',{d:'M'+(x+8)+' 375 h14 m-14 5 h10',stroke:'#67879e','stroke-width':1.5,fill:'none'});}
     }else return false;
     return true;
   }
