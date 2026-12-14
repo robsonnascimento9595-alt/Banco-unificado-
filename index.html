@@ -681,7 +681,7 @@ body.lei-full .lei-side{background:rgba(255,255,255,.6)!important;border-color:r
 .stem{line-height:1.7}.alt .qtext{line-height:1.6}.tx{line-height:1.8!important}
 .lei-texto{line-height:1.8!important;max-width:68ch}.lei-texto b{font-weight:700}
 /* Leitura direcionada compacta: aproveitar a largura disponível sem cortar o texto. */
-.bu-foco-artigo .lei-texto{font-size:clamp(14px,1.65vw,16px)!important;line-height:1.36!important;letter-spacing:normal!important;word-spacing:normal!important;max-width:none!important;width:100%;margin:6px 0 8px;white-space:normal}
+.bu-foco-artigo .lei-texto{font-size:var(--bu-foco-fonte,clamp(14px,1.65vw,16px))!important;line-height:1.36!important;letter-spacing:normal!important;word-spacing:normal!important;max-width:none!important;width:100%;margin:6px 0 8px;white-space:normal}
 .bu-foco-artigo .lei-texto p,.bu-foco-artigo .lei-texto li{font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;word-spacing:inherit!important;margin:0 0 5px!important}
 .bu-foco-artigo .lei-texto p:last-child{margin-bottom:0!important}
 .bu-foco-artigo .lei-texto [data-lei-tema]::before{font-size:.76rem;line-height:1.2;padding:3px 7px;margin:9px 0 5px;border-left-width:3px;border-radius:4px}
@@ -689,7 +689,11 @@ body.lei-full .lei-side{background:rgba(255,255,255,.6)!important;border-color:r
 .bu-foco-artigo .lei-texto .lei-par,.bu-foco-artigo .lei-texto .lei-cx{margin:4px 0}
 .bu-foco-artigo .bu-foco-dispositivo>p{margin:3px 0 7px!important}
 .bu-foco-artigo .bu-foco-info{margin:3px 0 5px}
-@media(max-width:480px){.bu-foco-artigo .lei-texto{font-size:14px!important;line-height:1.36!important}}
+@media(max-width:480px){.bu-foco-artigo .lei-texto{font-size:var(--bu-foco-fonte,14px)!important;line-height:1.36!important}}
+.bu-foco-font-tools{display:inline-flex;align-items:center;gap:3px;margin-left:auto;white-space:nowrap}
+.bu-foco-font-tools .sm{min-width:33px!important;padding:4px 6px!important;font-weight:700!important}
+.bu-foco-font-tools .sm:disabled{opacity:.4;cursor:default}
+.bu-foco-font-value{font:500 .72rem/1 system-ui,sans-serif;color:var(--mut);min-width:29px;text-align:center}
 
 body.lei-full .lei-texto{font-family:var(--rd)!important;color:#2b2723!important;line-height:1.85!important}
 body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
@@ -698,7 +702,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=93"></script>
+<script src="professor-lei.js?v=94"></script>
 <script src="sync-privado.js?v=diag2"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -4411,7 +4415,7 @@ function leiDiagFoco(n,retomar=''){
       const historico=itens.some(it=>it.emRevisao),integral=LS.get('bu3-foco-integral-v1:'+n.id+'/'+a.id,null)!==null,pontos=historico||integral?null:leiDiagTrechos(a,h),texto=pontos?[...new Set([0,...pontos])].map(i=>a.texto[i]):a.texto;
       const recolhido=focoRecolhidos.has(String(a.id)),concluido=leiFocoConcluido(focoEstadoInicial,n.id,a.id);
       return `<section class="card bu-foco-artigo${recolhido?' bu-foco-folded':''}" data-bu-directed="${esc(a.id)}"><div class="row bu-foco-head" style="align-items:center;justify-content:space-between"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%${historico?' (histórico)':''}</h3><button type="button" class="sm" data-bu-directed-talk="${esc(a.id)}" ${focoRecolhidos.has(String(a.id))?'disabled':''} aria-label="Conversar com a professora sobre ${esc(a.rotulo)}"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:5px">Tirar dúvida</button>${window.BUProfessor?.diagramEligible(a.texto.join('\n'))?`<button type="button" class="sm" data-bu-directed-diagram="${esc(a.id)}">Explicação dinâmica</button>`:''}<button type="button" class="sm" data-bu-directed-toggle="${esc(a.id)}" aria-expanded="${!focoRecolhidos.has(String(a.id))}" aria-disabled="${recolhido&&!concluido}" aria-controls="bu-foco-corpo-${esc(a.id)}" aria-label="${recolhido?'Expandir':'Minimizar'} ${esc(a.rotulo)}"><span class="bu-foco-full-label">− Minimizar</span><span class="bu-foco-compact-title">${esc(a.rotulo)}</span><span class="bu-foco-compact-status${concluido?' bu-foco-ok':''}" data-bu-compact-status>${leiFocoCompactStatus(focoEstadoInicial,n.id,a.id)}</span><span class="bu-foco-compact-arrow" aria-hidden="true">⌄</span></button></div>
-      <div class="row bu-foco-actions" style="gap:6px;flex-wrap:wrap"><small class="mut" data-bu-study-status>${esc(leiFocoStatus(leiEstado(),n.id,a.id))}</small><button type="button" class="sm" data-bu-study-parei>Parei aqui</button><button type="button" class="sm" data-bu-study-manual>${leiFocoRegistro(leiEstado(),n.id,a.id).manual?'Desmarcar estudado':'Marcar estudado'}</button></div>
+      <div class="row bu-foco-actions" style="gap:6px;flex-wrap:wrap"><small class="mut" data-bu-study-status>${esc(leiFocoStatus(leiEstado(),n.id,a.id))}</small><button type="button" class="sm" data-bu-study-parei>Parei aqui</button><button type="button" class="sm" data-bu-study-manual>${leiFocoRegistro(leiEstado(),n.id,a.id).manual?'Desmarcar estudado':'Marcar estudado'}</button><span class="bu-foco-font-tools" role="group" aria-label="Tamanho da fonte do texto"><button type="button" class="sm" data-bu-foco-font="-1" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A−</button><span class="bu-foco-font-value" data-bu-foco-font-value aria-live="polite"></span><button type="button" class="sm" data-bu-foco-font="1" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button></span></div>
        <div id="bu-foco-corpo-${esc(a.id)}" data-bu-directed-body ${focoRecolhidos.has(String(a.id))?'hidden style="display:none"':''}>
       <details class="bu-foco-info"><summary>Informações do artigo</summary><p>${esc(prioridade)} · ${itens.length} questões FCC em ${new Set(itens.map(it=>it.q.prova)).size} provas</p>
       <p class="mut">${pontos?'Trechos explicitamente vinculados com caput para contexto.':'Artigo integral: a referência disponível não permite recortar com segurança.'} ${marcos.length?'Próxima revisão pendente: '+formatar(marcos[0].em)+'.':''}</p></details>
@@ -4433,6 +4437,26 @@ function leiDiagFoco(n,retomar=''){
     <details class="card"><summary>Artigos ainda não avaliados (${nao.length})</summary>${nao.map(x=>`<button class="lnk" data-go="${leiRota(n,x.a,'prova',true)}">${esc(x.a.rotulo)}${x.itens.length?' · aguardando diagnóstico':' · sem questão vinculada'}</button>`).join('')}</details>
     <p class="mut">Marcar a leitura ou anotar o texto não altera o domínio. Versão de prova do acervo · ${esc(leiAcervo.corte)}.</p>`+leiDiagPraticaExterna(n)+leiDiagMetodo());
   const focoCards=[...document.querySelectorAll('[data-bu-directed]')];
+  // Separate reading preference, shared by all directed-reading articles.
+  const focoFontKey='bu3-lei-foco-fonte-v1';
+  const focoFontMin=12,focoFontMax=26;
+  const clampFocoFont=v=>Math.min(focoFontMax,Math.max(focoFontMin,Math.round(v)));
+  const storedFocoFont=LS.get(focoFontKey,null);
+  let focoFont=clampFocoFont(typeof storedFocoFont==='number'&&Number.isFinite(storedFocoFont)?storedFocoFont:Math.min(16,Math.max(14,innerWidth*.0165)));
+  function applyFocoFont(){
+    for(const card of focoCards){
+      card.style.setProperty('--bu-foco-fonte',focoFont+'px');
+      const value=card.querySelector('[data-bu-foco-font-value]');if(value)value.textContent=focoFont+' px';
+      const minus=card.querySelector('[data-bu-foco-font="-1"]'),plus=card.querySelector('[data-bu-foco-font="1"]');
+      if(minus)minus.disabled=focoFont<=focoFontMin;
+      if(plus)plus.disabled=focoFont>=focoFontMax;
+    }
+  }
+  applyFocoFont();
+  for(const card of focoCards)for(const btn of card.querySelectorAll('[data-bu-foco-font]'))btn.onclick=()=>{
+    focoFont=clampFocoFont(focoFont+Number(btn.dataset.buFocoFont));
+    LS.set(focoFontKey,focoFont);applyFocoFont();
+  };
   const artigosFoco=new Map(fracos.map(x=>[String(x.a.id),x.a]));
   if(!focoCards.length)window.BUProfessor?.close();
   const focoTexto=card=>{const a=artigosFoco.get(card?.dataset.buDirected);return card?.classList.contains('bu-foco-revisao')?(a?.texto||[]).join('\n'):Array.from(card?.querySelectorAll('.lei-texto > p')||[]).map(p=>p.textContent).join('\n');};
