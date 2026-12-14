@@ -24,7 +24,7 @@
     const units={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9};
     t=t.replace(/\b(vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa) e (um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove)\b/g,(_,a,b)=>String(nums[a]+units[b]));
     t=t.replace(/\b(?:dezesseis|dezasseis|dezessete|dezassete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|quinze|quatorze|catorze|treze|doze|onze|dez|nove|oito|sete|seis|cinco|quatro|tres|dois|duas)\b/g,w=>String(nums[w]));
-    t=t.replace(/\b(?:nao (?:sabe|sabem) ler(?: nem escrever)?|iletrad[oa]s?)\b/g,'analfabeto').replace(/\b(?:opcional|nao obrigatori[oa])\b/g,'facultativo').replace(/\b(?:votar|votacao|votos)\b/g,'voto').replace(/\b(?:idos[oa]s?)\b/g,'idade');
+    t=t.replace(/\bobrigatoriamente\b/g,'obrigatorio').replace(/\bfacultativamente\b/g,'facultativo').replace(/\b(?:nao (?:sabe|sabem) ler(?: nem escrever)?|iletrad[oa]s?)\b/g,'analfabeto').replace(/\b(?:opcional|nao obrigatori[oa])\b/g,'facultativo').replace(/\b(?:votar|votacao|votos)\b/g,'voto').replace(/\b(?:idos[oa]s?)\b/g,'idade');
     return (t.match(/[a-z]+|\d+/g)||[]).filter(w=>!followStop.has(w)&&(/^\d+$/.test(w)||w.length>=4)).map(w=>/^\d+$/.test(w)?w:w.replace(/(?:mente|coes|cao)$/,'c').replace(/[oa]s?$/,'').replace(/s$/,''));
   }
   function ownText(el){const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement?.closest('.lei-selo-new,.lei-nota,ul,ol')&&n.parentElement.closest('ul,ol')!==el.closest('ul,ol')?NodeFilter.FILTER_REJECT:n.parentElement?.closest('.lei-selo-new,.lei-nota')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);return nodes;}
