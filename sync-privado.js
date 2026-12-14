@@ -4,7 +4,7 @@
  const endpoint='https://banco-unificado-sync.robsson305.workers.dev/';
  const enc=new TextEncoder(),dec=new TextDecoder();
  let key=null,token='',base=0,baseline=null,timer=0,busy=false,enabled=false;
- const excluded=k=>/^(bu3-(bkp-|lei-dispositivo$|professor-float|professor-voice|synced$|sync-|gh-bkp$))/.test(k);
+ const excluded=k=>/^(bu3-(bkp-|lei-dispositivo$|professor-float|professor-voice|synced$|sync-|gh-bkp$))/.test(k)||/token|api.?key|secret|senha|password/i.test(k);
  const valid=k=>typeof k==='string'&&k.startsWith('bu3-')&&!excluded(k);
  function snapshot(){const out={};const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(valid(k))keys.push(k);}for(const k of keys.sort())out[k]=localStorage.getItem(k);return out;}
  function canonical(x){return JSON.stringify(Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b))));}
@@ -33,7 +33,7 @@
   get('bu-sync-unlock').onclick=async()=>{if(busy)return;const a=get('bu-sync-token').value.trim(),p=get('bu-sync-pass').value;if(a.length<32||p.length<32||a===p){message('Use duas senhas distintas de pelo menos 32 caracteres.');return;}lock();busy=true;get('bu-sync-token').value='';get('bu-sync-pass').value='';try{key=await derive(p);token=a;const r=await api();if(r.payload)await unpack(r.payload);message('Conectado. Escolha o aparelho de origem ou verifique.');}catch(e){lock();message(e.message);}finally{busy=false;}if(key){await check();if(baseline!==null)startAuto();}};
   get('bu-sync-lock').onclick=()=>{if(!busy)lock();};
   get('bu-sync-check').onclick=async()=>{if(!key){message('Conecte primeiro.');return;}await check();if(baseline!==null&&enabled!==false)startAuto();};
-  get('bu-sync-push').onclick=async()=>{if(!key||busy){message('Conecte primeiro.');return;}busy=true;try{const remote=await api();if(remote.payload){await unpack(remote.payload);if(!confirm('Substituir a cópia da nuvem pelo progresso DESTE aparelho? A outra cópia pode conter respostas diferentes.'))return;}const local=snapshot();backup(local);await upload(local,remote.revision);startAuto();}catch(e){message(e.message);}finally{busy=false;}};
+  get('bu-sync-push').onclick=async()=>{if(!key||busy){message('Conecte primeiro.');return;}busy=true;try{const remote=await api();if(remote.payload){const previous=await unpack(remote.payload);if(!confirm('Substituir a cópia da nuvem pelo progresso DESTE aparelho? A outra cópia será baixada para preservar respostas diferentes.'))return;backup(previous);}const local=snapshot();backup(local);await upload(local,remote.revision);startAuto();}catch(e){message(e.message);}finally{busy=false;}};
   get('bu-sync-pull').onclick=async()=>{if(!key||busy){message('Conecte primeiro.');return;}busy=true;try{const remote=await api();if(!remote.payload){message('Não há backup na nuvem.');return;}const data=await unpack(remote.payload),old=snapshot();if(!confirm('Restaurar a versão da nuvem neste aparelho? Será baixado um backup do progresso local antes de substituir.'))return;backup(old);try{for(const k of Object.keys(old))localStorage.removeItem(k);for(const [k,v] of Object.entries(data))localStorage.setItem(k,v);}catch(e){for(const k of Object.keys(data))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v);throw Error('Sem espaço. Cópia local restaurada; guarde o backup baixado.');}lock();location.reload();}catch(e){message(e.message);}finally{busy=false;}};
   message(key?'Conectado · revisão '+base:'Servidor ainda precisa ser configurado.');
  }
