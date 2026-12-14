@@ -97,7 +97,7 @@
  async function forget(){try{await storage('readwrite',s=>s.delete('session'));}catch(_){}}
  function stop(){clearInterval(timer);timer=0;enabled=false;key=null;token='';base=0;baseline=null;baseData=null;pending=false;remember=false;epoch++;}
  async function lock(){stop();await forget();message('Desconectado neste aparelho.');}
- function aligned(data,revision){base=revision;baseData=data;baseline=canonical(data);pending=false;persist().catch(()=>message('Sincronização ativa, mas não foi possível guardar a conexão neste aparelho.'));}
+ function aligned(data,revision){const next=canonical(data),changed=base!==revision||baseline!==next;base=revision;baseData=data;baseline=next;pending=false;if(changed)persist().catch(()=>message('Sincronização ativa, mas não foi possível guardar a conexão neste aparelho.'));}
  async function upload(data,rev){const payload=await pack(data);const result=await api('POST',{base:rev,payload});aligned(data,result.revision);message('Sincronizado · revisão '+base+'.');}
  function safeRoute(){return ['', '#home','#perfil'].includes(location.hash)&&!document.hidden&&!document.querySelector('dialog[open]');}
  function showPending(){pending=true;message('Há progresso do outro aparelho. Será integrado ao voltar à tela inicial ou ao tocar em Sincronizar agora.');}
@@ -122,14 +122,16 @@
    const ancestor=baseData!==null&&remote.revision>=base?baseData:null;
    const merged=mergeSnapshots(local,data,ancestor);
    // First reconcile the durable cloud copy using revision compare-and-swap.
-   if(canonical(merged.data)!==remoteFinger){const payload=await pack(merged.data);if(canonical(snapshot())!==finger){showPending();return;}const result=await api('POST',{base:remote.revision,payload});if(canonical(snapshot())!==finger){showPending();return;}aligned(merged.data,result.revision);}
-   else{if(canonical(snapshot())!==finger){showPending();return;}aligned(merged.data,remote.revision);}
+   let revision=remote.revision;
+   if(canonical(merged.data)!==remoteFinger){const payload=await pack(merged.data);if(canonical(snapshot())!==finger||(!manual&&!safeRoute())){showPending();return;}const result=await api('POST',{base:remote.revision,payload});revision=result.revision;}
+   if(canonical(snapshot())!==finger||(!manual&&!safeRoute())){showPending();return;}
    if(canonical(merged.data)!==finger){
-    if(!manual&&!safeRoute()){showPending();return;}
-    window.BUStudy?.beforeRestore?.();restore(merged.data,local);
+    restore(merged.data,local);window.BUStudy?.beforeRestore?.();
+    base=revision;baseData=merged.data;baseline=canonical(merged.data);pending=false;
     message(merged.conflicts?'Integrado. Versões divergentes guardadas no histórico de sincronização.':'Progresso dos dois aparelhos integrado.');
-    if(remember)await persist();location.reload();return;
+    if(remember){try{await persist();}catch(_){message('Progresso integrado. Reconecte após recarregar.');}}location.reload();return;
    }
+   aligned(merged.data,revision);
    message(merged.conflicts?'Integrado · versões divergentes preservadas no histórico.':'Sincronizado · revisão '+base+'.');
   }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;}
  }
