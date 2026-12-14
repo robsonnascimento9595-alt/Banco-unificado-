@@ -164,7 +164,7 @@ body.lei-full .lei-leitor .bu-professor-btn{font-size:13px;color:var(--ink)}
 #bu-professor-panel iframe{display:block;width:100%;height:min(510px,calc(100dvh - 190px));border:0;border-radius:8px;background:#fffdf8}
 #bu-professor-panel iframe[hidden]{display:none!important}
 #bu-professor-float{position:fixed;z-index:850;width:60px;height:60px;padding:0;border:2px solid #e8935c;border-radius:50%;background:var(--card);box-shadow:0 3px 12px #0003;touch-action:none;user-select:none;cursor:grab;display:grid;place-items:center}
-#bu-professor-float:active{cursor:grabbing}#bu-professor-float img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}#bu-professor-float span{position:absolute;right:-2px;bottom:-2px;font:12px/1.3 system-ui;background:var(--card);border:1px solid var(--line);border-radius:50%;padding:3px;pointer-events:none}
+#bu-professor-float[data-state=speaking] img{animation:bu-robo-talk .65s ease-in-out infinite alternate}#bu-professor-float[data-state=listening]{box-shadow:0 0 0 4px #81ad9c66,0 3px 12px #0003}#bu-professor-float[data-state=connecting] img{animation:bu-robo-talk 1.2s ease-in-out infinite alternate}@keyframes bu-robo-talk{to{transform:translateY(-2px) scale(.94)}}@media(prefers-reduced-motion:reduce){#bu-professor-float img{animation:none!important}}#bu-professor-float:active{cursor:grabbing}#bu-professor-float img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}#bu-professor-float span{position:absolute;right:-2px;bottom:-2px;font:12px/1.3 system-ui;background:var(--card);border:1px solid var(--line);border-radius:50%;padding:3px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -637,7 +637,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=4"></script>
+<script src="professor-lei.js?v=5"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -5854,7 +5854,7 @@ function questao(m){
 
   questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'));if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
-  const prof=`<button data-act="duvida"><img src="avatar.webp" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
+  const prof=`<button data-act="duvida"><img src="professor-robo.svg" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
   if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;
   return undo+`<button class="${TOOL==='elim'?'on':''}" data-act="tool" data-t="elim">${ic('x','rx')}Eliminar</button><button class="${TOOL==='mark'?'on':''}" data-act="tool" data-t="mark">${ic('pen')}Marcar</button>`+notes}
 
@@ -5970,7 +5970,7 @@ const PROF_SYS=n=>`Você é o professor particular do ${n}, que estuda para conc
 Regras: 1) explique em passos curtos e concretos, sem fórmulas abstratas; em raciocínio lógico use método visual e faça um teste com um caso pequeno. 2) identifique o raciocínio incorreto do aluno e o erro de interpretação ou de atenção, quando houver. 3) dê um exemplo prático do dia a dia. 4) dê um macete de memorização. 5) cite o fundamento legal (lei e artigo) quando houver, ficando no texto literal; se não tiver certeza da redação atual, diga que é preciso conferir na lei. 6) aponte a pegadinha típica da FCC. Destaque com **negrito** palavras-chave, números e prazos. Não invente jurisprudência nem números. Texto simples, sem tabelas e sem títulos com #.`;
 let PROF={hist:[],qi:null,busy:false,ab:null};
 async function openProf(qi){const q=qi?QB[qi]:null;PROF.qi=qi||null;PROF.hist=qi?LS.get(P+'prof-'+qi,[]):LS.get(P+'prof-geral',[]);
-  dlg(`<div class="pf"><img src="avatar.webp" alt="Professor"><div style="flex:1"><b>Professor particular</b><span class="mut" id="pst">Conectando…</span></div><button class="sm" data-act="close">Fechar ✕</button></div>
+  dlg(`<div class="pf"><img src="professor-robo.svg" alt="Robô do professor"><div style="flex:1"><b>Professor particular</b><span class="mut" id="pst">Conectando…</span></div><button class="sm" data-act="close">Fechar ✕</button></div>
   ${q?`<p class="mut" style="margin:0 0 6px">Sobre: ${esc(q.m)} · ${esc(fonte(q))}</p>`:''}<div class="msgs" id="pms"></div>
   <div class="qk">${(q?['Por que errei?','Me explique do zero','Exemplo prático','Macete para memorizar','Qual o fundamento legal?','Onde está a pegadinha?']:['Como estudo hoje?','Me explique um assunto','Macete para memorizar']).map(t=>`<button data-pq="${esc(t)}">${esc(t)}</button>`).join('')}</div>
   <div class="pin"><textarea class="inp" id="pin" placeholder="Escreva sua dúvida…"></textarea><button class="ib" id="pmic" hidden aria-label="Falar a dúvida">${ic('mic')}</button><button class="ib" id="psend" style="background:var(--g7);color:#fff" aria-label="Enviar">${ic('send')}</button></div>
