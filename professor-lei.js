@@ -176,8 +176,42 @@
     if(panel){panel.remove();panel=null;}frame=null;article=null;
     if(opener&&opener.isConnected)opener.setAttribute('aria-expanded','false');opener=null;
   }
+
+  // Ground the closing recap in the same law edition and curated FCC evidence as the reader.
+  function closingEvidence(ctx){
+    if(ctx.kind!=='lei')return undefined;
+    try{
+      const acervo=leiAcervo;if(!acervo)return undefined;
+      const parts=ctx.key.slice(ctx.key.indexOf(':')+1).split('/');
+      const [nid,aid]=parts,version=parts[2]==='atual'?'atual':'prova';
+      const n=acervo.normas.find(x=>x.id===nid),a=n?.[version]?.find(x=>x.id===aid);
+      if(!a)return undefined;
+      const clip=(x,max=500)=>String(x??'').slice(0,max);
+      const radar=(acervo.radar||[]).filter(r=>r.norma===nid&&r.artigo===aid);
+      const change=r=>({titulo:clip(r.titulo),data:clip(r.data,30),vigencia:clip(r.vigencia,100),tipo:clip(r.tipo,100),resumo:clip(r.resumo,1200),anterior:clip(r.anterior,1000),fonte:clip(r.fonte,1000),possivel_pegadinha:clip(r.pegadinha)});
+      const cutoff=acervo.corte;
+      const flags=typeof leiNovidades==='function'?leiNovidades(n,a,version):null;
+      const marked=(a.texto||[]).filter((t,i)=>flags?.linhas?.[i]).slice(0,20).map(t=>clip(t,1000));
+      const fcc={periodo:'2022–2026',amostra:'Questões FCC reais vinculadas de forma validada no acervo; não representa todas as provas da banca.',total:null,dispositivos:[],exemplos:[]};
+      try{
+        if(typeof leiDiagVinculos==='function'){
+          const rows=[...leiDiagVinculos(n).values()].filter(it=>it.a.id===aid);
+          fcc.total=rows.length;
+          const counts=new Map();
+          for(const it of rows){
+            const d=it.dispositivo||{},ref=[d.paragrafo,d.inciso?'inciso '+d.inciso:'',d.alinea?'alínea '+d.alinea:''].filter(Boolean).join(', ')||'artigo sem detalhamento';
+            counts.set(ref,(counts.get(ref)||0)+1);
+          }
+          fcc.dispositivos=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([dispositivo,questoes])=>({dispositivo,questoes}));
+          fcc.exemplos=rows.slice(0,10).map(it=>({prova:clip(typeof fonte==='function'?fonte(it.q):it.q.prova,180),fundamento:clip(it.q.fundamentacao_legal,400),distrator:clip(it.distrator,200)}));
+        }
+      }catch(_){}
+      return {edicao:version,corte:clip(cutoff,40),conferencia:clip(acervo.conferida,40),novidades_na_edicao:radar.filter(r=>version==='atual'||r.data<=cutoff).slice(0,12).map(change),posteriores_ao_corte:radar.filter(r=>r.data>cutoff).slice(0,12).map(change),trechos_marcados_como_novos:marked,pegadinhas_editoriais:Array.isArray(a.pegadinhas)?a.pegadinhas.slice(0,10).map(t=>clip(t)):[],fcc};
+    }catch(_){return undefined;}
+  }
+
   function open(ctx,button,autoStart=false,preload=false){
-    const requested={...ctx,explainOnStart:autoStart&&ctx.kind==='lei'};
+    const requested={...ctx,explainOnStart:autoStart&&ctx.kind==='lei',...(ctx.kind==='lei'&&autoStart?{fechamento:closingEvidence(ctx)}:{})};
     if(panel){if(autoStart){clearFollow();article=requested;const note=panel.querySelector('.bu-professor-context');if(note)note.textContent=ctx.norma+' — '+ctx.artigo;if(!frameReady){pendingAutoStart=true;showPanel(true);return;}try{const f=frame?.contentWindow;const ok=ctx.kind==='lei'?f?.professorTrocarContexto?.(requested):f?.professorIniciar?.();if(ok){showPanel(false);return;}}catch(_){}showPanel(true);}else if(!preload)showPanel(panel.classList.contains('bu-professor-hidden'));return;}
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io'){
       alert('O professor por voz está disponível na versão GitHub Pages do Banco Unificado.');return;
@@ -205,7 +239,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso23',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso24',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
