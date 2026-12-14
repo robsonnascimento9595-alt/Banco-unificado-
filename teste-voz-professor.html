@@ -17,6 +17,7 @@ function rememberPassword(password,persistent){try{sessionStorage.setItem(sessio
 el('forgetAccess').onclick=()=>{clearPassword();el('pw').value='';};
 el('pw').addEventListener('focus',()=>{if(window.parent!==window)window.parent.postMessage({type:'bu-professor-input-focus'},location.origin);});
 el('msg').addEventListener('focus',()=>{if(window.parent!==window)window.parent.postMessage({type:'bu-professor-input-focus'},location.origin);});
+for(const id of ['pw','msg'])el(id).addEventListener('blur',()=>{if(window.parent!==window)window.parent.postMessage({type:'bu-professor-input-blur'},location.origin);});
 refreshAccess();
 window.professorTemAcesso=()=>savedPassword().length>=32;
 window.professorIniciar=()=>{if(session)return true;if((window.parent!==window&&!law)||!window.professorTemAcesso())return false;start();return true;};
