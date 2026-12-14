@@ -10,6 +10,48 @@
   window.visualViewport?.addEventListener('resize',viewportChanged);window.visualViewport?.addEventListener('scroll',viewportChanged);window.addEventListener('resize',viewportChanged);
   function dragPanel(head){let d=null;head.addEventListener('pointerdown',e=>{if(!panel||e.target.closest('button')||e.button!==0||!e.isPrimary)return;const r=panel.getBoundingClientRect();d={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};try{head.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});head.addEventListener('pointermove',e=>{if(!panel||!d||d.id!==e.pointerId)return;inputFocused=false;panelPosition={x:d.left+e.clientX-d.x,y:d.top+e.clientY-d.y};fitPanel();});const end=e=>{if(!d||d.id!==e.pointerId)return;d=null;if(!panel)return;const r=panel.getBoundingClientRect();panelPosition={x:r.left,y:r.top};try{localStorage.setItem(panelKey,JSON.stringify(panelPosition));}catch(_){}};head.addEventListener('pointerup',end);head.addEventListener('pointercancel',end);head.addEventListener('lostpointercapture',end);}
 
+
+  // Transient speech follow-along: never modifies the law text or the student's annotations.
+  let followNode=null;
+  const followStyle=document.createElement('style');
+  followStyle.textContent='::highlight(bu-professor-follow){background-color:#b9ddff;color:#123d70}.bu-professor-follow-fallback{outline:2px solid #438edb!important;outline-offset:3px;background-color:#81bfff30!important}';
+  (document.head||document.documentElement).append(followStyle);
+  function clearFollow(){if(followNode)followNode.classList.remove('bu-professor-follow-fallback');followNode=null;window.CSS?.highlights?.delete('bu-professor-follow');}
+  const followStop=new Set('a o as os um uma uns umas e ou de da do das dos em na no nas nos por para com que se ao aos sua seu suas seus isso isto essa esse esta este tem ter ser sao foi pode podem deve devem voce aluno professora artigo inciso paragrafo alinea lei texto aqui parte entao exemplo quando como sobre mesmo mais menos tambem muito ja anos ano pessoas pessoa'.split(' '));
+  function followWords(text){
+    let t=String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const nums={'dezesseis':16,'dezasseis':16,'dezessete':17,'dezassete':17,'dezoito':18,'dezenove':19,'vinte':20,'trinta':30,'quarenta':40,'cinquenta':50,'sessenta':60,'setenta':70,'oitenta':80,'noventa':90,'quinze':15,'quatorze':14,'catorze':14,'treze':13,'doze':12,'onze':11,'dez':10,'nove':9,'oito':8,'sete':7,'seis':6,'cinco':5,'quatro':4,'tres':3,'dois':2,'duas':2};
+    const units={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9};
+    t=t.replace(/\b(vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa) e (um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove)\b/g,(_,a,b)=>String(nums[a]+units[b]));
+    t=t.replace(/\b(?:dezesseis|dezasseis|dezessete|dezassete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|quinze|quatorze|catorze|treze|doze|onze|dez|nove|oito|sete|seis|cinco|quatro|tres|dois|duas)\b/g,w=>String(nums[w]));
+    t=t.replace(/\b(?:nao (?:sabe|sabem) ler(?: nem escrever)?|iletrad[oa]s?)\b/g,'analfabeto').replace(/\b(?:opcional|nao obrigatori[oa])\b/g,'facultativo').replace(/\b(?:votar|votacao|votos)\b/g,'voto').replace(/\b(?:idos[oa]s?)\b/g,'idade');
+    return (t.match(/[a-z]+|\d+/g)||[]).filter(w=>!followStop.has(w)&&(/^\d+$/.test(w)||w.length>=4)).map(w=>/^\d+$/.test(w)?w:w.replace(/(?:mente|coes|cao)$/,'c').replace(/[oa]s?$/,'').replace(/s$/,''));
+  }
+  function ownText(el){const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement?.closest('.lei-selo-new,.lei-nota,ul,ol')&&n.parentElement.closest('ul,ol')!==el.closest('ul,ol')?NodeFilter.FILTER_REJECT:n.parentElement?.closest('.lei-selo-new,.lei-nota')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);return nodes;}
+  function matchFollow(query,candidates){
+    const terms=followWords(query).slice(-22);if(!terms.length)return null;
+    const freq=new Map();for(const c of candidates)for(const w of c.words)freq.set(w,(freq.get(w)||0)+1);
+    const scored=candidates.map(c=>{let score=0,distinct=new Set(),specific=false;for(let i=0;i<terms.length;i++){const w=terms[i];if(!c.words.has(w)||distinct.has(w))continue;distinct.add(w);const rare=freq.get(w)===1;const numeric=/^\d+$/.test(w);if(rare&&(numeric||w.length>=5))specific=true;score+=(numeric?4:rare?2.5:1)*(0.6+0.4*(i+1)/terms.length);}return {c,score,distinct:distinct.size,specific};}).sort((a,b)=>b.score-a.score);
+    const best=scored[0],second=scored[1];if(!best||best.score<2.2||(!best.specific&&best.distinct<2)||(second&&best.score-second.score<0.65))return null;return best.c;
+  }
+  function followSpeech(d){
+    if(!article||article.kind!=='lei'||d.key!==article.key||typeof d.text!=='string'||d.text.length>2500)return;
+    let root=null;
+    if(article.key.startsWith('foco:')){const id=article.key.split('/').pop();root=Array.from(document.querySelectorAll('[data-bu-directed]')).find(el=>el.dataset.buDirected===id)?.querySelector('.lei-texto');}
+    else if(current?.key===article.key)root=document.getElementById('lei-texto');
+    if(!root||!root.getClientRects().length||root.closest('[hidden]')){clearFollow();return;}
+    const elements=Array.from(root.querySelectorAll(':scope > p,:scope > .lei-cx,:scope > .lei-par,:scope > ul.lei-lst li'));
+    const candidates=elements.map(el=>{const nodes=ownText(el);return {el,nodes,words:new Set(followWords(nodes.map(n=>n.textContent).join(' ')))};}).filter(c=>c.words.size);
+    const hit=matchFollow(d.text,candidates);if(!hit){clearFollow();return;}
+    if(followNode===hit.el)return;
+    clearFollow();followNode=hit.el;
+    if(window.CSS?.highlights&&typeof window.Highlight==='function'){
+      const ranges=hit.nodes.filter(n=>n.length).map(n=>{const range=document.createRange();range.selectNodeContents(n);return range;});
+      CSS.highlights.set('bu-professor-follow',new Highlight(...ranges));
+    }else hit.el.classList.add('bu-professor-follow-fallback');
+    const r=hit.el.getBoundingClientRect();if(r.bottom<55||r.top>innerHeight-45)hit.el.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+
   const volumeKey='bu3-professor-volume-v1';let volume=40;try{const saved=localStorage.getItem(volumeKey);if(saved!==null&&saved.trim()!==''&&Number.isFinite(Number(saved)))volume=Math.max(0,Math.min(300,Math.round(Number(saved)/5)*5));}catch(_){}
   function updateVolume(value,send=true){const n=Number(value);if(!Number.isFinite(n))return;volume=Math.max(0,Math.min(300,Math.round(n/5)*5));try{localStorage.setItem(volumeKey,String(volume));}catch(_){}if(volumeBox){volumeBox.querySelector('input').value=String(volume);volumeBox.querySelector('output').textContent=volume+'%';}if(quickVolume){quickVolume.title='Volume da professora: '+volume+'%';quickVolume.setAttribute('aria-label',quickVolume.title);}if(send){try{frame?.contentWindow?.professorAjustarVolume?.(volume);}catch(_){}}}
   const speedKey='bu3-professor-speed-v1';let speed=1;try{const saved=localStorage.getItem(speedKey);if(saved!==null&&saved.trim()!==''&&Number.isFinite(Number(saved)))speed=Math.min(1.5,Math.max(.75,Math.round(Number(saved)*20)/20));}catch(_){}
@@ -102,6 +144,7 @@
   }
   window.addEventListener('resize',()=>{if(floating){const r=floating.getBoundingClientRect();placement(floating,r.left,r.top);}});
   function close(){
+    clearFollow();
     state('idle');showVolume(false);autoHidePending=false;inputFocused=false;frameReady=false;pendingAutoStart=false;
     if(frame){try{frame.contentWindow.professorEncerrar?.()}catch(_){}}
     if(panel){panel.remove();panel=null;}frame=null;article=null;
@@ -109,7 +152,7 @@
   }
   function open(ctx,button,autoStart=false,preload=false){
     const requested={...ctx,explainOnStart:autoStart&&ctx.kind==='lei'};
-    if(panel){if(autoStart){article=requested;const note=panel.querySelector('.bu-professor-context');if(note)note.textContent=ctx.norma+' — '+ctx.artigo;if(!frameReady){pendingAutoStart=true;showPanel(true);return;}try{const f=frame?.contentWindow;const ok=ctx.kind==='lei'?f?.professorTrocarContexto?.(requested):f?.professorIniciar?.();if(ok){showPanel(false);return;}}catch(_){}showPanel(true);}else if(!preload)showPanel(panel.classList.contains('bu-professor-hidden'));return;}
+    if(panel){if(autoStart){clearFollow();article=requested;const note=panel.querySelector('.bu-professor-context');if(note)note.textContent=ctx.norma+' — '+ctx.artigo;if(!frameReady){pendingAutoStart=true;showPanel(true);return;}try{const f=frame?.contentWindow;const ok=ctx.kind==='lei'?f?.professorTrocarContexto?.(requested):f?.professorIniciar?.();if(ok){showPanel(false);return;}}catch(_){}showPanel(true);}else if(!preload)showPanel(panel.classList.contains('bu-professor-hidden'));return;}
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io'){
       alert('O professor por voz está disponível na versão GitHub Pages do Banco Unificado.');return;
     }
@@ -136,7 +179,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso20',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso21',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -153,6 +196,8 @@
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
     const d=e.data;if(!d)return;
+    if(d.type==='bu-professor-follow'){followSpeech(d);return;}
+    if(d.type==='bu-professor-follow-clear'){clearFollow();return;}
     if(d.type==='bu-professor-input-focus'){inputFocused=true;fitPanel(true);return;}
     if(d.type==='bu-professor-input-blur'){inputFocused=false;viewportChanged();return;}
     if(d.type==='bu-professor-speed'){if(typeof d.value==='number'&&Number.isFinite(d.value))updateSpeed(d.value,false);return;}
@@ -180,6 +225,7 @@
     if(explicit&&floating)open(current,floating,true);
   }
   function navigate(nextRoute){
+    clearFollow();
     if(current?.kind==='lei'&&/^lei-seca\/(ler|foco)\//.test(nextRoute)){
       try{frame?.contentWindow?.professorSuspenderArtigo?.();}catch(_){}
       showPanel(false);return;
