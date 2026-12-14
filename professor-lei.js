@@ -441,7 +441,7 @@
     if(!e){storyCast(d,[label,...d.allActors.filter(x=>storyRole(x)!==storyRole(label))]);e=d.castEntries?.[0];}
     if(!e||d.focusKey===storyRole(label))return false;
     d.focusKey=storyRole(label);d.focusMark.setAttribute('transform','translate('+e.x+' '+(e.y-55)+')');d.focusMark.setAttribute('opacity',1);
-    const rel=d.relations?.find(r=>r.key===d.currentRelation);storyIllustration(d,label,rel||null);
+    // Upper character focus is independent of the lower conceptual picture.
     e.pulse=0;return true;
   }
   function storyRule(d,x,y,term,width=200){
@@ -491,44 +491,169 @@
       storyAdd(q,'path',{d:'M0 -13 V17 M-15 -7 L-5 -5 M5 -5 L15 -7 M-15 1 L-5 3 M5 3 L15 1',stroke:'#ad865a','stroke-width':1.8,fill:'none'});
     }
   }
-  function storyIllustration(d,label='',rel=null,rule=null){
-    const key=[storyRole(label),rel?.key||'',rule?.s||''].join('|');if(d.illustrationKey===key&&d.illustrationRoot?.isConnected)return;
-    d.illustrationKey=key;d.illustrationRoot?.remove();
+  // Independent, sentence-driven visual vocabulary. These are illustrative
+  // scenes, not literal depictions of requirements, powers or legal outcomes.
+  const storyPictures=[
+    ['defesa','Estado de defesa',/\bestado\s+de\s+defesa\b/g],
+    ['sitio','Estado de sítio',/\bestado\s+de\s+sitio\b/g],
+    ['intervencao','Intervenção federal',/\bintervencao(?:\s+federal)?\b/g],
+    ['calamidade','Calamidade pública',/\b(?:calamidade|enchente|inundac|desastre|catastrofe|desabamento)\w*/g],
+    ['guerra','Guerra e paz',/\b(?:guerra|paz|agressao estrangeira|mobilizacao nacional|forcas armadas)\b/g],
+    ['direitos','Direitos e garantias',/\b(?:liberdad|direitos?|garantias?|reuniao|correspondencia|comunicac|sigilo)\w*/g],
+    ['voto','Votação e deliberação',/\b(?:vot|quorum|maioria|dois tercos|tres quintos|deliber)\w*/g],
+    ['congresso','Congresso Nacional',/\b(?:congresso nacional|camara dos deputados|senado federal|assembleia legislativa|parlamento)\b/g],
+    ['nomeacao','Nomeação e indicação',/\b(?:nomea|indic|designa|escolh|elege|eleic)\w*/g],
+    ['exoneracao','Exoneração e afastamento',/\b(?:exoner|destitu|demiss|afast|dispens)\w*/g],
+    ['documento','Atos e documentos',/\b(?:decret|sancion|promulg|publica|portaria|projeto de lei|edita|expede|regulament|document|certidao)\w*/g],
+    ['veto','Veto, recusa e proibição',/\b(?:vet|rejeit|recus|proibid|vedad|imped)\w*/g],
+    ['autorizacao','Autorização e aprovação',/\b(?:autoriz|aprov|consent|referend|concord)\w*/g],
+    ['delegacao','Delegação de atribuições',/\b(?:deleg|avoca|atribui|competencia)\w*/g],
+    ['prazo','Prazo e duração',/\b(?:prazo|durac|dias|meses|anos|horas|prorrog|periodo|vigencia)\w*/g],
+    ['dinheiro','Orçamento e valores',/\b(?:orcament|tribut|receita|despesa|remuner|pagament|percent|provent|contribu|credito|financeir|valor)\w*/g],
+    ['justica','Justiça e julgamento',/\b(?:julg|tribunal|judici|recurso|sentenca|justica|processo judicial|juiz)\w*/g],
+    ['fiscalizacao','Controle e fiscalização',/\b(?:fiscaliz|control|audit|prestacao de contas|inspec|supervis)\w*/g],
+    ['tratado','Relações internacionais',/\b(?:tratado|acordo internacional|relacoes internacionais|estado estrangeiro|diplomat|embaix|convencao internacional)\w*/g],
+    ['seguranca','Segurança e proteção',/\b(?:seguranca|ordem publica|protec|policia|preserv|risco)\w*/g],
+    ['previdencia','Previdência e benefícios',/\b(?:aposent|pensao|pension|benefici|previdenc|dependente)\w*/g],
+    ['saude','Saúde e assistência',/\b(?:saude|hospital|medic|incapac|doenc|acidente|assistencia)\w*/g],
+    ['educacao','Educação e formação',/\b(?:educacao|ensino|escola|professor|capacit|treinamento)\w*/g],
+    ['administracao','Administração pública',/\b(?:administr|servico publico|ministerio|servidor|orgao|gestao|funcao publica)\w*/g],
+    ['processo','Procedimentos e etapas',/\b(?:proced|process|requer|solicita|encaminh|notific|pedido|protocol)\w*/g],
+    ['familia','Pessoas e família',/\b(?:familia|conjuge|filho|crianca|adolescente|idoso|cidadao|pessoa)\w*/g],
+    ['regra','Regra e exceção',/\b(?:excecao|exceto|salvo|ressalv|condicao|requisit|obrigator|facultativ|regra|criterio)\w*/g]
+  ];
+  function storyPickPicture(text){
+    const t=dynNorm(text);let best=null;
+    for(const [kind,title,re] of storyPictures){
+      re.lastIndex=0;
+      for(const m of t.matchAll(re)){
+        // Specific institutions outrank generic words in the same sentence.
+        const priority=['defesa','sitio','intervencao','calamidade','guerra','tratado'].includes(kind)?3:['administracao','regra','processo','familia'].includes(kind)?0:1;
+        const score=priority*10000+m.index;
+        if(!best||score>best.score)best={kind,title,score,at:m.index};
+      }
+    }
+    if(best)return best;
+    const fallback=[['regra','Regra em contexto'],['processo','Aplicação prática'],['documento','Texto e aplicação'],['administracao','Organização e funcionamento']];
+    let h=0;for(const c of t)h=(Math.imul(h,31)+c.charCodeAt(0))|0;
+    const [kind,title]=fallback[(h>>>0)%fallback.length];return {kind,title,score:-1};
+  }
+  function storyPictureIcon(g,x,y,kind,scale=1){
+    const q=storyAdd(g,'g',{transform:'translate('+x+' '+y+') scale('+scale+')'});
+    const path=(d,fill,stroke='#405c5e',w=2.5)=>storyAdd(q,'path',{d,fill,stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
+    const rect=(x,y,width,height,fill,rx=5)=>storyAdd(q,'rect',{x,y,width,height,rx,fill});
+    const circle=(cx,cy,r,fill)=>storyAdd(q,'circle',{cx,cy,r,fill});
+    if(kind==='city'){
+      rect(-63,4,126,48,'#dce6d9');for(let i=0;i<5;i++){const h=[52,78,44,67,56][i],xx=-59+i*24;rect(xx,-h+40,21,h,['#9ebcbf','#b2c6a8','#e6bc83'][i%3],2);for(let j=0;j<2;j++)for(let k=0;k<2;k++)rect(xx+4+k*8,-h+46+j*13,5,7,'#fff7e6',1);}
+      path('M-72 43 H73','none','#8ea99b',4);
+    }else if(kind==='shield'){
+      path('M0 -48 L43 -33 V-1 Q38 35 0 53 Q-38 35 -43 -1 V-33Z','#4f9980','#397260',3);
+      path('M-19 1 L-5 16 L22 -15','none','#fff8dc',7);
+    }else if(kind==='lock'){
+      path('M-26 -8 V-21 A26 26 0 0 1 26 -21 V-8','none','#607783',8);
+      rect(-36,-8,72,55,'#dca04a',9);circle(0,14,7,'#725232');rect(-3,14,6,15,'#725232',2);
+    }else if(kind==='parliament'){
+      rect(-45,-11,90,55,'#c5d5ce');rect(-9,-55,11,65,'#7daba6',2);rect(6,-55,11,65,'#91beb4',2);
+      path('M-58 15 Q-42 -9 -26 15 Z','#eaf0e8','#9ab8af');path('M24 12 Q43 34 61 12Z','#eaf0e8','#9ab8af');rect(-65,42,130,8,'#9fb9ac');
+    }else if(kind==='document'){
+      path('M-35 -49 H17 L36 -30 V46 H-35Z','#fff8e7','#b89163',3);path('M17 -49 V-30 H36 M-21 -13 H21 M-21 1 H21 M-21 15 H9','none','#b89163',3);
+      circle(20,32,12,'#e7a35b');path('M14 32 L19 37 L27 28','none','#fff',2.5);
+    }else if(kind==='clock'){
+      circle(0,0,46,'#e8bb71');circle(0,0,37,'#fffdf2');
+      for(let i=0;i<12;i++){const r=i*Math.PI/6;circle(Math.sin(r)*30,Math.cos(r)*30,2.4,'#a27e4b');}
+      path('M0 -23 V0 L20 12','none','#6e5947',5);
+    }else if(kind==='calendar'){
+      rect(-47,-36,94,79,'#f9f4e7',8);rect(-47,-36,94,20,'#d78c53',7);
+      path('M-26 -46 V-26 M26 -46 V-26','none','#705c4e',5);
+      for(let y=-5;y<=23;y+=14)for(let x=-29;x<=29;x+=19)rect(x,y,10,9,(x===9&&y===9)?'#d78c53':'#cad9d0',2);
+    }else if(kind==='vote'){
+      rect(-49,-5,98,53,'#80a99b',9);rect(-35,-9,70,11,'#446f64',3);
+      path('M-24 -49 L28 -49 V1 H-24Z','#fffaf0','#93a99b',2);path('M-11 -26 L-1 -16 L17 -36','none','#3f8565',5);
+    }else if(kind==='check'||kind==='cross'){
+      circle(0,0,47,kind==='check'?'#dcecd7':'#f4d7cb');
+      path(kind==='check'?'M-25 0 L-8 18 L27 -22':'M-21 -21 L21 21 M21 -21 L-21 21','none',kind==='check'?'#498762':'#b65c4c',8);
+    }else if(kind==='scales'){
+      path('M0 -43 V39 M-26 40 H26 M-49 -25 H49 M-39 -25 L-60 14 H-18Z M39 -25 L18 14 H60Z','none','#a87e41',4);
+      path('M-62 14 Q-39 39 -16 14 M16 14 Q39 39 62 14','#e7bc6b','#a87e41',2);
+      circle(0,-45,6,'#d39d50');
+    }else if(kind==='money'){
+      rect(-51,-24,88,52,'#81b29a',7);rect(-43,-17,72,38,'#d6e8cd',4);circle(-7,2,13,'#76a88b');
+      storyAdd(q,'text',{x:-7,y:9,'text-anchor':'middle','font-size':20,'font-weight':800,fill:'#fff'},'$');
+      for(let j=0;j<3;j++){rect(17+j*3,19-j*10,36,10,'#dca847',5);}
+    }else if(kind==='globe'){
+      circle(0,0,48,'#83b9cd');path('M-27 -36 Q-3 -43 6 -21 L-3 -8 L17 4 L6 29 L-9 40 L-21 15 L-39 0Z','#84ad78','#6b9b6a',1);path('M21 -35 L38 -21 L43 -2 L21 -9 L15 -21Z','#84ad78','#6b9b6a',1);path('M-48 0 H48 M0 -48 Q-35 0 0 48 M0 -48 Q35 0 0 48','none','#d6e9ed',1.4);
+    }else if(kind==='flood'){
+      path('M-61 -9 L-27 -36 L7 -9 V31 H-61Z','#e4b984','#a48563');rect(-38,2,18,29,'#ae8862',2);
+      path('M-69 12 Q-54 0 -39 12 T-9 12 T21 12 T51 12 T81 12 V46 H-69Z','#7eb5cc','#689eb8');
+      path('M-69 26 Q-54 14 -39 26 T-9 26 T21 26 T51 26 T81 26','none','#e3f3f8',3);
+    }else if(kind==='people'){
+      for(let i=0;i<3;i++){let xx=(i-1)*39;circle(xx,-20,15,['#d7a078','#a96d4f','#eac09b'][i]);rect(xx-19,0,38,39,['#7ca494','#648ca3','#d4a25f'][i],11);path('M'+(xx-6)+' -18 q6 5 12 0','none','#825948',1.8);}
+    }else if(kind==='hospital'){
+      rect(-49,-32,98,78,'#d8e5e2',5);rect(-18,17,36,29,'#99b7b6',3);rect(-8,-22,16,42,'#d67765',2);rect(-21,-9,42,16,'#d67765',2);
+    }else if(kind==='magnify'){
+      circle(-12,-12,34,'#bfdcda');path('M12 12 L44 44','none','#54786f',11);circle(-12,-12,27,'#eff6ed');path('M-30 -20 Q-20 -34 -7 -31','none','#fff',4);
+    }else if(kind==='book'){
+      path('M-52 -35 Q-25 -44 0 -30 Q25 -44 52 -35 V38 Q25 30 0 43 Q-25 30 -52 38Z','#faf3dc','#a9814e',3);path('M0 -30 V43 M-40 -15 L-10 -10 M10 -10 L40 -15 M-40 0 L-10 5 M10 5 L40 0','none','#b79b69',2);
+    }else if(kind==='gear'){
+      for(let i=0;i<8;i++)storyAdd(q,'rect',{x:-7,y:-49,width:14,height:25,rx:3,fill:'#bf9858',transform:'rotate('+(i*45)+')'});circle(0,0,35,'#d7b778');circle(0,0,15,'#fff9e9');
+    }else if(kind==='arrow'){
+      path('M-48 -12 H17 V-30 L53 0 L17 30 V12 H-48Z','#d89346','#bd7431',2);
+    }else if(kind==='warning'){
+      path('M0 -46 L50 39 H-50Z','#f2c47a','#b77b42',3);path('M0 -17 V11 M0 24 V25','none','#965e35',6);
+    }else{
+      rect(-48,-43,96,86,'#f0e3c7',9);for(let i=0;i<3;i++){path('M-33 '+(-22+i*22)+' l7 7 12 -13','none','#568b6c',3);rect(-8,-24+i*22,36,5,'#ae9e78',2);}
+    }
+  }
+  const storyPictureLayouts={
+    defesa:['city','shield','people'],sitio:['parliament','lock','document'],intervencao:['city','document','shield'],calamidade:['flood','warning','people'],guerra:['globe','shield','document'],direitos:['people','scales','shield'],voto:['people','vote','check'],congresso:['parliament','vote','document'],nomeacao:['document','arrow','people'],exoneracao:['document','cross','people'],documento:['book','document','check'],veto:['document','cross','scales'],autorizacao:['document','check','parliament'],delegacao:['document','arrow','gear'],prazo:['calendar','clock','document'],dinheiro:['document','money','gear'],justica:['book','scales','document'],fiscalizacao:['document','magnify','check'],tratado:['globe','document','check'],seguranca:['city','shield','people'],previdencia:['people','money','calendar'],saude:['people','hospital','shield'],educacao:['book','people','check'],administracao:['parliament','gear','people'],processo:['document','arrow','check'],familia:['people','shield','book'],regra:['book','check','warning']
+  };
+  function storyIllustration(d,phrase='',opts={}){
+    const picture=storyPickPicture(phrase||d.nodes[d.sceneIndex]?.label||'');
+    const key=picture.kind+'|'+(opts.sentenceKey||'topic');
+    if(d.illustrationKey===key&&d.illustrationRoot?.isConnected)return;
+    d.illustrationKey=key;d.pictureKind=picture.kind;d.illustrationRoot?.remove();
     const g=storyAdd(d.ink,'g');d.illustrationRoot=g;
     storyAdd(g,'rect',{x:18,y:250,width:624,height:322,rx:19,fill:'#fffdf8',stroke:'#e7decb'});
-    storyAdd(g,'path',{d:'M28 464 Q160 414 305 467 T632 452 V552 H28Z',fill:'#e8edda'});
-    storyAdd(g,'path',{d:'M28 506 Q160 472 318 514 T632 491 V552 H28Z',fill:'#dce8d6'});
-    for(const [x,y] of [[78,310],[574,305]]){
-      storyAdd(g,'path',{d:'M'+(x-30)+' '+y+' q-3 -14 13 -15 q8 -22 25 -10 q19 -4 24 13 q14 0 16 12Z',fill:'#e4eff0'});
+    storyAdd(g,'rect',{x:32,y:294,width:596,height:236,rx:17,fill:picture.kind==='sitio'?'#eee5da':picture.kind==='calamidade'?'#e8f1f3':'#edf2e9'});
+    storyAdd(g,'circle',{cx:330,cy:404,r:104,fill:picture.kind==='sitio'?'#ead9c0':'#dde9da'});
+    storyAdd(g,'path',{d:'M34 491 Q164 466 310 501 T626 482 V528 H34Z',fill:'#d7e4d1'});
+    const icons=storyPictureLayouts[picture.kind]||storyPictureLayouts.regra;
+    // Each composition is independent of the upper character cards.
+    let variant=0;for(const c of opts.sentenceKey||'')variant=(Math.imul(variant,31)+c.charCodeAt(0))|0;
+    const mode=(variant>>>0)%3;
+    storyPictureIcon(g,145,419,icons[0],mode===1?1.18:1.05);
+    storyPictureIcon(g,330,404,icons[1],mode===2?1.18:1.42);
+    storyPictureIcon(g,515,419,icons[2],mode===1?1.18:1.05);
+    if(/constituicao federal/i.test(dynNorm(d.ctx.norma))&&['defesa','sitio','intervencao','guerra','congresso','tratado'].includes(picture.kind))storyFlag(g,550,304);
+    storyWords(g,picture.title,330,278,590,21,'#87562d',1);
+    const short=String(phrase||'').trim().replace(/\s+/g,' ');
+    if(short&&opts.sentenceKey){
+      const words=short.split(' ');const caption=words.length>16?words.slice(0,16).join(' ')+'…':short;
+      storyWords(g,caption,330,548,594,15,'#52675c',2);
+    }else storyWords(g,'Ilustração conceitual',330,548,594,14,'#65756b',1);
+  }
+  function storySentence(d,chunk){
+    // Use audible transcript events. Switch as soon as a distinct concept
+    // appears; completed sentences also get a new composition.
+    d.pictureBuffer=((d.pictureBuffer||'')+' '+String(chunk||'')).replace(/\s+/g,' ').slice(-1500);
+    const parts=d.pictureBuffer.match(/[^.!?]+[.!?]+(?=\s|$)/g)||[];
+    const tail=d.pictureBuffer.replace(/^[\s\S]*[.!?](?=\s|$)/,'').trim();
+    if(parts.length){
+      const complete=parts[parts.length-1].trim();
+      const k=dynNorm(complete);
+      if(k.split(/\s+/).length>=3&&k!==d.lastPictureSentence){
+        d.lastPictureSentence=k;d.pictureSerial=(d.pictureSerial||0)+1;
+        storyIllustration(d,complete,{sentenceKey:d.pictureSerial+':'+k});
+      }
+      d.pictureBuffer=tail;
     }
-    const building=storyAdd(g,'g',{transform:'translate(330 350)'});
-    storyAdd(building,'path',{d:'M-66 -17 L0 -52 L66 -17Z',fill:'#c2d3cd',stroke:'#a6bcb3','stroke-width':2});
-    storyAdd(building,'rect',{x:-57,y:-17,width:114,height:80,rx:3,fill:'#e5e8df'});
-    for(let j=-42;j<=42;j+=21)storyAdd(building,'rect',{x:j-4,y:-7,width:8,height:59,rx:2,fill:'#b9cec5'});
-    storyAdd(building,'rect',{x:-66,y:54,width:132,height:9,rx:3,fill:'#a9c2b7'});
-    if(/constituicao federal|federal|republica/i.test(dynNorm(d.ctx.norma+' '+(label||'')+' '+(rel?.a||''))))storyFlag(g,572,295);
-    const cast=rel?[rel.a,rel.b]:label?[label]:d.allActors.slice(0,2);
-    const layer=storyAdd(g,'g',{transform:'translate(0 232)'});
-    // Reuse the exact same character artwork as the upper cast, without adding
-    // the lower drawing to the focus or animation queue.
-    const originalLayer=d.castLayer,originalStory=d.story;
-    d.castLayer=layer;d.story=[];
-    if(cast.length===2){
-      storyActor(d,124,176,cast[0],0,180);
-      storyActor(d,536,176,cast[1],1,180);
-      if(rel)storyLink(d,330,165,rel.label);
-      else storySymbol(layer,330,178,'book');
-    }else if(cast.length===1){storyActor(d,330,176,cast[0],0,220);storySymbol(layer,112,176,rule?.type||'book');storySymbol(layer,548,176,'book');}
-    else{storyDocument(d,190,176,'Texto legal',190);storySymbol(layer,470,176,rule?.type||'book');}
-    storyRun(d);d.story=originalStory;d.castLayer=originalLayer;
-    const heading=rel?rel.label:rule?rule.s:label||d.nodes[d.sceneIndex]?.label||'Aplicação da lei';
-    storyWords(g,heading,330,278,578,18,'#93602e',2);
-    if(rel)storyWords(g,rel.a+' → '+rel.b,330,532,600,15,'#36594d',2);
-    else if(rule)storyWords(g,rule.s,330,532,600,15,'#36594d',2);
-    else storyWords(g,'Acompanhe a explicação da professora.',330,540,600,15,'#596b64',2);
+    const current=d.pictureBuffer.trim(),pick=storyPickPicture(current);
+    if(current&&pick.score>=0&&pick.kind!==d.pictureKind){
+      storyIllustration(d,current,{sentenceKey:'topic:'+pick.kind});
+    }
   }
   function dynScene(d,n){
-    dynStop(d);d.queue=[];d.ink.replaceChildren();d.hand.setAttribute('opacity',0);d.story=[];d.illustrationRoot=null;d.illustrationKey='';d.castRoot=null;d.castLayer=null;d.castEntries=[];d.focusKey='';d.currentRelation='';d.lastSpeech='';d.special=false;d.clarifying=false;d.terms=[...new Map((n.items||[n]).flatMap(item=>dynTerms(item)).map(t=>[dynNorm(t.s),t])).values()];
+    dynStop(d);d.queue=[];d.ink.replaceChildren();d.hand.setAttribute('opacity',0);d.story=[];d.illustrationRoot=null;d.illustrationKey='';d.pictureKind='';d.pictureBuffer='';d.lastPictureSentence='';d.pictureSerial=0;d.castRoot=null;d.castLayer=null;d.castEntries=[];d.focusKey='';d.currentRelation='';d.lastSpeech='';d.special=false;d.clarifying=false;d.terms=[...new Map((n.items||[n]).flatMap(item=>dynTerms(item)).map(t=>[dynNorm(t.s),t])).values()];
     d.svg.setAttribute('viewBox','0 0 660 590');d.svg.setAttribute('aria-label','Personagens e ilustração estática da cena em explicação');
     storyAdd(d.ink,'rect',{width:660,height:590,rx:18,fill:'#f6f2e9'});
     storyAdd(d.ink,'rect',{x:18,y:15,width:624,height:64,rx:13,fill:'#fffdf8'});
@@ -588,7 +713,7 @@
     }
     matches.sort((a,b)=>b.at-a.at);
     const chosen=matches[0]?.r;
-    if(chosen&&chosen.key!==d.currentRelation){storyCast(d,[chosen.a,chosen.b],chosen);storyIllustration(d,'',chosen);changed=true;}
+    if(chosen&&chosen.key!==d.currentRelation){storyCast(d,[chosen.a,chosen.b],chosen);changed=true;}
     let newest=null;
     for(const label of d.allActors||[]){
       const k=storyRole(label),at=t.lastIndexOf(k);
@@ -605,14 +730,6 @@
       if(e.seen.has(k)||!(t.includes(k)||(words.length>=2&&words.slice(0,3).every(w=>t.includes(w)))))continue;
       e.seen.add(k);e.pulse=380;changed=true;e.elapsed=Math.max(e.elapsed,e.delay+230);
     }
-    // Static symbols replace movement when a requirement is mentioned.
-    let ruleHit=null;
-    for(const rule of d.terms.filter(x=>['time','vote','warn'].includes(x.type))){
-      const k=storyRole(rule.s),at=t.lastIndexOf(k);
-      if(at<0||at+k.length<t.length-105||prev.lastIndexOf(k)===at&&t.startsWith(prev))continue;
-      if(!ruleHit||at>ruleHit.at)ruleHit={rule,at};
-    }
-    if(ruleHit&&!chosen){const label=newest?.label||d.castEntries?.find(x=>storyRole(x.actor)===d.focusKey)?.actor||'';storyIllustration(d,label,null,ruleHit.rule);changed=true;}
     if(changed)storyRun(d);
   }
 
@@ -796,7 +913,7 @@
     const d=diagramState;if(!d||!article?.diagramMode||msg.key!==article.key||msg.lessonRun!==article.lessonRun||typeof msg.chunk!=='string'||d.audioIndex<0)return;
     d.clarifying=!!msg.clarifying;if(d.clarifying){d.live.textContent=String(msg.recent||msg.chunk).slice(-850);return;}
     const index=d.audioIndex,prev=d.notes.get(index)||'';
-    d.notes.set(index,(prev+' '+msg.chunk).replace(/\s+/g,' ').slice(-1800));if(d.selected===index)d.live.textContent=d.notes.get(index);dynFollow(d,d.notes.get(index));dynFooterFollow(d,d.notes.get(index));
+    d.notes.set(index,(prev+' '+msg.chunk).replace(/\s+/g,' ').slice(-1800));if(d.selected===index)d.live.textContent=d.notes.get(index);dynFollow(d,d.notes.get(index));storySentence(d,msg.chunk);
   }
   function diagramOpen(ctx){
     if(!ctx||ctx.kind!=='lei'||!ctx.texto)return false;
