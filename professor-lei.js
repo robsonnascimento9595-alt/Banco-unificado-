@@ -165,7 +165,7 @@
   // Lousa de aula: somente notas didáticas faladas, separadas por questão e fase.
   let board=null,boardBody=null,boardLauncher=null,boardContext=null,boardBuffer='',boardOpened=false,boardRows=[],boardStatus=null;
   function boardSubject(s){const n=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return /portugues/.test(n)?'Português':/raciocinio logico|\brlm\b|matematica|estatistica/.test(n)?'RLM':/informatica/.test(n)?'Informática':'';}
-  function boardId(ctx){return ctx?.kind==='questao'&&ctx.board&&ctx.qid?'bu3-lousa-v1:'+encodeURIComponent(ctx.qid)+':'+ctx.phase:'';}
+  function boardId(ctx){return ['questao','aula'].includes(ctx?.kind)&&ctx.board&&ctx.qid?'bu3-lousa-v1:'+encodeURIComponent(ctx.qid)+':'+ctx.phase:'';}
   function boardRead(ctx){try{const a=JSON.parse(localStorage.getItem(boardId(ctx))||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.text==='string'&&typeof x.type==='string').slice(-60):[];}catch(_){return [];}}
   const boardStyle=document.createElement('style');
   boardStyle.textContent=[
@@ -220,8 +220,8 @@
     if(!boardId(ctx)){boardClose();return;}
     if(boardId(boardContext)!==boardId(ctx)){boardClose();boardContext=ctx;boardRows=boardRead(ctx);}
     else boardContext=ctx;
-    const host=document.getElementById('qm');if(!host)return;
-    if(!boardLauncher?.isConnected){boardLauncher=document.createElement('div');boardLauncher.className='bu-board-launcher';const b=document.createElement('button');b.type='button';b.onclick=()=>boardShow(boardContext);const hint=document.createElement('small');hint.textContent='Acompanha a professora e guarda as notas por questão.';boardLauncher.append(b,hint);host.prepend(boardLauncher);}
+    const host=document.getElementById(ctx.kind==='aula'?'bu-basic-board-host':'qm');if(!host)return;
+    if(!boardLauncher?.isConnected){boardLauncher=document.createElement('div');boardLauncher.className='bu-board-launcher';const b=document.createElement('button');b.type='button';b.onclick=()=>boardShow(boardContext);const hint=document.createElement('small');hint.textContent=ctx.kind==='aula'?'Anotações salvas por assunto.':'Acompanha a professora e guarda as notas por questão.';boardLauncher.append(b,hint);host.prepend(boardLauncher);}
     boardUpdateLabel();
   }
   function boardNormalize(text,type){
@@ -429,13 +429,19 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso28',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso29',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
   function attach(l){
     if(!l?.a||!Array.isArray(l.a.texto)||!l.a.texto.length){detach();return;}
     mount({key:'lei:'+l.n.id+'/'+l.a.id+'/'+l.v,norma:String(l.n.nome||''),artigo:String(l.a.rotulo||''),texto:l.a.texto.join('\n'),versao:l.v==='prova'?'Versão de prova':'Consulta atual',fonte:String(l.a.fonte||l.n.fonte||''),situacao:String(l.a.status||''),kind:'lei'});
+  }
+  function lesson(context,meta={},start=false){
+    const board=boardSubject(meta.subject),qid=String(meta.id||'').slice(0,220);
+    if(!board||!qid||typeof context!=='string'||!context.trim())return;
+    const ctx={key:'aula:'+qid,norma:board,artigo:String(meta.topic||'Aula'),texto:context,leitura:'',versao:'Aula por assunto',fonte:'',situacao:'',kind:'aula',phase:'aula',board,qid,topic:String(meta.topic||'').slice(0,200)};
+    mount(ctx);if(start&&floating){boardShow(ctx,true);open(ctx,floating,true);}
   }
   function question(qi,context,phase='treino',leitura='',meta={}){
     if(typeof context!=='string'||!context.trim()){detach();return;}
@@ -484,6 +490,6 @@
     }
     detach();
   }
-  window.BUProfessor={attach,question,essay,coach,directed,navigate,close:detach};
+  window.BUProfessor={attach,question,lesson,essay,coach,directed,navigate,close:detach};
   window.addEventListener('pagehide',close);
 })();
