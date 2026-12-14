@@ -64,6 +64,22 @@ details.pmh>summary{cursor:pointer;list-style:none;display:flex;justify-content:
 .bu-foco-folded .bu-foco-head>[data-bu-directed-toggle]{display:flex!important;align-items:center;gap:8px;width:100%!important;min-height:36px!important;height:auto!important;margin:0!important;padding:6px 11px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit;text-align:left;border-radius:9px;font:600 .85rem/1.3 system-ui,sans-serif;touch-action:manipulation}
 .bu-foco-folded [data-bu-directed-toggle] .bu-foco-compact-title,.bu-foco-folded [data-bu-directed-toggle] .bu-foco-compact-status,.bu-foco-folded [data-bu-directed-toggle] .bu-foco-compact-arrow{display:inline!important}
 .bu-foco-compact-title{flex:1;min-width:0}.bu-foco-compact-status{font-size:.78rem;color:var(--mut,#71685d);white-space:nowrap}.bu-foco-compact-status.bu-foco-ok{color:#35784a;font-weight:700}.bu-foco-compact-arrow{opacity:.55;font-size:1rem}.bu-foco-folded [data-bu-directed-toggle][aria-disabled=true]{cursor:default}.bu-foco-compact-status:not(.bu-foco-ok){color:var(--g7,#a9572a);font-weight:700}.bu-foco-concluidos{margin:8px 0;padding:0 10px!important;border-radius:10px}.bu-foco-concluidos>summary,.bu-foco-dispositivo>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px;font:650 .86rem/1.35 system-ui,sans-serif}.bu-foco-concluidos>summary::-webkit-details-marker,.bu-foco-dispositivo>summary::-webkit-details-marker{display:none}.bu-foco-concluidos>summary:after,.bu-foco-dispositivo>summary:after{content:'⌄';margin-left:auto;opacity:.65}.bu-foco-concluidos[open]>summary:after,.bu-foco-dispositivo[open]>summary:after{content:'⌃'}.bu-foco-concluidos>summary .bu-foco-contagem{color:#35784a;font-size:.8rem;margin-left:auto}.bu-foco-concluidos>summary:after{margin-left:0}.bu-foco-concluidos-lista{padding-bottom:6px}.bu-foco-revisao-texto{white-space:normal!important}.bu-foco-dispositivo{margin:4px 0!important;border:1px solid var(--line);border-radius:8px;padding:0 10px}.bu-foco-dispositivo>p{margin:4px 0 12px;white-space:pre-wrap}.bu-foco-dispositivo>summary{color:var(--g7)}.bu-foco-dispositivo>summary .bu-foco-dispositivo-tema{font-weight:400;color:var(--mut);font-size:.76rem}.bu-foco-artigo.bu-foco-revisao .bu-foco-actions [data-bu-study-parei]{display:none}
+.bu-foco-artigo:not(.bu-foco-folded){padding:12px 15px!important}
+.bu-foco-artigo:not(.bu-foco-folded) .bu-foco-head{display:flex;align-items:center;justify-content:flex-start!important;flex-wrap:wrap;gap:5px 7px;margin:0 0 5px!important}
+.bu-foco-artigo:not(.bu-foco-folded) .bu-foco-head h3{font-size:1rem;line-height:1.3;flex:1 1 140px;margin:0}
+.bu-foco-artigo:not(.bu-foco-folded) .bu-foco-head .sm,.bu-foco-artigo .bu-foco-actions .sm,.bu-foco-exercicios .sm{font-size:.73rem!important;font-weight:650;line-height:1.25;min-height:30px!important;padding:4px 8px!important;border:1px solid var(--line);border-radius:7px;margin:0!important;box-shadow:none;background:transparent;white-space:normal}
+.bu-foco-artigo .bu-foco-head [data-bu-directed-talk] img{width:17px!important;height:17px!important;margin-right:3px!important}
+.bu-foco-artigo .bu-foco-actions{gap:5px!important;margin:3px 0 8px!important;align-items:center}
+.bu-foco-artigo .bu-foco-actions [data-bu-study-status]{font-size:.75rem}
+.bu-foco-artigo .bu-foco-info{margin:5px 0 12px}
+.bu-foco-exercicios{border:1px solid var(--line);border-radius:9px;padding:0 10px;margin:9px 0 0!important;background:transparent}
+.bu-foco-exercicios>summary{display:flex;align-items:center;gap:8px;min-height:34px;font:650 .8rem/1.3 system-ui,sans-serif;list-style:none;cursor:pointer;color:var(--mut)}
+.bu-foco-exercicios>summary::-webkit-details-marker{display:none}.bu-foco-exercicios>summary:after{content:'⌄';margin-left:auto}.bu-foco-exercicios[open]>summary:after{content:'⌃'}
+.bu-foco-exercicios-acoes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0 10px}
+.bu-foco-exercicios-acoes small{font-size:.73rem}
+#bu-foco-fila-pendente .bu-foco-contagem{color:var(--g7,#a9572a)}
+#bu-foco-atual:empty{display:none}
+@media(max-width:480px){.bu-foco-artigo:not(.bu-foco-folded){padding:10px!important}.bu-foco-artigo:not(.bu-foco-folded) .bu-foco-head h3{flex-basis:100%}.bu-foco-artigo:not(.bu-foco-folded) .bu-foco-head .sm{font-size:.71rem!important;padding:4px 6px!important}}
 .card.bu-foco-resumo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 9px;padding:6px 9px!important;min-height:0!important;margin:5px 0!important;box-shadow:none!important}.bu-foco-norma{font:650 .85rem/1.3 system-ui,sans-serif;flex:1 1 110px;min-width:0}.bu-foco-resumo-acoes{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto;justify-content:flex-end}.bu-foco-resumo-acoes .sm{font-size:.72rem!important;line-height:1.25!important;padding:5px 8px!important;min-height:30px!important;margin:0!important;white-space:normal}.bu-foco-resumo-acoes .sm:first-child{color:#9b4a25;border-color:#dbb395}@media(max-width:440px){.bu-foco-resumo-acoes{margin-left:0;justify-content:flex-start}}
 .bu-foco-info{margin:7px 0 12px;color:var(--mut,#71685d);font-size:.8rem}.bu-foco-info>summary{cursor:pointer;font-weight:500}.bu-foco-info p{margin:7px 0;font-size:.85rem}
 
@@ -671,7 +687,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=91"></script>
+<script src="professor-lei.js?v=92"></script>
 <script src="sync-privado.js?v=diag2"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -4378,7 +4394,7 @@ function leiDiagFoco(n,retomar=''){
     <details class="card"><summary>Revisões internas vencidas (${s.avaliados.filter(x=>x.vencida).length})</summary>
     <p class="mut">Marcos em 1, 3, 7, 15 e 30 dias. Uma nova resposta segura em questão inédita comprova a revisão.</p>
     ${s.avaliados.filter(x=>x.vencida).map(x=>`<p>${esc(x.a.rotulo)} · ${x.marcos.filter(m=>m.em<=Date.now()).map(m=>m.d+' d').join(', ')} · ${fila(x).length?`<button class="sm" data-ld-art="${esc(x.a.id)}">Revisar</button>`:'Sem questões novas'} </p>`).join('')||'<p>Nenhuma revisão vencida.</p>'}</details>
-    <details class="card bu-foco-concluidos" id="bu-foco-concluidos" hidden><summary><span>Artigos concluídos</span><span class="bu-foco-contagem" data-bu-completed-count>0 · OK</span></summary><div class="bu-foco-concluidos-lista"></div></details><div id="bu-foco-pendentes">
+    <details class="card bu-foco-concluidos" id="bu-foco-concluidos" hidden><summary><span>Artigos concluídos</span><span class="bu-foco-contagem" data-bu-completed-count>0 · OK</span></summary><div class="bu-foco-concluidos-lista"></div></details><div id="bu-foco-atual"></div><details class="card bu-foco-concluidos" id="bu-foco-fila-pendente" hidden><summary><span>Artigos pendentes</span><span class="bu-foco-contagem" data-bu-pending-count>0 · Pendente</span></summary><div id="bu-foco-pendentes" class="bu-foco-concluidos-lista"></div></details><div id="bu-foco-montagem">
     ${fracos.map(linha=>{
       const {a,h,nota,itens,radar,prioridade,marcos}=linha;
       const historico=itens.some(it=>it.emRevisao),integral=LS.get('bu3-foco-integral-v1:'+n.id+'/'+a.id,null)!==null,pontos=historico||integral?null:leiDiagTrechos(a,h),texto=pontos?[...new Set([0,...pontos])].map(i=>a.texto[i]):a.texto;
@@ -4390,7 +4406,7 @@ function leiDiagFoco(n,retomar=''){
       <p class="mut">${pontos?'Trechos explicitamente vinculados com caput para contexto.':'Artigo integral: a referência disponível não permite recortar com segurança.'} ${marcos.length?'Próxima revisão pendente: '+formatar(marcos[0].em)+'.':''}</p></details>
       ${radar.map(r=>r.pegadinha?`<p><b>Ponto de atenção do radar</b> · ${esc(r.pegadinha)}</p>`:'').join('')}
       <div class="lei-texto" style="font-family:Literata,serif;white-space:pre-wrap">${(()=>{const temas=leiTemasPlano(n,a,texto);return texto.map((t,k)=>`<p${leiTemaAtributo(temas,k)}>${leiNegrito(t)}</p>`).join('')})()}</div>
-      <details><summary>Respostas e justificativas</summary>${h.filter(x=>x.k!==x.q.a||x.c!=='alta').map(x=>{
+      <details class="bu-foco-exercicios"><summary>Exercícios e revisão</summary><details><summary>Respostas e justificativas</summary>${h.filter(x=>x.k!==x.q.a||x.c!=='alta').map(x=>{
          if(!v.has(x.id)||v.get(x.id).sig!==x.sig)return `<p>Resposta histórica preservada · questão temporariamente bloqueada para revisão legislativa.</p>`;
         const motivo=x.motivo??(x.distrator||(x.c==='baixa'?'Chute':''));
         return `<p><b>${esc(fonte(x.q))}</b> · ${x.k===x.q.a?'Acerto com dúvida ou chute':'Erro'}<br>${esc(x.q.fundamentacao_legal||'')}
@@ -4399,9 +4415,9 @@ function leiDiagFoco(n,retomar=''){
             ${LEI_DIAG_MOTIVOS.map(m=>`<option ${motivo===m?'selected':''}>${esc(m)}</option>`).join('')}</select></label>
           ${motivo&&leiDiagFila(v,reg,s,{motivo}).length?`<button class="sm" data-ld-treino="${esc(motivo)}">Treinar este distrator</button>`:''}</p>`;
       }).join('')}</details>
-      <button class="sm" data-ld-art="${esc(a.id)}" ${fila(linha).length?'':'disabled'}>Resolver questões deste dispositivo</button>
+      <div class="bu-foco-exercicios-acoes"><button class="sm" data-ld-art="${esc(a.id)}" ${fila(linha).length?'':'disabled'}>Resolver questões deste dispositivo</button>
       ${fila(linha).length?'':'<small class="mut">Sem questão inédita vinculada.</small>'}
-      <button class="sm" data-go="${leiRota(n,a,'prova',true)}">Abrir no leitor para marcar e anotar</button></div></section>`;
+      <button class="sm" data-go="${leiRota(n,a,'prova',true)}">Abrir no leitor para marcar e anotar</button></div></details></div></section>`;
     }).join('')||'<section class="card"><p>Nenhum ponto a fortalecer identificado nas respostas disponíveis.</p></section>'}</div>
     <details class="card"><summary>Artigos ainda não avaliados (${nao.length})</summary>${nao.map(x=>`<button class="lnk" data-go="${leiRota(n,x.a,'prova',true)}">${esc(x.a.rotulo)}${x.itens.length?' · aguardando diagnóstico':' · sem questão vinculada'}</button>`).join('')}</details>
     <p class="mut">Marcar a leitura ou anotar o texto não altera o domínio. Versão de prova do acervo · ${esc(leiAcervo.corte)}.</p>`+leiDiagPraticaExterna(n)+leiDiagMetodo());
@@ -4416,7 +4432,7 @@ function leiDiagFoco(n,retomar=''){
     const isPending=card=>!!card&&!leiFocoConcluido(leiEstado(),n.id,card.dataset.buDirected);
     const currentPending=()=>focoCards.find(isPending)||null;
     let focusedCard=null;
-    const grupo=document.getElementById('bu-foco-concluidos'),lista=grupo?.querySelector('.bu-foco-concluidos-lista'),pendentes=document.getElementById('bu-foco-pendentes');
+    const grupo=document.getElementById('bu-foco-concluidos'),lista=grupo?.querySelector('.bu-foco-concluidos-lista'),pendentes=document.getElementById('bu-foco-pendentes'),grupoPendentes=document.getElementById('bu-foco-fila-pendente'),atual=document.getElementById('bu-foco-atual');
     const done=card=>!!card&&leiFocoConcluido(leiEstado(),n.id,card.dataset.buDirected);
     const originalTexts=new WeakMap();
     function deviceLabel(line,index){
@@ -4453,14 +4469,15 @@ function leiDiagFoco(n,retomar=''){
       }
     }
     function organizeCompleted(){
-      if(!grupo||!lista||!pendentes)return;
-      let count=0;
+      if(!grupo||!lista||!pendentes||!grupoPendentes||!atual)return;
+      let count=0,pendingCount=0;const active=currentPending();
       for(const card of focoCards){
         const completed=done(card);reviewText(card,completed);
-        (completed?lista:pendentes).append(card);
-        if(completed)count++;
+        (completed?lista:card===active?atual:pendentes).append(card);
+        if(completed)count++;else if(card!==active)pendingCount++;
       }
       grupo.hidden=count===0;grupo.querySelector('[data-bu-completed-count]').textContent=count+' · ✓ OK';
+      grupoPendentes.hidden=pendingCount===0;grupoPendentes.querySelector('[data-bu-pending-count]').textContent=pendingCount+' · Pendente';
     }
     grupo?.addEventListener('toggle',()=>{if(grupo.open)return;for(const c of focoCards.filter(done)){setFold(c,true);for(const d of c.querySelectorAll('.bu-foco-dispositivo'))d.open=false;}},{signal:controller.signal});
     const focusCard=(card,remember=false)=>{
@@ -4509,7 +4526,7 @@ function leiDiagFoco(n,retomar=''){
       if(card&&!leiFocoConcluido(leiEstado(),n.id,card.dataset.buDirected))return;
       if(card)window.BUProfessor?.collapseDirected?.(n.id,card.dataset.buDirected);
       const next=currentPending();
-      organizeCompleted();for(const c of focoCards)setFold(c,c!==next);
+      organizeCompleted();grupo.open=false;grupoPendentes.open=false;for(const c of focoCards){setFold(c,c!==next);for(const d of c.querySelectorAll('.bu-foco-exercicios'))d.open=false;}
       LS.set(focoFoldKey,[...focoRecolhidos]);
       if(next)focusCard(next,true);else{focusedCard=null;window.BUProfessor?.close();}
     }
