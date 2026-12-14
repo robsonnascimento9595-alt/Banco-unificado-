@@ -680,6 +680,17 @@ body.lei-full .lei-side{background:rgba(255,255,255,.6)!important;border-color:r
 .stem,.alt .qtext,.alt .body .qtext,.tx,.apoio .tx,.lei-texto,.nota-alternativa,.exp,.simp,.peg,.cur,.rc,.er-item p,.lei-leitor .lei-texto p,.lei-texto li{font-family:var(--rd)!important;color:var(--rdink);font-optical-sizing:auto;letter-spacing:.005em;word-spacing:.03em;font-variant-ligatures:common-ligatures}
 .stem{line-height:1.7}.alt .qtext{line-height:1.6}.tx{line-height:1.8!important}
 .lei-texto{line-height:1.8!important;max-width:68ch}.lei-texto b{font-weight:700}
+/* Leitura direcionada compacta: aproveitar a largura disponível sem cortar o texto. */
+.bu-foco-artigo .lei-texto{font-size:clamp(14px,1.65vw,16px)!important;line-height:1.36!important;letter-spacing:normal!important;word-spacing:normal!important;max-width:none!important;width:100%;margin:6px 0 8px;white-space:normal}
+.bu-foco-artigo .lei-texto p,.bu-foco-artigo .lei-texto li{font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;word-spacing:inherit!important;margin:0 0 5px!important}
+.bu-foco-artigo .lei-texto p:last-child{margin-bottom:0!important}
+.bu-foco-artigo .lei-texto [data-lei-tema]::before{font-size:.76rem;line-height:1.2;padding:3px 7px;margin:9px 0 5px;border-left-width:3px;border-radius:4px}
+.bu-foco-artigo .lei-texto ul.lei-lst,.bu-foco-artigo .lei-texto ul.lei-sub{margin:3px 0 5px;padding-left:18px}
+.bu-foco-artigo .lei-texto .lei-par,.bu-foco-artigo .lei-texto .lei-cx{margin:4px 0}
+.bu-foco-artigo .bu-foco-dispositivo>p{margin:3px 0 7px!important}
+.bu-foco-artigo .bu-foco-info{margin:3px 0 5px}
+@media(max-width:480px){.bu-foco-artigo .lei-texto{font-size:14px!important;line-height:1.36!important}}
+
 body.lei-full .lei-texto{font-family:var(--rd)!important;color:#2b2723!important;line-height:1.85!important}
 body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 .alt.cut .qtext{color:var(--mut)}
@@ -687,7 +698,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=92"></script>
+<script src="professor-lei.js?v=93"></script>
 <script src="sync-privado.js?v=diag2"></script>
 <script type="application/json" id="cronogramas-dados">
 [
