@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Professor ao Vivo — teste de voz</title><style>body{background:#f6efe4;color:#2a2420;font:17px/1.55 system-ui,sans-serif;margin:0;padding:20px}main{max-width:620px;margin:auto;background:#fffdf8;padding:24px;border:1px solid #e7dccb;border-radius:18px}h1{font-size:25px}button,input,select{font:inherit;padding:12px;border-radius:9px;border:1px solid #a9572a;box-sizing:border-box}input,select{width:100%;margin:8px 0}button{background:#a9572a;color:white;margin:5px 3px 5px 0;cursor:pointer}button:disabled{opacity:.45}small{color:#6e6259}#status{padding:12px;background:#f6efe4;border-radius:8px;overflow-wrap:anywhere}label{display:block}.robo-head{display:flex;align-items:center;gap:12px}.robo-head img{width:64px;height:64px;flex:none;border-radius:50%}.robo-head h1{margin:0}.robo-head[data-state=listening] img{box-shadow:0 0 0 4px #81ad9c55}</style></head><body><main><div class="robo-head" id="roboHead" data-state="idle"><img src="professora-idle.svg" alt=""><h1>Professor ao Vivo</h1></div><p id="intro">Teste experimental de conversação em tempo real com Gemini. Use fones de ouvido, se possível.</p><p id="lawContext" hidden></p><div id="accessEntry"><label for="pw">Senha exclusiva do professor (primeiro acesso)</label><input id="pw" type="password" autocomplete="off" minlength="32" spellcheck="false" enterkeyhint="go"><label style="font-size:14px"><input id="rememberAccess" type="checkbox" checked style="width:auto;margin-right:6px">Lembrar neste aparelho mesmo após fechar o navegador</label></div><small>Em aparelho pessoal, a senha é lembrada por padrão. Fica no armazenamento local do navegador, acessível a scripts deste site. Desmarque se preferir lembrar só nesta aba.</small><p><small id="savedAccess"></small> <button type="button" id="forgetAccess" hidden>Esquecer senha</button></p><label for="voice">Voz do professor</label><select id="voice"><option value="Charon" selected>Charon — masculina, didática</option><option value="Orus">Orus — masculina, firme</option><option value="Puck">Puck — masculina, animada</option><option value="">Voz original (compatibilidade)</option></select><small>Escolha a voz antes de iniciar. Para trocar, encerre a sessão e inicie outra.</small><label for="profVolume">Volume da professora: <output id="profVolumeValue">40%</output></label><input type="range" id="profVolume" min="0" max="300" step="5" value="40" aria-label="Volume da professora" style="padding:0;accent-color:#a9572a"><small>Controla apenas a voz da professora. Acima de 100% há amplificação; aumente aos poucos.</small><label for="profSpeed">Velocidade: <output id="profSpeedValue">1,00×</output></label><input type="range" id="profSpeed" min="0.75" max="1.5" step="0.05" value="1" aria-label="Velocidade da voz" style="padding:0;accent-color:#a9572a"><small>A mudança de velocidade vale para os próximos trechos de áudio; pode mudar um pouco o tom da voz.</small><p><small>O microfone fica fechado até você tocar no botão para falar. Somente o áudio desse intervalo e suas mensagens serão enviados ao Gemini. O teste não grava áudio nem guarda transcrições. A senha de acesso é lembrada nesta aba ou, se autorizado, neste aparelho. A sessão termina após 9 minutos, ou antes se você encerrar.</small></p><button id="start">Iniciar conversa</button><button id="stop" disabled>Encerrar</button><button id="mute" disabled>Silenciar conversa</button><button id="pauseTalk" disabled>Microfone — quero falar</button><p id="status" role="status" aria-live="polite">Aguardando início.</p><form id="textform"><label for="msg">Perguntar por texto (opcional)</label><input id="msg" maxlength="1000" disabled><button id="send" disabled>Enviar</button></form><p><small id="footnote">Este teste não abre os artigos do aplicativo. Não informe dados sensíveis.</small></p><a id="back" href="./">Voltar ao Banco Unificado</a></main><script>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Professor ao Vivo — teste de voz</title><style>body{background:#f6efe4;color:#2a2420;font:17px/1.55 system-ui,sans-serif;margin:0;padding:20px}main{max-width:620px;margin:auto;background:#fffdf8;padding:24px;border:1px solid #e7dccb;border-radius:18px}h1{font-size:25px}button,input,select{font:inherit;padding:12px;border-radius:9px;border:1px solid #a9572a;box-sizing:border-box}input,select{width:100%;margin:8px 0}button{background:#a9572a;color:white;margin:5px 3px 5px 0;cursor:pointer}button:disabled{opacity:.45}small{color:#6e6259}#status{padding:12px;background:#f6efe4;border-radius:8px;overflow-wrap:anywhere}label{display:block}.robo-head{display:flex;align-items:center;gap:12px}.robo-head img{width:64px;height:64px;flex:none;border-radius:50%}.robo-head h1{margin:0}.robo-head[data-state=listening] img{box-shadow:0 0 0 4px #81ad9c55}</style></head><body><main><div class="robo-head" id="roboHead" data-state="idle"><img src="professora-idle.svg" alt=""><h1>Professor ao Vivo</h1></div><p id="intro">Teste experimental de conversação em tempo real com Gemini. Use fones de ouvido, se possível.</p><p id="lawContext" hidden></p><div id="accessEntry"><label for="pw">Senha exclusiva do professor (primeiro acesso)</label><input id="pw" type="password" autocomplete="off" minlength="32" spellcheck="false" enterkeyhint="go"><label style="font-size:14px"><input id="rememberAccess" type="checkbox" checked style="width:auto;margin-right:6px">Lembrar neste aparelho mesmo após fechar o navegador</label></div><small>Em aparelho pessoal, a senha é lembrada por padrão. Fica no armazenamento local do navegador, acessível a scripts deste site. Desmarque se preferir lembrar só nesta aba.</small><p><small id="savedAccess"></small> <button type="button" id="forgetAccess" hidden>Esquecer senha</button></p><label for="voice">Voz do professor</label><select id="voice"><option value="Charon" selected>Charon — masculina, didática</option><option value="Orus">Orus — masculina, firme</option><option value="Puck">Puck — masculina, animada</option><option value="">Voz original (compatibilidade)</option></select><small>Escolha a voz antes de iniciar. Para trocar, encerre a sessão e inicie outra.</small><label for="profVolume">Volume da professora: <output id="profVolumeValue">40%</output></label><input type="range" id="profVolume" min="0" max="300" step="5" value="40" aria-label="Volume da professora" style="padding:0;accent-color:#a9572a"><small>Controla apenas a voz da professora. Acima de 100% há amplificação; aumente aos poucos.</small><label>Velocidade da voz</label><div style="display:flex;align-items:center;gap:12px"><button type="button" id="profSpeedMinus" aria-label="Diminuir velocidade">−</button><output id="profSpeedValue" aria-live="polite">1×</output><button type="button" id="profSpeedPlus" aria-label="Aumentar velocidade">+</button></div><small>Ajuste o ritmo sem alterar intencionalmente o tom da voz.</small><p><small>O microfone fica fechado até você tocar no botão para falar. Somente o áudio desse intervalo e suas mensagens serão enviados ao Gemini. O teste não grava áudio nem guarda transcrições. A senha de acesso é lembrada nesta aba ou, se autorizado, neste aparelho. A sessão termina após 9 minutos, ou antes se você encerrar.</small></p><button id="start">Iniciar conversa</button><button id="stop" disabled>Encerrar</button><button id="mute" disabled>Silenciar conversa</button><button id="pauseTalk" disabled>Microfone — quero falar</button><p id="status" role="status" aria-live="polite">Aguardando início.</p><form id="textform"><label for="msg">Perguntar por texto (opcional)</label><input id="msg" maxlength="1000" disabled><button id="send" disabled>Enviar</button></form><p><small id="footnote">Este teste não abre os artigos do aplicativo. Não informe dados sensíveis.</small></p><a id="back" href="./">Voltar ao Banco Unificado</a></main><script>
 'use strict';
 const el=id=>document.getElementById(id);
 function status(t,explicitState){
@@ -39,14 +39,15 @@ window.professorAjustarVolume=setProfessorVolume;window.professorConsultarVolume
 const speedKey='bu3-professor-speed-v1';let professorSpeed=1;
 function setProfessorSpeed(value){
   const n=Number(value);if(!Number.isFinite(n))return professorSpeed;
-  professorSpeed=Math.min(1.5,Math.max(.75,Math.round(n*20)/20));
-  el('profSpeed').value=String(professorSpeed);el('profSpeedValue').textContent=professorSpeed.toFixed(2).replace('.',',')+'×';
+  const previous=professorSpeed;professorSpeed=Math.min(2,Math.max(.75,Math.round(n*4)/4));
+  el('profSpeedValue').textContent=professorSpeed.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×';el('profSpeedMinus').disabled=professorSpeed<=.75;el('profSpeedPlus').disabled=professorSpeed>=2;
+  if(session?.ctx&&previous!==professorSpeed)retimeQueuedAudio(session,professorSpeed);
   try{localStorage.setItem(speedKey,String(professorSpeed));}catch(_){}
   if(window.parent!==window)window.parent.postMessage({type:'bu-professor-speed',value:professorSpeed},location.origin);
   return professorSpeed;
 }
 try{const saved=localStorage.getItem(speedKey);if(saved!==null&&saved.trim()!=='')setProfessorSpeed(saved);}catch(_){}
-el('profSpeed').addEventListener('input',e=>setProfessorSpeed(e.target.value));
+el('profSpeedMinus').onclick=()=>setProfessorSpeed(professorSpeed-.25);el('profSpeedPlus').onclick=()=>setProfessorSpeed(professorSpeed+.25);
 window.professorAjustarVelocidade=setProfessorSpeed;window.professorConsultarVelocidade=()=>professorSpeed;
 const voiceKey="bu3-professor-voice-v1",allowedVoices=["Charon","Orus","Puck",""];try{const saved=localStorage.getItem(voiceKey);if(allowedVoices.includes(saved))el("voice").value=saved;}catch(_){}el("voice").addEventListener("change",()=>{try{localStorage.setItem(voiceKey,el("voice").value)}catch(_){}});const embedded=window.parent!==window;
 if(embedded){el('back').hidden=true;el('intro').textContent='Aula experimental por voz, baseada no artigo aberto. Use fones de ouvido, se possível.';el('footnote').textContent='O texto literal do artigo também será enviado ao Gemini. Confira as explicações na fonte oficial. Não informe dados sensíveis.';el('start').disabled=true;status('Aguardando artigo do leitor…');}
@@ -284,7 +285,7 @@ window.professorResponderFCC=(id,choice)=>{
 function boardSpeechEnd(s){if(embedded&&law?.board&&!s.capture&&!s.muted&&!s.discardAudio&&!s.ignoreLessonAudio){const complete=law.kind!=='aula'&&/terminamos (?:este|esse) assunto/i.test(s.boardHeard||'');window.parent.postMessage({type:'bu-professor-board-end',key:law.key,complete},location.origin);}}
 function clearSpeechFollow(s){
   for(const timer of s.followTimers||[])clearTimeout(timer);
-  s.followTimers=new Set();s.boardHeard='';s.followText='';s.followAudioStart=null;s.followCursor=null;s.followLastPart='';
+  s.followTimers=new Set();s.followEvents=new Set();s.boardHeard='';s.followText='';s.followAudioStart=null;s.followCursor=null;s.followLastPart='';
   if(embedded)window.parent.postMessage({type:'bu-professor-follow-clear'},location.origin);
 }
 function scheduleSpeechFollow(s,part){
@@ -304,15 +305,15 @@ function scheduleSpeechFollow(s,part){
     const text=s.followText.split(/\s+/).slice(-22).join(' ');
     const recent=(before.split(/\s+/).slice(-3).join(' ')+' '+chunk).trim();
     const at=start+(end-start)*used/total;used+=chunk.length;
-    const shiftAtSchedule=s.followShift||0;let timer;
-    const deliver=()=>{s.followTimers.delete(timer);if(session!==s||law?.key!==key||s.muted||s.capture||s.discardAudio||s.ignoreLessonAudio)return;
-      const remain=(at+(s.followShift||0)-shiftAtSchedule-s.ctx.currentTime)*1000;
-      if(s.boardPaused||remain>25){timer=setTimeout(deliver,s.boardPaused?120:Math.max(10,remain));s.followTimers.add(timer);return;}
-      const f=currentFlow(s);if(f)f.heard=(f.heard+' '+chunk).slice(-650);
+    const event={at,shift:s.followShift||0};(s.followEvents??=new Set()).add(event);let timer;
+    const deliver=()=>{s.followTimers.delete(timer);if(session!==s||law?.key!==key||s.muted||s.capture||s.discardAudio||s.ignoreLessonAudio){s.followEvents.delete(event);return;}
+      const remain=(event.at+(s.followShift||0)-event.shift-s.ctx.currentTime)*1000;
+      if(s.boardPaused||remain>25){timer=setTimeout(deliver,s.boardPaused?120:Math.min(100,Math.max(10,remain)));s.followTimers.add(timer);return;}
+      s.followEvents.delete(event);const f=currentFlow(s);if(f)f.heard=(f.heard+' '+chunk).slice(-650);
       if(law?.board)s.boardHeard=((s.boardHeard||'')+chunk).slice(-1200);
       window.parent.postMessage({type:law?.board?'bu-professor-board':'bu-professor-follow',key,text,recent,chunk,clarifying:!!s.simpleResume},location.origin);
     };
-    timer=setTimeout(deliver,Math.max(0,(at-now)*1000));s.followTimers.add(timer);
+    timer=setTimeout(deliver,Math.min(100,Math.max(0,(at-now)*1000)));s.followTimers.add(timer);
   }
   s.followCursor=end;
 }
@@ -337,13 +338,62 @@ function stopScheduledAudio(s){
   for(const n of s.nodes){n.onended=null;try{n.stop();}catch{}try{n.disconnect();}catch{}}
   s.nodes.clear();
 }
+function stretchSpeech(input,rate,speed){
+  if(speed===1)return input;
+  const n=input.length,m=Math.max(1,Math.round(n/speed)),out=new Float32Array(m);
+  // WSOLA: overlap waveform-aligned speech windows; never resample the pitch.
+  const hop=Math.max(1,Math.min(Math.round(rate*.012),Math.floor(Math.min(n,m)/2)));
+  const win=hop*2,search=Math.max(1,Math.round(rate*.004)),maxStart=Math.max(0,n-win);
+  if(m<4||n<4){for(let j=0;j<m;j++)out[j]=input[Math.min(n-1,j)];return out;}
+  out.set(input.subarray(0,Math.min(win,m)));
+  for(let at=hop;at<m;at+=hop){
+    const overlap=Math.min(hop,m-at);
+    const ideal=Math.min(maxStart,Math.round(at*speed));
+    let best=ideal,bestScore=-Infinity;
+    const lo=Math.max(0,ideal-search),hi=Math.min(maxStart,ideal+search);
+    const stride=Math.max(1,Math.floor(rate/12000));
+    for(let k=lo;k<=hi;k+=stride){
+      let xy=0,xx=1e-9,yy=1e-9;
+      for(let j=0;j<overlap;j+=stride){const a=out[at+j],b=input[k+j];xy+=a*b;xx+=a*a;yy+=b*b;}
+      const score=xy/Math.sqrt(xx*yy)-.025*Math.abs(k-ideal)/search;
+      if(score>bestScore){bestScore=score;best=k;}
+    }
+    for(let j=0;j<Math.min(win,m-at);j++){const x=input[Math.min(n-1,best+j)];if(j<hop){const w=.5-.5*Math.cos(Math.PI*(j+1)/(hop+1));out[at+j]=out[at+j]*(1-w)+x*w;}else out[at+j]=x;}
+  }
+  return out;
+}
+function renderSpeech(s,raw,speed){
+  if(speed===1)return raw;
+  const pcm=stretchSpeech(raw.getChannelData(0),raw.sampleRate,speed);
+  const rendered=s.ctx.createBuffer(1,pcm.length,raw.sampleRate);rendered.copyToChannel(pcm,0);return rendered;
+}
+function retimeQueuedAudio(s,speed){
+  if(!s.nodes.size||!s.audioAnchor||!s.audioHistory?.length)return;
+  const now=s.ctx.currentTime,oldAnchor=s.audioAnchor,from=audioPosition(s);
+  const first=s.audioHistory.findIndex(c=>c.end>from+1e-6);
+  if(first<0)return;
+  const changed=s.audioHistory.slice(first),old=changed.map(c=>({start:c.start,end:c.end}));
+  let end=changed[0].start;
+  for(const c of changed){c.buf=renderSpeech(s,c.raw||c.buf,speed);c.speed=speed;c.start=end;c.end=end+=c.buf.duration;}
+  function remap(pos){
+    for(let k=0;k<old.length;k++){const a=old[k],b=changed[k];if(pos<=a.end)return b.start+(pos-a.start)*(b.end-b.start)/Math.max(.000001,a.end-a.start);}
+    return end+pos-old[old.length-1].end;
+  }
+  const target=Math.max(changed[0].start,Math.min(end,remap(from))),clock=now+.025;
+  const mapClock=t=>clock+remap(oldAnchor.pos+t-oldAnchor.clock)-target;
+  for(const event of s.followEvents||[]){event.at=mapClock(event.at+(s.followShift||0)-event.shift);event.shift=s.followShift||0;}
+  if(s.followCursor!=null)s.followCursor=mapClock(s.followCursor);
+  if(s.followAudioStart!=null)s.followAudioStart=mapClock(s.followAudioStart);
+  stopScheduledAudio(s);s.audioEnd=end;s.audioAnchor={clock,pos:target};s.next=clock;
+  for(const c of changed){if(c.end>target)s.next=scheduleAudioChunk(s,c,s.next,Math.max(target,c.start));}
+}
 function scheduleAudioChunk(s,chunk,when,position=chunk.start){
-  const node=s.ctx.createBufferSource();node.buffer=chunk.buf;node.playbackRate.value=chunk.speed;node.connect(s.outputGain);s.nodes.add(node);
+  const node=s.ctx.createBufferSource();node.buffer=chunk.buf;node.connect(s.outputGain);s.nodes.add(node);
   node.onended=()=>{s.nodes.delete(node);node.disconnect();if(session===s&&!s.nodes.size&&s.ready&&!s.boardPaused){
     if(!s.modelTurnActive){boardSpeechEnd(s);clearSpeechFollow(s);}
     waiting(s);flowDrained(s);boardStageDrained(s);
   }};
-  node.start(when,Math.max(0,(position-chunk.start)*chunk.speed));
+  node.start(when,Math.max(0,position-chunk.start));
   return when+chunk.end-position;
 }
 function seekAudio(s,delta){
@@ -374,7 +424,7 @@ function play(s,data,mime){
   flowAudio(s);
   const buf=s.ctx.createBuffer(1,n,rate),out=buf.getChannelData(0);
   for(let i=0;i<n;i++){let v=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;out[i]=v/32768;}
-  const speed=professorSpeed,start=s.audioEnd||0,chunk={buf,speed,start,end:start+buf.duration/speed};
+  const speed=professorSpeed,start=s.audioEnd||0,rendered=renderSpeech(s,buf,speed),chunk={raw:buf,buf:rendered,speed,start,end:start+rendered.duration};
   (s.audioHistory??=[]).push(chunk);s.audioEnd=chunk.end;
   const now=s.ctx.currentTime,when=Math.max(now+.025,s.next);
   if(!s.audioAnchor||!s.nodes.size&&s.next<=now)s.audioAnchor={clock:when,pos:start};
