@@ -658,7 +658,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=46"></script>
+<script src="professor-lei.js?v=47"></script>
 <script src="sync-privado.js?v=1"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -3746,7 +3746,7 @@ function leiPagina(rota='lei-seca') {
     const n=leiAcervo.normas.find(n=>n.id===norma);
     if(n)return leiAbrirLeitor(e,n,artigo,versao==='atual'?'atual':'prova',modo==='consulta');
   }
-  if(aba==='diagnostico'||aba==='foco'){const n=leiAcervo.normas.find(x=>x.id===norma);if(n)return aba==='diagnostico'?leiDiagPagina(n):leiDiagFoco(n)}
+  if(aba==='diagnostico'||aba==='foco'){const n=leiAcervo.normas.find(x=>x.id===norma);if(n)return aba==='diagnostico'?leiDiagPagina(n):leiDiagFoco(n,artigo)}
   if(aba==='prioritarios')return leiPrioritarios(norma);
   if(aba==='historico')return leiHistorico(e);
   if(aba==='marcacoes')return leiMarcacoes(e);
@@ -4147,7 +4147,54 @@ function leiDiagMetodo(){
   <p>Os resultados são provisórios onde falta evidência e descrevem esta amostra de estudo.</p></details>`;
 }
 let buFocoAbort=null;
-function leiDiagFoco(n){
+
+function leiFocoRegistro(e,n,a){return leiPref(e,'foco-estudo:'+n+'/'+a,{});}
+function leiFocoStatus(e,n,a){const d=leiFocoRegistro(e,n,a);return d.manual?'Estudado (manual)':d.voz==='concluido'?'Explicação concluída':d.voz==='iniciado'||d.parei?'Em andamento':'Não registrado';}
+function leiFocoSalvar(n,a,acao,modo='foco'){
+  const norma=leiAcervo?.normas.find(x=>x.id===n);
+  if(!norma?.prova.some(x=>x.id===a))return false;
+  const e=leiEstado(),k='foco-estudo:'+n+'/'+a,d={...leiFocoRegistro(e,n,a)},t=Date.now();
+  if(acao==='manual')d.manual=!d.manual;
+  else if(acao==='parei')d.parei=true;
+  else if(acao==='iniciado'){if(d.voz!=='concluido')d.voz='iniciado';}
+  else if(acao==='concluido')d.voz='concluido';
+  else return false;
+  e.preferencias[k]={v:d,t};
+  if(acao!=='manual')e.preferencias['foco-ultimo']={v:{n,a,modo},t};
+  if(!leiGravar(e))return false;
+  for(const card of document.querySelectorAll('[data-bu-directed]')){
+    if(card.dataset.buDirected!==a||!location.hash.startsWith('#lei-seca/foco/'+n))continue;
+    const status=card.querySelector('[data-bu-study-status]');if(status)status.textContent=leiFocoStatus(e,n,a);
+    const btn=card.querySelector('[data-bu-study-manual]');if(btn)btn.textContent=d.manual?'Desmarcar estudado':'Marcar estudado';
+  }
+  return true;
+}
+function leiFocoRetomar(n,a,modo='foco'){
+  const norma=leiAcervo?.normas.find(x=>x.id===n),art=norma?.prova.find(x=>x.id===a);
+  if(!art)return;
+  if(modo==='foco'&&leiDiagResumo(norma,leiDiagVinculos(norma),leiDiagEstado()[n]).fracos.some(x=>x.a.id===a))go('lei-seca/foco/'+n+'/'+a);
+  else go(leiRota(norma,art,'prova',leiAtiva(leiEstado())?.id!==n));
+}
+function leiFocoPainel(e){
+  const u=leiPref(e,'foco-ultimo',null),n=leiAcervo.normas.find(x=>x.id===u?.n),a=n?.prova.find(x=>x.id===u?.a);
+  return '<section class="card"><h3>Meu ponto de estudo</h3>'+
+    (a?'<p><b>'+esc(n.nome)+' · '+esc(a.rotulo)+'</b><br><small class="mut">'+esc(leiFocoStatus(e,n.id,a.id))+'</small></p><button class="btn gold" id="lei-foco-retomar">Continuar de onde parei</button>':'<p class="mut">Nenhum ponto de leitura direcionada salvo ainda.</p>')+
+    '<details><summary>Definir onde parei</summary><p class="mut">Escolha o último artigo estudado. Os anteriores não serão marcados automaticamente.</p><label>Lei <select class="inp" id="lei-foco-norma">'+leiAcervo.normas.filter(x=>x.prova.length).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===n?.id?'selected':'')+'>'+esc(x.nome)+'</option>').join('')+'</select></label><label>Artigo <select class="inp" id="lei-foco-artigo"></select></label><button class="btn ghost" id="lei-foco-definir">Salvar onde parei</button></details></section>';
+}
+function leiFocoPainelBind(){
+  const norma=$('lei-foco-norma'),artigo=$('lei-foco-artigo'),u=leiPref(leiEstado(),'foco-ultimo',null);
+  if(!norma||!artigo)return;
+  function preencher(){const n=leiAcervo.normas.find(x=>x.id===norma.value);artigo.innerHTML=(n?.prova||[]).map(a=>'<option value="'+esc(a.id)+'" '+(u?.n===n.id&&u.a===a.id?'selected':'')+'>'+esc(a.rotulo)+'</option>').join('');}
+  norma.onchange=preencher;preencher();
+  $('lei-foco-definir').onclick=()=>{if(leiFocoSalvar(norma.value,artigo.value,'parei')){toast('Ponto de estudo salvo.');leiPainel(leiEstado());}};
+  const b=$('lei-foco-retomar');if(b&&u)b.onclick=()=>leiFocoRetomar(u.n,u.a,u.modo);
+}
+window.addEventListener('bu-lei-estudo-professora',ev=>{
+  const d=ev.detail||{},m=/^(foco|lei):([a-z0-9-]+)\/([a-z0-9-]+)(?:\/prova)?$/.exec(d.key||'');
+  if(m&&['iniciado','concluido'].includes(d.status))leiFocoSalvar(m[2],m[3],d.status,m[1]==='foco'?'foco':'leitor');
+});
+
+function leiDiagFoco(n,retomar=''){
   buFocoAbort?.abort();buFocoAbort=null;
   const reg=leiDiagEstado()[n.id],v=leiDiagVinculos(n),s=leiDiagResumo(n,v,reg);
   if(s.nota===null){window.BUProfessor?.close();return leiDiagPagina(n);}
@@ -4169,7 +4216,8 @@ function leiDiagFoco(n){
       const {a,h,nota,itens,radar,prioridade,marcos}=linha;
       const pontos=leiDiagTrechos(a,h),texto=pontos?[...new Set([0,...pontos])].map(i=>a.texto[i]):a.texto;
       return `<section class="card" data-bu-directed="${esc(a.id)}"><div class="row" style="align-items:center;justify-content:space-between"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%</h3><button type="button" class="sm" data-bu-directed-talk="${esc(a.id)}" aria-label="Conversar com a professora sobre ${esc(a.rotulo)}"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:5px">Tirar dúvida</button><button type="button" class="sm" data-bu-directed-toggle="${esc(a.id)}" aria-expanded="${!focoRecolhidos.has(String(a.id))}" aria-controls="bu-foco-corpo-${esc(a.id)}">${focoRecolhidos.has(String(a.id))?'＋ Expandir':'− Minimizar'}</button></div>
-      <div id="bu-foco-corpo-${esc(a.id)}" data-bu-directed-body ${focoRecolhidos.has(String(a.id))?'hidden style="display:none"':''}>
+      <div class="row" style="gap:6px;flex-wrap:wrap"><small class="mut" data-bu-study-status>${esc(leiFocoStatus(leiEstado(),n.id,a.id))}</small><button type="button" class="sm" data-bu-study-parei>Parei aqui</button><button type="button" class="sm" data-bu-study-manual>${leiFocoRegistro(leiEstado(),n.id,a.id).manual?'Desmarcar estudado':'Marcar estudado'}</button></div>
+       <div id="bu-foco-corpo-${esc(a.id)}" data-bu-directed-body ${focoRecolhidos.has(String(a.id))?'hidden style="display:none"':''}>
       <p>${esc(prioridade)} · ${itens.length} questões FCC em ${new Set(itens.map(it=>it.q.prova)).size} provas</p>
       <p class="mut">${pontos?'Trechos explicitamente vinculados com caput para contexto.':'Artigo integral: a referência disponível não permite recortar com segurança.'} ${marcos.length?'Próxima revisão pendente: '+formatar(marcos[0].em)+'.':''}</p>
       ${radar.map(r=>r.pegadinha?`<p><b>Ponto de atenção do radar</b> · ${esc(r.pegadinha)}</p>`:'').join('')}
@@ -4216,6 +4264,15 @@ function leiDiagFoco(n){
       const id=String(b.dataset.buDirectedToggle);if(closed)focoRecolhidos.add(id);else focoRecolhidos.delete(id);
       b.setAttribute('aria-expanded',String(!closed));b.textContent=closed?'＋ Expandir':'− Minimizar';LS.set(focoFoldKey,[...focoRecolhidos]);schedule();
     });
+    for(const card of focoCards){
+      const id=card.dataset.buDirected;
+      card.querySelector('[data-bu-study-parei]').onclick=()=>{if(leiFocoSalvar(n.id,id,'parei'))toast('Ponto de estudo salvo.');};
+      card.querySelector('[data-bu-study-manual]').onclick=()=>{if(leiFocoSalvar(n.id,id,'manual'))toast('Registro de estudo atualizado.');};
+    }
+    if(retomar){
+      const card=focoCards.find(x=>x.dataset.buDirected===retomar);
+      if(card){if(card.querySelector('[data-bu-directed-body]')?.hidden)card.querySelector('[data-bu-directed-toggle]')?.click();requestAnimationFrame(()=>{if(controller.signal.aborted)return;card.scrollIntoView({block:'start'});const a=artigosFoco.get(retomar);if(a)window.BUProfessor?.directed(n,a,{leitura:focoTexto(card)});});}
+    }
     selectVisible();
   }
   document.querySelectorAll('[data-ld-art]').forEach(b=>b.onclick=()=>leiDiagInicio(n,{artigo:b.dataset.ldArt}));
@@ -4245,6 +4302,7 @@ function leiPainel(e) {
   const pct=total?Math.round(feitos*100/total):0,proximo=ativa&&(ultimoArt||leiProximoArt(e,ativa)),R=34,CC=2*Math.PI*R;
   const am=ativa?andamentos[fila.indexOf(ativa)]:null;
   pageWrap('home','Lei Seca — Ler e Reler',leiNav()+`
+    ${leiFocoPainel(e)}
     ${ativa?`<button class="lp-hero" data-go="${leiDiagResumo(ativa,leiDiagVinculos(ativa),leiDiagEstado()[ativa.id]).nota!==null?'lei-seca/foco/'+ativa.id:leiRota(ativa,proximo)}">
       <span class="lp-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${am&&am.total?am.lidas/am.total*CC:0} ${CC}" transform="rotate(-90 40 40)"/></svg><b>${am&&am.total?Math.round(am.lidas*100/am.total):0}%</b></span>
       <span class="lp-ht"><small>Continuar de onde parei</small><b>${esc(ativa.nome)}</b><span>${proximo?esc(proximo.rotulo)+' · ':''}${am?am.lidas+' de '+am.total+' lidos':''}</span></span>${ic('cr')}</button>`:''}
@@ -4263,6 +4321,7 @@ function leiPainel(e) {
     <details class="card lp-mais"><summary>⚙ Meta, leitura offline e backup</summary>
       <div class="row"><label>Meta de ciclos <input class="inp" id="lei-meta" type="number" inputmode="numeric" min="1" max="100" value="${meta}" style="max-width:90px"></label><button class="btn ghost" data-act="lei-meta">Salvar meta</button></div>
       <div class="row"><button class="btn ghost" data-act="lei-offline">Baixar para ler offline</button><button class="btn ghost" data-act="lei-exportar">Exportar progresso</button><label class="btn ghost">Importar progresso <input type="file" id="lei-importar" accept=".json,application/json" hidden></label></div><p class="mut" id="lei-offline-status"></p></details>`);
+  leiFocoPainelBind();
   $('lei-importar').addEventListener('change',async ev=>{
     try{
       const f=ev.target.files[0];
@@ -5102,7 +5161,9 @@ function leiHistorico(e) {
   const concluidos=Object.entries(e.ciclos).sort(([a],[b])=>+b-+a);
   const mapa=new Map(leiAcervo.normas.map(n=>[n.id,n]));
   const ultimas=Object.entries(e.leituras).filter(([,d])=>d.v).sort(([,a],[,b])=>b.t-a.t).slice(0,50);
+  const estudos=Object.entries(e.preferencias).filter(([k,d])=>k.startsWith('foco-estudo:')&&d?.v).sort(([,a],[,b])=>b.t-a.t).slice(0,100);
   pageWrap('home','Histórico de Lei Seca',leiNav('historico')+`
+    <section class="card"><h3>Histórico de estudo direcionado e professora</h3>${estudos.map(([k,d])=>{const [n,a]=k.slice('foco-estudo:'.length).split('/');return '<p>'+esc(mapa.get(n)?.nome||n)+' · '+esc(mapa.get(n)?.prova.find(x=>x.id===a)?.rotulo||a)+' · '+esc(leiFocoStatus(e,n,a))+' · '+new Date(d.t).toLocaleString('pt-BR')+'</p>';}).join('')||'<p>Nenhum estudo direcionado registrado.</p>'}</section>
     <section class="card"><h3>Ciclos completos</h3>${concluidos.map(([c,d])=>`<p>Ciclo ${c} · ${new Date(d.t).toLocaleDateString('pt-BR')}</p>`).join('')||'<p>Nenhum ciclo completo ainda.</p>'}</section>
     <section class="card"><h3>Últimas leituras</h3>${ultimas.map(([k,d])=>{const [c,n,a]=k.split('/');return `<p>Ciclo ${c} · ${esc(mapa.get(n)?.nome||n)} · ${esc(mapa.get(n)?.prova.find(x=>x.id===a)?.rotulo||a)} · ${new Date(d.t).toLocaleDateString('pt-BR')}</p>`}).join('')||'<p>Nenhuma leitura registrada.</p>'}</section>`);
 }
@@ -5160,7 +5221,9 @@ function leiImportavel(e) {
         &&(d.v.trecho===undefined||typeof d.v.trecho==='string'&&d.v.trecho.length<=500)
         &&(d.v.trechos===undefined||Array.isArray(d.v.trechos)&&d.v.trechos.length<=100
           &&d.v.trechos.every(m=>m&&Object.hasOwn(LEI_CORES,m.cor)&&typeof m.trecho==='string'&&m.trecho.length>0&&m.trecho.length<=500));
-      if(k==='meta')return Number.isInteger(d.v)&&d.v>=1&&d.v<=100;
+      if(k==='foco-ultimo')return d.v&&/^[a-z0-9-]{1,40}$/.test(d.v.n)&&/^[a-z0-9-]{1,40}$/.test(d.v.a)&&['foco','leitor'].includes(d.v.modo);
+       if(/^foco-estudo:[a-z0-9-]{1,40}\/[a-z0-9-]{1,40}$/.test(k))return d.v&&typeof d.v==='object'&&!Array.isArray(d.v)&&Object.keys(d.v).every(x=>['manual','parei','voz'].includes(x))&&(d.v.manual===undefined||typeof d.v.manual==='boolean')&&(d.v.parei===undefined||typeof d.v.parei==='boolean')&&(d.v.voz===undefined||['iniciado','concluido'].includes(d.v.voz));
+       if(k==='meta')return Number.isInteger(d.v)&&d.v>=1&&d.v<=100;
       if(k==='fonte')return Number.isInteger(d.v)&&d.v>=14&&d.v<=30;
       if(k==='tema')return ['claro','escuro'].includes(d.v);
       if(k==='modo')return ['integral','destaques','lacunas','questoes'].includes(d.v);
