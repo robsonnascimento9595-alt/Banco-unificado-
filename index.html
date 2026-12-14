@@ -639,7 +639,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=8"></script>
+<script src="professor-lei.js?v=9"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -4898,7 +4898,7 @@ function leiAnotSetup(context=null){
   svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   svg.addEventListener('contextmenu',ev=>{if(tool!=='read')ev.preventDefault()});
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel();fitBar();fitOptions()};window.addEventListener('resize',resized);
-  leiAnot={refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);t.removeEventListener('pointerdown',readDown);t.removeEventListener('pointerup',readUp);t.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);t.removeEventListener('pointerdown',readDown);t.removeEventListener('pointerup',readUp);t.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
 
@@ -5507,7 +5507,7 @@ function redPage(){const list=LS.get(P+'red',[]);RED=RED||{id:Date.now(),tema:''
   <div class="card"><b>Dicas gerais para redação de concurso</b><ul class="mut"><li>Confira no edital o tipo de texto, o número mínimo e máximo de linhas e os critérios.</li><li>Estrutura: introdução com a tese, 2 parágrafos de desenvolvimento com argumentos, conclusão retomando a tese.</li><li>Fugir do tema ou do tipo de texto costuma zerar ou derrubar a nota: releia o tema antes de começar.</li><li>Norma culta: concordância, regência, crase e pontuação são os erros que mais tiram pontos.</li><li>Treine com tempo: 15 minutos por dia já contam no plano de hoje.</li></ul></div>
   <div class="card"><b>Minhas redações (${list.length})</b>${list.length?list.slice().reverse().map(r=>`<div class="srow"><div class="si"><b>${esc(r.tema||'Sem tema')}</b><div class="mut">${br(r.day)} · ${r.texto.trim().split(/\s+/).filter(Boolean).length} palavras · ${durTxt(r.secs)}${r.fb?' · corrigida':''}</div></div><button class="fz" data-act="ropen" data-id="${r.id}">Abrir</button></div>`).join(''):'<div class="empty">Nenhuma redação salva.</div>'}</div>`);
   const up=()=>{RED.tema=$('rt').value;RED.texto=$('rx').value;const w=RED.texto.trim().split(/\s+/).filter(Boolean).length,ln=RED.texto.split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/70)),0);$('rc').textContent=`${w} palavras · cerca de ${RED.texto.trim()?ln:0} linhas (70 caracteres por linha)`};
-  $('rt').addEventListener('input',up);$('rx').addEventListener('input',up);up();if(RED.fb)showFb(RED.fb);
+  const essayUp=()=>{up();window.BUProfessor?.essay(RED.id,RED.tema,RED.texto);};$('rt').addEventListener('input',essayUp);$('rx').addEventListener('input',essayUp);essayUp();if(RED.fb)showFb(RED.fb);
   use('sample').then(s=>{const b=$('rcb');if(s&&b)b.hidden=false})}
 function showFb(t){const b=$('rfb');if(b)b.innerHTML=`<div class="simp"><h4>Correção do professor (IA)</h4><div style="white-space:pre-wrap">${fmtAI(t)}</div></div>`}
 
@@ -5569,7 +5569,7 @@ function errBody(){const all=errosEscopo(),td=today(),pend=all.filter(e=>!e.res)
 function copyErr(){const all=errosEscopo(),td=today(),list=erF==='hoje'?all.filter(e=>e.day===td):all;
   if(!list.length)return toast('Nenhum erro para copiar');
   copy(list.map((e,n)=>{const q=QB[e.q];return`${n+1}) [${q.m}] ${q.e}\nCerta: ${L[q.a]}) ${q.o[q.a]}\nMarquei: ${L[e.k]}) ${q.o[e.k]}`}).join('\n\n'))}
-function errosPage(){pageWrap('revisoes','Caderno de erros',seletorEstudo()+diagnosticoHTML()+errBody())}
+function errosPage(){pageWrap('revisoes','Caderno de erros',seletorEstudo()+'<div class="card"><b>Orientação personalizada por voz</b><p class="mut">A professora usa as dificuldades registradas, sem inventar motivos.</p><button class="btn gold" id="bu-coach-open">Conversar sobre meu diagnóstico</button></div>'+diagnosticoHTML()+errBody());$('bu-coach-open').onclick=()=>window.BUProfessor?.coach(buCoachContext());}
 
 /* ---------- perfil, backup e sincronização ---------- */
 function backupData(cloud){const o={};lsKeys().forEach(k=>{if(k===P+'bkp-v2'||k===P+'lei-dispositivo')return;if(cloud&&/^bu3-(pad|ink)-/.test(k))return;try{o[k]=localStorage.getItem(k)}catch(e){}});return JSON.stringify({app:'banco-unificado',versao:4,quando:new Date().toString(),dados:o})}
@@ -5968,6 +5968,31 @@ function professorVozQuestaoContexto(q,qi,shown){
     (q.fundamentacao_legal?'\nFundamentação disponível: '+q.fundamentacao_legal:'')+
     (q.status_legislativo?'\nSituação legislativa: '+q.status_legislativo:'');
 }
+/* Ferramentas de estudo: comandos estritos, contexto local e seleção explícita. */
+function buCoachContext(){
+ const errors=errosEscopo().filter(e=>!e.res),counts={},topics={};
+ for(const e of errors){const why=e.why||'Motivo não registrado';counts[why]=(counts[why]||0)+1;const q=QB[e.q];if(q){const t=q.m+' · '+(q.t||'Geral');topics[t]=(topics[t]||0)+1;}}
+ const stats=weakMats();
+ const top=Object.entries(topics).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ return JSON.stringify({errosPendentes:errors.length,motivosDeclarados:counts,assuntosComErros:top,desempenhoPorMateria:stats,observacao:'Contagens de registros no modo atual; motivos sem registro não permitem diagnóstico causal.'});
+}
+function buStudyCommand(raw){
+ const t=String(raw||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,!?;:]/g,'').trim().replace(/^professora[, ]+/,'');
+ const next=/^(proxima questao|proximo artigo|avancar)$/.test(t),prev=/^(questao anterior|artigo anterior|voltar|volte ao artigo anterior|volte a questao anterior)$/.test(t);
+ if(leiLeitor?.a){
+  if(next||prev){const el=document.querySelector('.lei-side.'+(next?'r':'l'));if(!el||el.hidden||el.disabled)return 'Limite da leitura.';el.click();return 'Artigo alterado.';}
+  if(/^(leia o artigo|leia o texto)$/.test(t)){const el=document.querySelector('[data-act="lei-audio"]');if(el){el.click();return 'Leitura iniciada.';}}
+ }
+ if(SET&&S?.tab==='q'){
+  if(SET.kind==='dpe-sab'&&!S.fin)return 'Simulado de sábado sem comandos assistidos. Use os controles da prova.';
+  const qi=SET.qs[S.cur];if(next||prev){act(next?'next':'prev',{});return 'Questão alterada.';}
+  const m=/^(marque|marcar|risque|riscar) (?:a )?(?:letra |alternativa )?([abcde])$/.exec(t);
+  if(m&&!S.fin&&S.sent[qi]===undefined){const k='abcde'.indexOf(m[2]);if(/^risc/.test(m[1])){if(!(S.cut[qi]||{})[k])toggleCut(qi,k);return 'Alternativa '+L[k]+' riscada.';}if((S.cut[qi]||{})[k])return 'Alternativa riscada. Desfaça o risco primeiro.';selAlt(qi,k);save();questao($('qm'));return 'Alternativa '+L[k]+' marcada, sem confirmar.';}
+  if(/^leia o enunciado$/.test(t)){speak(QB[qi].e);return 'Leitura iniciada.';}
+ }
+ return 'Comando não disponível. Diga próxima questão, questão anterior, marque a letra C, risque a letra B, leia o enunciado, próximo artigo ou artigo anterior.';
+}
+window.BUStudy={command:buStudyCommand,excerpt(){const s=window.getSelection();const area=document.querySelector('#lei-texto,.q-anot-area');if(s&&!s.isCollapsed&&area?.contains(s.anchorNode)&&area.contains(s.focusNode))return s.toString().trim().slice(0,4000);return leiAnot?.excerpt?.()||'';}};
 const PROF_SYS=n=>`Você é o professor particular do ${n}, que estuda para concursos da banca FCC (Manausprev 2026, cargo Técnico Previdenciário – Administrativa). Responda em português do Brasil, curto, simples e progressivo, como conversa de professor paciente.
 Regras: 1) explique em passos curtos e concretos, sem fórmulas abstratas; em raciocínio lógico use método visual e faça um teste com um caso pequeno. 2) identifique o raciocínio incorreto do aluno e o erro de interpretação ou de atenção, quando houver. 3) dê um exemplo prático do dia a dia. 4) dê um macete de memorização. 5) cite o fundamento legal (lei e artigo) quando houver, ficando no texto literal; se não tiver certeza da redação atual, diga que é preciso conferir na lei. 6) aponte a pegadinha típica da FCC. Destaque com **negrito** palavras-chave, números e prazos. Não invente jurisprudência nem números. Texto simples, sem tabelas e sem títulos com #.`;
 let PROF={hist:[],qi:null,busy:false,ab:null};
