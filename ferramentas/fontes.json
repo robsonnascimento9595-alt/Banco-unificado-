@@ -102,6 +102,10 @@
     "questaoAnotSetup",
     "Ferramentas de anotação da questão",
     "professor-lei.js",
-    "BUProfessor?.attach(leiLeitor)"
+    "BUProfessor?.attach(leiLeitor)",
+    "sync-privado.js",
+    "BUStudy",
+    "buCoachContext",
+    "professorVozQuestaoContexto"
   ]
 }
