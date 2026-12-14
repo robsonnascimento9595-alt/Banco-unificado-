@@ -52,7 +52,7 @@
     const note=document.createElement('small');note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article===ctx)f.contentWindow.postMessage({type:'bu-professor-artigo',...ctx},location.origin);});
-    f.src=new URL('teste-voz-professor.html?v=lei3',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=voz4',location.href).href;panel.append(f);
     min.onclick=()=>{const hidden=!f.hidden;f.hidden=hidden;panel.classList.toggle('bu-professor-min',hidden);min.textContent=hidden?'Abrir':'Minimizar';min.setAttribute('aria-expanded',String(!hidden));note.textContent=hidden?'Aula aberta — microfone pode estar ativo.':ctx.norma+' — '+ctx.artigo;};
     document.body.append(panel);
   }
