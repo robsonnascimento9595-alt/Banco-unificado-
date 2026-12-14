@@ -78,7 +78,7 @@ function flowOutcome(t){
   if(/\b(?:conclui|concluimos|terminei|terminamos) (?:a )?explicacao (?:deste|desse|do) artigo\b/.test(n))return 'complete';
   return 'continue';
 }
-function flowAudio(s){const f=currentFlow(s);if(f){f.hasAudio=true;f.closed=false;}}
+function flowAudio(s){const f=currentFlow(s);if(f){if(!f.reportedStart){f.reportedStart=true;if(embedded)window.parent.postMessage({type:'bu-professor-lei-study',key:f.key,status:'iniciado'},location.origin);}f.hasAudio=true;f.closed=false;}}
 function flowTranscript(s,text){
   const f=currentFlow(s);if(!f||s.capture||s.muted||s.discardAudio||s.ignoreLessonAudio||typeof text!=='string')return;
   f.turnText=(f.turnText+' '+text).slice(-8000);
@@ -90,7 +90,7 @@ function flowDrained(s){
   const t=f.turnText;f.turnText='';const audible=f.hasAudio;f.hasAudio=false;
   if(!audible||!t.trim())return;
   const outcome=flowOutcome(t);
-  if(outcome==='complete'){f.complete=true;f.paused=false;return;}
+  if(outcome==='complete'){if(!f.complete&&embedded)window.parent.postMessage({type:'bu-professor-lei-study',key:f.key,status:'concluido'},location.origin);f.complete=true;f.paused=false;return;}
   if(outcome==='paused'){f.paused=true;return;}
   if(f.complete||f.paused||f.suppress||f.attempts>=2)return;
   // A bounded recovery if the provider ends the turn before the article is complete.
