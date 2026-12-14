@@ -4074,14 +4074,14 @@ function leiDiagPagina(n,finalizado=false){
   const {q,sig}=v.get(pend),apoio=q.txt?txOf(q.txt):null;
   const restantes=sess.fila.filter(id=>v.has(id)&&sess.assinaturas[id]===v.get(id).sig&&!Object.hasOwn(sess.respostas,id)).length;
   pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card q-anot-host"><h3>${esc(n.nome)} · ${feito+1}/${feito+restantes}</h3><p class="mut">${esc(fonte(q))}${gab(q)==='prov'?' · gabarito preliminar':''} · Sem consulta</p>
-  <div class="q-anot-area">${apoio?`<details open><summary>Texto de apoio</summary><div style="white-space:pre-wrap;font-family:Literata,serif">${apoio.cab?esc(apoio.cab)+'<br>':''}${words(apoio.t||'','tx')}</div>${apoio.seg?.length?origHTML(apoio.seg,q.pg):''}</details>`:''}
+  ${calcBoardHTML(q)}<div class="q-anot-area">${apoio?`<details open><summary>Texto de apoio</summary><div style="white-space:pre-wrap;font-family:Literata,serif">${apoio.cab?esc(apoio.cab)+'<br>':''}${words(apoio.t||'','tx')}</div>${apoio.seg?.length?origHTML(apoio.seg,q.pg):''}</details>`:''}
   ${q.seg&&q.pg?`<details><summary>Ver caderno original da FCC</summary>${origHTML(q.seg,q.pg)}</details>`:''}
   <div class="stem" style="white-space:pre-wrap">${q.it?stemHTML(q).replace(/<button class="vb"[^>]*><\/button>/g,''):words(q.e,'s')}</div>
   ${(q.img||[]).filter(src=>typeof src==='string'&&/^data:image\//.test(src)).map(src=>`<img class="qimg" src="${esc(src)}" alt="Imagem da questão">`).join('')}
   <div style="display:grid;gap:9px;margin:15px 0">${q.o.map((t,k)=>`<label class="card" style="margin:0;padding:10px;display:flex;gap:10px;align-items:flex-start;font-family:Literata,serif"><input type="radio" name="ld-alt" value="${k}"><span>${'ABCDE'[k]}) ${words(t,'a'+k)}</span></label>`).join('')}</div></div>
   <p><b>Qual a sua segurança na resposta?</b></p><div style="display:flex;gap:12px;flex-wrap:wrap">${[['alta','Tenho certeza'],['media','Estou em dúvida'],['baixa','Estou chutando']].map(([k,t])=>`<label><input type="radio" name="ld-conf" value="${k}"> ${t}</label>`).join('')}</div>
   <button class="btn gold" id="ld-confirmar" style="margin-top:14px">${restantes===1?'Finalizar diagnóstico':'Confirmar e avançar'}</button><p class="mut">O resultado aparece ao concluir. Você pode sair e continuar depois.</p></section>`);
-  questaoAnotSetup(q.id,'diagnostico',document.querySelector('.q-anot-host'));
+  questaoAnotSetup(q.id,'diagnostico',document.querySelector('.q-anot-host'));calcBoardSetup(q,document.querySelector('.q-anot-host'));
   $('ld-confirmar').onclick=()=>{
     const k=document.querySelector('input[name="ld-alt"]:checked'),c=document.querySelector('input[name="ld-conf"]:checked');
     if(!k||!c)return toast('Escolha uma alternativa e o grau de certeza.');
@@ -5937,7 +5937,7 @@ function questao(m){
   <div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 ${OG.has(qi)?'Esconder':'Ver'} no caderno original</button>${q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':''}</div>
   <div id="ogw" ${OG.has(qi)?'':'hidden'}>${OG.has(qi)?origHTML(q.seg,q.pg):''}</div>
   <div class="tt"><span>${esc(fonteLonga(q))}</span><span style="margin-left:auto">Simulado: <b id="tm">${fmt(SET.dur-S.used)}</b></span><button data-act="pause">${S.paused&&!S.fin?'▶ Continuar':'⏸ Pausar'}</button></div></details>
-  <div class="q-anot-area">${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
+  ${calcBoardHTML(q)}<div class="q-anot-area">${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
   ${(q.img||[]).map((src,i)=>/^data:image\//.test(src)?`<img class="qimg" src="${esc(src)}" alt="Imagem ${i+1} da questão">`:'').join('')}
   ${fccSelo(q)}${prioridadeQuestaoHTML(q)}
   ${referenciaQuestaoHTML(q)}
@@ -5976,7 +5976,7 @@ function questao(m){
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
-  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'),[apoio?[apoio.cab||'',apoio.t||''].filter(Boolean).join('\n'):'',q.e,...q.o.map((t,i)=>L[i]+') '+t)].filter(Boolean).join('\n'),{id:q.id??qi,subject:q.m,topic:q.t});if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
+  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));calcBoardSetup(q,m);setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'),[apoio?[apoio.cab||'',apoio.t||''].filter(Boolean).join('\n'):'',q.e,...q.o.map((t,i)=>L[i]+') '+t)].filter(Boolean).join('\n'),{id:q.id??qi,subject:q.m,topic:q.t});if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="professora-idle.svg" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
   if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;
@@ -5999,6 +5999,71 @@ function drawable(cv,key,opts){
   return{setTool:t=>tool=t,clear:()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);LS.del(key)},size}}
 let INK=null,inkOn=false;
 function setupInk(qi){const cv=$('ink');inkOn=false;INK=drawable(cv,P+'ink-'+route+'-'+qi,{color:()=>'#1747c9',active:()=>inkOn})}
+
+
+/* ---------- lousa de cálculos independente (Matemática e RLM) ---------- */
+const calcBoardOpen = new Set();
+function calcBoardEligible(q){return /(?:^| )(?:matematica|raciocinio logico|rlm)(?: |$)/.test(norm(q?.m))}
+function calcBoardId(q){return String(q.id??(q.prova+'-'+q.num))}
+function calcBoardHTML(q){
+  if(!calcBoardEligible(q))return '';
+  return '<details class="calc-board" '+(calcBoardOpen.has(calcBoardId(q))?'open':'')+' style="margin:8px 0 14px;border:1px solid var(--line);border-radius:12px;padding:8px 10px">'+
+    '<summary style="cursor:pointer;font-weight:800;color:var(--text);padding:5px 0">✏️ Lousa de cálculos</summary>'+
+    '<div class="row" style="gap:6px;flex-wrap:wrap;margin:9px 0">'+
+    '<button type="button" class="sm on" data-calc="pen" aria-pressed="true">✏️ Caneta</button>'+
+    '<button type="button" class="sm" data-calc="erase" aria-pressed="false">Borracha</button>'+
+    '<label style="display:flex;align-items:center;gap:4px">Cor <input type="color" value="#263238" data-calc-color aria-label="Cor da caneta"></label>'+
+    '<button type="button" class="sm" data-calc="undo" disabled>↶ Desfazer</button>'+
+    '<button type="button" class="sm" data-calc="redo" disabled>↷ Refazer</button>'+
+    '<button type="button" class="sm" data-calc="clear">Limpar</button>'+
+    '<button type="button" class="sm" data-calc="close">Minimizar</button></div>'+
+    '<svg data-calc-surface viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" aria-label="Área de rascunho para escrever com a caneta" style="display:block;width:100%;height:auto;background:#fffdf7;border:1px solid var(--line);border-radius:8px;touch-action:none;user-select:none;cursor:crosshair">'+
+    '<defs><pattern id="calc-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e7e0d4" stroke-width="1"/></pattern></defs>'+
+    '<rect width="800" height="560" fill="url(#calc-grid)"/><g data-calc-ink pointer-events="none"></g></svg>'+
+    '<small class="mut" data-calc-status>Rascunho individual, salvo neste aparelho. O cronômetro continua.</small></details>';
+}
+function calcBoardSetup(q,host){
+  const box=host?.querySelector('.calc-board');if(!box)return;
+  const id=calcBoardId(q),key=P+'calc-board-'+id,svg=box.querySelector('[data-calc-surface]'),ink=box.querySelector('[data-calc-ink]'),status=box.querySelector('[data-calc-status]');
+  const btn=a=>box.querySelector('[data-calc="'+a+'"]'),color=box.querySelector('[data-calc-color]');
+  const NS='http://www.w3.org/2000/svg';let strokes=LS.get(key,[]),tool='pen',active=null,undo=[],redo=[];
+  if(!Array.isArray(strokes))strokes=[];
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const snap=()=>{undo.push(clone(strokes));if(undo.length>25)undo.shift();redo=[]};
+  function saveCalc(){const ok=strokes.length?LS.set(key,strokes):(LS.del(key),true);status.textContent=ok?'Rascunho salvo neste aparelho. O cronômetro continua.':'Não foi possível salvar: verifique o espaço disponível.';btn('undo').disabled=!undo.length;btn('redo').disabled=!redo.length}
+  function path(s){return 'M'+s.points.map(p=>p.join(',')).join(' L')+(s.points.length===1?' l0.01,0':'')}
+  function create(s){const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke',s.color);p.setAttribute('stroke-width','2.8');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.setAttribute('d',path(s));return p}
+  function draw(){ink.replaceChildren(...strokes.map(create))}
+  function point(e){const m=svg.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return [Math.round(Math.max(0,Math.min(800,p.x))*10)/10,Math.round(Math.max(0,Math.min(560,p.y))*10)/10]}
+  function near(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)<13}
+  function erase(p){const next=strokes.filter(s=>!s.points.some((a,i)=>near(p,a,s.points[i+1]||a)));if(next.length!==strokes.length){strokes=next;active.changed=true;draw()}}
+  function setTool(t){tool=t;for(const a of ['pen','erase']){btn(a).classList.toggle('on',a===t);btn(a).setAttribute('aria-pressed',String(a===t))}svg.style.cursor=t==='pen'?'crosshair':'cell'}
+  btn('pen').onclick=()=>setTool('pen');btn('erase').onclick=()=>setTool('erase');
+  btn('undo').onclick=()=>{if(active||!undo.length)return;redo.push(clone(strokes));strokes=undo.pop();draw();saveCalc()};
+  btn('redo').onclick=()=>{if(active||!redo.length)return;undo.push(clone(strokes));strokes=redo.pop();draw();saveCalc()};
+  btn('clear').onclick=()=>{if(active||!strokes.length||!confirm('Limpar somente os cálculos desta questão?'))return;snap();strokes=[];draw();saveCalc()};
+  btn('close').onclick=()=>{box.open=false;calcBoardOpen.delete(id)};
+  box.addEventListener('toggle',()=>{if(box.open)calcBoardOpen.add(id);else calcBoardOpen.delete(id)});
+  box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')e.stopPropagation()});
+  svg.addEventListener('pointerdown',e=>{
+    if(active||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+    const p=point(e);if(!p)return;e.preventDefault();svg.setPointerCapture(e.pointerId);
+    active={id:e.pointerId,tool,changed:false,before:clone(strokes)};
+    if(tool==='erase'){erase(p);return}
+    const stroke={color:color.value,points:[p]};strokes.push(stroke);active.stroke=stroke;active.node=create(stroke);ink.append(active.node);active.changed=true;
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!active||active.id!==e.pointerId)return;e.preventDefault();
+    for(const ev of (e.getCoalescedEvents?.()||[]).length?e.getCoalescedEvents():[e]){
+      const p=point(ev);if(!p)continue;if(active.tool==='erase'){erase(p);continue}
+      const a=active.stroke.points,last=a[a.length-1];if(Math.hypot(p[0]-last[0],p[1]-last[1])>=1)a.push(p);
+    }
+    if(active.node)active.node.setAttribute('d',path(active.stroke));
+  });
+  function finish(e){if(!active||active.id!==e.pointerId)return;const a=active;active=null;if(a.changed){undo.push(a.before);if(undo.length>25)undo.shift();redo=[];saveCalc()}}
+  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish);
+  draw();
+}
 
 /* ---------- anotações e rascunho ---------- */
 function openNotes(qi,tab){const key=P+'note-'+qi;
