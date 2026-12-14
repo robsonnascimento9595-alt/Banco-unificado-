@@ -640,7 +640,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=26"></script>
+<script src="professor-lei.js?v=27"></script>
 <script src="sync-privado.js?v=1"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -5892,7 +5892,7 @@ function questao(m){
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
-  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'),[apoio?[apoio.cab||'',apoio.t||''].filter(Boolean).join('\n'):'',q.e,...q.o.map((t,i)=>L[i]+') '+t)].filter(Boolean).join('\n'));if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
+  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'),[apoio?[apoio.cab||'',apoio.t||''].filter(Boolean).join('\n'):'',q.e,...q.o.map((t,i)=>L[i]+') '+t)].filter(Boolean).join('\n'),{id:q.id??qi,subject:q.m,topic:q.t});if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="professora-idle.svg" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
   if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;

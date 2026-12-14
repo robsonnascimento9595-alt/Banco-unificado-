@@ -161,6 +161,106 @@
     if(lastEnd)mnemonicBuffer=mnemonicBuffer.slice(lastEnd);
   }
 
+
+  // Lousa de aula: somente notas didáticas faladas, separadas por questão e fase.
+  let board=null,boardBody=null,boardLauncher=null,boardContext=null,boardBuffer='',boardOpened=false,boardRows=[],boardStatus=null;
+  function boardSubject(s){const n=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return /portugues/.test(n)?'Português':/raciocinio logico|\brlm\b|matematica|estatistica/.test(n)?'RLM':/informatica/.test(n)?'Informática':'';}
+  function boardId(ctx){return ctx?.kind==='questao'&&ctx.board&&ctx.qid?'bu3-lousa-v1:'+encodeURIComponent(ctx.qid)+':'+ctx.phase:'';}
+  function boardRead(ctx){try{const a=JSON.parse(localStorage.getItem(boardId(ctx))||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.text==='string'&&typeof x.type==='string').slice(-60):[];}catch(_){return [];}}
+  const boardStyle=document.createElement('style');
+  boardStyle.textContent=[
+    '#bu-board[hidden],#bu-board .bu-board-content[hidden]{display:none!important}',
+    '#bu-board{position:fixed;z-index:10000;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:min(470px,calc(100vw - 24px));box-sizing:border-box;background:#193c34;color:#f2f5e8;border:3px solid #927453;border-radius:13px;box-shadow:0 8px 35px #0005;font:15px/1.5 system-ui,sans-serif;overflow:hidden}',
+    '#bu-board.bu-board-large{width:min(800px,calc(100vw - 24px))}#bu-board.bu-board-large .bu-board-lines{max-height:min(62vh,560px)}',
+    '#bu-board .bu-board-head{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#133029;color:#f2f5e8}',
+    '#bu-board .bu-board-head img{width:35px;height:35px;border-radius:50%;object-fit:contain;flex:none;background:#f7e8d2}',
+    '#bu-board .bu-board-caption{flex:1;min-width:0}#bu-board .bu-board-caption b{display:block}#bu-board .bu-board-caption small{display:block;color:#d0d9c8;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '#bu-board button{font:inherit;font-weight:700;border:1px solid #6a9183;border-radius:7px;color:#f2f5e8;background:#21483e;cursor:pointer;padding:4px 8px;min-height:30px}',
+    '#bu-board .bu-board-lines{max-height:min(36vh,330px);min-height:65px;overflow:auto;overscroll-behavior:contain;padding:10px 14px;scrollbar-width:thin}',
+    '#bu-board .bu-board-line{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;padding-left:10px;border-left:2px solid #8ab9ac;animation:bu-board-write .28s ease-out}',
+    '#bu-board .bu-board-line[data-type="formula"],#bu-board .bu-board-line[data-type="passo"]{color:#c7edff;font-family:ui-monospace,monospace;border-color:#96d8f7}',
+    '#bu-board .bu-board-line[data-type="atencao"]{color:#ffe499;border-color:#ffe499}#bu-board .bu-board-line[data-type="titulo"]{font-weight:800;color:#ffe499;border:0;padding:0}',
+    '#bu-board .bu-board-line small{display:block;font:700 10px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#b7cdbd}',
+    '#bu-board .bu-board-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px 8px;font-size:11px;color:#d0d9c8}',
+    '.bu-board-launcher{margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bu-board-launcher button{font:inherit;font-weight:700;cursor:pointer;border:1px solid #839e89;border-radius:9px;background:#e9f3e9;color:#204637;padding:7px 12px}.bu-board-launcher small{color:var(--mut,#666)}',
+    '@keyframes bu-board-write{from{opacity:.15;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#bu-board .bu-board-line{animation:none}}'
+  ].join('');
+  (document.head||document.documentElement).append(boardStyle);
+  function boardClose(){board?.remove();board=null;boardBody=null;boardStatus=null;boardLauncher?.remove();boardLauncher=null;boardContext=null;boardBuffer='';boardOpened=false;boardRows=[];}
+  function boardUpdateLabel(){if(boardLauncher){const b=boardLauncher.querySelector('button');b.textContent='▤ Lousa da aula'+(boardRows.length?' ('+boardRows.length+')':'');}}
+  function boardLine(row,animate=true){
+    const el=document.createElement('div');el.className='bu-board-line';el.dataset.type=row.type;
+    if(!animate)el.style.animation='none';
+    const labels={titulo:'Assunto',regra:'Regra',formula:'Fórmula',passo:'Passo',exemplo:'Exemplo',atencao:'Atenção',comparacao:'Comparação',macete:'Macete'};
+    if(row.type!=='titulo'){const cap=document.createElement('small');cap.textContent=labels[row.type]||'Nota';el.append(cap);}
+    const t=document.createElement('span');t.textContent=row.text;el.append(t);boardBody.append(el);
+  }
+  function boardPaint(){if(!boardBody)return;boardBody.replaceChildren();if(!boardRows.length){const empty=document.createElement('p');empty.textContent='A professora escreverá aqui as regras, fórmulas e exemplos importantes enquanto explica.';empty.style.color='#d0d9c8';boardBody.append(empty);}else for(const row of boardRows)boardLine(row,false);}
+  function boardShow(ctx,automatic=false){
+    if(!boardId(ctx)||boardId(ctx)!==boardId(boardContext))return;
+    if(automatic&&boardOpened)return;boardOpened=true;
+    if(board){board.hidden=false;return;}
+    board=document.createElement('aside');board.id='bu-board';board.setAttribute('aria-label','Lousa da professora');
+    const head=document.createElement('div');head.className='bu-board-head';
+    const avatar=document.createElement('img');avatar.src='professora-idle.svg';avatar.alt='';
+    const title=document.createElement('div');title.className='bu-board-caption';
+    const b=document.createElement('b');b.textContent='Lousa · '+ctx.board;const sub=document.createElement('small');sub.textContent=ctx.topic||'Aula acompanhada';title.append(b,sub);
+    const mk=(label,aria,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.title=aria;el.setAttribute('aria-label',aria);el.onclick=fn;return el;};
+    const content=document.createElement('div');content.className='bu-board-content';
+    const mini=mk('−','Minimizar lousa',()=>{content.hidden=!content.hidden;mini.textContent=content.hidden?'+':'−';mini.setAttribute('aria-expanded',String(!content.hidden));});mini.setAttribute('aria-expanded','true');
+    const expand=mk('↗','Ampliar ou reduzir lousa',()=>{board.classList.toggle('bu-board-large');content.hidden=false;mini.textContent='−';mini.setAttribute('aria-expanded','true');});
+    const hide=mk('×','Ocultar lousa',()=>{board.hidden=true;});
+    head.append(avatar,title,mini,expand,hide);
+    boardBody=document.createElement('div');boardBody.className='bu-board-lines';content.append(boardBody);
+    const foot=document.createElement('div');foot.className='bu-board-foot';boardStatus=document.createElement('span');boardStatus.textContent=boardRows.length?'Anotações salvas no aparelho':'Acompanhamento da aula';
+    foot.append(boardStatus,mk('Limpar tela','Limpar visualmente sem apagar as notas salvas',()=>{boardBody.replaceChildren();boardStatus.textContent='Tela limpa · anotações preservadas';}),mk('Rever','Rever todas as anotações salvas',()=>{boardPaint();boardStatus.textContent='Anotações da aula';}));content.append(foot);
+    board.append(head,content);document.body.append(board);boardPaint();
+  }
+  function boardMount(ctx){
+    if(!boardId(ctx)){boardClose();return;}
+    if(boardId(boardContext)!==boardId(ctx)){boardClose();boardContext=ctx;boardRows=boardRead(ctx);}
+    else boardContext=ctx;
+    const host=document.getElementById('qm');if(!host)return;
+    if(!boardLauncher?.isConnected){boardLauncher=document.createElement('div');boardLauncher.className='bu-board-launcher';const b=document.createElement('button');b.type='button';b.onclick=()=>boardShow(boardContext);const hint=document.createElement('small');hint.textContent='Acompanha a professora e guarda as notas por questão.';boardLauncher.append(b,hint);host.prepend(boardLauncher);}
+    boardUpdateLabel();
+  }
+  function boardNormalize(text,type){
+    let t=String(text||'').replace(/\s+/g,' ').trim().replace(/^[,;:\s–—-]+|[;:\s]+$/g,'');
+    if(type==='formula'||type==='passo')t=t.replace(/(\d)\s+por cento\b/gi,'$1%').replace(/(\d)\s+(?:vezes|multiplicado por)\s+(?=\d)/gi,'$1 × ').replace(/(\d)\s+dividido por\s+(?=\d)/gi,'$1 ÷ ').replace(/(\d)\s+mais\s+(?=\d)/gi,'$1 + ').replace(/(\d)\s+menos\s+(?=\d)/gi,'$1 − ').replace(/(\d)\s+(?:igual a|é igual a)\s+(?=\d)/gi,'$1 = ');
+    return t.slice(0,420);
+  }
+  // Parse only deliberately dictated board blocks. The end marker allows equations with punctuation.
+  function boardParse(buffer){
+    const start=/\b(?:na\s+lousa|no\s+quadro)\s*[,:\s–—-]*(t[ií]tulo|assunto|regra|f[oó]rmula|passo|exemplo|aten[cç][aã]o|compara[cç][aã]o|macete)\s*[,:\s–—-]*/gi;
+    const end=/\b(?:fim\s+(?:da\s+lousa|do\s+quadro)|fechou\s+o\s+quadro)\b[.!?]*/i;
+    const types={'título':'titulo','titulo':'titulo','assunto':'titulo','regra':'regra','fórmula':'formula','formula':'formula','passo':'passo','exemplo':'exemplo','atenção':'atencao','atencao':'atencao','comparação':'comparacao','comparacao':'comparacao','macete':'macete'};
+    let rest=buffer,rows=[];
+    for(let i=0;i<20;i++){start.lastIndex=0;const m=start.exec(rest);if(!m){rest=rest.slice(-80);break;}const tail=rest.slice(start.lastIndex);start.lastIndex=0;const next=start.exec(tail),stop=end.exec(tail);
+      const cut=stop&&(!next||stop.index<=next.index)?stop:next;
+      if(!cut){rest=rest.slice(m.index).slice(-950);break;}
+      const type=types[m[1].toLowerCase()]||'regra',text=boardNormalize(tail.slice(0,cut.index),type);
+      if(text.length>=2)rows.push({type,text});
+      rest=tail.slice(cut.index+(cut===stop?stop[0].length:0));
+    }
+    return {rows,rest};
+  }
+  function boardAppend(row){
+    if(!boardContext||!boardId(boardContext))return;
+    const key=row.type+':'+row.text.toLocaleLowerCase('pt-BR').replace(/[.!?]+$/,'').trim();
+    if(boardRows.some(x=>x.type+':'+x.text.toLocaleLowerCase('pt-BR').replace(/[.!?]+$/,'').trim()===key))return;
+    const wasEmpty=!boardRows.length;boardRows.push(row);if(boardRows.length>60)boardRows.shift();
+    let saved=false;try{localStorage.setItem(boardId(boardContext),JSON.stringify(boardRows));saved=true;}catch(_){}
+    boardUpdateLabel();if(boardBody){if(wasEmpty)boardBody.replaceChildren();boardLine(row);while(boardBody.children.length>60)boardBody.firstChild.remove();boardBody.scrollTop=boardBody.scrollHeight;}
+    if(boardStatus)boardStatus.textContent=saved?'Anotação salva automaticamente':'Sem espaço para salvar';
+  }
+  function boardListen(d){
+    if(!article?.board||d.key!==article.key||boardId(article)!==boardId(boardContext)||typeof d.chunk!=='string'||d.chunk.length>2500)return;
+    boardShow(boardContext,true);
+    boardBuffer=(boardBuffer+' '+d.chunk).slice(-2200);
+    const parsed=boardParse(boardBuffer);boardBuffer=parsed.rest;
+    for(const row of parsed.rows)boardAppend(row);
+  }
+
   const volumeKey='bu3-professor-volume-v1';let volume=40;try{const saved=localStorage.getItem(volumeKey);if(saved!==null&&saved.trim()!==''&&Number.isFinite(Number(saved)))volume=Math.max(0,Math.min(300,Math.round(Number(saved)/5)*5));}catch(_){}
   function updateVolume(value,send=true){const n=Number(value);if(!Number.isFinite(n))return;volume=Math.max(0,Math.min(300,Math.round(n/5)*5));try{localStorage.setItem(volumeKey,String(volume));}catch(_){}if(volumeBox){volumeBox.querySelector('input').value=String(volume);volumeBox.querySelector('output').textContent=volume+'%';}if(quickVolume){quickVolume.title='Volume da professora: '+volume+'%';quickVolume.setAttribute('aria-label',quickVolume.title);}if(send){try{frame?.contentWindow?.professorAjustarVolume?.(volume);}catch(_){}}}
   const speedKey='bu3-professor-speed-v1';let speed=1;try{const saved=localStorage.getItem(speedKey);if(saved!==null&&saved.trim()!==''&&Number.isFinite(Number(saved)))speed=Math.min(1.5,Math.max(.75,Math.round(Number(saved)*20)/20));}catch(_){}
@@ -209,8 +309,8 @@
   function detach(){close();if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();quickMute=null;quickPause=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;}
   function mount(ctx){
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io')return;
-    if(current&&floating?.isConnected&&(current.key===ctx.key||(current.kind==='lei'&&ctx.kind==='lei'))){current=ctx;mnemonicRender(ctx);return;}
-    detach();current=ctx;mnemonicRender(ctx);
+    if(current&&floating?.isConnected&&(current.key===ctx.key||(current.kind==='lei'&&ctx.kind==='lei'))){current=ctx;mnemonicRender(ctx);boardMount(ctx);return;}
+    detach();current=ctx;mnemonicRender(ctx);boardMount(ctx);
     const button=document.createElement('button');floating=button;button.type='button';button.id='bu-professor-float';button.setAttribute('aria-label','Professora ao Vivo — toque para conversar, dois toques para configurações; arraste para mover');button.setAttribute('aria-expanded','false');button.title='Professora ao Vivo • toque para conversar; dois toques para configurações';
     const img=document.createElement('img');img.src='professora-idle.svg';img.dataset.face='idle';img.alt='';img.draggable=false;
     const label=document.createElement('span');label.className='bu-professor-status';label.setAttribute('aria-live','polite');button.append(img,label);document.body.append(button);
@@ -253,7 +353,7 @@
   }
   window.addEventListener('resize',()=>{if(floating){const r=floating.getBoundingClientRect();placement(floating,r.left,r.top);}});
   function close(){
-    mnemonicHide();mnemonicReset();clearFollow();
+    boardClose();mnemonicHide();mnemonicReset();clearFollow();
     state('idle');showVolume(false);autoHidePending=false;inputFocused=false;frameReady=false;pendingAutoStart=false;
     if(frame){try{frame.contentWindow.professorEncerrar?.()}catch(_){}}
     if(panel){panel.remove();panel=null;}frame=null;article=null;
@@ -322,7 +422,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso26',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso27',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -330,17 +430,18 @@
     if(!l?.a||!Array.isArray(l.a.texto)||!l.a.texto.length){detach();return;}
     mount({key:'lei:'+l.n.id+'/'+l.a.id+'/'+l.v,norma:String(l.n.nome||''),artigo:String(l.a.rotulo||''),texto:l.a.texto.join('\n'),versao:l.v==='prova'?'Versão de prova':'Consulta atual',fonte:String(l.a.fonte||l.n.fonte||''),situacao:String(l.a.status||''),kind:'lei'});
   }
-  function question(qi,context,phase='treino',leitura=''){
+  function question(qi,context,phase='treino',leitura='',meta={}){
     if(typeof context!=='string'||!context.trim()){detach();return;}
     const mode=['treino','simulado','corrigida'].includes(phase)?phase:'treino';
     const label=mode==='corrigida'?'Questão corrigida':mode==='simulado'?'Simulado assistido':'Treino acompanhado';
-    mount({key:'q:'+qi+':'+mode,norma:'Questões FCC',artigo:label,texto:context,leitura,versao:mode==='corrigida'?'Comentário pós-resposta':'Dúvidas e pistas',fonte:'',situacao:'',kind:'questao',phase:mode});
+    mount({key:'q:'+qi+':'+mode,norma:'Questões FCC',artigo:label,texto:context,leitura,versao:mode==='corrigida'?'Comentário pós-resposta':'Dúvidas e pistas',fonte:'',situacao:'',kind:'questao',phase:mode,board:boardSubject(meta.subject),qid:String(meta.id||qi).slice(0,220),topic:String(meta.topic||'').slice(0,200)});
   }
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
     const d=e.data;if(!d)return;
     if(d.type==='bu-professor-follow'){followSpeech(d);try{mnemonicListen(d);}catch(_){}return;}
-    if(d.type==='bu-professor-follow-clear'){clearFollow();mnemonicReset();return;}
+    if(d.type==='bu-professor-board'){try{boardListen(d);}catch(_){}return;}
+    if(d.type==='bu-professor-follow-clear'){clearFollow();mnemonicReset();boardBuffer='';return;}
     if(d.type==='bu-professor-input-focus'){inputFocused=true;fitPanel(true);return;}
     if(d.type==='bu-professor-input-blur'){inputFocused=false;viewportChanged();return;}
     if(d.type==='bu-professor-speed'){if(typeof d.value==='number'&&Number.isFinite(d.value))updateSpeed(d.value,false);return;}
@@ -348,6 +449,7 @@
 
     if(d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
     state(d.state);
+    if(d.state==='speaking'&&article?.board&&boardId(article)===boardId(boardContext))boardShow(boardContext,true);
     if(d.state==='error'){autoHidePending=false;showPanel(true);}
     if(d.state==='connecting')autoHidePending=true;
     if(autoHidePending&&['speaking','listening','ready'].includes(d.state)){autoHidePending=false;showPanel(false);}
