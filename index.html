@@ -5989,12 +5989,12 @@ function buStudyCommand(raw){
   if(SET.kind==='dpe-sab'&&!S.fin)return 'Simulado de sábado sem comandos assistidos. Use os controles da prova.';
   const qi=SET.qs[S.cur];if(next||prev){act(next?'next':'prev',{});return 'Questão alterada.';}
   const m=/^(marque|marcar|risque|riscar) (?:a )?(?:letra |alternativa )?([abcde])$/.exec(t);
-  if(m&&!S.fin&&S.sent[qi]===undefined){const k='abcde'.indexOf(m[2]);if(/^risc/.test(m[1])){if(!(S.cut[qi]||{})[k])toggleCut(qi,k);return 'Alternativa '+L[k]+' riscada.';}if((S.cut[qi]||{})[k])return 'Alternativa riscada. Desfaça o risco primeiro.';selAlt(qi,k);save();questao($('qm'));return 'Alternativa '+L[k]+' marcada, sem confirmar.';}
+  if(m&&!S.fin&&S.sent[qi]===undefined){const k='abcde'.indexOf(m[2]);if(/^ris[qc]/.test(m[1])){if(!(S.cut[qi]||{})[k])toggleCut(qi,k);return 'Alternativa '+L[k]+' riscada.';}if((S.cut[qi]||{})[k])return 'Alternativa riscada. Desfaça o risco primeiro.';selAlt(qi,k);save();questao($('qm'));return 'Alternativa '+L[k]+' marcada, sem confirmar.';}
   if(/^leia o enunciado$/.test(t)){speak(QB[qi].e);return 'Leitura iniciada.';}
  }
  return 'Comando não disponível. Diga próxima questão, questão anterior, marque a letra C, risque a letra B, leia o enunciado, próximo artigo ou artigo anterior.';
 }
-window.BUStudy={command:buStudyCommand,excerpt(){const s=window.getSelection();const area=document.querySelector('#lei-texto,.q-anot-area');if(s&&!s.isCollapsed&&area?.contains(s.anchorNode)&&area.contains(s.focusNode))return s.toString().trim().slice(0,4000);return leiAnot?.excerpt?.()||'';}};
+window.BUStudy={command:buStudyCommand,flush(){save();if(RED?.texto?.trim())saveRed(true);leiSalvarTempo();leiSalvarPosicao();},beforeRestore(){RED=null;},excerpt(){const s=window.getSelection();const area=document.querySelector('#lei-texto,.q-anot-area');if(s&&!s.isCollapsed&&area?.contains(s.anchorNode)&&area.contains(s.focusNode))return s.toString().trim().slice(0,4000);return leiAnot?.excerpt?.()||'';}};
 const PROF_SYS=n=>`Você é o professor particular do ${n}, que estuda para concursos da banca FCC (Manausprev 2026, cargo Técnico Previdenciário – Administrativa). Responda em português do Brasil, curto, simples e progressivo, como conversa de professor paciente.
 Regras: 1) explique em passos curtos e concretos, sem fórmulas abstratas; em raciocínio lógico use método visual e faça um teste com um caso pequeno. 2) identifique o raciocínio incorreto do aluno e o erro de interpretação ou de atenção, quando houver. 3) dê um exemplo prático do dia a dia. 4) dê um macete de memorização. 5) cite o fundamento legal (lei e artigo) quando houver, ficando no texto literal; se não tiver certeza da redação atual, diga que é preciso conferir na lei. 6) aponte a pegadinha típica da FCC. Destaque com **negrito** palavras-chave, números e prazos. Não invente jurisprudência nem números. Texto simples, sem tabelas e sem títulos com #.`;
 let PROF={hist:[],qi:null,busy:false,ab:null};
