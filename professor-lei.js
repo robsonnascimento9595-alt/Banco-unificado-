@@ -2188,7 +2188,7 @@
     card.querySelector('[data-resume]').onclick=async()=>{
       closeTeachback();
       if(!current||current.key!==key)return;
-      if(article?.key===reviewKey){close();open(current,floating,true);}
+      if(submitted||article?.key===reviewKey){if(diagramState?.ctx.key===key){const d=diagramState;diagramStart(dynRead(d)?.index??Math.max(0,d.audioIndex));}else{close();open(current,floating,true);}}
       else if(pausedByUs&&floating?.dataset.state==='paused'){try{await frame?.contentWindow?.professorAlternarPausa?.();}catch(_){}}
     };
     card.querySelector('[data-clear]').onclick=()=>{if(teachRecognition)return;ta.value='';say('');};
@@ -2493,6 +2493,7 @@
   function directed(n,a,{explicit=false,routeKey='',leitura='',selectTap=false}={}){
     if(!n||!a||!Array.isArray(a.texto)||!a.texto.length)return;
     const ctx={key:'foco:'+n.id+'/'+a.id,norma:String(n.nome||''),artigo:String(a.rotulo||''),texto:a.texto.join('\n'),leitura,versao:'Versão de prova · leitura direcionada',fonte:String(a.fonte||n.fonte||''),situacao:String(a.status||''),kind:'lei'};
+    if(!explicit&&teachPanel&&current?.key!==ctx.key)return;
     // Do not let scrolling change the article of an active or paused voice lesson.
     if(!explicit&&diagramState&&diagramState.ctx.key!==ctx.key)return;
     if(!explicit&&article?.kind==='lei'&&current?.key===article.key&&['speaking','paused','ready','listening','connecting','muted'].includes(floating?.dataset.state))return;
