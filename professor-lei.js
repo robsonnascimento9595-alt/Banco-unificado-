@@ -177,7 +177,7 @@
       clearSimpleSelection();resetSimpleRetry();hideSimpleChoice();clearFollow();
       if(parts[0]){saveLawResume(ctx,root,{el:parts[0],ref:'caput'});paintLawPart(parts[0]);}
       const rect=target.getBoundingClientRect();window.scrollBy({top:rect.top-80,left:0,behavior:'auto'});
-      open({...ctx,restartLaw:true,resumeLaw:null},floating,true);
+      open({...ctx,restartLaw:true,resumeLaw:null,simpleOnly:'',leitura:ctx.texto},floating,true);
       return true;
     }
     const rect=target.getBoundingClientRect();window.scrollBy({top:rect.top-80,left:0,behavior:'smooth'});
@@ -1421,7 +1421,7 @@
 
   function open(ctx,button,autoStart=false,preload=false){
     const resume=autoStart&&!ctx.restartLaw?readLawResume(ctx):null;
-    const requested={...ctx,lessonRun:++lawRunSerial,...(resume&&!ctx.simpleOnly?{resumeLaw:{index:resume.index,text:resume.text,ref:resume.ref}}:{}),explainOnStart:autoStart&&ctx.kind==='lei'&&!ctx.simpleOnly,...(ctx.kind==='lei'&&autoStart?{fechamento:closingEvidence(ctx),revisaoPessoal:personalLawReview(ctx),mnemonicos:mnemonicKnown(ctx).map(({name,meaning,scope})=>({name,meaning,scope}))}:{})};
+    const requested={...ctx,lessonRun:++lawRunSerial,resumeLaw:resume&&!ctx.simpleOnly?{index:resume.index,text:resume.text,ref:resume.ref}:null,explainOnStart:autoStart&&ctx.kind==='lei'&&!ctx.simpleOnly,...(ctx.kind==='lei'&&autoStart?{fechamento:closingEvidence(ctx),revisaoPessoal:personalLawReview(ctx),mnemonicos:mnemonicKnown(ctx).map(({name,meaning,scope})=>({name,meaning,scope}))}:{})};
     if(panel){if(!preload&&quickEnd)quickEnd.hidden=false;if(autoStart){lawPlaybackPaused=false;resetLawProgress(ctx,resume?.index??-1);if(!ctx.simpleOnly){resetSimpleRetry();clearSimpleSelection();}hideSimpleChoice();clearFollow();if(resume&&!ctx.simpleOnly)paintLawPart(resume.el);else if(ctx.restartLaw&&lawRoot(ctx)){const first=lawParts(lawRoot(ctx))[0];if(first)paintLawPart(first);}article=requested;const note=panel.querySelector('.bu-professor-context');if(note)note.textContent=ctx.norma+' — '+ctx.artigo;if(!frameReady){pendingAutoStart=true;showPanel(true);return;}try{const f=frame?.contentWindow;const ok=ctx.kind==='lei'?f?.professorTrocarContexto?.(requested):f?.professorIniciar?.();if(ok){showPanel(false);return;}}catch(_){}showPanel(true);}else if(!preload)showPanel(panel.classList.contains('bu-professor-hidden'));return;}
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io'){
       alert('O professor por voz está disponível na versão GitHub Pages do Banco Unificado.');return;
@@ -1450,7 +1450,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=inicio71',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=reinicio72',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
