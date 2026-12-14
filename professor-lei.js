@@ -3,10 +3,26 @@
   'use strict';
   let panel=null, frame=null, article=null, opener=null, floating=null, current=null;
   const posKey='bu3-professor-float-v1';
+  const labels={idle:'',connecting:'Conectando',speaking:'Falando',listening:'Ouvindo',muted:'Silenciado',ended:'Encerrado',error:'Ver aviso'};
+  let autoHidePending=false;
+  function state(value){
+    if(!floating)return;
+    floating.dataset.state=value;
+    const label=floating.querySelector('.bu-professor-status');
+    if(label)label.textContent=labels[value]||'';
+  }
+  function showPanel(show){
+    if(!panel)return;
+    panel.classList.toggle('bu-professor-hidden',!show);
+    panel.inert=!show;
+    panel.setAttribute('aria-hidden',String(!show));
+    opener?.setAttribute('aria-expanded',String(show));
+    if(!show&&panel.contains(document.activeElement))opener?.focus({preventScroll:true});
+  }
   function placement(button,x,y){
     const margin=8,w=button.offsetWidth||60,h=button.offsetHeight||60;
     const left=Math.max(margin,Math.min(Math.max(margin,innerWidth-w-margin),x));
-    const top=Math.max(margin,Math.min(Math.max(margin,innerHeight-h-margin),y));
+    const top=Math.max(32,Math.min(Math.max(32,innerHeight-h-margin),y));
     button.style.left=left+'px';button.style.top=top+'px';button.style.right='auto';button.style.bottom='auto';
     return {x:left,y:top};
   }
@@ -20,41 +36,63 @@
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io')return;
     if(current&&current.key===ctx.key&&floating?.isConnected){current=ctx;return;}
     detach();current=ctx;
-    const button=document.createElement('button');floating=button;button.type='button';button.id='bu-professor-float';button.setAttribute('aria-label','Professor ao Vivo — tocar para conversar, arrastar para mover');button.setAttribute('aria-expanded','false');button.title='Professor ao Vivo • arraste para mover';
+    const button=document.createElement('button');floating=button;button.type='button';button.id='bu-professor-float';button.setAttribute('aria-label','Professor ao Vivo — dois toques ou pressionar para configurações; arrastar para mover');button.setAttribute('aria-expanded','false');button.title='Professor ao Vivo • dois toques para configurações';
     const img=document.createElement('img');img.src='professor-robo.svg';img.alt='';img.draggable=false;
-    const mic=document.createElement('span');mic.textContent='🎙';mic.setAttribute('aria-hidden','true');button.append(img,mic);document.body.append(button);restorePosition(button);
-    let drag=null, suppress=false;
-    button.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;const r=button.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false};try{button.setPointerCapture(e.pointerId)}catch(_){}});
-    button.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>7)drag.moved=true;if(drag.moved){e.preventDefault();placement(button,drag.left+dx,drag.top+dy);}});
-    function end(e){if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved;drag=null;if(moved){const r=button.getBoundingClientRect();try{localStorage.setItem(posKey,JSON.stringify({x:r.left,y:r.top}))}catch(_){}suppress=true;setTimeout(()=>{suppress=false},450);}}
+    const mic=document.createElement('span');mic.className='bu-professor-mic';mic.textContent='🎙';mic.setAttribute('aria-hidden','true');const label=document.createElement('span');label.className='bu-professor-status';label.setAttribute('aria-live','polite');button.append(img,mic,label);document.body.append(button);restorePosition(button);
+    let drag=null,lastTap=0,holdTimer=0;
+    function settings(){if(floating===button&&current)open(current,button);}
+    button.addEventListener('pointerdown',e=>{
+      if(e.button!==0||!e.isPrimary)return;
+      const r=button.getBoundingClientRect();
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false,held:false};
+      try{button.setPointerCapture(e.pointerId)}catch(_){}
+      clearTimeout(holdTimer);
+      holdTimer=setTimeout(()=>{if(drag&&!drag.moved&&floating===button){drag.held=true;lastTap=0;settings();}},1000);
+    });
+    button.addEventListener('pointermove',e=>{
+      if(!drag||drag.id!==e.pointerId||drag.held)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(Math.hypot(dx,dy)>7){drag.moved=true;clearTimeout(holdTimer);lastTap=0;}
+      if(drag.moved){e.preventDefault();placement(button,drag.left+dx,drag.top+dy);}
+    });
+    function end(e){
+      if(!drag||drag.id!==e.pointerId)return;
+      clearTimeout(holdTimer);const d=drag;drag=null;
+      if(d.moved){const r=button.getBoundingClientRect();try{localStorage.setItem(posKey,JSON.stringify({x:r.left,y:r.top}))}catch(_){}lastTap=0;return;}
+      if(d.held||e.type!=='pointerup'){lastTap=0;return;}
+      const now=performance.now();
+      if(lastTap&&now-lastTap<=420){lastTap=0;settings();}else lastTap=now;
+    }
     button.addEventListener('pointerup',end);button.addEventListener('pointercancel',end);
-    button.addEventListener('click',e=>{if(suppress){e.preventDefault();return;}open(current,button);});
+    button.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId){clearTimeout(holdTimer);drag=null;lastTap=0;}});
+    button.addEventListener('contextmenu',e=>e.preventDefault());
+    button.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)settings();});
   }
   window.addEventListener('resize',()=>{if(floating){const r=floating.getBoundingClientRect();placement(floating,r.left,r.top);}});
   function close(){
-    if(floating)floating.dataset.state='idle';
+    state('idle');autoHidePending=false;
     if(frame){try{frame.contentWindow.professorEncerrar?.()}catch(_){}}
     if(panel){panel.remove();panel=null;}frame=null;article=null;
     if(opener&&opener.isConnected)opener.setAttribute('aria-expanded','false');opener=null;
   }
   function open(ctx,button){
-    if(panel){close();return;}
+    if(panel){showPanel(panel.classList.contains('bu-professor-hidden'));return;}
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io'){
       alert('O professor por voz está disponível na versão GitHub Pages do Banco Unificado.');return;
     }
     if(!ctx.texto.trim()||ctx.texto.length>100000){alert('Não há conteúdo suficiente para o professor.');return;}
-    article=ctx;opener=button;opener.setAttribute('aria-expanded','true');
+    autoHidePending=true;article=ctx;opener=button;opener.setAttribute('aria-expanded','true');
     panel=document.createElement('aside');panel.id='bu-professor-panel';panel.setAttribute('aria-label','Professor ao Vivo');
     const head=document.createElement('div');head.className='bu-professor-head';
     const title=document.createElement('strong');title.textContent='Professor ao Vivo';
-    const min=document.createElement('button');min.type='button';min.textContent='Minimizar';min.setAttribute('aria-expanded','true');
+    const min=document.createElement('button');min.type='button';min.textContent='Ocultar';min.setAttribute('aria-expanded','true');
     const end=document.createElement('button');end.type='button';end.textContent='Encerrar';end.onclick=close;
     head.append(title,min,end);panel.append(head);
     const note=document.createElement('small');note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article===ctx)f.contentWindow.postMessage({type:'bu-professor-artigo',...ctx},location.origin);});
-    f.src=new URL('teste-voz-professor.html?v=robo5',location.href).href;panel.append(f);
-    min.onclick=()=>{const hidden=!f.hidden;f.hidden=hidden;panel.classList.toggle('bu-professor-min',hidden);min.textContent=hidden?'Abrir':'Minimizar';min.setAttribute('aria-expanded',String(!hidden));note.textContent=hidden?'Aula aberta — microfone pode estar ativo.':ctx.norma+' — '+ctx.artigo;};
+    f.src=new URL('teste-voz-professor.html?v=robo6',location.href).href;panel.append(f);
+    min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);
   }
   function attach(l){
@@ -69,8 +107,10 @@
   }
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
-    const d=e.data;if(!d||d.type!=='bu-professor-state'||!['idle','connecting','speaking','listening','muted'].includes(d.state))return;
-    if(floating)floating.dataset.state=d.state;
+    const d=e.data;if(!d||d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
+    state(d.state);
+    if(d.state==='connecting')autoHidePending=true;
+    if(autoHidePending&&['speaking','listening'].includes(d.state)){autoHidePending=false;showPanel(false);}
   });
   window.BUProfessor={attach,question,close:detach};
   window.addEventListener('pagehide',close);
