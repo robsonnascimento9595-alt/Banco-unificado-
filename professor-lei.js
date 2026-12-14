@@ -153,7 +153,8 @@
     if(!hit){if(followNode&&!root.contains(followNode))clearFollow();return;}
     if(!d.clarifying)saveLawResume(article,root,hit);
     if(followNode===hit.el)return;
-    paintLawPart(hit.el,true);
+    // Follow the narration visually without moving the student's reading position.
+    paintLawPart(hit.el,false);
   }
 
 
