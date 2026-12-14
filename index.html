@@ -55,6 +55,17 @@ details.pmh>summary{cursor:pointer;list-style:none;display:flex;justify-content:
 .lei-texto .lei-fun{border-left:4px solid var(--gold,#e07a2f);background:rgba(46,93,58,.07);padding:8px 12px;border-radius:0 8px 8px 0;margin:4px 0 12px}
 .lei-texto ul.lei-lst{margin:4px 0 12px;padding-left:22px}.lei-texto ul.lei-lst>li{margin:6px 0}.lei-texto ul.lei-sub{margin:4px 0 6px;padding-left:20px;list-style:circle}
 .lei-temas{border:1px solid var(--line,#d7cec2);border-radius:10px;margin:12px 0 18px;padding:10px;max-width:68ch}.lei-temas summary{cursor:pointer;font-size:.95rem}.lei-temas>small{display:block;color:var(--mut,#746d65);margin:7px 0}.lei-temas-itens{display:grid;gap:6px}.lei-temas-itens button{display:block;width:100%;text-align:left;white-space:normal;border:1px solid var(--line,#d7cec2);border-radius:8px;padding:9px 11px;background:transparent;color:inherit;cursor:pointer}.lei-temas-itens b,.lei-temas-itens span{display:block;line-height:1.35}.lei-temas-itens span{font-size:.82rem;margin-top:3px;color:var(--mut,#746d65)}.lei-texto [data-lei-line]{scroll-margin-top:70px}.lei-texto [data-lei-tema]::before{content:attr(data-lei-tema);display:block;white-space:normal;font:700 .94rem/1.35 system-ui,sans-serif;color:#7c4c25;background:#f4ebde;border-left:4px solid #ad7748;padding:8px 10px;margin:20px 0 10px;border-radius:5px;user-select:none;-webkit-user-select:none}.lei-escuro .lei-texto [data-lei-tema]::before{background:#40352b;color:#f5dfc5;border-color:#c59a6b}.lei-escuro .lei-temas-itens span{color:#c9c1b8}
+
+/* Artigos recolhidos: uma linha clicável. */
+.bu-foco-artigo [data-bu-directed-toggle] .bu-foco-compact-title,.bu-foco-artigo [data-bu-directed-toggle] .bu-foco-compact-status,.bu-foco-artigo [data-bu-directed-toggle] .bu-foco-compact-arrow{display:none}
+.card.bu-foco-artigo.bu-foco-folded{padding:0!important;margin:4px 0!important;min-height:0!important;border-radius:9px!important;box-shadow:none!important}
+.bu-foco-folded .bu-foco-head{margin:0!important;padding:0!important;gap:0!important;display:block!important}
+.bu-foco-folded .bu-foco-head>h3,.bu-foco-folded .bu-foco-head>[data-bu-directed-talk],.bu-foco-folded .bu-foco-actions,.bu-foco-folded [data-bu-directed-toggle] .bu-foco-full-label,.bu-foco-folded [data-bu-directed-body]{display:none!important}
+.bu-foco-folded .bu-foco-head>[data-bu-directed-toggle]{display:flex!important;align-items:center;gap:8px;width:100%!important;min-height:36px!important;height:auto!important;margin:0!important;padding:6px 11px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit;text-align:left;border-radius:9px;font:600 .85rem/1.3 system-ui,sans-serif;touch-action:manipulation}
+.bu-foco-folded [data-bu-directed-toggle] .bu-foco-compact-title,.bu-foco-folded [data-bu-directed-toggle] .bu-foco-compact-status,.bu-foco-folded [data-bu-directed-toggle] .bu-foco-compact-arrow{display:inline!important}
+.bu-foco-compact-title{flex:1;min-width:0}.bu-foco-compact-status{font-size:.78rem;color:var(--mut,#71685d);white-space:nowrap}.bu-foco-compact-status.bu-foco-ok{color:#35784a;font-weight:700}.bu-foco-compact-arrow{opacity:.55;font-size:1rem}
+.bu-foco-info{margin:7px 0 12px;color:var(--mut,#71685d);font-size:.8rem}.bu-foco-info>summary{cursor:pointer;font-weight:500}.bu-foco-info p{margin:7px 0;font-size:.85rem}
+
 .lei-texto .lei-n{font-weight:800;margin-right:6px;color:var(--gold,#e07a2f)}
 .lei-texto .lei-par{margin:12px 0 8px}.lei-texto .lei-par>b:first-child{color:var(--gold,#e07a2f)}
 .lei-texto .lei-nota{color:var(--mut);font-size:.78em}
@@ -4297,6 +4308,7 @@ let buFocoAbort=null;
 
 function leiFocoRegistro(e,n,a){return leiPref(e,'foco-estudo:'+n+'/'+a,{});}
 function leiFocoConcluido(e,n,a){const d=leiFocoRegistro(e,n,a);return d.manual===true||d.voz==='concluido';}
+function leiFocoCompactStatus(e,n,a){return leiFocoConcluido(e,n,a)?'✓ OK':'Abrir';}
 function leiFocoStatus(e,n,a){const d=leiFocoRegistro(e,n,a);return d.manual?'Estudado (manual)':d.voz==='concluido'?'Explicação concluída':d.voz==='iniciado'||d.parei?'Em andamento':'Não registrado';}
 function leiFocoSalvar(n,a,acao,modo='foco'){
   const norma=leiAcervo?.normas.find(x=>x.id===n);
@@ -4315,6 +4327,7 @@ function leiFocoSalvar(n,a,acao,modo='foco'){
     if(card.dataset.buDirected!==a||!location.hash.startsWith('#lei-seca/foco/'+n))continue;
     const status=card.querySelector('[data-bu-study-status]');if(status)status.textContent=leiFocoStatus(e,n,a);
     const btn=card.querySelector('[data-bu-study-manual]');if(btn)btn.textContent=d.manual?'Desmarcar estudado':'Marcar estudado';
+    const compact=card.querySelector('[data-bu-compact-status]');if(compact){compact.textContent=leiFocoCompactStatus(e,n,a);compact.classList.toggle('bu-foco-ok',leiFocoConcluido(e,n,a));}
   }
   return true;
 }
@@ -4368,13 +4381,14 @@ function leiDiagFoco(n,retomar=''){
     ${fracos.map(linha=>{
       const {a,h,nota,itens,radar,prioridade,marcos}=linha;
       const historico=itens.some(it=>it.emRevisao),pontos=historico?null:leiDiagTrechos(a,h),texto=pontos?[...new Set([0,...pontos])].map(i=>a.texto[i]):a.texto;
-      return `<section class="card" data-bu-directed="${esc(a.id)}"><div class="row" style="align-items:center;justify-content:space-between"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%${historico?' (histórico)':''}</h3><button type="button" class="sm" data-bu-directed-talk="${esc(a.id)}" ${focoRecolhidos.has(String(a.id))?'disabled':''} aria-label="Conversar com a professora sobre ${esc(a.rotulo)}"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:5px">Tirar dúvida</button><button type="button" class="sm" data-bu-directed-toggle="${esc(a.id)}" aria-expanded="${!focoRecolhidos.has(String(a.id))}" aria-controls="bu-foco-corpo-${esc(a.id)}">${focoRecolhidos.has(String(a.id))?'＋ Expandir':'− Minimizar'}</button></div>
-      <div class="row" style="gap:6px;flex-wrap:wrap"><small class="mut" data-bu-study-status>${esc(leiFocoStatus(leiEstado(),n.id,a.id))}</small><button type="button" class="sm" data-bu-study-parei>Parei aqui</button><button type="button" class="sm" data-bu-study-manual>${leiFocoRegistro(leiEstado(),n.id,a.id).manual?'Desmarcar estudado':'Marcar estudado'}</button></div>
+      const recolhido=focoRecolhidos.has(String(a.id)),concluido=leiFocoConcluido(focoEstadoInicial,n.id,a.id);
+      return `<section class="card bu-foco-artigo${recolhido?' bu-foco-folded':''}" data-bu-directed="${esc(a.id)}"><div class="row bu-foco-head" style="align-items:center;justify-content:space-between"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%${historico?' (histórico)':''}</h3><button type="button" class="sm" data-bu-directed-talk="${esc(a.id)}" ${focoRecolhidos.has(String(a.id))?'disabled':''} aria-label="Conversar com a professora sobre ${esc(a.rotulo)}"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:5px">Tirar dúvida</button><button type="button" class="sm" data-bu-directed-toggle="${esc(a.id)}" aria-expanded="${!focoRecolhidos.has(String(a.id))}" aria-controls="bu-foco-corpo-${esc(a.id)}" aria-label="${recolhido?'Expandir':'Minimizar'} ${esc(a.rotulo)}"><span class="bu-foco-full-label">− Minimizar</span><span class="bu-foco-compact-title">${esc(a.rotulo)}</span><span class="bu-foco-compact-status${concluido?' bu-foco-ok':''}" data-bu-compact-status>${leiFocoCompactStatus(focoEstadoInicial,n.id,a.id)}</span><span class="bu-foco-compact-arrow" aria-hidden="true">⌄</span></button></div>
+      <div class="row bu-foco-actions" style="gap:6px;flex-wrap:wrap"><small class="mut" data-bu-study-status>${esc(leiFocoStatus(leiEstado(),n.id,a.id))}</small><button type="button" class="sm" data-bu-study-parei>Parei aqui</button><button type="button" class="sm" data-bu-study-manual>${leiFocoRegistro(leiEstado(),n.id,a.id).manual?'Desmarcar estudado':'Marcar estudado'}</button></div>
        <div id="bu-foco-corpo-${esc(a.id)}" data-bu-directed-body ${focoRecolhidos.has(String(a.id))?'hidden style="display:none"':''}>
-      <p>${esc(prioridade)} · ${itens.length} questões FCC em ${new Set(itens.map(it=>it.q.prova)).size} provas</p>
-      <p class="mut">${pontos?'Trechos explicitamente vinculados com caput para contexto.':'Artigo integral: a referência disponível não permite recortar com segurança.'} ${marcos.length?'Próxima revisão pendente: '+formatar(marcos[0].em)+'.':''}</p>
+      <details class="bu-foco-info"><summary>Informações do artigo</summary><p>${esc(prioridade)} · ${itens.length} questões FCC em ${new Set(itens.map(it=>it.q.prova)).size} provas</p>
+      <p class="mut">${pontos?'Trechos explicitamente vinculados com caput para contexto.':'Artigo integral: a referência disponível não permite recortar com segurança.'} ${marcos.length?'Próxima revisão pendente: '+formatar(marcos[0].em)+'.':''}</p></details>
       ${radar.map(r=>r.pegadinha?`<p><b>Ponto de atenção do radar</b> · ${esc(r.pegadinha)}</p>`:'').join('')}
-      ${leiTemasIndice(leiTemasPlano(n,a,texto))}<div class="lei-texto" style="font-family:Literata,serif;white-space:pre-wrap">${(()=>{const temas=leiTemasPlano(n,a,texto);return texto.map((t,k)=>`<p${leiTemaAtributo(temas,k)}>${leiNegrito(t)}</p>`).join('')})()}</div>
+      <div class="lei-texto" style="font-family:Literata,serif;white-space:pre-wrap">${(()=>{const temas=leiTemasPlano(n,a,texto);return texto.map((t,k)=>`<p${leiTemaAtributo(temas,k)}>${leiNegrito(t)}</p>`).join('')})()}</div>
       <details><summary>Respostas e justificativas</summary>${h.filter(x=>x.k!==x.q.a||x.c!=='alta').map(x=>{
          if(!v.has(x.id)||v.get(x.id).sig!==x.sig)return `<p>Resposta histórica preservada · questão temporariamente bloqueada para revisão legislativa.</p>`;
         const motivo=x.motivo??(x.distrator||(x.c==='baixa'?'Chute':''));
@@ -4436,7 +4450,9 @@ function leiDiagFoco(n,retomar=''){
       const body=card?.querySelector('[data-bu-directed-body]'),b=card?.querySelector('[data-bu-directed-toggle]');if(!body||!b)return;
       body.hidden=closed;body.style.display=closed?'none':'';
       const id=String(card.dataset.buDirected);if(closed)focoRecolhidos.add(id);else focoRecolhidos.delete(id);
-      b.setAttribute('aria-expanded',String(!closed));b.textContent=closed?'＋ Expandir':'− Minimizar';
+      card.classList.toggle('bu-foco-folded',closed);
+      b.setAttribute('aria-expanded',String(!closed));b.setAttribute('aria-label',(closed?'Expandir ':'Minimizar ')+(artigosFoco.get(id)?.rotulo||id));
+      const compact=b.querySelector('[data-bu-compact-status]');if(compact){const e=leiEstado();compact.textContent=leiFocoCompactStatus(e,n.id,id);compact.classList.toggle('bu-foco-ok',leiFocoConcluido(e,n.id,id));}
       const talk=card.querySelector('[data-bu-directed-talk]');if(talk)talk.disabled=closed;
       LS.set(focoFoldKey,[...focoRecolhidos]);
       if(closed){
