@@ -203,9 +203,9 @@
   function boardUpdateLabel(){if(boardLauncher){const b=boardLauncher.querySelector('button');b.textContent='▤ Lousa da aula'+(boardRows.length?' ('+boardRows.length+')':'');}}
   const boardNorm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   function boardDecorate(el,text){
-    const pieces=String(text).split(/([\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*|[→↔⇒])/u);
+    const pieces=String(text).split(/([\p{L}\p{N}]+(?:[.,]\d+|[-’'][\p{L}\p{N}]+)*|[%×÷=+−*/$]|[→↔⇒])/u);
     for(const part of pieces){if(!part)continue;
-      if(/^[\p{L}\p{N}]/u.test(part)){const w=document.createElement('span');w.className='bu-board-word';w.dataset.word=boardNorm(part);w.textContent=part;el.append(w);}
+      if(/^[\p{L}\p{N}%×÷=+−*/$]/u.test(part)){const w=document.createElement('span');w.className='bu-board-word';w.dataset.word=boardNorm(part);w.textContent=part;el.append(w);}
       else if(/^[→↔⇒]$/.test(part)){const w=document.createElement('b');w.className='bu-board-arrow';w.textContent=part;el.append(w);}
       else el.append(document.createTextNode(part));
     }
@@ -224,21 +224,28 @@
     boardFocus=boardNorm(word);
     if(!boardFocus)return;
     const words=[...boardBody.querySelectorAll('.bu-board-word')].filter(el=>el.dataset.word===boardFocus);
-    const example=words.filter(el=>el.closest('[data-type="exemplo"]'));
+    const example=words.filter(el=>el.closest(boardContext?.board==='Português'?'[data-type="exemplo"]':'[data-type="formula"],[data-type="passo"],[data-type="exemplo"]'));
     for(const el of (example.length?example:words).slice(-6))el.classList.add('bu-board-focus');
   }
-  function boardIdentifyFocus(s,examples){
-    const n=boardNorm(s),tokens=(n.match(/[\p{L}\p{N}]+/gu)||[]);
+  function boardSpeechTokens(text){
+    return boardNorm(text).replace(/\b(?:por cento)\b/g,'%').replace(/\b(?:vezes|multiplicado por)\b/g,'×').replace(/\b(?:dividido por)\b/g,'÷').replace(/\b(?:igual a|e igual a)\b/g,'=').replace(/\b(?:mais)\b/g,'+').replace(/\b(?:menos)\b/g,'−').match(/[\p{L}\p{N}]+(?:[.,]\d+)?|[%×÷=+−*/$]/gu)||[];
+  }
+  function boardIdentifyFocus(s,examples,subject='Português'){
+    const n=boardNorm(s),tokens=boardSpeechTokens(n);
     const stop=new Set('o a os as um uma de do da dos das em no na e ou que se por para com isso essa esse esta este aqui frase palavra exemplo verbo sujeito predicado adjetivo substantivo artigo classe gramatical funcao sintatica agora entao ser esta tem foi'.split(' '));
-    const all=examples.flatMap(e=>(boardNorm(e).match(/[\p{L}\p{N}]+/gu)||[])).filter(w=>w.length>=3&&!stop.has(w));
+    const all=examples.flatMap(e=>boardSpeechTokens(e)).filter(w=>subject==='Português'?w.length>=3&&!stop.has(w):(!stop.has(w)&&(w.length>=2||/^[\d%×÷=+−*/$]$/.test(w))));
     const candidates=[...new Set(all)].filter(w=>tokens.includes(w));
     if(!candidates.length)return '';
-    const cue=/\b(verbo|sujeito|predicado|adjetivo|substantivo|pronome|nucleo|adjunto|complemento|conectivo|termo|palavra|numero|resultado|celula|funcao|referencia)\b/;
+    const cue=/\b(verbo|sujeito|predicado|adjetivo|substantivo|pronome|nucleo|adjunto|complemento|conectivo|termo|palavra|numero|resultado|celula|funcao|referencia|operador|atalho|criterio|argumento|intervalo|taxa|numerador|denominador|valor|tecla)\b/;
+    if(subject!=='Português'){
+      const exact=candidates.filter(w=>/\d|[%×÷=+−*/$]/.test(w)||/^(?:soma|somase|somases|media|cont|ctrl|alt|shift|enter|esc|f\d+|se|ou|e)$/.test(w));
+      if(exact.length)return exact.sort((a,b)=>tokens.lastIndexOf(b)-tokens.lastIndexOf(a))[0];
+    }
     if(cue.test(n)){
       const positions=tokens.map((w,i)=>cue.test(w)?i:-1).filter(i=>i>=0);
       return candidates.sort((a,b)=>Math.min(...positions.map(i=>Math.abs(i-tokens.lastIndexOf(a))))-Math.min(...positions.map(i=>Math.abs(i-tokens.lastIndexOf(b))))||tokens.lastIndexOf(b)-tokens.lastIndexOf(a))[0];
     }
-    return candidates.length===1&&tokens.length<=10?candidates[0]:'';
+    return candidates.length===1&&tokens.length<=12?candidates[0]:'';
   }
   function boardFit(){
     if(!board?.classList.contains('bu-board-inline')||board.classList.contains('bu-board-large'))return;
@@ -274,7 +281,7 @@
     else boardContext=ctx;
     const host=document.getElementById(ctx.kind==='aula'?'bu-basic-board-host':'qm');if(!host)return;
     if(!boardLauncher?.isConnected){boardLauncher=document.createElement('div');boardLauncher.className='bu-board-launcher';const b=document.createElement('button');b.type='button';b.onclick=()=>{boardShow(boardContext);if(board?.classList.contains('bu-board-inline'))board.scrollIntoView({block:'nearest',behavior:'smooth'});};const hint=document.createElement('small');hint.textContent=ctx.kind==='aula'?'Anotações salvas por assunto.':'Acompanha a professora e guarda as notas por questão.';boardLauncher.append(b,hint);host.prepend(boardLauncher);}
-    boardUpdateLabel();
+    boardUpdateLabel();if(ctx.kind==='aula'&&boardRows.length&&!board)boardShow(ctx,true);
   }
   function boardNormalize(text,type){
     let t=String(text||'').replace(/\s+/g,' ').trim().replace(/^[,;:\s–—-]+|[;:\s]+$/g,'');
@@ -368,7 +375,7 @@
     boardBuffer=(boardBuffer+d.chunk).slice(-2200);
     const parsed=boardNaturalParse(boardBuffer,false,boardLastSpeech);boardBuffer=parsed.rest;boardLastSpeech=parsed.last;
     boardPreview(null);for(const row of parsed.rows)boardAppend(row);boardPreview(parsed.pending);
-    const examples=boardRows.filter(r=>r.type==='exemplo').slice(-4).map(r=>r.text);const focus=boardIdentifyFocus((boardLastSpeech+' '+boardBuffer).slice(-250),examples)||boardIdentifyFocus(d.recent||d.chunk,examples);if(focus)boardHighlight(focus);else if(boardFocus)boardHighlight(boardFocus);
+    const subject=boardContext.board;const examples=boardRows.filter(r=>subject==='Português'?r.type==='exemplo':['exemplo','formula','passo','comparacao','relacao','regra'].includes(r.type)).slice(-8).map(r=>r.text);const focus=boardIdentifyFocus(d.chunk,examples,subject)||boardIdentifyFocus(d.recent||d.chunk,examples,subject)||boardIdentifyFocus((boardLastSpeech+' '+boardBuffer).slice(-250),examples,subject);if(focus)boardHighlight(focus);else if(boardFocus)boardHighlight(boardFocus);
   }
 
   const volumeKey='bu3-professor-volume-v1';let volume=40;try{const saved=localStorage.getItem(volumeKey);if(saved!==null&&saved.trim()!==''&&Number.isFinite(Number(saved)))volume=Math.max(0,Math.min(300,Math.round(Number(saved)/5)*5));}catch(_){}
@@ -532,7 +539,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso31',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso32',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
