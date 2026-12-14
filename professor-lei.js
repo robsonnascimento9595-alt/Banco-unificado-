@@ -52,7 +52,7 @@
     const terms=followWords(query).slice(-22),fresh=followWords(recent).slice(-12);
     if(!terms.length&&!fresh.length)return null;
     const freq=new Map();for(const c of candidates)for(const w of c.words)freq.set(w,(freq.get(w)||0)+1);
-    function rank(ts){return candidates.map(c=>{let score=0,distinct=new Set(),specific=false;for(let i=ts.length-1;i>=0;i--){const w=ts[i];if(!c.words.has(w)||distinct.has(w))continue;distinct.add(w);const rare=freq.get(w)===1,numeric=/^\d+$/.test(w);if(rare&&(numeric||w.length>=5))specific=true;score+=(numeric?4:rare?3:1)*(0.35+0.65*(i+1)/ts.length);}return {c,score,distinct:distinct.size,specific};}).sort((a,b)=>b.score-a.score);}
+    function rank(ts){return candidates.map(c=>{let score=0,distinct=new Set(),specific=false;for(let i=ts.length-1;i>=0;i--){const w=ts[i];if(!c.words.has(w)||distinct.has(w))continue;distinct.add(w);const rare=freq.get(w)===1,numeric=/^\d+$/.test(w);if(rare&&(numeric||w.length>=5))specific=true;const general=['facultativ','obrigatori','permitid','vedad','direit','dever'].includes(w);score+=(numeric?4:rare&&!general?4.5:rare?2.2:1)*(0.55+0.45*(i+1)/ts.length);}return {c,score,distinct:distinct.size,specific};}).sort((a,b)=>b.score-a.score);}
     function pick(scores){const b=scores[0],n=scores[1];return b&&b.score>=1.9&&(b.specific||b.distinct>=2)&&(!n||b.score-n.score>=0.6)?b.c:null;}
     return followRef(recent,candidates)||pick(rank(fresh))||followRef(query,candidates)||pick(rank(terms));
   }
