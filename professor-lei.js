@@ -128,7 +128,7 @@
     const note=document.createElement('small');note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article===ctx)f.contentWindow.postMessage({type:'bu-professor-artigo',...ctx,autoStart},location.origin);});
-    f.src=new URL('teste-voz-professor.html?v=estatica14',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=pausa15',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();
   }
