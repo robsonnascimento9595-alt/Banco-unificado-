@@ -2516,7 +2516,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=conversa99',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=conversa100',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2597,6 +2597,12 @@
     detach();
   }
   function collapseDirected(nid,aid){const key='foco:'+nid+'/'+aid;if(current?.key===key||article?.key===key){detach();return true;}return false;}
-  window.BUProfessor={attach,question,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
+  function explainError(){
+    if(!floating?.isConnected||current?.kind!=='questao'||current.phase!=='corrigida')return false;
+    const ctx={...current,errorReview:true};
+    if(panel)close();
+    showQuickMenu(false);open(ctx,floating,true);return true;
+  }
+  window.BUProfessor={attach,question,explainError,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
   window.addEventListener('pagehide',close);
 })();
