@@ -249,7 +249,7 @@
   function takeLawMarkers(progress,chunk){
     const normalized=String(chunk||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     const buffer=((progress.markerTail||'')+normalized).slice(-900);
-    const re=/\bagora\s*[,;:]?\s*(?:vamos\s+(?:ao|a|para o|para a)\s+)?(?:o\s+|a\s+)?((?:caput|inciso|paragrafo|alinea)\b[^.!?;:\n]{0,48})[.!?;:]/g;
+    const re=/(?:^\s*|[.!?;:\n]\s*|\bagora\s*[,;:]?\s*)((?:caput|inciso|paragrafo|alinea)\b[^.!?;:\n]{0,48})[.!?;:]/g;
     const refs=[];let last=0;
     for(const m of buffer.matchAll(re)){const ref=lawMarkerRef(m[1]);if(ref)refs.push(ref);last=m.index+m[0].length;}
     progress.markerTail=buffer.slice(last).slice(-150);
@@ -1468,7 +1468,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=sequencia73',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=transicao74',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
