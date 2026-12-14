@@ -1482,6 +1482,7 @@
     }
     detach();
   }
-  window.BUProfessor={attach,question,lesson,essay,coach,directed,navigate,close:detach};
+  function collapseDirected(nid,aid){const key='foco:'+nid+'/'+aid;if(current?.key===key||article?.key===key){detach();return true;}return false;}
+  window.BUProfessor={attach,question,lesson,essay,coach,directed,collapseDirected,navigate,close:detach};
   window.addEventListener('pagehide',close);
 })();
