@@ -3,7 +3,7 @@
  'use strict';
  const endpoint='https://banco-unificado-sync.robsson305.workers.dev/';
  const enc=new TextEncoder(),dec=new TextDecoder();
- let key=null,token='',base=0,baseline=null,timer=0,busy=false,enabled=false;
+ let key=null,token='',base=0,baseline=null,baseData=null,timer=0,busy=false,enabled=false,pending=false,epoch=0,status='',remember=false,ready=false;
  const excluded=k=>/^(bu3-(bkp-|lei-dispositivo$|professor-float|professor-voice|synced$|sync-|gh-bkp$))/.test(k)||/token|api.?key|secret|senha|password/i.test(k);
  const valid=k=>typeof k==='string'&&k.startsWith('bu3-')&&!excluded(k);
  function snapshot(){const out={};const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(valid(k))keys.push(k);}for(const k of keys.sort())out[k]=localStorage.getItem(k);return out;}
@@ -14,28 +14,144 @@
  async function pack(data){let bytes=enc.encode(JSON.stringify({version:1,dados:data}));let flag=0;if(typeof CompressionStream==='function'){bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());flag=1;}const iv=crypto.getRandomValues(new Uint8Array(12));const sealed=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:Uint8Array.of(flag)},key,bytes));const payload=new Uint8Array(13+sealed.length);payload[0]=flag;payload.set(iv,1);payload.set(sealed,13);const out=b64(payload);if(out.length>1550000)throw Error('Backup excede o limite do servidor; nada foi enviado.');return out;}
  async function unpack(payload){const bytes=un64(payload),flag=bytes[0];if(bytes.length<30||![0,1].includes(flag))throw Error('Backup inválido.');let plain;try{plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(1,13),additionalData:Uint8Array.of(flag)},key,bytes.slice(13)));}catch(_){throw Error('Senha de criptografia incorreta ou backup inválido.');}if(flag===1){if(typeof DecompressionStream!=='function')throw Error('Navegador não suporta este backup.');plain=new Uint8Array(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());}const d=JSON.parse(dec.decode(plain));if(d.version!==1||!d.dados||typeof d.dados!=='object'||Array.isArray(d.dados)||!Object.entries(d.dados).every(([k,v])=>valid(k)&&typeof v==='string'))throw Error('Formato de backup inválido.');return d.dados;}
  async function api(method='GET',body){let r;try{r=await fetch(endpoint,{method,headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});}catch(_){throw Error('Servidor privado ainda indisponível ou sem conexão.');}if(r.status===409)throw Error('Outro aparelho enviou uma versão nova. Confira antes de substituir.');if(!r.ok)throw Error('Servidor retornou HTTP '+r.status+'.');const d=await r.json();if(!Number.isSafeInteger(d.revision)||d.revision<0)throw Error('Resposta inválida do servidor.');return d;}
- function message(t){const node=document.getElementById('bu-sync-status');if(node)node.textContent=t;const badge=document.getElementById('bu-sync-badge');if(badge)badge.textContent=t;}
- function backup(data){const u=URL.createObjectURL(new Blob([JSON.stringify({app:'banco-unificado',versao:4,dados:data})],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='banco-unificado-antes-da-nuvem-'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
- function lock(){clearInterval(timer);timer=0;enabled=false;key=null;token='';base=0;baseline=null;message('Desconectado. Nenhuma senha guardada.');}
- async function upload(data,rev){const payload=await pack(data);const result=await api('POST',{base:rev,payload});base=result.revision;baseline=canonical(data);message('Progresso enviado · revisão '+base+'.');}
- async function check(auto=false){if(!key||busy)return;busy=true;try{
-  const remote=await api(),local=snapshot(),finger=canonical(local);
-  if(remote.revision===0){if(auto)return;message('Nuvem vazia. Use Publicar este aparelho para iniciar.');return;}
-  const data=await unpack(remote.payload),remoteFinger=canonical(data);
-  if(finger===remoteFinger){base=remote.revision;baseline=finger;message('Aparelhos alinhados · revisão '+base+'.');return;}
-  if(baseline!==null&&remote.revision===base&&finger!==baseline){await upload(local,base);return;}
-  if(remote.revision!==base||baseline===null){enabled=false;message('Há uma versão diferente na nuvem. Para evitar perder dados, escolha uma cópia no Perfil.');return;}
-  message('Sem alterações pendentes.');
- }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;}}
- function startAuto(){enabled=true;clearInterval(timer);timer=setInterval(()=>{if(enabled&&document.visibilityState==='visible')check(true);},60000);}
- function mount(host){if(!host)return;host.innerHTML='<h2>Nuvem privada (experimental)</h2><p class="mut">O servidor precisa ser ativado uma vez. A criptografia usa uma senha separada da senha do professor. Nenhuma senha é armazenada no navegador.</p><label>Chave de acesso da sincronização<input id="bu-sync-token" class="inp" type="password" autocomplete="off"></label><label>Senha de criptografia (mínimo 32 caracteres)<input id="bu-sync-pass" class="inp" type="password" autocomplete="off"></label><div class="row"><button id="bu-sync-unlock" class="btn">Conectar</button><button id="bu-sync-lock" class="sm">Desconectar</button></div><p id="bu-sync-status" role="status" class="mut"></p><div class="row"><button id="bu-sync-push" class="sm">Publicar este aparelho</button><button id="bu-sync-pull" class="sm">Restaurar cópia da nuvem</button><button id="bu-sync-check" class="sm">Verificar</button></div><p class="mut">Ao alinhar os aparelhos, novos dados deste aparelho são enviados automaticamente enquanto conectado. Se outro aparelho tiver uma versão diferente, a sincronização para até você escolher. Faça backup local antes de restaurar.</p>';
-  const get=id=>document.getElementById(id);
-  get('bu-sync-unlock').onclick=async()=>{if(busy)return;const a=get('bu-sync-token').value.trim(),p=get('bu-sync-pass').value;if(a.length<32||p.length<32||a===p){message('Use duas senhas distintas de pelo menos 32 caracteres.');return;}lock();busy=true;get('bu-sync-token').value='';get('bu-sync-pass').value='';try{key=await derive(p);token=a;const r=await api();if(r.payload)await unpack(r.payload);message('Conectado. Escolha o aparelho de origem ou verifique.');}catch(e){lock();message(e.message);}finally{busy=false;}if(key){await check();if(baseline!==null)startAuto();}};
-  get('bu-sync-lock').onclick=()=>{if(!busy)lock();};
-  get('bu-sync-check').onclick=async()=>{if(!key){message('Conecte primeiro.');return;}await check();if(baseline!==null&&enabled!==false)startAuto();};
-  get('bu-sync-push').onclick=async()=>{if(!key||busy){message('Conecte primeiro.');return;}busy=true;try{window.BUStudy?.flush?.();const remote=await api();if(remote.payload){const previous=await unpack(remote.payload);if(!confirm('Substituir a cópia da nuvem pelo progresso DESTE aparelho? A outra cópia será baixada para preservar respostas diferentes.'))return;backup(previous);}const local=snapshot();backup(local);await upload(local,remote.revision);startAuto();}catch(e){message(e.message);}finally{busy=false;}};
-  get('bu-sync-pull').onclick=async()=>{if(!key||busy){message('Conecte primeiro.');return;}busy=true;try{const remote=await api();if(!remote.payload){message('Não há backup na nuvem.');return;}const data=await unpack(remote.payload);window.BUStudy?.flush?.();const old=snapshot();if(!confirm('Restaurar a versão da nuvem neste aparelho? Será baixado um backup do progresso local antes de substituir.'))return;backup(old);window.BUStudy?.mergeDiagnosis?.(data);window.BUStudy?.beforeRestore?.();try{for(const k of Object.keys(old))localStorage.removeItem(k);for(const [k,v] of Object.entries(data))localStorage.setItem(k,v);}catch(e){for(const k of Object.keys(data))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v);throw Error('Sem espaço. Cópia local restaurada; guarde o backup baixado.');}lock();location.reload();}catch(e){message(e.message);}finally{busy=false;}};
-  message(key?'Conectado · revisão '+base:'Servidor ainda precisa ser configurado.');
+
+ const ARCH='bu3-merge-archive-v1';
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const clean=k=>!['__proto__','constructor','prototype'].includes(k);
+ const stable=x=>Array.isArray(x)?x.map(stable):obj(x)?Object.fromEntries(Object.keys(x).filter(clean).sort().map(k=>[k,stable(x[k])])):x;
+ const eq=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+ const read=x=>{try{return JSON.parse(x)}catch(_){return x}};
+ const stamp=x=>obj(x)?Number(x.atualizado||x.t||x.ultima||x.updatedAt||0)||0:0;
+ // Preserve multiplicities for historical attempts; never sum identical copies of a shared history.
+ function union(a,b,id=x=>JSON.stringify(stable(x))){
+  const out=a.slice(),counts=new Map(),seen=new Map();
+  for(const x of a){const k=id(x);counts.set(k,(counts.get(k)||0)+1);}
+  for(const x of b){const k=id(x),n=(seen.get(k)||0)+1;seen.set(k,n);if(n>(counts.get(k)||0))out.push(x);}
+  return out;
  }
- window.BUSync={mount,lock};window.addEventListener('pagehide',()=>{clearInterval(timer);});
+ function mergeSnapshots(local,remote,ancestor=null){
+  const conflicts=[],out=Object.create(null);
+  function conflict(path,l,r,preferLocal){conflicts.push({path,local:l===undefined?null:l,remote:r===undefined?null:r,localAbsent:l===undefined,remoteAbsent:r===undefined});return preferLocal?l:r;}
+  function merge(l,r,a,path,known,preferLocal=false){
+   if(eq(l,r))return l;
+   if(known){if(eq(l,a))return r;if(eq(r,a))return l;}
+   if(l===undefined)return known&&a!==undefined?conflict(path,l,r,preferLocal):r;
+   if(r===undefined)return known&&a!==undefined?conflict(path,l,r,preferLocal):l;
+   if(obj(l)&&obj(r)){
+    if(stamp(l)!==stamp(r)&&Math.max(stamp(l),stamp(r))>0&&!/^bu3-st-/.test(path))return stamp(l)>stamp(r)?l:r;
+    const o=Object.create(null),ka=new Set([...Object.keys(l),...Object.keys(r),...(obj(a)?Object.keys(a):[])]);
+    for(const k of ka){if(!clean(k))continue;const v=merge(l[k],r[k],obj(a)?a[k]:undefined,path+'/'+k,known,preferLocal);if(v!==undefined)o[k]=v;}return o;
+   }
+   return conflict(path,l,r,preferLocal);
+  }
+  const keys=new Set([...Object.keys(local),...Object.keys(remote),...Object.keys(ancestor||{})]);
+  for(const k of keys){
+   if(!valid(k)||k===ARCH)continue;
+   const l=local[k],r=remote[k],a=ancestor?.[k],known=ancestor!==null;
+   if(l===r){if(l!==undefined)out[k]=l;continue;}
+   if(known&&l===a){if(r!==undefined)out[k]=r;continue;}
+   if(known&&r===a){if(l!==undefined)out[k]=l;continue;}
+   if(l===undefined||r===undefined){const v=merge(l,r,a,k,known,l!==undefined);if(v!==undefined)out[k]=v;continue;}
+   const lv=read(l),rv=read(r),av=read(a);let v;
+   if(k==='bu3-lei-seca-v1'&&obj(lv)&&obj(rv)&&typeof window.leiMesclar==='function'){
+    try{v=window.leiMesclar(JSON.parse(l),JSON.parse(r));}catch(_){v=merge(lv,rv,av,k,known);}
+   }else if(/^bu3-lei-diagnostico(?:-reserva)?-v1$/.test(k)&&typeof window.leiDiagMesclar==='function'){
+    v=window.leiDiagMesclar(lv,rv);
+   }else if(k==='bu3-log'&&Array.isArray(lv)&&Array.isArray(rv)){
+    v=union(rv,lv).sort((x,y)=>String(x.d||'').localeCompare(String(y.d||'')));
+   }else if(['bu3-err','bu3-fav','bu3-rvl','bu3-red'].includes(k)&&Array.isArray(lv)&&Array.isArray(rv)){
+    const identity=x=>JSON.stringify(k==='bu3-err'?[x.q,x.r,x.day,x.k]:k==='bu3-red'?[x.id]:k==='bu3-fav'?[x.q]:[x.q,x.r]);
+    const map=x=>Object.fromEntries(x.map(y=>[identity(y),y]));
+    const merged=merge(map(lv),map(rv),Array.isArray(av)?map(av):undefined,k,known);
+    v=Object.values(merged||{});
+   }else if(k==='bu3-qimp'&&obj(lv)&&obj(rv)){
+    v={...merge(lv,rv,av,k,known),provas:union(rv.provas||[],lv.provas||[],x=>x.id),questoes:union(rv.questoes||[],lv.questoes||[],x=>x.id)};
+   }else if(/^bu3-st-/.test(k)&&obj(lv)&&obj(rv)){
+    // Position and timer travel together; merge individual answers/marks from both devices.
+    const newer=stamp(lv)>stamp(rv)?lv:rv,other=newer===lv?rv:lv;
+    v={...other,...newer};
+    const maps=['ans','sent','logged','mk','sk','cut','vx','hist','why','conf','confSent','rv','qt','us'];
+    for(const f of maps){const m=merge(lv[f],rv[f],obj(av)?av[f]:undefined,k+'/'+f,known,newer===lv);if(m!==undefined)v[f]=m;else delete v[f];}
+    for(const [q,answer] of Object.entries(v.sent||{})){if(own(v.ans||{},q))v.ans[q]=answer;}
+    // Do not silently combine different rounds/positions without keeping the originals.
+    if((lv.qs&&rv.qs&&!eq(lv.qs,rv.qs))||lv.fin!==rv.fin||conflicts.some(x=>x.path.startsWith(k+'/'))){conflicts.push({path:k,local:lv,remote:rv});}
+   }else v=merge(lv,rv,av,k,known,stamp(lv)>stamp(rv));
+   if(v!==undefined)out[k]=JSON.stringify(v);
+  }
+  const archived=union(Array.isArray(read(remote[ARCH]))?read(remote[ARCH]):[],Array.isArray(read(local[ARCH]))?read(local[ARCH]):[]);
+  if(conflicts.length)archived.push({time:new Date().toISOString(),items:conflicts});
+  if(archived.length)out[ARCH]=JSON.stringify(archived);
+  return {data:out,conflicts:conflicts.length};
+ }
+ function message(t){status=t;const node=document.getElementById('bu-sync-status');if(node)node.textContent=t;const badge=document.getElementById('bu-sync-badge');if(badge)badge.textContent=t;}
+ function backup(data,name='banco-unificado-antes-da-nuvem'){const u=URL.createObjectURL(new Blob([JSON.stringify({app:'banco-unificado',versao:4,dados:data})],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name+'-'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
+ function db(){return new Promise((resolve,reject)=>{const q=indexedDB.open('banco-unificado-sync-private',1);q.onupgradeneeded=()=>q.result.createObjectStore('private');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
+ async function storage(mode,fn){const d=await db();try{return await new Promise((resolve,reject)=>{const tx=d.transaction('private',mode),q=fn(tx.objectStore('private'));tx.oncomplete=()=>resolve(q.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Armazenamento interrompido.'));});}finally{d.close();}}
+ async function persist(){
+  if(!remember||!key)return;
+  const wrap=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},wrap,enc.encode(token));
+  await storage('readwrite',s=>s.put({key,wrap,iv,cipher,base,baseData},'session'));
+ }
+ async function forget(){try{await storage('readwrite',s=>s.delete('session'));}catch(_){}}
+ function stop(){clearInterval(timer);timer=0;enabled=false;key=null;token='';base=0;baseline=null;baseData=null;pending=false;remember=false;epoch++;}
+ async function lock(){stop();await forget();message('Desconectado neste aparelho.');}
+ function aligned(data,revision){base=revision;baseData=data;baseline=canonical(data);pending=false;persist().catch(()=>message('Sincronização ativa, mas não foi possível guardar a conexão neste aparelho.'));}
+ async function upload(data,rev){const payload=await pack(data);const result=await api('POST',{base:rev,payload});aligned(data,result.revision);message('Sincronizado · revisão '+base+'.');}
+ function safeRoute(){return ['', '#home','#perfil'].includes(location.hash)&&!document.hidden&&!document.querySelector('dialog[open]');}
+ function showPending(){pending=true;message('Há progresso do outro aparelho. Será integrado ao voltar à tela inicial ou ao tocar em Sincronizar agora.');}
+ function restore(data,old){
+  // Keep an independent encrypted-cloud version and make local replacement reversible.
+  try{for(const k of Object.keys(old))if(!own(data,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(data))if(old[k]!==v)localStorage.setItem(k,v);}
+  catch(e){for(const k of Object.keys(data))if(!own(old,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v);throw Error('Sem espaço local. O progresso original foi preservado; exporte um backup.');}
+ }
+ async function check(manual=false){
+  if(!key||busy)return;busy=true;const session=epoch;
+  try{
+   if(manual)window.BUStudy?.flush?.();
+   const remote=await api();if(session!==epoch)return;
+   const data=remote.revision===0?{}:await unpack(remote.payload);
+   const local=snapshot(),finger=canonical(local),remoteFinger=canonical(data);
+   if(finger===remoteFinger){aligned(local,remote.revision);message('Sincronizado · revisão '+base+'.');return;}
+   if(remote.revision===0||(baseData!==null&&remote.revision===base&&remoteFinger===baseline)){await upload(local,remote.revision);return;}
+   // Incoming changes must not overwrite live in-memory quiz/lesson state.
+   if(!manual&&!safeRoute()){showPending();return;}
+   if(manual&&!safeRoute()&&!confirm('Salvar a atividade atual e integrar os dados dos dois aparelhos? A página será recarregada.')){showPending();return;}
+   if(!manual&&!safeRoute()){showPending();return;}
+   const ancestor=baseData!==null&&remote.revision>=base?baseData:null;
+   const merged=mergeSnapshots(local,data,ancestor);
+   // First reconcile the durable cloud copy using revision compare-and-swap.
+   if(canonical(merged.data)!==remoteFinger){const payload=await pack(merged.data);if(canonical(snapshot())!==finger){showPending();return;}const result=await api('POST',{base:remote.revision,payload});if(canonical(snapshot())!==finger){showPending();return;}aligned(merged.data,result.revision);}
+   else{if(canonical(snapshot())!==finger){showPending();return;}aligned(merged.data,remote.revision);}
+   if(canonical(merged.data)!==finger){
+    if(!manual&&!safeRoute()){showPending();return;}
+    window.BUStudy?.beforeRestore?.();restore(merged.data,local);
+    message(merged.conflicts?'Integrado. Versões divergentes guardadas no histórico de sincronização.':'Progresso dos dois aparelhos integrado.');
+    if(remember)await persist();location.reload();return;
+   }
+   message(merged.conflicts?'Integrado · versões divergentes preservadas no histórico.':'Sincronizado · revisão '+base+'.');
+  }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;}
+ }
+ function startAuto(){enabled=true;clearInterval(timer);timer=setInterval(()=>{if(enabled&&!document.hidden)check();},30000);}
+ async function resume(){
+  if(ready)return;ready=true;
+  try{const saved=await storage('readonly',s=>s.get('session'));if(!saved||key)return;const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},saved.wrap,saved.cipher);key=saved.key;token=dec.decode(plain);remember=true;base=saved.base||0;baseData=saved.baseData||null;baseline=baseData?canonical(baseData):null;startAuto();message('Conectado. Verificando progresso…');await check();}
+  catch(_){message('Conecte a nuvem privada neste aparelho para sincronizar.');}
+ }
+ function mount(host){if(!host)return;host.innerHTML='<h2>Sincronização privada · tablet e celular</h2><p class="mut">Use as mesmas duas chaves nos aparelhos. O progresso é criptografado antes de sair do navegador; as chaves não vão para o GitHub.</p><label>Chave de acesso<input id="bu-sync-token" class="inp" type="password" autocomplete="off"></label><label>Senha de criptografia (mínimo 32 caracteres)<input id="bu-sync-pass" class="inp" type="password" autocomplete="off"></label><label><input type="checkbox" id="bu-sync-remember" checked> Manter conectado neste aparelho pessoal</label><div class="row"><button id="bu-sync-unlock" class="btn">Conectar e integrar</button><button id="bu-sync-lock" class="sm">Desconectar</button></div><p id="bu-sync-status" role="status" class="mut"></p><div class="row"><button id="bu-sync-check" class="btn">Sincronizar agora</button><button id="bu-sync-archive" class="sm">Baixar versões divergentes</button></div><p class="mut">Envio automático a cada 30 segundos enquanto o app está aberto; ao retornar à tela inicial, o progresso recebido é integrado. Se houver divergências no mesmo item, as duas versões ficam preservadas no arquivo de histórico. Faça também backups periódicos pelo Perfil.</p>';
+  const get=id=>document.getElementById(id);
+  get('bu-sync-unlock').onclick=async()=>{if(busy)return;const a=get('bu-sync-token').value.trim(),p=get('bu-sync-pass').value,keep=get('bu-sync-remember').checked;if(a.length<32||p.length<32||a===p){message('Use duas chaves distintas de pelo menos 32 caracteres.');return;}await lock();busy=true;get('bu-sync-token').value='';get('bu-sync-pass').value='';try{key=await derive(p);token=a;const remote=await api();if(remote.payload)await unpack(remote.payload);remember=keep;await persist();startAuto();message('Conectado. Integrando progresso…');}catch(e){stop();message(e.message);}finally{busy=false;}if(key)await check(true);};
+  get('bu-sync-lock').onclick=()=>{if(!busy)lock();};
+  get('bu-sync-check').onclick=()=>{if(!key){message('Conecte primeiro com as mesmas chaves do outro aparelho.');return;}check(true);};
+  get('bu-sync-archive').onclick=()=>{const raw=localStorage.getItem(ARCH);if(!raw){message('Não há versões divergentes arquivadas.');return;}backup({[ARCH]:raw},'banco-unificado-versoes-divergentes');};
+  message(status||(key?'Conectado · revisão '+base:'Conecte os dois aparelhos com as mesmas chaves.'));
+ }
+ window.BUSync={mount,lock};
+ window.addEventListener('load',resume,{once:true});
+ if(document.readyState==='complete')resume();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&enabled)check();});
+ window.addEventListener('online',()=>{if(enabled)check();});
+ window.addEventListener('hashchange',()=>{if(enabled&&safeRoute())setTimeout(()=>check(),300);});
+ window.addEventListener('pageshow',()=>{if(enabled)check();});
 })();
