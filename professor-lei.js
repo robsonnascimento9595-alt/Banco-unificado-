@@ -1,7 +1,7 @@
 /* Professor ao Vivo: integração aditiva, sem editar a lei nem os dados do aluno. */
 (function(){
   'use strict';
-  let panel=null, frame=null, article=null, opener=null, floating=null, current=null;
+  let panel=null, frame=null, article=null, opener=null, floating=null, current=null, quickMute=null;
   const posKey='bu3-professor-float-v1';
   const labels={idle:'',connecting:'Conectando',speaking:'Falando',listening:'Ouvindo',muted:'Silenciado',ended:'Encerrado',error:'Ver aviso'};
   let autoHidePending=false;
@@ -9,6 +9,7 @@
     if(!floating)return;
     floating.dataset.state=value;
     const portrait=floating.querySelector('img');const face=value==='speaking'?'speaking':value==='listening'?'listening':'idle';if(portrait&&portrait.dataset.face!==face){portrait.dataset.face=face;portrait.src='professora-'+face+'.svg';}
+    if(quickMute){const active=['speaking','listening','muted'].includes(value);quickMute.hidden=!active;quickMute.setAttribute('aria-pressed',String(value==='muted'));quickMute.setAttribute('aria-label',value==='muted'?'Reativar microfone e voz':'Silenciar microfone e voz');quickMute.title=quickMute.getAttribute('aria-label');quickMute.dataset.muted=String(value==='muted');quickMute.innerHTML=value==='muted'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M9 9v3a3 3 0 0 0 5 2m1-5V5a3 3 0 0 0-5.8-1M5 10v2a7 7 0 0 0 12 5M19 12v-2M12 19v3m-3 0h6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>';}
     const label=floating.querySelector('.bu-professor-status');
     if(label)label.textContent=labels[value]||'';
   }
@@ -25,6 +26,7 @@
     const left=Math.max(margin,Math.min(Math.max(margin,innerWidth-w-margin),x));
     const top=Math.max(32,Math.min(Math.max(32,innerHeight-h-margin),y));
     button.style.left=left+'px';button.style.top=top+'px';button.style.right='auto';button.style.bottom='auto';
+    if(quickMute){const mx=left+w+5+32<=innerWidth?left+w+5:Math.max(2,left-37);quickMute.style.left=mx+'px';quickMute.style.top=(top+(h-32)/2)+'px';}
     return {x:left,y:top};
   }
   function restorePosition(button){
@@ -32,14 +34,15 @@
     if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))placement(button,p.x,p.y);
     else placement(button,innerWidth-74,innerHeight*.62);
   }
-  function detach(){close();if(floating)floating.remove();floating=null;current=null;}
+  function detach(){close();if(floating)floating.remove();if(quickMute)quickMute.remove();quickMute=null;floating=null;current=null;}
   function mount(ctx){
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io')return;
     if(current&&current.key===ctx.key&&floating?.isConnected){current=ctx;return;}
     detach();current=ctx;
     const button=document.createElement('button');floating=button;button.type='button';button.id='bu-professor-float';button.setAttribute('aria-label','Professor ao Vivo — dois toques ou pressionar para configurações; arrastar para mover');button.setAttribute('aria-expanded','false');button.title='Professor ao Vivo • dois toques para configurações';
     const img=document.createElement('img');img.src='professora-idle.svg';img.dataset.face='idle';img.alt='';img.draggable=false;
-    const mic=document.createElement('span');mic.className='bu-professor-mic';mic.textContent='🎙';mic.setAttribute('aria-hidden','true');const label=document.createElement('span');label.className='bu-professor-status';label.setAttribute('aria-live','polite');button.append(img,mic,label);document.body.append(button);restorePosition(button);
+    const mic=document.createElement('span');mic.className='bu-professor-mic';mic.textContent='🎙';mic.setAttribute('aria-hidden','true');const label=document.createElement('span');label.className='bu-professor-status';label.setAttribute('aria-live','polite');button.append(img,mic,label);document.body.append(button);
+    quickMute=document.createElement('button');quickMute.type='button';quickMute.id='bu-professor-quickmute';quickMute.hidden=true;quickMute.setAttribute('aria-label','Silenciar microfone e voz');quickMute.addEventListener('click',e=>{e.stopPropagation();try{const muted=frame?.contentWindow?.professorAlternarMudo?.();if(typeof muted==='boolean')state(muted?'muted':'listening');}catch(_){showPanel(true);}});document.body.append(quickMute);restorePosition(button);state('idle');
     let drag=null,lastTap=0,holdTimer=0;
     function settings(){if(floating===button&&current)open(current,button);}
     button.addEventListener('pointerdown',e=>{
@@ -92,7 +95,7 @@
     const note=document.createElement('small');note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article===ctx)f.contentWindow.postMessage({type:'bu-professor-artigo',...ctx},location.origin);});
-    f.src=new URL('teste-voz-professor.html?v=mascote7',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=mudo8',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);
   }
@@ -108,7 +111,9 @@
   }
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
-    const d=e.data;if(!d||d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
+    const d=e.data;if(!d)return;
+    if(d.type==='bu-professor-mouth'){if(floating?.dataset.state==='speaking'&&typeof d.open==='boolean'){const p=floating.querySelector('img'),face=d.open?'speaking':'idle';if(p&&p.dataset.face!==face){p.dataset.face=face;p.src='professora-'+face+'.svg';}}return;}
+    if(d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
     state(d.state);
     if(d.state==='connecting')autoHidePending=true;
     if(autoHidePending&&['speaking','listening'].includes(d.state)){autoHidePending=false;showPanel(false);}
