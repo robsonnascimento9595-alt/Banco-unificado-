@@ -1164,7 +1164,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso45',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso46',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -1187,6 +1187,7 @@
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
     const d=e.data;if(!d)return;
+    if(d.type==='bu-professor-lei-study'){if(d.key===article?.key&&article.kind==='lei'&&['iniciado','concluido'].includes(d.status))window.dispatchEvent(new CustomEvent('bu-lei-estudo-professora',{detail:{key:d.key,status:d.status}}));return;}
     if(d.type==='bu-professor-follow'){followSpeech(d);try{mnemonicListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-board'){try{boardListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-board-practice'){if(d.key===boardContext?.key&&boardContext.kind==='aula'){boardNaturalFlush(d);boardPracticeAt=boardRows.length;boardPracticeDone=false;boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardEliminated.clear();boardSaveAttempt();boardPaint();boardControls();if(boardBody)boardBody.scrollTop=boardContext.practice?0:boardBody.scrollHeight;if(boardStatus)boardStatus.textContent=boardContext.practice?'Sua vez · escolha uma alternativa':'Sem questão oficial disponível';}return;}
