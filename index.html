@@ -671,7 +671,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=72"></script>
+<script src="professor-lei.js?v=73"></script>
 <script src="sync-privado.js?v=diag2"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -4378,7 +4378,7 @@ function leiDiagFoco(n,retomar=''){
     ${s.avaliados.filter(x=>x.vencida).map(x=>`<p>${esc(x.a.rotulo)} · ${x.marcos.filter(m=>m.em<=Date.now()).map(m=>m.d+' d').join(', ')} · ${fila(x).length?`<button class="sm" data-ld-art="${esc(x.a.id)}">Revisar</button>`:'Sem questões novas'} </p>`).join('')||'<p>Nenhuma revisão vencida.</p>'}</details>
     ${fracos.map(linha=>{
       const {a,h,nota,itens,radar,prioridade,marcos}=linha;
-      const historico=itens.some(it=>it.emRevisao),pontos=historico?null:leiDiagTrechos(a,h),texto=pontos?[...new Set([0,...pontos])].map(i=>a.texto[i]):a.texto;
+      const historico=itens.some(it=>it.emRevisao),integral=LS.get('bu3-foco-integral-v1:'+n.id+'/'+a.id,null)!==null,pontos=historico||integral?null:leiDiagTrechos(a,h),texto=pontos?[...new Set([0,...pontos])].map(i=>a.texto[i]):a.texto;
       const recolhido=focoRecolhidos.has(String(a.id)),concluido=leiFocoConcluido(focoEstadoInicial,n.id,a.id);
       return `<section class="card bu-foco-artigo${recolhido?' bu-foco-folded':''}" data-bu-directed="${esc(a.id)}"><div class="row bu-foco-head" style="align-items:center;justify-content:space-between"><h3>${esc(a.rotulo)} · ${Math.round(nota)}%${historico?' (histórico)':''}</h3><button type="button" class="sm" data-bu-directed-talk="${esc(a.id)}" ${focoRecolhidos.has(String(a.id))?'disabled':''} aria-label="Conversar com a professora sobre ${esc(a.rotulo)}"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:5px">Tirar dúvida</button><button type="button" class="sm" data-bu-directed-toggle="${esc(a.id)}" aria-expanded="${!focoRecolhidos.has(String(a.id))}" aria-controls="bu-foco-corpo-${esc(a.id)}" aria-label="${recolhido?'Expandir':'Minimizar'} ${esc(a.rotulo)}"><span class="bu-foco-full-label">− Minimizar</span><span class="bu-foco-compact-title">${esc(a.rotulo)}</span><span class="bu-foco-compact-status${concluido?' bu-foco-ok':''}" data-bu-compact-status>${leiFocoCompactStatus(focoEstadoInicial,n.id,a.id)}</span><span class="bu-foco-compact-arrow" aria-hidden="true">⌄</span></button></div>
       <div class="row bu-foco-actions" style="gap:6px;flex-wrap:wrap"><small class="mut" data-bu-study-status>${esc(leiFocoStatus(leiEstado(),n.id,a.id))}</small><button type="button" class="sm" data-bu-study-parei>Parei aqui</button><button type="button" class="sm" data-bu-study-manual>${leiFocoRegistro(leiEstado(),n.id,a.id).manual?'Desmarcar estudado':'Marcar estudado'}</button></div>
