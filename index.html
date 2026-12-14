@@ -699,6 +699,29 @@ body.lei-full .lei-texto{font-family:var(--rd)!important;color:#2b2723!important
 body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 .alt.cut .qtext{color:var(--mut)}
 .alt.oth{display:none}.othb{display:block;width:100%;margin:2px 0 10px;border:1.5px dashed var(--line);background:transparent;border-radius:12px;padding:10px;font-weight:800;color:var(--g7);font-size:14.5px}
+
+/* Leitor integral: mesma densidade visual da leitura dirigida, sem alterar o conteúdo. */
+.lei-leitor .lei-texto,body.lei-full .lei-leitor .lei-texto{font-size:var(--lei-fonte,16px)!important;line-height:1.36!important;letter-spacing:normal!important;word-spacing:normal!important;max-width:none!important;width:100%;margin:6px 0 8px;font-family:var(--rd)!important}
+.lei-leitor .lei-texto p,.lei-leitor .lei-texto li{font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;word-spacing:inherit!important;margin:0 0 5px!important}
+.lei-leitor .lei-texto p:last-child{margin-bottom:0!important}
+.lei-leitor .lei-texto [data-lei-tema]::before{font-size:.76rem;line-height:1.2;padding:3px 7px;margin:9px 0 5px;border-left-width:3px;border-radius:4px}
+.lei-leitor .lei-texto ul.lei-lst,.lei-leitor .lei-texto ul.lei-sub{margin:3px 0 5px;padding-left:18px}
+.lei-leitor .lei-texto .lei-par,.lei-leitor .lei-texto .lei-cx{margin:4px 0}
+.lei-leitor.lei-anotavel{padding-left:15px;padding-right:15px}
+body.lei-full .lei-leitor.lei-anotavel{padding:14px 15px 90px}
+body.lei-full .lei-leitor .lei-art{font-size:1.08rem;margin:3px 0 7px}
+body.lei-full .lei-rail{top:max(8px,env(safe-area-inset-top));right:8px;padding:0;border-radius:50%;box-shadow:none}
+body.lei-full .lei-rail button{width:34px;height:34px;font-size:16px}
+.lei-leitor .lei-anotbar.lei-anot-pencil{width:40px;height:40px;min-height:40px;max-height:none!important;overflow:visible!important;gap:0;padding:0;border-radius:50%;justify-content:center}
+.lei-anot-pencil .lei-bargrip{width:38px;min-height:38px;border:0;border-radius:50%;font-size:24px}
+.lei-anot-pencil .lei-pencil-menu{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:44px;padding:3px;box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#29231e);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 2px 7px #0002;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.lei-anot-pencil .lei-pencil-top{bottom:calc(100% + 4px);max-height:var(--lei-pencil-top-space,36dvh)}
+.lei-anot-pencil .lei-pencil-bottom{top:calc(100% + 4px);max-height:var(--lei-pencil-bottom-space,36dvh)}
+.lei-anot-pencil.recolhida .lei-pencil-menu{display:none!important}
+.lei-anot-pencil .lei-pencil-menu button{width:34px;min-height:32px;font-size:17px}
+.lei-anot-pencil .lei-pencil-menu .lei-anotcor{width:27px;min-height:24px}
+.lei-leitor>.lei-anotmsg,body.lei-full .lei-leitor>.lei-anotmsg{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+body.lei-full .lei-escuro .lei-pencil-menu{background:#2b2b2b;color:#eee;border-color:#444}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -4994,6 +5017,18 @@ function leiAnotSetup(context=null){
     LEI_ANOT_TOOLS.filter(([k])=>!['read','pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'data-anot-hide aria-pressed="false"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+LEI_ANOT_COLORS.map((c,i)=>button('', ['Preto','Vermelho','Azul','Roxo','Amarelo','Verde'][i],'data-la-color',c,'data-anot-hide class="lei-anotcor" style="--ac:'+c+'"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+button('Aa','Converter escrita recente em caligrafia bonita','data-la-action','ink-convert','data-anot-hide')+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('♲',context?'Limpar desenhos desta questão':'Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
+  const compactBar=!context;
+  if(compactBar){
+    bar.classList.add('lei-anot-pencil');
+    const grip=bar.querySelector('.lei-bargrip');
+    grip.textContent='✎';grip.title='Anotações · toque para abrir, arraste para mover';
+    grip.setAttribute('aria-label','Abrir ou mover ferramentas de anotação');
+    const tools=[...bar.children].filter(el=>el!==grip);
+    const top=document.createElement('div'),bottom=document.createElement('div');
+    top.className='lei-pencil-menu lei-pencil-top';bottom.className='lei-pencil-menu lei-pencil-bottom';
+    tools.forEach((el,i)=>(i<Math.ceil(tools.length/2)?top:bottom).append(el));
+    bar.append(top,bottom);
+  }
   reader.append(bar);
   const opts=document.createElement('div');opts.className='lei-anotopts';opts.hidden=true;opts.innerHTML='<b>Ajustar anotação</b><label>Cor do traço / texto <input type="color" id="lei-anot-cor"></label><label>Espessura <b id="lei-anot-lv"></b><input type="range" id="lei-anot-larg" min="1" max="32"></label><label>Opacidade <b id="lei-anot-ov"></b><input type="range" id="lei-anot-op" min="10" max="100"></label><div id="lei-anot-smooth-group"><label>Suavização da escrita <select id="lei-anot-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label><small>Reduz o tremido sem alterar as palavras.</small><label>Caligrafia bonita <select id="lei-anot-inkmode"><option value="off">Desligada</option><option value="manual">Manual</option><option value="auto">Automática quando disponível</option></select></label><small>No modo automático, texto reconhecido é convertido sem perguntar; use desfazer se necessário. Sem suporte nativo em português, os traços permanecem; Aa permite conversão manual.</small><label><input type="checkbox" id="lei-anot-smart"> Corrigir formas desenhadas com a caneta</label><label>Sensibilidade <select id="lei-anot-rec"><option value="normal">Normal</option><option value="strong">Forte</option></select></label></div><label><input type="checkbox" id="lei-anot-pressure"> Pressão forte da caneta = borracha</label><label>Pressão para apagar <b id="lei-anot-pv"></b><input type="range" id="lei-anot-pt" min="55" max="95" step="5"></label><div id="lei-anot-text-group" hidden><label>Fonte <select id="lei-anot-font"><option value="clean">Limpa</option><option value="serif">Serifada</option><option value="hand">Cursiva do sistema</option><option value="pretty">Manuscrita (Caveat)</option></select></label><label>Tamanho do texto <b id="lei-anot-tv"></b><input type="range" id="lei-anot-ts" min="12" max="48"></label></div><div id="lei-anot-fill-group" hidden><label><input type="checkbox" id="lei-anot-fill"> Fundo colorido</label><label>Cor do fundo <input type="color" id="lei-anot-fc"></label><label>Opacidade do fundo <b id="lei-anot-fv"></b><input type="range" id="lei-anot-fo" min="0" max="100"></label><button type="button" class="sm" id="lei-anot-apply">Aplicar à última forma / texto</button></div><p>Use ☝ para rolar, selecionar palavras e ler normalmente.</p><button type="button" class="sm" id="lei-anot-fechar">Fechar e desenhar</button>';reader.append(opts);
   const quick=document.createElement('section');quick.className='lei-anotquick';quick.hidden=true;quick.setAttribute('aria-label','Editar desenho selecionado');
@@ -5116,7 +5151,15 @@ function leiAnotSetup(context=null){
   }
   function positionBar(x,y,remember=false){
     const r=bar.getBoundingClientRect(),p=leiAnotFloatingPosition(x,y,r.width,r.height,innerWidth,innerHeight);
+    if(compactBar&&!config.collapsed){
+      const room=Math.min(120,Math.max(0,(innerHeight-r.height-24)/2));
+      p.y=Math.max(room+8,Math.min(innerHeight-r.height-room-8,p.y));
+    }
     bar.style.left=p.x+'px';bar.style.top=p.y+'px';bar.style.transform='none';
+    if(compactBar){
+      bar.style.setProperty('--lei-pencil-top-space',Math.max(0,p.y-12)+'px');
+      bar.style.setProperty('--lei-pencil-bottom-space',Math.max(0,innerHeight-p.y-r.height-12)+'px');
+    }
     if(remember){config.barPos=p;savePref()}
   }
   function fitBar(){
@@ -5351,6 +5394,9 @@ function leiAnotSetup(context=null){
   $('lei-anot-apply').onclick=()=>{const matches=s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool;const i=marks.map(matches).lastIndexOf(true);if(i<0)return;const before=clone(marks);marks[i]={...marks[i],color:config.color,size:tool==='text'?config.textSize:config.pen,opacity:config.opacity/100,fill:config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};changed(before);toast('Estilo atualizado')};
   $('lei-anot-fechar').onclick=()=>opts.hidden=true;
   function dismissOutside(ev){
+    if(compactBar&&!config.collapsed&&!bar.contains(ev.target)&&!opts.contains(ev.target)&&!quick.contains(ev.target)&&!inkBox.contains(ev.target)){
+      config.collapsed=true;opts.hidden=true;savePref();ui();
+    }
     if(quick.hidden||!marks[selected]||quick.contains(ev.target))return;
     if(svg.contains(ev.target)){
       const p=point(ev),v=svg.viewBox.baseVal;
@@ -5388,7 +5434,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   const lido=podeMarcar&&e.leituras[lc]?.v;
   if(a)retomaRegistrar('lei',leiRota(n,a,v,consulta),n.nome+' · '+a.rotulo,n.id);
   const ultimo=leiPref(e,'ultimo:'+c,null);
-  const tema=leiPref(e,'tema','claro'),tamanho=leiPref(e,'fonte',18),modo=leiPref(e,'modo','esquema');
+  const tema=leiPref(e,'tema','claro'),tamanho=leiPref(e,'fonte',Math.min(26,Math.max(12,Number(LS.get('bu3-lei-foco-fonte-v1',null))||Math.min(16,Math.max(14,innerWidth*.0165))))),modo=leiPref(e,'modo','esquema');
   const texto=a?leiTextoFormatado(n,a,v,marca,modo,leiPref(e,'auto',true)):'';
   const artigoNovo=a&&leiNovidades(n,a,v).inteiro;
   const novidade=a&&leiAcervo.radar.find(r=>r.norma===n.id&&r.artigo===a.id&&(v==='atual'||r.data<=leiAcervo.corte));
@@ -5413,7 +5459,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
         <label><input id="lei-auto" type="checkbox" ${leiPref(e,'auto',true)?'checked':''}> Destaques automáticos</label></div>
         <button class="sm lei-x" data-go="lei-seca/prioritarios/${n.id}">Artigos prioritários desta norma</button>
         <details><summary>Sumário e busca</summary><label>Buscar nesta norma <input id="lei-busca" class="inp" type="search" placeholder="Artigo ou expressão"></label><div id="lei-sumario"></div></details>
-        <div class="lei-rail" aria-label="Ferramentas de leitura"><button data-act="lei-cheia" title="Sair da tela cheia" aria-label="Sair da tela cheia">✕</button><button data-act="lei-fonte" data-inc="-1" aria-label="Diminuir fonte">A−</button><button data-act="lei-fonte" data-inc="1" aria-label="Aumentar fonte">A+</button><button data-act="lei-luz" aria-label="Brilho e modo escuro">☾</button></div>
+        <div class="lei-rail" aria-label="Sair da tela cheia"><button data-act="lei-cheia" title="Sair da tela cheia" aria-label="Sair da tela cheia">✕</button></div>
         <p class="lei-fnome">${esc(n.nome)} · ${i+1} de ${artigos.length} · ${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</p><h3 class="lei-art ${artigoNovo?'lei-redacao-nova':''}">${artigoNovo?leiSeloNovo:''}${esc(a.rotulo)}</h3>${window.BUProfessor?.diagramEligible(a.texto.join('\n'))?'<button type="button" class="sm lei-x" id="lei-diagrama">Explicação dinâmica</button>':''}${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
         ${novidade?`<p class="lei-novo">${esc(novidade.titulo)} <button class="sm" data-go="lei-seca/radar">Ver no Radar</button></p>`:''}
         ${(()=>{let nf=0;try{nf=leiIncidenciaFCC().get(n.id+'/'+a.id)?.size||0}catch(_){}nf=Math.max(nf,ids.length);return nf?`<p class="lei-fcc ${nf>=2?'quente':''}">${ic(nf>=2?'fire':'ck')}${nf>=2?'Cai muito na FCC':'Já caiu na FCC'} · ${nf} questão(ões)</p>`:''})()}
