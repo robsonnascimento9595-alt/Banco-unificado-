@@ -2164,19 +2164,18 @@
   }
   // Explicitly confirmed teach-back, separate from automatic article completion.
   function closeTeachback(){
-    if(teachRecognition){try{teachRecognition.abort();}catch(_){}teachRecognition=null;}
-    teachPanel?.remove();teachPanel=null;
+    const old=teachPanel;teachPanel=null;old?.remove();teachRecognition=null;
+    if(article?.key?.startsWith('dictate:'))close();
   }
   function openTeachback(){
     if(current?.kind!=='lei')return;
     if(teachPanel){teachPanel.querySelector('textarea')?.focus();return;}
     const ctx={...current};const key=ctx.key;
     const card=document.createElement('section');teachPanel=card;card.id='bu-professor-teach';card.setAttribute('role','region');card.setAttribute('aria-label','Ensinar de volta');
-    card.innerHTML='<div class="bu-teach-head"><strong>Ensinar de volta</strong><button type="button" data-close aria-label="Fechar">×</button></div><p data-context></p><p>Explique com suas palavras. Revise a transcrição antes de enviar para a professora.</p><div class="bu-teach-actions"><button type="button" data-listen aria-pressed="false">🎙 Falar</button><button type="button" data-clear>Limpar</button></div><textarea aria-label="Sua explicação" placeholder="O que você entendeu desta lei?"></textarea><div class="bu-teach-actions"><button type="button" data-send>Enviar para corrigir</button><button type="button" data-resume>Voltar à aula</button></div><p data-status role="status"></p><p>O reconhecimento de voz pode usar o serviço do navegador. Você também pode digitar.</p>';
+    card.innerHTML='<div class="bu-teach-head"><strong>Ensinar de volta</strong><button type="button" data-close aria-label="Fechar">×</button></div><p data-context></p><p>Explique com suas palavras. Revise a transcrição antes de enviar para a professora.</p><div class="bu-teach-actions"><button type="button" data-listen aria-pressed="false">🎙 Falar</button><button type="button" data-clear>Limpar</button></div><textarea aria-label="Sua explicação" placeholder="O que você entendeu desta lei?"></textarea><div class="bu-teach-actions"><button type="button" data-send>Enviar para corrigir</button><button type="button" data-resume>Voltar à aula</button></div><p data-status role="status"></p><p>O áudio é enviado ao Gemini para transcrição; a correção só começa após Enviar. Você também pode digitar.</p>';
     card.querySelector('[data-context]').textContent=ctx.norma+' · '+ctx.artigo;
     const ta=card.querySelector('textarea'),listen=card.querySelector('[data-listen]'),sendBtn=card.querySelector('[data-send]'),status=card.querySelector('[data-status]');
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    let pausedByUs=false,reviewKey='teachback:'+key,submitted=false;
+    let pausedByUs=false,reviewKey='teachback:'+key,dictKey='dictate:'+key,submitted=false,recordingUsed=false,heardAudio=false,dictationText='',baseText='';
     const same=()=>teachPanel===card&&current?.key===key;
     const say=t=>{if(same())status.textContent=t;};
     const pauseBeforeSpeech=async()=>{
@@ -2188,24 +2187,61 @@
     card.querySelector('[data-resume]').onclick=async()=>{
       closeTeachback();
       if(!current||current.key!==key)return;
-      if(submitted||article?.key===reviewKey){if(diagramState?.ctx.key===key){const d=diagramState;diagramStart(dynRead(d)?.index??Math.max(0,d.audioIndex));}else{close();open(current,floating,true);}}
+      if(recordingUsed||submitted||article?.key===reviewKey){if(diagramState?.ctx.key===key){const d=diagramState;diagramStart(dynRead(d)?.index??Math.max(0,d.audioIndex));}else{close();open(current,floating,true);}}
       else if(pausedByUs&&floating?.dataset.state==='paused'){try{await frame?.contentWindow?.professorAlternarPausa?.();}catch(_){}}
     };
     card.querySelector('[data-clear]').onclick=()=>{if(teachRecognition)return;ta.value='';say('');};
-    if(!SR){listen.disabled=true;say('Reconhecimento de voz indisponível neste navegador. Você pode digitar normalmente.');}
-    listen.onclick=async()=>{
-      if(teachRecognition){try{teachRecognition.stop();}catch(_){}return;}
-      if(!SR||!same())return;
-      await pauseBeforeSpeech();if(!same())return;
-      if(article?.key===reviewKey&&floating?.dataset.state==='speaking'){say('Aguarde a correção terminar para responder.');return;}
-      const rec=new SR();teachRecognition=rec;rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;
-      const base=ta.value.trim();let final='';
-      listen.setAttribute('aria-pressed','true');listen.textContent='■ Parar';sendBtn.disabled=true;ta.readOnly=true;
-      say('Ouvindo sua explicação…');
-      rec.onresult=e=>{if(!same()||teachRecognition!==rec)return;final='';let draft='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0]?.transcript||'';if(e.results[i].isFinal)final+=' '+t;else draft+=' '+t;}ta.value=[base,final.trim(),draft.trim()].filter(Boolean).join(' ');ta.scrollTop=ta.scrollHeight;};
-      rec.onerror=e=>say(e.error==='not-allowed'?'Permita o microfone ou digite sua explicação.':'A transcrição foi interrompida. Confira o texto antes de enviar.');
-      rec.onend=()=>{if(teachRecognition===rec)teachRecognition=null;if(!same())return;listen.setAttribute('aria-pressed','false');listen.textContent='🎙 Falar';sendBtn.disabled=false;ta.readOnly=false;if(ta.value.trim())say('Revise o texto e toque em Enviar.');};
-      try{rec.start();}catch(_){teachRecognition=null;listen.setAttribute('aria-pressed','false');listen.textContent='🎙 Falar';sendBtn.disabled=false;ta.readOnly=false;say('Não foi possível iniciar o microfone. Digite sua explicação.');}
+    const resetMic=message=>{
+      teachRecognition=null;listen.setAttribute('aria-pressed','false');listen.textContent='🎙 Falar';listen.disabled=false;sendBtn.disabled=false;ta.readOnly=false;say(message);
+    };
+    const joinWords=(left,right)=>{
+      if(!left)return right.trimStart();
+      if(!right)return left;
+      return left+(/\s$/.test(left)||/^[\s.,;:!?)]/.test(right)?'':' ')+right;
+    };
+    card.addEventListener('bu-teach-dictation',e=>{
+      if(!same()||e.detail.key!==dictKey)return;
+      const d=e.detail;
+      if(d.phase==='listening'){
+        teachRecognition={phase:'listening'};listen.disabled=false;listen.setAttribute('aria-pressed','true');listen.textContent='■ Parar';sendBtn.disabled=true;ta.readOnly=true;say('Microfone ligado. Pode falar.');
+      }else if(d.phase==='level'&&teachRecognition?.phase==='listening'){
+        if(Number(d.level)>.025)heardAudio=true;
+        if(Number(d.level)>.025)say('Ouvindo sua voz…');
+        else if(!heardAudio)say('Microfone ligado — aguardando sua voz.');
+      }else if(d.phase==='text'&&typeof d.text==='string'){
+        dictationText=joinWords(dictationText,d.text);ta.value=joinWords(baseText,dictationText);ta.scrollTop=ta.scrollHeight;
+        if(teachRecognition?.phase==='listening')say('Transcrevendo sua explicação…');
+      }else if(d.phase==='processing'){
+        teachRecognition={phase:'processing'};listen.disabled=true;listen.textContent='Transcrevendo…';say('Finalizando a transcrição…');
+      }else if(d.phase==='stopped'){
+        resetMic(dictationText.trim()?'Revise a transcrição e toque em Enviar.':heardAudio?'O microfone captou áudio, mas não retornou texto. Tente falar novamente ou digite.':'Nenhuma voz captada. Confira a permissão do microfone e tente novamente.');
+      }
+    });
+    card.addEventListener('bu-teach-state',e=>{
+      if(!same()||article?.key!==dictKey)return;
+      if(e.detail.state==='error'||e.detail.state==='ended')resetMic(e.detail.message||'A conexão de voz terminou. Tente novamente.');
+      else if(e.detail.state==='connecting'&&teachRecognition?.phase==='connecting')say(e.detail.message||'Conectando ao microfone…');
+    });
+    listen.onclick=()=>{
+      if(!same())return;
+      if(teachRecognition?.phase==='connecting'){teachRecognition=null;close();resetMic('Captação cancelada.');return;}
+      if(teachRecognition?.phase==='listening'){
+        try{if(frame?.contentWindow?.professorDitadoParar?.())return;}catch(_){}
+        resetMic('Não foi possível finalizar. Tente novamente.');return;
+      }
+      if(teachRecognition)return;
+      baseText=ta.value.trim();dictationText='';heardAudio=false;recordingUsed=true;
+      teachRecognition={phase:'connecting'};listen.setAttribute('aria-pressed','true');listen.textContent='Cancelar';sendBtn.disabled=true;ta.readOnly=true;
+      say('Preparando o microfone…');
+      if(article?.key===dictKey&&frameReady){
+        try{if(frame?.contentWindow?.professorDitadoIniciar?.())return;}catch(_){}
+      }
+      // Release the previous microphone and start the same Gemini Live player
+      // with its input transcription enabled, without a legal correction prompt.
+      close();
+      const dctx={...ctx,key:dictKey,kind:'diagnostico',texto:'Sessão de transcrição de voz. Não iniciar uma aula.',versao:'Transcrição de voz',diagramMode:false,orderedLaw:false,restartLaw:false};
+      open(dctx,floating,true);
+      if(!hasRememberedAccess())say('Informe a senha da professora e inicie a conexão para ativar o microfone.');
     };
     sendBtn.onclick=()=>{
       if(!same()||teachRecognition)return;
@@ -2437,7 +2473,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=ensinar96',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=ditado98',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2460,6 +2496,7 @@
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
     const d=e.data;if(!d)return;
+    if(d.type==='bu-professor-dictation'){if(teachPanel&&d.key===article?.key&&d.lessonRun===article.lessonRun)teachPanel.dispatchEvent(new CustomEvent('bu-teach-dictation',{detail:d}));return;}
     if(d.type==='bu-professor-dynamic-complete'){const q=diagramState;if(q&&d.key===article?.key&&d.lessonRun===article.lessonRun){dynSave(q,q.nodes.length-1,true);q.counter.textContent='Artigo concluído';q.live.textContent='Explicação do artigo concluída.';q.clarifying=false;}return;}
     if(d.type==='bu-professor-lei-study'){if(d.key===article?.key&&d.lessonRun===article.lessonRun&&article.kind==='lei'&&['iniciado','concluido'].includes(d.status)){if(d.status==='concluido'){try{localStorage.removeItem(resumePrefix+article.key);}catch(_){}}window.dispatchEvent(new CustomEvent('bu-lei-estudo-professora',{detail:{key:d.key,status:d.status}}));}return;}
     if(d.type==='bu-professor-simple-choice'){if(d.key===article?.key){if(d.show)showSimpleChoice();else{hideSimpleChoice();if(d.resuming){resetSimpleRetry();clearSimpleSelection();}}}return;}
@@ -2478,6 +2515,7 @@
     if(d.type==='bu-professor-volume'){if(typeof d.value==='number'&&Number.isFinite(d.value))updateVolume(d.value,false);return;}
 
     if(d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
+    if(teachPanel)teachPanel.dispatchEvent(new CustomEvent('bu-teach-state',{detail:d}));
     state(d.state);if(diagramState&&['paused','speaking','ready'].includes(d.state))dynPlaybackUI(diagramState,d.state==='paused'||lawPlaybackPaused);if(diagramState&&d.state==='speaking'&&!diagramState.clarifying)diagramState.hand.setAttribute('opacity',diagramState.queue.length?1:0);if(diagramState?.pause)diagramState.pause.textContent=d.state==='paused'?'▶ Continuar':'Ⅱ Pausar';
     if(d.state==='speaking'&&article?.board&&boardId(article)===boardId(boardContext))boardShow(boardContext,true);
     if(d.state==='error'||d.state==='ended'){resetSimpleRetry();hideSimpleChoice();clearSimpleSelection();if(d.state==='error'){autoHidePending=false;showPanel(true);}}
