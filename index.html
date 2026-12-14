@@ -702,7 +702,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=99"></script>
+<script src="professor-lei.js?v=100"></script>
 <script src="sync-privado.js?v=merge4"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -6341,6 +6341,22 @@ function quiz(){
   const m=$('qm');
   if(S.tab!=='q')window.BUProfessor?.close();if(S.tab==='m')mapa(m);else if(S.tab==='e')m.innerHTML=errBody();else if(S.tab==='r')resultado(m);else questao(m)}
 
+function buErrorOffer(qi,q,k){
+  const host=$('qm');if(!host||S.tab!=='q'||!Number.isInteger(q.a)||q.a<0||q.a>=q.o.length||q.anulada||k===q.a)return false;
+  host.querySelector('#bu-error-offer')?.remove();
+  const card=document.createElement('aside');card.id='bu-error-offer';card.setAttribute('role','group');card.setAttribute('aria-label','Explicação do erro');card.style.cssText='position:fixed;z-index:860;width:min(278px,calc(100vw - 24px));padding:12px;background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:16px;box-shadow:0 5px 20px #0003;font:700 15px/1.4 "Nunito Sans",system-ui,sans-serif';
+  const title=document.createElement('p');title.style.margin='0 0 10px';title.textContent='Quer que eu te explique por que a alternativa '+L[k]+' está errada e por que a '+L[q.a]+' está certa?';title.setAttribute('aria-live','polite');
+  const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+  const yes=document.createElement('button'),no=document.createElement('button');yes.type=no.type='button';yes.className='sm';no.className='sm';yes.textContent='Sim, me explique';no.textContent='Agora não';yes.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';
+  actions.append(yes,no);card.append(title,actions);host.append(card);
+  const place=()=>{const r=document.getElementById('bu-professor-float')?.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight;let left=r?(r.left>=w+14?r.left-w-10:r.right+w+12<=innerWidth?r.right+10:Math.min(Math.max(r.left,12),innerWidth-w-12)):innerWidth-w-12;let top=r?(left+w<=r.left||left>=r.right?r.top+(r.height-h)/2:r.top>=h+90?r.top-h-10:r.bottom+10):innerHeight-h-100;card.style.left=Math.max(12,Math.min(left,innerWidth-w-12))+'px';card.style.top=Math.max(76,Math.min(top,innerHeight-h-80))+'px';};
+  place();card.addEventListener('click',e=>e.stopPropagation());no.onclick=()=>card.remove();yes.onclick=()=>{if(!card.isConnected||!SET||SET.qs[S.cur]!==qi||S.sent[qi]!==k){card.remove();return;}card.remove();stopVoice();if(window.BUProfessor?.explainError?.())return;
+    const panel=document.createElement('section');panel.className='simp';const head=document.createElement('h4');head.textContent='Explicação da resposta';panel.append(head);const parts=[];
+    for(const [i,label] of [[k,'Por que está errada'],[q.a,'Por que está certa']]){const p=document.createElement('p'),b=document.createElement('b');b.textContent=L[i]+') '+label+': ';const note=NOTAS_ALTERNATIVAS[q.id]?.[i]||q.x?.[i]||'Comentário específico ainda não disponível.';p.append(b,document.createTextNode(note));panel.append(p);parts.push(b.textContent+note);}
+    const listen=document.createElement('button');listen.type='button';listen.className='sm';listen.textContent='Ouvir explicação';listen.onclick=()=>speak(parts.join(' '));panel.append(listen);const anchor=host.querySelector('.gabh');if(anchor)anchor.after(panel);else host.append(panel);panel.scrollIntoView({block:'center',behavior:'smooth'});
+  };return true;
+}
+
 function questao(m){
   leiAnotStop();
   {const q0=QB[SET.qs[S.cur]];if(q0&&(q0.orig||q0.fmt)&&!OG.has('x'+q0.id)){OG.add(q0.id);OG.add('x'+q0.id)}}
@@ -6729,7 +6745,7 @@ function act(a,el,ev){
     if(ok&&SET.kind==='rev'){const l=errAll();l.forEach(e=>{if(e.q===qi)e.res=1});LS.set(P+'err',l)}
     if(SET.kind==='esp'&&firstSend){const s=LS.get(P+'srs',{}),c=s[qi]||{l:0};if(ok){c.l++;if(c.l>=INT.length)delete s[qi];else{c.due=addDays(today(),INT[c.l]);s[qi]=c}}LS.set(P+'srs',s)}
     save();quiz();
-    if(S.mode==='final'&&!S.fin)toast('Resposta confirmada · gabarito no final');else if(q.anulada)toast('Questão anulada: ponto para todos');else if(ok)toast('✅ Você acertou!',1);else speakErr(q,k);
+    if(S.mode==='final'&&!S.fin)toast('Resposta confirmada · gabarito no final');else if(q.anulada)toast('Questão anulada: ponto para todos');else if(ok)toast('✅ Você acertou!',1);else if(!buErrorOffer(qi,q,k))speakErr(q,k);
     const h=document.querySelector('#qm .gabh');if(h)h.scrollIntoView({block:'center',behavior:'smooth'});return}
   if(a==='clr'){snap(qi);delete S.mk[qi];delete S.sk[qi];delete S.cut[qi];delete S.vx[qi];save();questao(m);return}
   if(a==='copyq'){const q=QB[qi],s=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi];copy(`[${q.m}] ${q.e}\nCerta: ${q.a==null?'(gabarito pendente)':L[q.a]+') '+q.o[q.a]}`+(s===undefined?'\nMarquei: (em branco)':s===q.a?`\nMarquei: ${L[s]}) (acertei)`:`\nMarquei: ${L[s]}) ${q.o[s]}`));return}
