@@ -1,7 +1,7 @@
 /* Professor ao Vivo: integração aditiva, sem editar a lei nem os dados do aluno. */
 (function(){
   'use strict';
-  let panel=null, frame=null, article=null, opener=null, floating=null, current=null, quickMute=null, quickPause=null, quickSimple=null, quickPlayback=null, quickBack10=null, quickForward10=null, quickEnd=null, quickVolume=null, quickSpeed=null, volumeBox=null;
+  let panel=null, frame=null, article=null, opener=null, floating=null, current=null, quickMute=null, quickPause=null, quickSimple=null, quickLawStart=null, quickLawResume=null, quickPlayback=null, quickBack10=null, quickForward10=null, quickEnd=null, quickVolume=null, quickSpeed=null, volumeBox=null;
   const panelKey='bu3-professor-panel-position-v1';let panelPosition=null, inputFocused=false;
   try{const p=JSON.parse(localStorage.getItem(panelKey)||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))panelPosition=p;}catch(_){}
   function visibleRect(){const v=window.visualViewport;return {x:v?.offsetLeft||0,y:v?.offsetTop||0,w:v?.width||innerWidth,h:v?.height||innerHeight};}
@@ -20,6 +20,7 @@
   followStyle.textContent+='\n.bu-professor-selected-law{outline:2px solid #b87909!important;outline-offset:2px;background-color:#ffdc79!important;color:#382100!important;border-radius:5px}.bu-professor-selected-law b,.bu-professor-selected-law .lei-n{color:#382100!important}::highlight(bu-professor-selected-law){background-color:#ffdc79;color:#382100}#bu-professor-simple-choice{position:fixed;z-index:860;right:12px;bottom:16px;width:min(285px,calc(100vw - 24px));box-sizing:border-box;padding:12px;border:1px solid #dcaf86;border-radius:12px;background:#fff4e4;color:#74401f;box-shadow:0 4px 20px #0003;font:600 13px/1.4 system-ui}#bu-professor-simple-choice div{display:flex;gap:8px;margin-top:9px}#bu-professor-simple-choice button{flex:1;border:1px solid #dcaf86;border-radius:8px;padding:8px;background:#fff;color:#74401f;font:700 13px system-ui;cursor:pointer}#bu-professor-simple-choice button:first-child{background:#a9572a;border-color:#a9572a;color:#fff}';
   followStyle.textContent+='\nbody.bu-professor-law-tap .lei-texto,body.bu-professor-law-tap .lei-texto *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}';
   followStyle.textContent+='\nhtml:has(body.bu-professor-law-stable),body.bu-professor-law-stable{overflow-anchor:none!important;scroll-behavior:auto!important}body.bu-professor-law-stable [data-bu-directed],body.bu-professor-law-stable .lei-texto{overflow-anchor:none!important}';
+  followStyle.textContent+='\n.bu-professor-law-jump{position:fixed;z-index:851;width:78px;height:30px;padding:2px 4px;border:1px solid #dcaf86;border-radius:12px;background:#fff4e4;color:#74401f;box-shadow:0 2px 7px #0002;font:700 11px/1.1 system-ui;touch-action:manipulation;cursor:pointer;white-space:nowrap}.bu-professor-law-jump[hidden]{display:none!important}';
   (document.head||document.documentElement).append(followStyle);
   function clearFollow(){if(followNode)followNode.classList.remove('bu-professor-follow-fallback');followNode=null;window.CSS?.highlights?.delete('bu-professor-follow');}
   const followStop=new Set('a o as os um uma uns umas e ou de da do das dos em na no nas nos por para com que se ao aos sua seu suas seus isso isto essa esse esta este tem ter ser sao foi pode podem deve devem voce aluno professora artigo inciso paragrafo alinea lei texto aqui parte entao exemplo quando como sobre mesmo mais menos tambem muito ja anos ano pessoas pessoa'.split(' '));
@@ -133,6 +134,16 @@
   function readLawResume(ctx){
     if(ctx?.kind!=='lei')return null;
     try{const data=JSON.parse(localStorage.getItem(resumePrefix+ctx.key)||'null');const root=lawRoot(ctx);if(!data||data.signature!==lawSignature(ctx)||!Number.isInteger(data.index)||!root)return null;const el=lawParts(root)[data.index];if(!el||partText(el)!==data.text)return null;return {el,index:data.index,text:data.text,ref:data.ref||''};}catch(_){return null;}
+  }
+  function jumpLawPosition(resume){
+    const ctx=current,root=lawRoot(ctx);if(ctx?.kind!=='lei'||!root)return false;
+    const parts=lawParts(root),saved=readLawResume(ctx);
+    const live=article?.key===ctx.key&&lawFollowProgress?.key===ctx.key?parts[lawFollowProgress.index]:null;
+    const target=resume?(saved?.el||live||(followNode?.isConnected&&root.contains(followNode)?followNode:null)):(parts[0]||root);
+    if(!target){const label=floating?.querySelector('.bu-professor-status');if(label)label.textContent='Ainda não há trecho salvo neste artigo';return false;}
+    // Only an explicit tap may scroll backwards; never alter the audio or saved lesson position.
+    const rect=target.getBoundingClientRect();window.scrollBy({top:rect.top-80,left:0,behavior:'smooth'});
+    return true;
   }
   function resetLawProgress(ctx,index=-1){lawFollowProgress=ctx?{key:ctx.key,index,changed:performance.now(),candidate:-1,since:0,hits:0,lastText:''}:null;}
   function acceptLawProgress(p,index,explicit,now,utterance){
@@ -1154,6 +1165,7 @@
     if(quickSimple){quickSimple.hidden=!['speaking','listening','ready','muted','paused'].includes(value)&&!(selectedLawKey===current?.key&&selectedLawPart?.isConnected);quickSimple.disabled=value==='muted'||boardAwaiting();}
     if(quickPlayback){const paused=value==='paused';quickPlayback.hidden=!['speaking','ready','paused'].includes(value);quickPlayback.textContent=paused?'▶':'Ⅱ';quickPlayback.title=paused?'Continuar explicação':'Pausar explicação';quickPlayback.setAttribute('aria-label',quickPlayback.title);quickPlayback.setAttribute('aria-pressed',String(paused));quickPlayback.dataset.paused=String(paused);}
     for(const button of [quickBack10,quickForward10])if(button)button.hidden=!['speaking','ready','paused'].includes(value);
+    for(const button of [quickLawStart,quickLawResume])if(button)button.hidden=current?.kind!=='lei';
     const label=floating.querySelector('.bu-professor-status');
     if(label)label.textContent=labels[value]||'';boardControls();
   }
@@ -1169,9 +1181,10 @@
   function placement(button,x,y){
     const margin=8,w=button.offsetWidth||60,h=button.offsetHeight||60;
     const left=Math.max(margin,Math.min(Math.max(margin,innerWidth-w-margin),x));
-    const playbackStep=Math.max(25,Math.min(36,Math.floor((innerHeight-32-h-margin-37)/5)));
+    const slots=current?.kind==='lei'?7:5;
+    const playbackStep=Math.max(24,Math.min(36,Math.floor((innerHeight-32-h-margin-37)/slots)));
     const playbackSize=Math.min(32,playbackStep-3);
-    const top=Math.max(32,Math.min(Math.max(32,innerHeight-h-margin-37-5*playbackStep),y));
+    const top=Math.max(32,Math.min(Math.max(32,innerHeight-h-margin-37-slots*playbackStep),y));
     button.style.left=left+'px';button.style.top=top+'px';button.style.right='auto';button.style.bottom='auto';
     const mx=left+w+5+32<=innerWidth?left+w+5:Math.max(2,left-37);
     const sideTop=Math.max(4,Math.min(innerHeight-104,top-22));
@@ -1181,6 +1194,7 @@
     const playbackX=Math.max(4,Math.min(innerWidth-playbackSize-4,left+(w-playbackSize)/2));
     for(const [j,control] of [quickBack10,quickPlayback,quickForward10,quickPause].entries())if(control){control.style.width=playbackSize+'px';control.style.height=playbackSize+'px';control.style.left=playbackX+'px';control.style.top=(endTop+32+j*playbackStep)+'px';}
     if(quickSimple){const sw=playbackSize;quickSimple.style.width=sw+'px';quickSimple.style.height=playbackSize+'px';quickSimple.style.left=Math.max(4,Math.min(innerWidth-sw-4,left+(w-sw)/2))+'px';quickSimple.style.top=(endTop+32+4*playbackStep)+'px';}
+    for(const [j,control] of [quickLawStart,quickLawResume].entries())if(control){const sw=Math.min(78,innerWidth-8);control.style.width=sw+'px';control.style.height=playbackSize+'px';control.style.left=Math.max(4,Math.min(innerWidth-sw-4,left+(w-sw)/2))+'px';control.style.top=(endTop+32+(5+j)*playbackStep)+'px';}
     if(volumeBox){const px=mx+32+6+176<=innerWidth?mx+38:Math.max(4,mx-182);volumeBox.style.left=px+'px';volumeBox.style.top=Math.max(4,Math.min(innerHeight-100,sideTop+30))+'px';}
     return {x:left,y:top};
   }
@@ -1189,7 +1203,7 @@
     if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))placement(button,p.x,p.y);
     else placement(button,innerWidth-74,innerHeight*.62);
   }
-  function detach(){boardClose();close();document.body.classList.remove('bu-professor-law-stable');if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickSimple)quickSimple.remove();if(quickPlayback)quickPlayback.remove();if(quickBack10)quickBack10.remove();if(quickForward10)quickForward10.remove();if(quickEnd)quickEnd.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();quickMute=null;quickPause=null;quickSimple=null;quickPlayback=null;quickBack10=null;quickForward10=null;quickEnd=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;}
+  function detach(){boardClose();close();document.body.classList.remove('bu-professor-law-stable');if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickSimple)quickSimple.remove();if(quickLawStart)quickLawStart.remove();if(quickLawResume)quickLawResume.remove();if(quickPlayback)quickPlayback.remove();if(quickBack10)quickBack10.remove();if(quickForward10)quickForward10.remove();if(quickEnd)quickEnd.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();quickMute=null;quickPause=null;quickSimple=null;quickLawStart=null;quickLawResume=null;quickPlayback=null;quickBack10=null;quickForward10=null;quickEnd=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;}
   function mount(ctx){
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io')return;
     if(current&&floating?.isConnected&&(current.key===ctx.key||(current.kind==='lei'&&ctx.kind==='lei'))){const changed=current.key!==ctx.key;current=ctx;if(changed)mnemonicRender(ctx);boardMount(ctx);return;}
@@ -1200,6 +1214,8 @@
     quickMute=document.createElement('button');quickMute.type='button';quickMute.id='bu-professor-quickmute';quickMute.hidden=true;quickMute.setAttribute('aria-label','Silenciar microfone e voz');quickMute.addEventListener('click',e=>{e.stopPropagation();try{const muted=frame?.contentWindow?.professorAlternarMudo?.();if(typeof muted==='boolean')state(muted?'muted':'ready');}catch(_){showPanel(true);}});document.body.append(quickMute);
     quickPause=document.createElement('button');quickPause.type='button';quickPause.id='bu-professor-quickpause';quickPause.hidden=true;quickPause.title='Toque para falar';quickPause.setAttribute('aria-label',quickPause.title);quickPause.onclick=()=>{try{const on=frame?.contentWindow?.professorAlternarEscuta?.();if(typeof on==='boolean')state(on?'listening':'ready');}catch(_){showPanel(true);}};document.body.append(quickPause);
     quickSimple=document.createElement('button');quickSimple.type='button';quickSimple.id='bu-professor-quicksimple';quickSimple.hidden=true;quickSimple.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="13.5" r="7.5"/><path d="M5.5 11.5h.1m7.8 0h.1M7 17l4-1.4M16.5 4.5a2.7 2.7 0 1 1 4.2 2.2c-1.2.8-1.7 1.2-1.7 2.5M19 12h.01"/><path d="M4.7 9.6l2-.7m5.4.1 2 .8"/></svg>';quickSimple.title='Me explique simples — simplificar o trecho selecionado ou o que a professora acabou de explicar';quickSimple.setAttribute('aria-label',quickSimple.title);let simpleTarget='';quickSimple.addEventListener('pointerdown',e=>{simpleTarget=simpleExcerpt();e.preventDefault();});quickSimple.onclick=()=>{const excerpt=simpleTarget||simpleExcerpt();simpleTarget='';quickSimplify(excerpt);};document.body.append(quickSimple);
+    function lawJump(label,id,resume){const b=document.createElement('button');b.type='button';b.id=id;b.className='bu-professor-law-jump';b.hidden=true;b.textContent=label;b.title=resume?'Localizar o último dispositivo explicado neste artigo':'Voltar ao início deste artigo';b.setAttribute('aria-label',b.title);b.onclick=()=>jumpLawPosition(resume);document.body.append(b);return b;}
+    quickLawStart=lawJump('↑ Início','bu-professor-law-start',false);quickLawResume=lawJump('Onde parei','bu-professor-law-resume',true);
     quickPlayback=document.createElement('button');quickPlayback.type='button';quickPlayback.id='bu-professor-playback';quickPlayback.hidden=true;quickPlayback.textContent='Ⅱ';quickPlayback.title='Pausar explicação';quickPlayback.setAttribute('aria-label',quickPlayback.title);
     quickPlayback.onclick=async()=>{const button=quickPlayback;button.disabled=true;try{const paused=await frame?.contentWindow?.professorAlternarPausa?.();if(typeof paused!=='boolean'){button.title='Inicie a explicação primeiro';if(boardStatus)boardStatus.textContent='Inicie a explicação primeiro.';}}catch(_){button.title='Não foi possível pausar ou continuar';}finally{button.disabled=false;}};
     document.body.append(quickPlayback);
