@@ -57,7 +57,7 @@
   function detach(){close();if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();quickMute=null;quickPause=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;}
   function mount(ctx){
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io')return;
-    if(current&&current.key===ctx.key&&floating?.isConnected){current=ctx;return;}
+    if(current&&floating?.isConnected&&(current.key===ctx.key||(current.kind==='lei'&&ctx.kind==='lei'))){current=ctx;return;}
     detach();current=ctx;
     const button=document.createElement('button');floating=button;button.type='button';button.id='bu-professor-float';button.setAttribute('aria-label','Professora ao Vivo — toque para conversar, dois toques para configurações; arraste para mover');button.setAttribute('aria-expanded','false');button.title='Professora ao Vivo • toque para conversar; dois toques para configurações';
     const img=document.createElement('img');img.src='professora-idle.svg';img.dataset.face='idle';img.alt='';img.draggable=false;
@@ -105,12 +105,13 @@
     if(opener&&opener.isConnected)opener.setAttribute('aria-expanded','false');opener=null;
   }
   function open(ctx,button,autoStart=false){
-    if(panel){if(autoStart){try{if(frame?.contentWindow?.professorIniciar?.())return;}catch(_){}showPanel(true);}else showPanel(panel.classList.contains('bu-professor-hidden'));return;}
+    const requested={...ctx,explainOnStart:autoStart&&ctx.kind==='lei'};
+    if(panel){if(autoStart){try{const f=frame?.contentWindow;const ok=ctx.kind==='lei'?f?.professorTrocarContexto?.(requested):f?.professorIniciar?.();if(ok){article=requested;const note=panel.querySelector('.bu-professor-context');if(note)note.textContent=ctx.norma+' — '+ctx.artigo;showPanel(false);return;}}catch(_){}showPanel(true);}else showPanel(panel.classList.contains('bu-professor-hidden'));return;}
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io'){
       alert('O professor por voz está disponível na versão GitHub Pages do Banco Unificado.');return;
     }
     if(!ctx.texto.trim()||ctx.texto.length>100000){alert('Não há conteúdo suficiente para o professor.');return;}
-    autoHidePending=true;article=ctx;opener=button;opener.setAttribute('aria-expanded','true');
+    autoHidePending=true;article=requested;opener=button;opener.setAttribute('aria-expanded','true');
     panel=document.createElement('aside');panel.id='bu-professor-panel';panel.setAttribute('aria-label','Professor ao Vivo');
     const head=document.createElement('div');head.className='bu-professor-head';
     const title=document.createElement('strong');title.textContent='⠿ Professora ao Vivo';title.title='Segure e arraste para mover';
@@ -129,10 +130,10 @@
       const rec=new Speech();rec.lang='pt-BR';rec.interimResults=false;rec.continuous=false;const originalKey=current?.key;rec.onresult=e=>{if(current?.key!==originalKey)return;const transcript=e.results[0][0].transcript;const result=window.BUStudy?.command?.(transcript);notify(result||'Comando não reconhecido.');};rec.onerror=()=>notify('Não consegui reconhecer o comando.');rec.onend=()=>{if(panel?.querySelector('.bu-study-note')?.textContent==='Ouvindo um comando…')notify('Nenhum comando recebido.');};try{rec.start();notify('Ouvindo um comando…');}catch(_){notify('Microfone indisponível.');}
     }});
     const note2=document.createElement('small');note2.className='bu-study-note';note2.setAttribute('role','status');tools.append(note2);panel.append(tools);
-    const note=document.createElement('small');note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
+    const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
-    const f=frame;f.addEventListener('load',()=>{if(frame===f&&article===ctx)f.contentWindow.postMessage({type:'bu-professor-artigo',...ctx,autoStart},location.origin);});
-    f.src=new URL('teste-voz-professor.html?v=mic18',location.href).href;panel.append(f);
+    const f=frame;f.addEventListener('load',()=>{if(frame===f&&article)f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart},location.origin);});
+    f.src=new URL('teste-voz-professor.html?v=artigo19',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();
   }
@@ -171,12 +172,17 @@
   function directed(n,a,{explicit=false,routeKey='',leitura=''}={}){
     if(!n||!a||!Array.isArray(a.texto)||!a.texto.length)return;
     const ctx={key:'foco:'+n.id+'/'+a.id,norma:String(n.nome||''),artigo:String(a.rotulo||''),texto:a.texto.join('\n'),leitura,versao:'Versão de prova · leitura direcionada',fonte:String(a.fonte||n.fonte||''),situacao:String(a.status||''),kind:'lei'};
-    // Scrolling never interrupts a connected lesson or changes the article in an open panel.
-    if(panel&&!explicit)return;
-    if(panel&&current?.key!==ctx.key&&explicit&&!window.confirm('Encerrar a conversa deste artigo e abrir a professora no novo artigo?'))return;
+    // Scroll updates the target only; a deliberate touch requests the next explanation.
     mount(ctx);
-    if(explicit&&floating){if(panel)showPanel(true);else open(current,floating);}
+    if(explicit&&floating)open(current,floating,true);
   }
-  window.BUProfessor={attach,question,essay,coach,directed,close:detach};
+  function navigate(nextRoute){
+    if(current?.kind==='lei'&&/^lei-seca\/(ler|foco)\//.test(nextRoute)){
+      try{frame?.contentWindow?.professorSuspenderArtigo?.();}catch(_){}
+      showPanel(false);return;
+    }
+    detach();
+  }
+  window.BUProfessor={attach,question,essay,coach,directed,navigate,close:detach};
   window.addEventListener('pagehide',close);
 })();
