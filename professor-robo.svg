@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Robozinho do Banco Unificado">
+  <defs><linearGradient id="shell" x2=".25" y2="1"><stop stop-color="#fff9ec"/><stop offset="1" stop-color="#f4c994"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#424b49"/><stop offset="1" stop-color="#25332f"/></linearGradient></defs>
+  <circle cx="50" cy="50" r="49" fill="#f6e5d2"/>
+  <ellipse cx="50" cy="87" rx="26" ry="5" fill="#b07848" opacity=".16"/>
+  <rect x="32" y="70" width="36" height="20" rx="10" fill="url(#shell)" stroke="#b87543" stroke-width="2"/>
+  <path d="M44 80h12" stroke="#a56a43" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 19V10" stroke="#b87543" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="8" r="4.5" fill="#d88147"/>
+  <rect x="9" y="39" width="12" height="22" rx="6" fill="#ce8554"/><rect x="79" y="39" width="12" height="22" rx="6" fill="#ce8554"/>
+  <rect x="15" y="19" width="70" height="55" rx="24" fill="url(#shell)" stroke="#b87543" stroke-width="2.5"/>
+  <rect x="23" y="28" width="54" height="38" rx="15" fill="url(#screen)"/>
+  <g fill="#fce8b8"><rect x="34" y="37" width="7" height="11" rx="3.5"/><rect x="59" y="37" width="7" height="11" rx="3.5"/></g>
+  <path d="M43 54q7 7 14 0" fill="none" stroke="#fce8b8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="31" cy="53" r="3" fill="#eead75" opacity=".8"/><circle cx="69" cy="53" r="3" fill="#eead75" opacity=".8"/>
+  <path d="M30 26q18-8 36-1" stroke="#fff9ed" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8"/>
+</svg>
