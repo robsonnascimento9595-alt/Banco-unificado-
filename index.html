@@ -637,7 +637,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=2"></script>
+<script src="professor-lei.js?v=3"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -5852,7 +5852,7 @@ function questao(m){
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
-  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);if(shown)window.BUProfessor?.question(qi,profCtx(q,qi));else window.BUProfessor?.close();if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
+  questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'));if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="avatar.webp" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
   if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;
@@ -5948,6 +5948,24 @@ const fmtAI=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function profCtx(q,qi){if(!q)return'Sem questão aberta: dúvida geral de estudo para concursos da FCC.';
   const k=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi],shown=S.sent[qi]!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
   return`QUESTÃO EM RESOLUÇÃO (${fonteLonga(q)}) · Matéria: ${q.m}${q.t?' · Assunto: '+q.t:''}\n${q.txt&&txOf(q.txt)?'Texto de apoio: '+(txOf(q.txt).cab+'\n'+txOf(q.txt).t).slice(0,3500)+'\n':''}Enunciado: ${q.e}\n${q.o.map((t,i)=>L[i]+') '+t).join('\n')}\nAlternativa marcada pelo aluno: ${k===undefined?'nenhuma ainda':L[k]}\n${shown?'Gabarito oficial: '+L[q.a]+(q.x?'\nComentários: '+q.x.map((c,i)=>L[i]+': '+c).join(' | '):''):'O aluno AINDA NÃO confirmou a resposta: NÃO revele o gabarito; dê pistas e faça perguntas que o levem ao raciocínio.'}`}
+/* Contexto de voz: gabarito e comentários só depois da correção autorizada. */
+function professorVozQuestaoContexto(q,qi,shown){
+  if(!q)return '';
+  const apoio=q.txt?txOf(q.txt):null;
+  const k=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi];
+  const texto='Questão ('+fonteLonga(q)+') · Matéria: '+q.m+(q.t?' · Assunto: '+q.t:'')+'\n'+
+    (apoio?'Texto de apoio: '+[apoio.cab||'',apoio.t||''].join('\n').slice(0,18000)+'\n':'')+
+    'Enunciado: '+q.e+'\n'+q.o.map((t,i)=>L[i]+') '+t).join('\n')+
+    '\nAlternativa marcada: '+(Number.isInteger(k)&&k>=0&&k<5?L[k]:'nenhuma')+
+    ((q.img?.length||q.fmt||q.seg?.length)?'\nA questão pode conter imagem ou formatação original não transmitida. Avise se precisar dela para explicar.':'');
+  if(!shown)return texto+'\nCorreção ainda não disponível. Ajude com conceitos e pistas, sem revelar ou confirmar resposta.';
+  if(q.anulada)return texto+'\nQuestão anulada; não atribua uma alternativa correta.';
+  if(!Number.isInteger(q.a)||q.a<0||q.a>4)return texto+'\nGabarito não confirmado; não invente resposta.';
+  const notas=q.o.map((_,i)=>L[i]+': '+(NOTAS_ALTERNATIVAS[q.id]?.[i]||(q.x||[])[i]||'Comentário não disponível')).join(' | ');
+  return texto+'\nGabarito registrado ('+String(gab(q))+'): '+L[q.a]+'\nComentários: '+notas+
+    (q.fundamentacao_legal?'\nFundamentação disponível: '+q.fundamentacao_legal:'')+
+    (q.status_legislativo?'\nSituação legislativa: '+q.status_legislativo:'');
+}
 const PROF_SYS=n=>`Você é o professor particular do ${n}, que estuda para concursos da banca FCC (Manausprev 2026, cargo Técnico Previdenciário – Administrativa). Responda em português do Brasil, curto, simples e progressivo, como conversa de professor paciente.
 Regras: 1) explique em passos curtos e concretos, sem fórmulas abstratas; em raciocínio lógico use método visual e faça um teste com um caso pequeno. 2) identifique o raciocínio incorreto do aluno e o erro de interpretação ou de atenção, quando houver. 3) dê um exemplo prático do dia a dia. 4) dê um macete de memorização. 5) cite o fundamento legal (lei e artigo) quando houver, ficando no texto literal; se não tiver certeza da redação atual, diga que é preciso conferir na lei. 6) aponte a pegadinha típica da FCC. Destaque com **negrito** palavras-chave, números e prazos. Não invente jurisprudência nem números. Texto simples, sem tabelas e sem títulos com #.`;
 let PROF={hist:[],qi:null,busy:false,ab:null};
