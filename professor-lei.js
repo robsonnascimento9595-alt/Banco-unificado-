@@ -8,6 +8,7 @@
   function state(value){
     if(!floating)return;
     floating.dataset.state=value;
+    const portrait=floating.querySelector('img');const face=value==='speaking'?'speaking':value==='listening'?'listening':'idle';if(portrait&&portrait.dataset.face!==face){portrait.dataset.face=face;portrait.src='professora-'+face+'.svg';}
     const label=floating.querySelector('.bu-professor-status');
     if(label)label.textContent=labels[value]||'';
   }
@@ -37,7 +38,7 @@
     if(current&&current.key===ctx.key&&floating?.isConnected){current=ctx;return;}
     detach();current=ctx;
     const button=document.createElement('button');floating=button;button.type='button';button.id='bu-professor-float';button.setAttribute('aria-label','Professor ao Vivo — dois toques ou pressionar para configurações; arrastar para mover');button.setAttribute('aria-expanded','false');button.title='Professor ao Vivo • dois toques para configurações';
-    const img=document.createElement('img');img.src='professor-robo.svg';img.alt='';img.draggable=false;
+    const img=document.createElement('img');img.src='professora-idle.svg';img.dataset.face='idle';img.alt='';img.draggable=false;
     const mic=document.createElement('span');mic.className='bu-professor-mic';mic.textContent='🎙';mic.setAttribute('aria-hidden','true');const label=document.createElement('span');label.className='bu-professor-status';label.setAttribute('aria-live','polite');button.append(img,mic,label);document.body.append(button);restorePosition(button);
     let drag=null,lastTap=0,holdTimer=0;
     function settings(){if(floating===button&&current)open(current,button);}
@@ -91,7 +92,7 @@
     const note=document.createElement('small');note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article===ctx)f.contentWindow.postMessage({type:'bu-professor-artigo',...ctx},location.origin);});
-    f.src=new URL('teste-voz-professor.html?v=robo6',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=mascote7',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);
   }
