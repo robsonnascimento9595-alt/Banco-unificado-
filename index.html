@@ -658,7 +658,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=58"></script>
+<script src="professor-lei.js?v=59"></script>
 <script src="sync-privado.js?v=diag2"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -4403,6 +4403,7 @@ function leiDiagFoco(n,retomar=''){
       if(artigo)window.BUProfessor?.directed(n,artigo,{leitura:focoTexto(card)});
     };
     const schedule=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;selectVisible();});};
+    document.addEventListener('bu-professor-focus-tap',ev=>{const id=String(ev.detail?.id||'');const a=artigosFoco.get(id),card=focoCards.find(c=>c.dataset.buDirected===id);if(a&&card)window.BUProfessor?.directed(n,a,{leitura:focoTexto(card),selectTap:true});},{signal:controller.signal});
     window.addEventListener('scroll',schedule,{passive:true,signal:controller.signal});
     window.addEventListener('resize',schedule,{passive:true,signal:controller.signal});
     window.addEventListener('hashchange',()=>controller.abort(),{once:true,signal:controller.signal});
