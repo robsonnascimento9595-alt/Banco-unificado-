@@ -205,6 +205,7 @@
     ,'#bu-board .bu-board-example-phrase .bu-board-linked{border-bottom:2px solid #ebd180}#bu-board .bu-board-example-phrase .bu-board-focus{background:#a6dfff;color:#123e69!important;border-radius:7px;padding:0 2px;font-weight:900;text-shadow:none;text-decoration:none}#bu-board .bu-board-note .bu-board-focus{color:#91dcff!important;font-weight:900}'
     ,'#bu-board .bu-board-connectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}#bu-board .bu-board-notegrid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;padding-top:26px}#bu-board .bu-board-note{padding:7px 9px;border:1.5px solid #e5c96e;border-radius:15px 11px 16px 12px;background:#14382c;line-height:1.18;text-align:center;overflow-wrap:anywhere}#bu-board .bu-board-note b{display:block;color:#f0d478}#bu-board .bu-board-note.is-focus{border-color:#8edbff}#bu-board .bu-board-note.is-focus b{color:#9bdeff}'
     ,'#bu-board .bu-board-actions{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid #6a918355;flex:none;background:#133029}#bu-board .bu-board-actions button{font-size:12px;border-radius:18px;padding:6px 12px;min-height:35px}#bu-board .bu-board-actions button:disabled{opacity:.5}#bu-board .bu-board-volume{display:flex;align-items:center;gap:4px;flex:none}#bu-board .bu-board-volume output{font-size:11px;min-width:35px;text-align:center}#bu-board .bu-board-volume button{padding:3px 8px;font-size:15px}#bu-board .bu-board-foot{flex-wrap:wrap}'
+    ,'#bu-board .bu-board-calculation{margin:20px auto;padding:12px 10px;text-align:center;max-width:100%;color:#e0f5ff}#bu-board .bu-board-equation{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}#bu-board .bu-board-equation:last-child{color:#ffe499;font-weight:700}#bu-board .bu-board-step-arrow{color:#f0d478;font-size:.9em;line-height:1.05}'
     ,'@media(max-width:430px){#bu-board .bu-board-head{flex-wrap:wrap;gap:5px}#bu-board .bu-board-caption{min-width:90px}#bu-board .bu-board-notegrid{gap:8px}#bu-board .bu-board-lines{font-size:clamp(21px,5vw,26px)}}'
   ].join('');
   (document.head||document.documentElement).append(boardStyle);
@@ -296,11 +297,16 @@
     if(group.notes.length){
       const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','bu-board-connectors');svg.setAttribute('aria-hidden','true');wrap.append(svg);
       const grid=document.createElement('div');grid.className='bu-board-notegrid';
-      group.notes.forEach(note=>{const cell=document.createElement('div');cell.className='bu-board-note';cell.dataset.anchor=boardNorm(note.word);
+      const phraseOrder=(boardNorm(group.row.text).match(/[\p{L}\p{N}]+(?:[.,]\d+)?/gu)||[]);const ordered=[...group.notes].sort((a,b)=>phraseOrder.indexOf(boardNorm(a.word))-phraseOrder.indexOf(boardNorm(b.word)));ordered.forEach(note=>{const cell=document.createElement('div');cell.className='bu-board-note';cell.dataset.anchor=boardNorm(note.word);
         const title=document.createElement('b');boardDecorate(title,note.word);const label=document.createElement('div');boardDecorate(label,note.label);cell.append(title,label);grid.append(cell);
         for(const w of phrase.querySelectorAll('.bu-board-word'))if(w.dataset.word===cell.dataset.anchor)w.classList.add('bu-board-linked');
       });wrap.append(grid);
     }boardBody.append(wrap);
+  }
+  function boardCalculation(group){
+    const section=document.createElement('section');section.className='bu-board-calculation';
+    for(let i=0;i<group.rows.length;i++){if(i){const arrow=document.createElement('div');arrow.className='bu-board-step-arrow';arrow.textContent='↓';section.append(arrow);}const line=document.createElement('div');line.className='bu-board-equation';line.dataset.type=group.rows[i].type;boardDecorate(line,group.rows[i].text);section.append(line);}
+    boardBody.append(section);
   }
   function boardDraw(){
     if(!boardBody||board?.hidden)return;
@@ -319,6 +325,7 @@
     }
   }
   function boardRedraw(){cancelAnimationFrame(boardDrawFrame);boardDrawFrame=requestAnimationFrame(boardDraw);}
+  document.fonts?.ready?.then(boardRedraw).catch(()=>{});
   function boardAsk(mode){
     if(!boardContext||!floating)return;
     const recent=boardRows.slice(-8).map(x=>x.text).join('\n').slice(-1400);
@@ -337,7 +344,7 @@
     const vol=board.querySelector('[data-board-volume]');if(vol)vol.textContent=volume+'%';
   }
 
-  function boardPaint(){if(!boardBody)return;boardBody.replaceChildren();const rows=boardRows.slice(boardVisibleFrom);if(!rows.length){const empty=document.createElement('p');empty.textContent='A professora escreverá aqui as regras, fórmulas e exemplos importantes enquanto explica.';empty.style.color='#d0d9c8';boardBody.append(empty);}else for(const group of boardPlan(rows)){if(group.kind==='example')boardExample(group);else if(group.kind==='calculation')for(const row of group.rows)boardLine(row,false);else boardLine(group.row,false);}boardHighlight(boardFocus);boardRedraw();}
+  function boardPaint(){if(!boardBody)return;boardBody.replaceChildren();const rows=boardRows.slice(boardVisibleFrom);if(!rows.length){const empty=document.createElement('p');empty.textContent='A professora escreverá aqui as regras, fórmulas e exemplos importantes enquanto explica.';empty.style.color='#d0d9c8';boardBody.append(empty);}else for(const group of boardPlan(rows)){if(group.kind==='example')boardExample(group);else if(group.kind==='calculation')boardCalculation(group);else boardLine(group.row,false);}boardHighlight(boardFocus);boardRedraw();}
   function boardShow(ctx,automatic=false){
     if(!boardId(ctx)||boardId(ctx)!==boardId(boardContext))return;
     if(automatic&&boardOpened)return;boardOpened=true;
@@ -623,7 +630,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=acesso33',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=acesso34',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
