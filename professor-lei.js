@@ -1,7 +1,11 @@
 /* Professor ao Vivo: integração aditiva, sem editar a lei nem os dados do aluno. */
 (function(){
   'use strict';
-  let panel=null, frame=null, article=null, opener=null, floating=null, current=null, quickMute=null;
+  let panel=null, frame=null, article=null, opener=null, floating=null, current=null, quickMute=null, quickVolume=null, volumeBox=null;
+  const volumeKey='bu3-professor-volume-v1';let volume=40;try{const saved=localStorage.getItem(volumeKey);if(saved!==null&&saved.trim()!==''&&Number.isFinite(Number(saved)))volume=Math.max(0,Math.min(100,Math.round(Number(saved)/5)*5));}catch(_){}
+  function updateVolume(value,send=true){const n=Number(value);if(!Number.isFinite(n))return;volume=Math.max(0,Math.min(100,Math.round(n/5)*5));try{localStorage.setItem(volumeKey,String(volume));}catch(_){}if(volumeBox){volumeBox.querySelector('input').value=String(volume);volumeBox.querySelector('output').textContent=volume+'%';}if(quickVolume){quickVolume.title='Volume da professora: '+volume+'%';quickVolume.setAttribute('aria-label',quickVolume.title);}if(send){try{frame?.contentWindow?.professorAjustarVolume?.(volume);}catch(_){}}}
+  function showVolume(show){if(!volumeBox)return;volumeBox.hidden=!show;quickVolume?.setAttribute('aria-expanded',String(show));}
+  document.addEventListener('pointerdown',e=>{if(volumeBox&&!volumeBox.hidden&&!volumeBox.contains(e.target)&&!quickVolume?.contains(e.target))showVolume(false);},true);
   const posKey='bu3-professor-float-v1';
   const labels={idle:'',connecting:'Conectando',speaking:'Falando',listening:'Ouvindo',muted:'Silenciado',ended:'Encerrado',error:'Ver aviso'};
   let autoHidePending=false;
@@ -26,7 +30,10 @@
     const left=Math.max(margin,Math.min(Math.max(margin,innerWidth-w-margin),x));
     const top=Math.max(32,Math.min(Math.max(32,innerHeight-h-margin),y));
     button.style.left=left+'px';button.style.top=top+'px';button.style.right='auto';button.style.bottom='auto';
-    if(quickMute){const mx=left+w+5+32<=innerWidth?left+w+5:Math.max(2,left-37);quickMute.style.left=mx+'px';quickMute.style.top=(top+(h-32)/2)+'px';}
+    const mx=left+w+5+32<=innerWidth?left+w+5:Math.max(2,left-37);
+    if(quickMute){quickMute.style.left=mx+'px';quickMute.style.top=Math.max(2,Math.min(innerHeight-68,top-5))+'px';}
+    if(quickVolume){quickVolume.style.left=mx+'px';quickVolume.style.top=Math.max(38,Math.min(innerHeight-34,top+31))+'px';}
+    if(volumeBox){volumeBox.style.left=Math.max(4,Math.min(innerWidth-204,left+w/2-100))+'px';volumeBox.style.top=(top+h+10+86<=innerHeight?top+h+10:Math.max(4,top-92))+'px';}
     return {x:left,y:top};
   }
   function restorePosition(button){
@@ -34,7 +41,7 @@
     if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))placement(button,p.x,p.y);
     else placement(button,innerWidth-74,innerHeight*.62);
   }
-  function detach(){close();if(floating)floating.remove();if(quickMute)quickMute.remove();quickMute=null;floating=null;current=null;}
+  function detach(){close();if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickVolume)quickVolume.remove();if(volumeBox)volumeBox.remove();quickMute=null;quickVolume=null;volumeBox=null;floating=null;current=null;}
   function mount(ctx){
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io')return;
     if(current&&current.key===ctx.key&&floating?.isConnected){current=ctx;return;}
@@ -42,7 +49,9 @@
     const button=document.createElement('button');floating=button;button.type='button';button.id='bu-professor-float';button.setAttribute('aria-label','Professor ao Vivo — dois toques ou pressionar para configurações; arrastar para mover');button.setAttribute('aria-expanded','false');button.title='Professor ao Vivo • dois toques para configurações';
     const img=document.createElement('img');img.src='professora-idle.svg';img.dataset.face='idle';img.alt='';img.draggable=false;
     const mic=document.createElement('span');mic.className='bu-professor-mic';mic.textContent='🎙';mic.setAttribute('aria-hidden','true');const label=document.createElement('span');label.className='bu-professor-status';label.setAttribute('aria-live','polite');button.append(img,mic,label);document.body.append(button);
-    quickMute=document.createElement('button');quickMute.type='button';quickMute.id='bu-professor-quickmute';quickMute.hidden=true;quickMute.setAttribute('aria-label','Silenciar microfone e voz');quickMute.addEventListener('click',e=>{e.stopPropagation();try{const muted=frame?.contentWindow?.professorAlternarMudo?.();if(typeof muted==='boolean')state(muted?'muted':'listening');}catch(_){showPanel(true);}});document.body.append(quickMute);restorePosition(button);state('idle');
+    quickMute=document.createElement('button');quickMute.type='button';quickMute.id='bu-professor-quickmute';quickMute.hidden=true;quickMute.setAttribute('aria-label','Silenciar microfone e voz');quickMute.addEventListener('click',e=>{e.stopPropagation();try{const muted=frame?.contentWindow?.professorAlternarMudo?.();if(typeof muted==='boolean')state(muted?'muted':'listening');}catch(_){showPanel(true);}});document.body.append(quickMute);
+    quickVolume=document.createElement('button');quickVolume.id='bu-professor-quickvolume';quickVolume.type='button';quickVolume.setAttribute('aria-expanded','false');quickVolume.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>';quickVolume.onclick=()=>showVolume(volumeBox.hidden);
+    volumeBox=document.createElement('div');volumeBox.id='bu-professor-volume-box';volumeBox.hidden=true;volumeBox.innerHTML='<label>Volume da professora <output></output><input type="range" min="0" max="100" step="5" aria-label="Volume da professora"></label>';volumeBox.querySelector('input').addEventListener('input',e=>updateVolume(e.target.value));document.body.append(quickVolume,volumeBox);updateVolume(volume,false);restorePosition(button);state('idle');
     let drag=null,lastTap=0,holdTimer=0;
     function settings(){if(floating===button&&current)open(current,button);}
     button.addEventListener('pointerdown',e=>{
@@ -74,7 +83,7 @@
   }
   window.addEventListener('resize',()=>{if(floating){const r=floating.getBoundingClientRect();placement(floating,r.left,r.top);}});
   function close(){
-    state('idle');autoHidePending=false;
+    state('idle');showVolume(false);autoHidePending=false;
     if(frame){try{frame.contentWindow.professorEncerrar?.()}catch(_){}}
     if(panel){panel.remove();panel=null;}frame=null;article=null;
     if(opener&&opener.isConnected)opener.setAttribute('aria-expanded','false');opener=null;
@@ -106,7 +115,7 @@
     const note=document.createElement('small');note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article===ctx)f.contentWindow.postMessage({type:'bu-professor-artigo',...ctx},location.origin);});
-    f.src=new URL('teste-voz-professor.html?v=estudo9',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=volume10',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);
   }
@@ -123,6 +132,7 @@
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
     const d=e.data;if(!d)return;
+    if(d.type==='bu-professor-volume'){if(typeof d.value==='number'&&Number.isFinite(d.value))updateVolume(d.value,false);return;}
     if(d.type==='bu-professor-mouth'){if(floating?.dataset.state==='speaking'&&typeof d.open==='boolean'){const p=floating.querySelector('img'),face=d.open?'speaking':'idle';if(p&&p.dataset.face!==face){p.dataset.face=face;p.src='professora-'+face+'.svg';}}return;}
     if(d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
     state(d.state);
