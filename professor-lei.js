@@ -257,7 +257,7 @@
   function dynTerms(n){
     const t=n.text, out=[], seen=new Set();
     const add=(s,type='idea')=>{s=s.trim().replace(/^[,;:\s]+|[,;:.\s]+$/g,'');const k=dynNorm(s);if(k.length<3||seen.has(k))return;seen.add(k);out.push({s,type});};
-    for(const m of t.matchAll(/\b(?:Presidente da República|Vice-Presidente(?: da República)?|Congresso Nacional|Senado Federal|Câmara dos Deputados|Supremo Tribunal Federal|Superior Tribunal de Justiça|Procurador-Geral da República|Defensor(?:a)? Público(?:a)?-Geral|Conselho Superior|Corregedor(?:a)?-Geral|Ministério Público|Governador(?: do Estado)?|Prefeito|Tribunal de Justiça|Ministros do STF|Ministros de Estado|Ministro de Estado|servidores públicos|autoridade competente|Defensoria Pública|Comissão|Conselho|candidato|servidor|beneficiário|interessado)\b/gi))add(m[0],'person');
+    for(const m of t.matchAll(/\b(?:Vice-Presidente(?: da República)?|Presidente da República|Congresso Nacional|Senado Federal|Câmara dos Deputados|Supremo Tribunal Federal|Superior Tribunal de Justiça|Procurador-Geral da República|Defensor(?:a)? Público(?:a)?-Geral(?: do Estado)?|Conselho Superior|Corregedor(?:a)?-Geral|Ministério Público|Governador(?: do Estado)?|Prefeito|Tribunal de Justiça|Ministros do STF|Ministros de Estado|Ministro de Estado|servidores públicos|autoridade competente|Defensoria Pública|Comissão|Conselho|Assembleia Legislativa|Corregedoria-Geral|Diretor-Geral|Secretário(?: de Estado)?|Ministros|Ministro|candidatos?|servidores?|beneficiários?|interessados?|conselheiros?|defensores públicos|defensor público)\b/gi))add(m[0],'person');
     for(const m of t.matchAll(/\b(?:\d+(?:[.,]\d+)?\s*(?:dias úteis|dias|meses|anos|horas|votos|por cento|%|vezes)|(?:dois terços|três quintos|maioria absoluta|maioria simples|maioria dos membros|um terço|metade dos membros|voto secreto|voto aberto|votação secreta|votação aberta))\b/gi))add(m[0],/vot|maioria|terços|quintos|metade|terço/i.test(m[0])?'vote':'time');
     for(const m of t.matchAll(/\b(?:não poderá|não será|é vedad[oa]|vedad[oa]|salvo|exceto|ressalvad[oa]|obrigatóri[oa]|facultativ[oa])\b[^,;.\n]{0,60}/gi))add(m[0],'warn');
     for(const s of n.chips||[])add(s,'person');
@@ -329,33 +329,48 @@
     lines.forEach((s,i)=>storyAdd(parent,'text',{x,y:y+i*(size+4),'text-anchor':'middle','font-size':size,'font-family':'system-ui,sans-serif','font-weight':650,fill:color},s));
   }
   function storyGroup(d,x,y,keys=[],delay=0){
-    const g=storyAdd(d.ink,'g',{transform:'translate('+x+' '+y+')'});
+    const g=storyAdd(d.castLayer||d.ink,'g',{transform:'translate('+x+' '+y+')'});
     const content=storyAdd(g,'g');
     const entry={g,content,keys:keys.map(dynNorm).filter(Boolean),x,y,delay,elapsed:0,pulse:0,seen:new Set()};
-    d.story.push(entry);return entry;
+    entry.cast=!!d.castLayer;d.story.push(entry);return entry;
   }
   function storyActor(d,x,y,label,i,width=142){
-    const e=storyGroup(d,x,y,[label],i*65),g=e.content;
-    const p=['#506d84','#5b8979','#a36a58','#827399','#b18845'],skins=['#dba57d','#a96847','#ebbc98','#8d573b','#c78d65'];
-    const coat=p[i%p.length],skin=skins[i%skins.length],hair=i%2?'#47332d':'#28343d';
-    storyAdd(g,'rect',{x:-width/2,y:-56,width,height:151,rx:15,fill:'#ffffff',stroke:'#e3e1d8'});
-    storyAdd(g,'ellipse',{cx:0,cy:30,rx:38,ry:6,fill:'#e9e6de'});
-    const figure=storyAdd(g,'g',{});
-    storyAdd(figure,'path',{d:'M-33 23 Q-30 -2 -16 -7 L16 -7 Q30 -2 33 23 L33 28 H-33Z',fill:coat});
-    storyAdd(figure,'path',{d:'M-11 -8 L0 6 L11 -8 L7 18 H-7Z',fill:'#fffaf0'});
-    storyAdd(figure,'path',{d:'M0 1 L-4 6 L0 17 L4 6Z',fill:'#ca8752'});
-    storyAdd(figure,'path',{d:'M-28 5 L-42 16 M28 5 L42 -3',stroke:coat,'stroke-width':10,'stroke-linecap':'round',fill:'none'});
-    storyAdd(figure,'circle',{cx:-43,cy:17,r:5.5,fill:skin});storyAdd(figure,'circle',{cx:43,cy:-4,r:5.5,fill:skin});
-    storyAdd(figure,'rect',{x:-7,y:-16,width:14,height:13,rx:4,fill:skin});
-    storyAdd(figure,'circle',{cx:0,cy:-28,r:23,fill:skin});
-    storyAdd(figure,'path',{d:i%2?'M-23 -29 Q-24 -57 1 -53 Q27 -54 24 -25 L14 -42 Q-3 -33 -16 -43 Z':'M-23 -30 Q-27 -55 -3 -55 Q24 -58 24 -30 L15 -42 Q-1 -36 -15 -44Z',fill:hair});
-    storyAdd(figure,'circle',{cx:-8,cy:-27,r:2,fill:'#293238'});storyAdd(figure,'circle',{cx:8,cy:-27,r:2,fill:'#293238'});
-    storyAdd(figure,'path',{d:'M-7 -17 Q0 -11 7 -17',fill:'none',stroke:'#754637','stroke-width':1.8,'stroke-linecap':'round'});
-    if(/conselho|tribunal|comissao|congresso|senado|camara|ministerio publico|defensoria publica/.test(dynNorm(label))){
-      storyAdd(g,'rect',{x:-28,y:15,width:56,height:14,rx:3,fill:'#c8aa88'});
-      storyAdd(g,'path',{d:'M-23 14 V8 H23 V14',fill:'none',stroke:'#826d55','stroke-width':2});
+    const e=storyGroup(d,x,y,[label],i*55),g=e.content;
+    e.actor=label;e.width=width;
+    const p=['#3c7088','#548e76','#b66e53','#77639c','#b18b42'],skins=['#e3a77e','#a96e4f','#efbd98','#88563e','#c7906a'];
+    let h=0;for(const c of dynNorm(label))h=(Math.imul(h,31)+c.charCodeAt(0))|0;const k=(h>>>0)%p.length;
+    const coat=p[k],skin=skins[k],hair=k%2?'#49342b':'#263d48';
+    const collective=/conselho|tribunal|comissao|congresso|senado|camara|ministerio publico|defensoria publica|colegiad|assembleia/.test(dynNorm(label));
+    storyAdd(g,'rect',{x:-width/2,y:-62,width,height:157,rx:15,fill:'#fffdf8',stroke:'#ded9cc'});
+    storyAdd(g,'rect',{x:-width/2+5,y:-57,width:width-10,height:90,rx:11,fill:collective?'#e8eee8':'#e7edf0'});
+    storyAdd(g,'path',{d:'M-'+(width/2-9)+' 19 H'+(width/2-9),stroke:'#d7ded8','stroke-width':2});
+    if(collective){
+      storyAdd(g,'path',{d:'M-44 -28 L0 -56 L44 -28 Z M-37 -25 V14 M-17 -25 V14 M17 -25 V14 M37 -25 V14 M-46 15 H46',fill:'#c7d9cf',stroke:'#b0c8bd','stroke-width':2});
+    }else{
+      storyAdd(g,'rect',{x:-width/2+10,y:-49,width:22,height:28,rx:3,fill:'#f9f9ef',stroke:'#c9d8db'});
+      storyAdd(g,'path',{d:'M'+(-width/2+21)+' -47 v24 m-10 -12 h20',stroke:'#d4dfdf','stroke-width':2});
     }
-    storyWords(g,label,0,50,width-12,15,'#293d46',3);
+    const figure=(cx,cy,scale,variant)=>{
+      const q=storyAdd(g,'g',{transform:'translate('+cx+' '+cy+') scale('+scale+')'});
+      storyAdd(q,'ellipse',{cx:0,cy:44,rx:31,ry:4,fill:'#cdd8d5'});
+      storyAdd(q,'path',{d:'M-13 19 L-15 41 L-4 41 L0 22 L4 41 L15 41 L13 19Z',fill:'#374d5a'});
+      storyAdd(q,'path',{d:'M-16 41 h13 v4 h-17 Z M4 41 h13 l4 4 h-17Z',fill:'#253846'});
+      storyAdd(q,'path',{d:'M-26 -2 Q-24 -12 -12 -15 H12 Q24 -12 26 -2 L22 24 H-22Z',fill:variant?'#829c83':coat});
+      storyAdd(q,'path',{d:'M-9 -15 L0 2 L9 -15 L5 17 H-5Z',fill:'#fffaf1'});
+      storyAdd(q,'path',{d:'M0 -3 L-3 3 L0 14 L3 3Z',fill:'#d28a50'});
+      storyAdd(q,'path',{d:'M-23 -2 L-33 14 M23 -2 L35 -12',stroke:variant?'#829c83':coat,'stroke-width':9,'stroke-linecap':'round',fill:'none'});
+      storyAdd(q,'circle',{cx:-34,cy:15,r:5,fill:skin});storyAdd(q,'circle',{cx:36,cy:-12,r:5,fill:skin});
+      storyAdd(q,'rect',{x:-6,y:-23,width:12,height:10,rx:4,fill:skin});
+      storyAdd(q,'circle',{cx:0,cy:-35,r:20,fill:skin});
+      storyAdd(q,'circle',{cx:-19,cy:-33,r:4,fill:skin});storyAdd(q,'circle',{cx:19,cy:-33,r:4,fill:skin});
+      storyAdd(q,'path',{d:variant||k%2?'M-20 -35 Q-23 -58 1 -57 Q24 -57 20 -31 L12 -47 Q-4 -39 -13 -47 Z':'M-20 -36 Q-24 -59 -3 -59 Q23 -61 21 -36 L13 -47 Q-1 -41 -13 -49Z',fill:hair});
+      storyAdd(q,'path',{d:'M-11 -40 q4 -3 8 0 M3 -40 q4 -3 8 0',stroke:hair,'stroke-width':1.4,fill:'none','stroke-linecap':'round'});
+      storyAdd(q,'circle',{cx:-7,cy:-35,r:1.8,fill:'#293238'});storyAdd(q,'circle',{cx:7,cy:-35,r:1.8,fill:'#293238'});
+      storyAdd(q,'path',{d:'M-5 -26 Q0 -22 6 -26',fill:'none',stroke:'#754637','stroke-width':1.7,'stroke-linecap':'round'});
+    };
+    if(collective){figure(-25,-3,.65,true);figure(25,-3,.65,true);figure(0,-1,.78,false);storyAdd(g,'rect',{x:-46,y:12,width:92,height:20,rx:4,fill:'#b99069'});storyAdd(g,'rect',{x:-46,y:12,width:92,height:5,rx:2,fill:'#d7b390'});}
+    else figure(0,-2,.94,false);
+    storyWords(g,label,0,52,width-12,15,'#293d46',3);
     return e;
   }
   function storyDocument(d,x,y,label,width=240){
@@ -366,10 +381,67 @@
     storyWords(g,label,0,48,width-18,16,'#293d46',3);return e;
   }
   function storyLink(d,x,y,label,color='#347866'){
-    const e=storyGroup(d,x,y,[label],120),g=e.content;
-    storyWords(g,label,0,-25,174,19,color,2);
-    storyAdd(g,'path',{d:'M-75 14 Q0 3 75 14 M61 3 L75 14 L61 25',fill:'none',stroke:color,'stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'});
+    const e=storyGroup(d,x,y,[label]),g=e.content;e.arrow=true;e.elapsed=0;
+    storyWords(g,label,0,-13,160,16,color,2);
+    const path=storyAdd(g,'path',{d:'M-76 22 Q0 8 76 22',fill:'none',stroke:color,'stroke-width':4.5,'stroke-linecap':'round'});
+    const head=storyAdd(g,'path',{d:'M62 11 L76 22 L61 32',fill:'none',stroke:color,'stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0});
+    e.line=path;e.head=head;e.length=path.getTotalLength();path.setAttribute('stroke-dasharray',e.length);path.setAttribute('stroke-dashoffset',e.length);
     return e;
+  }
+  const storyActions=[
+    ['indic','Indica'],['nome','Nomeia'],['aprov','Aprova'],['rejeit','Rejeita'],['recus','Recusa'],['eleg','Elege'],['design','Designa'],['autoriz','Autoriza'],['escolh','Escolhe'],['destitu','Destitui'],['exoner','Exonera'],['fiscaliz','Fiscaliza'],['julg','Julga'],['encaminh','Encaminha'],['convoc','Convoca'],['consult','Consulta']
+  ];
+  function storyRegex(s){return s.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');}
+  function storyRole(s){return dynNorm(s).replace(/-/g,' ').replace(/\s+/g,' ').trim();}
+  function storyRelations(d,n){
+    const out=[],seen=new Set(),cap=d.nodes[0]?.items?.find(x=>x.index===0)?.text||'';
+    const authority=cap.match(/compete\s+(?:privativamente\s+|exclusivamente\s+)?(?:ao|à|aos|às)\s+([^:;.]{4,85})\s*:/i)?.[1]?.trim();
+    const add=(a,b,stem,label)=>{if(!a||!b||storyRole(a)===storyRole(b))return;const k=storyRole(a)+'|'+stem+'|'+storyRole(b);if(!seen.has(k)){seen.add(k);out.push({a,b,stem,label,key:k});}};
+    for(const item of n.items||[n]){
+      const people=dynTerms(item).filter(x=>x.type==='person').map(x=>x.s);
+      for(const raw of item.text.split(/[;.\n]/)){
+        const c=storyRole(raw);
+        if(/\b(?:nao|salvo|exceto|vedad\w*|proibid\w*)\b/.test(c))continue;
+        for(const [stem,label] of storyActions){
+          const verb=stem+'[a-z]*';
+          const art='(?:o|a|os|as|um|uma|ao|aos|as|do|da|dos|das)?\\s*';
+          for(const a of people)for(const b of people){
+            if(a===b)continue;
+            const aa=storyRegex(storyRole(a)),bb=storyRegex(storyRole(b));
+            const active=new RegExp('\\b'+aa+'\\s+(?:(?:podera|devera|deve|pode|ira|vai)\\s+)?'+verb+'\\s+'+art+bb+'\\b');
+            const passive=new RegExp('\\b'+bb+'\\s+(?:(?:sera|serao|e|sao|foi|foram)\\s+)?'+stem+'[a-z]*(?:do|da|dos|das)\\s+(?:por|pelo|pela|pelos|pelas)\\s+'+aa+'\\b');
+            if(active.test(c)||passive.test(c))add(a,b,stem,label);
+          }
+          const direct=c.replace(/^\s*[ivxlcdm]+(?:-[a-z])?\s*[-–—.)]\s*/,'');
+          if(authority&&item.index>0&&item.depth===1&&new RegExp('^'+verb+'\\s+').test(direct)){
+            for(const b of people)if(new RegExp('^'+verb+'\\s+'+art+storyRegex(storyRole(b))+'\\b').test(direct))add(authority,b,stem,label);
+          }
+        }
+      }
+    }
+    return out;
+  }
+  function storyCast(d,labels,rel=null){
+    d.castRoot?.remove();d.story=d.story.filter(e=>!e.cast);
+    const layer=storyAdd(d.ink,'g');d.castRoot=layer;d.castLayer=layer;d.castEntries=[];
+    if(rel){
+      d.castEntries.push(storyActor(d,111,145,rel.a,0,174));
+      d.castEntries.push(storyActor(d,549,145,rel.b,1,174));
+      storyLink(d,330,139,rel.label);
+    }else{
+      const shown=labels.slice(0,4),w=Math.min(190,Math.floor(620/Math.max(1,shown.length))-12);
+      shown.forEach((p,i)=>d.castEntries.push(storyActor(d,330+(i-(shown.length-1)/2)*(w+12),145,p,i,w)));
+    }
+    d.castLayer=null;d.focusMark=storyAdd(layer,'g',{opacity:0,'pointer-events':'none'});
+    storyAdd(d.focusMark,'path',{d:'M-13 -5 L0 8 L13 -5 H5 V-17 H-5 V-5Z',fill:'#e39a37',stroke:'#b66d1d','stroke-width':1});
+    d.focusKey='';d.currentRelation=rel?.key||'';storyRun(d);
+  }
+  function storyFocus(d,label){
+    let e=d.castEntries?.find(x=>storyRole(x.actor)===storyRole(label));
+    if(!e){storyCast(d,[label,...d.allActors.filter(x=>storyRole(x)!==storyRole(label))]);e=d.castEntries?.[0];}
+    if(!e||d.focusKey===storyRole(label))return false;
+    d.focusKey=storyRole(label);d.focusMark.setAttribute('transform','translate('+e.x+' '+(e.y-55)+')');d.focusMark.setAttribute('opacity',1);
+    e.pulse=380;return true;
   }
   function storyRule(d,x,y,term,width=200){
     const e=storyGroup(d,x,y,[term.s],100),g=e.content;
@@ -392,6 +464,7 @@
       const f=reduced?1:Math.max(0,Math.min(1,(e.elapsed-e.delay)/230));
       const ease=1-Math.pow(1-f,3),p=reduced?0:Math.sin(Math.PI*e.pulse/380)*.045;
       e.g.setAttribute('opacity',.72+.28*ease);
+      if(e.arrow){const af=reduced?1:Math.min(1,e.elapsed/460);e.line.setAttribute('stroke-dashoffset',e.length*(1-af));e.head.setAttribute('opacity',af>.8?(af-.8)*5:0);if(af<1)active=true;}
       e.content.setAttribute('transform','translate(0 '+((1-ease)*5)+') scale('+(1+p)+')');
       if(f<1||e.pulse>0)active=true;
     }
@@ -400,7 +473,7 @@
   }
   function storyRun(d){if(!d.raf){d.lastTick=0;d.raf=requestAnimationFrame(t=>storyFrame(d,t));}}
   function dynScene(d,n){
-    dynStop(d);d.queue=[];d.ink.replaceChildren();d.hand.setAttribute('opacity',0);d.story=[];d.special=false;d.clarifying=false;d.terms=[...new Map((n.items||[n]).flatMap(item=>dynTerms(item)).map(t=>[dynNorm(t.s),t])).values()];
+    dynStop(d);d.queue=[];d.ink.replaceChildren();d.hand.setAttribute('opacity',0);d.story=[];d.castRoot=null;d.castLayer=null;d.castEntries=[];d.focusKey='';d.currentRelation='';d.lastSpeech='';d.special=false;d.clarifying=false;d.terms=[...new Map((n.items||[n]).flatMap(item=>dynTerms(item)).map(t=>[dynNorm(t.s),t])).values()];
     d.svg.setAttribute('viewBox','0 0 660 350');d.svg.setAttribute('aria-label','Cena ilustrada do dispositivo atual');
     storyAdd(d.ink,'rect',{width:660,height:350,rx:18,fill:'#f6f2e9'});
     storyAdd(d.ink,'rect',{x:18,y:15,width:624,height:64,rx:13,fill:'#fffdf8'});
@@ -408,29 +481,13 @@
     storyWords(d.ink,n.label,330,55,590,16,'#293d46',2);
     storyAdd(d.ink,'path',{d:'M18 244 H642',stroke:'#ded8cb','stroke-width':2});
     const people=[...new Set(d.terms.filter(t=>t.type==='person').map(t=>t.s))];
-    const relations=d.terms.filter(t=>t.type==='relation');const rel=relations.length===1?relations[0]:null;
-    const direct=n.text.replace(/^\s*(?:[IVXLCDM]+[-–—.) ]+|[a-z]\)\s*)/,'');
-    const authority=(d.nodes[0]?.items?.[0]?.text||d.nodes[0]?.text||'').match(/compete\s+(?:privativamente\s+|exclusivamente\s+)?(?:ao|à|aos|às)\s+([^:;.]{4,85})\s*:/i)?.[1]?.trim();
-    const action=direct.match(/^(nomear|exonerar|indicar|aprovar|rejeitar|autorizar|designar|eleger|julgar|fiscalizar|expedir|promulgar|sancionar|vetar|conceder|declarar|instituir|elaborar|encaminhar|apresentar|editar|publicar|organizar|convocar|determinar|estabelecer)\b/i)?.[1];
-    const obj=direct.match(/\b(?:projetos? de lei|leis?|decretos?|regulamentos?|documentos?|certidões|processos?|recursos?|relatórios?|orçamento|contratos?|portarias?)\b/i)?.[0];
-    if((n.items?.length||1)===1&&dynArt84Example(d.ctx,n.items?.[0]||n)){
-      storyActor(d,90,145,'Presidente da República',0,146);
-      storyLink(d,240,143,'Nomear');
-      storyActor(d,390,145,'Ministros de Estado',1,146);
-      storyRule(d,550,148,{s:'Exonerar',type:'warn'},150);
-      d.story[d.story.length-1].keys.push('exonerar','exonera');
-    }else if(rel){
-      storyActor(d,110,145,rel.a,0,174);storyLink(d,330,145,rel.verb);storyActor(d,550,145,rel.b,1,174);
-    }else if((n.items?.length||1)===1&&authority&&action&&n.index>0&&people.length===1&&dynNorm(people[0])!==dynNorm(authority)){
-      storyActor(d,110,145,authority,0,174);storyLink(d,330,145,action);storyActor(d,550,145,people[0],1,174);
-    }else if((n.items?.length||1)===1&&authority&&action&&n.index>0&&obj&&!people.length){
-      storyActor(d,110,145,authority,0,174);storyLink(d,330,145,action);storyDocument(d,550,145,obj,174);
-    }else if(people.length){
-      const shown=people.slice(0,5),w=Math.min(184,Math.floor(620/shown.length)-10);
-      shown.forEach((p,i)=>storyActor(d,330+(i-(shown.length-1)/2)*(w+10),145,p,i,w));
-    }else{
+    d.relations=storyRelations(d,n);
+    d.allActors=[...new Map([...people,...d.relations.flatMap(r=>[r.a,r.b])].map(p=>[storyRole(p),p])).values()];
+    const obj=n.text.match(/\b(?:projetos? de lei|leis?|decretos?|regulamentos?|documentos?|certidões|processos?|recursos?|relatórios?|orçamento|contratos?|portarias?)\b/i)?.[0];
+    if(d.allActors.length)storyCast(d,d.allActors);
+    else{
       storyDocument(d,180,145,obj||n.ref,240);
-      const e=storyGroup(d,455,145,[action||n.label],80);
+      const e=storyGroup(d,455,145,[n.label],80);
       storyAdd(e.content,'rect',{x:-142,y:-56,width:284,height:151,rx:15,fill:'#fff',stroke:'#e3e1d8'});
       storyWords(e.content,n.label,0,-6,260,20,'#293d46',4);
     }
@@ -458,14 +515,42 @@
     d.svg.setAttribute('viewBox','0 0 660 '+Math.max(360,d.y+55));
   }
   function dynFollow(d,heard){
-    const t=dynNorm(heard);if(!t||!d.story)return;
+    const t=storyRole(heard);if(!t||!d.story||t===d.lastSpeech)return;
+    const prev=d.lastSpeech||'';d.lastSpeech=t;
     let changed=false;
-    for(const e of d.story)for(const k of e.keys){
+    const recent=t.slice(-360);
+    // Only show a directional arrow when a source-grounded relationship is
+    // actually mentioned in the current spoken clause (not an invented link).
+    const clauses=recent.split(/[.!?;]\s*/).filter(Boolean).slice(-2);
+    const matches=[];
+    for(const r of d.relations||[]){
+      const a=storyRole(r.a),b=storyRole(r.b);
+      for(const clause of clauses){
+        const ai=clause.lastIndexOf(a),bi=clause.lastIndexOf(b);
+        if(ai<0||bi<0||Math.abs(ai-bi)>155)continue;
+        const middle=clause.slice(Math.min(ai,bi),Math.max(ai,bi)+Math.max(a.length,b.length)+12);
+        if(!new RegExp('\\b'+r.stem+'[a-z]*\\b').test(middle)||/\b(?:nao|nunca|nem)\b/.test(middle))continue;
+        matches.push({r,at:recent.lastIndexOf(clause)+Math.max(ai,bi)});
+      }
+    }
+    matches.sort((a,b)=>b.at-a.at);
+    const chosen=matches[0]?.r;
+    if(chosen&&chosen.key!==d.currentRelation){storyCast(d,[chosen.a,chosen.b],chosen);changed=true;}
+    let newest=null;
+    for(const label of d.allActors||[]){
+      const k=storyRole(label),at=t.lastIndexOf(k);
+      if(at<0||at+k.length<t.length-105)continue;
+      // A new spoken occurrence rather than a persistent old match.
+      const old=prev.lastIndexOf(k);
+      if(prev.length&&t.startsWith(prev)&&old===at)continue;
+      if(!newest||at>newest.at||(at===newest.at&&k.length>newest.k.length))newest={label,at,k};
+    }
+    if(chosen&&d.currentRelation===chosen.key){if(newest&&[chosen.a,chosen.b].some(x=>storyRole(x)===newest.k))changed=storyFocus(d,newest.label)||changed;}
+    else if(newest)changed=storyFocus(d,newest.label)||changed;
+    for(const e of d.story)if(!e.actor&&!e.arrow)for(const k of e.keys){
       const words=k.split(' ').filter(w=>w.length>3);
       if(e.seen.has(k)||!(t.includes(k)||(words.length>=2&&words.slice(0,3).every(w=>t.includes(w)))))continue;
-      e.seen.add(k);e.pulse=380;changed=true;
-      // Complete a short entrance rather than enqueueing another illustration.
-      e.elapsed=Math.max(e.elapsed,e.delay+230);
+      e.seen.add(k);e.pulse=380;changed=true;e.elapsed=Math.max(e.elapsed,e.delay+230);
     }
     if(changed)storyRun(d);
   }
@@ -645,7 +730,7 @@
     const d=diagramState;if(!d||!article?.diagramMode||msg.key!==article.key||msg.lessonRun!==article.lessonRun||typeof msg.chunk!=='string'||d.audioIndex<0)return;
     d.clarifying=!!msg.clarifying;if(d.clarifying){d.live.textContent=String(msg.recent||msg.chunk).slice(-850);return;}
     const index=d.audioIndex,prev=d.notes.get(index)||'';
-    d.notes.set(index,(prev+msg.chunk).replace(/\s+/g,' ').slice(-1800));if(d.selected===index)d.live.textContent=d.notes.get(index);dynFollow(d,d.notes.get(index));
+    d.notes.set(index,(prev+' '+msg.chunk).replace(/\s+/g,' ').slice(-1800));if(d.selected===index)d.live.textContent=d.notes.get(index);dynFollow(d,d.notes.get(index));
   }
   function diagramOpen(ctx){
     if(!ctx||ctx.kind!=='lei'||!ctx.texto)return false;
