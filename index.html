@@ -153,6 +153,17 @@ body.lei-full .lei-rail{left:auto;right:6px;top:20%;transform:none}body.lei-full
 body.lei-full .lei-leitor>.lei-anotquick:not([hidden]){display:flex!important}.lei-anotbar .lei-bargrip{cursor:grab;touch-action:none;font-size:23px;border-bottom:1px solid var(--line,#ddd);border-radius:6px}.lei-anotbar .lei-bargrip:active{cursor:grabbing}.lei-anotbar.recolhida{overflow:visible}.lei-anotbar button[hidden]{display:none!important}
 .lei-inkbox{position:fixed;z-index:102;padding:5px;max-width:min(250px,calc(100vw - 16px));background:var(--card,#fff);color:var(--ink,#29231e);border:1px solid var(--line,#ddd);border-radius:10px;box-shadow:0 3px 12px #0002;font:13px system-ui,sans-serif}.lei-inkbox[hidden],.lei-inkbox [hidden]{display:none!important}.lei-inkbox button{border:1px solid var(--line,#ddd);border-radius:7px;padding:5px 8px;background:transparent;color:inherit;margin:2px;min-height:30px}.lei-inkedit{padding:6px;display:grid;gap:5px}.lei-inkedit input{width:100%;font:24px Caveat,cursive;border:1px solid var(--line,#ddd);border-radius:6px;padding:4px;color:inherit;background:transparent}.lei-inkedit small{color:var(--mut)}.lei-escuro .lei-inkbox{background:#292929;color:#eee}
 </style>
+<style>
+.lei-leitor .bu-professor-btn{display:inline-block;margin:4px 0 4px 10px;font:700 13px/1.3 "Nunito Sans",system-ui,sans-serif;padding:7px 10px;border:1px solid var(--line);background:var(--g1);color:var(--ink);border-radius:9px;vertical-align:middle}
+body.lei-full .lei-leitor .bu-professor-btn{font-size:13px;color:var(--ink)}
+#bu-professor-panel{position:fixed;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:1000;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 90px);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 8px 30px #0003;overflow:hidden;padding:10px}
+#bu-professor-panel .bu-professor-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#bu-professor-panel .bu-professor-head strong{flex:1;font-size:15px}
+#bu-professor-panel button{font:700 13px/1.3 "Nunito Sans",system-ui,sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--g1);color:var(--ink)}
+#bu-professor-panel small{display:block;margin:5px 0;font-size:12px;color:var(--mut)}
+#bu-professor-panel iframe{display:block;width:100%;height:min(510px,calc(100dvh - 190px));border:0;border-radius:8px;background:#fffdf8}
+#bu-professor-panel iframe[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <style>
@@ -624,6 +635,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
+<script src="professor-lei.js?v=1"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -4951,6 +4963,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   leiLeitor={n,a,v,e,ch,lc,podeMarcar,ultLeitura,rota:location.hash,segundos:0};
   leiFullTexto();
   leiAnotSetup();
+  window.BUProfessor?.attach(leiLeitor);
   const lb=$('lei-brilho');if(lb){lb.addEventListener('input',()=>{const v=+lb.value;document.querySelector('.lei-leitor')?.style.setProperty('--lei-brilho',v/100);$('lei-luzv').textContent=v+'%'});lb.addEventListener('change',()=>{const e2=leiEstado();e2.preferencias.brilho={v:+lb.value,t:Date.now()};leiGravar(e2)})}
   document.querySelector('.lei-chips .on')?.scrollIntoView({inline:'center',block:'nearest'});
   if(a){
@@ -5133,6 +5146,7 @@ function leiSalvarPosicao() {
   }
 }
 function leiSairLeitor() {
+  window.BUProfessor?.close();
   leiAnotStop();
   if(!leiLeitor)return;
   leiSalvarTempo();leiSalvarPosicao();
