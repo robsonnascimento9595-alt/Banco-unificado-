@@ -904,6 +904,47 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .bu-trilha-qs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin:12px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
 @media(max-width:480px){.bu-trilha-step>summary>.mut{font-size:11px}.bu-trilha-step .btn{font-size:14px;min-height:40px}}
 
+
+/* Início orientado a ciclos: objetivo é consolidar tópicos, não bater meta diária. */
+#app .hm.h2.bu-study-home{max-width:980px;grid-template-columns:minmax(0,1fr);gap:12px}
+#app .bu-study-home>*{grid-column:1/-1}
+.bu-study-now{background:#203f65;color:#fff;border-radius:13px;padding:19px 20px;box-shadow:0 2px 9px #142b4815}
+.bu-study-eyebrow{font-size:10px;letter-spacing:.13em;font-weight:850;color:#c9dbf0}
+.bu-study-sub{font-size:13px;color:#d5e2f2;margin:8px 0 3px}
+#app .bu-study-now h2{font:850 clamp(21px,3vw,28px)/1.2 "Nunito Sans",sans-serif;margin:0 0 6px;letter-spacing:-.03em;color:#fff}
+.bu-study-now p{font-size:13px;color:#dce9f7;margin:0 0 12px}
+.bu-study-phase{font-weight:750;font-size:13px;color:#fff}
+.bu-study-steps{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 14px}
+.bu-study-steps span{background:#ffffff12;color:#d5e2f2;border:1px solid #ffffff24;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:650}
+.bu-study-steps span.is-current{background:#fff;color:#203f65;border-color:#fff}
+.bu-study-steps span.is-done{background:#d9efe4;color:#216043;border-color:#d9efe4}
+.bu-study-action{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#244e7b;border:0;border-radius:8px;font-size:15px;font-weight:850;padding:11px 15px;min-height:43px}
+.bu-home-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .bu-study-home .bu-home-section-title h2,#app .bu-study-home .bu-quick-home h2{font-size:18px;margin:0;letter-spacing:-.025em}
+.bu-home-section-title .mut{font-size:11px;white-space:nowrap}
+.bu-home-explain{font-size:13px;margin:6px 0 12px}
+.bu-subject-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:11px 7px}
+.bu-subject-row:last-child{border-bottom:0}
+.bu-subject-row.selected{background:var(--gold2);border-radius:8px;border-bottom-color:transparent}
+.bu-subject-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:var(--gold2);color:var(--g7)}
+.bu-subject-content{flex:1;min-width:0}
+.bu-subject-content b{font-size:14px;display:block;line-height:1.25}
+.bu-subject-content small{font-size:11px;color:var(--mut);display:block;margin-top:3px}
+.bu-subject-bar{display:block;height:5px;background:var(--line);border-radius:4px;overflow:hidden;position:relative;margin-top:6px}
+.bu-subject-bar i,.bu-subject-bar em{position:absolute;left:0;top:0;height:100%;background:var(--gold);border-radius:4px}
+.bu-subject-bar em{background:var(--okb)}
+.bu-subject-row>svg{width:16px;color:var(--mut)}
+.bu-cycle-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.bu-cycle-stats>div,.bu-cycle-stats>button{background:var(--bg);border:0;border-radius:8px;padding:9px;text-align:left;color:var(--ink)}
+.bu-cycle-stats b{display:block;font-size:clamp(18px,3vw,25px);line-height:1.2;font-weight:850}
+.bu-cycle-stats small{display:block;font-size:10px;color:var(--mut);line-height:1.3}
+#app .bu-study-home .bu-quick-home .at4{grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0}
+#app .bu-study-home .bu-quick-home .at4 button{min-height:60px;font-size:12px}
+#app .bu-study-home .bu-quick-home .chs{margin:0}
+.bu-other-resume>summary{cursor:pointer;font-size:14px}
+#app .bu-other-resume>.card{margin:10px 0 0;border:0;box-shadow:none;padding:0}
+@media(max-width:480px){.bu-study-now{padding:16px}.bu-cycle-stats{gap:5px}.bu-cycle-stats>div,.bu-cycle-stats>button{padding:7px}#app .bu-study-home .bu-quick-home .at4{grid-template-columns:repeat(2,minmax(0,1fr))}.bu-home-section-title .mut{white-space:normal;text-align:right}}
+
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3626,17 +3667,28 @@ function buTrilhaSet(r,incluirPendentes=false){
  }).map(q=>q.id);
  return {title:'Trilha DPE-AM · '+t,kind:'mat',dur:Math.max(600,qs.length*180),qs};
 }
+
+function buTrilhaStatus(b,state=LS.get(P+'trilha-dpe-v1',{})){
+ const v=state[b[0]]||{},r='trilha-q-'+b[0]+(v.round?'-r'+v.round:''),set=buTrilhaSet(r),sc=score(r,set);
+ return {v,r,set,sc,done:!!v.lido&&!!set.qs.length&&sc.done===sc.n&&sc.pct>=80};
+}
+function buTrilhaNext(g,state){
+ return g.blocos.find(b=>{const x=buTrilhaStatus(b,state);return !x.done&&(!x.v.lido||x.set.qs.length>0)})||g.blocos.find(b=>!buTrilhaStatus(b,state).done);
+}
+function buTrilhaLabel(b){const [, , ,lei,ini,fim]=b;return lei?(fim===ini?'Art. '+ini:fim?'Arts. '+ini+'–'+fim:'A partir do art. '+ini+' · por capítulos'):'Teoria dirigida';}
+
 function buTrilhaPage(){
- const id=location.hash.slice(1).split('/')[1]||'cf',g=BU_TRILHA.find(x=>x.id===id)||BU_TRILHA[0];
+ const parts=location.hash.slice(1).split('/'),id=parts[1]||LS.get(P+'trilha-materia-v1','cf'),g=BU_TRILHA.find(x=>x.id===id)||BU_TRILHA[0];
+ LS.set(P+'trilha-materia-v1',g.id);
  const state=LS.get(P+'trilha-dpe-v1',{});
- const get=(b)=>{const v=state[b[0]]||{},r='trilha-q-'+b[0]+(v.round?'-r'+v.round:''),set=buTrilhaSet(r),sc=score(r,set),done=!!v.lido&&!!set.qs.length&&sc.done===sc.n&&sc.pct>=80;return {v,r,set,sc,done}};
+ const get=b=>buTrilhaStatus(b,state);
  const total=g.blocos.filter(b=>get(b).done).length;
- const next=g.blocos.find(b=>!get(b).done);
+ const next=buTrilhaNext(g,state),opened=g.blocos.find(b=>b[0]===parts[2])||next;
  const cards=g.blocos.map((b,i)=>{
  const [key,t,prio,lei,ini,fim,nota,match]=b,{v,r,set,sc,done}=get(b),pend=buTrilhaSet(r,true).qs.length-set.qs.length;
  const label=lei?(fim===ini?'Art. '+ini:fim?'Arts. '+ini+'–'+fim:'A partir do art. '+ini+' · por capítulos'):'Teoria dirigida';
  const artLink=lei?'lei-seca/ler/'+lei+'/art-'+ini+'/prova/consulta':'';
- return '<details class="card bu-trilha-step" '+(next&&key===next[0]?'open':'')+'><summary><span class="bu-trilha-num">'+(done?'✓':i+1)+'</span><span class="bu-trilha-title"><b>'+esc(t)+'</b><small>'+esc(label)+' · '+esc(prio)+'</small></span><span class="mut">'+(done?'Concluído':v.lido?'Leitura feita':'Pendente')+'</span></summary><p>'+esc(nota)+'</p><div class="row">'+(artLink?'<button class="btn ghost" data-go="'+artLink+'">Ler lei seca</button>':'')+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Abrir aulas</button>':'')+'<button class="sm" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Leitura/teoria concluída (desmarcar)':'Marcar leitura/teoria concluída')+'</button></div><div class="bu-trilha-qs"><b>'+set.qs.length+' questões FCC liberadas'+(pend?' · '+pend+' pendentes de revisão':'')+'</b><span class="mut">'+(sc.done?sc.ok+'/'+sc.done+' acertos · '+sc.pct+'%':'Ainda não respondidas')+'</span></div>'+(set.qs.length?'<div class="row"><button class="btn" data-go="'+r+'">'+(sc.done?'Retomar questões':'Resolver questões do tópico')+'</button>'+(sc.done===sc.n&&sc.pct<80?'<button class="sm" data-act="trilha-rever" data-id="'+key+'">Refazer em nova rodada</button>':'')+'</div>':'<p class="mut">Sem questões liberadas para este tópico. Não será considerado dominado automaticamente; revisar gabaritos/legislação ou complementar o acervo.</p>')+(set.qs.length>0&&set.qs.length<5?'<p class="mut">Amostra pequena: reforce com mais questões antes de considerar domínio consolidado.</p>':'')+'</details>';
+ return '<details class="card bu-trilha-step" '+(opened&&key===opened[0]?'open':'')+'><summary><span class="bu-trilha-num">'+(done?'✓':i+1)+'</span><span class="bu-trilha-title"><b>'+esc(t)+'</b><small>'+esc(label)+' · '+esc(prio)+'</small></span><span class="mut">'+(done?'Concluído':v.lido?'Leitura feita':'Pendente')+'</span></summary><p>'+esc(nota)+'</p><div class="row">'+(artLink?'<button class="btn ghost" data-go="'+artLink+'">Ler lei seca</button>':'')+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Abrir aulas</button>':'')+'<button class="sm" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Leitura/teoria concluída (desmarcar)':'Marcar leitura/teoria concluída')+'</button></div><div class="bu-trilha-qs"><b>'+set.qs.length+' questões FCC liberadas'+(pend?' · '+pend+' pendentes de revisão':'')+'</b><span class="mut">'+(sc.done?sc.ok+'/'+sc.done+' acertos · '+sc.pct+'%':'Ainda não respondidas')+'</span></div>'+(set.qs.length?'<div class="row"><button class="btn" data-go="'+r+'">'+(sc.done?'Retomar questões':'Resolver questões do tópico')+'</button>'+(sc.done===sc.n&&sc.pct<80?'<button class="sm" data-act="trilha-rever" data-id="'+key+'">Refazer em nova rodada</button>':'')+'</div>':'<p class="mut">Sem questões liberadas para este tópico. Não será considerado dominado automaticamente; revisar gabaritos/legislação ou complementar o acervo.</p>')+(set.qs.length>0&&set.qs.length<5?'<p class="mut">Amostra pequena: reforce com mais questões antes de considerar domínio consolidado.</p>':'')+'</details>';
  }).join('');
  const selector='<div class="bu-trilha-mats">'+BU_TRILHA.map(x=>'<button class="sm '+(x.id===g.id?'bu-trilha-active':'')+'" data-go="trilha/'+x.id+'">'+esc(x.nome)+'</button>').join('')+'</div>';
  pageWrap('trilha','Minha trilha de estudos','<div class="card bu-trilha-hero"><b>DPE-AM · Assistente Técnico Administrativo</b><p>Um tópico por vez: leitura → questões FCC → correção → avanço. Prioridades são pedagógicas, não percentuais de cobrança.</p>'+selector+'<h3>'+esc(g.nome)+'</h3><p>'+total+'/'+g.blocos.length+' tópicos com leitura e aproveitamento mínimo de 80%</p><div class="bar"><i style="width:'+Math.round(total/g.blocos.length*100)+'%"></i></div>'+(next?'<p><b>Próximo passo:</b> '+esc(next[1])+'</p>':'<p>Primeira passagem concluída. Faça revisão e simulado da matéria.</p>')+'</div>'+cards+'<p class="mut">Roteiro baseado no Anexo II do Edital 01/2026. Questões selecionadas por fundamento legal principal ou classificação temática; não representam cobertura integral do edital. Leia somente o intervalo indicado e volte à trilha.</p>');
@@ -6136,38 +6188,39 @@ function missaoHoje(){const td=today(),itens=[];
   itens.push({ok:lid,t:'Lei seca do dia',go:'lei-seca'});
   const tdk=td.replace(/-/g,''),og=getSet('opgab-'+tdk);if(og&&og.qs.length){const sc=score('opgab-'+tdk,og);itens.push({ok:sc.done>=og.qs.length,t:`Operação Gabarito · ${sc.done}/${og.qs.length}`,go:'opgab-'+tdk})}
   return itens}
+
 function home(){
-  const st=stats(),last=LS.get(P+'last',''),ls=last&&getSet(last);
-  let cont='';
-  if(ls&&ls.qs.length){const s=Object.assign(blank(),estadoConjunto(last));cont=`<button class="cont" data-go="${last}">${ic('play')}<span>Continuar de onde parei<small>${esc(ls.title)} · questão ${Math.min(s.cur,ls.qs.length-1)+1} de ${ls.qs.length}</small></span>${arw}</button>`}
-  const alvo=provaAlvo(),dd=alvo?Math.round((new Date(alvo.data+'T12:00')-new Date(today()+'T12:00'))/864e5):null;
-  const ms=missaoHoje(),feitos=ms.filter(x=>x.ok).length,a7=acerto7(),pior=piorMateria(),resume=retomaHTML()||cont;
-  const prog=mats();
-  $('app').innerHTML=top('home')+`<main class="hm h2">
-  <section class="hi"><div><small class="bu-home-kicker">Seu espaço de estudos</small><b>Olá, ${esc(NOME())}!</b></div><button class="bu-home-prof" data-act="prof"><img src="mascote.webp" alt=""><span>Professora virtual</span>${ic('cr')}</button></section>
-  <details class="card bu-home-scope"><summary><b>Modo de estudo</b><span>${modoEstudo()==='dpe'?'Só DPE-AM':'Todos os concursos'} ▾</span></summary>${seletorEstudo()}</details><div class="trio">
-   <button class="tri" data-go="concursos"><b class="${dd!=null&&dd<=30?'urg':''}">${dd==null?'—':dd}</b><span>${dd==null?'defina a data da prova':dd===1?'dia para a prova':'dias para a prova'}</span></button>
-   <div class="tri"><b>${diasSeguidos()}</b><span>dias seguidos</span></div>
-   <div class="tri"><b>${st.tn}/${meta()}</b><span>meta de hoje</span><i class="bar"><i style="width:${Math.min(100,Math.round(st.tn*100/meta()))}%"></i></i></div>
-  </div>
-  ${resume?`<div class="bu-home-resume">${resume}</div>`:''}
-  <button class="bu-trilha-home" data-go="trilha">${ic('list')}<span><b>Minha trilha de estudos</b><small>Estude na ordem certa · lei seca e questões</small></span>${ic('cr')}</button>
-  <section class="card mis"><div class="mish"><b>Missão de hoje</b><span>${feitos}/${ms.length}</span></div>
-   ${ms.map(x=>`<button class="mi ${x.ok?'ok':''}" data-go="${esc(x.go)}"><span class="ck">${x.ok?ic('ck'):''}</span><span class="mt">${esc(x.t)}</span>${ic('cr')}</button>`).join('')}
-  </section>
-  <div class="at4">
-   <button data-go="questoes">${ic('qs')}<span>Questões</span></button>
-   <button data-go="simulados">${ic('sim')}<span>Simulado</span></button>
-   <button data-go="erros">${ic('cap')}<span>Erros</span></button>
-   <button data-go="lei-seca">${ic('book')}<span>Lei seca</span></button>
-  </div>
-  <div class="chs"><button data-go="aulas-basicas">${ic('book')}Aulas · Matérias básicas</button><button data-go="meu-cronograma">${ic('list')}Meu Cronograma</button><button data-go="dpe-am-gerais">${ic('book')}DPE-AM · Matérias comuns</button><button data-act="estudo-sabado">${ic('clock')}Simulado de sábado · DPE</button><button data-go="videos">${ic('yt')}Vídeos</button></div>
-  <div class="trio t3">
-   <button class="tri" data-go="desempenho"><b>${a7==null?'—':a7+'%'}</b><span>acerto em 7 dias</span></button>
-   <button class="tri" data-go="desempenho"><b class="${pior&&pior[1]<80?'bad':''}">${pior?esc(curtaMat(pior[0])):'—'}</b><span>${pior?'pior matéria · '+pior[1]+'%':'pior matéria'}</span></button>
-   <div class="tri"><b>${durTxt(st.tt)}</b><span>estudo hoje</span></div>
-  </div>
-  <details class="card pmh" style="margin-top:14px"><summary><b>Progresso por matéria</b><span class="mut">toque para abrir</span></summary><div class="mut">questões feitas / disponíveis · % de acerto</div>${progMat(prog)}</details></main>`}
+ const state=LS.get(P+'trilha-dpe-v1',{}),g=BU_TRILHA.find(x=>x.id===LS.get(P+'trilha-materia-v1','cf'))||BU_TRILHA[0],next=buTrilhaNext(g,state);
+ const all=buTrilhaBlocos(),counts={read:0,done:0,total:all.length};
+ all.forEach(b=>{const x=buTrilhaStatus(b,state);if(x.v.lido)counts.read++;if(x.done)counts.done++;});
+ const alvo=provaAlvo(),dd=alvo?Math.round((new Date(alvo.data+'T12:00')-new Date(today()+'T12:00'))/864e5):null;
+ const resume=retomaHTML(),pending=pendingErr().length,due=srsDue().length;
+ let active='';
+ if(next){
+  const x=buTrilhaStatus(next,state),pos=g.blocos.indexOf(next)+1,route='trilha/'+g.id+'/'+next[0],blocked=x.v.lido&&!x.set.qs.length;
+  const phase=!x.v.lido?'1 · Leitura / teoria':blocked?'Questões ainda não liberadas':x.sc.done===x.sc.n&&x.sc.pct<80?'3 · Reforçar o tópico':'2 · Questões do tópico';
+  const desc=buTrilhaLabel(next);
+  active='<section class="bu-study-now"><div class="bu-study-eyebrow">ESTUDO ATUAL · '+pos+'/'+g.blocos.length+'</div><div class="bu-study-sub">'+esc(g.nome)+'</div><h2>'+esc(next[1])+'</h2><p>'+esc(desc)+' · Prioridade '+esc(next[2].toLowerCase())+'</p><div class="bu-study-phase">'+esc(phase)+'</div><div class="bu-study-steps"><span class="'+(x.v.lido?'is-done':'is-current')+'">'+(x.v.lido?'✓ ':'1. ')+'Leitura</span><span class="'+(x.done?'is-done':x.v.lido&&!blocked?'is-current':'')+'">2. Questões</span><span>3. Consolidação</span></div><button class="bu-study-action" data-go="'+route+'">'+(blocked?'Ver pendências':'Continuar meu ciclo')+' '+ic('cr')+'</button></section>';
+ }else{
+  active='<section class="bu-study-now"><div class="bu-study-eyebrow">CICLO CONCLUÍDO</div><h2>'+esc(g.nome)+'</h2><p>Primeira passagem concluída. Revise e faça um simulado da matéria.</p><button class="bu-study-action" data-go="trilha/'+g.id+'">Ver minha trilha '+ic('cr')+'</button></section>';
+ }
+ const subjects=BU_TRILHA.map(m=>{
+  const st=m.blocos.map(b=>buTrilhaStatus(b,state)),n=st.length,l=st.filter(x=>x.v.lido).length,d=st.filter(x=>x.done).length;
+  return '<button class="bu-subject-row '+(m.id===g.id?'selected':'')+'" data-go="trilha/'+m.id+'"><span class="bu-subject-icon">'+ic(m.id==='port'?'book':m.id==='adm'||m.id==='cf'?'scale':'list')+'</span><span class="bu-subject-content"><b>'+esc(m.nome)+'</b><small>'+l+'/'+n+' lidos · '+d+'/'+n+' consolidados</small><span class="bu-subject-bar"><i style="width:'+Math.round(l/n*100)+'%"></i><em style="width:'+Math.round(d/n*100)+'%"></em></span></span>'+ic('cr')+'</button>';
+ }).join('');
+ $('app').innerHTML=top('home')+`<main class="hm h2 bu-study-home">
+ <section class="hi"><div><small class="bu-home-kicker">Preparação DPE-AM</small><b>Olá, ${esc(NOME())}!</b></div><button class="bu-home-prof" data-act="prof"><img src="mascote.webp" alt=""><span>Professora virtual</span>${ic('cr')}</button></section>
+ ${active}
+ <section class="card bu-subjects"><div class="bu-home-section-title"><h2>Minha trilha de estudos</h2><span class="mut">${counts.done}/${counts.total} consolidados</span></div><p class="mut bu-home-explain">Escolha uma matéria e siga a ordem dos tópicos. Sem meta diária de questões.</p>${subjects}</section>
+ <section class="card bu-cycle-progress"><div class="bu-home-section-title"><h2>Progresso do ciclo</h2><button class="sm" data-go="desempenho">Detalhes</button></div><div class="bu-cycle-stats"><div><b>${counts.read}/${counts.total}</b><small>Etapas lidas</small></div><div><b>${counts.done}/${counts.total}</b><small>Etapas consolidadas</small></div><button data-go="concursos"><b>${dd==null?'—':dd}</b><small>Dias para a prova cadastrada</small></button></div></section>
+ <section class="card bu-quick-home"><h2>Acesso rápido</h2><div class="at4">
+ <button data-go="lei-seca">${ic('book')}<span>Lei seca</span></button><button data-go="questoes">${ic('qs')}<span>Questões</span></button><button data-go="simulados">${ic('sim')}<span>Simulados</span></button><button data-go="erros">${ic('cap')}<span>Caderno de erros</span></button>
+ </div><div class="chs"><button data-go="aulas-basicas">${ic('book')}Aulas</button><button data-go="meu-cronograma">${ic('list')}Cronograma</button><button data-go="revisoes">${ic('rev')}Revisões${pending+due?' · '+(pending+due):''}</button><button data-go="dpe-am-gerais">${ic('book')}Matérias comuns</button><button data-act="estudo-sabado">${ic('clock')}Simulado de sábado</button><button data-go="videos">${ic('yt')}Vídeos</button></div></section>
+ ${resume?`<details class="card bu-other-resume"><summary><b>Outras atividades em andamento</b></summary>${resume}</details>`:''}
+ <details class="card bu-home-scope"><summary><b>Modo de estudo do banco</b><span>${modoEstudo()==='dpe'?'Só DPE-AM':'Todos os concursos'} ▾</span></summary>${seletorEstudo()}</details>
+ </main>`;
+}
+
 function progMat(list){const lg=logEscopo();return list.map(m=>{const tot=pool().filter(q=>q.m===m).length,feitas=new Set(lg.filter(x=>x.m===m&&x.q).map(x=>x.q)).size,a=lg.filter(x=>x.m===m),ok=a.filter(x=>x.ok).length,pct=a.length?Math.round(ok*100/a.length):null;
   return`<div class="mb"><span>${esc(m)}</span><span class="bar"><i style="width:${tot?Math.round(feitas*100/tot):0}%"></i></span><span class="n">${feitas}/${tot} · ${pct==null?'—':pct+'%'}</span></div>`}).join('')}
 function evoData(n){const lg=logEscopo(),out=[];for(let i=n-1;i>=0;i--){const d=addDays(today(),-i),a=lg.filter(x=>x.d===d),ok=a.filter(x=>x.ok).length;out.push({d,n:a.length,p:a.length?Math.round(ok*100/a.length):null})}return out}
