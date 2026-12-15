@@ -636,6 +636,12 @@ details.lei-menu>summary svg{color:var(--g7)}.lei-mlist{display:flex;flex-wrap:w
 .lei-lembrar b{color:transparent!important;background:var(--gold2);border-radius:4px;border-bottom:2px solid var(--gold);cursor:pointer;user-select:none}.lei-lembrar b.rev{color:inherit!important;background:#e3f4dc;border-color:var(--ok)}
 .lei-bot{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1.5px solid var(--line);box-shadow:0 -4px 12px rgba(0,0,0,.08)}
 .lei-bot button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-weight:800;font-size:15px;color:inherit}.lei-bot button:disabled{opacity:.35}
+.lei-bot .lei-chat{flex:1.1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;font-size:13px;line-height:1.15;padding:4px;min-width:0}
+.lei-bot .lei-chat small{font-size:10px;font-weight:600}
+#app .lei-bot .lei-chat[data-active="true"]{background:var(--bu-accent,#2c5880);border-color:var(--bu-accent,#2c5880);color:var(--bu-on-accent,#fff)}
+.lei-bot .lei-chat-pause{flex:.65;font-size:11px;padding:3px;min-width:0}
+.lei-bot .lei-chat-pause[hidden]{display:none!important}
+@media(max-width:480px){.lei-bot{gap:4px}.lei-bot button{font-size:12px}.lei-bot .lei-chat{font-size:11px}.lei-bot .lei-chat small{font-size:9px}.lei-bot .lei-chat-pause{font-size:10px}}
 .lei-bot .lei-ok{flex:1.3;background:var(--gold);border-color:var(--gold);color:#fff}.lei-bot .lei-ok:disabled{opacity:.6}
 .lei-bot .lei-lb{flex:.8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:12px}.lei-bot .lei-lb svg{width:20px;height:20px}.lei-bot .lei-lb.on{background:var(--gold2);border-color:var(--gold);color:var(--g9)}
 .lei-leitor{padding-bottom:80px}body.lei-full .lei-bot{display:flex!important;background:#fff;border-color:#e5e5e5}body.lei-full .lei-escuro .lei-bot{background:#2b2b2b;border-color:#444}
@@ -1214,7 +1220,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=116"></script>
+<script src="professor-lei.js?v=117"></script>
 <script src="sync-privado.js?v=merge6"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -6912,7 +6918,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
         <details class="${modo==='destaques'?'':'lei-aux'}" ${modo==='destaques'?'open':''}><summary>Marcações e anotação pessoal</summary><p class="mut">Selecione um trecho do texto e escolha uma cor. A marca fica na versão deste artigo.</p><div class="row">${Object.entries(LEI_CORES).map(([cor,t])=>`<button class="sm lei-pinta-${cor}" data-act="lei-cor" data-id="${cor}" aria-pressed="${marca.cor===cor}">${t}</button>`).join('')}<button class="sm" data-act="lei-sem-cor">Limpar cores do artigo</button></div>
          ${marca.trecho?`<p class="mut">Trecho salvo: ${esc(marca.trecho)}</p>`:''}<label>Anotação <textarea id="lei-nota" class="inp" maxlength="2000">${esc(marca.nota||'')}</textarea></label><div class="row"><button class="sm" data-act="lei-nota">Salvar anotação</button><button class="sm lei-pinta-roxo" data-act="lei-erro">${e.erros[ch]?.v?'Remover erro pessoal':'Marcar erro pessoal'}</button></div></details>
         <button class="lei-side l" data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'hidden'} aria-label="Artigo anterior">‹</button><button class="lei-side r" ${nextAttrs} ${i<artigos.length-1?'':'hidden'} aria-label="${esc(nextLabel)}">›</button>
-        <div class="lei-bot"><button data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'} aria-label="Artigo anterior">‹ Anterior</button><button class="lei-lb ${leiPref(e,'lembrar',false)?'on':''}" data-act="lei-lembrar" aria-pressed="${leiPref(e,'lembrar',false)}" title="Esconder e lembrar">${ic('eye')}<small>Lembrar</small></button>${podeMarcar?`<button class="lei-ok" data-act="lei-lido" ${lido?'disabled':''}>${lido?'✓ Lido':'✓ Lido'}</button>`:''}<button ${nextAttrs} ${guided?'class="lei-ok"':''} aria-label="${esc(nextLabel)}">${esc(nextLabel)}</button></div>
+        <div class="lei-bot"><button data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'} aria-label="Artigo anterior">‹ Anterior</button><button class="lei-lb ${leiPref(e,'lembrar',false)?'on':''}" data-act="lei-lembrar" aria-pressed="${leiPref(e,'lembrar',false)}" title="Esconder e lembrar">${ic('eye')}<small>Lembrar</small></button><button type="button" class="lei-chat" id="lei-chat" data-key="${esc('lawchat:lei:'+n.id+'/'+a.id+'/'+v)}" data-active="false" aria-pressed="false" title="Conversar ao vivo sobre este artigo"><span>🎙 Bate-papo</span><small aria-live="polite" hidden></small></button><button type="button" class="lei-chat-pause" id="lei-chat-pause" hidden aria-pressed="false">Pausar microfone</button>${podeMarcar?`<button class="lei-ok" data-act="lei-lido" ${lido?'disabled':''}>${lido?'✓ Lido':'✓ Lido'}</button>`:''}<button ${nextAttrs} ${guided?'class="lei-ok"':''} aria-label="${esc(nextLabel)}">${esc(nextLabel)}</button></div>
         <div class="row lei-x"><button class="sm" data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'}>Anterior</button><button class="sm" ${nextAttrs}>${esc(nextLabel)}</button>
           ${podeMarcar?`<button class="btn gold" data-act="lei-lido" ${lido?'disabled':''}>${lido?'Lido neste ciclo':'Marcar como lido'}</button>`:''}
           ${ativa&&v==='prova'&&ultLeitura?'<button class="sm" data-act="lei-desfazer">Desfazer última leitura desta lei</button>':''}</div>`
@@ -6924,6 +6930,18 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   leiFullTexto();
   leiAnotSetup();
   window.BUProfessor?.attach(leiLeitor);
+  const lawChatButton=$('lei-chat'),lawChatPause=$('lei-chat-pause');
+  if(lawChatButton)lawChatButton.onclick=()=>{
+    if(lawChatButton.dataset.active==='true'){window.BUProfessor?.stopLawChat?.();leiChatState(lawChatButton,'ended');return;}
+    if(!window.BUProfessor?.lawChat?.())return toast('Não foi possível abrir o bate-papo. Confira a professora ao vivo.');
+    leiChatState(lawChatButton,'connecting');
+  };
+  if(lawChatPause)lawChatPause.onclick=()=>{
+    const pause=lawChatPause.getAttribute('aria-pressed')!=='true';
+    if(!window.BUProfessor?.pauseLawChat?.(pause))return toast('Aguarde a conexão da professora.');
+    lawChatPause.setAttribute('aria-pressed',String(pause));lawChatPause.textContent=pause?'Reativar microfone':'Pausar microfone';
+    const note=lawChatButton?.querySelector('small');if(note&&pause)note.textContent='Microfone pausado';
+  };
   document.querySelectorAll('.lei-leitor .lei-fone-icone').forEach(b=>b.onclick=()=>toast(window.BUProfessor?.lawHeadphones?.()||'Professora indisponível. Atualize a página.'));
   const diagramButton=$('lei-diagrama');if(diagramButton)diagramButton.onclick=()=>window.BUProfessor?.diagramFor(n,a,v,false);
   const lb=$('lei-brilho');if(lb){lb.addEventListener('input',()=>{const v=+lb.value;document.querySelector('.lei-leitor')?.style.setProperty('--lei-brilho',v/100);$('lei-luzv').textContent=v+'%'});lb.addEventListener('change',()=>{const e2=leiEstado();e2.preferencias.brilho={v:+lb.value,t:Date.now()};leiGravar(e2)})}
@@ -6975,6 +6993,18 @@ function leiEsquema(a,marca,novos=[],temas=[]){
   if(Array.isArray(a.pegadinhas)&&a.pegadinhas.length)out.push(`<div class="lei-peg"><b>📌 Pegadinhas FCC</b><ul>${a.pegadinhas.map(p=>`<li>${leiNegrito(p)}</li>`).join('')}</ul></div>`);
   return out.join('')}
 
+function leiChatState(button,state,message=''){
+  if(!button?.isConnected)return;
+  const pause=$('lei-chat-pause'),label=button.querySelector('span'),note=button.querySelector('small');
+  const active=!['idle','ended','error'].includes(state);
+  button.dataset.active=String(active);button.setAttribute('aria-pressed',String(active));
+  label.textContent=active?'Encerrar bate-papo':'🎙 Bate-papo';
+  note.hidden=!active;note.textContent=state==='listening'?'Ouvindo…':state==='speaking'?'Professora falando…':state==='connecting'?'Conectando…':pause?.getAttribute('aria-pressed')==='true'?'Microfone pausado':'Aguardando…';
+  button.title=message|| (active?'Encerrar a conversa':'Conversar ao vivo sobre este artigo');
+  if(pause){pause.hidden=!active;pause.disabled=state==='connecting';if(!active){pause.setAttribute('aria-pressed','false');pause.textContent='Pausar microfone';}}
+  if(state==='error'&&message)toast(message);
+}
+document.addEventListener('bu-law-chat-state',e=>{const b=$('lei-chat'),d=e.detail;if(b&&d?.key===b.dataset.key)leiChatState(b,d.state,d.message);});
 function leiFullTexto(){/* Tela cheia conserva o modo e o texto escolhido pelo leitor. */}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('lei-full'))document.body.classList.remove('lei-full');requestAnimationFrame(()=>leiAnot?.refresh())});
 window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#lei-seca/ler/')&&document.body.classList.contains('lei-full')){document.body.classList.remove('lei-full');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}});
