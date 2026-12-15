@@ -1119,6 +1119,29 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .bu-cycle-link{width:100%;margin-top:7px}.bu-cycle-foot{font-size:11px;margin:8px 0 0}
 @media(min-width:800px){.bu-cycle-phase small:last-child{display:block}.bu-cycle-focus{grid-template-columns:minmax(0,1fr) auto;align-items:center}.bu-cycle-focus small,.bu-cycle-focus b,.bu-cycle-focus span{grid-column:1}.bu-cycle-focus .btn{grid-column:2;grid-row:1/4;margin:0}}
 @media(max-width:520px){.bu-cycle-phasegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bu-cycle-counts>div{padding:7px}.bu-cycle-row-state{max-width:80px}.bu-cycle-header h2{font-size:18px}}
+
+#app .bu-stair{margin:16px 0 8px;border-top:1px solid var(--line);padding-top:15px;min-width:0}
+.bu-stair-selector{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.bu-stair-selector .sm{font-size:11px;white-space:normal}
+.bu-stair-selector .on{background:var(--bu-accent);color:var(--bu-on-accent);border-color:var(--bu-accent)}
+.bu-stair-summary{display:grid;gap:4px;padding:10px 0;font-size:12px;color:var(--mut)}.bu-stair-summary b{color:var(--ink);font-size:14px}
+.bu-stair-goal,.bu-stair-base{font-size:11px;color:var(--g7);font-weight:750;padding:8px 4px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.bu-stair-goal small{font-weight:400;color:var(--mut)}
+.bu-stair-steps{display:grid;gap:5px}
+.bu-stair-step{margin-left:calc(var(--indent)*clamp(3px,1.1vw,12px));border:1px solid var(--line);background:var(--card);border-radius:9px;min-width:0;overflow:hidden}
+.bu-stair-step.current{border-color:var(--gold);background:var(--gold2)}
+.bu-stair-step.ready{border-left:4px solid var(--okb)}
+.bu-stair-step summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px;cursor:pointer;min-width:0}
+.bu-stair-step summary::-webkit-details-marker{display:none}
+.bu-stair-number{display:grid;place-items:center;width:26px;height:26px;background:var(--g1);color:var(--g7);border-radius:6px;flex:none;font-weight:750;font-size:12px}
+.bu-stair-name{flex:1;min-width:0}.bu-stair-name b{font-size:13px;display:block;line-height:1.35}.bu-stair-name small{display:block;font-size:10px;color:var(--mut);line-height:1.35;margin-top:3px}
+.bu-stair-share{font-size:13px;font-weight:750;color:var(--g7);text-align:right;white-space:nowrap}.bu-stair-share small{display:block;font-size:9px;font-weight:400;color:var(--mut)}
+.bu-stair-content{padding:0 10px 10px;font-size:13px}.bu-stair-content p{margin:7px 0}
+.bu-stair-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.bu-stair-meta>div{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px}
+.bu-stair-meta small{display:block;color:var(--mut);font-size:10px;line-height:1.3}.bu-stair-meta b{display:block;color:var(--g7);font-size:19px;line-height:1.4}
+.bu-stair-progress{font-size:12px}.bu-stair-note{font-size:11px;line-height:1.5}
+@media(max-width:520px){.bu-stair-step{margin-left:calc(var(--indent)*3px)}.bu-stair-step summary{padding:7px;gap:6px}.bu-stair-name b{font-size:12px}.bu-stair-share{font-size:11px}.bu-stair-meta>div{padding:6px}}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3875,9 +3898,71 @@ function buTrilhaSet(r,incluirPendentes=false){
  return {title:'Trilha DPE-AM · '+t,kind:'mat',dur:Math.max(600,qs.length*180),qs};
 }
 
+
+/* Escada: cotas de planejamento, não previsão de questões individuais. */
+const BU_ESCADA_COTAS={
+ cf1:1,cf5:4,cf6:1,cf12:1,cf14:1,cf37:1,cf18:2,cf34:1,cf44:.5,cf59:.5,cf70:.25,cf76:.5,cf92:.25,cf145:.75,cf163:.75,cf170:.5,
+ adorg:3,adatos:2,adserv:1.5,adppp:.5,adlic1:1.25,adlic2:1.25,adlic3:.5,adlic4:.75,adlic5:.25,adctrl:2,
+ ptint:4,ptsint:2,ptver:2,ptpont:1,ptcoes:3,
+ gpodc:2,gmod:2,gpess:2,gqual:1,gproc:1,gorc:2,gmat:1,
+ instcf:.5,instlc80a:.5,instlc80b:.75,instlc01:.75,instce:.25,instec45:.125,instec80:.125,inst4077:.5,inst1762:.5,
+ jfund:1.5,jigual:1.5,jinc:1
+};
+const buEscadaNum=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});
+function buEscadaMeta(id){
+ const cota=BU_ESCADA_COTAS[id]??0;
+ const n=Math.ceil(8+5*cota);
+ return {cota,n,min:Math.ceil(.9*n)};
+}
+function buEscadaMedir(ids,log,meta){
+ const allowed=new Set(ids),first=new Map(),last=new Map();
+ for(const a of log)if(allowed.has(a.q)){
+  if(!first.has(a.q))first.set(a.q,a);
+  last.set(a.q,a);
+ }
+ const n=last.size,ok=[...last.values()].filter(a=>a.ok&&!['duvida','chute'].includes(a.conf)).length;
+ const firstOk=[...first.values()].filter(a=>a.ok&&!['duvida','chute'].includes(a.conf)).length;
+ const insecure=[...last.values()].filter(a=>a.ok&&['duvida','chute'].includes(a.conf)).length;
+ const noConf=[...last.values()].filter(a=>a.ok&&!a.conf).length;
+ const pct=n?Math.floor(ok*100/n):null;
+ return {n,ok,firstOk,insecure,noConf,pct,available:allowed.size,missing:Math.max(0,meta.n-n),lack:Math.max(0,meta.n-allowed.size),
+  ready:n>=meta.n&&ok>=meta.min&&pct>=90};
+}
+function buEscadaInfo(b,set,log){
+ const meta=buEscadaMeta(b[0]);return {...meta,...buEscadaMedir(set.qs.filter(id=>QB[id]&&simOk(QB[id])&&canCorrect(QB[id])&&!QB[id].anulada),log,meta)};
+}
+function buEscadaStatus(x){
+ const t=x.treino;
+ if(!x.v.lido)return 'Estudar teoria';
+ if(t.ready)return 'Meta de treino atingida';
+ if(t.lack)return 'Acervo insuficiente · faltam '+t.lack+' questões diferentes';
+ if(t.missing)return 'Faltam '+t.missing+' questões diferentes';
+ return 'Reforçar · mínimo de 90%';
+}
+function buEscadaDetalhe(t){
+ return '<div class="bu-stair-meta"><div><small>Cota estimada na prova</small><b>'+buEscadaNum(t.cota)+'</b></div><div><small>Treino mínimo</small><b>'+t.nMeta+'</b></div><div><small>Meta de acertos</small><b>'+t.min+'/'+t.nMeta+'</b></div></div>'+
+ '<p class="bu-stair-progress">Treino realizado: <b>'+t.n+' questões diferentes</b> · '+t.ok+' acertos sem dúvida/chute marcado · '+(t.pct==null?'sem respostas':t.pct+'%')+'</p>'+
+ '<p class="mut bu-stair-note">Disponíveis: '+t.available+' · '+(t.lack?'faltam '+t.lack+' no acervo para a meta':'acervo suficiente para a meta numérica')+' · '+(t.missing?'faltam '+t.missing+' respostas distintas':'amostra mínima alcançada')+'.'+(t.insecure?' '+t.insecure+' acerto(s) inseguro(s).':'')+(t.noConf?' '+t.noConf+' acerto(s) sem confiança informada.':'')+'</p>';
+}
+function buEscadaHTML(rows,subjectId){
+ const g=BU_TRILHA.find(x=>x.id===subjectId)||buTrilhaOrdenada()[0],list=rows.filter(o=>o.g.id===g.id);
+ const expected=BU_PRIORIDADE_DPE[g.id].atual??BU_PRIORIDADE_DPE[g.id].estimativa;
+ const totals=list.reduce((a,o)=>({n:a.n+o.x.treino.nMeta,min:a.min+o.x.treino.min,done:a.done+Number(o.x.v.lido&&o.x.treino.ready),blocked:a.blocked+Number(o.x.treino.lack>0)}),{n:0,min:0,done:0,blocked:0});
+ const selector='<div class="bu-stair-selector">'+buTrilhaOrdenada().map(m=>'<button class="sm '+(m.id===g.id?'on':'')+'" data-act="escada-materia" data-id="'+m.id+'">'+esc(m.nome)+' · '+(BU_PRIORIDADE_DPE[m.id].atual??BU_PRIORIDADE_DPE[m.id].estimativa)+'</button>').join('')+'</div>';
+ let cum=0;
+ const steps=list.map((o,i)=>{const t=o.x.treino;cum+=t.cota;return {o,t,i,cum};}).reverse();
+ const first=list.find(o=>!o.x.v.lido||!o.x.treino.ready);
+ return '<div class="bu-stair" id="bu-stair"><div class="bu-cycle-header"><div><small class="bu-home-kicker">ESCADA DE APRENDIZAGEM · BASE → TOPO</small><h2>'+esc(g.nome)+'</h2></div><span class="bu-cycle-date">'+expected+' questões '+(BU_PRIORIDADE_DPE[g.id].atual==null?'previstas':'do edital')+'</span></div>'+selector+
+ '<div class="bu-stair-summary"><b>'+totals.done+'/'+list.length+' degraus com meta atingida</b><span>Planejamento: '+totals.n+' questões distintas por tópico (somatório) · '+totals.min+' acertos mínimos somados</span>'+(totals.blocked?'<span>'+totals.blocked+' degrau(s) com acervo insuficiente.</span>':'')+'</div>'+
+ '<div class="bu-stair-goal"><span>TOPO · '+expected+' questões da matéria</span><small>Objetivo: dominar todos os degraus</small></div>'+
+ '<div class="bu-stair-steps">'+steps.map(({o,t,i,cum})=>'<details class="bu-stair-step '+(o.x.v.lido&&t.ready?'ready':o===first?'current':'')+'" style="--indent:'+Math.min(i,8)+'" '+(o===first?'open':'')+'><summary><span class="bu-stair-number">'+(o.x.v.lido&&t.ready?'✓':i+1)+'</span><span class="bu-stair-name"><b>'+esc(o.b[1])+'</b><small>'+esc(buTrilhaLabel(o.b))+' · '+esc(buEscadaStatus(o.x))+'</small></span><span class="bu-stair-share">'+buEscadaNum(cum)+' / '+expected+'<small>cota acumulada</small></span></summary><div class="bu-stair-content"><p>'+esc(o.b[6])+'</p>'+buEscadaDetalhe(t)+'<button class="btn ghost" data-go="trilha/'+o.g.id+'/'+o.b[0]+'">Abrir degrau '+ic('cr')+'</button></div></details>').join('')+'</div>'+
+ '<div class="bu-stair-base">BASE · Comece de baixo e avance para cima</div><p class="mut bu-stair-note">Cotas fracionárias distribuem a estimativa total entre temas, não são quantidade literal nem probabilidade de uma questão. Meta pedagógica por degrau: arredondar para cima 8 + 5 × cota; mínimo de 90% de acertos. A mesma questão não aumenta a amostra. Acertos sem confiança informada contam provisoriamente; repetição não comprova generalização. Nenhuma amostra garante a prova.</p></div>';
+}
+
 function buTrilhaStatus(b,state=LS.get(P+'trilha-dpe-v1',{})){
  const v=state[b[0]]||{},r='trilha-q-'+b[0]+(v.round?'-r'+v.round:''),set=buTrilhaSet(r),sc=score(r,set);
- return {v,r,set,sc,done:!!v.lido&&!!set.qs.length&&sc.done===sc.n&&sc.pct>=80};
+ const treino=buEscadaInfo(b,set,logEscopo());treino.nMeta=buEscadaMeta(b[0]).n;
+ return {v,r,set,sc,treino,done:!!v.lido&&!!set.qs.length&&sc.done===sc.n&&sc.pct>=80};
 }
 function buTrilhaNext(g,state){
  return g.blocos.find(b=>{const x=buTrilhaStatus(b,state);return !x.done&&(!x.v.lido||x.set.qs.length>0)})||g.blocos.find(b=>!buTrilhaStatus(b,state).done);
@@ -3920,11 +4005,13 @@ function buGuideMarkRead(id){
 }
 function buGuideStep(g,b,state){
  const x=buTrilhaStatus(b,state),base='trilha/'+g.id+'/'+b[0];
- if(x.done||x.v.lido&&!x.set.qs.length)return null;
+ if(x.v.lido&&x.treino.ready||x.v.lido&&!x.set.qs.length)return null;
+ // A limited bank cannot hold the entire first passage hostage; keep its mastery gap visible.
+ if(x.done&&x.treino.lack)return null;
  const titulo=g.nome+' · '+b[1];
  if(!x.v.lido)return {r:b[3]?'lei-seca/ler/'+b[3]+'/art-'+b[4]+'/prova/consulta':base,block:b[0],titulo,sub:'Leitura / teoria'};
- if(x.sc.done===x.sc.n&&x.sc.pct<80)return {r:base,block:b[0],titulo,sub:'Reforçar e abrir nova rodada'};
- return {r:x.r,block:b[0],titulo,sub:'Questões do tópico'};
+ if(x.sc.done===x.sc.n)return {r:base,block:b[0],titulo,sub:'Reforçar e abrir nova rodada · meta '+x.treino.min+'/'+x.treino.nMeta+' e 90%'};
+ return {r:x.r,block:b[0],titulo,sub:'Questões do tópico · meta '+x.treino.min+'/'+x.treino.nMeta+' e 90%'};
 }
 
 /* Cronograma estratégico DPE-AM: sete semanas de primeira passagem, sem apagar progresso. */
@@ -3948,7 +4035,7 @@ function buCicloFila(state=LS.get(P+'trilha-dpe-v1',{})){
   const f=buGuideFind(id);if(!f)return [];
   const x=buTrilhaStatus(f.b,state);
   const step=buGuideStep(f.g,f.b,state);
-  const label=x.done?'Consolidado':!x.v.lido?'Teoria pendente':!x.set.qs.length?'Aguardando questões validadas':x.sc.done===x.sc.n&&x.sc.pct<80?'Reforço necessário':'Questões · '+x.sc.done+'/'+x.sc.n;
+  const label=buEscadaStatus(x);
   return [{...f,x,step,week:i,label}];
  }));
 }
@@ -3965,8 +4052,8 @@ function buCicloNext(state=LS.get(P+'trilha-dpe-v1',{}),review=true){
  if(review&&srsDue().length)return {r:'rev-esp',titulo:'Revisão espaçada',sub:srsDue().length+' questões vencidas'};
  const fila=buCicloFila(state),next=fila.find(o=>o.step);
  if(next)return next.step;
- const sum=buCicloResumo(fila),phase=buCicloPhase();
- if(sum.blocked)return {r:'ciclo-estudos',titulo:'Lacunas do primeiro ciclo',sub:sum.blocked+' tópicos lidos sem questões validadas'};
+ const sum=buCicloResumo(fila),phase=buCicloPhase(),gaps=fila.filter(o=>!o.x.treino.ready);
+ if(gaps.length)return {r:'ciclo-estudos',titulo:'Lacunas do primeiro ciclo',sub:gaps.length+' tópicos ainda sem atingir a meta de treino'};
  if(phase>=2&&phase<3)return {r:'simulados',titulo:'Simulados completos',sub:'Treino de 60 questões e correção'};
  if(phase===3)return {r:'revisoes',titulo:'Revisão final',sub:'Erros, retenção e pontos prioritários'};
  return {r:'radar',titulo:'Consolidar e revisar',sub:'Baterias direcionadas aos pontos fracos'};
@@ -3976,7 +4063,7 @@ function buCicloRows(rows){
 }
 function buCicloPanel(full=false){
  const rows=buCicloFila(),sum=buCicloResumo(rows),next=rows.find(o=>o.step),after=next?rows.slice(rows.indexOf(next)+1).find(o=>o.step):null;
- const now=today(),phase=buCicloPhase(now),week=next?.week??Math.max(0,BU_CICLO_SEMANAS.findIndex(w=>now<=w.fim)),w=BU_CICLO_SEMANAS[week],wr=rows.filter(o=>o.week===week),ws=buCicloResumo(wr);
+ const now=today(),phase=buCicloPhase(now),week=next?.week??(now>BU_CICLO_SEMANAS.at(-1).fim?BU_CICLO_SEMANAS.length-1:Math.max(0,BU_CICLO_SEMANAS.findIndex(w=>now<=w.fim))),w=BU_CICLO_SEMANAS[week],wr=rows.filter(o=>o.week===week),ws=buCicloResumo(wr);
  const action=buCicloNext(),due=srsDue().length,p=buGuideState().pending;
  const pendingNote=p?'<div class="bu-cycle-pending"><b>Atividade anterior</b><span>'+esc(p.titulo)+'</span><button type="button" class="sm" data-act="guia-abrir">Retomar / confirmar</button></div>':'';
  const pct=sum.total?Math.round(sum.done*100/sum.total):0,readPct=sum.total?Math.round(sum.read*100/sum.total):0;
@@ -3990,7 +4077,7 @@ function buCicloPanel(full=false){
  '<div class="bu-cycle-focus"><small>'+ (due?'PRIORIDADE · REVISÃO VENCIDA':'PRÓXIMO PASSO DO ORIENTADOR')+'</small><b>'+esc(action.titulo)+'</b><span>'+esc(action.sub||'')+'</span><button class="btn" data-act="ciclo-continuar">Continuar agora '+ic('cr')+'</button></div>'+
  (next?'<div class="bu-cycle-follow"><small>'+ (due?'APÓS A REVISÃO':'DEPOIS DE CONCLUIR O TÓPICO ATUAL')+'</small><b>'+esc((due?next:after)?.g.nome||'Revisar pendências')+' · '+esc((due?next:after)?.b[1]||'Finalizar a primeira passagem')+'</b></div>':'')+
  '<details class="bu-cycle-detail" '+(full?'open':'')+'><summary><b>Semana '+(week+1)+' · '+buCicloDate(w.inicio)+' a '+buCicloDate(w.fim)+'</b><span>'+ws.done+'/'+ws.total+' consolidados'+(now>w.fim&&ws.done<ws.total?' · pendências':'')+'</span></summary>'+buCicloRows(wr)+'</details>';
- return '<section class="card bu-cycle-top">'+summary+(full?BU_CICLO_SEMANAS.map((wk,i)=>i===week?'':'<details class="bu-cycle-detail"><summary><b>Semana '+(i+1)+' · '+buCicloDate(wk.inicio)+' a '+buCicloDate(wk.fim)+'</b><span>'+rows.filter(o=>o.week===i&&o.x.done).length+'/'+wk.ids.length+'</span></summary>'+buCicloRows(rows.filter(o=>o.week===i))+'</details>').join(''):'<button class="sm bu-cycle-link" data-go="ciclo-estudos">Ver cronograma completo e próximas etapas '+ic('cr')+'</button>')+
+ return '<section class="card bu-cycle-top">'+summary+buEscadaHTML(rows,LS.get(P+'escada-materia-v1',next?.g.id||'cf'))+(full?BU_CICLO_SEMANAS.map((wk,i)=>i===week?'':'<details class="bu-cycle-detail"><summary><b>Semana '+(i+1)+' · '+buCicloDate(wk.inicio)+' a '+buCicloDate(wk.fim)+'</b><span>'+rows.filter(o=>o.week===i&&o.x.done).length+'/'+wk.ids.length+'</span></summary>'+buCicloRows(rows.filter(o=>o.week===i))+'</details>').join(''):'<button class="sm bu-cycle-link" data-go="ciclo-estudos">Ver cronograma completo e próximas etapas '+ic('cr')+'</button>')+
  '<p class="mut bu-cycle-foot">Revisões desde o início. Tópicos sem questões validadas permanecem pendentes, sem impedir o avanço da teoria. Os prazos são metas, não bloqueios.</p></section>';
 }
 function buCicloPage(){pageWrap('','Cronograma de estudo',buCicloPanel(true)+'<button class="btn ghost" data-go="meu-cronograma">Abrir aulas e cronograma detalhado anterior</button>')}
@@ -4101,13 +4188,13 @@ function buTrilhaPage(){
  const next=buTrilhaNext(g,state),opened=g.blocos.find(b=>b[0]===parts[2])||next;
  if(parts[2]&&opened?.[0]===parts[2]){LS.set(BU_GUIDE_BLOCK,opened[0]);buGuideRemember('trilha','trilha/'+g.id+'/'+opened[0],g.nome+' · '+opened[1]);}
  const cards=g.blocos.map((b,i)=>{
- const [key,t,prio,lei,ini,fim,nota,match]=b,{v,r,set,sc,done}=get(b),pend=buTrilhaSet(r,true).qs.length-set.qs.length;
+ const [key,t,prio,lei,ini,fim,nota,match]=b,{v,r,set,sc,done,treino}=get(b),pend=buTrilhaSet(r,true).qs.length-set.qs.length;
  const label=lei?(fim===ini?'Art. '+ini:fim?'Arts. '+ini+'–'+fim:'A partir do art. '+ini+' · por capítulos'):'Teoria dirigida';
  const artLink=lei?'lei-seca/ler/'+lei+'/art-'+ini+'/prova/consulta':'';
- return '<details class="card bu-trilha-step" '+(opened&&key===opened[0]?'open':'')+'><summary><span class="bu-trilha-num">'+(done?'✓':i+1)+'</span><span class="bu-trilha-title"><b>'+esc(t)+'</b><small>'+esc(label)+' · '+esc(prio)+'</small></span><span class="mut">'+(done?'Concluído':v.lido?'Leitura feita':'Pendente')+'</span></summary><p>'+esc(nota)+'</p><div class="row">'+(artLink?'<button class="btn ghost" data-guide-block="'+key+'" data-go="'+artLink+'">Ler lei seca</button>':'')+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Abrir aulas</button>':'')+'<button class="sm" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Leitura/teoria concluída (desmarcar)':'Marcar leitura/teoria concluída')+'</button></div><div class="bu-trilha-qs"><b>'+set.qs.length+' questões FCC liberadas'+(pend?' · '+pend+' pendentes de revisão':'')+'</b><span class="mut">'+(sc.done?sc.ok+'/'+sc.done+' acertos · '+sc.pct+'%':'Ainda não respondidas')+'</span></div>'+(set.qs.length?'<div class="row"><button class="btn" data-go="'+r+'">'+(sc.done?'Retomar questões':'Resolver questões do tópico')+'</button>'+(sc.done===sc.n&&sc.pct<80?'<button class="sm" data-act="trilha-rever" data-id="'+key+'">Refazer em nova rodada</button>':'')+'</div>':'<p class="mut">Sem questões liberadas para este tópico. Não será considerado dominado automaticamente; revisar gabaritos/legislação ou complementar o acervo.</p>')+(set.qs.length>0&&set.qs.length<5?'<p class="mut">Amostra pequena: reforce com mais questões antes de considerar domínio consolidado.</p>':'')+'</details>';
+ return '<details class="card bu-trilha-step" '+(opened&&key===opened[0]?'open':'')+'><summary><span class="bu-trilha-num">'+(done?'✓':i+1)+'</span><span class="bu-trilha-title"><b>'+esc(t)+'</b><small>'+esc(label)+' · '+esc(prio)+'</small></span><span class="mut">'+(done?'Concluído':v.lido?'Leitura feita':'Pendente')+'</span></summary><p>'+esc(nota)+'</p><div class="row">'+(artLink?'<button class="btn ghost" data-guide-block="'+key+'" data-go="'+artLink+'">Ler lei seca</button>':'')+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Abrir aulas</button>':'')+'<button class="sm" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Leitura/teoria concluída (desmarcar)':'Marcar leitura/teoria concluída')+'</button></div><div class="bu-trilha-qs"><b>'+set.qs.length+' questões FCC liberadas'+(pend?' · '+pend+' pendentes de revisão':'')+'</b><span class="mut">'+(sc.done?sc.ok+'/'+sc.done+' acertos · '+sc.pct+'%':'Ainda não respondidas')+'</span></div>'+buEscadaDetalhe(treino)+(set.qs.length?'<div class="row"><button class="btn" data-go="'+r+'">'+(sc.done?'Retomar questões':'Resolver questões do tópico')+'</button>'+(sc.done===sc.n&&!treino.ready?'<button class="sm" data-act="trilha-rever" data-id="'+key+'">Refazer em nova rodada</button>':'')+'</div>':'<p class="mut">Sem questões liberadas para este tópico. Não será considerado dominado automaticamente; revisar gabaritos/legislação ou complementar o acervo.</p>')+(set.qs.length>0&&set.qs.length<5?'<p class="mut">Amostra pequena: reforce com mais questões antes de considerar domínio consolidado.</p>':'')+'</details>';
  }).join('');
  const selector='<div class="bu-trilha-mats">'+buTrilhaOrdenada().map(x=>'<button class="sm '+(x.id===g.id?'bu-trilha-active':'')+'" data-go="trilha/'+x.id+'">'+esc(BU_PRIORIDADE_DPE[x.id].ordem+'. '+x.nome)+'</button>').join('')+'</div>';
- pageWrap('trilha','Minha trilha de estudos','<div class="card bu-trilha-hero"><b>DPE-AM · Assistente Técnico Administrativo</b><p>Um tópico por vez: leitura → questões FCC → correção → avanço. Prioridades são pedagógicas, não percentuais de cobrança.</p>'+selector+'<h3>'+esc(g.nome)+'</h3><p class="mut">'+esc(buPrioridadeInfo(g.id))+'</p><p class="mut">'+esc(buPrioridadeDetalhe(g.id))+'</p><p>'+Math.round(total/g.blocos.length*100)+'% consolidado · '+total+'/'+g.blocos.length+' tópicos com leitura e aproveitamento mínimo de 80%</p><div class="bar"><i style="width:'+Math.round(total/g.blocos.length*100)+'%"></i></div>'+(next?'<p><b>Próximo passo:</b> '+esc(next[1])+'</p>':'<p>Primeira passagem concluída. Faça revisão e simulado da matéria.</p>')+'</div>'+cards+'<p class="mut">Roteiro baseado no Anexo II do Edital 01/2026. Questões selecionadas por fundamento legal principal ou classificação temática; não representam cobertura integral do edital. Leia somente o intervalo indicado e volte à trilha.</p>');
+ pageWrap('trilha','Minha trilha de estudos','<div class="card bu-trilha-hero"><b>DPE-AM · Assistente Técnico Administrativo</b><p>Um tópico por vez: leitura → questões FCC → correção → avanço. Prioridades são pedagógicas, não percentuais de cobrança.</p>'+selector+'<h3>'+esc(g.nome)+'</h3><p class="mut">'+esc(buPrioridadeInfo(g.id))+'</p><p class="mut">'+esc(buPrioridadeDetalhe(g.id))+'</p><p>'+Math.round(total/g.blocos.length*100)+'% consolidado · '+total+'/'+g.blocos.length+' tópicos com leitura e aproveitamento mínimo de 80% (primeira passagem; meta da escada é separada)</p><div class="bar"><i style="width:'+Math.round(total/g.blocos.length*100)+'%"></i></div>'+(next?'<p><b>Próximo passo:</b> '+esc(next[1])+'</p>':'<p>Primeira passagem concluída. Faça revisão e simulado da matéria.</p>')+'</div>'+cards+'<p class="mut">Roteiro baseado no Anexo II do Edital 01/2026. Questões selecionadas por fundamento legal principal ou classificação temática; não representam cobertura integral do edital. Leia somente o intervalo indicado e volte à trilha.</p>');
 }
 
 const PAGES={home,'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
@@ -7539,6 +7626,7 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='escada-materia'){if(!BU_TRILHA.some(g=>g.id===el.dataset.id))return;LS.set(P+'escada-materia-v1',el.dataset.id);const host=$('bu-stair');if(host){host.outerHTML=buEscadaHTML(buCicloFila(),el.dataset.id)}return;}
   if(a==='guia-abrir'){buGuideOffer();return;}
   if(a==='ciclo-continuar'){const p=buGuideState().pending;if(p){buGuideOffer();return;}buGuideOpen(buGuideNext());return;}
   if(a==='trilha-ler'||a==='trilha-rever'){const id=el.dataset.id;if(!buTrilhaBlocos().some(b=>b[0]===id))return;const d=LS.get(P+'trilha-dpe-v1',{}),v=d[id]||{};if(a==='trilha-ler')v.lido=!v.lido;else v.round=(v.round||0)+1;d[id]=v;LS.set(P+'trilha-dpe-v1',d);buTrilhaPage();return;}
