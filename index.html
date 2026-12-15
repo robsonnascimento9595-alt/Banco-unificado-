@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem('bu-edition-v1')==='pro'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <title>Banco Unificado</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#142b48"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Banco Unificado FCC: aplicativo de estudos para concursos com banco com 540 questões de 9 provas reais da FCC (versão 10) (com a imagem do caderno original de cada questão), uma questão por tela, cronômetro, marca-texto, riscos, anotações, professor particular com mascote, simulados, revisões, painel de desempenho e atualização do banco por arquivos JSON com status legislativo. Visual verde-oliva, creme e dourado, com cabeçalho verde, cartões arredondados e um mascote de óculos acenando na tela inicial.">
@@ -959,6 +960,63 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .bu-priority-source p{margin:7px 0}
 .bu-priority-source a{color:var(--g7)}
 
+
+/* PRO / MAX — visual layer; no mutations to study history */
+:root{color-scheme:light;--g9:#182b42;--g8:#2e5b88;--g7:#315b85;--g1:#e9eff6;--gold:#416b96;--gold2:#e8eff6;--bg:#edf0f4;--card:#fff;--line:#dce2ea;--ink:#18222e;--mut:#657488;--pc:#fff;--bu-accent:#2e5b88;--bu-on-accent:#fff;--bu-hero:#162b43;--bu-hero2:#282b30;--bu-champagne:#d6bb88;--bu-header:60px}
+:root[data-theme=dark]{color-scheme:dark;--g9:#e8d6b1;--g8:#30343b;--g7:#d7bb86;--g1:#292b30;--gold:#d7bb86;--gold2:#2b2a26;--bg:#101215;--card:#1a1d22;--line:#363941;--ink:#edeae3;--mut:#a8abb4;--pc:#1a1d22;--ok:#8bd3a5;--okb:#5fae83;--bad:#ff9a94;--badbg:#3a2529;--yb:#3a3224;--yl:#a68b5a;--bu-accent:#d7bb86;--bu-on-accent:#25231e;--bu-hero:#23262b;--bu-hero2:#292b30}
+#app>.top,.bu-premium-head,#app .qh{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.bu-premium-brand,.bu-profile,.bu-rail-toggle{color:var(--ink)}
+.bu-premium-brand small{color:var(--mut);font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+.bu-brandmark{background:#23262b;color:#d7bb86;border:1px solid #a68d60;border-radius:8px}
+.bu-profile{background:var(--gold2)}
+.bu-edition-switch{display:flex;gap:2px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-left:auto;flex:none}
+.bu-edition-switch button{border:0;border-radius:5px;background:transparent;color:var(--mut);font-size:11px;font-weight:800;padding:7px 10px;min-height:32px}
+:root:not([data-theme=dark]) .bu-edition-switch [data-bu-edition=pro],:root[data-theme=dark] .bu-edition-switch [data-bu-edition=max]{background:var(--card);color:var(--bu-accent);box-shadow:0 1px 4px #0002}
+.bu-edition-switch+.bu-profile{margin-left:0}
+#app>.top .nav button.on{background:var(--gold2)!important;color:var(--bu-accent)!important}
+#app>.top .nav .nbal{background:var(--gold2);color:var(--g7)}
+#app .btn:not(.ghost):not(.warn):not(:disabled),#app .fz:not(:disabled),#app .bu-trilha-mats .bu-trilha-active,#app .lei-bot .lei-ok{background:var(--bu-accent);color:var(--bu-on-accent);border-color:var(--bu-accent)}
+#app .btn.ghost{color:var(--g7);border-color:var(--line)}
+#app .alt.sel:not(.ok):not(.bad) .lt{background:var(--bu-accent);color:var(--bu-on-accent);border-color:var(--bu-accent)}
+#app .card,#app .qcard,#app .sc,#app .lnk,#app .tri,#app .at4 button{box-shadow:none;border-radius:11px}
+#app .bu-study-now{position:relative;overflow:hidden;background:linear-gradient(115deg,var(--bu-hero),var(--bu-hero2));color:#f4f1e9;border:1px solid #ab956b70;border-radius:13px;padding:20px}
+#app .bu-study-now:after{content:"";position:absolute;right:-60px;top:-85px;width:190px;height:190px;transform:rotate(45deg);border:1px solid #d3b57d22;box-shadow:0 0 0 20px #d3b57d08,0 0 0 40px #d3b57d08;pointer-events:none}
+.bu-study-eyebrow{color:#d7bb86}.bu-study-sub,.bu-study-now p{color:#d0d2d8}
+.bu-study-action{background:#d6bb88;color:#25231e;border-radius:7px}
+.bu-study-steps span.is-current{background:#d6bb88;color:#25231e;border-color:#d6bb88}
+#app .hm.h2.bu-study-home{max-width:1150px;gap:13px}
+#app .bu-study-home .hi b{font-weight:750;letter-spacing:-.04em}
+.bu-home-kicker{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g7);font-weight:750}
+.bu-home-intro-right{display:flex;align-items:center;gap:12px}
+.bu-exam-count{text-align:right;color:var(--g7);white-space:nowrap}
+.bu-exam-count strong{font-size:28px;font-weight:650;line-height:1;display:block}
+.bu-exam-count small{font-size:9px;letter-spacing:.06em;color:var(--mut)}
+.bu-home-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.bu-home-metrics>button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left}
+.bu-home-metrics strong{display:block;font-size:clamp(20px,3vw,27px);font-weight:650;letter-spacing:-.04em}
+.bu-home-metrics small{display:block;color:var(--mut);font-size:11px;line-height:1.4}
+.bu-home-metrics label{display:block;font-size:11px;color:var(--mut);pointer-events:none}
+.bu-subject-deadline{font-size:10px;white-space:nowrap;color:var(--mut);display:block;text-align:right}
+.bu-subject-right{flex:none;text-align:right}.bu-subject-row.selected{background:var(--gold2)}
+.bu-subject-bar i{background:var(--bu-accent);opacity:.55}.bu-subject-bar em{background:var(--okb)}
+.bu-home-aside{display:grid;gap:12px;align-content:start}.bu-home-aside>.card{margin:0!important}
+.bu-intel-logos{display:flex;align-items:center;gap:8px;margin:10px 0}
+.bu-intel-logos span{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;font-size:19px;color:var(--g7)}
+.bu-intel-logos span:nth-child(2){color:#cf8766}.bu-intel-logos b{font-size:14px}
+.bu-max-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.bu-max-line:last-child{border:0}
+#app .bu-study-home .bu-quick-home .at4{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-theme=dark] #app .lei-leitor:not(.lei-escuro){background:var(--card);color:var(--ink)}
+:root[data-theme=dark] #app .lei-leitor:not(.lei-escuro) .lei-redacao-nova,:root[data-theme=dark] #app .lei-leitor:not(.lei-escuro) .lei-redacao-nova .lei-n{color:#bcd1f2}
+:root[data-theme=dark] #app .lei-leitor .lei-texto [data-lei-tema]::before{background:#34312b;color:#e9d4ae;border-color:#ab956b}
+:root[data-theme=dark] #app .tag.w{background:#3a3224;color:#f0d5a1}
+:root[data-theme=dark] #app .qh .ib{color:var(--ink)}
+@media(min-width:800px){
+ #app .hm.h2.bu-study-home{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+ #app .hm.h2.bu-study-home>.bu-subjects{grid-column:1}
+ #app .hm.h2.bu-study-home>.bu-home-aside{grid-column:2}
+}
+@media(max-width:520px){.bu-premium-head{gap:6px;padding:7px 10px}.bu-premium-brand{font-size:14px;gap:6px}.bu-premium-brand small{font-size:8px}.bu-edition-switch button{padding:6px 7px;font-size:10px}.bu-home-intro-right{gap:6px}.bu-exam-count strong{font-size:23px}.bu-exam-count small{font-size:8px}.bu-home-metrics>button{padding:9px}.bu-home-metrics label,.bu-home-metrics small{font-size:10px}.bu-home-metrics{gap:5px}}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3750,13 +3808,23 @@ function render(){
 /* ---------- cabeçalho ---------- */
 const TABS=[['home','Início','home'],['questoes','Questões','qs'],['simulados','Simulados','sim'],['lei-seca','Lei seca','book'],['desempenho','Painel','des']];
 const MENU=[['trilha','Minha trilha de estudos','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['meu-cronograma','Meu Cronograma','list'],['videos','Vídeos','yt'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
-function top(on){const nav=avisos().length,qn=QL.length,hs=location.hash.slice(1);
+function top(on){const nav=avisos().length,qn=pool().length,hs=location.hash.slice(1);
   const tabOn=t=>t[0]==='lei-seca'?hs.startsWith('lei-seca'):t[0]==='home'?(hs===''||hs==='home'):t[0]===on&&!hs.startsWith('lei-seca');
   const menuOn=!TABS.some(tabOn);
   return`<header class="top"><div class="tin">
-  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}</span><span>Banco Unificado<small>Seu espaço de estudos</small></span></button><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
+  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}</span><span>Banco Unificado<small>Intelligence Edition</small></span></button><div class="bu-edition-switch" role="group" aria-label="Aparência"><button type="button" data-bu-edition="pro" aria-pressed="${document.documentElement.dataset.theme!=='dark'}">PRO</button><button type="button" data-bu-edition="max" aria-pressed="${document.documentElement.dataset.theme==='dark'}">MAX</button></div><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
   <nav class="nav" id="bu-main-nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['trilha','Minha trilha','list'],['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
   <div class="mnu" id="mnu" hidden>${MENU.map(t=>`<button class="${t[0]===on&&!TABS.some(x=>x[0]===on)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</div></div></header>`}
+/* Appearance is local to each device; toggling never rerenders study or audio. */
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-bu-edition]');if(!b)return;
+ const max=b.dataset.buEdition==='max';
+ document.documentElement.dataset.theme=max?'dark':'light';
+ try{localStorage.setItem('bu-edition-v1',max?'max':'pro')}catch(e){}
+ document.querySelectorAll('[data-bu-edition]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.buEdition===(max?'max':'pro'))));
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',max?'#1a1d22':'#edf0f4');
+});
+const buPrazo=id=>['cf','adm','port'].includes(id)?'23/01':'30/01';
 /* Menu lateral Premium: fechado inicialmente, sem reservar espaço de leitura. */
 function buRailSet(open){
   document.documentElement.classList.toggle('bu-rail-open',!!open);
@@ -6230,8 +6298,8 @@ function home(){
  const state=LS.get(P+'trilha-dpe-v1',{}),g=BU_TRILHA.find(x=>x.id===LS.get(P+'trilha-materia-v1','cf'))||BU_TRILHA[0],next=buTrilhaNext(g,state);
  const all=buTrilhaBlocos(),counts={read:0,done:0,total:all.length};
  all.forEach(b=>{const x=buTrilhaStatus(b,state);if(x.v.lido)counts.read++;if(x.done)counts.done++;});
- const alvo=provaAlvo(),dd=alvo?Math.round((new Date(alvo.data+'T12:00')-new Date(today()+'T12:00'))/864e5):null;
- const resume=retomaHTML(),pending=pendingErr().length,due=srsDue().length;
+ const dd=Math.max(0,Math.round((new Date('2027-03-07T12:00')-new Date(today()+'T12:00'))/864e5));
+ const resume=retomaHTML(),pending=pendingErr().length,due=srsDue().length,recent=logEscopo().slice(-60),recentPct=recent.length?Math.round(recent.filter(x=>x.ok).length*100/recent.length):null;
  let active='';
  if(next){
   const x=buTrilhaStatus(next,state),pos=g.blocos.indexOf(next)+1,route='trilha/'+g.id+'/'+next[0],blocked=x.v.lido&&!x.set.qs.length;
@@ -6243,16 +6311,17 @@ function home(){
  }
  const subjects=buTrilhaOrdenada().map(m=>{
   const st=m.blocos.map(b=>buTrilhaStatus(b,state)),n=st.length,l=st.filter(x=>x.v.lido).length,d=st.filter(x=>x.done).length;
-  return '<button class="bu-subject-row '+(m.id===g.id?'selected':'')+'" data-go="trilha/'+m.id+'"><span class="bu-subject-icon">'+ic(m.id==='port'?'book':m.id==='adm'||m.id==='cf'?'scale':'list')+'</span><span class="bu-subject-content"><span class="bu-subject-heading"><b>'+BU_PRIORIDADE_DPE[m.id].ordem+'. '+esc(m.nome)+'</b><strong class="bu-subject-pct">'+Math.round(d/n*100)+'%</strong></span><small class="bu-priority-label">'+esc(buPrioridadeInfo(m.id))+'</small><small class="bu-priority-history">'+(BU_PRIORIDADE_DPE[m.id].hist?'DPE-AM 2022/2023: '+BU_PRIORIDADE_DPE[m.id].hist.join(' · ')+' questões':'Distribuição oficial do edital atual')+'</small><small>'+l+'/'+n+' lidos ('+Math.round(l/n*100)+'%) · '+d+'/'+n+' consolidados</small><span class="bu-subject-bar"><i style="width:'+Math.round(l/n*100)+'%"></i><em style="width:'+Math.round(d/n*100)+'%"></em></span></span>'+ic('cr')+'</button>';
+  return '<button class="bu-subject-row '+(m.id===g.id?'selected':'')+'" data-go="trilha/'+m.id+'"><span class="bu-subject-icon">'+ic(m.id==='port'?'book':m.id==='adm'||m.id==='cf'?'scale':'list')+'</span><span class="bu-subject-content"><span class="bu-subject-heading"><b>'+BU_PRIORIDADE_DPE[m.id].ordem+'. '+esc(m.nome)+'</b><span class="bu-subject-right"><strong class="bu-subject-pct">'+Math.round(d/n*100)+'%</strong><small class="bu-subject-deadline">Até '+buPrazo(m.id)+'</small></span></span><small class="bu-priority-label">'+esc(buPrioridadeInfo(m.id))+'</small><small class="bu-priority-history">'+(BU_PRIORIDADE_DPE[m.id].hist?'DPE-AM 2022/2023: '+BU_PRIORIDADE_DPE[m.id].hist.join(' · ')+' questões':'Distribuição oficial do edital atual')+'</small><small>'+l+'/'+n+' lidos ('+Math.round(l/n*100)+'%) · '+d+'/'+n+' consolidados</small><span class="bu-subject-bar"><i style="width:'+Math.round(l/n*100)+'%"></i><em style="width:'+Math.round(d/n*100)+'%"></em></span></span>'+ic('cr')+'</button>';
  }).join('');
  $('app').innerHTML=top('home')+`<main class="hm h2 bu-study-home">
- <section class="hi"><div><small class="bu-home-kicker">Preparação DPE-AM</small><b>Olá, ${esc(NOME())}!</b></div><button class="bu-home-prof" data-act="prof"><img src="mascote.webp" alt=""><span>Professora virtual</span>${ic('cr')}</button></section>
+ <section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Projeto Gabarito.</b><small class="mut" style="display:block;font-size:12px">${esc(NOME())} · Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>${dd}</strong><small>DIAS PARA A PROVA</small></div><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>
  ${active}
+ <div class="bu-home-metrics"><button data-go="trilha"><label>Edital estudado</label><strong>${Math.round(counts.read/counts.total*100)}%</strong><small>Etapas lidas · até 30/01</small></button><button data-go="desempenho"><label>Acertos recentes</label><strong>${recentPct==null?'—':recentPct+'%'}</strong><small>${recent.length} respostas recentes</small></button><button data-go="revisoes"><label>Revisões vencidas</label><strong>${due}</strong><small>${pending} erros a reforçar</small></button></div>
  <section class="card bu-subjects"><div class="bu-home-section-title"><h2>Minha trilha de estudos</h2><span class="mut">${Math.round(counts.done/counts.total*100)}% consolidado</span></div><p class="mut bu-home-explain">Ordem de prioridade para a prova · progresso individual à direita.</p>${subjects}${buPrioridadeFonte()}</section>
- <section class="card bu-cycle-progress"><div class="bu-home-section-title"><h2>Progresso do ciclo</h2><button class="sm" data-go="desempenho">Detalhes</button></div><div class="bu-cycle-stats"><div><b>${Math.round(counts.read/counts.total*100)}%</b><small>Etapas lidas · ${counts.read}/${counts.total}</small></div><div><b>${Math.round(counts.done/counts.total*100)}%</b><small>Etapas consolidadas · ${counts.done}/${counts.total}</small></div><button data-go="concursos"><b>${dd==null?'—':dd}</b><small>Dias para a prova cadastrada</small></button></div></section>
+ <aside class="bu-home-aside"><section class="card"><div class="bu-home-section-title"><h2>Central de revisão</h2><span class="mut">${due} vencidas</span></div><div class="bu-max-line"><span>Revisão espaçada</span><b>${due}</b></div><div class="bu-max-line"><span>Erros a reforçar</span><b>${pending}</b></div><button class="btn" data-go="revisoes" style="width:100%;margin-top:10px">Revisar conteúdos</button></section><section class="card"><div class="bu-home-section-title"><h2>Inteligência preditiva</h2></div><div class="bu-intel-logos"><span>◎</span><span>✳</span><b>ChatGPT + Claude</b></div><p class="mut" style="font-size:12px">Protocolo de elaboração e revisão cruzada · FCC</p><div class="bu-max-line"><span>Melhor elaborador</span><b>A avaliar</b></div><div class="bu-max-line"><span>Meta do projeto</span><b>60/60</b></div><a class="mut" style="font-size:12px;color:var(--g7)" href="https://github.com/robsonnascimento9595-alt/Banco-unificado-/blob/main/PROTOCOLO-QUESTOES-DPE-AM-2027.md" target="_blank" rel="noopener">Consultar critérios de avaliação</a></section><section class="card bu-cycle-progress"><div class="bu-home-section-title"><h2>Progresso do ciclo</h2><button class="sm" data-go="desempenho">Detalhes</button></div><div class="bu-cycle-stats"><div><b>${Math.round(counts.read/counts.total*100)}%</b><small>Etapas lidas · ${counts.read}/${counts.total}</small></div><div><b>${Math.round(counts.done/counts.total*100)}%</b><small>Etapas consolidadas · ${counts.done}/${counts.total}</small></div><button data-go="concursos"><b>${dd==null?'—':dd}</b><small>Dias para a prova cadastrada</small></button></div></section>
  <section class="card bu-quick-home"><h2>Acesso rápido</h2><div class="at4">
  <button data-go="lei-seca">${ic('book')}<span>Lei seca</span></button><button data-go="questoes">${ic('qs')}<span>Questões</span></button><button data-go="simulados">${ic('sim')}<span>Simulados</span></button><button data-go="erros">${ic('cap')}<span>Caderno de erros</span></button>
- </div><div class="chs"><button data-go="aulas-basicas">${ic('book')}Aulas</button><button data-go="meu-cronograma">${ic('list')}Cronograma</button><button data-go="revisoes">${ic('rev')}Revisões${pending+due?' · '+(pending+due):''}</button><button data-go="dpe-am-gerais">${ic('book')}Matérias comuns</button><button data-act="estudo-sabado">${ic('clock')}Simulado de sábado</button><button data-go="videos">${ic('yt')}Vídeos</button></div></section>
+ </div><div class="chs"><button data-go="aulas-basicas">${ic('book')}Aulas</button><button data-go="meu-cronograma">${ic('list')}Cronograma</button><button data-go="revisoes">${ic('rev')}Revisões${pending+due?' · '+(pending+due):''}</button><button data-go="dpe-am-gerais">${ic('book')}Matérias comuns</button><button data-act="estudo-sabado">${ic('clock')}Simulado de sábado</button><button data-go="videos">${ic('yt')}Vídeos</button></div></section></aside>
  ${resume?`<details class="card bu-other-resume"><summary><b>Outras atividades em andamento</b></summary>${resume}</details>`:''}
  <details class="card bu-home-scope"><summary><b>Recorte do banco</b><span>Só DPE-AM ▾</span></summary>${seletorEstudo()}</details>
  </main>`;
