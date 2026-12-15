@@ -60,7 +60,9 @@ else for (const f of fontes) {
     if (!r.pdf && novo.length < 500) { add('alerta', 'Leis', f.nome, `Página muito curta (${novo.length} caracteres): o site pode ter bloqueado o robô. Fonte: ${f.url}`); continue; }
     if (antigo === null) { gravar(arq, novo); add('info', 'Leis', f.nome, 'Primeira cópia salva (vira a base de comparação).'); continue; }
     if (antigo === novo) continue;
-    const a = new Set(antigo.split('\n')), b = new Set(novo.split('\n'));
+    // Ignore only whitespace immediately before punctuation, not substantive legal changes.
+    const normalizar = linha => linha.replace(/[ \t]+(?=[,.;:])/g, '');
+    const a = new Set(antigo.split('\n').map(normalizar)), b = new Set(novo.split('\n').map(normalizar));
     const entrou = [...b].filter(l => !a.has(l)), saiu = [...a].filter(l => !b.has(l));
     const FORMATO_VERSAO = 2;
     const juridico = l => /\b(Art\.|§|Par[áa]grafo|inciso|al[íi]nea|reda[çc][ãa]o dada|inclu[íi]do|revogad|vig[êe]ncia)|^[IVXLC]+\s*[-–]/i.test(l);
