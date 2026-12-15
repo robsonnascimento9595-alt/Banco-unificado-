@@ -108,7 +108,8 @@
   if(archived.length)out[ARCH]=JSON.stringify(archived);
   return {data:out,conflicts:conflicts.length};
  }
- function message(t){status=t;const node=document.getElementById('bu-sync-status');if(node)node.textContent=t;const badge=document.getElementById('bu-sync-badge');if(badge)badge.textContent=t;}
+ function paintShortcut(){const b=document.getElementById('bu-home-sync');if(!b)return;const label=b.querySelector('span');const t=status||'Sincronizar tablet e celular';const ok=/^(Sincronizado|Integrado|Progresso dos dois aparelhos integrado)/.test(t);const wait=busy||/^(Sincronizando|Conectado\. Verificando)/.test(t);b.dataset.syncState=wait?'busy':ok?'ok':'idle';b.title=t;b.setAttribute('aria-label','Sincronizar tablet e celular. '+t);if(label)label.textContent=wait?'Enviando…':ok?'Sincronizado':'Sincronizar';}
+ function message(t){status=t;const node=document.getElementById('bu-sync-status');if(node)node.textContent=t;const badge=document.getElementById('bu-sync-badge');if(badge)badge.textContent=t;paintShortcut();}
  function backup(data,name='banco-unificado-antes-da-nuvem'){const u=URL.createObjectURL(new Blob([JSON.stringify({app:'banco-unificado',versao:4,dados:data})],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name+'-'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
  async function integrateFile(file){
   if(!file||busy||reloading)return;
@@ -150,7 +151,7 @@
   catch(e){for(const k of Object.keys(data))if(!own(old,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v);throw Error('Sem espaço local. O progresso original foi preservado; exporte um backup.');}
  }
  async function check(manual=false,startup=false,foreground=false){
-  if(!key||reloading)return;if(busy){queued=true;if(foreground)foregroundQueued=true;return;}busy=true;const session=epoch,activity=interaction;
+  if(!key||reloading)return;if(busy){queued=true;if(foreground)foregroundQueued=true;return;}busy=true;if(manual)message('Sincronizando tablet e celular…');const session=epoch,activity=interaction;
   const canApply=()=>startup||safeRoute()||(foreground&&!document.hidden);
   try{
    if(manual)window.BUStudy?.flush?.();
@@ -180,7 +181,7 @@
    }
    aligned(merged.data,revision);
    message(merged.conflicts?'Integrado · versões divergentes preservadas no histórico.':'Sincronizado · revisão '+base+'.');
-  }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;if(queued&&enabled&&!reloading){queued=false;const fg=foregroundQueued,at=interaction;foregroundQueued=false;clearTimeout(debounce);debounce=setTimeout(()=>check(false,false,fg&&interaction===at),1000);}}
+  }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;paintShortcut();if(queued&&enabled&&!reloading){queued=false;const fg=foregroundQueued,at=interaction;foregroundQueued=false;clearTimeout(debounce);debounce=setTimeout(()=>check(false,false,fg&&interaction===at),1000);}}
  }
  function startAuto(){enabled=true;clearInterval(timer);timer=setInterval(()=>{if(enabled&&!document.hidden)check();},10000);}
  async function resume(startup=false){
@@ -199,7 +200,8 @@
   get('bu-sync-archive').onclick=()=>{const raw=localStorage.getItem(ARCH);if(!raw){message('Não há versões divergentes arquivadas.');return;}backup({[ARCH]:raw},'banco-unificado-versoes-divergentes');};
   message(status||(key?'Conectado · revisão '+base:'Conecte os dois aparelhos com as mesmas chaves.'));
  }
- window.BUSync={mount,lock,notify,prepare:async()=>{await resume(true);return !reloading;},check:()=>check(true)};
+ async function quick(){await resume();if(!key){message('Conecte primeiro com as mesmas chaves do outro aparelho.');return {connected:false,status};}if(busy){queued=true;message('Sincronização em andamento; os dados serão conferidos novamente.');return {connected:true,status};}await check(true);return {connected:true,status};}
+ window.BUSync={mount,lock,notify,paintShortcut,quick,prepare:async()=>{await resume(true);return !reloading;},check:()=>check(true)};
  document.addEventListener('pointerdown',()=>{interaction++;},{capture:true,passive:true});
  document.addEventListener('keydown',()=>{interaction++;},{capture:true,passive:true});
  document.addEventListener('visibilitychange',()=>{if(enabled){if(document.hidden)window.BUStudy?.flush?.();clearTimeout(debounce);check(false,false,!document.hidden);}});
