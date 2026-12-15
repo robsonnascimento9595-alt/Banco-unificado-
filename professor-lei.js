@@ -2613,7 +2613,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=audio110',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=audio111',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2636,6 +2636,7 @@
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
     const d=e.data;if(!d)return;
+    if(d.type==='bu-professor-alt-understood'){if(article?.alternativeReview&&d.key===article.key&&d.lessonRun===article.lessonRun)document.dispatchEvent(new CustomEvent('bu-alt-understood',{detail:{key:d.key}}));return;}
     if(d.type==='bu-professor-teachlive'){if(teachPanel&&d.key===article?.key&&d.lessonRun===article.lessonRun)teachPanel.dispatchEvent(new CustomEvent('bu-teach-live',{detail:d}));return;}
     if(d.type==='bu-professor-dictation'){if(teachPanel&&d.key===article?.key&&d.lessonRun===article.lessonRun)teachPanel.dispatchEvent(new CustomEvent('bu-teach-dictation',{detail:d}));return;}
     if(d.type==='bu-professor-dynamic-complete'){const q=diagramState;if(q&&d.key===article?.key&&d.lessonRun===article.lessonRun){dynSave(q,q.nodes.length-1,true);q.counter.textContent='Artigo concluído';q.live.textContent='Explicação do artigo concluída.';q.clarifying=false;}return;}
@@ -2709,6 +2710,8 @@
     showQuickMenu(false);open(ctx,floating,true);return true;
   }
   function stopAlternative(){if(article?.alternativeReview)close();}
-  window.BUProfessor={lawHeadphones,attach,question,explainError,explainAlternative,stopAlternative,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
+  function talkAlternative(){if(!article?.alternativeReview||!frameReady)return null;try{return frame.contentWindow?.professorAlternarEscuta?.()??null;}catch(_){return null;}}
+  function askAlternative(text){if(!article?.alternativeReview||!frameReady)return false;try{return frame.contentWindow?.professorEnviarAtividade?.(text)===true;}catch(_){return false;}}
+  window.BUProfessor={lawHeadphones,attach,question,explainError,explainAlternative,stopAlternative,talkAlternative,askAlternative,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
   window.addEventListener('pagehide',close);
 })();
