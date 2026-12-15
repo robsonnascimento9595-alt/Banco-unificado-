@@ -1083,6 +1083,9 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-edition=deus] #app .lei-leitor:not(.lei-escuro) .lei-texto [data-lei-tema]::before{background:#e5edf3;color:#315779;border-color:#7997b0}
 :root[data-edition=deus] #app .lei-leitor:not(.lei-escuro) .lei-redacao-nova,:root[data-edition=deus] #app .lei-leitor:not(.lei-escuro) .lei-redacao-nova .lei-n{color:#244e7b}
 :root[data-edition=deus] #app .bu-rail-toggle[aria-expanded=true]{background:#e4edf4}
+
+/* Orientador, sem cobrir o conteúdo fora do diálogo. */
+.bu-guide-dialog h2{margin:7px 0 12px;font-size:21px;line-height:1.3}.bu-guide-dialog p{margin:8px 0}.bu-guide-actions{display:grid;gap:8px;margin-top:18px}.bu-guide-actions .btn{width:100%;min-height:44px;white-space:normal;text-align:center}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3509,6 +3512,7 @@ const RETOMA_CHAVE=P+'retomadas-v1';
 function retomaRegistrar(tipo,r,titulo,grupo=r){
   const d=LS.get(RETOMA_CHAVE,{});d[tipo+'/'+grupo+'--'+modoEstudo()]={tipo,r,titulo,modo:modoEstudo(),t:Date.now()};
   LS.set(RETOMA_CHAVE,d);
+  buGuideRemember(tipo,r,titulo);
 }
 function retomaPosicao(st,ids){
   const antigo=Array.isArray(st.qs)?st.qs:[],at=st.questaoAtual||antigo[st.cur];
@@ -3726,6 +3730,7 @@ function trocarModo(modo){
   if(LS.get(P+'escopo-estudo','geral')!=='dpe')LS.set(P+'escopo-estudo','dpe');
 }
 function go(r){
+  buGuideCapture();
   if(/^(dpe-am-gerais|dpe-am-treino-|dpe-sab-)/.test(r))trocarModo('dpe');
   if(r.startsWith('q-')){const q=QL.find(x=>slug(x.id)===r.slice(2)),m=escopoQuestao(q);if(m==='geral'||m==='dpe')trocarModo(m)}
   if(location.hash!=='#'+r)location.hash=r;else render()
@@ -3846,6 +3851,150 @@ function buTrilhaNext(g,state){
 }
 function buTrilhaLabel(b){const [, , ,lei,ini,fim]=b;return lei?(fim===ini?'Art. '+ini:fim?'Arts. '+ini+'–'+fim:'A partir do art. '+ini+' · por capítulos'):'Teoria dirigida';}
 
+
+/* Orientador de estudos: leitura declarada não equivale a domínio comprovado. */
+const BU_GUIDE=P+'orientador-v1',BU_GUIDE_BLOCK=P+'orientador-bloco-v1';
+let buGuideVisible='',buGuideLastScreen='',buGuideRestore=null,buGuideFinalize='',buGuideSkip='';
+const buGuideState=()=>LS.get(BU_GUIDE,{});
+function buGuideFind(id){for(const g of BU_TRILHA){const b=g.blocos.find(x=>x[0]===id);if(b)return {g,b};}return null}
+function buGuideRemember(tipo,r,titulo){
+ if(!r||!['lei','aula','questoes','simulado','cronograma','trilha'].includes(tipo))return;
+ if(buGuideSkip===r)return;
+ buGuideSkip='';
+ const old=buGuideState(),same=old.pending?.r===r;
+ if(!LS.set(BU_GUIDE,{...old,initialized:true,pending:{tipo,r,titulo,t:Date.now(),y:same?old.pending.y||0:0}}))return;
+ buGuideVisible=r;
+ if(buGuideRestore?.r===r){const y=buGuideRestore.y;buGuideRestore=null;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(buGuideVisible===r&&location.hash!=='#home')window.scrollTo(0,y)}));}
+}
+function buGuideCapture(){
+ const old=buGuideState(),p=old.pending;
+ if(p&&buGuideVisible===p.r&&p.tipo!=='questoes'&&p.tipo!=='simulado')LS.set(BU_GUIDE,{...old,pending:{...p,y:Math.max(0,window.scrollY||0)}});
+}
+function buGuideClear(){
+ const old=buGuideState();buGuideSkip=old.pending?.r||'';buGuideVisible='';
+ return LS.set(BU_GUIDE,{...old,pending:null,initialized:true});
+}
+function buGuidePending(){
+ const s=buGuideState();if(s.pending)return s.pending;if(s.initialized)return null;
+ const last=retomaLista().find(x=>x.tipo==='aula'?!LS.get(P+'aulas-basicas-v1',{})[x.r.split('/').slice(1).join('/')]:['lei','questoes','simulado','cronograma'].includes(x.tipo));
+ const p=last?{tipo:last.tipo,r:last.r,titulo:last.titulo,y:0,t:last.t}:null;
+ LS.set(BU_GUIDE,{...s,pending:p,initialized:true});return p;
+}
+function buGuideMarkRead(id){
+ const f=buGuideFind(id);if(!f)return false;
+ const state=LS.get(P+'trilha-dpe-v1',{});state[id]={...state[id],lido:true};
+ return LS.set(P+'trilha-dpe-v1',state);
+}
+function buGuideStep(g,b,state){
+ const x=buTrilhaStatus(b,state),base='trilha/'+g.id+'/'+b[0];
+ if(x.done||x.v.lido&&!x.set.qs.length)return null;
+ const titulo=g.nome+' · '+b[1];
+ if(!x.v.lido)return {r:b[3]?'lei-seca/ler/'+b[3]+'/art-'+b[4]+'/prova/consulta':base,block:b[0],titulo,sub:'Leitura / teoria'};
+ if(x.sc.done===x.sc.n&&x.sc.pct<80)return {r:base,block:b[0],titulo,sub:'Reforçar e abrir nova rodada'};
+ return {r:x.r,block:b[0],titulo,sub:'Questões do tópico'};
+}
+function buGuideNext(preferred='',review=true){
+ const state=LS.get(P+'trilha-dpe-v1',{}),groups=buTrilhaOrdenada(),id=preferred||LS.get(P+'trilha-materia-v1','cf');
+ if(review&&srsDue().length)return {r:'rev-esp',titulo:'Revisão espaçada',sub:srsDue().length+' questões vencidas'};
+ for(const g of [...groups.filter(g=>g.id===id),...groups.filter(g=>g.id!==id)])for(const b of g.blocos){const next=buGuideStep(g,b,state);if(next)return next}
+ return {r:'revisoes',titulo:'Revisão e lacunas do acervo',sub:'Consulte na trilha os tópicos sem questões liberadas.'};
+}
+function buGuideOpen(next){
+ if(!next?.r)return;
+ if(next.block){const f=buGuideFind(next.block);if(f)LS.set(P+'trilha-materia-v1',f.g.id);LS.set(BU_GUIDE_BLOCK,next.block)}else LS.del(BU_GUIDE_BLOCK);
+ go(next.r);
+}
+function buGuideAfterBlock(id){const f=buGuideFind(id);return f?(buGuideStep(f.g,f.b,LS.get(P+'trilha-dpe-v1',{}))||buGuideNext(f.g.id)):buGuideNext();}
+function buGuideDialog(title,body,buttons){
+ dlg('<div class="bu-guide-dialog"><div class="bu-study-eyebrow" style="color:var(--g7)">ORIENTADOR DE ESTUDOS</div><h2>'+esc(title)+'</h2>'+body+'<div class="bu-guide-actions">'+buttons.map((b,i)=>'<button type="button" id="bu-guide-'+i+'" class="btn '+(i===0?'':'ghost')+'">'+esc(b.label)+'</button>').join('')+'</div></div>');
+ buttons.forEach((b,i)=>$('bu-guide-'+i).onclick=()=>{closeDlg();b.run()});
+}
+function buGuideOffer(){
+ const p=buGuidePending();
+ if(!p){const n=buGuideNext();buGuideDialog('O que estudar agora?','<p><b>'+esc(n.titulo)+'</b></p><p class="mut">'+esc(n.sub||'')+'</p>',[{label:'Começar agora',run:()=>buGuideOpen(n)},{label:'Ver início',run:()=>{}}]);return;}
+ let desc=p.titulo,kind=p.tipo;
+ if(kind==='questoes'||kind==='simulado'){
+  const set=getSet(p.r),st=estadoConjunto(p.r);
+  if(!set?.qs.length){buGuideClear();return buGuideOffer()}
+  const done=set.qs.filter(id=>st.sent?.[id]!==undefined).length;
+  desc+=' · '+done+'/'+set.qs.length+' respondidas'+(st.fin?' · finalizado':'');
+ }
+ const title=kind==='lei'?'Você terminou a leitura?':kind==='aula'?'Você terminou esta aula?':kind==='trilha'?'Você terminou a teoria deste tópico?':'Você finalizou esta atividade?';
+ buGuideDialog(title,'<p>Você estava estudando:</p><p><b>'+esc(desc)+'</b></p><p class="mut">Se ainda não terminou, retome de onde parou. Se terminou, o orientador verifica a próxima etapa.</p>',[
+  {label:'Não, voltar de onde parei',run:()=>buGuideResume(p)},
+  {label:'Sim, finalizei',run:()=>buGuideComplete(p)},
+  {label:'Agora não',run:()=>{}}
+ ]);
+}
+function buGuideResume(p){buGuideSkip='';buGuideRestore={r:p.r,y:p.y||0};go(p.r);}
+async function buGuideComplete(p){
+ const kind=p.tipo,parts=p.r.split('/');
+ if(kind==='questoes'||kind==='simulado'){
+  const set=getSet(p.r),st=estadoConjunto(p.r);
+  if(!set?.qs.length){buGuideClear();return buGuideOpen(buGuideNext())}
+  const missing=set.qs.filter(id=>st.sent?.[id]===undefined).length;
+  if(missing){buGuideDialog('Ainda faltam questões','<p>Há '+missing+' questão(ões) sem resposta confirmada. Esta bateria continuará pendente.</p>',[{label:'Continuar questões',run:()=>buGuideResume(p)},{label:'Deixar pendente',run:()=>{go('trilha')}}]);return;}
+  if(!st.fin){buGuideFinalize=p.r;go(p.r);return;}
+  return buGuideFinishQuiz(p.r);
+ }
+ if(kind==='trilha'){
+  const f=buGuideFind(parts[2]);if(!f||!buGuideMarkRead(f.b[0])){toast('Não foi possível registrar a leitura.');return;}
+  buGuideClear();return buGuideOpen(buGuideAfterBlock(f.b[0]));
+ }
+ if(kind==='aula'){
+  const subject=parts[1],topic=parts[2],m=BASIC_LESSONS[subject];if(subject!=='port'||!m?.topics.some(x=>x[0]===topic)){buGuideClear();return buGuideOpen(buGuideNext())}
+  const state=LS.get(P+'aulas-basicas-v1',{});state[subject+'/'+topic]=state[subject+'/'+topic]||Date.now();
+  if(!LS.set(P+'aulas-basicas-v1',state))return toast('Não foi possível salvar a aula.');
+  buGuideClear();const i=m.topics.findIndex(x=>x[0]===topic),next=m.topics.slice(i+1).find(x=>!state[subject+'/'+x[0]]);
+  return buGuideOpen(next?{r:'aulas-basicas/'+subject+'/'+next[0]}:buGuideNext('port'));
+ }
+ if(kind==='cronograma'){
+  const plan=PLANOS.find(x=>x.id===parts[1]),b=plan?.blocks.find(x=>x.id===parts[2]),interval=Number(parts[3]||0);
+  if(!b||b.rest){buGuideClear();return buGuideOpen(buGuideNext())}
+  const state=planoEstado(plan),v=state.blocos[b.id]??={};
+  if(interval){if(!PLANO_INTERVALOS.includes(interval)||!planoVencimento(v,interval)||Date.now()<planoVencimento(v,interval))return buGuideResume(p);(v.revisoes??={})[interval]=Date.now();}
+  else {v.inicio??=Date.now();v.concluido??=Date.now();v.dia??=today()}
+  if(!planoSalvar(plan,state))return;
+  buGuideClear();const next=plan.blocks.find(x=>!x.rest&&!state.blocos[x.id]?.concluido);
+  return buGuideOpen(next?{r:planoRota(plan,next)}:buGuideNext());
+ }
+ if(kind==='lei'){
+  try{
+   if(!leiAcervo)leiAcervo=await leiBuscarAcervo();
+   if(!['home',p.r].includes(location.hash.slice(1)||'home'))return;
+   const mode=parts[1],n=leiAcervo?.normas.find(x=>x.id===parts[2]),id=parts[3],v=mode==='ler'&&parts[4]==='atual'?'atual':'prova',arts=v==='atual'?(n?.atual||[]):(n?.prova||[]),a=arts.find(x=>x.id===id);
+   if(!n||!a){buGuideClear();return buGuideOpen(buGuideNext())}
+   const e=leiEstado();
+   if(v==='prova'&&!leiFocoConcluido(e,n.id,a.id))if(!leiFocoSalvar(n.id,a.id,'manual',mode==='foco'?'foco':'leitor'))return;
+   if(mode==='ler'&&v==='prova'&&parts[5]!=='consulta'&&leiAtiva(e)?.id===n.id&&leiMarcavel(a)){
+    const fresh=leiEstado();fresh.leituras[leiChaveLeitura(leiCiclo(fresh),n,a)]={v:true,t:Date.now()};if(!leiGravar(fresh))return;
+   }
+   buGuideClear();
+   if(mode==='foco')return buGuideOpen({r:'lei-seca/foco/'+n.id});
+   const f=buGuideFind(LS.get(BU_GUIDE_BLOCK,''));
+   const number=art=>Number(/^art-(\d+)/.exec(art.id)?.[1]);
+   const inRange=art=>f&&f.b[3]===n.id&&number(art)>=f.b[4]&&(!f.b[5]||number(art)<=f.b[5]);
+   const idx=arts.indexOf(a);
+   if(f&&inRange(a)){
+    const next=arts.slice(idx+1).find(art=>inRange(art)&&leiMarcavel(art));
+    if(next)return buGuideOpen({r:leiRota(n,next,v,true),block:f.b[0]});
+    return buGuideDialog('Concluiu todo o intervalo?','<p><b>'+esc(f.b[1])+'</b> · '+esc(buTrilhaLabel(f.b))+'</p><p class="mut">Confirme somente se estudou todo o conteúdo deste tópico, inclusive eventuais dispositivos ausentes no acervo.</p>',[{label:'Sim, todo o tópico',run:()=>{if(buGuideMarkRead(f.b[0]))buGuideOpen(buGuideAfterBlock(f.b[0]));else toast('Não foi possível salvar.')}},{label:'Ainda não, voltar ao tópico',run:()=>buGuideOpen({r:'trilha/'+f.g.id+'/'+f.b[0],block:f.b[0]})}]);
+   }
+   const next=arts.slice(idx+1).find(leiMarcavel);
+   return buGuideOpen(next?{r:leiRota(n,next,v,parts[5]==='consulta')}:buGuideNext());
+  }catch(e){toast('Não foi possível carregar a lei. Tente novamente.');return;}
+ }
+ buGuideClear();buGuideOpen(buGuideNext());
+}
+function buGuideFinishQuiz(r){
+ const f=buGuideFind(/^trilha-q-([a-z0-9]+)/.exec(r)?.[1]);buGuideClear();
+ if(f)return buGuideOpen(buGuideAfterBlock(f.b[0]));
+ return buGuideOpen(buGuideNext('',false));
+}
+window.addEventListener('pagehide',buGuideCapture);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)buGuideCapture()});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-guide-block]');if(b)LS.set(BU_GUIDE_BLOCK,b.dataset.guideBlock);},true);
+
 function buTrilhaPage(){
  const parts=location.hash.slice(1).split('/'),id=parts[1]||LS.get(P+'trilha-materia-v1','cf'),g=BU_TRILHA.find(x=>x.id===id)||BU_TRILHA[0];
  LS.set(P+'trilha-materia-v1',g.id);
@@ -3853,11 +4002,12 @@ function buTrilhaPage(){
  const get=b=>buTrilhaStatus(b,state);
  const total=g.blocos.filter(b=>get(b).done).length;
  const next=buTrilhaNext(g,state),opened=g.blocos.find(b=>b[0]===parts[2])||next;
+ if(parts[2]&&opened?.[0]===parts[2]){LS.set(BU_GUIDE_BLOCK,opened[0]);buGuideRemember('trilha','trilha/'+g.id+'/'+opened[0],g.nome+' · '+opened[1]);}
  const cards=g.blocos.map((b,i)=>{
  const [key,t,prio,lei,ini,fim,nota,match]=b,{v,r,set,sc,done}=get(b),pend=buTrilhaSet(r,true).qs.length-set.qs.length;
  const label=lei?(fim===ini?'Art. '+ini:fim?'Arts. '+ini+'–'+fim:'A partir do art. '+ini+' · por capítulos'):'Teoria dirigida';
  const artLink=lei?'lei-seca/ler/'+lei+'/art-'+ini+'/prova/consulta':'';
- return '<details class="card bu-trilha-step" '+(opened&&key===opened[0]?'open':'')+'><summary><span class="bu-trilha-num">'+(done?'✓':i+1)+'</span><span class="bu-trilha-title"><b>'+esc(t)+'</b><small>'+esc(label)+' · '+esc(prio)+'</small></span><span class="mut">'+(done?'Concluído':v.lido?'Leitura feita':'Pendente')+'</span></summary><p>'+esc(nota)+'</p><div class="row">'+(artLink?'<button class="btn ghost" data-go="'+artLink+'">Ler lei seca</button>':'')+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Abrir aulas</button>':'')+'<button class="sm" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Leitura/teoria concluída (desmarcar)':'Marcar leitura/teoria concluída')+'</button></div><div class="bu-trilha-qs"><b>'+set.qs.length+' questões FCC liberadas'+(pend?' · '+pend+' pendentes de revisão':'')+'</b><span class="mut">'+(sc.done?sc.ok+'/'+sc.done+' acertos · '+sc.pct+'%':'Ainda não respondidas')+'</span></div>'+(set.qs.length?'<div class="row"><button class="btn" data-go="'+r+'">'+(sc.done?'Retomar questões':'Resolver questões do tópico')+'</button>'+(sc.done===sc.n&&sc.pct<80?'<button class="sm" data-act="trilha-rever" data-id="'+key+'">Refazer em nova rodada</button>':'')+'</div>':'<p class="mut">Sem questões liberadas para este tópico. Não será considerado dominado automaticamente; revisar gabaritos/legislação ou complementar o acervo.</p>')+(set.qs.length>0&&set.qs.length<5?'<p class="mut">Amostra pequena: reforce com mais questões antes de considerar domínio consolidado.</p>':'')+'</details>';
+ return '<details class="card bu-trilha-step" '+(opened&&key===opened[0]?'open':'')+'><summary><span class="bu-trilha-num">'+(done?'✓':i+1)+'</span><span class="bu-trilha-title"><b>'+esc(t)+'</b><small>'+esc(label)+' · '+esc(prio)+'</small></span><span class="mut">'+(done?'Concluído':v.lido?'Leitura feita':'Pendente')+'</span></summary><p>'+esc(nota)+'</p><div class="row">'+(artLink?'<button class="btn ghost" data-guide-block="'+key+'" data-go="'+artLink+'">Ler lei seca</button>':'')+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Abrir aulas</button>':'')+'<button class="sm" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Leitura/teoria concluída (desmarcar)':'Marcar leitura/teoria concluída')+'</button></div><div class="bu-trilha-qs"><b>'+set.qs.length+' questões FCC liberadas'+(pend?' · '+pend+' pendentes de revisão':'')+'</b><span class="mut">'+(sc.done?sc.ok+'/'+sc.done+' acertos · '+sc.pct+'%':'Ainda não respondidas')+'</span></div>'+(set.qs.length?'<div class="row"><button class="btn" data-go="'+r+'">'+(sc.done?'Retomar questões':'Resolver questões do tópico')+'</button>'+(sc.done===sc.n&&sc.pct<80?'<button class="sm" data-act="trilha-rever" data-id="'+key+'">Refazer em nova rodada</button>':'')+'</div>':'<p class="mut">Sem questões liberadas para este tópico. Não será considerado dominado automaticamente; revisar gabaritos/legislação ou complementar o acervo.</p>')+(set.qs.length>0&&set.qs.length<5?'<p class="mut">Amostra pequena: reforce com mais questões antes de considerar domínio consolidado.</p>':'')+'</details>';
  }).join('');
  const selector='<div class="bu-trilha-mats">'+buTrilhaOrdenada().map(x=>'<button class="sm '+(x.id===g.id?'bu-trilha-active':'')+'" data-go="trilha/'+x.id+'">'+esc(BU_PRIORIDADE_DPE[x.id].ordem+'. '+x.nome)+'</button>').join('')+'</div>';
  pageWrap('trilha','Minha trilha de estudos','<div class="card bu-trilha-hero"><b>DPE-AM · Assistente Técnico Administrativo</b><p>Um tópico por vez: leitura → questões FCC → correção → avanço. Prioridades são pedagógicas, não percentuais de cobrança.</p>'+selector+'<h3>'+esc(g.nome)+'</h3><p class="mut">'+esc(buPrioridadeInfo(g.id))+'</p><p class="mut">'+esc(buPrioridadeDetalhe(g.id))+'</p><p>'+Math.round(total/g.blocos.length*100)+'% consolidado · '+total+'/'+g.blocos.length+' tópicos com leitura e aproveitamento mínimo de 80%</p><div class="bar"><i style="width:'+Math.round(total/g.blocos.length*100)+'%"></i></div>'+(next?'<p><b>Próximo passo:</b> '+esc(next[1])+'</p>':'<p>Primeira passagem concluída. Faça revisão e simulado da matéria.</p>')+'</div>'+cards+'<p class="mut">Roteiro baseado no Anexo II do Edital 01/2026. Questões selecionadas por fundamento legal principal ou classificação temática; não representam cobertura integral do edital. Leia somente o intervalo indicado e volte à trilha.</p>');
@@ -3867,7 +4017,9 @@ const PAGES={home,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:que
 function render(){
   document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
-  leiSairLeitor(r);save();stopVoice();
+  const enteringHome=r==='home'&&(first||buGuideLastScreen!=='home'),initialResume=first&&buGuideState().pending?.r===r;
+  buGuideCapture();leiSairLeitor(r);save();stopVoice();buGuideVisible='';buGuideLastScreen=r;
+  if(buGuideSkip===r)buGuideSkip='';
   if(retornoQuestaoLei&&!r.startsWith('lei-seca'))retornoQuestaoLei=null;
   if(first){first=false;}
   route=r;SET=getSet(r);hideHL();closeDlg();TOOL=null;FOC=null;
@@ -3877,7 +4029,10 @@ function render(){
     if(!dpeAtualizaTempo()){save();quiz()}}
   else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='trilha'||r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else (PAGES[r]||home)();
     if(empty)toast(r==='rev-erros'?'Nenhum erro pendente para revisar 👏':r==='rev-esp'?'Nada vencido na revisão espaçada hoje 👏':'Ainda não há questões importadas aqui')}
-  window.scrollTo(0,0)}
+  window.scrollTo(0,0);
+  if(buGuideFinalize===r){buGuideFinalize='';if(S&&SET){if(!S.fin&&SET.qs.every(id=>S.sent[id]!==undefined))finalize();if(S.fin){buGuideFinishQuiz(r);return;}}}
+  if(enteringHome||initialResume)buGuideOffer();
+}
 
 /* ---------- cabeçalho ---------- */
 const TABS=[['home','Início','home'],['questoes','Questões','qs'],['simulados','Simulados','sim'],['lei-seca','Lei seca','book'],['desempenho','Painel','des']];
