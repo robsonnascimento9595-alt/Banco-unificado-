@@ -71,6 +71,8 @@
      if(!obj(l)||!obj(r)){v[id]=l||r;continue;}
      const both={...r,...l},newer=Number(l.updatedAt||0)>Number(r.updatedAt||0)?l:r;
      v[id]={...both,...newer,artigosLidos:{...r.artigosLidos,...l.artigosLidos},round:Math.max(l.round||0,r.round||0)};
+     for(const aid of new Set([...Object.keys(l.artigosLidos||{}),...Object.keys(r.artigosLidos||{})]))if(clean(aid)&&(l.artigosLidos?.[aid]===true||r.artigosLidos?.[aid]===true))v[id].artigosLidos[aid]=true;
+     if(l.primeiraPassagem||r.primeiraPassagem)v[id].primeiraPassagem=true;
      // Preserve independently completed articles and theory; an explicit newer reset is honored by three-way merge when only one side changed.
      v[id].lido=!!(l.lido||r.lido);
     }
@@ -108,6 +110,24 @@
  }
  function message(t){status=t;const node=document.getElementById('bu-sync-status');if(node)node.textContent=t;const badge=document.getElementById('bu-sync-badge');if(badge)badge.textContent=t;}
  function backup(data,name='banco-unificado-antes-da-nuvem'){const u=URL.createObjectURL(new Blob([JSON.stringify({app:'banco-unificado',versao:4,dados:data})],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name+'-'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
+ async function integrateFile(file){
+  if(!file||busy||reloading)return;
+  busy=true;
+  try{
+   const j=JSON.parse(await file.text());
+   if(j?.app!=='banco-unificado'||!obj(j.dados))throw Error('Selecione um backup completo do Banco Unificado (.json).');
+   const incoming=Object.fromEntries(Object.entries(j.dados).filter(([k,v])=>valid(k)&&typeof v==='string'));
+   if(!Object.keys(incoming).length)throw Error('O arquivo não contém progresso de estudo.');
+   window.BUStudy?.flush?.();
+   const local=snapshot(),merged=mergeSnapshots(local,incoming,null);
+   if(canonical(merged.data)===canonical(local)){message('Este aparelho já contém os dados desse backup.');return;}
+   if(!confirm('Integrar o backup do outro aparelho com o progresso atual? Uma cópia de segurança será baixada antes de aplicar.'))return;
+   backup(local,'banco-unificado-antes-da-integracao');
+   restore(merged.data,local);window.BUStudy?.beforeRestore?.();
+   message('Backup integrado. O progresso dos dois aparelhos foi reunido.');
+   reloading=true;location.replace(location.pathname+location.search+'#home');location.reload();
+  }catch(e){message(e.message||'Não foi possível integrar o arquivo.');}finally{busy=false;}
+ }
  function db(){return new Promise((resolve,reject)=>{const q=indexedDB.open('banco-unificado-sync-private',1);q.onupgradeneeded=()=>q.result.createObjectStore('private');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
  async function storage(mode,fn){const d=await db();try{return await new Promise((resolve,reject)=>{const tx=d.transaction('private',mode),q=fn(tx.objectStore('private'));tx.oncomplete=()=>resolve(q.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Armazenamento interrompido.'));});}finally{d.close();}}
  async function persist(){
@@ -170,11 +190,12 @@
   catch(_){message('Conecte a nuvem privada neste aparelho para sincronizar.');}
   })();return readyPromise;
  }
- function mount(host){if(!host)return;host.innerHTML='<h2>Sincronização privada · tablet e celular</h2><p class="mut">Use as mesmas duas chaves nos aparelhos. O progresso é criptografado antes de sair do navegador; as chaves não vão para o GitHub.</p><label>Chave de acesso<input id="bu-sync-token" class="inp" type="password" autocomplete="off"></label><label>Senha de criptografia (mínimo 32 caracteres)<input id="bu-sync-pass" class="inp" type="password" autocomplete="off"></label><label><input type="checkbox" id="bu-sync-remember" checked> Manter conectado neste aparelho pessoal</label><div class="row"><button id="bu-sync-unlock" class="btn">Conectar e integrar</button><button id="bu-sync-lock" class="sm">Desconectar</button></div><p id="bu-sync-status" role="status" class="mut"></p><div class="row"><button id="bu-sync-check" class="btn">Sincronizar agora</button><button id="bu-sync-archive" class="sm">Baixar versões divergentes</button></div><p class="mut">Envio automático após alterações de estudo, com conferência a cada 10 segundos enquanto o app está aberto. Ao abrir ou retornar ao app, o progresso mais recente é integrado antes da retomada, desde que você não tenha começado a interagir. Durante o estudo ativo, o envio continua sem trocar sua tela. Se houver divergências no mesmo item, as duas versões ficam preservadas no arquivo de histórico. Faça também backups periódicos pelo Perfil.</p>';
+ function mount(host){if(!host)return;host.innerHTML='<h2>Sincronização privada · tablet e celular</h2><p class="mut">Use as mesmas duas chaves nos aparelhos. O progresso é criptografado antes de sair do navegador; as chaves não vão para o GitHub.</p><label>Chave de acesso<input id="bu-sync-token" class="inp" type="password" autocomplete="off"></label><label>Senha de criptografia (mínimo 32 caracteres)<input id="bu-sync-pass" class="inp" type="password" autocomplete="off"></label><label><input type="checkbox" id="bu-sync-remember" checked> Manter conectado neste aparelho pessoal</label><div class="row"><button id="bu-sync-unlock" class="btn">Conectar e integrar</button><button id="bu-sync-lock" class="sm">Desconectar</button></div><p id="bu-sync-status" role="status" class="mut"></p><div class="row"><button id="bu-sync-check" class="btn">Sincronizar agora</button><button id="bu-sync-archive" class="sm">Baixar versões divergentes</button></div><label for="bu-sync-file">Integrar backup do outro aparelho (sem substituir o atual)</label><input id="bu-sync-file" class="inp" type="file" accept=".json,.txt,application/json,text/plain"><button id="bu-sync-import" class="btn ghost">Integrar backup do tablet ou celular</button><p class="mut">Não precisa de conexão à nuvem para integrar um arquivo de backup. Exporte o arquivo pelo Perfil no outro aparelho.</p><p class="mut">Envio automático após alterações de estudo, com conferência a cada 10 segundos enquanto o app está aberto. Ao abrir ou retornar ao app, o progresso mais recente é integrado antes da retomada, desde que você não tenha começado a interagir. Durante o estudo ativo, o envio continua sem trocar sua tela. Se houver divergências no mesmo item, as duas versões ficam preservadas no arquivo de histórico. Faça também backups periódicos pelo Perfil.</p>';
   const get=id=>document.getElementById(id);
   get('bu-sync-unlock').onclick=async()=>{if(busy)return;const a=get('bu-sync-token').value.trim(),p=get('bu-sync-pass').value,keep=get('bu-sync-remember').checked;if(a.length<32||p.length<32||a===p){message('Use duas chaves distintas de pelo menos 32 caracteres.');return;}await lock();busy=true;get('bu-sync-token').value='';get('bu-sync-pass').value='';try{key=await derive(p);token=a;const remote=await api();if(remote.payload)await unpack(remote.payload);remember=keep;await persist();startAuto();message('Conectado. Integrando progresso…');}catch(e){stop();message(e.message);}finally{busy=false;}if(key)await check(true);};
   get('bu-sync-lock').onclick=()=>{if(!busy)lock();};
   get('bu-sync-check').onclick=()=>{if(!key){message('Conecte primeiro com as mesmas chaves do outro aparelho.');return;}check(true);};
+  get('bu-sync-import').onclick=()=>{const f=get('bu-sync-file').files[0];if(!f){message('Selecione o arquivo de backup do outro aparelho.');return;}integrateFile(f);};
   get('bu-sync-archive').onclick=()=>{const raw=localStorage.getItem(ARCH);if(!raw){message('Não há versões divergentes arquivadas.');return;}backup({[ARCH]:raw},'banco-unificado-versoes-divergentes');};
   message(status||(key?'Conectado · revisão '+base:'Conecte os dois aparelhos com as mesmas chaves.'));
  }
