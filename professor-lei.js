@@ -114,7 +114,7 @@
   // Long press selects a legal device. Short taps belong to the annotation engine.
   const penDrawing=e=>e.pointerType==='pen'||e.target.closest?.('.lei-desenho-svg.ativo');
   const finishLawPress=e=>{
-    if(!canSelectLaw()||!protectedLawTarget(e.target)||e.pointerType==='pen')return false;
+    if(!canSelectLaw()||!protectedLawTarget(e.target)||e.pointerType==='pen'||window.BUAnnotationHasText?.(e)===false)return false;
     const chosen=lawTapPart(e);if(!chosen||!selectLawPart(chosen))return false;
     lastLawTap={key:current.key,chosen,time:performance.now()};return true;
   };
