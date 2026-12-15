@@ -1195,7 +1195,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=113"></script>
+<script src="professor-lei.js?v=114"></script>
 <script src="sync-privado.js?v=merge6"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -7796,7 +7796,7 @@ function buErrorOffer(qi,q,k,force=false){
 }
 
 /* Explicação individual: nunca marca, risca, confirma ou registra uma resposta. */
-function buAltExplain(qi,k,trigger){
+function buAltExplain(qi,k,trigger,autoStart=false){
   const q=QB[qi],host=$('qm'),alt=trigger?.closest('.alt');
   if(!q||!host||!alt||!host.contains(alt)||!Number.isInteger(k)||k<0||k>=q.o.length||S?.tab!=='q')return;
   const previous=host.querySelector('.bu-alt-offer');
@@ -7808,18 +7808,21 @@ function buAltExplain(qi,k,trigger){
   const prompt=document.createElement('p');prompt.style.margin='8px 0';prompt.textContent='Quer que eu explique por que essa alternativa está certa ou errada?';
   const actions=document.createElement('div');actions.className='row';actions.style.flexWrap='wrap';
   const button=text=>{const b=document.createElement('button');b.type='button';b.className='sm';b.textContent=text;return b};
-  const yes=button('Sim, me explique'),no=button('Continuar questão'),listen=button('Ouvir novamente');listen.hidden=true;
+  const yes=button('Sim, me explique'),no=button('Continuar questão'),listen=button('Ouvir novamente'),next=button('Entendi · próxima'),again=button('Não entendi'),talk=button('Falar com a professora');for(const b of [listen,next,again,talk])b.hidden=true;
   yes.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';
   const comment=document.createElement('p');comment.className='bu-alt-comment';comment.hidden=true;comment.setAttribute('aria-live','polite');
-  actions.append(yes,listen,no);card.append(heading,prompt,comment,actions);
+  actions.append(yes,next,again,talk,listen,no);card.append(heading,prompt,comment,actions);
   if(S.mode==='final'&&!S.fin){const warning=document.createElement('small');warning.className='mut';warning.textContent='A explicação antes do fim transforma esta questão em treino assistido.';card.insertBefore(warning,actions);}
   alt.after(card);alt.classList.add('bu-alt-focus');trigger.setAttribute('aria-expanded','true');
-  let spoken='',started=false;
+  let started=false;
   const active=()=>card.isConnected&&SET?.qs[S.cur]===qi&&S?.tab==='q';
-  const dismiss=()=>{if(started){stopVoice();window.BUProfessor?.stopAlternative?.();}alt.classList.remove('bu-alt-focus');trigger.setAttribute('aria-expanded','false');card.remove()};
+  const advance=()=>{if(!active())return;const target=[...host.querySelectorAll('.alt .lt[data-act="bu-alt-explain"]')].find(b=>Number(b.dataset.k)>k&&b.getClientRects().length);dismiss();if(target){buAltExplain(qi,+target.dataset.k,target,true);target.scrollIntoView({block:'center',behavior:'smooth'});}else toast('Explicações concluídas. Continue resolvendo a questão.');};
+  const understood=()=>advance();document.addEventListener('bu-alt-understood',understood,{signal:(card.buController=new AbortController()).signal});
+  next.onclick=advance;
+  const dismiss=()=>{card.buController.abort();if(started){stopVoice();window.BUProfessor?.stopAlternative?.();}alt.classList.remove('bu-alt-focus');trigger.setAttribute('aria-expanded','false');card.remove()};
   card.buDismiss=dismiss;no.onclick=dismiss;card.addEventListener('click',e=>e.stopPropagation());
-  const play=()=>{if(!active()||!spoken)return;started=true;stopVoice();speak(spoken)};
-  listen.onclick=play;
+  talk.onclick=()=>{const on=window.BUProfessor?.talkAlternative?.();if(typeof on!=='boolean')return toast('Aguarde a conexão da professora.');talk.textContent=on?'Concluir fala':'Falar com a professora';};
+  again.onclick=()=>{if(!window.BUProfessor?.askAlternative?.('Não entendi. Explique a mesma alternativa de maneira mais simples, usando um exemplo diferente. No final, pergunte se entendi e aguarde.'))toast('Aguarde a conexão da professora ou tente ouvir novamente.');};
   yes.onclick=async()=>{
     if(!active())return;
     yes.disabled=true;prompt.hidden=true;comment.hidden=false;
@@ -7836,10 +7839,10 @@ function buAltExplain(qi,k,trigger){
       stopVoice();
       if(!window.BUProfessor?.explainAlternative?.(context,L[k]))return false;
       started=true;comment.textContent=note?result+' '+note:'A professora ao vivo foi acionada para analisar esta alternativa. Acompanhe o áudio; se não conectar, confira a configuração de voz na mascote.';
-      yes.hidden=true;listen.hidden=false;listen.textContent='Ouvir novamente';listen.onclick=launchLive;no.textContent='Fechar explicação';return true;
+      yes.hidden=true;for(const b of [listen,next,again,talk])b.hidden=false;listen.textContent='Ouvir novamente';listen.onclick=launchLive;no.textContent='Fechar explicação';talk.textContent='Falar com a professora';return true;
     };
+    if(launchLive())return;
     if(!note){
-      if(launchLive())return;
       comment.textContent='Buscando uma explicação específica…';
       try{
         const sample=await use('sample');
@@ -7854,9 +7857,9 @@ function buAltExplain(qi,k,trigger){
       if(!note){comment.textContent='Não foi possível conectar à professora para gerar a explicação. Tente novamente ou confira a configuração de voz.';yes.disabled=false;yes.textContent='Tentar novamente';no.textContent='Fechar';return;}
     }
     if(!active())return;
-    spoken=result+' '+note;
-    comment.textContent=spoken;yes.hidden=true;listen.hidden=false;no.textContent='Fechar explicação';play();
+    comment.textContent=result+' '+note;yes.hidden=false;yes.disabled=false;yes.textContent='Tentar conectar a voz ao vivo';next.hidden=false;no.textContent='Fechar explicação';
   };
+  if(autoStart)yes.click();
 }
 function questao(m){
   document.getElementById('bu-error-offer')?.remove();
