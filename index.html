@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(function(){let v='deus';try{const s=localStorage.getItem('bu-edition-v2');if(['pro','max','deus'].includes(s))v=s}catch(e){}document.documentElement.dataset.edition=v;document.documentElement.dataset.theme=v==='pro'?'light':'dark'})();</script>
+<script>(function(){let v='deus';try{const s=localStorage.getItem('bu-edition-v3');if(['pro','max','deus'].includes(s))v=s}catch(e){}document.documentElement.dataset.edition=v;document.documentElement.dataset.theme=v==='max'?'dark':'light'})();</script>
 <title>Banco Unificado</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#090b10"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#244e7b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Banco Unificado FCC: aplicativo de estudos para concursos com banco com 540 questões de 9 provas reais da FCC (versão 10) (com a imagem do caderno original de cada questão), uma questão por tela, cronômetro, marca-texto, riscos, anotações, professor particular com mascote, simulados, revisões, painel de desempenho e atualização do banco por arquivos JSON com status legislativo. Visual verde-oliva, creme e dourado, com cabeçalho verde, cartões arredondados e um mascote de óculos acenando na tela inicial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&display=swap" rel="stylesheet">
 <style>
@@ -1051,6 +1051,38 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-edition=pro] .bu-edition-switch [data-bu-edition=pro],:root[data-edition=max] .bu-edition-switch [data-bu-edition=max],:root[data-edition=deus] .bu-edition-switch [data-bu-edition=deus]{background:var(--card);color:var(--bu-accent);box-shadow:0 1px 4px #0002}
 @media(max-width:520px){:root[data-edition=deus] #app .bu-study-now:has(.bu-deus-ring){padding-right:16px}:root[data-edition=deus] .bu-deus-ring{position:static;transform:none;width:76px;height:76px;margin:12px 0 0}.bu-deus-ring strong{font-size:22px}.bu-deus-ring small{font-size:9px}.bu-edition-switch button{padding:5px 6px}.bu-premium-brand small{letter-spacing:0!important}:root[data-edition=deus] .bu-exam-count strong{font-size:24px}}
 @media(max-width:360px){.bu-premium-brand .bu-brandmark{display:none}.bu-premium-brand{font-size:12px}.bu-edition-switch button{font-size:9px;padding:5px 4px}}
+
+/* DEUS azul — leitura confortável, superfícies de baixo brilho visual. */
+:root[data-edition=deus]{color-scheme:light;--bg:#e9eef1;--card:#f8f7f2;--line:#cdd7df;--ink:#253443;--mut:#526373;--pc:#f8f7f2;--g9:#213e5d;--g8:#355b7e;--g7:#30587c;--g1:#e4edf4;--gold:#547da0;--gold2:#e4edf4;--bu-accent:#355f86;--bu-on-accent:#fff;--bu-hero:#e3ebf3;--bu-hero2:#f1f4f6;--ok:#2d6a46;--okb:#448363;--bad:#a92f36;--badbg:#f8e8e7;--yb:#f4ecd6;--yl:#b5a16b}
+:root[data-edition=deus] #app>.top,:root[data-edition=deus] .bu-premium-head,:root[data-edition=deus] #app .qh{background:#f3f5f5;color:var(--ink);border-color:var(--line)}
+:root[data-edition=deus] .bu-premium-brand small{color:#426786}
+:root[data-edition=deus] .bu-brandmark{background:#355b7e;color:#f6f7f5;border-color:#355b7e}
+:root[data-edition=deus] #app .bu-study-now{background:linear-gradient(115deg,#e1eaf3,#f2f5f6);border-color:#b9ccdd;color:var(--ink)}
+:root[data-edition=deus] #app .bu-study-now h2,:root[data-edition=deus] .bu-study-phase{color:#203a53}
+:root[data-edition=deus] .bu-study-eyebrow,:root[data-edition=deus] .bu-study-sub,:root[data-edition=deus] .bu-study-now p{color:#42617d}
+:root[data-edition=deus] .bu-study-steps span{background:#f3f6f8;color:#42617d;border-color:#c4d1dc}
+:root[data-edition=deus] .bu-study-steps span.is-current,:root[data-edition=deus] .bu-study-action{background:#355f86;color:#fff;border-color:#355f86}
+:root[data-edition=deus] .bu-study-steps span.is-done{background:#e2efe5;color:#28613f;border-color:#b5d1bc}
+:root[data-edition=deus] .bu-deus-ring{background:conic-gradient(#547da0 calc(var(--p)*1%),#c8d7e4 0)}
+:root[data-edition=deus] .bu-deus-ring>span{background:#f4f5f2}
+:root[data-edition=deus] .bu-deus-ring strong{color:#30587c}
+:root[data-edition=deus] .bu-deus-ring small{color:#526373}
+:root[data-edition=deus] .bu-subject-row.selected{background:#e5edf3}
+:root[data-edition=deus] .bu-subject-bar i{background:#87a5be}
+:root[data-edition=deus] .bu-subject-bar em{background:#416e95}
+:root[data-edition=deus] #app .bu-home-aside .card{border-color:var(--line)}
+:root[data-edition=deus] #app .qh .ib{color:#30587c}
+:root[data-edition=deus] #app .qcard,:root[data-edition=deus] #app .alt{background:#f8f7f2;color:var(--ink)}
+:root[data-edition=deus] #app .alt.ok{background:#e3efe5}
+:root[data-edition=deus] #app .alt.bad{background:var(--badbg)}
+:root[data-edition=deus] #app .alt.sel:not(.ok):not(.bad){background:#e5edf4}
+:root[data-edition=deus] #app .lei-leitor:not(.lei-escuro){background:#f8f7f2;color:#253443}
+:root[data-edition=deus] body.lei-full:has(.lei-leitor:not(.lei-escuro)){background:#f8f7f2}
+:root[data-edition=deus] body.lei-full .lei-leitor:not(.lei-escuro){background:#f8f7f2;color:#253443}
+:root[data-edition=deus] body.lei-full .lei-leitor:not(.lei-escuro) .lei-bot,:root[data-edition=deus] body.lei-full .lei-leitor:not(.lei-escuro) .lei-rail{background:#f1f3f1;border-color:#cdd7df}
+:root[data-edition=deus] #app .lei-leitor:not(.lei-escuro) .lei-texto [data-lei-tema]::before{background:#e5edf3;color:#315779;border-color:#7997b0}
+:root[data-edition=deus] #app .lei-leitor:not(.lei-escuro) .lei-redacao-nova,:root[data-edition=deus] #app .lei-leitor:not(.lei-escuro) .lei-redacao-nova .lei-n{color:#244e7b}
+:root[data-edition=deus] #app .bu-rail-toggle[aria-expanded=true]{background:#e4edf4}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3862,10 +3894,10 @@ document.addEventListener('click',e=>{
  const b=e.target.closest?.('[data-bu-edition]');if(!b)return;
  const v=b.dataset.buEdition;if(!['pro','max','deus'].includes(v))return;
  document.documentElement.dataset.edition=v;
- document.documentElement.dataset.theme=v==='pro'?'light':'dark';
- try{localStorage.setItem('bu-edition-v2',v)}catch(e){}
+ document.documentElement.dataset.theme=v==='max'?'dark':'light';
+ try{localStorage.setItem('bu-edition-v3',v)}catch(e){}
  document.querySelectorAll('[data-bu-edition]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.buEdition===v)));
- document.querySelector('meta[name="theme-color"]')?.setAttribute('content',v==='pro'?'#edf0f4':v==='max'?'#1a1d22':'#090b10');
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',v==='pro'?'#edf0f4':v==='max'?'#1a1d22':'#244e7b');
 });
 const buPrazo=id=>['cf','adm','port'].includes(id)?'23/01':'30/01';
 /* Radar: latest answer per distinct question, not repeated-attempt averages. */
@@ -4343,7 +4375,7 @@ function leiGravar(e) {
   toast('Sem espaço para salvar a leitura neste aparelho.');
   return false;
 }
-const leiPref=(e,k,padrao)=>e.preferencias[k]?.v??padrao;
+const leiPref=(e,k,padrao)=>k==='tema'&&document.documentElement.dataset.edition==='deus'?(e.preferencias['tema-azul-v3']?.v??'claro'):(e.preferencias[k]?.v??padrao);
 const leiCiclo=e=>{let n=1;while(e.ciclos[n])n++;return n};
 const leiRota=(n,a,v='prova',consulta=false)=>'lei-seca/ler/'+n.id+'/'+(a?.id||'inicio')+'/'+v+(consulta?'/consulta':'');
 const leiMarcavel=a=>a.status!=='vetado/revogado';
@@ -6167,7 +6199,7 @@ function leiImportavel(e) {
        if(/^foco-estudo:[a-z0-9-]{1,40}\/[a-z0-9-]{1,40}$/.test(k))return d.v&&typeof d.v==='object'&&!Array.isArray(d.v)&&Object.keys(d.v).every(x=>['manual','parei','voz'].includes(x))&&(d.v.manual===undefined||typeof d.v.manual==='boolean')&&(d.v.parei===undefined||typeof d.v.parei==='boolean')&&(d.v.voz===undefined||['iniciado','concluido'].includes(d.v.voz));
        if(k==='meta')return Number.isInteger(d.v)&&d.v>=1&&d.v<=100;
       if(k==='fonte')return Number.isInteger(d.v)&&d.v>=14&&d.v<=30;
-      if(k==='tema')return ['claro','escuro'].includes(d.v);
+      if(k==='tema'||k==='tema-azul-v3')return ['claro','escuro'].includes(d.v);
       if(k==='modo')return ['integral','destaques','lacunas','questoes'].includes(d.v);
       if(k==='auto')return typeof d.v==='boolean';
       if(/^ordem:\d+$/.test(k))return Array.isArray(d.v)&&d.v.length<=40&&d.v.every(id=>/^[a-z0-9-]{1,40}$/.test(id));
@@ -6188,7 +6220,7 @@ function leiMesclar(local,entrada) {
 }
 function leiAjuste(k,v){
   leiSalvarTempo();leiSalvarPosicao();
-  const e=leiEstado();e.preferencias[k]={v,t:Date.now()};
+  const e=leiEstado();e.preferencias[k==='tema'&&document.documentElement.dataset.edition==='deus'?'tema-azul-v3':k]={v,t:Date.now()};
   if(leiGravar(e))leiPagina(location.hash.slice(1));
 }
 function leiSalvarTempo() {
