@@ -22,3 +22,39 @@ self.addEventListener('fetch',event=>{
     }
   })());
 });
+
+/* Controles do modo fone na central de notificações do Android. */
+const foneTag='bu-professor-fone';
+self.addEventListener('message',event=>{
+  const d=event.data;
+  if(!d||!['bu-fone-notification','bu-fone-close'].includes(d.type)||!event.source?.id)return;
+  event.waitUntil((async()=>{
+    const current=await self.registration.getNotifications({tag:foneTag});
+    if(d.type==='bu-fone-close'){
+      for(const n of current)if(n.data?.clientId===event.source.id)n.close();
+      return;
+    }
+    await self.registration.showNotification('Banco Unificado · Modo fone',{
+      body:d.listening?'Ouvindo sua pergunta — toque em Concluir.':d.paused?'Aula pausada — toque em Continuar.':'Aula em andamento — controle por aqui.',
+      icon:new URL('icon-192.png',self.registration.scope).href,
+      tag:foneTag,silent:true,renotify:false,requireInteraction:true,
+      data:{clientId:event.source.id},
+      actions:[{action:'pause',title:d.paused?'▶ Continuar':'⏸ Pausar'},{action:'talk',title:d.listening?'✓ Concluir':'🎙 Falar'}]
+    });
+  })());
+});
+self.addEventListener('notificationclick',event=>{
+  if(event.notification.tag!==foneTag)return;
+  const id=event.notification.data?.clientId,action=event.action;
+  event.notification.close();
+  event.waitUntil((async()=>{
+    const client=id?await self.clients.get(id):null;
+    if(!client)return;
+    if(action==='pause'||action==='talk'){
+      client.postMessage({type:'bu-fone-action',action});
+    }else{
+      await client.focus().catch(()=>{});
+      client.postMessage({type:'bu-fone-action',action:'refresh'});
+    }
+  })());
+});
