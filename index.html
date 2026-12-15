@@ -4082,7 +4082,7 @@ function buTrilhaFimHTML(){
  const f=buTrilhaFimContext();if(!f)return '';
  if(!S.fin)return '<section class="card" style="margin:12px 0"><b>Todas as questões do bloco respondidas</b><div class="actions"><button type="button" class="btn" data-act="trilha-finalizar-bloco">Finalizar bloco</button></div></section>';
  const x=buTrilhaStatus(f.b),sc=score(route,SET,S),t=x.treino;
- return '<section class="card" style="margin:12px 0" aria-label="Bloco finalizado"><b>✓ Bateria finalizada · '+esc(f.b[1])+'</b><p>'+sc.done+'/'+sc.n+' questões corrigidas · '+sc.ok+' acertos · '+sc.pct+'%</p><p class="mut">'+(x.v.lido&&t.ready?'Meta de domínio atingida.':(x.pass?'Primeira passagem concluída. Reforço registrado para revisão. ':'Ainda há reforço ou teoria pendente. ')+esc(buEscadaStatus(x))+'.')+'</p><div class="actions">'+(f.next?'<button class="btn" data-act="trilha-fim-proximo">Próximo bloco · '+esc(f.next[1])+' ›</button>':'')+'<button class="btn ghost" data-act="trilha-fim-painel">Ver todos os blocos</button></div></section>';
+ return '<section class="card" style="margin:12px 0" aria-label="Bloco finalizado"><b>✓ Bateria finalizada · '+esc(f.b[1])+'</b><p>'+sc.done+'/'+sc.n+' questões corrigidas · '+sc.ok+' acertos · '+sc.pct+'%</p><p class="mut">'+(x.v.lido&&t.ready?'Meta de domínio atingida.':(x.pass?'Primeira passagem concluída. Reforço registrado para revisão. ':'Ainda há reforço ou teoria pendente. ')+esc(buEscadaStatus(x))+'.')+'</p><div class="actions">'+('<button class="btn" data-act="trilha-fim-proximo">Fechar e avançar'+(f.next?' · '+esc(f.next[1]):'')+' ›</button>')+'<button class="btn ghost" data-act="trilha-fim-painel">Ver todos os blocos</button></div></section>';
 }
 function buTrilhaNext(g,state){
  return g.blocos.find(b=>!!buGuideStep(g,b,state));
@@ -4092,7 +4092,7 @@ function buTrilhaLabel(b){const [, , ,lei,ini,fim]=b;return lei?(fim===ini?'Art.
 
 /* Orientador de estudos: leitura declarada não equivale a domínio comprovado. */
 const BU_GUIDE=P+'orientador-v1',BU_GUIDE_BLOCK=P+'orientador-bloco-v1';
-let buGuideVisible='',buGuideLastScreen='',buGuideRestore=null,buGuideFinalize='',buGuideSkip='';
+let buGuideVisible='',buGuideLastScreen='',buGuideRestore=null,buGuideFinalize='',buGuideSkip='',buGuideQuizEntry='';
 const buGuideState=()=>LS.get(BU_GUIDE,{});
 function buGuideFind(id){for(const g of BU_TRILHA){const b=g.blocos.find(x=>x[0]===id);if(b)return {g,b};}return null}
 // Only the current cycle task can occupy the orientador's priority slot.
@@ -4180,7 +4180,13 @@ function buGuideLawAdvance(ctx,n,a){
  buGuideClear();
  const x=buTrilhaStatus(ctx.b);
  if(document.body.classList.contains('lei-full')){document.body.classList.remove('lei-full');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}
- buGuideOpen({r:x.set.qs.length?x.r:'trilha/'+ctx.g.id+'/'+ctx.b[0],block:ctx.b[0]});
+ if(!x.set.qs.length){
+   toast('Teoria concluída. Sem questões disponíveis neste bloco; lacuna mantida para revisão.');
+   return buGuideOpen(buGuideNext());
+ }
+ if(x.pass){buCicloRegistrarPassagem(ctx.b[0]);return buGuideOpen(buGuideNext());}
+ buGuideQuizEntry=x.r;
+ return buGuideOpen({r:x.r,block:ctx.b[0]});
 }
 function buGuideStep(g,b,state){
  const x=buTrilhaStatus(b,state),base='trilha/'+g.id+'/'+b[0];
@@ -4450,7 +4456,7 @@ function render(){
   if(retornoQuestaoLei&&!r.startsWith('lei-seca'))retornoQuestaoLei=null;
   if(first){first=false;}
   route=r;SET=getSet(r);hideHL();closeDlg();TOOL=null;FOC=null;
-  if(SET&&SET.qs.length){S=Object.assign(blank(),estadoConjunto(r));SET={...SET,qs:retomaOrdem(S,SET.qs)};S.cur=retomaPosicao(S,SET.qs);S.qs=SET.qs.slice();if(SET.kind==='dpe-sab'){S.mode='final';S.paused=S.fin}
+  if(SET&&SET.qs.length){S=Object.assign(blank(),estadoConjunto(r));SET={...SET,qs:retomaOrdem(S,SET.qs)};S.cur=retomaPosicao(S,SET.qs);S.qs=SET.qs.slice();if(buGuideQuizEntry===r){buGuideQuizEntry='';const next=SET.qs.findIndex(id=>S.sent[id]===undefined);S.tab=next>=0?'q':'r';if(next>=0)S.cur=next;}if(SET.kind==='dpe-sab'){S.mode='final';S.paused=S.fin}
     LS.set(P+'last',r);
     if(SET.kind==='rr'){const l=LS.get(P+'rrlist',[]);if(!l.includes(r)){l.unshift(r);LS.set(P+'rrlist',l.slice(0,60))}}
     if(!dpeAtualizaTempo()){save();quiz()}}
@@ -6748,7 +6754,8 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   const gp=guided?buGuideLawProgress(guided):null;
   const posLabel=gp?gp.read+' de '+gp.total+' lidos':(i+1)+' de '+artigos.length;
   const posPct=gp?gp.pct:Math.round((i+1)*100/artigos.length);
-  const nextLabel=guided?(i===artigos.length-1?'Concluir e resolver questões':'Concluir e avançar ›'):'Próximo ›';
+  const guidedRemaining=guided?artigos.filter(item=>item.id!==a?.id&&!LS.get(P+'trilha-dpe-v1',{})[guided.b[0]]?.lido&&!LS.get(P+'trilha-dpe-v1',{})[guided.b[0]]?.artigosLidos?.[item.id]):[];
+  const nextLabel=guided?(!guidedRemaining.length?'Concluir e resolver questões':'Concluir e avançar ›'):'Próximo ›';
   const nextAttrs=guided?'data-act="lei-guia-avancar"':'data-go="'+leiRota(n,artigos[i+1],v,consulta)+'" '+(i<artigos.length-1?'':'disabled');
   const ativa=!consulta&&leiAtiva(e)?.id===n.id, c=leiCiclo(e);
   const ch=a&&leiChaveArt(n,a,v),lc=a&&leiChaveLeitura(c,n,a),marca=e.marcas[ch]?.v||{};
@@ -7795,7 +7802,7 @@ function questao(m){
   ${shown&&!ok&&S.why[qi]?'<p class="mut">Próximo passo: '+esc(MOTIVO_TREINO[S.why[qi]]||'Refaça o assunto.')+'</p>':''}
   ${confiancaHTML(qi,shown,q)}
   ${shown&&!q.anulada&&distratorTags(q).length?`<details class="peg"><summary>Treino de distratores · sinais para conferir</summary><p>${distratorTags(q).map(esc).join(' · ')}</p><p class="mut">Pistas de atenção, não regras de gabarito. Confira as justificativas disponíveis de cada alternativa.</p></details>`:''}
-  <div class="actions"><button class="btn" data-act="send">${sent!==undefined?'Confirmar de novo':'Confirmar resposta'}</button></div>
+  <div class="actions"><button class="btn" data-act="send">${sent!==undefined?'Confirmar de novo':'Confirmar resposta'}</button>${buTrilhaFimContext()?S.fin?'<button class="btn ghost" data-act="trilha-fim-proximo">Fechar e avançar para o próximo bloco ›</button>':'<button class="btn" data-act="trilha-finalizar-bloco">Concluir questões do bloco</button>':''}</div>
   <details class="meta mais"><summary>Mais opções</summary><div class="actions">${S.fin?'':'<button class="btn ghost" data-act="fin">Finalizar</button>'}<button class="btn ghost" data-act="prev" ${S.cur?'':'disabled'}>‹ Anterior</button><button class="btn ghost" data-act="next" ${S.cur<n-1?'':'disabled'}>Próxima ›</button></div></details></div>
   <button class="snav l" data-act="prev" aria-label="Anterior" ${S.cur?'':'disabled'}>${ic('cl')}</button><button class="snav r" data-act="${S.cur<n-1?'next':'fin'}" aria-label="${S.cur<n-1?'Próxima':'Finalizar'}" ${S.cur<n-1||!S.fin?'':'disabled'}>${ic(S.cur<n-1?'cr':'ck')}</button>
   <div class="tb"><div class="tbi">${toolbar(q)}</div></div>`;
@@ -8159,7 +8166,7 @@ function act(a,el,ev){
   if(a==='copyq'){const q=QB[qi],s=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi];copy(`[${q.m}] ${q.e}\nCerta: ${q.a==null?'(gabarito pendente)':L[q.a]+') '+q.o[q.a]}`+(s===undefined?'\nMarquei: (em branco)':s===q.a?`\nMarquei: ${L[s]}) (acertei)`:`\nMarquei: ${L[s]}) ${q.o[s]}`));return}
   if(a==='ink'){leiAnot?.read();inkOn=!inkOn;$('sw').classList.toggle('inkon',inkOn);el.textContent=inkOn?'✋ Parar de escrever':'✏️ Escrever no enunciado';return}
   if(a==='inkclr'){INK&&INK.clear();return}
-  if(a==='fin'){const b=SET.qs.filter(i=>S.sent[i]===undefined).length;S.tab='r';save();quiz();if(b)toast(b+' questão(ões) em branco');return}
+  if(a==='fin'){const b=SET.qs.filter(i=>S.sent[i]===undefined).length;S.tab='r';if(!b&&buTrilhaFimContext()&&!S.fin){finalize();return;}save();quiz();if(b)toast(b+' questão(ões) em branco');return}
   if(a==='fin2'){finalize();return}
   if(a==='reset'){if(el.dataset.ok!=='1'){el.dataset.ok='1';el.textContent='Toque de novo para apagar tudo';return}
     SET.qs.forEach(i=>{LS.del(P+'pad-'+route+'-'+i);LS.del(P+'ink-'+route+'-'+i)});LS.del(SK(route));if(SET.dyn){S=null;render();toast('Nova rodada');return}S=blank();save();quiz();toast('Recomeçado do zero');return}
