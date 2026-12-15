@@ -2613,7 +2613,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=audio109',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=audio110',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2702,6 +2702,13 @@
     if(panel)close();
     showQuickMenu(false);open(ctx,floating,true);return true;
   }
-  window.BUProfessor={lawHeadphones,attach,question,explainError,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
+  function explainAlternative(context,letter){
+    if(!floating?.isConnected||current?.kind!=='questao'||typeof context!=='string'||!context.trim()||!/^[A-E]$/.test(letter))return false;
+    const ctx={...current,key:current.key+':alternative:'+letter,artigo:'Alternativa '+letter,texto:context,leitura:'',versao:'Explicação individual solicitada',board:'',alternativeReview:true};
+    if(panel)close();
+    showQuickMenu(false);open(ctx,floating,true);return true;
+  }
+  function stopAlternative(){if(article?.alternativeReview)close();}
+  window.BUProfessor={lawHeadphones,attach,question,explainError,explainAlternative,stopAlternative,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
   window.addEventListener('pagehide',close);
 })();
