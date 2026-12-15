@@ -721,8 +721,7 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 body.lei-full .lei-leitor>.lei-temas,
 body.lei-full .lei-leitor>.lei-fcc,
 body.lei-full .lei-leitor>.lei-side{display:none!important}
-.lei-leitor:not(.lei-opc-on) .lei-texto [data-lei-tema]::before,
-body.lei-full .lei-leitor .lei-texto [data-lei-tema]::before{content:none!important;display:none!important}
+/* Os títulos temáticos ficam visíveis também na leitura limpa e em tela cheia; são apenas guias editoriais. */
 .lei-leitor:not(.lei-opc-on) .lei-texto :is(.lei-fun,.lei-qd,.lei-peg),
 body.lei-full .lei-leitor .lei-texto :is(.lei-fun,.lei-qd,.lei-peg){display:none!important}
 .lei-leitor>.lei-texto{margin-top:8px}
@@ -5793,7 +5792,17 @@ function leiTemaRotulo(t){
 function leiTemasPlano(n,a,visiveis=a?.texto){
   const texto=a?.texto;if(!Array.isArray(texto)||!Array.isArray(visiveis)||(texto.length<12&&texto.join(' ').length<3500))return [];
   const spec=LEI_TEMAS_CURADOS[n.id+'/'+a.id];let blocks=[];
-  if(spec){const hits=spec.map(([prefix,title,desc],i)=>({start:i===0?0:texto.findIndex(t=>t.startsWith(prefix)),title,desc}));if(hits.every((b,i)=>b.start>=0&&(!i||b.start>hits[i-1].start)))blocks=hits.map((b,i)=>({...b,end:hits[i+1]?.start??texto.length,curated:true}));}
+  if(spec){
+    const clean=t=>String(t).normalize('NFC').trim().replace(/[–—]/g,'-').replace(/\s+/g,' ');
+    const marker=t=>clean(t).match(/^(?:([IVXLCDM]+(?:-[A-Z])?)\s*-|§\s*(\d+)(?:[º°])?(?:\s*[-.]|\s)|(?:Parágrafo único)\b)/i)?.[0]?.replace(/[º°\s.]/g,'').replace(/-$/,'').toUpperCase()||'';
+    let previous=-1;const hits=[];
+    for(const [i,[prefix,title,desc]] of spec.entries()){
+      let start=i===0?0:texto.findIndex((t,k)=>k>previous&&clean(t).startsWith(clean(prefix)));
+      if(start<0){const key=marker(prefix);if(key)start=texto.findIndex((t,k)=>k>previous&&marker(t)===key);}
+      if(start>previous){hits.push({start,title,desc});previous=start;}
+    }
+    if(hits.length>=2)blocks=hits.map((b,i)=>({...b,end:hits[i+1]?.start??texto.length,curated:true}));
+  }
   if(!blocks.length){
     const units=leiTemaUnidades(texto);if(units.length<2)return [];
     let group=[];const flush=()=>{if(!group.length)return;const first=group[0].start,last=group.at(-1).end;
