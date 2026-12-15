@@ -38,7 +38,7 @@ self.addEventListener('message',event=>{
       body:d.listening?'Ouvindo sua pergunta — toque em Concluir.':d.paused?'Aula pausada — toque em Continuar.':'Aula em andamento — controle por aqui.',
       icon:new URL('icon-192.png',self.registration.scope).href,
       tag:foneTag,silent:true,renotify:false,requireInteraction:true,
-      data:{clientId:event.source.id},
+      data:{clientId:event.source.id,listening:!!d.listening},
       actions:[{action:'pause',title:d.paused?'▶ Continuar':'⏸ Pausar'},{action:'talk',title:d.listening?'✓ Concluir':'🎙 Falar'}]
     });
   })());
@@ -51,6 +51,11 @@ self.addEventListener('notificationclick',event=>{
     const client=id?await self.clients.get(id):null;
     if(!client)return;
     if(action==='pause'||action==='talk'){
+      // Android may block microphone capture while the web app is in the
+      // background. Bring it forward only when starting a question.
+      if(action==='talk'&&!event.notification.data?.listening&&client.visibilityState!=='visible'){
+        await client.focus().catch(()=>{});
+      }
       client.postMessage({type:'bu-fone-action',action});
     }else{
       await client.focus().catch(()=>{});
