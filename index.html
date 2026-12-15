@@ -1146,7 +1146,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
 <script src="professor-lei.js?v=108"></script>
-<script src="sync-privado.js?v=merge4"></script>
+<script src="sync-privado.js?v=merge5"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -3314,7 +3314,7 @@ const BANK={"versao":5,"provas":[],"textos":{},"questoes":[],"relatorio":[]};let
 /* REGRA DO BANCO: só entram questões de provas reais de banca (concurso, ano e banca identificados). Questão criada por IA é recusada.
    NOVAS QUESTÕES: acrescente provas em BANK.provas e questões em BANK.questoes, no formato:
    {id, prova, num, m (matéria), t (assunto), grupo:'basicas'|'especificas', e (enunciado), o:[5 alternativas], a:0-4, x:[comentário de cada alternativa], p (pegadinha), s (explique simples, HTML), c (curiosidade), r (resolução/fundamento), txt (id do texto de apoio), it:true se tiver itens I–IV, err:{índice:'trecho errado'}, anulada} */
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{const raw=JSON.stringify(v);if(localStorage.getItem(k)!==raw){localStorage.setItem(k,raw);window.BUSync?.notify?.(k);}return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const L='ABCDE',P='bu3-';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -4028,17 +4028,17 @@ function buGuideRemember(tipo,r,titulo){
  if(buGuideSkip===r)return;
  buGuideSkip='';
  const old=buGuideState(),same=old.pending?.r===r,block=buGuideBlockFor({r,block:LS.get(BU_GUIDE_BLOCK,'')})?.b[0];
- if(!LS.set(BU_GUIDE,{...old,initialized:true,pending:{tipo,r,titulo,...(block?{block}:{}),t:Date.now(),y:same?old.pending.y||0:0}}))return;
+ if(!LS.set(BU_GUIDE,{...old,initialized:true,updatedAt:Date.now(),pending:{tipo,r,titulo,...(block?{block}:{}),t:Date.now(),y:same?old.pending.y||0:0}}))return;
  buGuideVisible=r;
  if(buGuideRestore?.r===r){const y=buGuideRestore.y;buGuideRestore=null;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(buGuideVisible===r&&location.hash!=='#home')window.scrollTo(0,y)}));}
 }
 function buGuideCapture(){
  const old=buGuideState(),p=old.pending;
- if(p&&buGuideVisible===p.r&&p.tipo!=='questoes'&&p.tipo!=='simulado')LS.set(BU_GUIDE,{...old,pending:{...p,y:Math.max(0,window.scrollY||0)}});
+ if(p&&buGuideVisible===p.r&&p.tipo!=='questoes'&&p.tipo!=='simulado'){const y=Math.max(0,window.scrollY||0);if(y!==p.y)LS.set(BU_GUIDE,{...old,updatedAt:Date.now(),pending:{...p,y,t:Date.now()}});}
 }
 function buGuideClear(){
  const old=buGuideState();buGuideSkip=old.pending?.r||'';buGuideVisible='';
- return LS.set(BU_GUIDE,{...old,pending:null,initialized:true});
+ return LS.set(BU_GUIDE,{...old,pending:null,initialized:true,updatedAt:Date.now()});
 }
 function buGuidePending(){
  const s=buGuideState();if(s.pending)return s.pending;if(s.initialized)return null;
@@ -4048,7 +4048,7 @@ function buGuidePending(){
 }
 function buGuideMarkRead(id){
  const f=buGuideFind(id);if(!f)return false;
- const state=LS.get(P+'trilha-dpe-v1',{});state[id]={...state[id],lido:true};
+ const state=LS.get(P+'trilha-dpe-v1',{});state[id]={...state[id],lido:true,updatedAt:Date.now()};
  return LS.set(P+'trilha-dpe-v1',state);
 }
 /* Leitura orientada: progresso por bloco, não pelo tamanho total da norma. */
@@ -4071,7 +4071,7 @@ function buGuideLawProgress(ctx,state=LS.get(P+'trilha-dpe-v1',{})){
 function buGuideLawMark(ctx,a){
  const state=LS.get(P+'trilha-dpe-v1',{}),id=ctx.b[0],v=state[id]||{};
  if(!ctx.arts.some(x=>x.id===a.id))return false;
- state[id]={...v,artigosLidos:{...v.artigosLidos,[a.id]:true}};
+ state[id]={...v,updatedAt:Date.now(),artigosLidos:{...v.artigosLidos,[a.id]:true}};
  return LS.set(P+'trilha-dpe-v1',state);
 }
 function buGuideLawAdvance(ctx,n,a){
@@ -7739,7 +7739,7 @@ function buStudyCommand(raw){
  }
  return 'Comando não disponível. Diga próxima questão, questão anterior, marque a letra C, risque a letra B, leia o enunciado, próximo artigo ou artigo anterior.';
 }
-window.BUStudy={command:buStudyCommand,flush(){save();if(RED?.texto?.trim())saveRed(true);leiSalvarTempo();leiSalvarPosicao();},beforeRestore(){RED=null;S=null;SET=null;leiLeitor=null;},mergeDiagnosis(data){const parse=k=>{try{return JSON.parse(data[k]||'{}')}catch(_){return {}}};const merged=leiDiagMesclar(leiDiagEstado(),leiDiagMesclar(parse(LEI_DIAG_RESERVA),parse(LEI_DIAG_CHAVE)));if(Object.keys(merged).length){data[LEI_DIAG_CHAVE]=JSON.stringify(merged);data[LEI_DIAG_RESERVA]=JSON.stringify(merged);}return data;},excerpt(){const s=window.getSelection();const area=document.querySelector('#lei-texto,.q-anot-area');if(s&&!s.isCollapsed&&area?.contains(s.anchorNode)&&area.contains(s.focusNode))return s.toString().trim().slice(0,4000);return leiAnot?.excerpt?.()||'';}};
+window.BUStudy={command:buStudyCommand,flush(){save();if(RED?.texto?.trim())saveRed(true);leiSalvarTempo();leiSalvarPosicao();buGuideCapture();},beforeRestore(){RED=null;S=null;SET=null;leiLeitor=null;},mergeDiagnosis(data){const parse=k=>{try{return JSON.parse(data[k]||'{}')}catch(_){return {}}};const merged=leiDiagMesclar(leiDiagEstado(),leiDiagMesclar(parse(LEI_DIAG_RESERVA),parse(LEI_DIAG_CHAVE)));if(Object.keys(merged).length){data[LEI_DIAG_CHAVE]=JSON.stringify(merged);data[LEI_DIAG_RESERVA]=JSON.stringify(merged);}return data;},excerpt(){const s=window.getSelection();const area=document.querySelector('#lei-texto,.q-anot-area');if(s&&!s.isCollapsed&&area?.contains(s.anchorNode)&&area.contains(s.focusNode))return s.toString().trim().slice(0,4000);return leiAnot?.excerpt?.()||'';}};
 const PROF_SYS=n=>`Você é o professor particular do ${n}, que estuda para concursos da banca FCC (Manausprev 2026, cargo Técnico Previdenciário – Administrativa). Responda em português do Brasil, curto, simples e progressivo, como conversa de professor paciente.
 Regras: 1) explique em passos curtos e concretos, sem fórmulas abstratas; em raciocínio lógico use método visual e faça um teste com um caso pequeno. 2) identifique o raciocínio incorreto do aluno e o erro de interpretação ou de atenção, quando houver. 3) dê um exemplo prático do dia a dia. 4) dê um macete de memorização. 5) cite o fundamento legal (lei e artigo) quando houver, ficando no texto literal; se não tiver certeza da redação atual, diga que é preciso conferir na lei. 6) aponte a pegadinha típica da FCC. Destaque com **negrito** palavras-chave, números e prazos. Não invente jurisprudência nem números. Texto simples, sem tabelas e sem títulos com #.`;
 let PROF={hist:[],qi:null,busy:false,ab:null};
@@ -7927,7 +7927,7 @@ let tick=0;setInterval(()=>{if(document.visibilityState!=='visible')return;
 document.addEventListener('visibilitychange',save);window.addEventListener('pagehide',()=>{save();if(RED&&RED.texto&&RED.texto.trim())saveRed(true)});
 window.addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setTimeout(()=>{if(INK)INK.size()},250)});
 document.addEventListener('keydown',e=>{if(!SET||S.tab!=='q'||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||!$('dlg').hidden)return;if(e.key==='ArrowRight')act('next');if(e.key==='ArrowLeft')act('prev')});
-(async()=>{try{const r=await fetch('dados/banco.json');if(!r.ok)throw new Error(r.status);const j=await r.json();BANK.provas=j.provas||[];BANK.textos=j.textos||{};BANK.questoes=j.questoes||[];BANK.relatorio=j.relatorio||[];BANK.versao=j.versao||BANK.versao;BANK.gerado=j.gerado||'';const bv=LS.get(P+'bankfull',0);if(BANK.versao>=9&&bv<BANK.versao){const bk={};['qimp','qupd','pupd','tupd'].forEach(k=>{bk[k]=LS.get(P+k,null)});LS.set(P+'bkp-antes-v'+BANK.versao,bk);IMP.provas=[];IMP.questoes=[];IMP.textos={};LS.set(P+'qimp',IMP);['qupd','pupd','tupd'].forEach(k=>LS.set(P+k,{}));[QUPD,PUPD,TUPD].forEach(o=>Object.keys(o).forEach(x=>delete o[x]));LS.set(P+'bankfull',BANK.versao)}}catch(e){LOADERR=1}buildBank();render();if(LOADERR)toast('Não consegui carregar o arquivo de questões. Recarregue a página.')})();
+(async()=>{try{const r=await fetch('dados/banco.json');if(!r.ok)throw new Error(r.status);const j=await r.json();BANK.provas=j.provas||[];BANK.textos=j.textos||{};BANK.questoes=j.questoes||[];BANK.relatorio=j.relatorio||[];BANK.versao=j.versao||BANK.versao;BANK.gerado=j.gerado||'';const bv=LS.get(P+'bankfull',0);if(BANK.versao>=9&&bv<BANK.versao){const bk={};['qimp','qupd','pupd','tupd'].forEach(k=>{bk[k]=LS.get(P+k,null)});LS.set(P+'bkp-antes-v'+BANK.versao,bk);IMP.provas=[];IMP.questoes=[];IMP.textos={};LS.set(P+'qimp',IMP);['qupd','pupd','tupd'].forEach(k=>LS.set(P+k,{}));[QUPD,PUPD,TUPD].forEach(o=>Object.keys(o).forEach(x=>delete o[x]));LS.set(P+'bankfull',BANK.versao)}}catch(e){LOADERR=1}buildBank();try{await window.BUSync?.prepare?.()}catch(_){}render();if(LOADERR)toast('Não consegui carregar o arquivo de questões. Recarregue a página.')})();
 }
 
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('lei-offline.js').catch(()=>{}))}catch(_){}
