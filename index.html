@@ -879,6 +879,18 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
  #app .bu-mat-grid .srow .si{flex:1 1 125px}
 }
 
+
+/* Menu lateral recolhido: apenas os três pontos no cabeçalho. */
+@media(min-width:800px){
+ #app:has(>header.top)>main{width:100%;max-width:1240px;margin-left:auto;margin-right:auto}
+ #app>.top .nav,#app:has(>header.top):has(.lei-leitor)>.top .nav{display:none}
+ :root.bu-rail-open #app>.top .nav,:root.bu-rail-open #app:has(>header.top):has(.lei-leitor)>.top .nav{display:flex;position:fixed;left:0;top:var(--bu-header);bottom:0;min-height:0;width:var(--bu-rail);max-height:calc(100dvh - var(--bu-header));overflow-y:auto!important;box-shadow:8px 6px 24px #142b4826;z-index:45}
+ :root:not(.bu-rail-open) #app>.top .mnu{display:none!important}
+ #app .bu-rail-toggle svg{width:24px;height:24px}
+ #app .bu-rail-toggle[aria-expanded=true]{background:#ffffff20}
+ body.lei-full #app:has(>header.top)>main{width:auto;max-width:none;margin:0 auto}
+}
+
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3541,9 +3553,32 @@ function top(on){const nav=avisos().length,qn=QL.length,hs=location.hash.slice(1
   const tabOn=t=>t[0]==='lei-seca'?hs.startsWith('lei-seca'):t[0]==='home'?(hs===''||hs==='home'):t[0]===on&&!hs.startsWith('lei-seca');
   const menuOn=!TABS.some(tabOn);
   return`<header class="top"><div class="tin">
-  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Alternar menu lateral" aria-expanded="${!document.documentElement.classList.contains('bu-rail-folded')}" onclick="this.setAttribute('aria-expanded',!document.documentElement.classList.toggle('bu-rail-folded'))">${ic('menu')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}</span><span>Banco Unificado<small>Seu espaço de estudos</small></span></button><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
-  <nav class="nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
+  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}</span><span>Banco Unificado<small>Seu espaço de estudos</small></span></button><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
+  <nav class="nav" id="bu-main-nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
   <div class="mnu" id="mnu" hidden>${MENU.map(t=>`<button class="${t[0]===on&&!TABS.some(x=>x[0]===on)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</div></div></header>`}
+/* Menu lateral Premium: fechado inicialmente, sem reservar espaço de leitura. */
+function buRailSet(open){
+  document.documentElement.classList.toggle('bu-rail-open',!!open);
+  const toggle=document.querySelector('#app .bu-rail-toggle');
+  if(toggle){toggle.setAttribute('aria-expanded',String(!!open));toggle.setAttribute('aria-label',open?'Fechar menu lateral':'Abrir menu lateral');}
+  if(!open&&window.matchMedia('(min-width:800px)').matches){
+    const menu=document.getElementById('mnu');if(menu)menu.hidden=true;
+    document.querySelector('#bu-main-nav [data-act="menu"]')?.setAttribute('aria-expanded','false');
+  }
+}
+document.addEventListener('click',e=>{
+  if(!window.matchMedia('(min-width:800px)').matches)return;
+  const target=e.target;
+  if(target.closest?.('.bu-rail-toggle')){buRailSet(!document.documentElement.classList.contains('bu-rail-open'));return;}
+  if(!document.documentElement.classList.contains('bu-rail-open'))return;
+  const inside=target.closest?.('#bu-main-nav,#mnu');
+  if(!inside||target.closest?.('#bu-main-nav [data-go],#mnu [data-go]'))buRailSet(false);
+},true);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.documentElement.classList.contains('bu-rail-open')){buRailSet(false);document.querySelector('#app .bu-rail-toggle')?.focus();}
+});
+window.addEventListener('hashchange',()=>buRailSet(false));
+window.matchMedia('(min-width:800px)').addEventListener?.('change',()=>buRailSet(false));
 const sh=(icon,t)=>`<div class="sh">${ic(icon)}${t}</div>`;
 const arw=`<span class="ar">${ic('ar')}</span>`;
 
