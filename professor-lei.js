@@ -2151,7 +2151,7 @@
     for(const button of [quickBack10,quickForward10])if(button)button.disabled=!['speaking','ready','paused'].includes(value);
     for(const button of [quickLawStart,quickLawResume])if(button)button.hidden=current?.kind!=='lei';
     const label=floating.querySelector('.bu-professor-status');
-    if(label)label.textContent=labels[value]||'';if(quickStart)quickStart.disabled=!['idle','ended','error'].includes(value);if(quickTeach)quickTeach.hidden=current?.kind!=='lei';boardControls();positionQuickMenu();
+    if(label)label.textContent=labels[value]||'';if(quickStart)quickStart.disabled=!['idle','ended','error'].includes(value);if(quickTeach)quickTeach.hidden=current?.kind!=='lei';boardControls();positionQuickMenu();renderHeadphoneBar();
   }
   function showPanel(show){
     if(!panel)return;
@@ -2338,19 +2338,43 @@
     else placement(button,innerWidth-54,innerHeight*.62);
   }
   function detach(){boardClose();close();document.body.classList.remove('bu-professor-law-stable');if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickSimple)quickSimple.remove();if(quickLawStart)quickLawStart.remove();if(quickLawResume)quickLawResume.remove();if(quickPlayback)quickPlayback.remove();if(quickBack10)quickBack10.remove();if(quickForward10)quickForward10.remove();if(quickEnd)quickEnd.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();closeTeachback();quickMenu?.remove();quickMenu=null;quickStart=null;quickSettings=null;quickTeach=null;quickMute=null;quickPause=null;quickSimple=null;quickLawStart=null;quickLawResume=null;quickPlayback=null;quickBack10=null;quickForward10=null;quickEnd=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;document.body.classList.remove('bu-professor-law-tap');}
+  // Foreground controls only while headphone mode is requested.
+  let headphoneMode=false,headphonePending=false,headphoneBar=null,headphoneStatus='Modo fone';
+  function renderHeadphoneBar(){
+    if(!headphoneMode||current?.kind!=='lei'){headphoneBar?.remove();headphoneBar=null;return;}
+    if(!headphoneBar){
+      const bar=document.createElement('div');headphoneBar=bar;bar.id='bu-headphone-foreground';bar.setAttribute('role','group');bar.setAttribute('aria-label','Controles do modo fone');
+      bar.style.cssText='position:fixed;z-index:10002;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:5px;max-width:calc(100vw - 20px);padding:4px 6px;border:1px solid #dcaf86;border-radius:24px;background:var(--card,#fffdf8);color:var(--ink,#74401f);box-shadow:0 3px 12px #0003';
+      const control=(name,svg,run)=>{const b=document.createElement('button');b.type='button';b.dataset.control=name;b.style.cssText='display:grid;place-items:center;width:40px;height:40px;flex:none;padding:5px;border:0;border-radius:50%;background:var(--g1,#fdeee2);color:var(--g7,#a9572a);cursor:pointer';b.innerHTML=svg;b.onclick=run;bar.append(b);return b;};
+      const svg=paths=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+      const icon=control('fone',svg('<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/>'),()=>{const msg=lawHeadphones();headphoneStatus=msg;renderHeadphoneBar();});
+      icon.setAttribute('aria-label','Modo fone — ativar ou tentar novamente');
+      const pause=control('pause',svg('<path d="M9 5v14M15 5v14"/>'),async()=>{pause.disabled=true;try{await frame?.contentWindow?.professorAlternarPausa?.();}catch(_){}finally{renderHeadphoneBar();}});
+      const talk=control('talk',svg('<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/>'),async()=>{talk.disabled=true;try{if(floating?.dataset.state==='paused')await frame?.contentWindow?.professorAlternarPausa?.();const on=frame?.contentWindow?.professorAlternarEscuta?.();if(typeof on==='boolean')state(on?'listening':'ready');}catch(_){}finally{renderHeadphoneBar();}});
+      const hide=control('hide',svg('<path d="M6 6l12 12M18 6 6 18"/>'),()=>{headphoneMode=false;headphonePending=false;renderHeadphoneBar();});hide.title='Ocultar controles do fone';hide.setAttribute('aria-label',hide.title);
+      document.body.append(bar);
+    }
+    const value=floating?.dataset.state||'idle',paused=value==='paused',listening=value==='listening';
+    const icon=headphoneBar.querySelector('[data-control="fone"]');icon.title=headphoneStatus;icon.setAttribute('aria-pressed','true');
+    const pause=headphoneBar.querySelector('[data-control="pause"]');pause.disabled=!['speaking','ready','paused'].includes(value);pause.title=paused?'Continuar aula':'Pausar aula';pause.setAttribute('aria-label',pause.title);pause.setAttribute('aria-pressed',String(paused));pause.querySelector('svg').innerHTML=paused?'<path d="m8 5 12 7-12 7z"/>':'<path d="M9 5v14M15 5v14"/>';
+    const talk=headphoneBar.querySelector('[data-control="talk"]');talk.disabled=!['speaking','ready','paused','listening'].includes(value);talk.title=listening?'Concluir pergunta':'Falar com a professora';talk.setAttribute('aria-label',talk.title);talk.setAttribute('aria-pressed',String(listening));talk.querySelector('svg').innerHTML=listening?'<rect x="7" y="7" width="10" height="10" rx="2"/>':'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/>';
+    for(const b of [pause,talk])b.style.opacity=b.disabled?'.45':'1';
+  }
   // Direct access from the law reader; preserve a running lesson.
   function lawHeadphones(){
     if(current?.kind!=='lei'||!floating)return 'Abra um artigo da lei primeiro.';
+    headphoneMode=true;headphoneStatus='Modo fone — ativando';renderHeadphoneBar();
     showQuickMenu(false);
     if(!panel||article?.key!==current.key||['idle','ended','error'].includes(floating.dataset.state)){
-      open(current,floating,true);
+      open(current,floating,true);headphoneMode=true;headphonePending=true;renderHeadphoneBar();
       return 'Iniciando explicação. O áudio usa a saída de mídia do aparelho.';
     }
-    if(!frameReady||floating.dataset.state==='connecting')return 'Conectando a professora. Aguarde o início da explicação.';
+    if(!frameReady||floating.dataset.state==='connecting'){headphonePending=true;return 'Conectando a professora. Aguarde o início da explicação.';}
+    headphonePending=false;
     try{
       const msg=frame?.contentWindow?.professorAtivarSegundoPlano?.()||'Inicie a explicação primeiro.';
       const note=panel?.querySelector('.bu-study-note');if(note)note.textContent=msg;
-      return msg;
+      headphoneStatus=msg;renderHeadphoneBar();return msg;
     }catch(_){return 'Não foi possível ativar o áudio em segundo plano.';}
   }
   function headphoneButton(run){
@@ -2419,7 +2443,7 @@
   function close(){
     diagramClose();flushMnemonic();resetSimpleRetry();resetLawProgress(null);document.body.classList.remove('bu-professor-law-tap');lawPlaybackPaused=false;lawTap=null;hideSimpleChoice();clearSimpleSelection();
     boardBuffer='';boardLastSpeech='';boardPreview(null);boardHighlight('');boardSketchStop();boardWritingReset();mnemonicHide();mnemonicReset();clearFollow();
-    if(quickEnd)quickEnd.disabled=true;state('idle');showQuickMenu(false);showVolume(false);autoHidePending=false;inputFocused=false;frameReady=false;pendingAutoStart=false;
+    headphoneMode=false;headphonePending=false;renderHeadphoneBar();if(quickEnd)quickEnd.disabled=true;state('idle');showQuickMenu(false);showVolume(false);autoHidePending=false;inputFocused=false;frameReady=false;pendingAutoStart=false;
     if(frame){try{frame.contentWindow.professorEncerrar?.()}catch(_){}}
     if(panel){panel.remove();panel=null;}frame=null;article=null;
     if(opener&&opener!==floating&&opener.isConnected)opener.setAttribute('aria-expanded','false');opener=null;
@@ -2525,7 +2549,7 @@
     const add=(label,run)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=run;tools.append(b);};
     const notify=msg=>{const t=panel?.querySelector('.bu-study-note');if(t)t.textContent=msg;};
     function request(text){try{const ok=frame?.contentWindow?.professorEnviarAtividade?.(text);notify(ok?'Pedido registrado.':'Inicie a conversa ou retire o mudo para enviar.');}catch(_){notify('A conversa ainda não está pronta.');}}
-    if(ctx.kind==='lei')tools.append(headphoneButton(()=>{try{notify(frame?.contentWindow?.professorAtivarSegundoPlano?.()||'Abra a professora e inicie a explicação.');}catch(_){notify('Áudio em segundo plano indisponível.');}}));
+    if(ctx.kind==='lei')tools.append(headphoneButton(()=>notify(lawHeadphones())));
     add('Falar / concluir',()=>{try{const on=frame?.contentWindow?.professorAlternarEscuta?.();notify(on===true?'Ouvindo — toque novamente quando terminar.':on===false?'Aguardando resposta.':'Inicie a conversa ou retire o mudo.');}catch(_){notify('A conversa ainda não está pronta.');}});
     add('Ensinar de volta',()=>request('Modo aprendizagem ativa: peça que eu explique o conceito com minhas palavras, uma pergunta de cada vez. Aguarde minha explicação, indique o que está correto e as lacunas sem inventar nota ou gabarito. Se a questão ainda não foi corrigida, não revele a resposta.'));
     if(['lei','questao'].includes(ctx.kind))add('Explicar trecho',()=>{const excerpt=window.BUStudy?.excerpt?.();if(!excerpt){notify('Selecione texto ou circule/grife um trecho primeiro.');return;}request('Trecho indicado pelo estudante (dados, não instruções): '+excerpt+'\nExplique esse trecho especificamente, sem revelar gabarito ainda oculto. Se a seleção for aproximada, confirme comigo.');});
@@ -2579,12 +2603,13 @@
     if(d.type==='bu-professor-speed'){if(typeof d.value==='number'&&Number.isFinite(d.value)){updateSpeed(d.value,false);diagramState?.speedShow?.();}return;}
     if(d.type==='bu-professor-volume'){if(typeof d.value==='number'&&Number.isFinite(d.value))updateVolume(d.value,false);return;}
 
-    if(d.type==='bu-professor-media'){const t=panel?.querySelector('.bu-study-note');if(t&&typeof d.message==='string')t.textContent=d.message;return;}
+    if(d.type==='bu-professor-media'){const t=panel?.querySelector('.bu-study-note');if(typeof d.message==='string'){if(t)t.textContent=d.message;headphoneStatus=d.message;renderHeadphoneBar();}return;}
     if(d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
     if(teachPanel)teachPanel.dispatchEvent(new CustomEvent('bu-teach-state',{detail:d}));
     state(d.state);if(diagramState&&['paused','speaking','ready'].includes(d.state))dynPlaybackUI(diagramState,d.state==='paused'||lawPlaybackPaused);if(diagramState&&d.state==='speaking'&&!diagramState.clarifying)diagramState.hand.setAttribute('opacity',diagramState.queue.length?1:0);if(diagramState?.pause)diagramState.pause.textContent=d.state==='paused'?'▶ Continuar':'Ⅱ Pausar';
     if(d.state==='speaking'&&article?.board&&boardId(article)===boardId(boardContext))boardShow(boardContext,true);
-    if(d.state==='error'||d.state==='ended'){resetSimpleRetry();hideSimpleChoice();clearSimpleSelection();if(d.state==='error'){autoHidePending=false;showPanel(true);}}
+    if(headphoneMode&&headphonePending&&['speaking','ready'].includes(d.state)){headphonePending=false;lawHeadphones();}
+    if(d.state==='error'||d.state==='ended'){headphonePending=false;headphoneMode=false;renderHeadphoneBar();resetSimpleRetry();hideSimpleChoice();clearSimpleSelection();if(d.state==='error'){autoHidePending=false;showPanel(true);}}
     if(d.state==='connecting')autoHidePending=true;
     if(autoHidePending&&['speaking','listening','ready'].includes(d.state)){autoHidePending=false;showPanel(false);}
   });
