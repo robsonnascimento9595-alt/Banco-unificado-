@@ -1220,8 +1220,8 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=117"></script>
-<script src="sync-privado.js?v=merge6"></script>
+<script src="professor-lei.js?v=118"></script>
+<script src="sync-privado.js?v=merge7"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -6918,7 +6918,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
         <details class="${modo==='destaques'?'':'lei-aux'}" ${modo==='destaques'?'open':''}><summary>Marcações e anotação pessoal</summary><p class="mut">Selecione um trecho do texto e escolha uma cor. A marca fica na versão deste artigo.</p><div class="row">${Object.entries(LEI_CORES).map(([cor,t])=>`<button class="sm lei-pinta-${cor}" data-act="lei-cor" data-id="${cor}" aria-pressed="${marca.cor===cor}">${t}</button>`).join('')}<button class="sm" data-act="lei-sem-cor">Limpar cores do artigo</button></div>
          ${marca.trecho?`<p class="mut">Trecho salvo: ${esc(marca.trecho)}</p>`:''}<label>Anotação <textarea id="lei-nota" class="inp" maxlength="2000">${esc(marca.nota||'')}</textarea></label><div class="row"><button class="sm" data-act="lei-nota">Salvar anotação</button><button class="sm lei-pinta-roxo" data-act="lei-erro">${e.erros[ch]?.v?'Remover erro pessoal':'Marcar erro pessoal'}</button></div></details>
         <button class="lei-side l" data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'hidden'} aria-label="Artigo anterior">‹</button><button class="lei-side r" ${nextAttrs} ${i<artigos.length-1?'':'hidden'} aria-label="${esc(nextLabel)}">›</button>
-        <div class="lei-bot"><button data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'} aria-label="Artigo anterior">‹ Anterior</button><button class="lei-lb ${leiPref(e,'lembrar',false)?'on':''}" data-act="lei-lembrar" aria-pressed="${leiPref(e,'lembrar',false)}" title="Esconder e lembrar">${ic('eye')}<small>Lembrar</small></button><button type="button" class="lei-chat" id="lei-chat" data-key="${esc('lawchat:lei:'+n.id+'/'+a.id+'/'+v)}" data-active="false" aria-pressed="false" title="Conversar ao vivo sobre este artigo"><span>🎙 Bate-papo</span><small aria-live="polite" hidden></small></button><button type="button" class="lei-chat-pause" id="lei-chat-pause" hidden aria-pressed="false">Pausar microfone</button>${podeMarcar?`<button class="lei-ok" data-act="lei-lido" ${lido?'disabled':''}>${lido?'✓ Lido':'✓ Lido'}</button>`:''}<button ${nextAttrs} ${guided?'class="lei-ok"':''} aria-label="${esc(nextLabel)}">${esc(nextLabel)}</button></div>
+        <div class="lei-bot"><button data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'} aria-label="Artigo anterior">‹ Anterior</button><button class="lei-lb ${leiPref(e,'lembrar',false)?'on':''}" data-act="lei-lembrar" aria-pressed="${leiPref(e,'lembrar',false)}" title="Esconder e lembrar">${ic('eye')}<small>Lembrar</small></button><button type="button" class="lei-chat" id="lei-chat" data-key="${esc('lawchat:lei:'+n.id+'/'+a.id+'/'+v)}" data-active="false" aria-pressed="false" title="Conversar ao vivo sobre este artigo"><span>🎙 Bate-papo</span><small aria-live="polite" hidden></small></button><button type="button" class="lei-chat-pause" id="lei-chat-pause" hidden aria-pressed="false">Pausar microfone</button><button type="button" class="lei-chat-pause" id="lei-chat-preferences" hidden title="Salvar recomendações de ensino">Minha didática</button>${podeMarcar?`<button class="lei-ok" data-act="lei-lido" ${lido?'disabled':''}>${lido?'✓ Lido':'✓ Lido'}</button>`:''}<button ${nextAttrs} ${guided?'class="lei-ok"':''} aria-label="${esc(nextLabel)}">${esc(nextLabel)}</button></div>
         <div class="row lei-x"><button class="sm" data-go="${leiRota(n,artigos[i-1],v,consulta)}" ${i?'':'disabled'}>Anterior</button><button class="sm" ${nextAttrs}>${esc(nextLabel)}</button>
           ${podeMarcar?`<button class="btn gold" data-act="lei-lido" ${lido?'disabled':''}>${lido?'Lido neste ciclo':'Marcar como lido'}</button>`:''}
           ${ativa&&v==='prova'&&ultLeitura?'<button class="sm" data-act="lei-desfazer">Desfazer última leitura desta lei</button>':''}</div>`
@@ -6930,7 +6930,7 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   leiFullTexto();
   leiAnotSetup();
   window.BUProfessor?.attach(leiLeitor);
-  const lawChatButton=$('lei-chat'),lawChatPause=$('lei-chat-pause');
+  const lawChatButton=$('lei-chat'),lawChatPause=$('lei-chat-pause'),lawChatPrefs=$('lei-chat-preferences');if(lawChatPrefs)lawChatPrefs.onclick=()=>window.BUProfessor?.teachingDialog?.();
   if(lawChatButton)lawChatButton.onclick=()=>{
     if(lawChatButton.dataset.active==='true'){window.BUProfessor?.stopLawChat?.();leiChatState(lawChatButton,'ended');return;}
     if(!window.BUProfessor?.lawChat?.())return toast('Não foi possível abrir o bate-papo. Confira a professora ao vivo.');
@@ -6995,12 +6995,13 @@ function leiEsquema(a,marca,novos=[],temas=[]){
 
 function leiChatState(button,state,message=''){
   if(!button?.isConnected)return;
-  const pause=$('lei-chat-pause'),label=button.querySelector('span'),note=button.querySelector('small');
+  const pause=$('lei-chat-pause'),prefs=$('lei-chat-preferences'),label=button.querySelector('span'),note=button.querySelector('small');
   const active=!['idle','ended','error'].includes(state);
   button.dataset.active=String(active);button.setAttribute('aria-pressed',String(active));
   label.textContent=active?'Encerrar bate-papo':'🎙 Bate-papo';
   note.hidden=!active;note.textContent=state==='listening'?'Ouvindo…':state==='speaking'?'Professora falando…':state==='connecting'?'Conectando…':pause?.getAttribute('aria-pressed')==='true'?'Microfone pausado':'Aguardando…';
   button.title=message|| (active?'Encerrar a conversa':'Conversar ao vivo sobre este artigo');
+  if(prefs)prefs.hidden=!active;
   if(pause){pause.hidden=!active;pause.disabled=state==='connecting';if(!active){pause.setAttribute('aria-pressed','false');pause.textContent='Pausar microfone';}}
   if(state==='error'&&message)toast(message);
 }
@@ -7903,7 +7904,7 @@ function buAltExplain(qi,k,trigger,autoStart=false){
   const yes=button('Sim, me explique'),no=button('Continuar questão'),listen=button('Ouvir novamente'),next=button('Entendi · próxima'),again=button('Não entendi'),talk=button('Falar com a professora'),chat=button('Bate-papo'),mic=button('Pausar microfone');for(const b of [listen,next,again,talk,mic])b.hidden=true;chat.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';
   yes.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';
   const comment=document.createElement('p');comment.className='bu-alt-comment';comment.hidden=true;comment.setAttribute('aria-live','polite');
-  const chatStatus=document.createElement('p');chatStatus.className='mut';chatStatus.hidden=true;chatStatus.setAttribute('role','status');actions.append(yes,next,again,chat,talk,mic,listen,no);card.append(heading,prompt,comment,chatStatus,actions);
+  const chatStatus=document.createElement('p');chatStatus.className='mut';chatStatus.hidden=true;chatStatus.setAttribute('role','status');const prefs=button('Minha didática');prefs.onclick=()=>window.BUProfessor?.teachingDialog?.();actions.append(yes,next,again,chat,talk,mic,listen,prefs,no);card.append(heading,prompt,comment,chatStatus,actions);
   if(S.mode==='final'&&!S.fin){const warning=document.createElement('small');warning.className='mut';warning.textContent='A explicação antes do fim transforma esta questão em treino assistido.';card.insertBefore(warning,actions);}
   alt.after(card);alt.classList.add('bu-alt-focus');trigger.setAttribute('aria-expanded','true');
   let started=false,chatMode=false,micPaused=false;
