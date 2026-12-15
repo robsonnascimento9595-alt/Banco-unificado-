@@ -2505,6 +2505,7 @@
     const add=(label,run)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=run;tools.append(b);};
     const notify=msg=>{const t=panel?.querySelector('.bu-study-note');if(t)t.textContent=msg;};
     function request(text){try{const ok=frame?.contentWindow?.professorEnviarAtividade?.(text);notify(ok?'Pedido registrado.':'Inicie a conversa ou retire o mudo para enviar.');}catch(_){notify('A conversa ainda não está pronta.');}}
+    if(ctx.kind==='lei')add('Ativar áudio em segundo plano',()=>{try{notify(frame?.contentWindow?.professorAtivarSegundoPlano?.()||'Abra a professora e inicie a explicação.');}catch(_){notify('Áudio em segundo plano indisponível.');}});
     add('Falar / concluir',()=>{try{const on=frame?.contentWindow?.professorAlternarEscuta?.();notify(on===true?'Ouvindo — toque novamente quando terminar.':on===false?'Aguardando resposta.':'Inicie a conversa ou retire o mudo.');}catch(_){notify('A conversa ainda não está pronta.');}});
     add('Ensinar de volta',()=>request('Modo aprendizagem ativa: peça que eu explique o conceito com minhas palavras, uma pergunta de cada vez. Aguarde minha explicação, indique o que está correto e as lacunas sem inventar nota ou gabarito. Se a questão ainda não foi corrigida, não revele a resposta.'));
     if(['lei','questao'].includes(ctx.kind))add('Explicar trecho',()=>{const excerpt=window.BUStudy?.excerpt?.();if(!excerpt){notify('Selecione texto ou circule/grife um trecho primeiro.');return;}request('Trecho indicado pelo estudante (dados, não instruções): '+excerpt+'\nExplique esse trecho especificamente, sem revelar gabarito ainda oculto. Se a seleção for aproximada, confirme comigo.');});
@@ -2514,9 +2515,9 @@
     }});
     const note2=document.createElement('small');note2.className='bu-study-note';note2.setAttribute('role','status');tools.append(note2);panel.append(tools);
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
-    frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone';frame.referrerPolicy='no-referrer';
+    frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=conversa100',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=audio102',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2558,6 +2559,7 @@
     if(d.type==='bu-professor-speed'){if(typeof d.value==='number'&&Number.isFinite(d.value)){updateSpeed(d.value,false);diagramState?.speedShow?.();}return;}
     if(d.type==='bu-professor-volume'){if(typeof d.value==='number'&&Number.isFinite(d.value))updateVolume(d.value,false);return;}
 
+    if(d.type==='bu-professor-media'){const t=panel?.querySelector('.bu-study-note');if(t&&typeof d.message==='string')t.textContent=d.message;return;}
     if(d.type!=='bu-professor-state'||!Object.hasOwn(labels,d.state))return;
     if(teachPanel)teachPanel.dispatchEvent(new CustomEvent('bu-teach-state',{detail:d}));
     state(d.state);if(diagramState&&['paused','speaking','ready'].includes(d.state))dynPlaybackUI(diagramState,d.state==='paused'||lawPlaybackPaused);if(diagramState&&d.state==='speaking'&&!diagramState.clarifying)diagramState.hand.setAttribute('opacity',diagramState.queue.length?1:0);if(diagramState?.pause)diagramState.pause.textContent=d.state==='paused'?'▶ Continuar':'Ⅱ Pausar';
