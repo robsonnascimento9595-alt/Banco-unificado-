@@ -118,7 +118,7 @@
  async function upload(data,rev){const payload=await pack(data);const result=await api('POST',{base:rev,payload});aligned(data,result.revision);message('Sincronizado · revisão '+base+'.');}
  function safeRoute(){return ['', '#home','#perfil'].includes(location.hash)&&!document.hidden&&!document.querySelector('dialog[open]');}
  function showPending(){pending=true;message('Progresso do outro aparelho disponível. Volte à tela inicial para integrar ou use Sincronizar agora.');}
- function notify(k){if(!enabled||!valid(k)||!(/^(bu3-(orientador-v1|orientador-bloco-v1|retomadas-v1|trilha-dpe-v1|lei-seca-v1|lei-diagnostico.*|log|st-.*|aulas-basicas-v1))$/.test(k)))return;clearTimeout(debounce);debounce=setTimeout(()=>check(),900);}
+ function notify(k){if(!enabled||!valid(k)||!(/^(bu3-(orientador-v1|orientador-bloco-v1|retomadas-v1|trilha-dpe-v1|lei-seca-v1|lei-diagnostico.*|log|st-.*|aulas-basicas-v1|professor-didatica-v1))$/.test(k)))return;clearTimeout(debounce);debounce=setTimeout(()=>check(),900);}
  function restore(data,old){
   // Keep an independent encrypted-cloud version and make local replacement reversible.
   try{for(const k of Object.keys(old))if(!own(data,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(data))if(old[k]!==v)localStorage.setItem(k,v);}
