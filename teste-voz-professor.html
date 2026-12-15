@@ -346,7 +346,7 @@ window.professorDitadoParar=()=>{
 };
 /* Controle local de turnos do bate-papo: mantém a captação disponível durante a fala da professora.
    O servidor recebe atividade explícita, com pré-roll para preservar o começo da fala. */
-const CHAT_QUIET_MS=3500,CHAT_START_MS=180,CHAT_PREROLL_MS=450;
+const CHAT_QUIET_MS=1700,CHAT_START_MS=180,CHAT_PREROLL_MS=450;
 function chatEndTurn(s){
   s.chatVoiceMs=0;s.chatPre=[];s.chatPreMs=0;
   if(!s.chatUserSpeaking)return false;
