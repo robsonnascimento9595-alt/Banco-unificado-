@@ -1161,7 +1161,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=108"></script>
+<script src="professor-lei.js?v=109"></script>
 <script src="sync-privado.js?v=merge6"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -6137,6 +6137,7 @@ function leiAnotSetup(context=null){
   let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:true,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,inkMode:'auto',collapsed:true},LS.get(prefKey,{}));
   config.collapsed=true;
   let menuMode='closed',menuTap=-Infinity,surfaceTap=null;
+  const scrollTouches=new Map();let twoFingerScroll=false,scrollCenter=null;
   let tool='read',previousTool='read',layout='',layouts=LS.get(key,{})||{},shared=null,geometry=null,projected=new Map(),syncCounter=0,marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,quickOpen='',lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false,inkGroup=[],inkTime=0,inkTimer=0,inkVersion=0,inkPred=[],inkBusy=false,inkNativeUnavailable=false;
   const clone=x=>JSON.parse(JSON.stringify(x));
   const savePref=()=>{if(tool!=='erase')config.lastTool=tool;return LS.set(prefKey,config)};
@@ -6396,7 +6397,19 @@ function leiAnotSetup(context=null){
     lastTap=null;
     if(registerSurfaceTap(ev)){ev.preventDefault();ev.stopPropagation()}
   }
+  function scrollWithFingers(delta){
+    let el=t.parentElement;while(el&&el!==document.body&&el!==document.documentElement){const overflow=getComputedStyle(el).overflowY;if(/auto|scroll/.test(overflow)&&el.scrollHeight>el.clientHeight+2){el.scrollTop+=delta;return;}el=el.parentElement;}window.scrollBy(0,delta);
+  }
   function down(ev){
+    if(tool!=='read'&&ev.pointerType==='touch'){
+      scrollTouches.set(ev.pointerId,ev.clientY);
+      if(twoFingerScroll||scrollTouches.size>=2){
+        if(!twoFingerScroll){twoFingerScroll=true;if(drag?.before)marks=drag.before;draft=null;drag=null;activeId=null;pressureActive=false;lastTap=null;surfaceTap=null;deselect();draw();ui();}
+        scrollCenter=[...scrollTouches.values()].reduce((a,b)=>a+b,0)/scrollTouches.size;
+        try{svg.setPointerCapture(ev.pointerId)}catch(_){}
+        ev.preventDefault();return;
+      }
+    }
     if(tool==='read'||activeId!==null||ev.button>0||!layout)return;
     ev.preventDefault();window.getSelection()?.removeAllRanges();activeId=ev.pointerId;svg.setPointerCapture(ev.pointerId);
     const p=point(ev),before=clone(marks),tapIndex=editHit(p);
@@ -6415,6 +6428,13 @@ function leiAnotSetup(context=null){
     const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?config.high:config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};drag={before,start:p,tapIndex,time:performance.now(),travel:0};draw();
   }
   function move(ev){
+    if(scrollTouches.has(ev.pointerId)){
+      scrollTouches.set(ev.pointerId,ev.clientY);
+      if(twoFingerScroll){
+        if(scrollTouches.size>=2){const center=[...scrollTouches.values()].reduce((a,b)=>a+b,0)/scrollTouches.size;if(scrollCenter!==null)scrollWithFingers(scrollCenter-center);scrollCenter=center;}
+        ev.preventDefault();return;
+      }
+    }
     if(ev.pointerId!==activeId||!drag)return;ev.preventDefault();const p=point(ev);
     if(drag.start)drag.travel=Math.max(drag.travel||0,leiAnotDist(drag.start,p));
     if(drag.moveSelected!==undefined){const v=svg.viewBox.baseVal;marks[drag.moveSelected]=leiAnotTranslate(drag.before[drag.moveSelected],p[0]-drag.start[0],p[1]-drag.start[1],v.width,v.height);draw();return}
@@ -6428,9 +6448,17 @@ function leiAnotSetup(context=null){
     if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
   }
   function up(ev){
+    if(scrollTouches.has(ev.pointerId)){
+      scrollTouches.delete(ev.pointerId);
+      if(twoFingerScroll){if(!scrollTouches.size){twoFingerScroll=false;scrollCenter=null;}else scrollCenter=[...scrollTouches.values()].reduce((a,b)=>a+b,0)/scrollTouches.size;ev.preventDefault();return;}
+    }
     if(ev.pointerId!==activeId||!drag)return;ev.preventDefault();
     const before=drag.before, canceled=ev.type==='pointercancel',wasPressure=pressureActive;activeId=null;pressureActive=false;
     if(canceled){lastTap=null;marks=before;draft=null;drag=null;deselect();if(tool==='erase'){tool=previousTool;savePref()}draw();ui();return}
+    if(!context&&!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time>=500){
+      marks=before;draft=null;drag=null;surfaceTap=null;lastTap=null;draw();ui();
+      document.dispatchEvent(new CustomEvent('bu-law-longpress',{detail:{target:svg,clientX:ev.clientX,clientY:ev.clientY,pointerType:ev.pointerType}}));return;
+    }
     if(!wasPressure&&tool!=='erase'&&drag.resize===undefined&&drag.tapIndex>=0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=450&&editHit(drag.start)===drag.tapIndex){
       const i=drag.tapIndex,p=point(ev);marks=before;draft=null;drag=null;
       if(!tapObject(i,p,ev)){if(tool==='move')selectMark(i,false);else{deselect();draw()}}
