@@ -1220,8 +1220,8 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=119"></script>
-<script src="sync-privado.js?v=merge7"></script>
+<script src="professor-lei.js?v=120"></script>
+<script src="sync-privado.js?v=merge8"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -6931,11 +6931,11 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   leiAnotSetup();
   window.BUProfessor?.attach(leiLeitor);
   const lawChatButton=$('lei-chat'),lawChatPause=$('lei-chat-pause'),lawChatPrefs=$('lei-chat-preferences');if(lawChatPrefs)lawChatPrefs.onclick=()=>window.BUProfessor?.teachingDialog?.();
-  if(lawChatButton)lawChatButton.onclick=()=>{
+  if(lawChatButton){leiChatState(lawChatButton,'idle');lawChatButton.onclick=()=>{
     if(lawChatButton.dataset.active==='true'){window.BUProfessor?.stopLawChat?.();leiChatState(lawChatButton,'ended');return;}
     if(!window.BUProfessor?.lawChat?.())return toast('Não foi possível abrir o bate-papo. Confira a professora ao vivo.');
     leiChatState(lawChatButton,'connecting');
-  };
+  };}
   if(lawChatPause)lawChatPause.onclick=()=>{
     const pause=lawChatPause.getAttribute('aria-pressed')!=='true';
     if(!window.BUProfessor?.pauseLawChat?.(pause))return toast('Aguarde a conexão da professora.');
@@ -6998,9 +6998,9 @@ function leiChatState(button,state,message=''){
   const pause=$('lei-chat-pause'),prefs=$('lei-chat-preferences'),label=button.querySelector('span'),note=button.querySelector('small');
   const active=!['idle','ended','error'].includes(state);
   button.dataset.active=String(active);button.setAttribute('aria-pressed',String(active));
-  label.textContent=active?'Encerrar bate-papo':'🎙 Bate-papo';
+  label.textContent=active?'Encerrar bate-papo':window.BUProfessor?.chatHistoryExists?.(button.dataset.key)?'🎙 Retomar bate-papo':'🎙 Bate-papo';
   note.hidden=!active;note.textContent=state==='listening'?'Ouvindo…':state==='speaking'?'Professora falando…':state==='connecting'?'Conectando…':pause?.getAttribute('aria-pressed')==='true'?'Microfone pausado':'Aguardando…';
-  button.title=message|| (active?'Encerrar a conversa':'Conversar ao vivo sobre este artigo');
+  button.title=message|| (active?'Encerrar a conversa e guardar o histórico textual':'Conversar ao vivo sobre este artigo; o contexto textual recente fica salvo para retomar.');
   if(prefs)prefs.hidden=!active;
   if(pause){pause.hidden=!active;pause.disabled=state==='connecting';if(!active){pause.setAttribute('aria-pressed','false');pause.textContent='Pausar microfone';}}
   if(state==='error'&&message)toast(message);
@@ -7901,7 +7901,7 @@ function buAltExplain(qi,k,trigger,autoStart=false){
   const prompt=document.createElement('p');prompt.style.margin='8px 0';prompt.textContent='Quer que eu explique por que essa alternativa está certa ou errada?';
   const actions=document.createElement('div');actions.className='row';actions.style.flexWrap='wrap';
   const button=text=>{const b=document.createElement('button');b.type='button';b.className='sm';b.textContent=text;return b};
-  const yes=button('Sim, me explique'),no=button('Continuar questão'),listen=button('Ouvir novamente'),next=button('Entendi · próxima'),again=button('Não entendi'),talk=button('Falar com a professora'),chat=button('Bate-papo'),mic=button('Pausar microfone');for(const b of [listen,next,again,talk,mic])b.hidden=true;chat.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';
+  const yes=button('Sim, me explique'),no=button('Continuar questão'),listen=button('Ouvir novamente'),next=button('Entendi · próxima'),again=button('Não entendi'),talk=button('Falar com a professora'),chat=button(window.BUProfessor?.chatHistoryExists?.('question:'+String(q.id??qi)+':'+L[k])?'Retomar bate-papo':'Bate-papo'),mic=button('Pausar microfone');for(const b of [listen,next,again,talk,mic])b.hidden=true;chat.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';chat.title='Conversar ao vivo; o histórico textual recente fica salvo para retomar.';
   yes.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';
   const comment=document.createElement('p');comment.className='bu-alt-comment';comment.hidden=true;comment.setAttribute('aria-live','polite');
   const chatStatus=document.createElement('p');chatStatus.className='mut';chatStatus.hidden=true;chatStatus.setAttribute('role','status');const prefs=button('Minha didática');prefs.onclick=()=>window.BUProfessor?.teachingDialog?.();actions.append(yes,next,again,chat,talk,mic,listen,prefs,no);card.append(heading,prompt,comment,chatStatus,actions);
@@ -7933,7 +7933,7 @@ function buAltExplain(qi,k,trigger,autoStart=false){
       if(!window.BUProfessor?.explainAlternative?.(context,L[k],asChat))return false;
       started=true;chatMode=asChat;micPaused=false;
       if(asChat){comment.hidden=true;chatStatus.hidden=false;chatStatus.textContent='Conectando à professora… O microfone será aberto automaticamente na sua vez.';chat.textContent='Encerrar bate-papo';mic.hidden=false;mic.textContent='Pausar microfone';for(const b of [yes,listen,next,again,talk])b.hidden=true;no.textContent='Fechar explicação';return true;}
-      comment.hidden=false;chatStatus.hidden=true;mic.hidden=true;chat.textContent='Bate-papo';comment.textContent=note?result+' '+note:'A professora ao vivo foi acionada para analisar esta alternativa. Acompanhe o áudio; se não conectar, confira a configuração de voz na mascote.';
+      comment.hidden=false;chatStatus.hidden=true;mic.hidden=true;chat.textContent=window.BUProfessor?.chatHistoryExists?.('question:'+String(q.id??qi)+':'+L[k])?'Retomar bate-papo':'Bate-papo';comment.textContent=note?result+' '+note:'A professora ao vivo foi acionada para analisar esta alternativa. Acompanhe o áudio; se não conectar, confira a configuração de voz na mascote.';
       yes.hidden=true;for(const b of [listen,next,again,talk])b.hidden=false;listen.textContent='Ouvir novamente';listen.onclick=launchLive;no.textContent='Fechar explicação';talk.textContent='Falar com a professora';return true;
     };
     if(launchLive())return;
@@ -7958,7 +7958,7 @@ function buAltExplain(qi,k,trigger,autoStart=false){
   yes.onclick=()=>start(false);
   chat.onclick=()=>{if(chatMode){dismiss();return;}start(true);};
   mic.onclick=()=>{const paused=!micPaused;if(!window.BUProfessor?.pauseAlternativeChat?.(paused))return toast('Aguarde a conexão da professora.');micPaused=paused;mic.textContent=paused?'Reativar microfone':'Pausar microfone';if(paused)chatStatus.textContent='Microfone pausado.';};
-  document.addEventListener('bu-alt-chat-state',e=>{if(!active()||!chatMode)return;const d=e.detail||{};if(!String(d.key||'').endsWith(':alternative:'+L[k]+':chat'))return;chatStatus.hidden=false;if(d.state==='listening')chatStatus.textContent='Estou ouvindo · explique seu raciocínio com calma. Pode fazer pausas.';else if(d.state==='speaking')chatStatus.textContent='A professora está falando…';else if(d.state==='connecting')chatStatus.textContent=d.message||'Conectando…';else if(d.state==='ready')chatStatus.textContent=micPaused?'Microfone pausado.':'Aguardando resposta…';else if(d.state==='error'||d.state==='ended'){chatMode=false;chat.textContent='Bate-papo';mic.hidden=true;yes.hidden=false;yes.disabled=false;comment.hidden=false;chatStatus.textContent=d.message||'Conexão encerrada. Toque em Bate-papo para tentar novamente.';}},{signal:card.buController.signal});
+  document.addEventListener('bu-alt-chat-state',e=>{if(!active()||!chatMode)return;const d=e.detail||{};if(!String(d.key||'').endsWith(':alternative:'+L[k]+':chat'))return;chatStatus.hidden=false;if(d.state==='listening')chatStatus.textContent='Estou ouvindo · explique seu raciocínio com calma. Pode fazer pausas.';else if(d.state==='speaking')chatStatus.textContent='A professora está falando…';else if(d.state==='connecting')chatStatus.textContent=d.message||'Conectando…';else if(d.state==='ready')chatStatus.textContent=micPaused?'Microfone pausado.':'Aguardando resposta…';else if(d.state==='error'||d.state==='ended'){chatMode=false;chat.textContent=window.BUProfessor?.chatHistoryExists?.('question:'+String(q.id??qi)+':'+L[k])?'Retomar bate-papo':'Bate-papo';mic.hidden=true;yes.hidden=false;yes.disabled=false;comment.hidden=false;chatStatus.textContent=d.message||'Conexão encerrada. Toque em Bate-papo para tentar novamente.';}},{signal:card.buController.signal});
   if(autoStart)yes.click();
 }
 function questao(m){
