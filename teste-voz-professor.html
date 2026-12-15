@@ -477,6 +477,7 @@ function releaseLawMedia(s){
   if(navigator.mediaSession){for(const action of s.mediaActions||[]){try{navigator.mediaSession.setActionHandler(action,null);}catch(_){}}try{navigator.mediaSession.playbackState='none';navigator.mediaSession.metadata=null;}catch(_){}}
   audio.pause();audio.srcObject=null;audio.remove();
   if(s.mediaDestination){try{s.limiter.disconnect(s.mediaDestination);}catch(_){}s.mediaDestination.stream.getTracks().forEach(t=>t.stop());s.mediaDestination=null;}
+  if(s.mediaRouted&&session===s){try{s.limiter.connect(s.ctx.destination);}catch(_){}s.mediaRouted=false;}
 }
 function enableLawMedia(s){
   if(s.mediaAudio)return;
@@ -488,10 +489,10 @@ function enableLawMedia(s){
     // Não silencie a saída existente até que a reprodução de mídia seja aceita.
     audio.play().then(()=>{
       if(session!==s||s.mediaAudio!==audio)return;
-      try{s.limiter.disconnect(s.ctx.destination);}catch(_){}
+      try{s.limiter.disconnect(s.ctx.destination);s.mediaRouted=true;}catch(_){}
       const action=(name,handler)=>{try{navigator.mediaSession.setActionHandler(name,handler);s.mediaActions.push(name);}catch(_){}};
       action('pause',()=>{if(session===s&&!s.boardPaused&&!s.capture)void toggleBoardPause().catch(()=>{});});
-      action('play',()=>{if(session!==s)return;if(s.boardPaused||s.simpleResume?.waiting)void toggleBoardPause().catch(()=>{});else if(s.ctx.state==='suspended'||s.ctx.state==='interrupted')void s.ctx.resume().catch(()=>{});});
+      action('play',()=>{if(session!==s)return;if(audio.paused)void audio.play().catch(()=>{});if(s.boardPaused||s.simpleResume?.waiting)void toggleBoardPause().catch(()=>{});else if(s.ctx.state==='suspended'||s.ctx.state==='interrupted')void s.ctx.resume().catch(()=>{});});
       // Em fones/sistemas compatíveis, Próxima faixa é um atalho explícito para
       // abrir ou concluir a pergunta, exatamente como o botão de conversa.
       action('nexttrack',()=>{if(session===s&&law?.kind==='lei'&&!s.boardPaused)toggleCapture();});
