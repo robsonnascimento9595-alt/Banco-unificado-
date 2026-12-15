@@ -1086,6 +1086,39 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 
 /* Orientador, sem cobrir o conteúdo fora do diálogo. */
 .bu-guide-dialog h2{margin:7px 0 12px;font-size:21px;line-height:1.3}.bu-guide-dialog p{margin:8px 0}.bu-guide-actions{display:grid;gap:8px;margin-top:18px}.bu-guide-actions .btn{width:100%;min-height:44px;white-space:normal;text-align:center}
+
+/* Cronograma no topo, alinhado ao orientador. */
+#app .bu-cycle-top{padding:16px;grid-column:1/-1;min-width:0}
+.bu-cycle-header,.bu-cycle-headline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app .bu-cycle-header h2{margin:2px 0 0;font-size:clamp(19px,2.5vw,25px);color:var(--ink)}
+.bu-cycle-date{color:var(--g7);font-weight:800;font-size:12px;white-space:nowrap}
+.bu-cycle-phasegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}
+.bu-cycle-phase{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.bu-cycle-phase.current{background:var(--gold2);border-color:var(--gold)}
+.bu-cycle-phase b{display:block;font-size:12px;color:var(--ink);line-height:1.25}
+.bu-cycle-phase small{display:block;font-size:10px;color:var(--mut);margin-top:4px;line-height:1.35}
+.bu-cycle-phase small:last-child{display:none}
+.bu-cycle-headline{font-size:13px;margin:8px 0;color:var(--ink)}
+.bu-cycle-headline strong{color:var(--g7);font-size:20px}
+.bu-cycle-meter{height:7px;background:var(--line);border-radius:6px;overflow:hidden}.bu-cycle-meter i{display:block;height:100%;background:var(--bu-accent);border-radius:6px}
+.bu-cycle-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.bu-cycle-counts>div{padding:8px 10px;border:1px solid var(--line);background:var(--bg);border-radius:8px}
+.bu-cycle-counts b{display:block;font-size:21px;color:var(--g7);line-height:1.1}.bu-cycle-counts small{font-size:11px;color:var(--mut);line-height:1.3}
+.bu-cycle-focus{display:grid;gap:5px;background:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:10px}
+.bu-cycle-focus small,.bu-cycle-follow small{font-size:10px;color:var(--g7);font-weight:800;letter-spacing:.07em}
+.bu-cycle-focus b{font-size:17px;line-height:1.35}.bu-cycle-focus>span{font-size:12px;color:var(--mut)}.bu-cycle-focus .btn{justify-self:start;min-height:40px;margin-top:5px}
+.bu-cycle-follow{display:grid;gap:3px;padding:11px 2px;font-size:13px}
+.bu-cycle-pending{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;font-size:12px;padding:8px 0;color:var(--mut)}.bu-cycle-pending span{flex:1;min-width:120px}
+.bu-cycle-detail{border-top:1px solid var(--line);padding:10px 0;margin-top:3px}
+.bu-cycle-detail summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink)}
+.bu-cycle-detail summary span{color:var(--mut);font-size:11px}
+.bu-cycle-row{display:flex;width:100%;align-items:center;gap:9px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left}
+.bu-cycle-row>span:nth-child(2){flex:1}.bu-cycle-row b{display:block;font-size:13px;line-height:1.35}.bu-cycle-row small{display:block;font-size:10px;color:var(--mut);line-height:1.35}
+.bu-cycle-dot{width:23px;height:23px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--gold2);color:var(--g7)}.bu-cycle-dot.done{color:var(--ok)}.bu-cycle-dot.blocked{color:var(--mut)}
+.bu-cycle-row-state{font-size:10px;color:var(--mut);text-align:right;max-width:105px}
+.bu-cycle-link{width:100%;margin-top:7px}.bu-cycle-foot{font-size:11px;margin:8px 0 0}
+@media(min-width:800px){.bu-cycle-phase small:last-child{display:block}.bu-cycle-focus{grid-template-columns:minmax(0,1fr) auto;align-items:center}.bu-cycle-focus small,.bu-cycle-focus b,.bu-cycle-focus span{grid-column:1}.bu-cycle-focus .btn{grid-column:2;grid-row:1/4;margin:0}}
+@media(max-width:520px){.bu-cycle-phasegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bu-cycle-counts>div{padding:7px}.bu-cycle-row-state{max-width:80px}.bu-cycle-header h2{font-size:18px}}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3893,12 +3926,76 @@ function buGuideStep(g,b,state){
  if(x.sc.done===x.sc.n&&x.sc.pct<80)return {r:base,block:b[0],titulo,sub:'Reforçar e abrir nova rodada'};
  return {r:x.r,block:b[0],titulo,sub:'Questões do tópico'};
 }
-function buGuideNext(preferred='',review=true){
- const state=LS.get(P+'trilha-dpe-v1',{}),groups=buTrilhaOrdenada(),id=preferred||LS.get(P+'trilha-materia-v1','cf');
- if(review&&srsDue().length)return {r:'rev-esp',titulo:'Revisão espaçada',sub:srsDue().length+' questões vencidas'};
- for(const g of [...groups.filter(g=>g.id===id),...groups.filter(g=>g.id!==id)])for(const b of g.blocos){const next=buGuideStep(g,b,state);if(next)return next}
- return {r:'revisoes',titulo:'Revisão e lacunas do acervo',sub:'Consulte na trilha os tópicos sem questões liberadas.'};
+
+/* Cronograma estratégico DPE-AM: sete semanas de primeira passagem, sem apagar progresso. */
+const BU_CICLO_SEMANAS=[
+ {inicio:'2026-12-15',fim:'2026-12-19',ids:['cf1','adlic1','ptint','cf5','gpodc','instlc80a','jigual']},
+ {inicio:'2026-12-21',fim:'2026-12-26',ids:['cf6','adlic2','ptcoes','cf12','instlc80b','cf14','jfund']},
+ {inicio:'2026-12-28',fim:'2027-01-02',ids:['cf18','adlic3','ptsint','cf34','adlic4','gmod','instlc01']},
+ {inicio:'2027-01-04',fim:'2027-01-09',ids:['cf37','adatos','ptver','gpess','inst4077','jinc']},
+ {inicio:'2027-01-11',fim:'2027-01-16',ids:['cf44','adorg','ptpont','cf59','adserv','cf76','gorc','inst1762']},
+ {inicio:'2027-01-18',fim:'2027-01-23',ids:['cf70','adctrl','cf92','adppp','cf145','adlic5','cf163','gqual','cf170','instcf']},
+ {inicio:'2027-01-25',fim:'2027-01-30',ids:['gproc','instce','gmat','instec45','instec80']}
+];
+const BU_CICLO_FASES=[
+ {nome:'Primeira passagem',ini:'2026-12-15',fim:'2027-01-30',desc:'Teoria, lei seca, questões de cada tópico e correção.'},
+ {nome:'Baterias direcionadas',ini:'2027-01-31',fim:'2027-02-13',desc:'Baterias de 20–30 questões e reforço de erros; recuperar lacunas.'},
+ {nome:'Simulados completos',ini:'2027-02-14',fim:'2027-02-27',desc:'Simulados de 60 questões, com correção; até dois por semana, se houver acervo suficiente.'},
+ {nome:'Revisão final',ini:'2027-02-28',fim:'2027-03-06',desc:'Erros, acertos inseguros, dispositivos prioritários e retenção.'}
+];
+function buCicloFila(state=LS.get(P+'trilha-dpe-v1',{})){
+ return BU_CICLO_SEMANAS.flatMap((w,i)=>w.ids.flatMap(id=>{
+  const f=buGuideFind(id);if(!f)return [];
+  const x=buTrilhaStatus(f.b,state);
+  const step=buGuideStep(f.g,f.b,state);
+  const label=x.done?'Consolidado':!x.v.lido?'Teoria pendente':!x.set.qs.length?'Aguardando questões validadas':x.sc.done===x.sc.n&&x.sc.pct<80?'Reforço necessário':'Questões · '+x.sc.done+'/'+x.sc.n;
+  return [{...f,x,step,week:i,label}];
+ }));
 }
+function buCicloResumo(rows){
+ return {total:rows.length,read:rows.filter(o=>o.x.v.lido).length,done:rows.filter(o=>o.x.done).length,
+  theory:rows.filter(o=>!o.x.v.lido).length,practice:rows.filter(o=>o.x.v.lido&&!o.x.done&&o.x.set.qs.length).length,
+  blocked:rows.filter(o=>o.x.v.lido&&!o.x.set.qs.length).length};
+}
+function buCicloDate(d){const p=d.split('-');return p[2]+'/'+p[1]}
+function buCicloPhase(now=today()){
+ return now>BU_CICLO_FASES[3].fim?4:Math.max(0,BU_CICLO_FASES.findIndex(f=>now<=f.fim));
+}
+function buCicloNext(state=LS.get(P+'trilha-dpe-v1',{}),review=true){
+ if(review&&srsDue().length)return {r:'rev-esp',titulo:'Revisão espaçada',sub:srsDue().length+' questões vencidas'};
+ const fila=buCicloFila(state),next=fila.find(o=>o.step);
+ if(next)return next.step;
+ const sum=buCicloResumo(fila),phase=buCicloPhase();
+ if(sum.blocked)return {r:'ciclo-estudos',titulo:'Lacunas do primeiro ciclo',sub:sum.blocked+' tópicos lidos sem questões validadas'};
+ if(phase>=2&&phase<3)return {r:'simulados',titulo:'Simulados completos',sub:'Treino de 60 questões e correção'};
+ if(phase===3)return {r:'revisoes',titulo:'Revisão final',sub:'Erros, retenção e pontos prioritários'};
+ return {r:'radar',titulo:'Consolidar e revisar',sub:'Baterias direcionadas aos pontos fracos'};
+}
+function buCicloRows(rows){
+ return rows.map(o=>'<button type="button" class="bu-cycle-row" data-go="trilha/'+o.g.id+'/'+o.b[0]+'"><span class="bu-cycle-dot '+(o.x.done?'done':o.step?'':'blocked')+'">'+(o.x.done?'✓':o.step?'○':'!')+'</span><span><b>'+esc(o.b[1])+'</b><small>'+esc(o.g.nome)+' · '+esc(buTrilhaLabel(o.b))+'</small></span><span class="bu-cycle-row-state">'+esc(o.label)+'</span></button>').join('');
+}
+function buCicloPanel(full=false){
+ const rows=buCicloFila(),sum=buCicloResumo(rows),next=rows.find(o=>o.step),after=next?rows.slice(rows.indexOf(next)+1).find(o=>o.step):null;
+ const now=today(),phase=buCicloPhase(now),week=next?.week??Math.max(0,BU_CICLO_SEMANAS.findIndex(w=>now<=w.fim)),w=BU_CICLO_SEMANAS[week],wr=rows.filter(o=>o.week===week),ws=buCicloResumo(wr);
+ const action=buCicloNext(),due=srsDue().length,p=buGuideState().pending;
+ const pendingNote=p?'<div class="bu-cycle-pending"><b>Atividade anterior</b><span>'+esc(p.titulo)+'</span><button type="button" class="sm" data-act="guia-abrir">Retomar / confirmar</button></div>':'';
+ const pct=sum.total?Math.round(sum.done*100/sum.total):0,readPct=sum.total?Math.round(sum.read*100/sum.total):0;
+ const calendar=BU_CICLO_FASES.map((f,i)=>'<div class="bu-cycle-phase '+(i===phase?'current':'')+'"><b>'+(i+1)+'. '+esc(f.nome)+'</b><small>'+buCicloDate(f.ini)+'–'+buCicloDate(f.fim)+'</small><small>'+esc(f.desc)+'</small></div>').join('');
+ const summary='<div class="bu-cycle-header"><div><span class="bu-home-kicker">Cronograma estratégico · DPE-AM</span><h2>'+(phase<4?'Etapa '+(phase+1)+' · '+esc(BU_CICLO_FASES[phase].nome):'Calendário da prova encerrado')+'</h2></div><span class="bu-cycle-date">'+(phase<4?'Até '+buCicloDate(BU_CICLO_FASES[phase].fim):'07/03/2027')+'</span></div>'+
+ '<div class="bu-cycle-phasegrid">'+calendar+'</div>'+
+ '<div class="bu-cycle-headline"><b>Primeiro ciclo · '+sum.done+'/'+sum.total+' tópicos consolidados</b><strong>'+pct+'%</strong></div><div class="bu-cycle-meter" role="progressbar" aria-label="Tópicos consolidados" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+
+ '<p class="mut" style="font-size:12px;margin:6px 0">Teoria: '+sum.read+'/'+sum.total+' ('+readPct+'%) · Prazo da primeira passagem: 30/01</p>'+
+ '<div class="bu-cycle-counts"><div><b>'+sum.theory+'</b><small>Teoria a estudar</small></div><div><b>'+sum.practice+'</b><small>Questões / reforço</small></div><div><b>'+sum.blocked+'</b><small>Sem questões liberadas</small></div></div>'+
+ pendingNote+
+ '<div class="bu-cycle-focus"><small>'+ (due?'PRIORIDADE · REVISÃO VENCIDA':'PRÓXIMO PASSO DO ORIENTADOR')+'</small><b>'+esc(action.titulo)+'</b><span>'+esc(action.sub||'')+'</span><button class="btn" data-act="ciclo-continuar">Continuar agora '+ic('cr')+'</button></div>'+
+ (next?'<div class="bu-cycle-follow"><small>'+ (due?'APÓS A REVISÃO':'DEPOIS DE CONCLUIR O TÓPICO ATUAL')+'</small><b>'+esc((due?next:after)?.g.nome||'Revisar pendências')+' · '+esc((due?next:after)?.b[1]||'Finalizar a primeira passagem')+'</b></div>':'')+
+ '<details class="bu-cycle-detail" '+(full?'open':'')+'><summary><b>Semana '+(week+1)+' · '+buCicloDate(w.inicio)+' a '+buCicloDate(w.fim)+'</b><span>'+ws.done+'/'+ws.total+' consolidados'+(now>w.fim&&ws.done<ws.total?' · pendências':'')+'</span></summary>'+buCicloRows(wr)+'</details>';
+ return '<section class="card bu-cycle-top">'+summary+(full?BU_CICLO_SEMANAS.map((wk,i)=>i===week?'':'<details class="bu-cycle-detail"><summary><b>Semana '+(i+1)+' · '+buCicloDate(wk.inicio)+' a '+buCicloDate(wk.fim)+'</b><span>'+rows.filter(o=>o.week===i&&o.x.done).length+'/'+wk.ids.length+'</span></summary>'+buCicloRows(rows.filter(o=>o.week===i))+'</details>').join(''):'<button class="sm bu-cycle-link" data-go="ciclo-estudos">Ver cronograma completo e próximas etapas '+ic('cr')+'</button>')+
+ '<p class="mut bu-cycle-foot">Revisões desde o início. Tópicos sem questões validadas permanecem pendentes, sem impedir o avanço da teoria. Os prazos são metas, não bloqueios.</p></section>';
+}
+function buCicloPage(){pageWrap('','Cronograma de estudo',buCicloPanel(true)+'<button class="btn ghost" data-go="meu-cronograma">Abrir aulas e cronograma detalhado anterior</button>')}
+
+function buGuideNext(preferred='',review=true){return buCicloNext(LS.get(P+'trilha-dpe-v1',{}),review);}
 function buGuideOpen(next){
  if(!next?.r)return;
  if(next.block){const f=buGuideFind(next.block);if(f)LS.set(P+'trilha-materia-v1',f.g.id);LS.set(BU_GUIDE_BLOCK,next.block)}else LS.del(BU_GUIDE_BLOCK);
@@ -4013,7 +4110,7 @@ function buTrilhaPage(){
  pageWrap('trilha','Minha trilha de estudos','<div class="card bu-trilha-hero"><b>DPE-AM · Assistente Técnico Administrativo</b><p>Um tópico por vez: leitura → questões FCC → correção → avanço. Prioridades são pedagógicas, não percentuais de cobrança.</p>'+selector+'<h3>'+esc(g.nome)+'</h3><p class="mut">'+esc(buPrioridadeInfo(g.id))+'</p><p class="mut">'+esc(buPrioridadeDetalhe(g.id))+'</p><p>'+Math.round(total/g.blocos.length*100)+'% consolidado · '+total+'/'+g.blocos.length+' tópicos com leitura e aproveitamento mínimo de 80%</p><div class="bar"><i style="width:'+Math.round(total/g.blocos.length*100)+'%"></i></div>'+(next?'<p><b>Próximo passo:</b> '+esc(next[1])+'</p>':'<p>Primeira passagem concluída. Faça revisão e simulado da matéria.</p>')+'</div>'+cards+'<p class="mut">Roteiro baseado no Anexo II do Edital 01/2026. Questões selecionadas por fundamento legal principal ou classificação temática; não representam cobertura integral do edital. Leia somente o intervalo indicado e volte à trilha.</p>');
 }
 
-const PAGES={home,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
+const PAGES={home,'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
   document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
@@ -4036,7 +4133,7 @@ function render(){
 
 /* ---------- cabeçalho ---------- */
 const TABS=[['home','Início','home'],['questoes','Questões','qs'],['simulados','Simulados','sim'],['lei-seca','Lei seca','book'],['desempenho','Painel','des']];
-const MENU=[['trilha','Minha trilha de estudos','list'],['radar','Radar de vulnerabilidades','target'],['inteligencia','Central de inteligência','des'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['meu-cronograma','Meu Cronograma','list'],['videos','Vídeos','yt'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
+const MENU=[['ciclo-estudos','Cronograma estratégico','list'],['trilha','Minha trilha de estudos','list'],['radar','Radar de vulnerabilidades','target'],['inteligencia','Central de inteligência','des'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['meu-cronograma','Meu Cronograma','list'],['videos','Vídeos','yt'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
 function top(on){const nav=avisos().length,qn=pool().length,hs=location.hash.slice(1);
   const tabOn=t=>t[0]==='lei-seca'?hs.startsWith('lei-seca'):t[0]==='home'?(hs===''||hs==='home'):t[0]===on&&!hs.startsWith('lei-seca');
   const menuOn=!TABS.some(tabOn);
@@ -6573,7 +6670,7 @@ function home(){
  }).join('');
  $('app').innerHTML=top('home')+`<main class="hm h2 bu-study-home">
  <section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Projeto Gabarito.</b><small class="mut" style="display:block;font-size:12px">${esc(NOME())} · Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>${dd}</strong><small>DIAS PARA A PROVA</small></div><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>
- ${active}
+ ${buCicloPanel()}
  <div class="bu-home-metrics"><button data-go="trilha"><label>Trilha estudada</label><strong>${Math.round(counts.read/counts.total*100)}%</strong><small>Etapas lidas · até 30/01</small></button><button data-go="desempenho"><label>Acertos recentes</label><strong>${recentPct==null?'—':recentPct+'%'}</strong><small>${recent.length} respostas recentes</small></button><button data-go="revisoes"><label>Revisões vencidas</label><strong>${due}</strong><small>${pending} erros a reforçar</small></button></div>
  <section class="card bu-subjects"><div class="bu-home-section-title"><h2>Mapa estratégico</h2><span class="mut">${Math.round(counts.done/counts.total*100)}% consolidado</span></div><p class="mut bu-home-explain">Ordem de prioridade para a prova · progresso individual à direita.</p>${subjects}${buPrioridadeFonte()}</section>
  <aside class="bu-home-aside"><section class="card"><div class="bu-home-section-title"><h2>Radar de vulnerabilidades</h2><span class="mut">${radar.length} tema(s)</span></div><p class="bu-radar-recommend"><b>Próximo movimento:</b> ${due?'Faça a revisão espaçada vencida.':radar.length?'Reforce '+esc(radar[0].t)+'.':'Continue o próximo tópico da trilha.'}</p>${radar.length?buRadarRows(radar.slice(0,3)):'<p class="bu-radar-empty">Sem pontos fracos identificados na amostra elegível. Continue praticando.</p>'}<button class="btn ghost" data-go="radar" style="width:100%;margin-top:10px">Abrir radar completo</button></section><section class="card"><div class="bu-home-section-title"><h2>Central de revisão</h2><span class="mut">${due} vencidas</span></div><div class="bu-max-line"><span>Revisão espaçada</span><b>${due}</b></div><div class="bu-max-line"><span>Erros a reforçar</span><b>${pending}</b></div><button class="btn" data-go="revisoes" style="width:100%;margin-top:10px">Revisar conteúdos</button></section><section class="card"><div class="bu-home-section-title"><h2>Inteligência preditiva</h2></div><div class="bu-intel-logos"><span>◎</span><span>✳</span><b>ChatGPT + Claude</b></div><p class="mut" style="font-size:12px">Protocolo de elaboração e revisão cruzada · FCC</p><div class="bu-max-line"><span>Melhor elaborador</span><b>A avaliar</b></div><div class="bu-max-line"><span>Meta do projeto</span><b>60/60</b></div><button class="btn ghost" data-go="inteligencia" style="width:100%;margin-top:8px">Central de inteligência</button></section><section class="card bu-cycle-progress"><div class="bu-home-section-title"><h2>Progresso do ciclo</h2><button class="sm" data-go="desempenho">Detalhes</button></div><div class="bu-cycle-stats"><div><b>${Math.round(counts.read/counts.total*100)}%</b><small>Etapas lidas · ${counts.read}/${counts.total}</small></div><div><b>${Math.round(counts.done/counts.total*100)}%</b><small>Etapas consolidadas · ${counts.done}/${counts.total}</small></div><button data-go="concursos"><b>${dd==null?'—':dd}</b><small>Dias para a prova cadastrada</small></button></div></section>
@@ -7442,6 +7539,8 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='guia-abrir'){buGuideOffer();return;}
+  if(a==='ciclo-continuar'){const p=buGuideState().pending;if(p){buGuideOffer();return;}buGuideOpen(buGuideNext());return;}
   if(a==='trilha-ler'||a==='trilha-rever'){const id=el.dataset.id;if(!buTrilhaBlocos().some(b=>b[0]===id))return;const d=LS.get(P+'trilha-dpe-v1',{}),v=d[id]||{};if(a==='trilha-ler')v.lido=!v.lido;else v.round=(v.round||0)+1;d[id]=v;LS.set(P+'trilha-dpe-v1',d);buTrilhaPage();return;}
   if(a==='q-lei')return abrirLeiDaQuestao();
   if(a==='q-lei-voltar')return voltarQuestaoLei();
