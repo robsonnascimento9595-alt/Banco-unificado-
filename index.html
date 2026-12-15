@@ -700,6 +700,16 @@ body.lei-full .lei-escuro .lei-texto{color:#e8e2da!important}
 .alt.cut .qtext{color:var(--mut)}
 .alt.oth{display:none}.othb{display:block;width:100%;margin:2px 0 10px;border:1.5px dashed var(--line);background:transparent;border-radius:12px;padding:10px;font-weight:800;color:var(--g7);font-size:14.5px}
 
+
+/* Indicador discreto de incidência FCC: não altera o texto literal. */
+.lei-top .lei-titulo-incidencia{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.lei-top .lei-titulo-incidencia h3{flex:0 1 auto;min-width:0}
+.lei-top .lei-incidencia-icone{display:inline-flex;flex:0 0 28px;align-items:center;justify-content:center;width:28px;height:30px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--mut,#776b5d);cursor:pointer}
+.lei-top .lei-incidencia-icone.quente{color:#c66f3b}
+.lei-incidencia-icone:focus-visible{outline:2px solid #c66f3b;outline-offset:2px}
+.lei-leitor.lei-incidencia-quente #lei-texto .lei-cx[data-lei-line="0"] b.lb:first-child::after{content:"";display:inline-block;width:1em;height:1em;margin-left:.3em;vertical-align:-.12em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2223%22%20height%3D%2223%22%20fill%3D%22none%22%20stroke%3D%22%23c66f3b%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m7%2015-2%207%204-2%203%202%201-6m2-1%203%207-4-2%22%20fill%3D%22%23c66f3b%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%222%22%20fill%3D%22%23c66f3b%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.lei-incidencia-full{display:inline-flex;color:#c66f3b;vertical-align:middle;margin-left:5px}.lei-incidencia-full svg{width:16px;height:16px}
+
 /* Leitor integral: conteúdo literal em primeiro plano; recursos complementares sob demanda. */
 .lei-leitor:not(.lei-opc-on)>.lei-chips,
 .lei-leitor:not(.lei-opc-on)>.lei-guia,
@@ -5454,11 +5464,16 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
   const texto=a?leiTextoFormatado(n,a,v,marca,modo,leiPref(e,'auto',true)):'';
   const artigoNovo=a&&leiNovidades(n,a,v).inteiro;
   const novidade=a&&leiAcervo.radar.find(r=>r.norma===n.id&&r.artigo===a.id&&(v==='atual'||r.data<=leiAcervo.corte));
-  const ids=a?[...(leiIncidenciaFCC().get(n.id+'/'+a.id)||[])].filter(id=>noEscopo(QB[id])):[];
+  const incidencias=leiIncidenciaFCC();
+  const idsFCC=a?[...(incidencias.get(n.id+'/'+a.id)||[])]:[];
+  const ids=idsFCC.filter(id=>noEscopo(QB[id]));
+  const nf=idsFCC.length,incidenciaQuente=nf>=2;
+  const leiIncidenciaIcone='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m7 15-2 7 4-2 3 2 1-6m2-1 3 7-4-2" fill="currentColor" stroke="none"/><circle cx="12" cy="9" r="8"/><circle cx="12" cy="9" r="5"/><circle cx="12" cy="9" r="2" fill="currentColor" stroke="none"/></svg>';
+  const incidenciaLabel=(nf?nf+' questão(ões) FCC vinculada(s) ao artigo. ':'Sem questão FCC vinculada ao artigo na amostra. ')+'Abrir artigos prioritários desta lei';
   const ultLeitura=Object.entries(e.leituras).filter(([k,d])=>k.startsWith(c+'/'+n.id+'/')&&d.v).sort(([,a],[,b])=>b.t-a.t)[0];
   pageWrap('home','Lei Seca — Ler e Reler',leiNav()+(retornoQuestaoLei?'<button class="btn ghost" data-act="q-lei-voltar">‹ Voltar à questão</button>':'')+`
-    <div class="card lei-leitor ${tema==='escuro'?'lei-escuro':''}" style="--lei-fonte:${tamanho}px;--lei-brilho:${leiPref(e,'brilho',100)/100}">
-      <div class="lei-top"><h3>${esc(n.nome)}</h3>${a?`<span class="lei-pos"><span><b>${i+1}</b> de ${artigos.length}</span><small>${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</small></span>`:''}${a?`<span class="lei-prog" aria-hidden="true"><i style="width:${Math.round((i+1)*100/artigos.length)}%"></i></span>`:''}<span class="lei-tbtn">${a?`<button class="btn gold sm" data-act="lei-cheia" aria-label="Tela cheia">⛶<span class="tx"> Tela cheia</span></button>`:''}<button class="sm" data-act="lei-opc" aria-expanded="false" aria-label="Opções">⚙<span class="tx"> Opções</span></button></span></div>
+    <div class="card lei-leitor ${tema==='escuro'?'lei-escuro':''} ${incidenciaQuente?'lei-incidencia-quente':''}" style="--lei-fonte:${tamanho}px;--lei-brilho:${leiPref(e,'brilho',100)/100}">
+      <div class="lei-top"><div class="lei-titulo-incidencia"><h3>${esc(n.nome)}</h3><button type="button" class="lei-incidencia-icone ${incidenciaQuente?'quente':''}" data-go="lei-seca/prioritarios/${esc(n.id)}" title="${esc(incidenciaLabel)}" aria-label="${esc(incidenciaLabel)}">${leiIncidenciaIcone}</button></div>${a?`<span class="lei-pos"><span><b>${i+1}</b> de ${artigos.length}</span><small>${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</small></span>`:''}${a?`<span class="lei-prog" aria-hidden="true"><i style="width:${Math.round((i+1)*100/artigos.length)}%"></i></span>`:''}<span class="lei-tbtn">${a?`<button class="btn gold sm" data-act="lei-cheia" aria-label="Tela cheia">⛶<span class="tx"> Tela cheia</span></button>`:''}<button class="sm" data-act="lei-opc" aria-expanded="false" aria-label="Opções">⚙<span class="tx"> Opções</span></button></span></div>
       <nav class="lei-chips" aria-label="Leis disponíveis">${leiAcervo.normas.filter(x=>x.prova.length||(x.atual||[]).length).map(x=>`<button class="${x.id===n.id?'on':''}" data-go="${leiRota(x,x.id===n.id?a:(leiAtiva(e)?.id===x.id?leiProximoArt(e,x):null),x.prova.length?'prova':'atual')}" ${x.id===n.id?'aria-current="true"':''}>${esc(x.nome)}</button>`).join('')}</nav><p class="lei-x">${v==='prova'?'Versão de prova · '+br(leiAcervo.corte):'Consulta atual · '+br(n.conferida)} · ${podeMarcar?'Lei ativa no ciclo '+c:'Consulta livre'}</p>
       ${n.guia?`<details class="lei-guia">
         <summary>Resumo da norma e o que a FCC pode cobrar</summary>
@@ -5476,9 +5491,9 @@ function leiAbrirLeitor(e,n,artigo,v,consulta=false) {
         <button class="sm lei-x" data-go="lei-seca/prioritarios/${n.id}">Artigos prioritários desta norma</button>
         <details class="lei-aux"><summary>Sumário e busca</summary><label>Buscar nesta norma <input id="lei-busca" class="inp" type="search" placeholder="Artigo ou expressão"></label><div id="lei-sumario"></div></details>
         <div class="lei-rail" aria-label="Sair da tela cheia"><button data-act="lei-cheia" title="Sair da tela cheia" aria-label="Sair da tela cheia">✕</button></div>
-        <p class="lei-fnome">${esc(n.nome)} · ${i+1} de ${artigos.length} · ${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}</p><h3 class="lei-art ${artigoNovo?'lei-redacao-nova':''}">${artigoNovo?leiSeloNovo:''}${esc(a.rotulo)}</h3>${window.BUProfessor?.diagramEligible(a.texto.join('\n'))?'<button type="button" class="sm lei-x" id="lei-diagrama">Explicação dinâmica</button>':''}${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
+        <p class="lei-fnome">${esc(n.nome)} · ${i+1} de ${artigos.length} · ${artigos.length-i-1?`faltam ${artigos.length-i-1}`:'último'}${incidenciaQuente&&modo!=='esquema'?`<span class="lei-incidencia-full" title="${esc(incidenciaLabel)}" aria-label="${esc(incidenciaLabel)}">${leiIncidenciaIcone}</span>`:''}</p><h3 class="lei-art ${artigoNovo?'lei-redacao-nova':''}">${artigoNovo?leiSeloNovo:''}${esc(a.rotulo)}</h3>${window.BUProfessor?.diagramEligible(a.texto.join('\n'))?'<button type="button" class="sm lei-x" id="lei-diagrama">Explicação dinâmica</button>':''}${a.status==='vigente'?'':`<p class="mut">${esc(a.status)}</p>`}
         ${novidade?`<p class="lei-novo">${esc(novidade.titulo)} <button class="sm" data-go="lei-seca/radar">Ver no Radar</button></p>`:''}
-        ${(()=>{let nf=0;try{nf=leiIncidenciaFCC().get(n.id+'/'+a.id)?.size||0}catch(_){}nf=Math.max(nf,ids.length);return nf?`<p class="lei-fcc ${nf>=2?'quente':''}">${ic(nf>=2?'fire':'ck')}${nf>=2?'Cai muito na FCC':'Já caiu na FCC'} · ${nf} questão(ões)</p>`:''})()}
+        ${nf?`<p class="lei-fcc ${nf>=2?'quente':''}">${ic(nf>=2?'fire':'ck')}${nf>=2?'Cai muito na FCC':'Já caiu na FCC'} · ${nf} questão(ões)</p>`:''}
         <div class="lei-dim" aria-hidden="true"></div><div class="lei-luz" id="lei-luz" hidden><label>☀ Brilho <b id="lei-luzv">${leiPref(e,'brilho',100)}%</b><input id="lei-brilho" type="range" min="35" max="100" step="5" value="${leiPref(e,'brilho',100)}"></label><button class="sm" data-act="lei-tema">${tema==='escuro'?'☀ Modo claro':'☾ Modo escuro'}</button></div><div class="lei-hlbar" id="lei-hl" hidden>${Object.entries(LEI_CORES).map(([cor,t])=>`<button class="lei-pinta-${cor}" data-act="lei-cor" data-id="${cor}" title="${esc(t)}" aria-label="Marcar: ${esc(t)}"></button>`).join('')}<button class="lei-hlx" data-act="lei-apaga" aria-label="Apagar marca">Apagar</button></div>${modo==='questoes'?'':leiTemasIndice(leiTemasPlano(n,a)).replace('class="lei-temas" open','class="lei-temas"')}<div class="lei-texto ${leiPref(e,'lembrar',false)?'lei-lembrar':''}" id="lei-texto">${modo==='questoes'?'':texto}</div>
         ${(modo==='integral'||modo==='esquema')&&i<artigos.length-1?'<details class="lei-aux" id="lei-continuo"><summary>Leitura contínua</summary><div></div></details>':''}
         ${modo==='lacunas'?`<details><summary>Revelar o texto literal</summary><div class="lei-texto"> ${leiTextoFormatado(n,a,v,marca,'integral',false)}</div></details>`:''}
