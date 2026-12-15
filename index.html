@@ -1195,7 +1195,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=112"></script>
+<script src="professor-lei.js?v=113"></script>
 <script src="sync-privado.js?v=merge6"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -3766,6 +3766,13 @@ const CORRECOES_ALTERNATIVAS = {
   "fcc-al-ms-2026-25-t002-q27": [[["podem realizar", "não podem realizar"], ["apenas de trabalho perigoso ou insalubre aos menores de 16 anos", "de trabalho noturno, perigoso ou insalubre aos menores de 18 anos"]], null, [["podem realizar", "não podem realizar"], ["sendo permitido qualquer trabalho a partir dessa idade, desde que não atrapalhe seus estudos", "e o trabalho noturno é proibido a menores de 18 anos"]], [["mesmo sendo no período noturno", "mas não no período noturno"], ["por ter mais de 16 anos", "pois é menor de 18 anos"]], [["poderá trabalhar no período noturno apenas na condição de aprendiz", "não pode trabalhar à noite, nem como aprendiz"], ["Cauan poderá realizar trabalho noturno", "Cauan também não pode trabalhar à noite"]]]
 };
 const NOTAS_ALTERNATIVAS = {
+  "fcc-mpe-pi-2025-10-t002-q21": [
+    "A pegadinha está na liberdade de locomoção. Quando alguém sofre ou está ameaçado de sofrer coação ilegal no direito de ir e vir, o instrumento é o habeas corpus, que é gratuito. O mandado de segurança protege direito líquido e certo não amparado por habeas corpus ou habeas data. CF, art. 5º, LXVIII, LXIX e LXXVII.",
+    "A retificação de dados é uma finalidade do habeas data, quando não se prefira fazê-la por processo sigiloso judicial ou administrativo. Mas a FCC errou ao afirmar que a ação não é gratuita: o habeas data é gratuito. CF, art. 5º, LXXII, b, e LXXVII.",
+    "O erro está em “qualquer pessoa, desde que seja cidadão brasileiro”. Não basta ser cidadão para impetrar mandado de segurança coletivo. A Constituição autoriza partido político com representação no Congresso Nacional, organização sindical, entidade de classe ou associação legalmente constituída e em funcionamento há pelo menos um ano, em defesa dos interesses dos membros ou associados. Por exemplo, um sindicato pode defender coletivamente os direitos dos seus filiados. Pegadinha: a FCC misturou a legitimidade do cidadão na ação popular com a do mandado de segurança coletivo. CF, art. 5º, LXX e LXXIII.",
+    "Há dois erros: o habeas data assegura acesso a informações relativas à própria pessoa do impetrante, e não genericamente aos familiares. Além disso, a ação é gratuita. CF, art. 5º, LXXII, a, e LXXVII.",
+    "O mandado de injunção combate a falta de norma regulamentadora quando ela impede o exercício de um direito ou liberdade constitucional ou prerrogativa de nacionalidade, soberania ou cidadania. Pense em um direito previsto na Constituição que não pode ser exercido porque falta a norma necessária. A alternativa reproduz a regra do art. 5º, LXXI, da CF."
+  ],
   "fcc-mpe-ap-2026-a01-t003-q29": ["Correta. O art. 6º, XLVI, define a ata como documento vinculativo e obrigacional, com compromisso para futura contratação. A existência dos preços não obriga a Administração a contratar (art. 83).", "O erro está em “é vedada”. A adesão de não participante é admitida quando atendidos os requisitos do art. 86.", "O erro está em “obrigatória”. Técnica e preço não é o critério obrigatório do sistema. O art. 82, V, prevê menor preço ou maior desconto sobre tabela de preços praticada no mercado.", "O erro está em “modalidade”. Registro de preços é procedimento auxiliar (art. 78, IV), com hipóteses que vão além de bens de consumo.", "O art. 53, § 4º, inclui a adesão no controle jurídico prévio. Eventual dispensa depende das hipóteses previamente definidas nos termos do § 5º."],
   "fcc-trt-1-2025-r18-t001-q33": ["O erro está em “depende de autorização”. A criação de associação para fins lícitos independe de autorização, vedada a interferência estatal.", "Há dois erros. A criação independe de autorização. O trânsito em julgado é exigido para a dissolução compulsória, não para a suspensão.", "Há dois erros. A interferência estatal é vedada. O trânsito em julgado só é exigido para a dissolução compulsória.", "A criação independe de autorização, a interferência é vedada e a suspensão não exige trânsito em julgado.", "Correta. O art. 5º, XVIII e XIX, dispensa autorização, veda a interferência e exige decisão judicial para suspensão ou dissolução compulsória. Só a dissolução exige trânsito em julgado."],
   "fcc-al-ms-2026-25-t002-q50": ["Correta. Natureza e gravidade entram na dosimetria. A advertência é reservada à inexecução parcial do art. 155, I, quando não se justificar sanção mais grave (art. 156, §§ 1º e 2º).", "A lei não exige começar pela sanção mais leve. A multa pode ser cumulada com advertência, impedimento ou declaração de inidoneidade (art. 156, § 7º).", "O erro está em afastar a defesa prévia. Os arts. 157 e 158 preveem intimação e oportunidade para apresentar defesa antes da aplicação das penalidades que disciplinam.", "A lei também prevê sanção por inexecução total. Ela não estabelece o percentual de 50% como causa automática de extinção.", "A multa não é limitada à parcela mensal. O art. 156, § 3º, a vincula ao valor do contrato, com os limites legais."],
@@ -7809,7 +7816,7 @@ function buAltExplain(qi,k,trigger){
   alt.after(card);alt.classList.add('bu-alt-focus');trigger.setAttribute('aria-expanded','true');
   let spoken='',started=false;
   const active=()=>card.isConnected&&SET?.qs[S.cur]===qi&&S?.tab==='q';
-  const dismiss=()=>{if(started)stopVoice();alt.classList.remove('bu-alt-focus');trigger.setAttribute('aria-expanded','false');card.remove()};
+  const dismiss=()=>{if(started){stopVoice();window.BUProfessor?.stopAlternative?.();}alt.classList.remove('bu-alt-focus');trigger.setAttribute('aria-expanded','false');card.remove()};
   card.buDismiss=dismiss;no.onclick=dismiss;card.addEventListener('click',e=>e.stopPropagation());
   const play=()=>{if(!active()||!spoken)return;started=true;stopVoice();speak(spoken)};
   listen.onclick=play;
@@ -7819,29 +7826,41 @@ function buAltExplain(qi,k,trigger){
     const verified=canCorrect(q)&&!q.anulada&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&!['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo);
     const result=q.anulada?'Questão anulada.':verified?(k===q.a?'Esta alternativa está certa.':'Esta alternativa está errada.'):'Não há correção validada para esta questão.';
     let note=verified?String(NOTAS_ALTERNATIVAS[q.id]?.[k]||q.x?.[k]||'').trim():'';
-    // Não use comentário que entregue outras letras; o contexto da IA também contém só esta alternativa.
-    const otherLetter=new RegExp('\\b(?:alternativa|letra|opção|item)\\s*['+[...L].filter(letter=>letter!==L[k]).join('')+']\\b','i');
+    // Letras de resposta explícitas, não artigos ou conjunções minúsculas.
+    const otherLetter=new RegExp('\\b(?:[Aa]lternativa|[Ll]etra|[Oo]pção)\\s+['+[...L].filter(letter=>letter!==L[k]).join('')+']\\b');
     if(otherLetter.test(note))note='';
+    const apoio=q.txt?txOf(q.txt):null;
+    const context='Matéria: '+q.m+'\nEnunciado: '+q.e+'\n'+(apoio?'Texto de apoio: '+[apoio.cab||'',apoio.t||''].join('\n').slice(0,12000)+'\n':'')+'Alternativa '+L[k]+': '+q.o[k]+'\nSituação: '+result+(note?'\nComentário de referência: '+note:'')+((q.img?.length||q.fmt)?'\nPode haver imagem ou formatação essencial que não foi transmitida.':'');
+    const launchLive=()=>{
+      if(!active())return false;
+      stopVoice();
+      if(!window.BUProfessor?.explainAlternative?.(context,L[k]))return false;
+      started=true;comment.textContent=note?result+' '+note:'A professora ao vivo foi acionada para analisar esta alternativa. Acompanhe o áudio; se não conectar, confira a configuração de voz na mascote.';
+      yes.hidden=true;listen.hidden=false;listen.textContent='Ouvir novamente';listen.onclick=launchLive;no.textContent='Fechar explicação';return true;
+    };
     if(!note){
+      if(launchLive())return;
       comment.textContent='Buscando uma explicação específica…';
       try{
         const sample=await use('sample');
         if(sample&&active()){
-          const apoio=q.txt?txOf(q.txt):null;
-          const instruction='Explique apenas a alternativa selecionada, em português brasileiro, de forma curta e didática. Não cite nem deduza outras letras ou respostas. Identifique o erro ou acerto somente se a situação estiver validada; quando não estiver, explique o conceito sem afirmar gabarito. Cite a lei e o artigo se tiver certeza, sem inventar; aponte a pegadinha se houver. Se depender de imagem ou outra alternativa, avise. Não sugira resposta para outra letra.\nMatéria: '+q.m+'\nEnunciado: '+q.e+'\n'+(apoio?'Texto de apoio: '+[apoio.cab||'',apoio.t||''].join('\n').slice(0,12000)+'\n':'')+'Alternativa '+L[k]+': '+q.o[k]+'\nSituação: '+result;
+          const instruction='Explique apenas a alternativa selecionada, em português brasileiro, de forma curta e didática. Não cite nem deduza outras letras ou respostas. Aponte o trecho errado e a regra correta; use um exemplo se ajudar. Identifique o erro ou acerto somente se a situação estiver validada; quando não estiver, explique o conceito sem afirmar gabarito. Cite a lei e o artigo se tiver certeza, sem inventar. Se depender de imagem ou outra alternativa, avise. Não sugira resposta para outra letra.\n'+context;
           const response=await sample(instruction,{cache:false});
           note=String(response?.text||'').trim();
           if(otherLetter.test(note))note='';
         }
       }catch(_){}
+      if(!active())return;
+      if(!note){comment.textContent='Não foi possível conectar à professora para gerar a explicação. Tente novamente ou confira a configuração de voz.';yes.disabled=false;yes.textContent='Tentar novamente';no.textContent='Fechar';return;}
     }
     if(!active())return;
-    spoken=result+' '+(note||'Comentário específico ainda indisponível. Consulte a fundamentação após a correção.');
+    spoken=result+' '+note;
     comment.textContent=spoken;yes.hidden=true;listen.hidden=false;no.textContent='Fechar explicação';play();
   };
 }
 function questao(m){
   document.getElementById('bu-error-offer')?.remove();
+  const previousAlt=m.querySelector('.bu-alt-offer');if(previousAlt)previousAlt.buDismiss?.();
   leiAnotStop();
   {const q0=QB[SET.qs[S.cur]];if(q0&&(q0.orig||q0.fmt)&&!OG.has('x'+q0.id)){OG.add(q0.id);OG.add('x'+q0.id)}}
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],sent=S.sent[qi],g=gab(q),shown=sent!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
