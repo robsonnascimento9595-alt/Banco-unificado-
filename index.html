@@ -849,6 +849,36 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
  #app>.top .nav button{font-size:9.5px!important}
 }
 
+
+/* Premium polish: compact mode selector, accessible navigation and question browser. */
+#app .bu-home-scope{padding:9px 12px}
+#app .bu-home-scope>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:14px}
+#app .bu-home-scope>summary::-webkit-details-marker{display:none}
+#app .bu-home-scope>summary span{color:var(--g7);font-weight:750;font-size:13px}
+#app .bu-home-scope>.card{margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--line);box-shadow:none;border-radius:0}
+#app .bu-search-link{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--mut);padding:9px 13px;margin:0 0 12px;font-weight:650}
+#app .bu-search-link span{flex:1}
+#app .bu-mat-grid{display:grid;grid-template-columns:1fr;gap:0;align-items:start}
+#app .alt{border-color:var(--line);border-radius:9px}
+#app .alt .lt{border-color:var(--line);border-radius:7px}
+#app .alt.sel:not(.ok):not(.bad){background:var(--gold2);border-color:var(--gold)}
+#app .alt.sel:not(.ok):not(.bad) .lt{background:#244e7b;color:#fff;border-color:#244e7b}
+#app .alt.ok{border-color:var(--okb);background:#e3f1e7}
+#app .alt.bad{border-color:var(--bad);background:var(--badbg)}
+:root[data-theme=dark] #app .alt.ok{background:#243f32}
+#app .gabh.ok{background:#e3f1e7}
+:root[data-theme=dark] #app .gabh.ok{background:#243f32}
+#app .qchips button{border-radius:8px}
+@media(min-width:800px){
+ #app:not(:has(.lei-leitor))>.top{position:sticky;top:0}
+ #app>.top .nav:has(.bu-desktop-nav.on)>button[data-act=menu]{background:transparent!important;color:var(--mut)!important}
+}
+@media(min-width:1100px){
+ #app .bu-mat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #app .bu-mat-grid .srow{flex-wrap:wrap}
+ #app .bu-mat-grid .srow .si{flex:1 1 125px}
+}
+
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3512,7 +3542,7 @@ function top(on){const nav=avisos().length,qn=QL.length,hs=location.hash.slice(1
   const menuOn=!TABS.some(tabOn);
   return`<header class="top"><div class="tin">
   <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Alternar menu lateral" aria-expanded="${!document.documentElement.classList.contains('bu-rail-folded')}" onclick="this.setAttribute('aria-expanded',!document.documentElement.classList.toggle('bu-rail-folded'))">${ic('menu')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}</span><span>Banco Unificado<small>Seu espaço de estudos</small></span></button><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
-  <nav class="nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
+  <nav class="nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
   <div class="mnu" id="mnu" hidden>${MENU.map(t=>`<button class="${t[0]===on&&!TABS.some(x=>x[0]===on)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</div></div></header>`}
 const sh=(icon,t)=>`<div class="sh">${ic(icon)}${t}</div>`;
 const arw=`<span class="ar">${ic('ar')}</span>`;
@@ -5964,16 +5994,16 @@ function home(){
   let cont='';
   if(ls&&ls.qs.length){const s=Object.assign(blank(),estadoConjunto(last));cont=`<button class="cont" data-go="${last}">${ic('play')}<span>Continuar de onde parei<small>${esc(ls.title)} · questão ${Math.min(s.cur,ls.qs.length-1)+1} de ${ls.qs.length}</small></span>${arw}</button>`}
   const alvo=provaAlvo(),dd=alvo?Math.round((new Date(alvo.data+'T12:00')-new Date(today()+'T12:00'))/864e5):null;
-  const ms=missaoHoje(),feitos=ms.filter(x=>x.ok).length,a7=acerto7(),pior=piorMateria();
+  const ms=missaoHoje(),feitos=ms.filter(x=>x.ok).length,a7=acerto7(),pior=piorMateria(),resume=retomaHTML()||cont;
   const prog=mats();
   $('app').innerHTML=top('home')+`<main class="hm h2">
   <section class="hi"><div><small class="bu-home-kicker">Seu espaço de estudos</small><b>Olá, ${esc(NOME())}!</b></div><button class="bu-home-prof" data-act="prof"><img src="mascote.webp" alt=""><span>Professora virtual</span>${ic('cr')}</button></section>
-  ${seletorEstudo()}<div class="trio">
+  <details class="card bu-home-scope"><summary><b>Modo de estudo</b><span>${modoEstudo()==='dpe'?'Só DPE-AM':'Todos os concursos'} ▾</span></summary>${seletorEstudo()}</details><div class="trio">
    <button class="tri" data-go="concursos"><b class="${dd!=null&&dd<=30?'urg':''}">${dd==null?'—':dd}</b><span>${dd==null?'defina a data da prova':dd===1?'dia para a prova':'dias para a prova'}</span></button>
    <div class="tri"><b>${diasSeguidos()}</b><span>dias seguidos</span></div>
    <div class="tri"><b>${st.tn}/${meta()}</b><span>meta de hoje</span><i class="bar"><i style="width:${Math.min(100,Math.round(st.tn*100/meta()))}%"></i></i></div>
   </div>
-  ${retomaHTML()||cont?`<div class="bu-home-resume">${retomaHTML()||cont}</div>`:''}
+  ${resume?`<div class="bu-home-resume">${resume}</div>`:''}
   <section class="card mis"><div class="mish"><b>Missão de hoje</b><span>${feitos}/${ms.length}</span></div>
    ${ms.map(x=>`<button class="mi ${x.ok?'ok':''}" data-go="${esc(x.go)}"><span class="ck">${x.ok?ic('ck'):''}</span><span class="mt">${esc(x.t)}</span>${ic('cr')}</button>`).join('')}
   </section>
@@ -6087,10 +6117,10 @@ function matBlock(list,title,icon){const wm=weakMats();return`<div class="card">
   return srow(r,s,`<span class="b80" title="% de acerto (linha = 80%)"><i style="width:${p||0}%;background:${p==null?'transparent':p<80?'var(--bad)':'var(--okb)'}"></i><em></em></span>`+(t?`<span class="tag ${t[0]}">${t[1]}</span>`:'')+(ass.length>1?`<details class="ant"><summary>Assuntos (${ass.length})</summary>${ass.map(a=>srow('as-'+slug(m)+'--'+slug(a),getSet('as-'+slug(m)+'--'+slug(a)))).join('')}</details>`:''))}).join(''):'<div class="empty">Nenhuma questão importada ainda.</div>'}</div>`}
 function questoesPage(){const bas=mats('basicas'),esp=mats('especificas');
   const lg0=logEscopo(),feitas0=new Set(lg0.map(x=>x.q)),novas0=treinoPool().filter(q=>simOk(q)&&canCorrect(q)&&!feitas0.has(q.id)).length,err0=new Set(errosEscopo().filter(e=>!e.res&&simOk(QB[e.q])&&(!estudoSoLidos()||estudoLido(QB[e.q]))).map(e=>e.q)).size;
-  pageWrap('questoes','Resolver questões',seletorEstudo()+retomaHTML('questoes')+estudoMarcacoes()+`<div class="qchips"><button data-act="quick" data-k="new" data-n="20">${ic('play')}Só não feitas <b>${novas0}</b></button><button data-act="quick" data-k="err" data-n="30">${ic('cap')}Só erradas <b>${err0}</b></button><button data-go="favs">${ic('bm')}Favoritas <b>${getSet('favs').qs.length}</b></button><button data-go="montar">${ic('con')}Banca e ano</button></div>
+  pageWrap('questoes','Banco de questões',`<button class="bu-search-link" data-go="busca">${ic('search')}<span>Buscar matéria, assunto ou prova</span>${ic('cr')}</button>`+seletorEstudo()+retomaHTML('questoes')+estudoMarcacoes()+`<div class="qchips"><button data-act="quick" data-k="new" data-n="20">${ic('play')}Só não feitas <b>${novas0}</b></button><button data-act="quick" data-k="err" data-n="30">${ic('cap')}Só erradas <b>${err0}</b></button><button data-go="favs">${ic('bm')}Favoritas <b>${getSet('favs').qs.length}</b></button><button data-go="montar">${ic('con')}Banca e ano</button></div>
   <div class="card"><b>Treino direcionado</b><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="quick" data-k="distrator" data-n="20">Distratores FCC (${treinoPool().filter(q=>simOk(q)&&!q.anulada&&distratorTags(q).length).length})</button><button class="btn ghost" data-act="quick" data-k="inseguro" data-n="20">Acertos inseguros (${treinoPool().filter(q=>simOk(q)&&!q.anulada&&acertosInseguros(logEscopo()).includes(q.id)).length})</button></div><p class="mut">Distratores: seleção de questões reais por sinais no enunciado ou alternativas, não por classificação oficial. Acertos inseguros continuam valendo pontos.</p></div>
    <p class="mut">${pool().length} questões neste modo · regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
-  <div class="card"><button class="btn gold" data-go="aulas-basicas">Estudar matérias básicas com a lousa</button></div>${matBlock(bas,'Matérias Básicas','books')}${matBlock(esp,'Matérias Específicas','scale')}
+  <div class="card"><button class="btn gold" data-go="aulas-basicas">Estudar matérias básicas com a lousa</button></div><div class="bu-mat-grid">${matBlock(bas,'Matérias Básicas','books')}${matBlock(esp,'Matérias Específicas','scale')}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Por concurso</div>${PL().some(p=>pool().some(q=>q.prova===p.id))?PL().filter(p=>pool().some(q=>q.prova===p.id)).map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
   <div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="montar">Montar simulado</button><button class="btn ghost" data-go="favs">${ic('bm')}Favoritas (${getSet('favs').qs.length})</button><button class="btn ghost" data-go="busca">${ic('search')}Buscar</button><button class="btn ghost" data-go="importar">Importar questões</button></div>`)}
 
