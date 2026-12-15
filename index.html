@@ -739,8 +739,10 @@ body.lei-full .lei-leitor.lei-anotavel{padding:14px 15px 90px}
 body.lei-full .lei-leitor .lei-art{font-size:1.08rem;margin:3px 0 7px}
 body.lei-full .lei-rail{top:max(8px,env(safe-area-inset-top));right:8px;padding:0;border-radius:50%;box-shadow:none}
 body.lei-full .lei-rail button{width:34px;height:34px;font-size:16px}
-.lei-leitor .lei-anotbar.lei-anot-pencil{width:40px;height:40px;min-height:40px;max-height:none!important;overflow:visible!important;gap:0;padding:0;border-radius:50%;justify-content:center}
+.lei-leitor .lei-anotbar.lei-anot-pencil,.q-anot-host .lei-anotbar.lei-anot-pencil{width:40px;height:40px;min-height:40px;max-height:none!important;overflow:visible!important;gap:0;padding:0;border-radius:50%;justify-content:center}
 .lei-anot-pencil .lei-bargrip{width:38px;min-height:38px;border:0;border-radius:50%;font-size:24px}
+.q-anot-host .lei-anotbar.lei-anot-pencil{border-radius:12px}
+.q-anot-host .lei-anot-pencil .lei-bargrip{border-radius:11px;font-size:18px;color:var(--mut)}
 .lei-anot-pencil .lei-pencil-menu{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:44px;padding:3px;box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#29231e);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 2px 7px #0002;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .lei-anot-pencil .lei-pencil-top{bottom:calc(100% + 4px);max-height:var(--lei-pencil-top-space,36dvh)}
 .lei-anot-pencil .lei-pencil-bottom{top:calc(100% + 4px);max-height:var(--lei-pencil-bottom-space,36dvh)}
@@ -6078,11 +6080,11 @@ function leiAnotSetup(context=null){
     LEI_ANOT_TOOLS.filter(([k])=>!['read','pen','high','erase'].includes(k)).map(([k,s,title])=>button(s,title,'data-la-tool',k,'data-anot-hide aria-pressed="false"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+LEI_ANOT_COLORS.map((c,i)=>button('', ['Preto','Vermelho','Azul','Roxo','Amarelo','Verde'][i],'data-la-color',c,'data-anot-hide class="lei-anotcor" style="--ac:'+c+'"')).join('')+
     '<div class="lei-anotdiv" data-anot-hide></div>'+button('Aa','Converter escrita recente em caligrafia bonita','data-la-action','ink-convert','data-anot-hide')+button('⚙','Configurar traço, formas e fundo','data-la-action','options','data-anot-hide')+button('♲',context?'Limpar desenhos desta questão':'Limpar desenhos deste artigo','data-la-action','clear','data-anot-hide');
-  const compactBar=!context;
+  const compactBar=true;
   if(compactBar){
     bar.classList.add('lei-anot-pencil');
     const grip=bar.querySelector('.lei-bargrip');
-    grip.textContent='✎';grip.title='Anotações · toque para abrir, arraste para mover';
+    grip.textContent=context?'☰':'✎';grip.title='Anotações · toque para abrir, arraste para mover';
     grip.setAttribute('aria-label','Abrir ou mover ferramentas de anotação');
     const tools=[...bar.children].filter(el=>el!==grip);
     const top=document.createElement('div'),bottom=document.createElement('div');
