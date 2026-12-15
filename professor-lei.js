@@ -111,52 +111,34 @@
     const label=floating?.querySelector('.bu-professor-status');if(label)label.textContent='Trecho selecionado · toque na dúvida';
     return true;
   }
-  // Capture taps without triggering Android's contextual search. Pointer cancellation
-  // does not cancel native pan/zoom; touchend is cancelled only for stationary taps.
-  const penDrawing=e=>e.pointerType==='pen'&&e.target.closest?.('.lei-desenho-svg.ativo');
+  // Long press selects a legal device. Short taps belong to the annotation engine.
+  const penDrawing=e=>e.pointerType==='pen'||e.target.closest?.('.lei-desenho-svg.ativo');
+  const finishLawPress=e=>{
+    if(!canSelectLaw()||!protectedLawTarget(e.target)||e.pointerType==='pen')return false;
+    const chosen=lawTapPart(e);if(!chosen||!selectLawPart(chosen))return false;
+    lastLawTap={key:current.key,chosen,time:performance.now()};return true;
+  };
   document.addEventListener('pointerdown',e=>{
     lawTap=null;
     if(!e.isPrimary||e.button!==0||!protectedLawTarget(e.target)||penDrawing(e))return;
-    clearNativeLawSelection();
-    const chosen=lawTapPart(e);
-    if(chosen)lawTap={id:e.pointerId,key:current.key,chosen,x:e.clientX,y:e.clientY};
-    e.preventDefault();
-    if(chosen)e.stopImmediatePropagation();
-  },{capture:true,passive:false});
+    lawTap={id:e.pointerId,key:current?.key,x:e.clientX,y:e.clientY,time:performance.now(),target:e.target};
+  },{capture:true,passive:true});
+  document.addEventListener('pointermove',e=>{
+    if(lawTap?.id===e.pointerId&&Math.hypot(e.clientX-lawTap.x,e.clientY-lawTap.y)>12)lawTap=null;
+  },{capture:true,passive:true});
   document.addEventListener('pointerup',e=>{
     const tap=lawTap;if(!tap||tap.id!==e.pointerId)return;lawTap=null;
-    if(!canSelectLaw()||tap.key!==current.key||!tap.chosen.isConnected||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return;
-    if(selectLawPart(tap.chosen)){lastLawTap={key:tap.key,chosen:tap.chosen,time:performance.now()};e.preventDefault();e.stopImmediatePropagation();}
+    if(tap.key!==current?.key||performance.now()-tap.time<500||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return;
+    if(finishLawPress({target:tap.target,clientX:e.clientX,clientY:e.clientY,pointerType:e.pointerType})){e.preventDefault();e.stopImmediatePropagation();}
   },{capture:true,passive:false});
   document.addEventListener('pointercancel',()=>{lawTap=null;},true);
-  document.addEventListener('touchstart',e=>{
-    lawTouch=null;if(e.touches.length!==1||!protectedLawTarget(e.target))return;
-    const t=e.changedTouches[0];if(t)lawTouch={id:t.identifier,x:t.clientX,y:t.clientY,target:e.target,moved:false};
-    clearNativeLawSelection();
-  },{capture:true,passive:true});
-  document.addEventListener('touchmove',e=>{
-    if(!lawTouch)return;const t=Array.from(e.touches).find(t=>t.identifier===lawTouch.id);
-    if(e.touches.length!==1||!t||Math.hypot(t.clientX-lawTouch.x,t.clientY-lawTouch.y)>12)lawTouch.moved=true;
-  },{capture:true,passive:true});
-  document.addEventListener('touchcancel',()=>{lawTouch=null;},true);
-  document.addEventListener('touchend',e=>{
-    const tap=lawTouch;lawTouch=null;if(!tap||tap.moved||e.touches.length)return;
-    const t=Array.from(e.changedTouches).find(t=>t.identifier===tap.id);
-    if(!t||Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>12||!protectedLawTarget(tap.target))return;
-    if(e.cancelable)e.preventDefault();
-    clearNativeLawSelection();
-    const chosen=lawTapPart({target:tap.target,clientX:t.clientX,clientY:t.clientY});
-    if(chosen&&!(lastLawTap?.chosen===chosen&&lastLawTap.key===current.key&&performance.now()-lastLawTap.time<400))selectLawPart(chosen);
-    e.stopImmediatePropagation();
-  },{capture:true,passive:false});
+  document.addEventListener('bu-law-longpress',e=>{finishLawPress(e.detail||{});});
   document.addEventListener('selectstart',e=>{if(protectedLawTarget(e.target)){e.preventDefault();clearNativeLawSelection();}},true);
   document.addEventListener('selectionchange',clearNativeLawSelection,true);
-  document.addEventListener('contextmenu',e=>{if(!protectedLawTarget(e.target)||penDrawing(e))return;e.preventDefault();clearNativeLawSelection();const chosen=lawTapPart(e);if(chosen)selectLawPart(chosen);e.stopImmediatePropagation();},true);
+  document.addEventListener('contextmenu',e=>{if(protectedLawTarget(e.target)&&e.pointerType!=='pen'){e.preventDefault();clearNativeLawSelection();}},true);
   document.addEventListener('click',e=>{
-    if(!protectedLawTarget(e.target)||penDrawing(e))return;
-    e.preventDefault();clearNativeLawSelection();
-    const chosen=lawTapPart(e);if(chosen&&!(lastLawTap?.chosen===chosen&&lastLawTap.key===current.key&&performance.now()-lastLawTap.time<400))selectLawPart(chosen);
-    e.stopImmediatePropagation();
+    if(!protectedLawTarget(e.target))return;
+    if(lastLawTap&&performance.now()-lastLawTap.time<400){e.preventDefault();e.stopImmediatePropagation();}
   },true);
   function saveLawResume(ctx,root,hit){
     const index=lawParts(root).indexOf(hit.el),text=partText(hit.el);
