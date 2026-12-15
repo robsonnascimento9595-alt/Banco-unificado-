@@ -743,6 +743,12 @@ body.lei-full .lei-rail button{width:34px;height:34px;font-size:16px}
 .lei-anot-pencil .lei-bargrip{width:38px;min-height:38px;border:0;border-radius:50%;font-size:24px}
 .q-anot-host .lei-anotbar.lei-anot-pencil{border-radius:12px}
 .q-anot-host .lei-anot-pencil .lei-bargrip{border-radius:11px;font-size:18px;color:var(--mut)}
+/* Indicador persistente da ferramenta ativa, inclusive com menu recolhido. */
+.lei-anotbar.lei-anot-pencil>.lei-bargrip{position:relative;line-height:1;transition:background-color .12s,box-shadow .12s}
+.lei-anotbar.lei-anot-pencil[data-active-tool="read"]>.lei-bargrip{background:var(--card,#fff);box-shadow:inset 0 0 0 1px var(--line,#ddd)}
+.lei-anotbar.lei-anot-pencil:not([data-active-tool="read"])>.lei-bargrip{background:#e7f0fc;color:#174d8c;box-shadow:inset 0 0 0 2px #3178ce}
+.q-anot-host .lei-anotbar.lei-anot-pencil>.lei-bargrip::after{content:attr(data-mode-icon);position:absolute;right:-8px;bottom:-5px;display:grid;place-items:center;width:21px;height:21px;font:14px/1 system-ui,sans-serif;background:var(--card,#fff);color:var(--ink,#29231e);border:1px solid var(--line,#ddd);border-radius:50%;pointer-events:none;box-shadow:0 1px 4px #0002}
+.q-anot-host .lei-anotbar.lei-anot-pencil:not([data-active-tool="read"])>.lei-bargrip::after{border-color:#3178ce;background:#e7f0fc;color:#174d8c}
 .lei-anot-pencil .lei-pencil-menu{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:44px;padding:3px;box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#29231e);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 2px 7px #0002;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .lei-anot-pencil .lei-pencil-top{bottom:calc(100% + 4px);max-height:var(--lei-pencil-top-space,36dvh)}
 .lei-anot-pencil .lei-pencil-bottom{top:calc(100% + 4px);max-height:var(--lei-pencil-bottom-space,36dvh)}
@@ -6312,7 +6318,7 @@ function leiAnotSetup(context=null){
     editSelected(s=>({...s,...(el.id==='laq-border'?{color:el.value}:el.id==='laq-width'?{size:+el.value}:el.id==='laq-fill'?{fill:el.checked}:el.id==='laq-color'?{fillColor:el.value,fill:true}:el.id==='laq-opacity'?{fillOpacity:+el.value/100}:{})}));
   });
   function ui(){
-    bar.classList.toggle('recolhida',!!config.collapsed);bar.classList.toggle('lei-menu-curto',!config.collapsed&&menuMode==='short');const grip=bar.querySelector('.lei-bargrip');grip.setAttribute('aria-expanded',String(!config.collapsed));if(!context)grip.textContent=tool==='read'?'☝':(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[1]||'✎');grip.setAttribute('aria-label','Ferramenta atual: '+(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||tool)+' · toque para abrir ferramentas');svg.classList.toggle('ativo',tool!=='read');fitBar();fitOptions();
+    bar.classList.toggle('recolhida',!!config.collapsed);bar.classList.toggle('lei-menu-curto',!config.collapsed&&menuMode==='short');const grip=bar.querySelector('.lei-bargrip'),activeTool=pressureActive?'erase':tool,activeIcon=activeTool==='read'?'☝️':activeTool==='pen'?'✏️':(LEI_ANOT_TOOLS.find(x=>x[0]===activeTool)?.[1]||'✎'),activeLabel=activeTool==='read'?'Dedo · leitura e rolagem':activeTool==='pen'?'Lápis · escrita ativa':(LEI_ANOT_TOOLS.find(x=>x[0]===activeTool)?.[2]||activeTool);bar.dataset.activeTool=activeTool;grip.dataset.modeIcon=activeIcon;grip.textContent=context?'☰':activeIcon;grip.setAttribute('aria-expanded',String(!config.collapsed));grip.setAttribute('aria-label','Ferramenta atual: '+activeLabel+' · um toque abre o menu curto; dois abrem o completo');grip.title=activeLabel+' · toque para abrir ferramentas';svg.classList.toggle('ativo',tool!=='read');fitBar();fitOptions();
     bar.querySelectorAll('[data-la-tool]').forEach(b=>{const on=b.dataset.laTool===(pressureActive?'erase':tool);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     bar.querySelectorAll('[data-la-color]').forEach(b=>{const on=b.dataset.laColor===config.color;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     bar.querySelector('[data-la-action=undo]').disabled=!undo.length;bar.querySelector('[data-la-action=redo]').disabled=!redo.length;
