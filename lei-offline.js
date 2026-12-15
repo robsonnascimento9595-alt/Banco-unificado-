@@ -12,7 +12,7 @@ self.addEventListener('fetch',event=>{
     const cache=await caches.open(cacheLei);
     const key=new URL(relative,scope).href;
     try{
-      const res=await fetch(event.request);
+      const res=await fetch(event.request,{cache:'no-store'});
       if(res.ok)await cache.put(key,res.clone()).catch(()=>{});
       return res;
     }catch(error){
