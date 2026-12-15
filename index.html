@@ -3196,28 +3196,28 @@ const DPE_ASSUNTOS_FORA = new Set([
   'fcc-trt-6-2025-f06-t005-q21','fcc-trt-6-2025-f06-t005-q24'
 ]);
 function questaoDpeAm(q) {
+  if(!q||buDisciplinaExcluida(q))return false;
   if(DPE_ASSUNTOS_FORA.has(q.id))return false;
   if(DPE_ASSUNTOS_CORRELATOS.has(q.id))return true;
   if(['Língua Portuguesa','Orçamento Público','Direitos das Pessoas com Deficiência','Direitos Humanos'].includes(q.m))return true;
-  if(q.m==='Direito Constitucional')return q.t!=='Funções essenciais à Justiça'||/defensoria p[úu]blica/i.test(q.e);
+  if(q.m==='Direito Constitucional'){
+    const f=String(q.fundamentacao_legal||'');
+    const m=/^(?:CF|Constituição Federal),?\s*arts?\.\s*(\d+)/i.exec(f);
+    if(m){const n=Number(m[1]);return (n>=1&&n<=16)||(n>=18&&n<=41)||(n>=44&&n<=100)||(n>=134&&n<=135)||(n>=145&&n<=181);}
+    return ['Direitos e garantias fundamentais','Remédios constitucionais','Direitos sociais','Nacionalidade','Direitos políticos','Organização do Estado','Administração Pública na CF','Poder Legislativo','Poder Executivo'].includes(q.t)||/defensoria p[úu]blica/i.test(q.e);
+  }
   if(q.m==='Legislação Institucional')return /defensoria p[úu]blica do (?:estado d[eo] )?amazonas|lei complementar (?:federal )?n[º°o.]?\s*80\s*\/\s*1994/i.test(q.e);
   if(q.m==='Gestão de Pessoas')return /avaliação de desempenho|gestão do desempenho|cultura organizacional|motivaç|liderança/i.test(q.e);
   return Object.hasOwn(DPE_TOPICOS,q.m)&&DPE_TOPICOS[q.m].has(q.t);
 }
 /* Modo de estudo: acervo preservado, filtros por finalidade. */
-const modoEstudo=()=>LS.get(P+'escopo-estudo','geral')==='dpe'?'dpe':'geral';
-const MATERIAS_BASE=new Set(['Língua Portuguesa','Português','Matemática e Raciocínio Lógico','Raciocínio Lógico','Matemática','Informática','Direito Constitucional','Direito Administrativo','Direito Civil','Direito Processual Civil','Administração Pública','Noções de Administração Pública','Gestão de Pessoas','Orçamento Público','Direitos Humanos','Direitos das Pessoas com Deficiência','Licitações e Contratos','Ética no Serviço Público']);
+const modoEstudo=()=> 'dpe';
+const buDisciplinaExcluida=q=>/^(inform[aá]tica|matem[aá]tica(?: e racioc[ií]nio l[oó]gico)?|racioc[ií]nio l[oó]gico(?:[- ]matem[aá]tico)?)$/i.test(String(q?.m||'').trim());
 function escopoQuestao(q){
-  if(!q)return 'outros';
-  const e=norm(q.e),m=q.m,t=norm(q.t);
-  if((m==='Direito Constitucional'&&t==='funcoes essenciais a justica'&&/defensoria publica/.test(e))
-    ||(m==='Legislação Institucional'&&/defensoria publica|lei complementar (?:federal )?n? ?80 1994/.test(e))
-    ||/^(legislacao da defensoria|direito institucional da defensoria)$/.test(norm(m)))return 'dpe';
-  if(m==='Legislação Institucional'){
-    if(/lei (?:n )?(?:12 527|13 709|8 112|9 784|14 133|8 429|13 460) (?:19|20)\d\d/.test(e)&&!/regimento interno|lei estadual|resolucao administrativa|codigo de etica dos servidores do tribunal/.test(e))return 'geral';
-    return 'outros';
-  }
-  return MATERIAS_BASE.has(m)?'geral':'outros';
+ if(!q||buDisciplinaExcluida(q))return 'outros';
+ const p=PROVAS[q.prova];
+ if(!p||p.banca!=='FCC'||Number(p.ano)<2025||Number(p.ano)>2026)return 'outros';
+ return questaoDpeAm(q)||Object.values(DPE_AM_IDS).some(ids=>ids.includes(q.id))?'dpe':'outros';
 }
 const noEscopo=q=>escopoQuestao(q)===modoEstudo();
 const pool=()=>QL.filter(noEscopo);
@@ -3235,8 +3235,8 @@ function estudoLido(q){
 }
 const treinoPool=()=>pool().filter(q=>!estudoSoLidos()||estudoLido(q));
 function seletorEstudo(){
-  const g=QL.filter(q=>escopoQuestao(q)==='geral').length,d=QL.filter(q=>escopoQuestao(q)==='dpe').length;
-  return `<section class="card"><b>Modo de estudo · base permanente</b><div class="row" style="margin:10px 0;flex-wrap:wrap"><button class="btn ${modoEstudo()==='geral'?'':'ghost'}" data-act="estudo-modo" data-modo="geral" aria-pressed="${modoEstudo()==='geral'}">Todos os concursos · ${g}</button><button class="btn ${modoEstudo()==='dpe'?'':'ghost'}" data-act="estudo-modo" data-modo="dpe" aria-pressed="${modoEstudo()==='dpe'}">Só DPE-AM · ${d}</button></div><p class="mut">${modoEstudo()==='geral'?'Somente base reaproveitável; legislação exclusiva da Defensoria fica de fora.':'Somente conteúdo institucional da Defensoria. Se a cobertura for pequena, use o simulado completo da DPE como atividade separada.'}</p><label class="row" style="gap:8px"><input type="checkbox" id="estudo-lidos" ${estudoSoLidos()?'checked':''}> Sortear somente assuntos já estudados</label><p class="mut">Marque assuntos na página Questões. ${QL.length-g-d} questão(ões) de outras especialidades permanecem no acervo, fora destes modos.</p></section>`;
+ const d=pool().length;
+ return `<section class="card"><b>Preparação exclusiva · DPE-AM</b><p class="mut">${d} questões no recorte temático do cargo A. Informática, RLM e outros conteúdos fora do recorte estão arquivados, sem apagar seu histórico.</p><label class="row" style="gap:8px"><input type="checkbox" id="estudo-lidos" ${estudoSoLidos()?'checked':''}> Sortear somente assuntos já estudados</label></section>`;
 }
 function estudoMarcacoes(){
   const temas=[...new Map(pool().map(q=>[estudoTopico(q),q])).values()].sort((a,b)=>(a.m+' '+a.t).localeCompare(b.m+' '+b.t,'pt-BR'));
@@ -3273,9 +3273,9 @@ function legHTML(q){const st=q.status_legislativo,fo=q.fonte_oficial||{},orig=q.
 const txOf=id=>{const t=TEXTOS[id];if(!t)return null;return typeof t==='string'?{cab:'',t,seg:null}:t};
 const GABTXT={definitivo:'Gabarito definitivo',pos_recursos:'Gabarito pós-recursos',preliminar:'Gabarito preliminar',a_confirmar:'Gabarito a confirmar',aguardando:'Correção pendente'};
 const PL=()=>Object.values(PROVAS);
-const BAS=['Português','Raciocínio Lógico','Informática'];
+const BAS=['Português','Língua Portuguesa'];
 const mats=g=>[...new Set(pool().filter(q=>!g||q.grupo===g).map(q=>q.m))];
-const MATS=[['port','Português'],['rlm','Raciocínio Lógico'],['info','Informática'],['const','Constitucional'],['adm','Administrativo'],['civil','Civil / LINDB']];
+const MATS=[['port','Português'],['const','Constitucional'],['adm','Administrativo']];
 const CONFIANCA_Q={certeza:'Tenho certeza',duvida:'Estou em dúvida',chute:'Foi um chute'};
 const MOTIVO_TREINO={'Não sabia o conteúdo':'Releia a fundamentação ou teoria e refaça os erros.','Confundi conceitos':'Compare os conceitos nas justificativas das alternativas.','Falta de atenção':'Treine comandos negativos, exceções e palavras restritivas.','Caí na pegadinha':'Faça o treino de distratores FCC.','Interpretação do texto':'Identifique o comando e volte ao trecho que sustenta a resposta.','Erro de cálculo':'Refaça a conta por etapas e confira o resultado.','Chutei / tempo':'Resolva novamente sem pressa e registre sua confiança.','Troquei a resposta correta':'Revise por que mudou a alternativa antes de confirmar.'};
 function acertosInseguros(log){
@@ -3338,7 +3338,7 @@ function stQs(r){const st=estadoConjunto(r);return st&&st.qs&&st.qs.length?st.qs
 function getSet(r){
   if(r.startsWith('trilha-q-'))return buTrilhaSet(r);
   const s=getSetOriginal(r);if(!s)return s;
-  if(r.startsWith('dpe-sab-')||r.startsWith('dpe-am-treino-'))return modoEstudo()==='dpe'?s:{...s,qs:[]};
+  if(r.startsWith('dpe-sab-')||r.startsWith('dpe-am-treino-'))return {...s,qs:s.qs.filter(id=>noEscopo(QB[id]))};
   const automatic=/^(rr|opgab|adapt)-|^rev-(erros|esp)$/.test(r);
   return {...s,qs:s.qs.filter(id=>noEscopo(QB[id])&&(!automatic||!estudoSoLidos()||estudoLido(QB[id])))};
 }
@@ -3407,7 +3407,7 @@ function retomaLista(tipo=''){
     if(seen.has(r+'--'+escopo)||escopo!==modo||st.fin||!(st.cur||st.used||Object.keys(st.ans||{}).length||Object.keys(st.sent||{}).length))continue;
     const set=getSet(r);if(set?.qs.length){d.push({tipo:retomaTipo(r),r,titulo:set.title,modo:escopo,t:st.atualizado||0});seen.add(r+'--'+escopo);}
   }
-  return d.filter(x=>(!tipo||x.tipo===tipo)&&x.modo===modo).sort((a,b)=>b.t-a.t).flatMap(x=>{
+  return d.filter(x=>(!tipo||x.tipo===tipo)&&x.modo===modo&&!(x.tipo==='aula'&&!/^aulas-basicas\/port(?:\/|$)/.test(x.r))).sort((a,b)=>b.t-a.t).flatMap(x=>{
     if(x.tipo==='questoes'||x.tipo==='simulado'){
       const set=getSet(x.r),st=estadoConjunto(x.r);if(!set?.qs.length||st.fin)return [];
       const ids=retomaOrdem(st,set.qs),cur=retomaPosicao(st,ids),done=ids.filter(id=>st.sent?.[id]!==undefined).length;
@@ -3591,7 +3591,7 @@ function semanaRev(){const s=LS.get(P+'srs',{}),td=today(),dias=[...Array(7)].ma
 /* ---------- roteador: sempre abre na tela inicial ---------- */
 let first=true;
 function trocarModo(modo){
-  if(modo!==modoEstudo()){save();S=null;SET=null;route='';LS.set(P+'escopo-estudo',modo)}
+  if(LS.get(P+'escopo-estudo','geral')!=='dpe')LS.set(P+'escopo-estudo','dpe');
 }
 function go(r){
   if(/^(dpe-am-gerais|dpe-am-treino-|dpe-sab-)/.test(r))trocarModo('dpe');
@@ -3668,10 +3668,10 @@ const BU_TRILHA=[
 /* Prioridade DPE-AM: prova FCC de 21/10/2023 + edital 01/2026 (itens 9.1–9.2) e retificação 02/2026. */
 
 const BU_PRIORIDADE_DPE={
- cf:{ordem:1,grau:'Muito alta',hist:[20,19,18],atual:null,peso:2,estimativa:18,foco:'Direitos fundamentais, nacionalidade, competências constitucionais, organização dos Poderes.'},
- adm:{ordem:2,grau:'Muito alta',hist:[14,17,15],atual:null,peso:2,estimativa:15,foco:'Lei 14.133/2021, organização administrativa, atos e controle.'},
+ cf:{ordem:1,grau:'Muito alta',hist:[17,17,17],atual:null,peso:2,estimativa:16,foco:'Direitos fundamentais, nacionalidade, competências constitucionais, organização dos Poderes.'},
+ adm:{ordem:2,grau:'Muito alta',hist:[13,13,13],atual:null,peso:2,estimativa:13,foco:'Lei 14.133/2021, organização administrativa, atos e controle.'},
  port:{ordem:3,grau:'Muito alta',hist:[14,14,14],atual:12,peso:1,foco:'Interpretação de textos, verbos, sintaxe e reescrita.'},
- gest:{ordem:4,grau:'Alta',hist:[9,5,9],atual:null,peso:2,estimativa:7,foco:'Planejamento, gestão de pessoas, processos, estrutura organizacional, orçamento e materiais.'},
+ gest:{ordem:4,grau:'Alta',hist:[10,10,10],atual:null,peso:2,estimativa:11,foco:'Planejamento, gestão de pessoas, processos, estrutura organizacional, orçamento e materiais.'},
  inst:{ordem:5,grau:'Alta',hist:null,atual:4,peso:1,foco:'LC 80/1994 e legislação própria da DPE-AM; prioridade editorial pelo edital.'},
  jur:{ordem:6,grau:'Alta',hist:null,atual:4,peso:1,foco:'Atuação institucional, igualdade, inclusão e direito antidiscriminatório; prioridade editorial pelo edital.'}
 };
@@ -3685,16 +3685,15 @@ function buPrioridadeDetalhe(id){
  return (p.hist?'Histórico DPE-AM (fev/22 · ago/22 · out/23): '+p.hist.join(' · ')+' questões. ':'')+'Foco: '+p.foco;
 }
 function buPrioridadeFonte(){
- return '<details class="bu-priority-source"><summary>Metodologia da previsão · 60 questões</summary><p>Projeção de 18 Constitucional, 15 Administrativo e 7 Noções de Administração, ajustada às 40 questões específicas do edital. Média ponderada das classificações do Qconcursos: outubro/2023 (50%), agosto/2022 (30%) e fevereiro/2022 (20%). Histórico das três aplicações, em ordem cronológica: Constitucional 20/19/18; Administrativo 14/17/15; Português 14/14/14; Administração 9/5/9 (agrupamento de Administração Geral, Pública, Financeira e Orçamentária, Gestão de Pessoas e Recursos Materiais). Questões de outras categorias não são redistribuídas individualmente. A distribuição específica é uma estimativa, não uma garantia.</p><p>O edital retificado fixa Português 12, Legislação 4 e Conhecimentos Jurídicos e Institucionais 4. Peso 1 e 2 referem-se às notas dos blocos. O acervo local de nove provas FCC de 2025–2026 (540 questões de MPs, TRTs, Assembleia Legislativa e concurso unificado) auxilia na escolha dos temas, não na previsão numérica: são cargos e editais diferentes, e as classificações podem conter erros. As prioridades das matérias institucionais decorrem do edital, sem extrapolar a amostra recente.</p><p><a href="https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo" target="_blank" rel="noopener">Fev/2022</a> · <a href="https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-especialidade-assistente-tecnico-administrativo" target="_blank" rel="noopener">Ago/2022</a> · <a href="https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2023-dpe-am-assistente-tecnico-de-defensoria-especialidade-assistente-tecnico-administrativo" target="_blank" rel="noopener">Out/2023</a> · <a href="https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2785-2026__publicada_em_03_dezembro_de_2026.pdf#page=26" target="_blank" rel="noopener">Retificação oficial</a></p></details>';
+ return '<details class="bu-priority-source"><summary>Metodologia da previsão · 60 questões</summary><p>Estimativa estratégica consolidada: 16 Constitucional, 13 Administrativo e 11 Administração. Os cadernos da FCC de fevereiro/2022, agosto/2022 e outubro/2023 repetiram 17, 13 e 10, respectivamente; reservamos uma questão adicional de Administração para planejamento. O edital retificado fixa 12 Português, 4 Legislação da Defensoria e 4 Conhecimentos Jurídicos e Institucionais. A divisão das 40 específicas não é oficial. Peso 1 e 2 referem-se aos blocos. O acervo recente auxilia na escolha de temas, não garante a distribuição futura.</p><p><a href="https://eticaconcursos.com.br/provas/arquivos/prova/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo-prova.pdf" target="_blank" rel="noopener">Fev/2022</a> · <a href="https://arquivos.qconcursos.com/prova/arquivo_prova/103611/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-especialidade-assistente-tecnico-administrativo-prova.pdf" target="_blank" rel="noopener">Ago/2022</a> · <a href="https://arquivos.qconcursos.com/prova/arquivo_prova/103610/fcc-2023-dpe-am-assistente-tecnico-de-defensoria-especialidade-assistente-tecnico-administrativo-prova.pdf" target="_blank" rel="noopener">Out/2023</a> · <a href="https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2785-2026__publicada_em_03_dezembro_de_2026.pdf#page=26" target="_blank" rel="noopener">Retificação oficial</a></p></details>';
 }
-
 const buTrilhaBlocos=()=>BU_TRILHA.flatMap(g=>g.blocos);
 function buTrilhaSet(r,incluirPendentes=false){
  const m=/^trilha-q-([a-z0-9]+)(?:-r(\d+))?$/.exec(r);if(!m)return null;
  const b=buTrilhaBlocos().find(x=>x[0]===m[1]);if(!b)return null;
  const [id,t,prio,lei,ini,fim,nota,match]=b;
  const qs=QL.filter(q=>{
-  const p=PROVAS[q.prova];if(!p||p.banca!=='FCC'||Number(p.ano)<2025||Number(p.ano)>2026||(!incluirPendentes&&!simOk(q))||q.anulada)return false;
+  const p=PROVAS[q.prova];if(!noEscopo(q)||!p||p.banca!=='FCC'||Number(p.ano)<2025||Number(p.ano)>2026||(!incluirPendentes&&!simOk(q))||q.anulada)return false;
   if(match)return q.m===match[0]&&match[1].split('|').includes(q.t);
   if(!lei)return false;
   const f=String(q.fundamentacao_legal||'');
@@ -4169,7 +4168,7 @@ function dpeAmQuestoes(grupo) {
   const ids=DPE_AM_IDS[grupo];
   return QL.filter(q=>{
     const p=PROVAS[q.prova];
-    if(!p||p.ano<2025||p.ano>2026||!simOk(q)||q.anulada)return false;
+    if(!p||!noEscopo(q)||p.ano<2025||p.ano>2026||!simOk(q)||q.anulada)return false;
     return grupo==='portugues'?q.m==='Língua Portuguesa':ids?.includes(q.id);
   }).sort((a,b)=>Number(PROVAS[b.prova].banca==='FCC')-Number(PROVAS[a.prova].banca==='FCC')
     ||PROVAS[b.prova].ano-PROVAS[a.prova].ano);
@@ -6255,7 +6254,7 @@ function home(){
  <button data-go="lei-seca">${ic('book')}<span>Lei seca</span></button><button data-go="questoes">${ic('qs')}<span>Questões</span></button><button data-go="simulados">${ic('sim')}<span>Simulados</span></button><button data-go="erros">${ic('cap')}<span>Caderno de erros</span></button>
  </div><div class="chs"><button data-go="aulas-basicas">${ic('book')}Aulas</button><button data-go="meu-cronograma">${ic('list')}Cronograma</button><button data-go="revisoes">${ic('rev')}Revisões${pending+due?' · '+(pending+due):''}</button><button data-go="dpe-am-gerais">${ic('book')}Matérias comuns</button><button data-act="estudo-sabado">${ic('clock')}Simulado de sábado</button><button data-go="videos">${ic('yt')}Vídeos</button></div></section>
  ${resume?`<details class="card bu-other-resume"><summary><b>Outras atividades em andamento</b></summary>${resume}</details>`:''}
- <details class="card bu-home-scope"><summary><b>Modo de estudo do banco</b><span>${modoEstudo()==='dpe'?'Só DPE-AM':'Todos os concursos'} ▾</span></summary>${seletorEstudo()}</details>
+ <details class="card bu-home-scope"><summary><b>Recorte do banco</b><span>Só DPE-AM ▾</span></summary>${seletorEstudo()}</details>
  </main>`;
 }
 
@@ -6327,11 +6326,11 @@ function basicLessonMapHTML(m,subject,topic,progress){
 }
 
 function basicLessonsPage(r='aulas-basicas'){
-  const [,subject,topic]=r.split('/'),m=BASIC_LESSONS[subject],t=m?.topics.find(x=>x[0]===topic);
+  const [,subject,topic]=r.split('/'),m=subject==='port'?BASIC_LESSONS[subject]:null,t=m?.topics.find(x=>x[0]===topic);
   const progress=LS.get(P+'aulas-basicas-v1',{});
   const source='<a href="https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf#page=37" target="_blank" rel="noopener noreferrer">Edital DPE-AM · Anexo II</a>';
   if(!m){
-    pageWrap('questoes','Aulas · Matérias básicas', retomaHTML('aula')+'<div class="card"><p>Escolha a matéria e estude com a professora e a lousa antes de resolver questões.</p><p class="mut">Português segue o Anexo II da DPE-AM. RLM e Informática são uma trilha complementar para outros concursos, não exigências desse cargo.</p>'+source+'</div>'+Object.entries(BASIC_LESSONS).map(([id,x])=>'<section class="card"><h3>'+esc(x.name)+'</h3><p class="mut">'+esc(x.status)+' · '+x.topics.filter(t=>progress[id+'/'+t[0]]).length+'/'+x.topics.length+' concluídos</p><button class="btn gold" data-go="aulas-basicas/'+id+'">Ver '+x.topics.length+' assuntos</button></section>').join('')+'<section class="card"><h3>Outros conhecimentos gerais da DPE-AM</h3><p>Legislação da Defensoria e conhecimentos jurídicos e institucionais.</p><div class="row"><button class="btn ghost" data-go="lei-seca">Lei seca</button><button class="btn ghost" data-go="dpe-am-gerais">Conhecimentos gerais</button></div></section>');return;
+    pageWrap('questoes','Aulas · Matérias básicas', retomaHTML('aula')+'<div class="card"><p>Escolha a matéria e estude com a professora e a lousa antes de resolver questões.</p><p class="mut">Português segue o Anexo II da DPE-AM. As aulas exibidas são exclusivas da preparação para o cargo A.</p>'+source+'</div>'+Object.entries(BASIC_LESSONS).filter(([id])=>id==='port').map(([id,x])=>'<section class="card"><h3>'+esc(x.name)+'</h3><p class="mut">'+esc(x.status)+' · '+x.topics.filter(t=>progress[id+'/'+t[0]]).length+'/'+x.topics.length+' concluídos</p><button class="btn gold" data-go="aulas-basicas/'+id+'">Ver '+x.topics.length+' assuntos</button></section>').join('')+'<section class="card"><h3>Outros conhecimentos gerais da DPE-AM</h3><p>Legislação da Defensoria e conhecimentos jurídicos e institucionais.</p><div class="row"><button class="btn ghost" data-go="lei-seca">Lei seca</button><button class="btn ghost" data-go="dpe-am-gerais">Conhecimentos gerais</button></div></section>');return;
   }
   if(!t){
     pageWrap('questoes',esc(m.name),retomaHTML('aula')+'<button class="btn ghost" data-go="aulas-basicas">Voltar às matérias</button><p class="mut">'+esc(m.status)+'</p>'+m.topics.map((x,i)=>'<section class="card"><b>'+(i+1)+'. '+esc(x[1])+'</b><p class="mut">'+esc(x[2])+'</p><button class="btn '+(progress[subject+'/'+x[0]]?'ghost':'gold')+'" data-go="aulas-basicas/'+subject+'/'+x[0]+'">'+(progress[subject+'/'+x[0]]?'Revisar aula':'Estudar com a professora')+'</button></section>').join(''));return;
@@ -6377,7 +6376,7 @@ function dpeUltimoSabado(data=dataManaus()) {
 }
 function dpeSabadoSet(data) {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(data)||data<DPE_SAB_INICIO||data>dataManaus()||diaDaSemana(data)!==6)return null;
-  const apta=q=>simOk(q)&&!q.anulada&&PROVAS[q.prova].banca==='FCC';
+  const apta=q=>noEscopo(q)&&simOk(q)&&!q.anulada&&PROVAS[q.prova].banca==='FCC';
   const comuns=Object.keys(DPE_AM_GERAIS).map(g=>dpeAmQuestoes(g).filter(apta));
   const idsComuns=new Set(comuns.flat().map(q=>q.id));
   const especificas=QL.filter(q=>questaoDpeAm(q)&&apta(q)&&!idsComuns.has(q.id));
@@ -6389,8 +6388,8 @@ function dpeSabadoSet(data) {
     [4,comuns[1]],[4,comuns[2]],
     [4,adm.filter(q=>q.t==='Licitações e contratos')],
     [9,adm.filter(q=>q.t!=='Licitações e contratos')],
-    [13,especificas.filter(q=>q.m==='Direito Constitucional')],
-    [14,especificas.filter(q=>['Administração Pública','Gestão de Pessoas','Orçamento Público'].includes(q.m))]
+    [16,especificas.filter(q=>q.m==='Direito Constitucional')],
+    [11,especificas.filter(q=>['Administração Pública','Gestão de Pessoas','Orçamento Público'].includes(q.m))]
   ];
   const gravadas=LS.get(SK(rotaSabado(data)),{})?.qs;
   const rnd=seeded(Number(data.replace(/-/g,'')));
@@ -7122,7 +7121,7 @@ function act(a,el,ev){
   if(a==='conf-q'&&SET&&S){const id=SET.qs[S.cur],c=el.dataset.conf;if(!S.fin&&!Object.hasOwn(S.sent,id)&&Object.hasOwn(CONFIANCA_Q,c)){S.conf=S.conf||{};S.conf[id]=S.conf[id]===c?undefined:c;save();questao($('qm'))}return}
    if(a==='outras'&&SET&&S){const qi=SET.qs[S.cur];OUTRAS.has(qi)?OUTRAS.delete(qi):OUTRAS.add(qi);questao($('qm'));return}
   if(a==='why'&&SET&&S){const qi=SET.qs[S.cur],w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi&&l[i].r===route&&l[i].k===S.sent[qi]){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao($('qm'));toast(S.why[qi]?'Motivo salvo no caderno de erros':'Motivo removido');return}
-  if(a==='estudo-modo'){trocarModo(el.dataset.modo==='dpe'?'dpe':'geral');erM='';render();return}
+  if(a==='estudo-modo'){trocarModo('dpe');erM='';render();return}
   if(a==='estudo-sabado'){trocarModo('dpe');go('simulados');return}
   if(a==='quick')return quickSet(el.dataset.k,+el.dataset.n||20,el.dataset.motivo||'');
   if(a==='menu'){const m=$('mnu');if(m){m.hidden=!m.hidden;el.setAttribute('aria-expanded',!m.hidden)}return}
