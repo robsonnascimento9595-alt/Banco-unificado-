@@ -1,5 +1,5 @@
 {
- "versao": 12,
+ "versao": 13,
  "gerado": "2026-12-15",
  "provas": [
   {
@@ -4459,7 +4459,7 @@
    "pg": "TRT-15_2025",
    "txt": "fcc-trt-15-2025-25-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, XI — a casa pode ser invadida sem consentimento em flagrante delito, desastre, para prestar socorro ou, de dia, por ordem judicial.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 15ª Região (TRT-15) 2025 · Técnico Judiciário – Área Administrativa · caderno 25, tipo 005 · questão 32 · arquivo: TRT-15/2025/Prova_Tipo_005.pdf",
@@ -4499,6 +4499,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Revalidada questão do art. 5º confrontando alternativas e gabarito registrado com dados/fontes/cf.txt. O alerta de hoje corresponde a espaços antes de pontuação no ADCT, sem mudança no art. 5º. Gabarito original preservado."
     }
    ]
   },
@@ -7592,7 +7601,7 @@
    "pg": "TRT-1_2025",
    "txt": "fcc-trt-1-2025-r18-t001-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, XVIII e XIX — associação independe de autorização; dissolução compulsória exige trânsito em julgado; suspensão, só decisão judicial.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 33 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -7632,6 +7641,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Revalidada questão do art. 5º confrontando alternativas e gabarito registrado com dados/fontes/cf.txt. O alerta de hoje corresponde a espaços antes de pontuação no ADCT, sem mudança no art. 5º. Gabarito original preservado."
     }
    ]
   },
@@ -10016,7 +10034,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, VIII — escusa de consciência: só perde direitos quem recusa a prestação alternativa.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 21 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10056,6 +10074,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Revalidada questão do art. 5º confrontando alternativas e gabarito registrado com dados/fontes/cf.txt. O alerta de hoje corresponde a espaços antes de pontuação no ADCT, sem mudança no art. 5º. Gabarito original preservado."
     }
    ]
   },
@@ -11226,7 +11253,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, LXXIII.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 38 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -11266,6 +11293,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Revalidada questão do art. 5º confrontando alternativas e gabarito registrado com dados/fontes/cf.txt. O alerta de hoje corresponde a espaços antes de pontuação no ADCT, sem mudança no art. 5º. Gabarito original preservado."
     }
    ]
   },
@@ -17790,7 +17826,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, § 3º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 32 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -17830,6 +17866,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Revalidada questão do art. 5º confrontando alternativas e gabarito registrado com dados/fontes/cf.txt. O alerta de hoje corresponde a espaços antes de pontuação no ADCT, sem mudança no art. 5º. Gabarito original preservado."
     }
    ]
   },
@@ -20348,7 +20393,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, LXXI.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 21 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -20388,6 +20433,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Revalidada questão do art. 5º confrontando alternativas e gabarito registrado com dados/fontes/cf.txt. O alerta de hoje corresponde a espaços antes de pontuação no ADCT, sem mudança no art. 5º. Gabarito original preservado."
     }
    ]
   },
@@ -23631,7 +23685,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, XI e XII.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 22 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -23671,6 +23725,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Revalidada questão do art. 5º confrontando alternativas e gabarito registrado com dados/fontes/cf.txt. O alerta de hoje corresponde a espaços antes de pontuação no ADCT, sem mudança no art. 5º. Gabarito original preservado."
     }
    ]
   },
@@ -26791,7 +26854,7 @@
    "pg": "TRT-6_2025",
    "txt": "fcc-trt-6-2025-f06-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, XXV.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 33 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -26831,6 +26894,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Revalidada questão do art. 5º confrontando alternativas e gabarito registrado com dados/fontes/cf.txt. O alerta de hoje corresponde a espaços antes de pontuação no ADCT, sem mudança no art. 5º. Gabarito original preservado."
     }
    ]
   },
