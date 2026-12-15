@@ -58,6 +58,11 @@
     // A resume pointer is atomic. Never merge the route from one device with the scroll from another.
     const time=x=>Number(x.updatedAt||x.pending?.t||0);
     v=time(lv)>time(rv)?lv:rv;
+   }else if(k.startsWith('bu3-professor-chat-v1:')&&Array.isArray(lv?.entries)&&Array.isArray(rv?.entries)){
+    const entries=new Map();
+    for(const e of [...lv.entries,...rv.entries])if(obj(e)&&typeof e.id==='string'&&typeof e.text==='string'&&(!entries.has(e.id)||Number(e.t||0)>=Number(entries.get(e.id).t||0)))entries.set(e.id,e);
+    let size=0;const recent=[...entries.values()].sort((a,b)=>(a.t||0)-(b.t||0)).slice(-24).reverse().filter(e=>{size+=e.text.length;return size<=18000;}).reverse();
+    v={entries:recent,updatedAt:Math.max(lv.updatedAt||0,rv.updatedAt||0)};
    }else if(k==='bu3-trilha-dpe-v1'&&obj(lv)&&obj(rv)){
     v=Object.create(null);
     for(const id of new Set([...Object.keys(lv),...Object.keys(rv)])){
@@ -118,7 +123,7 @@
  async function upload(data,rev){const payload=await pack(data);const result=await api('POST',{base:rev,payload});aligned(data,result.revision);message('Sincronizado · revisão '+base+'.');}
  function safeRoute(){return ['', '#home','#perfil'].includes(location.hash)&&!document.hidden&&!document.querySelector('dialog[open]');}
  function showPending(){pending=true;message('Progresso do outro aparelho disponível. Volte à tela inicial para integrar ou use Sincronizar agora.');}
- function notify(k){if(!enabled||!valid(k)||!(/^(bu3-(orientador-v1|orientador-bloco-v1|retomadas-v1|trilha-dpe-v1|lei-seca-v1|lei-diagnostico.*|log|st-.*|aulas-basicas-v1|professor-didatica-v1))$/.test(k)))return;clearTimeout(debounce);debounce=setTimeout(()=>check(),900);}
+ function notify(k){if(!enabled||!valid(k)||!(/^(bu3-(orientador-v1|orientador-bloco-v1|retomadas-v1|trilha-dpe-v1|lei-seca-v1|lei-diagnostico.*|log|st-.*|aulas-basicas-v1|professor-didatica-v1|professor-chat-v1:.*))$/.test(k)))return;clearTimeout(debounce);debounce=setTimeout(()=>check(),900);}
  function restore(data,old){
   // Keep an independent encrypted-cloud version and make local replacement reversible.
   try{for(const k of Object.keys(old))if(!own(data,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(data))if(old[k]!==v)localStorage.setItem(k,v);}
