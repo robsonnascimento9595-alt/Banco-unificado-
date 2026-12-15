@@ -3,7 +3,7 @@
  'use strict';
  const endpoint='https://banco-unificado-sync.robsson305.workers.dev/';
  const enc=new TextEncoder(),dec=new TextDecoder();
- let key=null,token='',base=0,baseline=null,baseData=null,timer=0,busy=false,enabled=false,pending=false,epoch=0,status='',remember=false,ready=false;
+ let key=null,token='',base=0,baseline=null,baseData=null,timer=0,busy=false,enabled=false,pending=false,epoch=0,status='',remember=false,ready=false,readyPromise=null,debounce=0,queued=false,interaction=0;
  const excluded=k=>/^(bu3-(bkp-|lei-dispositivo$|professor-float|professor-voice|synced$|sync-|gh-bkp$))/.test(k)||/token|api.?key|secret|senha|password/i.test(k);
  const valid=k=>typeof k==='string'&&k.startsWith('bu3-')&&!excluded(k);
  function snapshot(){const out={};const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(valid(k))keys.push(k);}for(const k of keys.sort())out[k]=localStorage.getItem(k);return out;}
@@ -54,7 +54,22 @@
    if(known&&r===a){if(l!==undefined)out[k]=l;continue;}
    if(l===undefined||r===undefined){const v=merge(l,r,a,k,known,l!==undefined);if(v!==undefined)out[k]=v;continue;}
    const lv=read(l),rv=read(r),av=read(a);let v;
-   if(k==='bu3-lei-seca-v1'&&obj(lv)&&obj(rv)&&typeof window.leiMesclar==='function'){
+   if(k==='bu3-orientador-v1'&&obj(lv)&&obj(rv)){
+    // A resume pointer is atomic. Never merge the route from one device with the scroll from another.
+    const time=x=>Number(x.updatedAt||x.pending?.t||0);
+    v=time(lv)>time(rv)?lv:rv;
+   }else if(k==='bu3-trilha-dpe-v1'&&obj(lv)&&obj(rv)){
+    v=Object.create(null);
+    for(const id of new Set([...Object.keys(lv),...Object.keys(rv)])){
+     if(!clean(id))continue;
+     const l=lv[id],r=rv[id];
+     if(!obj(l)||!obj(r)){v[id]=l||r;continue;}
+     const both={...r,...l},newer=Number(l.updatedAt||0)>Number(r.updatedAt||0)?l:r;
+     v[id]={...both,...newer,artigosLidos:{...r.artigosLidos,...l.artigosLidos},round:Math.max(l.round||0,r.round||0)};
+     // Preserve independently completed articles and theory; an explicit newer reset is honored by three-way merge when only one side changed.
+     v[id].lido=!!(l.lido||r.lido);
+    }
+   }else if(k==='bu3-lei-seca-v1'&&obj(lv)&&obj(rv)&&typeof window.leiMesclar==='function'){
     try{v=window.leiMesclar(JSON.parse(l),JSON.parse(r));}catch(_){v=merge(lv,rv,av,k,known);}
    }else if(/^bu3-lei-diagnostico(?:-reserva)?-v1$/.test(k)&&typeof window.leiDiagMesclar==='function'){
     v=window.leiDiagMesclar(lv,rv);
@@ -80,7 +95,9 @@
    if(v!==undefined)out[k]=JSON.stringify(v);
   }
   const archived=union(Array.isArray(read(remote[ARCH]))?read(remote[ARCH]):[],Array.isArray(read(local[ARCH]))?read(local[ARCH]):[]);
-  if(conflicts.length)archived.push({time:new Date().toISOString(),items:conflicts});
+  if(conflicts.length&&!archived.some(x=>eq(x.items,conflicts)))archived.push({time:new Date().toISOString(),items:conflicts});
+  // Keep the block consistent with the most recent atomic resume pointer.
+  const guide=read(out['bu3-orientador-v1']);if(guide?.pending?.block)out['bu3-orientador-bloco-v1']=JSON.stringify(guide.pending.block);
   if(archived.length)out[ARCH]=JSON.stringify(archived);
   return {data:out,conflicts:conflicts.length};
  }
@@ -95,19 +112,21 @@
   await storage('readwrite',s=>s.put({key,wrap,iv,cipher,base,baseData},'session'));
  }
  async function forget(){try{await storage('readwrite',s=>s.delete('session'));}catch(_){}}
- function stop(){clearInterval(timer);timer=0;enabled=false;key=null;token='';base=0;baseline=null;baseData=null;pending=false;remember=false;epoch++;}
+ function stop(){clearInterval(timer);clearTimeout(debounce);debounce=0;queued=false;timer=0;enabled=false;key=null;token='';base=0;baseline=null;baseData=null;pending=false;remember=false;epoch++;}
  async function lock(){stop();await forget();message('Desconectado neste aparelho.');}
  function aligned(data,revision){const next=canonical(data),changed=base!==revision||baseline!==next;base=revision;baseData=data;baseline=next;pending=false;if(changed)persist().catch(()=>message('Sincronização ativa, mas não foi possível guardar a conexão neste aparelho.'));}
  async function upload(data,rev){const payload=await pack(data);const result=await api('POST',{base:rev,payload});aligned(data,result.revision);message('Sincronizado · revisão '+base+'.');}
  function safeRoute(){return ['', '#home','#perfil'].includes(location.hash)&&!document.hidden&&!document.querySelector('dialog[open]');}
- function showPending(){pending=true;message('Há progresso do outro aparelho. Será integrado ao voltar à tela inicial ou ao tocar em Sincronizar agora.');}
+ function showPending(){pending=true;message('Progresso do outro aparelho disponível. Volte à tela inicial para integrar ou use Sincronizar agora.');}
+ function notify(k){if(!enabled||!valid(k)||!(/^(bu3-(orientador-v1|orientador-bloco-v1|retomadas-v1|trilha-dpe-v1|lei-seca-v1|lei-diagnostico.*|log|st-.*|aulas-basicas-v1))$/.test(k)))return;clearTimeout(debounce);debounce=setTimeout(()=>check(),900);}
  function restore(data,old){
   // Keep an independent encrypted-cloud version and make local replacement reversible.
   try{for(const k of Object.keys(old))if(!own(data,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(data))if(old[k]!==v)localStorage.setItem(k,v);}
   catch(e){for(const k of Object.keys(data))if(!own(old,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v);throw Error('Sem espaço local. O progresso original foi preservado; exporte um backup.');}
  }
- async function check(manual=false){
-  if(!key||busy)return;busy=true;const session=epoch;
+ async function check(manual=false,startup=false){
+  if(!key)return;if(busy){queued=true;return;}busy=true;const session=epoch,activity=interaction;
+  const canApply=()=>startup||safeRoute();
   try{
    if(manual)window.BUStudy?.flush?.();
    const remote=await api();if(session!==epoch)return;
@@ -116,32 +135,37 @@
    if(finger===remoteFinger){aligned(local,remote.revision);message('Sincronizado · revisão '+base+'.');return;}
    if(remote.revision===0||(baseData!==null&&remote.revision===base&&remoteFinger===baseline)){await upload(local,remote.revision);return;}
    // Incoming changes must not overwrite live in-memory quiz/lesson state.
-   if(!manual&&!safeRoute()){showPending();return;}
    if(manual&&!safeRoute()&&!confirm('Salvar a atividade atual e integrar os dados dos dois aparelhos? A página será recarregada.')){showPending();return;}
-   if(!manual&&!safeRoute()){showPending();return;}
    const ancestor=baseData!==null&&remote.revision>=base?baseData:null;
    const merged=mergeSnapshots(local,data,ancestor);
    // First reconcile the durable cloud copy using revision compare-and-swap.
    let revision=remote.revision;
-   if(canonical(merged.data)!==remoteFinger){const payload=await pack(merged.data);if(canonical(snapshot())!==finger||(!manual&&!safeRoute())){showPending();return;}const result=await api('POST',{base:remote.revision,payload});revision=result.revision;}
-   if(canonical(snapshot())!==finger||(!manual&&!safeRoute())){showPending();return;}
+   if(canonical(merged.data)!==remoteFinger){const payload=await pack(merged.data);if(session!==epoch||canonical(snapshot())!==finger){queued=true;return;}const result=await api('POST',{base:remote.revision,payload});revision=result.revision;}
+   if(session!==epoch)return;
+   if(canonical(snapshot())!==finger){queued=true;return;}
+   // Publish the merged durable copy even during a lesson, but never replace the live screen during active study.
+   if(canonical(merged.data)!==finger&&!manual&&(!canApply()||(!startup&&interaction!==activity))){showPending();return;}
    if(canonical(merged.data)!==finger){
     restore(merged.data,local);window.BUStudy?.beforeRestore?.();
     base=revision;baseData=merged.data;baseline=canonical(merged.data);pending=false;
     message(merged.conflicts?'Integrado. Versões divergentes guardadas no histórico de sincronização.':'Progresso dos dois aparelhos integrado.');
-    if(remember){try{await persist();}catch(_){message('Progresso integrado. Reconecte após recarregar.');}}location.reload();return;
+    if(remember){try{await persist();}catch(_){message('Progresso integrado. Reconecte após recarregar.');}}
+    // Start at the orientador, not at the outdated article hash from this device.
+    location.replace(location.pathname+location.search+'#home');location.reload();return;
    }
    aligned(merged.data,revision);
    message(merged.conflicts?'Integrado · versões divergentes preservadas no histórico.':'Sincronizado · revisão '+base+'.');
-  }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;}
+  }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;if(queued&&enabled){queued=false;clearTimeout(debounce);debounce=setTimeout(()=>check(),1000);}}
  }
- function startAuto(){enabled=true;clearInterval(timer);timer=setInterval(()=>{if(enabled&&!document.hidden)check();},30000);}
- async function resume(){
-  if(ready)return;ready=true;
-  try{const saved=await storage('readonly',s=>s.get('session'));if(!saved||key)return;const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},saved.wrap,saved.cipher);key=saved.key;token=dec.decode(plain);remember=true;base=saved.base||0;baseData=saved.baseData||null;baseline=baseData?canonical(baseData):null;startAuto();message('Conectado. Verificando progresso…');await check();}
+ function startAuto(){enabled=true;clearInterval(timer);timer=setInterval(()=>{if(enabled&&!document.hidden)check();},10000);}
+ async function resume(startup=false){
+  if(ready)return readyPromise;ready=true;
+  readyPromise=(async()=>{
+  try{const saved=await storage('readonly',s=>s.get('session'));if(!saved||key)return;const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},saved.wrap,saved.cipher);key=saved.key;token=dec.decode(plain);remember=true;base=saved.base||0;baseData=saved.baseData||null;baseline=baseData?canonical(baseData):null;startAuto();message('Conectado. Verificando progresso…');await check(false,startup);}
   catch(_){message('Conecte a nuvem privada neste aparelho para sincronizar.');}
+  })();return readyPromise;
  }
- function mount(host){if(!host)return;host.innerHTML='<h2>Sincronização privada · tablet e celular</h2><p class="mut">Use as mesmas duas chaves nos aparelhos. O progresso é criptografado antes de sair do navegador; as chaves não vão para o GitHub.</p><label>Chave de acesso<input id="bu-sync-token" class="inp" type="password" autocomplete="off"></label><label>Senha de criptografia (mínimo 32 caracteres)<input id="bu-sync-pass" class="inp" type="password" autocomplete="off"></label><label><input type="checkbox" id="bu-sync-remember" checked> Manter conectado neste aparelho pessoal</label><div class="row"><button id="bu-sync-unlock" class="btn">Conectar e integrar</button><button id="bu-sync-lock" class="sm">Desconectar</button></div><p id="bu-sync-status" role="status" class="mut"></p><div class="row"><button id="bu-sync-check" class="btn">Sincronizar agora</button><button id="bu-sync-archive" class="sm">Baixar versões divergentes</button></div><p class="mut">Envio automático a cada 30 segundos enquanto o app está aberto; ao retornar à tela inicial, o progresso recebido é integrado. Se houver divergências no mesmo item, as duas versões ficam preservadas no arquivo de histórico. Faça também backups periódicos pelo Perfil.</p>';
+ function mount(host){if(!host)return;host.innerHTML='<h2>Sincronização privada · tablet e celular</h2><p class="mut">Use as mesmas duas chaves nos aparelhos. O progresso é criptografado antes de sair do navegador; as chaves não vão para o GitHub.</p><label>Chave de acesso<input id="bu-sync-token" class="inp" type="password" autocomplete="off"></label><label>Senha de criptografia (mínimo 32 caracteres)<input id="bu-sync-pass" class="inp" type="password" autocomplete="off"></label><label><input type="checkbox" id="bu-sync-remember" checked> Manter conectado neste aparelho pessoal</label><div class="row"><button id="bu-sync-unlock" class="btn">Conectar e integrar</button><button id="bu-sync-lock" class="sm">Desconectar</button></div><p id="bu-sync-status" role="status" class="mut"></p><div class="row"><button id="bu-sync-check" class="btn">Sincronizar agora</button><button id="bu-sync-archive" class="sm">Baixar versões divergentes</button></div><p class="mut">Envio automático após alterações de estudo, com conferência a cada 10 segundos enquanto o app está aberto. Ao abrir o app ou voltar à tela inicial, o progresso recebido é integrado; durante uma atividade, a tela não é substituída sem segurança. Se houver divergências no mesmo item, as duas versões ficam preservadas no arquivo de histórico. Faça também backups periódicos pelo Perfil.</p>';
   const get=id=>document.getElementById(id);
   get('bu-sync-unlock').onclick=async()=>{if(busy)return;const a=get('bu-sync-token').value.trim(),p=get('bu-sync-pass').value,keep=get('bu-sync-remember').checked;if(a.length<32||p.length<32||a===p){message('Use duas chaves distintas de pelo menos 32 caracteres.');return;}await lock();busy=true;get('bu-sync-token').value='';get('bu-sync-pass').value='';try{key=await derive(p);token=a;const remote=await api();if(remote.payload)await unpack(remote.payload);remember=keep;await persist();startAuto();message('Conectado. Integrando progresso…');}catch(e){stop();message(e.message);}finally{busy=false;}if(key)await check(true);};
   get('bu-sync-lock').onclick=()=>{if(!busy)lock();};
@@ -149,11 +173,12 @@
   get('bu-sync-archive').onclick=()=>{const raw=localStorage.getItem(ARCH);if(!raw){message('Não há versões divergentes arquivadas.');return;}backup({[ARCH]:raw},'banco-unificado-versoes-divergentes');};
   message(status||(key?'Conectado · revisão '+base:'Conecte os dois aparelhos com as mesmas chaves.'));
  }
- window.BUSync={mount,lock};
- window.addEventListener('load',resume,{once:true});
- if(document.readyState==='complete')resume();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&enabled)check();});
+ window.BUSync={mount,lock,notify,prepare:()=>resume(true),check:()=>check(true)};
+ document.addEventListener('pointerdown',()=>{interaction++;},{capture:true,passive:true});
+ document.addEventListener('keydown',()=>{interaction++;},{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{if(enabled){if(document.hidden)window.BUStudy?.flush?.();clearTimeout(debounce);check();}});
+ window.addEventListener('pagehide',()=>{if(enabled){window.BUStudy?.flush?.();check();}});
  window.addEventListener('online',()=>{if(enabled)check();});
- window.addEventListener('hashchange',()=>{if(enabled&&safeRoute())setTimeout(()=>check(),300);});
+ window.addEventListener('hashchange',()=>{if(enabled){clearTimeout(debounce);debounce=setTimeout(()=>check(),500);}});
  window.addEventListener('pageshow',()=>{if(enabled)check();});
 })();
