@@ -891,6 +891,19 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
  body.lei-full #app:has(>header.top)>main{width:auto;max-width:none;margin:0 auto}
 }
 
+
+#app .bu-trilha-home{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:14px}
+#app .bu-trilha-home>span{flex:1}#app .bu-trilha-home small{display:block;color:var(--mut);font-size:12px}#app .bu-trilha-home>svg{color:var(--g7)}
+.bu-trilha-hero h3{margin:12px 0 4px}.bu-trilha-hero p{margin:7px 0}
+.bu-trilha-mats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.bu-trilha-mats .sm{white-space:normal;min-height:38px}
+.bu-trilha-mats .bu-trilha-active{background:#244e7b;color:white;border-color:#244e7b}
+.bu-trilha-step>summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none}
+.bu-trilha-step>summary::-webkit-details-marker{display:none}.bu-trilha-step>summary::after{content:'⌄';color:var(--mut)}
+.bu-trilha-step[open]>summary::after{content:'⌃'}.bu-trilha-title{flex:1}.bu-trilha-title small{display:block;color:var(--mut);font-size:12px}
+.bu-trilha-num{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--gold2);color:var(--g7);font-weight:800}
+.bu-trilha-qs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin:12px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:480px){.bu-trilha-step>summary>.mut{font-size:11px}.bu-trilha-step .btn{font-size:14px;min-height:40px}}
+
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3268,6 +3281,7 @@ function estadoConjunto(r){
 }
 function stQs(r){const st=estadoConjunto(r);return st&&st.qs&&st.qs.length?st.qs.filter(i=>QB[i]):null}
 function getSet(r){
+  if(r.startsWith('trilha-q-'))return buTrilhaSet(r);
   const s=getSetOriginal(r);if(!s)return s;
   if(r.startsWith('dpe-sab-')||r.startsWith('dpe-am-treino-'))return modoEstudo()==='dpe'?s:{...s,qs:[]};
   const automatic=/^(rr|opgab|adapt)-|^rev-(erros|esp)$/.test(r);
@@ -3530,6 +3544,104 @@ function go(r){
   if(location.hash!=='#'+r)location.hash=r;else render()
 }
 window.addEventListener('hashchange',render);
+
+/* Trilha DPE-AM: mapa editorial do Anexo II, cargo A. Prioridades pedagógicas, não probabilidades. */
+const BU_TRILHA=[
+{id:'cf',nome:'Direito Constitucional',blocos:[
+['cf1','Princípios fundamentais','Alta','cf',1,4,'Fundamentos, objetivos, relações internacionais e separação dos poderes.'],
+['cf5','Direitos e garantias fundamentais','Muito alta','cf',5,5,'Direitos individuais e coletivos, remédios constitucionais, garantias processuais e exceções. Divida o art. 5º em sessões.'],
+['cf6','Direitos sociais','Alta','cf',6,11,'Direitos sociais, trabalhistas e organização sindical.'],
+['cf12','Nacionalidade','Alta','cf',12,13,'Brasileiros natos e naturalizados, perda da nacionalidade e cargos privativos.'],
+['cf14','Direitos políticos','Alta','cf',14,16,'Voto, elegibilidade, inelegibilidade e perda/suspensão de direitos políticos.'],
+['cf37','Administração Pública e servidores','Muito alta','cf',37,41,'LIMPE, concurso, acumulação, responsabilidade, estabilidade e regime constitucional.'],
+['cf18','Organização do Estado','Alta','cf',18,33,'Federação, bens e competências da União, Estados, Municípios e DF. Destaque arts. 21–24 e 30.'],
+['cf34','Intervenção','Média','cf',34,36,'Hipóteses, iniciativa, procedimento e controle.'],
+['cf44','Poder Legislativo','Alta','cf',44,58,'Congresso, competências, imunidades, sessões e comissões.'],
+['cf59','Processo legislativo','Muito alta','cf',59,69,'PEC, iniciativa, medidas provisórias, sanção, veto e leis complementares.'],
+['cf70','Fiscalização e Tribunais de Contas','Alta','cf',70,75,'Controle externo e interno, competências do TCU.'],
+['cf76','Poder Executivo','Alta','cf',76,91,'Presidente, substituição, competências, responsabilidade e conselhos.'],
+['cf92','Judiciário — disposições gerais','Alta','cf',92,100,'Órgãos, garantias, organização e precatórios; foco nas disposições gerais.'],
+['cf145','Sistema Tributário Nacional','Média','cf',145,162,'Espécies, competência, limitações e repartição de receitas.'],
+['cf163','Finanças públicas e orçamento','Alta','cf',163,169,'PPA, LDO, LOA, vedações e despesa de pessoal.'],
+['cf170','Ordem econômica','Média','cf',170,181,'Princípios gerais da atividade econômica.']
+]},
+{id:'adm',nome:'Direito Administrativo',blocos:[
+['adorg','Organização administrativa','Muito alta','',0,0,'Princípios; centralização/descentralização; concentração/desconcentração; direta/indireta, autarquias, fundações, empresas públicas, sociedades de economia mista, agências, paraestatais e OS.',['Direito Administrativo','Organização administrativa|Princípios']],
+['adatos','Atos administrativos','Muito alta','',0,0,'Conceito, requisitos, mérito, atributos, classificação, motivos determinantes, anulação, revogação, discricionariedade.',['Direito Administrativo','Atos administrativos']],
+['adserv','Serviços públicos','Alta','',0,0,'Conceito, classificação, regulamentação, controle, concessão, permissão e autorização; Lei 8.987/1995 como apoio.',['Direito Administrativo','Serviços públicos']],
+['adppp','Parcerias público-privadas','Média','',0,0,'Concessões patrocinada e administrativa; Lei 11.079/2004 como apoio. Sem misturar questões de outros tópicos.'],
+['adlic1','Licitações — fundamentos e modalidades','Muito alta','l14133',1,39,'Âmbito, princípios, definições, agentes, fases e modalidades; critérios de julgamento.'],
+['adlic2','Licitações — procedimento e contratação direta','Muito alta','l14133',40,75,'Planejamento específico, edital, julgamento, habilitação, encerramento, inexigibilidade e dispensa.'],
+['adlic3','Licitações — instrumentos auxiliares','Alta','l14133',76,88,'Alienações, credenciamento, pré-qualificação, PMI e registro de preços.'],
+['adlic4','Contratos administrativos','Muito alta','l14133',89,154,'Formalização, duração, execução, alterações, extinção e pagamentos. Divida em sessões.'],
+['adlic5','Sanções e recursos','Alta','l14133',155,173,'Infrações, sanções, impugnações, recursos, controle e PNCP.'],
+['adctrl','Controle da Administração','Alta','',0,0,'Interno/externo, prévio/concomitante/posterior, parlamentar, tribunais de contas e controle judicial.',['Direito Administrativo','Controle da Administração']]
+]},
+{id:'inst',nome:'Legislação da Defensoria',blocos:[
+['instcf','Defensoria na Constituição','Muito alta','cf',134,135,'Art. 134 como núcleo; art. 135 como contexto. Retome também arts. 5º e 37 na trilha constitucional.'],
+['instlc80a','LC 80/1994 — missão, princípios e funções','Muito alta','lc80',1,4,'Inclua arts. 3-A e 4-A.'],
+['instlc80b','LC 80/1994 — Defensorias estaduais','Muito alta','lc80',97,130,'Organização, órgãos, atribuições, direitos, garantias, deveres e proibições.'],
+['instlc01','LC estadual 01/1990','Muito alta','lc01',1,0,'Organização da DPE-AM, autonomia, órgãos, competências e carreira. Leia por capítulos.'],
+['instce','Constituição do Amazonas','Alta','ceam',102,103,'Defensoria Pública: trecho disponível no acervo. Conferir cobertura do texto estadual completo.'],
+['instec45','EC 45/2004','Alta','ec45',1,0,'Reforma do Judiciário e dispositivos pertinentes à Defensoria.'],
+['instec80','EC 80/2014','Alta','ec80',1,3,'Defensoria, autonomia e expansão territorial.'],
+['inst4077','Lei 4.077/2014','Muito alta','l4077',1,0,'Quadro auxiliar, cargos, carreira, remuneração, direitos, deveres e vedações. Leia por capítulos.'],
+['inst1762','Lei 1.762/1986','Alta','l1762',1,0,'Provimento, vacância, direitos, vantagens, deveres, proibições e disciplina. Leia por capítulos.']
+]},
+{id:'gest',nome:'Noções de Administração',blocos:[
+['gpodc','Funções administrativas e planejamento','Muito alta','',0,0,'PODC; planejamento estratégico, tático e operacional.',['Administração Pública','Planejamento|Teorias da administração']],
+['gmod','Modelos de Administração Pública','Alta','',0,0,'Patrimonialista, burocrático e gerencial.',['Administração Pública','Modelos de administração pública']],
+['gpess','Pessoas, cultura e liderança','Alta','',0,0,'Avaliação de desempenho, cultura, motivação, liderança.',['Administração Pública','Comportamento organizacional']],
+['gqual','Qualidade, governança e accountability','Alta','',0,0,'Qualidade no serviço público, governança e prestação de contas.',['Administração Pública','Gestão da qualidade|Governança e transparência']],
+['gproc','Processos e estrutura','Alta','',0,0,'Fluxo de processos; administração direta, indireta e fundacional. Atos administrativos: retomar trilha administrativa.',['Administração Pública','Gestão de processos|Estrutura organizacional']],
+['gorc','Orçamento público','Alta','cf',165,169,'Conceitos e princípios orçamentários; PPA, LDO e LOA.'],
+['gmat','Materiais e patrimônio','Média','',0,0,'Dimensionamento, estoques, classificação, localização e controle de materiais.']
+]},
+{id:'port',nome:'Língua Portuguesa',blocos:[
+['ptint','Interpretação, contexto e sentido','Muito alta','',0,0,'Interpretação, contexto histórico, intertextualidade, denotação, conotação, sinonímia, antonímia e figuras.',['Língua Portuguesa','Interpretação de texto|Semântica e figuras']],
+['ptsint','Morfossintaxe e concordância','Muito alta','',0,0,'Classes, formação de palavras, flexão, funções sintáticas, concordância, pronomes.',['Língua Portuguesa','Sintaxe|Concordância|Pronomes']],
+['ptver','Verbos e discurso','Alta','',0,0,'Tempos, modos, vozes e discurso direto, indireto e livre.',['Língua Portuguesa','Verbos e vozes verbais']],
+['ptpont','Pontuação, regência, crase e ortografia','Alta','',0,0,'Pontuação, regência, crase, ortografia e acentuação.',['Língua Portuguesa','Pontuação']],
+['ptcoes','Coesão e reescrita','Muito alta','',0,0,'Coordenação, subordinação, conectivos, equivalência e transformação de estruturas.',['Língua Portuguesa','Coesão e conectivos|Reescrita e correção']]
+]},
+{id:'jur',nome:'Conhecimentos Jurídicos e Institucionais',blocos:[
+['jfund','Fundamentos e atuação institucional','Muito alta','lc80',1,4,'Organização DPE-AM, princípios, atribuições, atuação extrajudicial e ética. Complementar com a legislação institucional.'],
+['jigual','Direito antidiscriminatório','Alta','cf',5,5,'Igualdade formal/material, direito à diferença, ações afirmativas, proibição de discriminação, justiça e solidariedade.'],
+['jinc','Inclusão e políticas públicas','Alta','',0,0,'Equidade de raça e gênero, população LGBTQIAPN+, pessoas com deficiência, participação e desenvolvimento sustentável.']
+]}];
+const buTrilhaBlocos=()=>BU_TRILHA.flatMap(g=>g.blocos);
+function buTrilhaSet(r){
+ const m=/^trilha-q-([a-z0-9]+)(?:-r(\d+))?$/.exec(r);if(!m)return null;
+ const b=buTrilhaBlocos().find(x=>x[0]===m[1]);if(!b)return null;
+ const [id,t,prio,lei,ini,fim,nota,match]=b;
+ const qs=QL.filter(q=>{
+  const p=PROVAS[q.prova];if(!p||p.banca!=='FCC'||Number(p.ano)<2025||Number(p.ano)>2026||!simOk(q)||q.anulada)return false;
+  if(match)return q.m===match[0]&&match[1].split('|').includes(q.t);
+  if(!lei)return false;
+  const f=String(q.fundamentacao_legal||'');
+  const aliases={cf:/^(?:CF|Constituição Federal)\b/i,l14133:/^Lei\s+(?:n[º°.]?\s*)?14\.133(?:\/2021)?/i,lc80:/^LC\s*(?:Federal\s*)?80(?:\/1994)?/i,lc01:/^LC\s*(?:Estadual\s*)?0?1(?:\/1990)?/i,l4077:/^Lei\s*(?:AM\s*)?4\.077/i,l1762:/^Lei\s*(?:AM\s*)?1\.762/i,ceam:/^Constituição (?:do Estado do )?Amazonas/i,ec45:/^EC\s*45/i,ec80:/^EC\s*80/i};
+  if(!aliases[lei]?.test(f))return false;
+  const a=/\barts?\.\s*(\d+)/i.exec(f);if(!a)return false;
+  const n=Number(a[1]);return n>=ini&&(!fim||n<=fim);
+ }).map(q=>q.id);
+ return {title:'Trilha DPE-AM · '+t,kind:'mat',dur:Math.max(600,qs.length*180),qs};
+}
+function buTrilhaPage(){
+ const id=location.hash.slice(1).split('/')[1]||'cf',g=BU_TRILHA.find(x=>x.id===id)||BU_TRILHA[0];
+ const state=LS.get(P+'trilha-dpe-v1',{});
+ const get=(b)=>{const v=state[b[0]]||{},r='trilha-q-'+b[0]+(v.round?'-r'+v.round:''),set=buTrilhaSet(r),sc=score(r,set),done=!!v.lido&&!!set.qs.length&&sc.done===sc.n&&sc.pct>=80;return {v,r,set,sc,done}};
+ const total=g.blocos.filter(b=>get(b).done).length;
+ const next=g.blocos.find(b=>!get(b).done);
+ const cards=g.blocos.map((b,i)=>{
+ const [key,t,prio,lei,ini,fim,nota,match]=b,{v,r,set,sc,done}=get(b);
+ const label=lei?(fim===ini?'Art. '+ini:fim?'Arts. '+ini+'–'+fim:'A partir do art. '+ini+' · por capítulos'):'Teoria dirigida';
+ const artLink=lei?'lei-seca/ler/'+lei+'/art-'+ini+'/prova/consulta':'';
+ return '<details class="card bu-trilha-step" '+(next&&key===next[0]?'open':'')+'><summary><span class="bu-trilha-num">'+(done?'✓':i+1)+'</span><span class="bu-trilha-title"><b>'+esc(t)+'</b><small>'+esc(label)+' · '+esc(prio)+'</small></span><span class="mut">'+(done?'Concluído':v.lido?'Leitura feita':'Pendente')+'</span></summary><p>'+esc(nota)+'</p><div class="row">'+(artLink?'<button class="btn ghost" data-go="'+artLink+'">Ler lei seca</button>':'')+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Abrir aulas</button>':'')+'<button class="sm" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Leitura/teoria concluída (desmarcar)':'Marcar leitura/teoria concluída')+'</button></div><div class="bu-trilha-qs"><b>'+set.qs.length+' questões FCC disponíveis</b><span class="mut">'+(sc.done?sc.ok+'/'+sc.done+' acertos · '+sc.pct+'%':'Ainda não respondidas')+'</span></div>'+(set.qs.length?'<div class="row"><button class="btn" data-go="'+r+'">'+(sc.done?'Retomar questões':'Resolver questões do tópico')+'</button>'+(sc.done===sc.n&&sc.pct<80?'<button class="sm" data-act="trilha-rever" data-id="'+key+'">Refazer em nova rodada</button>':'')+'</div>':'<p class="mut">Sem questões correspondentes verificadas no banco. Não será considerado dominado automaticamente; complementar o acervo.</p>')+(set.qs.length>0&&set.qs.length<5?'<p class="mut">Amostra pequena: reforce com mais questões antes de considerar domínio consolidado.</p>':'')+'</details>';
+ }).join('');
+ const selector='<div class="bu-trilha-mats">'+BU_TRILHA.map(x=>'<button class="sm '+(x.id===g.id?'bu-trilha-active':'')+'" data-go="trilha/'+x.id+'">'+esc(x.nome)+'</button>').join('')+'</div>';
+ pageWrap('trilha','Minha trilha de estudos','<div class="card bu-trilha-hero"><b>DPE-AM · Assistente Técnico Administrativo</b><p>Um tópico por vez: leitura → questões FCC → correção → avanço. Prioridades são pedagógicas, não percentuais de cobrança.</p>'+selector+'<h3>'+esc(g.nome)+'</h3><p>'+total+'/'+g.blocos.length+' tópicos com leitura e aproveitamento mínimo de 80%</p><div class="bar"><i style="width:'+Math.round(total/g.blocos.length*100)+'%"></i></div>'+(next?'<p><b>Próximo passo:</b> '+esc(next[1])+'</p>':'<p>Primeira passagem concluída. Faça revisão e simulado da matéria.</p>')+'</div>'+cards+'<p class="mut">Roteiro baseado no Anexo II do Edital 01/2026. Questões selecionadas por fundamento legal principal ou classificação temática; não representam cobertura integral do edital. Leia somente o intervalo indicado e volte à trilha.</p>');
+}
+
 const PAGES={home,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
   document.getElementById('bu-error-offer')?.remove();
@@ -3542,19 +3654,19 @@ function render(){
     LS.set(P+'last',r);
     if(SET.kind==='rr'){const l=LS.get(P+'rrlist',[]);if(!l.includes(r)){l.unshift(r);LS.set(P+'rrlist',l.slice(0,60))}}
     if(!dpeAtualizaTempo()){save();quiz()}}
-  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else (PAGES[r]||home)();
+  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='trilha'||r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else (PAGES[r]||home)();
     if(empty)toast(r==='rev-erros'?'Nenhum erro pendente para revisar 👏':r==='rev-esp'?'Nada vencido na revisão espaçada hoje 👏':'Ainda não há questões importadas aqui')}
   window.scrollTo(0,0)}
 
 /* ---------- cabeçalho ---------- */
 const TABS=[['home','Início','home'],['questoes','Questões','qs'],['simulados','Simulados','sim'],['lei-seca','Lei seca','book'],['desempenho','Painel','des']];
-const MENU=[['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['meu-cronograma','Meu Cronograma','list'],['videos','Vídeos','yt'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
+const MENU=[['trilha','Minha trilha de estudos','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['meu-cronograma','Meu Cronograma','list'],['videos','Vídeos','yt'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
 function top(on){const nav=avisos().length,qn=QL.length,hs=location.hash.slice(1);
   const tabOn=t=>t[0]==='lei-seca'?hs.startsWith('lei-seca'):t[0]==='home'?(hs===''||hs==='home'):t[0]===on&&!hs.startsWith('lei-seca');
   const menuOn=!TABS.some(tabOn);
   return`<header class="top"><div class="tin">
   <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}</span><span>Banco Unificado<small>Seu espaço de estudos</small></span></button><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
-  <nav class="nav" id="bu-main-nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
+  <nav class="nav" id="bu-main-nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['trilha','Minha trilha','list'],['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
   <div class="mnu" id="mnu" hidden>${MENU.map(t=>`<button class="${t[0]===on&&!TABS.some(x=>x[0]===on)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</div></div></header>`}
 /* Menu lateral Premium: fechado inicialmente, sem reservar espaço de leitura. */
 function buRailSet(open){
@@ -6039,6 +6151,7 @@ function home(){
    <div class="tri"><b>${st.tn}/${meta()}</b><span>meta de hoje</span><i class="bar"><i style="width:${Math.min(100,Math.round(st.tn*100/meta()))}%"></i></i></div>
   </div>
   ${resume?`<div class="bu-home-resume">${resume}</div>`:''}
+  <button class="bu-trilha-home" data-go="trilha">${ic('list')}<span><b>Minha trilha de estudos</b><small>Estude na ordem certa · lei seca e questões</small></span>${ic('cr')}</button>
   <section class="card mis"><div class="mish"><b>Missão de hoje</b><span>${feitos}/${ms.length}</span></div>
    ${ms.map(x=>`<button class="mi ${x.ok?'ok':''}" data-go="${esc(x.go)}"><span class="ck">${x.ok?ic('ck'):''}</span><span class="mt">${esc(x.t)}</span>${ic('cr')}</button>`).join('')}
   </section>
@@ -6912,6 +7025,7 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='trilha-ler'||a==='trilha-rever'){const id=el.dataset.id;if(!buTrilhaBlocos().some(b=>b[0]===id))return;const d=LS.get(P+'trilha-dpe-v1',{}),v=d[id]||{};if(a==='trilha-ler')v.lido=!v.lido;else v.round=(v.round||0)+1;d[id]=v;LS.set(P+'trilha-dpe-v1',d);buTrilhaPage();return;}
   if(a==='q-lei')return abrirLeiDaQuestao();
   if(a==='q-lei-voltar')return voltarQuestaoLei();
   if(a==='conf-q'&&SET&&S){const id=SET.qs[S.cur],c=el.dataset.conf;if(!S.fin&&!Object.hasOwn(S.sent,id)&&Object.hasOwn(CONFIANCA_Q,c)){S.conf=S.conf||{};S.conf[id]=S.conf[id]===c?undefined:c;save();questao($('qm'))}return}
