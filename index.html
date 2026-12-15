@@ -4085,28 +4085,46 @@ const BU_GUIDE=P+'orientador-v1',BU_GUIDE_BLOCK=P+'orientador-bloco-v1';
 let buGuideVisible='',buGuideLastScreen='',buGuideRestore=null,buGuideFinalize='',buGuideSkip='';
 const buGuideState=()=>LS.get(BU_GUIDE,{});
 function buGuideFind(id){for(const g of BU_TRILHA){const b=g.blocos.find(x=>x[0]===id);if(b)return {g,b};}return null}
+// Only the current cycle task can occupy the orientador's priority slot.
+// Free study continues to use the independent retoma/lei-seca history.
+function buGuideCycleMatch(p,next=buGuideNext()){
+ if(!p?.r||!next?.block)return !!p&&p.r===next?.r;
+ const f=buGuideBlockFor(p);
+ if(!f||f.b[0]!==next.block)return false;
+ const state=LS.get(P+'trilha-dpe-v1',{}),v=state[next.block]||{};
+ if(p.tipo==='lei'){
+   if(!p.block||v.lido||!next.r.startsWith('lei-seca/ler/'))return false;
+   const aid=p.r.split('/')[3];return !v.artigosLidos?.[aid];
+ }
+ if(p.tipo==='questoes'||p.tipo==='simulado')return p.r===next.r;
+ if(p.tipo==='trilha')return p.r===next.r;
+ return false;
+}
 function buGuideRemember(tipo,r,titulo){
  if(!r||!['lei','aula','questoes','simulado','cronograma','trilha'].includes(tipo))return;
  if(buGuideSkip===r)return;
  buGuideSkip='';
- const old=buGuideState(),same=old.pending?.r===r,block=buGuideBlockFor({r,block:LS.get(BU_GUIDE_BLOCK,'')})?.b[0];
- if(!LS.set(BU_GUIDE,{...old,initialized:true,updatedAt:Date.now(),pending:{tipo,r,titulo,...(block?{block}:{}),t:Date.now(),y:same?old.pending.y||0:0}}))return;
+ const old=buGuideState(),block=buGuideBlockFor({r,block:LS.get(BU_GUIDE_BLOCK,'')})?.b[0];
+ const candidate={tipo,r,titulo,...(block?{block}:{}),t:Date.now()};
+ const slot=buGuideCycleMatch(candidate)?'pending':'avulsa',previous=old[slot];
+ if(!LS.set(BU_GUIDE,{...old,initialized:true,updatedAt:Date.now(),[slot]:{...candidate,y:previous?.r===r?previous.y||0:0}}))return;
  buGuideVisible=r;
  if(buGuideRestore?.r===r){const y=buGuideRestore.y;buGuideRestore=null;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(buGuideVisible===r&&location.hash!=='#home')window.scrollTo(0,y)}));}
 }
 function buGuideCapture(){
- const old=buGuideState(),p=old.pending;
- if(p&&buGuideVisible===p.r&&p.tipo!=='questoes'&&p.tipo!=='simulado'){const y=Math.max(0,window.scrollY||0);if(y!==p.y)LS.set(BU_GUIDE,{...old,updatedAt:Date.now(),pending:{...p,y,t:Date.now()}});}
+ const old=buGuideState(),slot=old.pending?.r===buGuideVisible?'pending':'avulsa',p=old[slot];
+ if(p&&buGuideVisible===p.r&&p.tipo!=='questoes'&&p.tipo!=='simulado'){const y=Math.max(0,window.scrollY||0);if(y!==p.y)LS.set(BU_GUIDE,{...old,updatedAt:Date.now(),[slot]:{...p,y,t:Date.now()}});}
 }
 function buGuideClear(){
  const old=buGuideState();buGuideSkip=old.pending?.r||'';buGuideVisible='';
  return LS.set(BU_GUIDE,{...old,pending:null,initialized:true,updatedAt:Date.now()});
 }
 function buGuidePending(){
- const s=buGuideState();if(s.pending)return s.pending;if(s.initialized)return null;
- const last=retomaLista().find(x=>x.tipo==='aula'?!LS.get(P+'aulas-basicas-v1',{})[x.r.split('/').slice(1).join('/')]:['lei','questoes','simulado','cronograma'].includes(x.tipo));
- const p=last?{tipo:last.tipo,r:last.r,titulo:last.titulo,y:0,t:last.t}:null;
- LS.set(BU_GUIDE,{...s,pending:p,initialized:true});return p;
+ const s=buGuideState(),next=buGuideNext(),p=s.pending;
+ if(buGuideCycleMatch(p,next))return p;
+ // Migrate an older free-reading pending entry without deleting its progress.
+ if(p||!s.initialized)LS.set(BU_GUIDE,{...s,pending:null,avulsa:p&&(!s.avulsa||p.t>=s.avulsa.t)?p:s.avulsa,initialized:true});
+ return null;
 }
 function buGuideMarkRead(id){
  const f=buGuideFind(id);if(!f)return false;
@@ -4160,7 +4178,16 @@ function buGuideStep(g,b,state){
  // A limited bank cannot hold the entire first passage hostage; keep its mastery gap visible.
  if(x.done&&x.treino.lack)return null;
  const titulo=g.nome+' · '+b[1];
- if(!x.v.lido)return {r:b[3]?'lei-seca/ler/'+b[3]+'/art-'+b[4]+'/prova/consulta':base,block:b[0],titulo,sub:'Leitura / teoria'};
+ if(!x.v.lido){
+   let aid='art-'+b[4];
+   if(b[3]){
+     const saved=x.v.artigosLidos||{},norma=leiAcervo?.normas.find(n=>n.id===b[3]);
+     const next=norma&&buGuideLawRange(b,norma.prova).find(a=>!saved[a.id]);
+     if(next)aid=next.id;
+     else if(!norma&&b[5]){for(let k=b[4];k<=b[5];k++){if(!saved['art-'+k]){aid='art-'+k;break;}}}
+   }
+   return {r:b[3]?'lei-seca/ler/'+b[3]+'/'+aid+'/prova/consulta':base,block:b[0],titulo,sub:'Leitura / teoria'};
+ }
  if(x.sc.done===x.sc.n)return {r:base,block:b[0],titulo,sub:'Reforçar e abrir nova rodada · meta '+x.treino.min+'/'+x.treino.nMeta+' e 90%'};
  return {r:x.r,block:b[0],titulo,sub:'Questões do tópico · meta '+x.treino.min+'/'+x.treino.nMeta+' e 90%'};
 }
@@ -4215,7 +4242,7 @@ function buCicloRows(rows){
 function buCicloPanel(full=false){
  const rows=buCicloFila(),sum=buCicloResumo(rows),next=rows.find(o=>o.step),after=next?rows.slice(rows.indexOf(next)+1).find(o=>o.step):null;
  const now=today(),phase=buCicloPhase(now),week=next?.week??(now>BU_CICLO_SEMANAS.at(-1).fim?BU_CICLO_SEMANAS.length-1:Math.max(0,BU_CICLO_SEMANAS.findIndex(w=>now<=w.fim))),w=BU_CICLO_SEMANAS[week],wr=rows.filter(o=>o.week===week),ws=buCicloResumo(wr);
- const action=buCicloNext(),due=action.r==='rev-esp'?srsDue().length:0,p=buGuideState().pending;
+ const action=buCicloNext(),due=action.r==='rev-esp'?srsDue().length:0,p=buGuidePending();
  const pendingNote=p?'<div class="bu-cycle-pending"><b>Atividade anterior</b><span>'+esc(p.titulo)+'</span><button type="button" class="sm" data-act="guia-abrir">Retomar / confirmar</button></div>':'';
  const pct=sum.total?Math.round(sum.done*100/sum.total):0,readPct=sum.total?Math.round(sum.read*100/sum.total):0,metas=rows.filter(o=>o.x.v.lido&&o.x.treino.ready).length;
  const calendar=BU_CICLO_FASES.map((f,i)=>'<div class="bu-cycle-phase '+(i===phase?'current':'')+'"><b>'+(i+1)+'. '+esc(f.nome)+'</b><small>'+buCicloDate(f.ini)+'–'+buCicloDate(f.fim)+'</small><small>'+esc(f.desc)+'</small></div>').join('');
@@ -4284,7 +4311,7 @@ function buGuideRefreshProgress(f){
 }
 function buGuideOffer(){
  const p=buGuidePending();
- if(!p){const n=buGuideNext(),f=buGuideFind(n.block);buGuideDialog('O que estudar agora?','<p><b>'+esc(n.titulo)+'</b></p><p class="mut">'+esc(n.sub||'')+'</p>'+buGuideProgressSlot(f),[{label:'Começar agora',run:()=>buGuideOpen(n)},{label:'Ver início',run:()=>{}}]);buGuideRefreshProgress(f);return;}
+ if(!p){const n=buGuideNext(),f=buGuideFind(n.block);buGuideDialog('Continuar meu ciclo de estudos','<p><b>'+esc(n.titulo)+'</b></p><p class="mut">'+esc(n.sub||'')+'</p>'+buGuideProgressSlot(f),[{label:'Começar agora',run:()=>buGuideOpen(n)},{label:'Ver início',run:()=>{}}]);buGuideRefreshProgress(f);return;}
  let desc=p.titulo,kind=p.tipo;const f=buGuideBlockFor(p);
  if(kind==='questoes'||kind==='simulado'){
   const set=getSet(p.r),st=estadoConjunto(p.r);
@@ -4299,8 +4326,9 @@ function buGuideOffer(){
   {label:'Agora não',run:()=>{}}
  ]);buGuideRefreshProgress(f);
 }
-function buGuideResume(p){const f=buGuideBlockFor(p);if(f)LS.set(BU_GUIDE_BLOCK,f.b[0]);buGuideSkip='';buGuideRestore={r:p.r,y:p.y||0};go(p.r);}
+function buGuideResume(p){if(!buGuideCycleMatch(p))return buGuideOpen(buGuideNext());const f=buGuideBlockFor(p);if(f)LS.set(BU_GUIDE_BLOCK,f.b[0]);buGuideSkip='';buGuideRestore={r:p.r,y:p.y||0};go(p.r);}
 async function buGuideComplete(p){
+ if(!buGuideCycleMatch(p))return buGuideOpen(buGuideNext());
  const kind=p.tipo,parts=p.r.split('/');
  if(kind==='questoes'||kind==='simulado'){
   const set=getSet(p.r),st=estadoConjunto(p.r);
@@ -4406,7 +4434,7 @@ const PAGES={home,'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buI
 function render(){
   document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
-  const enteringHome=r==='home'&&(first||buGuideLastScreen!=='home'),initialResume=first&&buGuideState().pending?.r===r;
+  const enteringHome=r==='home'&&(first||buGuideLastScreen!=='home'),initialResume=first&&buGuideState().pending?.r===r&&buGuideCycleMatch(buGuideState().pending);
   buGuideCapture();leiSairLeitor(r);save();stopVoice();buGuideVisible='';buGuideLastScreen=r;
   if(buGuideSkip===r)buGuideSkip='';
   if(retornoQuestaoLei&&!r.startsWith('lei-seca'))retornoQuestaoLei=null;
@@ -8010,7 +8038,7 @@ function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===
 function act(a,el,ev){
   if(a==='escada-materia'){if(!BU_TRILHA.some(g=>g.id===el.dataset.id))return;LS.set(P+'escada-materia-v1',el.dataset.id);const host=$('bu-stair');if(host){host.outerHTML=buEscadaHTML(buCicloFila(),el.dataset.id)}return;}
   if(a==='guia-abrir'){buGuideOffer();return;}
-  if(a==='ciclo-continuar'){const p=buGuideState().pending;if(p){buGuideOffer();return;}buGuideOpen(buGuideNext());return;}
+  if(a==='ciclo-continuar'){const p=buGuidePending();if(p){buGuideOffer();return;}buGuideOpen(buGuideNext());return;}
   if(a==='trilha-ler'||a==='trilha-rever'){const id=el.dataset.id;if(!buTrilhaBlocos().some(b=>b[0]===id))return;const d=LS.get(P+'trilha-dpe-v1',{}),v=d[id]||{};if(a==='trilha-ler')v.lido=!v.lido;else v.round=(v.round||0)+1;d[id]=v;LS.set(P+'trilha-dpe-v1',d);buTrilhaPage();return;}
   if(a==='trilha-finalizar-bloco'){
     if(!buTrilhaFimContext())return;
