@@ -6415,6 +6415,16 @@ function leiAnotSetup(context=null){
     }
     return false;
   }
+  // O lápis e o marca-texto só mudam por gesto na margem lateral sem letras.
+  // Espaços entre palavras, linhas e parágrafos continuam sendo área de rolagem.
+  function surfaceActivationSide(ev){
+    const b=t.getBoundingClientRect(),r=reader.getBoundingClientRect(),x=ev.clientX,y=ev.clientY;
+    if(y<b.top||y>b.bottom||x<r.left||x>r.right||surfaceHasText(ev))return '';
+    const left=Math.min(r.left+r.width*.25,Math.max(r.left+24,b.left+8));
+    const right=Math.max(r.right-r.width*.25,Math.min(r.right-24,b.right-8));
+    return x<=left?'left':x>=right?'right':'';
+  }
+  function sameActivationSide(side,ev){return !!side&&surfaceActivationSide(ev)===side;}
   // Disponível à professora para não selecionar um parágrafo ao segurar no espaço vazio.
   const surfaceTextProbe=ev=>reader.contains(ev.target)?surfaceHasText(ev):null;
   window.BUAnnotationHasText=surfaceTextProbe;
@@ -6423,10 +6433,10 @@ function leiAnotSetup(context=null){
     cancelBlankHold();
     blankHoldTimer=setTimeout(()=>{blankHoldTimer=0;if(valid()){activate();try{navigator.vibrate?.(35)}catch(_){}}},500);
   }
-  function blankGestureKind(dx,dy,elapsed,travel){
+  function blankGestureKind(dx,dy,elapsed,travel,allowHigh=false){
     const distance=Math.hypot(dx,dy);
     if(elapsed>=500&&travel<=9&&distance<=9)return 'erase';
-    if(elapsed<=450&&distance>=14&&distance<=85&&travel<=90&&(dy<0&&-dy>=Math.abs(dx)*.65||Math.abs(dx)>=Math.abs(dy)*1.15))return 'high';
+    if(allowHigh&&elapsed<=450&&distance>=14&&distance<=85&&travel<=90&&(dy<0&&-dy>=Math.abs(dx)*.65||Math.abs(dx)>=Math.abs(dy)*1.15))return 'high';
     return '';
   }
   function activateBlankTool(next){
@@ -6440,11 +6450,11 @@ function leiAnotSetup(context=null){
   function surfaceRead(){
     surfaceTap=null;lastTap=null;readRestore=false;deselect();tool='read';config.collapsed=true;menuMode='closed';opts.hidden=true;draw();ui();savePref();
   }
-  // Só dois toques em espaço sem letras ativam a caneta.
+  // Só dois toques na mesma margem sem letras ativam a caneta.
   function registerSurfaceTap(ev){
-    if(surfaceHasText(ev)){surfaceTap=null;return false;}
-    const now=performance.now(),next={time:now,x:ev.clientX,y:ev.clientY,type:ev.pointerType};
-    const double=surfaceTap&&surfaceTap.type===next.type&&now-surfaceTap.time<=350&&Math.hypot(next.x-surfaceTap.x,next.y-surfaceTap.y)<=24;
+    const side=surfaceActivationSide(ev);if(!side){surfaceTap=null;return false;}
+    const now=performance.now(),next={time:now,x:ev.clientX,y:ev.clientY,type:ev.pointerType,side};
+    const double=surfaceTap&&surfaceTap.side===side&&surfaceTap.type===next.type&&now-surfaceTap.time<=350&&Math.hypot(next.x-surfaceTap.x,next.y-surfaceTap.y)<=24;
     surfaceTap=double?null:next;
     if(!double)return false;
     return activateBlankTool('pen');
@@ -6455,26 +6465,26 @@ function leiAnotSetup(context=null){
     if(surfaceControl(ev.target)){readTap=null;surfaceTap=null;return;}
     if(tool!=='read'&&t.contains(ev.target))return;
     const p=point(ev),i=t.contains(ev.target)?editHit(p):-1;
-    readTap={id:ev.pointerId,p,i,x:ev.clientX,y:ev.clientY,onText:surfaceHasText(ev),time:performance.now(),travel:0};
+    readTap={id:ev.pointerId,p,i,x:ev.clientX,y:ev.clientY,onText:surfaceHasText(ev),side:surfaceActivationSide(ev),time:performance.now(),travel:0};
     const r=readTap;if(!r.onText&&i<0)armBlankHold(()=>readTap===r&&r.travel<=9,()=>{r.held=true;activateBlankTool('erase')});
   }
   function readMove(ev){if(readTap?.id===ev.pointerId){readTap.travel=Math.max(readTap.travel,Math.hypot(ev.clientX-readTap.x,ev.clientY-readTap.y));if(readTap.travel>9)cancelBlankHold()}}
   function readUp(ev){
     if(readTap?.id!==ev.pointerId)return;
     const r=readTap;readTap=null;cancelBlankHold();if(r.held){blankTouch=null;ev.preventDefault();ev.stopPropagation();return;}const p=point(ev),onText=surfaceHasText(ev);
-    if(!r.onText&&r.i<0&&activateBlankTool(blankGestureKind(ev.clientX-r.x,ev.clientY-r.y,performance.now()-r.time,r.travel))){blankTouch=null;ev.preventDefault();ev.stopPropagation();return;}
+    if(!r.onText&&r.i<0&&activateBlankTool(blankGestureKind(ev.clientX-r.x,ev.clientY-r.y,performance.now()-r.time,r.travel,sameActivationSide(r.side,ev)))){blankTouch=null;ev.preventDefault();ev.stopPropagation();return;}
     if(Math.hypot(ev.clientX-r.x,ev.clientY-r.y)>9||performance.now()-r.time>350||onText!==r.onText){lastTap=null;surfaceTap=null;return;}
     if(onText){surfaceRead();return;}
     if(r.i>=0){surfaceTap=null;if(editHit(p)===r.i&&tapObject(r.i,p,ev)){ev.preventDefault();ev.stopPropagation()}return;}
     lastTap=null;
-    if(registerSurfaceTap(ev)){ev.preventDefault();ev.stopPropagation()}
+    if(sameActivationSide(r.side,ev)&&registerSurfaceTap(ev)){ev.preventDefault();ev.stopPropagation()}else if(!r.side)surfaceTap=null;
   }
   // Android pode cancelar os pointer events quando começa a rolar. Observa o
   // primeiro deslocamento em branco também por touch events, sem bloquear o texto.
   function blankTouchStart(ev){
     blankTouch=null;if(ev.touches.length!==1||surfaceControl(ev.target)||svg.contains(ev.target)||(tool!=='read'&&t.contains(ev.target)))return;
     const a=ev.changedTouches[0];if(!a||surfaceHasText(a)||t.contains(ev.target)&&editHit(point(a))>=0)return;
-    blankTouch={id:a.identifier,x:a.clientX,y:a.clientY,time:performance.now(),travel:0,claimed:false};
+    blankTouch={id:a.identifier,x:a.clientX,y:a.clientY,time:performance.now(),travel:0,claimed:false,side:surfaceActivationSide(a)};
     const g=blankTouch;armBlankHold(()=>blankTouch===g&&g.travel<=9,()=>{g.held=true;if(readTap)readTap.held=true;activateBlankTool('erase')});
   }
   function blankTouchMove(ev){
@@ -6483,13 +6493,13 @@ function leiAnotSetup(context=null){
     const a=[...ev.touches].find(x=>x.identifier===g.id);if(!a){blankTouch=null;cancelBlankHold();return;}
     if(g.held){if(ev.cancelable)ev.preventDefault();return;}
     const dx=a.clientX-g.x,dy=a.clientY-g.y;g.travel=Math.max(g.travel,Math.hypot(dx,dy));if(g.travel>9)cancelBlankHold();
-    if(!g.claimed&&g.travel>=3&&(dy<0&&-dy>=Math.abs(dx)*.65||Math.abs(dx)>=Math.abs(dy)*1.15))g.claimed=true;
+    if(!g.claimed&&sameActivationSide(g.side,a)&&g.travel>=3&&(dy<0&&-dy>=Math.abs(dx)*.65||Math.abs(dx)>=Math.abs(dy)*1.15))g.claimed=true;
     if(g.claimed&&ev.cancelable)ev.preventDefault();
   }
   function blankTouchEnd(ev){
     const g=blankTouch;blankTouch=null;if(!g||ev.touches.length)return;cancelBlankHold();if(g.held){readTap=null;if(ev.cancelable)ev.preventDefault();return;}
     const a=[...ev.changedTouches].find(x=>x.identifier===g.id);if(!a)return;
-    if(activateBlankTool(blankGestureKind(a.clientX-g.x,a.clientY-g.y,performance.now()-g.time,g.travel))){readTap=null;if(ev.cancelable)ev.preventDefault();}
+    if(activateBlankTool(blankGestureKind(a.clientX-g.x,a.clientY-g.y,performance.now()-g.time,g.travel,g.claimed&&sameActivationSide(g.side,a)))){readTap=null;if(ev.cancelable)ev.preventDefault();}
   }
   function blankTouchCancel(){blankTouch=null;cancelBlankHold();}
   function scrollWithFingers(delta){
@@ -6518,7 +6528,7 @@ function leiAnotSetup(context=null){
       }
     }
     deselect();pressureActive=tool!=='erase'&&leiAnotPressure(ev,config.pressureErase,config.pressureThreshold);
-    const gesture={before,start:p,tapIndex,time:performance.now(),travel:0,clientX:ev.clientX,clientY:ev.clientY,clientTravel:0,blank:tapIndex<0&&!surfaceHasText(ev)};
+    const gesture={before,start:p,tapIndex,time:performance.now(),travel:0,clientX:ev.clientX,clientY:ev.clientY,clientTravel:0,side:surfaceActivationSide(ev),blank:tapIndex<0&&!surfaceHasText(ev)};
     function armDrawingHold(g){if(!g.blank)return;armBlankHold(()=>drag===g&&activeId===ev.pointerId&&g.clientTravel<=9&&!twoFingerScroll,()=>{marks=g.before;draft=null;pressureActive=false;g.held=true;activateBlankTool('erase');draw();ui()})}
     if(tool==='erase'||pressureActive){lastTap=null;drag=gesture;if(!pressureActive)armDrawingHold(drag);ui();const ix=hit(p);if(ix>=0)marks.splice(ix,1);draw();return}
     if(tool==='move'){const ix=editHit(p);drag={before,ix,start:p,tapIndex,time:performance.now(),travel:0};if(ix>=0)selectMark(ix,false);else draw();return}
@@ -6554,9 +6564,9 @@ function leiAnotSetup(context=null){
     if(drag.held){draft=null;drag=null;draw();ui();return;}
     if(canceled){lastTap=null;marks=before;draft=null;drag=null;deselect();draw();ui();return}
     if(!wasPressure&&['pen','high','erase'].includes(tool)&&drag.blank){
-      const next=blankGestureKind(ev.clientX-drag.clientX,ev.clientY-drag.clientY,performance.now()-drag.time,drag.clientTravel||0);
+      const next=blankGestureKind(ev.clientX-drag.clientX,ev.clientY-drag.clientY,performance.now()-drag.time,drag.clientTravel||0,sameActivationSide(drag.side,ev));
       if(next&&next!==tool){marks=before;draft=null;drag=null;activateBlankTool(next);if(next==='erase'){try{navigator.vibrate?.(35)}catch(_){}}return;}
-      if(tool==='erase'&&performance.now()-drag.time<=350&&(drag.clientTravel||0)<=9&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<=9){marks=before;draft=null;drag=null;registerSurfaceTap(ev);draw();ui();return;}
+      if(tool==='erase'&&performance.now()-drag.time<=350&&(drag.clientTravel||0)<=9&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<=9){const side=drag.side;marks=before;draft=null;drag=null;if(sameActivationSide(side,ev))registerSurfaceTap(ev);else surfaceTap=null;draw();ui();return;}
     }
     if(!context&&!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&!drag.blank&&surfaceHasText(ev)&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time>=500){
       marks=before;draft=null;drag=null;surfaceTap=null;lastTap=null;draw();ui();
@@ -6574,7 +6584,7 @@ function leiAnotSetup(context=null){
     }
     lastTap=null;
     if(!wasPressure&&draft&&['pen','high'].includes(tool)&&drag.blank&&drag.tapIndex<0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=350){
-      marks=before;draft=null;drag=null;deselect();draw();ui();registerSurfaceTap(ev);return;
+      const side=drag.side;marks=before;draft=null;drag=null;deselect();draw();ui();if(sameActivationSide(side,ev))registerSurfaceTap(ev);else surfaceTap=null;return;
     }
     surfaceTap=null;
     if(draft){
