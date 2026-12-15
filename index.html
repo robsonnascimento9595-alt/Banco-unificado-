@@ -7820,7 +7820,7 @@ function buAltExplain(qi,k,trigger){
     const result=q.anulada?'Questão anulada.':verified?(k===q.a?'Esta alternativa está certa.':'Esta alternativa está errada.'):'Não há correção validada para esta questão.';
     let note=verified?String(NOTAS_ALTERNATIVAS[q.id]?.[k]||q.x?.[k]||'').trim():'';
     // Não use comentário que entregue outras letras; o contexto da IA também contém só esta alternativa.
-    const otherLetter=new RegExp('\\b(?:alternativa|letra|opção|item)\\s*['+L.filter(letter=>letter!==L[k]).join('')+']\\b','i');
+    const otherLetter=new RegExp('\\b(?:alternativa|letra|opção|item)\\s*['+[...L].filter(letter=>letter!==L[k]).join('')+']\\b','i');
     if(otherLetter.test(note))note='';
     if(!note){
       comment.textContent='Buscando uma explicação específica…';
