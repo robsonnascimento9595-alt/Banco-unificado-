@@ -46,3 +46,10 @@ Cenário histórico alternativo: 13 Administrativo, 17 Constitucional, 10 Admini
 Entregar dois arquivos/blocos separados: (A) caderno cego com IDs e alternativas, (B) gabarito fundamentado com fontes. Revisora recebe A primeiro, depois B. Parecer por ID: aprovado, corrigir ou rejeitado, resposta independente, evidência, motivo, alterações propostas. O Banco Unificado só recebe lote efetivamente revisado após conferência de compatibilidade com o esquema de importação.
 
 Este documento estabelece um protocolo; não confirma integração automática entre ChatGPT e Claude, não altera o aplicativo e não registra questões já validadas.
+
+
+## Créditos e avaliação comparativa das IAs
+- Registrar a autoria real de cada questão (ChatGPT, Claude ou coautoria efetiva), o revisor e as contribuições substanciais de correção. Questões oficiais mantêm o crédito da FCC.
+- Comparar lotes equivalentes, por disciplina, dificuldade e tamanho, usando uma rubrica de 100 pontos: correção e fundamentação (40), fidelidade ao estilo FCC (25), aderência ao edital (20), qualidade dos distratores e clareza (15). Erro material, ambiguidade sem solução ou conteúdo fora do edital impedem aprovação, independentemente da nota.
+- Publicar a pontuação e o crédito de destaque da IA com melhor desempenho somente após revisão documentada. Informar amostra, critérios, divergências e empates; não inventar notas nem declarar vencedora sem avaliação. Distinguir autoria de melhor desempenho e não atribuir a uma IA contribuições da outra.
+- Após a prova, quando houver caderno e gabarito oficiais, comparar a aderência temática e de estilo dos lotes produzidos previamente, sem confundir coincidência de assunto com previsão exata da questão.
