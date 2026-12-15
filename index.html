@@ -1036,6 +1036,13 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 #app .bu-study-home .hi b{font-weight:750;letter-spacing:-.04em}
 .bu-home-kicker{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g7);font-weight:750}
 .bu-home-intro-right{display:flex;align-items:center;gap:12px}
+#app .hi .bu-home-sync{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:44px;min-height:44px;flex:none;padding:4px 6px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--g7);font-size:9px;line-height:1.1;white-space:nowrap}
+#app .hi .bu-home-sync svg{width:18px;height:18px}
+#app .hi .bu-home-sync[data-sync-state="ok"]{color:var(--ok)}
+#app .hi .bu-home-sync[data-sync-state="busy"] svg{animation:bu-sync-spin 1.2s linear infinite}
+@keyframes bu-sync-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#app .hi .bu-home-sync[data-sync-state="busy"] svg{animation:none}}
+@media(max-width:520px){#app .hi .bu-home-sync{padding:4px 3px;font-size:8px;min-width:42px}#app .hi .bu-home-sync svg{width:16px;height:16px}#app .bu-study-home .hi>div:first-child{min-width:0;overflow-wrap:anywhere}}
 .bu-exam-count{text-align:right;color:var(--g7);white-space:nowrap}
 .bu-exam-count strong{font-size:28px;font-weight:650;line-height:1;display:block}
 .bu-exam-count small{font-size:9px;letter-spacing:.06em;color:var(--mut)}
@@ -1221,7 +1228,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
 <script src="professor-lei.js?v=129-musica"></script>
-<script src="sync-privado.js?v=merge9"></script>
+<script src="sync-privado.js?v=merge10"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -7318,7 +7325,7 @@ function home(){
   return '<button class="bu-subject-row '+(m.id===g.id?'selected':'')+'" data-go="trilha/'+m.id+'"><span class="bu-subject-icon">'+ic(m.id==='port'?'book':m.id==='adm'||m.id==='cf'?'scale':'list')+'</span><span class="bu-subject-content"><span class="bu-subject-heading"><b>'+BU_PRIORIDADE_DPE[m.id].ordem+'. '+esc(m.nome)+'</b><span class="bu-subject-right"><strong class="bu-subject-pct">'+Math.round(d/n*100)+'%</strong><small class="bu-subject-deadline">Até '+buPrazo(m.id)+'</small></span></span><small class="bu-priority-label">'+esc(buPrioridadeInfo(m.id))+'</small><small class="bu-priority-history">'+(BU_PRIORIDADE_DPE[m.id].hist?'DPE-AM 2022/2023: '+BU_PRIORIDADE_DPE[m.id].hist.join(' · ')+' questões':'Distribuição oficial do edital atual')+'</small><small>'+l+'/'+n+' lidos ('+Math.round(l/n*100)+'%) · '+d+'/'+n+' consolidados</small><span class="bu-subject-bar"><i style="width:'+Math.round(l/n*100)+'%"></i><em style="width:'+Math.round(d/n*100)+'%"></em></span></span>'+ic('cr')+'</button>';
  }).join('');
  $('app').innerHTML=top('home')+`<main class="hm h2 bu-study-home">
- <section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Projeto Gabarito.</b><small class="mut" style="display:block;font-size:12px">${esc(NOME())} · Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>${dd}</strong><small>DIAS PARA A PROVA</small></div><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>
+ <section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Projeto Gabarito.</b><small class="mut" style="display:block;font-size:12px">${esc(NOME())} · Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>${dd}</strong><small>DIAS PARA A PROVA</small></div><button id="bu-home-sync" type="button" class="bu-home-sync" data-act="sync-quick" aria-label="Sincronizar tablet e celular" title="Sincronizar tablet e celular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.8-1L20 9M4 15l2.1 3A7 7 0 0 0 18 17"/></svg><span aria-live="polite">Sincronizar</span></button><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>
  ${buCicloPanel()}
  <div class="bu-home-metrics"><button data-go="trilha"><label>Trilha estudada</label><strong>${Math.round(counts.read/counts.total*100)}%</strong><small>Etapas lidas · até 30/01</small></button><button data-go="desempenho"><label>Acertos recentes</label><strong>${recentPct==null?'—':recentPct+'%'}</strong><small>${recent.length} respostas recentes</small></button><button data-go="revisoes"><label>Revisões vencidas</label><strong>${due}</strong><small>${pending} erros a reforçar</small></button></div>
  <section class="card bu-subjects"><div class="bu-home-section-title"><h2>Mapa estratégico</h2><span class="mut">${Math.round(counts.done/counts.total*100)}% consolidado</span></div><p class="mut bu-home-explain">Ordem de prioridade para a prova · progresso individual à direita.</p>${subjects}${buPrioridadeFonte()}</section>
@@ -7329,6 +7336,7 @@ function home(){
  ${resume?`<details class="card bu-other-resume"><summary><b>Outras atividades em andamento</b></summary>${resume}</details>`:''}
  <details class="card bu-home-scope"><summary><b>Recorte do banco</b><span>Só DPE-AM ▾</span></summary>${seletorEstudo()}</details>
  </main>`;
+ window.BUSync?.paintShortcut?.();
 }
 
 function progMat(list){const lg=logEscopo();return list.map(m=>{const tot=pool().filter(q=>q.m===m).length,feitas=new Set(lg.filter(x=>x.m===m&&x.q).map(x=>x.q)).size,a=lg.filter(x=>x.m===m),ok=a.filter(x=>x.ok).length,pct=a.length?Math.round(ok*100/a.length):null;
@@ -8302,6 +8310,7 @@ function act(a,el,ev){
   const qi=SET?SET.qs[S.cur]:null,m=$('qm');
   if(a==='close')return closeDlg();
   if(a==='copyerr')return copyErr();
+  if(a==='sync-quick'){(async()=>{try{if(!window.BUSync?.quick){toast('Atualize o aplicativo para sincronizar.');return;}const r=await window.BUSync.quick();if(!r.connected){location.hash='perfil';toast(r.status);return;}if(r.status)toast(r.status,/^(Sincronizado|Integrado|Progresso dos dois aparelhos integrado)/.test(r.status));}catch(e){toast(e.message||'Falha na sincronização.');}})();return;}
   if(a==='prof')return openProf(null);
   if(a==='plan'){const td=today(),pl=LS.get(P+'plan',{}),it=planItems().find(x=>x.k===el.dataset.k);pl[td]=pl[td]||{};pl[td][el.dataset.k]=it.on?0:1;LS.set(P+'plan',pl);home();return}
   if(a==='psave'){LS.set(P+'nome',$('pn').value.trim()||'Robson');LS.set(P+'meta',Math.max(5,Math.min(300,+$('pm').value||30)));toast('Salvo ✓');return}
