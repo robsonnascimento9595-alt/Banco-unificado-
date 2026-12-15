@@ -4053,7 +4053,7 @@ function buCicloNext(state=LS.get(P+'trilha-dpe-v1',{}),review=true){
  const fila=buCicloFila(state),next=fila.find(o=>o.step);
  if(next)return next.step;
  const sum=buCicloResumo(fila),phase=buCicloPhase(),gaps=fila.filter(o=>!o.x.treino.ready);
- if(gaps.length)return {r:'ciclo-estudos',titulo:'Lacunas do primeiro ciclo',sub:gaps.length+' tópicos ainda sem atingir a meta de treino'};
+ if(gaps.length&&phase===0)return {r:'ciclo-estudos',titulo:'Lacunas do primeiro ciclo',sub:gaps.length+' tópicos ainda sem atingir a meta de treino'};
  if(phase>=2&&phase<3)return {r:'simulados',titulo:'Simulados completos',sub:'Treino de 60 questões e correção'};
  if(phase===3)return {r:'revisoes',titulo:'Revisão final',sub:'Erros, retenção e pontos prioritários'};
  return {r:'radar',titulo:'Consolidar e revisar',sub:'Baterias direcionadas aos pontos fracos'};
@@ -4066,12 +4066,12 @@ function buCicloPanel(full=false){
  const now=today(),phase=buCicloPhase(now),week=next?.week??(now>BU_CICLO_SEMANAS.at(-1).fim?BU_CICLO_SEMANAS.length-1:Math.max(0,BU_CICLO_SEMANAS.findIndex(w=>now<=w.fim))),w=BU_CICLO_SEMANAS[week],wr=rows.filter(o=>o.week===week),ws=buCicloResumo(wr);
  const action=buCicloNext(),due=srsDue().length,p=buGuideState().pending;
  const pendingNote=p?'<div class="bu-cycle-pending"><b>Atividade anterior</b><span>'+esc(p.titulo)+'</span><button type="button" class="sm" data-act="guia-abrir">Retomar / confirmar</button></div>':'';
- const pct=sum.total?Math.round(sum.done*100/sum.total):0,readPct=sum.total?Math.round(sum.read*100/sum.total):0;
+ const pct=sum.total?Math.round(sum.done*100/sum.total):0,readPct=sum.total?Math.round(sum.read*100/sum.total):0,metas=rows.filter(o=>o.x.v.lido&&o.x.treino.ready).length;
  const calendar=BU_CICLO_FASES.map((f,i)=>'<div class="bu-cycle-phase '+(i===phase?'current':'')+'"><b>'+(i+1)+'. '+esc(f.nome)+'</b><small>'+buCicloDate(f.ini)+'–'+buCicloDate(f.fim)+'</small><small>'+esc(f.desc)+'</small></div>').join('');
  const summary='<div class="bu-cycle-header"><div><span class="bu-home-kicker">Cronograma estratégico · DPE-AM</span><h2>'+(phase<4?'Etapa '+(phase+1)+' · '+esc(BU_CICLO_FASES[phase].nome):'Calendário da prova encerrado')+'</h2></div><span class="bu-cycle-date">'+(phase<4?'Até '+buCicloDate(BU_CICLO_FASES[phase].fim):'07/03/2027')+'</span></div>'+
  '<div class="bu-cycle-phasegrid">'+calendar+'</div>'+
- '<div class="bu-cycle-headline"><b>Primeiro ciclo · '+sum.done+'/'+sum.total+' tópicos consolidados</b><strong>'+pct+'%</strong></div><div class="bu-cycle-meter" role="progressbar" aria-label="Tópicos consolidados" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+
- '<p class="mut" style="font-size:12px;margin:6px 0">Teoria: '+sum.read+'/'+sum.total+' ('+readPct+'%) · Prazo da primeira passagem: 30/01</p>'+
+ '<div class="bu-cycle-headline"><b>Primeira passagem (80%) · '+sum.done+'/'+sum.total+' tópicos</b><strong>'+pct+'%</strong></div><div class="bu-cycle-meter" role="progressbar" aria-label="Tópicos consolidados" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+
+ '<p class="mut" style="font-size:12px;margin:6px 0">Teoria: '+sum.read+'/'+sum.total+' ('+readPct+'%) · Prazo da primeira passagem: 30/01</p><p class="mut" style="font-size:12px;margin:6px 0"><b>Meta da escada (90% + amostra mínima): '+metas+'/'+sum.total+' degraus.</b> A primeira passagem não equivale a domínio.</p>'+
  '<div class="bu-cycle-counts"><div><b>'+sum.theory+'</b><small>Teoria a estudar</small></div><div><b>'+sum.practice+'</b><small>Questões / reforço</small></div><div><b>'+sum.blocked+'</b><small>Sem questões liberadas</small></div></div>'+
  pendingNote+
  '<div class="bu-cycle-focus"><small>'+ (due?'PRIORIDADE · REVISÃO VENCIDA':'PRÓXIMO PASSO DO ORIENTADOR')+'</small><b>'+esc(action.titulo)+'</b><span>'+esc(action.sub||'')+'</span><button class="btn" data-act="ciclo-continuar">Continuar agora '+ic('cr')+'</button></div>'+
