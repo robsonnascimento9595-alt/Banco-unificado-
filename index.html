@@ -7818,7 +7818,7 @@ function act(a,el,ev){
     const f=buTrilhaFimContext();if(!f||!S.fin)return;
     save();if(!estadoConjunto(route).fin)return toast('Não foi possível salvar a finalização. Tente novamente.');
     buGuideClear();
-    if(a==='trilha-fim-proximo'&&f.next)return buGuideOpen({r:'trilha/'+f.g.id+'/'+f.next[0],block:f.next[0]});
+    if(a==='trilha-fim-proximo'&&f.next){const [id,,,lei,ini]=f.next;return buGuideOpen({r:lei&&ini?'lei-seca/ler/'+lei+'/art-'+ini+'/prova/consulta':'trilha/'+f.g.id+'/'+id,block:id});}
     return buGuideOpen({r:'trilha/'+f.g.id});
   }
   if(a==='q-lei')return abrirLeiDaQuestao();
