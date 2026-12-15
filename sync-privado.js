@@ -3,7 +3,7 @@
  'use strict';
  const endpoint='https://banco-unificado-sync.robsson305.workers.dev/';
  const enc=new TextEncoder(),dec=new TextDecoder();
- let key=null,token='',base=0,baseline=null,baseData=null,timer=0,busy=false,enabled=false,pending=false,epoch=0,status='',remember=false,ready=false,readyPromise=null,debounce=0,queued=false,interaction=0;
+ let key=null,token='',base=0,baseline=null,baseData=null,timer=0,busy=false,enabled=false,pending=false,epoch=0,status='',remember=false,ready=false,readyPromise=null,debounce=0,queued=false,interaction=0,foregroundQueued=false,reloading=false;
  const excluded=k=>/^(bu3-(bkp-|lei-dispositivo$|professor-float|professor-voice|synced$|sync-|gh-bkp$))/.test(k)||/token|api.?key|secret|senha|password/i.test(k);
  const valid=k=>typeof k==='string'&&k.startsWith('bu3-')&&!excluded(k);
  function snapshot(){const out={};const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(valid(k))keys.push(k);}for(const k of keys.sort())out[k]=localStorage.getItem(k);return out;}
@@ -124,9 +124,9 @@
   try{for(const k of Object.keys(old))if(!own(data,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(data))if(old[k]!==v)localStorage.setItem(k,v);}
   catch(e){for(const k of Object.keys(data))if(!own(old,k))localStorage.removeItem(k);for(const [k,v] of Object.entries(old))localStorage.setItem(k,v);throw Error('Sem espaço local. O progresso original foi preservado; exporte um backup.');}
  }
- async function check(manual=false,startup=false){
-  if(!key)return;if(busy){queued=true;return;}busy=true;const session=epoch,activity=interaction;
-  const canApply=()=>startup||safeRoute();
+ async function check(manual=false,startup=false,foreground=false){
+  if(!key||reloading)return;if(busy){queued=true;if(foreground)foregroundQueued=true;return;}busy=true;const session=epoch,activity=interaction;
+  const canApply=()=>startup||safeRoute()||(foreground&&!document.hidden);
   try{
    if(manual)window.BUStudy?.flush?.();
    const remote=await api();if(session!==epoch)return;
@@ -151,11 +151,11 @@
     message(merged.conflicts?'Integrado. Versões divergentes guardadas no histórico de sincronização.':'Progresso dos dois aparelhos integrado.');
     if(remember){try{await persist();}catch(_){message('Progresso integrado. Reconecte após recarregar.');}}
     // Start at the orientador, not at the outdated article hash from this device.
-    location.replace(location.pathname+location.search+'#home');location.reload();return;
+    reloading=true;location.replace(location.pathname+location.search+'#home');location.reload();return;
    }
    aligned(merged.data,revision);
    message(merged.conflicts?'Integrado · versões divergentes preservadas no histórico.':'Sincronizado · revisão '+base+'.');
-  }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;if(queued&&enabled){queued=false;clearTimeout(debounce);debounce=setTimeout(()=>check(),1000);}}
+  }catch(e){message(e.message||'Falha na sincronização.');}finally{busy=false;if(queued&&enabled&&!reloading){queued=false;const fg=foregroundQueued,at=interaction;foregroundQueued=false;clearTimeout(debounce);debounce=setTimeout(()=>check(false,false,fg&&interaction===at),1000);}}
  }
  function startAuto(){enabled=true;clearInterval(timer);timer=setInterval(()=>{if(enabled&&!document.hidden)check();},10000);}
  async function resume(startup=false){
@@ -165,7 +165,7 @@
   catch(_){message('Conecte a nuvem privada neste aparelho para sincronizar.');}
   })();return readyPromise;
  }
- function mount(host){if(!host)return;host.innerHTML='<h2>Sincronização privada · tablet e celular</h2><p class="mut">Use as mesmas duas chaves nos aparelhos. O progresso é criptografado antes de sair do navegador; as chaves não vão para o GitHub.</p><label>Chave de acesso<input id="bu-sync-token" class="inp" type="password" autocomplete="off"></label><label>Senha de criptografia (mínimo 32 caracteres)<input id="bu-sync-pass" class="inp" type="password" autocomplete="off"></label><label><input type="checkbox" id="bu-sync-remember" checked> Manter conectado neste aparelho pessoal</label><div class="row"><button id="bu-sync-unlock" class="btn">Conectar e integrar</button><button id="bu-sync-lock" class="sm">Desconectar</button></div><p id="bu-sync-status" role="status" class="mut"></p><div class="row"><button id="bu-sync-check" class="btn">Sincronizar agora</button><button id="bu-sync-archive" class="sm">Baixar versões divergentes</button></div><p class="mut">Envio automático após alterações de estudo, com conferência a cada 10 segundos enquanto o app está aberto. Ao abrir o app ou voltar à tela inicial, o progresso recebido é integrado; durante uma atividade, a tela não é substituída sem segurança. Se houver divergências no mesmo item, as duas versões ficam preservadas no arquivo de histórico. Faça também backups periódicos pelo Perfil.</p>';
+ function mount(host){if(!host)return;host.innerHTML='<h2>Sincronização privada · tablet e celular</h2><p class="mut">Use as mesmas duas chaves nos aparelhos. O progresso é criptografado antes de sair do navegador; as chaves não vão para o GitHub.</p><label>Chave de acesso<input id="bu-sync-token" class="inp" type="password" autocomplete="off"></label><label>Senha de criptografia (mínimo 32 caracteres)<input id="bu-sync-pass" class="inp" type="password" autocomplete="off"></label><label><input type="checkbox" id="bu-sync-remember" checked> Manter conectado neste aparelho pessoal</label><div class="row"><button id="bu-sync-unlock" class="btn">Conectar e integrar</button><button id="bu-sync-lock" class="sm">Desconectar</button></div><p id="bu-sync-status" role="status" class="mut"></p><div class="row"><button id="bu-sync-check" class="btn">Sincronizar agora</button><button id="bu-sync-archive" class="sm">Baixar versões divergentes</button></div><p class="mut">Envio automático após alterações de estudo, com conferência a cada 10 segundos enquanto o app está aberto. Ao abrir ou retornar ao app, o progresso mais recente é integrado antes da retomada, desde que você não tenha começado a interagir. Durante o estudo ativo, o envio continua sem trocar sua tela. Se houver divergências no mesmo item, as duas versões ficam preservadas no arquivo de histórico. Faça também backups periódicos pelo Perfil.</p>';
   const get=id=>document.getElementById(id);
   get('bu-sync-unlock').onclick=async()=>{if(busy)return;const a=get('bu-sync-token').value.trim(),p=get('bu-sync-pass').value,keep=get('bu-sync-remember').checked;if(a.length<32||p.length<32||a===p){message('Use duas chaves distintas de pelo menos 32 caracteres.');return;}await lock();busy=true;get('bu-sync-token').value='';get('bu-sync-pass').value='';try{key=await derive(p);token=a;const remote=await api();if(remote.payload)await unpack(remote.payload);remember=keep;await persist();startAuto();message('Conectado. Integrando progresso…');}catch(e){stop();message(e.message);}finally{busy=false;}if(key)await check(true);};
   get('bu-sync-lock').onclick=()=>{if(!busy)lock();};
@@ -173,12 +173,12 @@
   get('bu-sync-archive').onclick=()=>{const raw=localStorage.getItem(ARCH);if(!raw){message('Não há versões divergentes arquivadas.');return;}backup({[ARCH]:raw},'banco-unificado-versoes-divergentes');};
   message(status||(key?'Conectado · revisão '+base:'Conecte os dois aparelhos com as mesmas chaves.'));
  }
- window.BUSync={mount,lock,notify,prepare:()=>resume(true),check:()=>check(true)};
+ window.BUSync={mount,lock,notify,prepare:async()=>{await resume(true);return !reloading;},check:()=>check(true)};
  document.addEventListener('pointerdown',()=>{interaction++;},{capture:true,passive:true});
  document.addEventListener('keydown',()=>{interaction++;},{capture:true,passive:true});
- document.addEventListener('visibilitychange',()=>{if(enabled){if(document.hidden)window.BUStudy?.flush?.();clearTimeout(debounce);check();}});
+ document.addEventListener('visibilitychange',()=>{if(enabled){if(document.hidden)window.BUStudy?.flush?.();clearTimeout(debounce);check(false,false,!document.hidden);}});
  window.addEventListener('pagehide',()=>{if(enabled){window.BUStudy?.flush?.();check();}});
  window.addEventListener('online',()=>{if(enabled)check();});
  window.addEventListener('hashchange',()=>{if(enabled){clearTimeout(debounce);debounce=setTimeout(()=>check(),500);}});
- window.addEventListener('pageshow',()=>{if(enabled)check();});
+ window.addEventListener('pageshow',e=>{if(enabled)check(false,false,!!e.persisted);});
 })();
