@@ -1085,7 +1085,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-edition=deus] #app .bu-rail-toggle[aria-expanded=true]{background:#e4edf4}
 
 /* Orientador, sem cobrir o conteúdo fora do diálogo. */
-.bu-guide-dialog h2{margin:7px 0 12px;font-size:21px;line-height:1.3}.bu-guide-dialog p{margin:8px 0}.bu-guide-actions{display:grid;gap:8px;margin-top:18px}.bu-guide-actions .btn{width:100%;min-height:44px;white-space:normal;text-align:center}
+.bu-guide-progress{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;font-size:13px;line-height:1.4}.bu-guide-topic{display:grid;gap:2px;padding-bottom:8px;border-bottom:1px solid var(--line)}.bu-guide-topic small,.bu-guide-next small{color:var(--mut)}.bu-guide-meter-label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:8px 0 4px}.bu-guide-meter-label span{color:var(--mut);text-align:right}.bu-guide-progress .bu-cycle-meter{height:5px;margin:3px 0 7px}.bu-guide-progress p{margin:6px 0}.bu-guide-gap{color:var(--mut);border-left:2px solid var(--gold);padding-left:8px}.bu-guide-next{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.bu-guide-dialog h2{margin:7px 0 12px;font-size:21px;line-height:1.3}.bu-guide-dialog p{margin:8px 0}.bu-guide-actions{display:grid;gap:8px;margin-top:18px}.bu-guide-actions .btn{width:100%;min-height:44px;white-space:normal;text-align:center}
 
 /* Cronograma no topo, alinhado ao orientador. */
 #app .bu-cycle-top{padding:16px;grid-column:1/-1;min-width:0}
@@ -4027,8 +4027,8 @@ function buGuideRemember(tipo,r,titulo){
  if(!r||!['lei','aula','questoes','simulado','cronograma','trilha'].includes(tipo))return;
  if(buGuideSkip===r)return;
  buGuideSkip='';
- const old=buGuideState(),same=old.pending?.r===r;
- if(!LS.set(BU_GUIDE,{...old,initialized:true,pending:{tipo,r,titulo,t:Date.now(),y:same?old.pending.y||0:0}}))return;
+ const old=buGuideState(),same=old.pending?.r===r,block=buGuideBlockFor({r,block:LS.get(BU_GUIDE_BLOCK,'')})?.b[0];
+ if(!LS.set(BU_GUIDE,{...old,initialized:true,pending:{tipo,r,titulo,...(block?{block}:{}),t:Date.now(),y:same?old.pending.y||0:0}}))return;
  buGuideVisible=r;
  if(buGuideRestore?.r===r){const y=buGuideRestore.y;buGuideRestore=null;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(buGuideVisible===r&&location.hash!=='#home')window.scrollTo(0,y)}));}
 }
@@ -4182,24 +4182,62 @@ function buGuideDialog(title,body,buttons){
  dlg('<div class="bu-guide-dialog"><div class="bu-study-eyebrow" style="color:var(--g7)">ORIENTADOR DE ESTUDOS</div><h2>'+esc(title)+'</h2>'+body+'<div class="bu-guide-actions">'+buttons.map((b,i)=>'<button type="button" id="bu-guide-'+i+'" class="btn '+(i===0?'':'ghost')+'">'+esc(b.label)+'</button>').join('')+'</div></div>');
  buttons.forEach((b,i)=>$('bu-guide-'+i).onclick=()=>{closeDlg();b.run()});
 }
+/* Resumo do orientador: distingue leitura, respostas, domínio e lacunas de acervo. */
+function buGuideBlockFor(p){
+ if(!p?.r)return null;
+ const direct=/^trilha-q-([a-z0-9]+)(?:-r\d+)?$/.exec(p.r)?.[1]||/^trilha\/[^/]+\/([a-z0-9]+)$/.exec(p.r)?.[1];
+ if(direct)return buGuideFind(direct);
+ const m=/^lei-seca\/ler\/([^/]+)\/art-(\d+)(?:-[a-z]+)?\/prova\/consulta$/i.exec(p.r);
+ if(!m)return null;
+ const f=buGuideFind(p.block||LS.get(BU_GUIDE_BLOCK,''));
+ return f&&f.b[3]===m[1]&&Number(m[2])>=f.b[4]&&(!f.b[5]||Number(m[2])<=f.b[5])?f:null;
+}
+function buGuideProgressHTML(f){
+ if(!f)return '';
+ const state=LS.get(P+'trilha-dpe-v1',{}),x=buTrilhaStatus(f.b,state),t=x.treino;
+ const norma=leiAcervo?.normas.find(n=>n.id===f.b[3]),arts=norma?buGuideLawRange(f.b,norma.prova):[];
+ const gp=arts.length?buGuideLawProgress({...f,arts},state):null;
+ const faltamArts=gp?arts.filter(a=>!x.v.lido&&!x.v.artigosLidos?.[a.id]):[];
+ const teoria=x.v.lido?'100% concluída':gp?gp.pct+'% · '+gp.read+'/'+gp.total+' dispositivos lidos':f.b[3]&&f.b[5]&&!norma?'Consultando progresso dos artigos…':'Pendente de confirmação';
+ const teoriaFalta=x.v.lido?'':gp?faltamArts.length?(faltamArts.length<=5?'Estudar '+faltamArts.map(a=>a.rotulo).join(', '):'Estudar mais '+faltamArts.length+' dispositivos'):'Confirmar conclusão da teoria e conferir eventuais lacunas':'Concluir a teoria do tópico';
+ const faltamAcertos=Math.max(0,Math.max(t.min,Math.ceil(.9*Math.max(t.n,t.nMeta)))-t.ok);
+ const disponiveis=Math.max(0,t.available-t.n),faltamBanco=t.lack;
+ const meta=x.v.lido&&t.ready;
+ const fila=buCicloFila(state),idx=fila.findIndex(o=>o.b[0]===f.b[0]);
+ const prox=idx>=0?fila.slice(idx+1).find(o=>o.step):null;
+ const next=!x.v.lido?'Concluir a teoria e iniciar as questões':t.ready?'Meta atingida — avançar':disponiveis?'Resolver '+Math.min(disponiveis,Math.max(1,t.missing))+' questões ainda não respondidas':faltamBanco?'Complementar o acervo com questões validadas'+(faltamAcertos?' e corrigir os erros':''):'Reforçar os erros e acertos inseguros';
+ const meter=(label,val,pct)=>'<div class="bu-guide-meter-label"><b>'+esc(label)+'</b><span>'+esc(val)+'</span></div><div class="bu-cycle-meter" role="progressbar" aria-label="'+esc(label)+'" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>';
+ const done='<div class="bu-guide-meter-label"><b>Já feito</b><span>'+esc(t.pct==null?'Sem nota':t.pct+'% de acertos seguros')+'</span></div>'+meter('Teoria',teoria,x.v.lido?100:gp?.pct||0)+meter('Questões distintas',t.n+'/'+t.nMeta,Math.min(100,Math.floor(t.n*100/t.nMeta)))+'<p>'+t.ok+' acerto(s) válidos · meta de '+t.min+' ('+t.nMeta+' questões)</p>';
+ const missing='<div class="bu-guide-meter-label"><b>Falta para avançar com domínio</b></div>'+ (meta?'<p>✓ Teoria e meta de treino concluídas.</p>':'<p>'+[teoriaFalta,t.missing?'Responder mais '+t.missing+' questões diferentes':'',faltamAcertos?'Conseguir mais '+faltamAcertos+' acerto(s) válidos':'',t.insecure?t.insecure+' acerto(s) inseguros para reforçar':''].filter(Boolean).map(esc).join(' · ')+'</p>')+(faltamBanco?'<p class="bu-guide-gap">Acervo: '+t.available+' disponíveis; faltam '+faltamBanco+' questões validadas. Isso é uma lacuna do banco, não do seu esforço. O tópico não será considerado dominado.</p>':'');
+ return '<section class="bu-guide-progress"><div class="bu-guide-topic"><b>'+esc(f.b[1])+'</b><small>'+esc(f.g.nome+' · '+buTrilhaLabel(f.b))+'</small></div>'+done+missing+'<div class="bu-guide-next"><b>Próxima ação</b><p>'+esc(next)+'</p>'+(prox?'<small>Próximo tópico do cronograma: '+esc(prox.b[1])+'</small>':'')+'</div></section>';
+}
+function buGuideProgressSlot(f){
+ return f?'<div data-bu-guide-progress="'+esc(f.b[0])+'">'+buGuideProgressHTML(f)+'</div>':'';
+}
+function buGuideRefreshProgress(f){
+ if(!f?.b[3]||leiAcervo)return;
+ const host=document.querySelector('[data-bu-guide-progress="'+f.b[0]+'"]');if(!host)return;
+ leiCarregando??=leiBuscarAcervo().then(a=>{leiAcervo=a}).catch(()=>{}).finally(()=>{leiCarregando=null});
+ leiCarregando.then(()=>{if(leiAcervo&&host.isConnected&&!$('dlg').hidden)host.innerHTML=buGuideProgressHTML(f)});
+}
 function buGuideOffer(){
  const p=buGuidePending();
- if(!p){const n=buGuideNext();buGuideDialog('O que estudar agora?','<p><b>'+esc(n.titulo)+'</b></p><p class="mut">'+esc(n.sub||'')+'</p>',[{label:'Começar agora',run:()=>buGuideOpen(n)},{label:'Ver início',run:()=>{}}]);return;}
- let desc=p.titulo,kind=p.tipo;
+ if(!p){const n=buGuideNext(),f=buGuideFind(n.block);buGuideDialog('O que estudar agora?','<p><b>'+esc(n.titulo)+'</b></p><p class="mut">'+esc(n.sub||'')+'</p>'+buGuideProgressSlot(f),[{label:'Começar agora',run:()=>buGuideOpen(n)},{label:'Ver início',run:()=>{}}]);buGuideRefreshProgress(f);return;}
+ let desc=p.titulo,kind=p.tipo;const f=buGuideBlockFor(p);
  if(kind==='questoes'||kind==='simulado'){
   const set=getSet(p.r),st=estadoConjunto(p.r);
-  if(!set?.qs.length){buGuideClear();return buGuideOffer()}
+  if(!set?.qs.length){if(f){buGuideDialog('Questões ainda indisponíveis',buGuideProgressSlot(f),[{label:'Abrir tópico',run:()=>buGuideOpen({r:'trilha/'+f.g.id+'/'+f.b[0],block:f.b[0]})},{label:'Agora não',run:()=>{}}]);buGuideRefreshProgress(f);return;}buGuideClear();return buGuideOffer()}
   const done=set.qs.filter(id=>st.sent?.[id]!==undefined).length;
   desc+=' · '+done+'/'+set.qs.length+' respondidas'+(st.fin?' · finalizado':'');
  }
  const title=kind==='lei'?'Você terminou a leitura?':kind==='aula'?'Você terminou esta aula?':kind==='trilha'?'Você terminou a teoria deste tópico?':'Você finalizou esta atividade?';
- buGuideDialog(title,'<p>Você estava estudando:</p><p><b>'+esc(desc)+'</b></p><p class="mut">Se ainda não terminou, retome de onde parou. Se terminou, o orientador verifica a próxima etapa.</p>',[
+ buGuideDialog(title,'<p>Você estava estudando:</p><p><b>'+esc(desc)+'</b></p>'+buGuideProgressSlot(f)+'<p class="mut">Se ainda não terminou, retome de onde parou. Se terminou, o orientador verifica a próxima etapa.</p>',[
   {label:'Não, voltar de onde parei',run:()=>buGuideResume(p)},
   {label:'Sim, finalizei',run:()=>buGuideComplete(p)},
   {label:'Agora não',run:()=>{}}
- ]);
+ ]);buGuideRefreshProgress(f);
 }
-function buGuideResume(p){buGuideSkip='';buGuideRestore={r:p.r,y:p.y||0};go(p.r);}
+function buGuideResume(p){const f=buGuideBlockFor(p);if(f)LS.set(BU_GUIDE_BLOCK,f.b[0]);buGuideSkip='';buGuideRestore={r:p.r,y:p.y||0};go(p.r);}
 async function buGuideComplete(p){
  const kind=p.tipo,parts=p.r.split('/');
  if(kind==='questoes'||kind==='simulado'){
@@ -4237,6 +4275,7 @@ async function buGuideComplete(p){
    if(!['home',p.r].includes(location.hash.slice(1)||'home'))return;
    const mode=parts[1],n=leiAcervo?.normas.find(x=>x.id===parts[2]),id=parts[3],v=mode==='ler'&&parts[4]==='atual'?'atual':'prova',arts=v==='atual'?(n?.atual||[]):(n?.prova||[]),a=arts.find(x=>x.id===id);
    if(!n||!a){buGuideClear();return buGuideOpen(buGuideNext())}
+   const savedBlock=buGuideBlockFor(p);if(savedBlock)LS.set(BU_GUIDE_BLOCK,savedBlock.b[0]);
    const guided=mode==='ler'?buGuideLawContext(n,a,v,parts[5]==='consulta'):null;
    if(guided)return buGuideLawAdvance(guided,n,a);
    const e=leiEstado();
