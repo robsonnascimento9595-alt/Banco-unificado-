@@ -5822,7 +5822,7 @@ function leiTextoFormatado(n,a,v,marca,modo,auto) {
 
 /* Anotações vetoriais por artigo e versão visual: nunca altera o texto literal. */
 let leiAnot=null;
-const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto livre'],['erase','⌫','Borracha temporária — retorna à ferramenta anterior'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
+const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto livre'],['erase','⌫','Borracha ativa até trocar de ferramenta'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
 const LEI_ANOT_COLORS=['#202124','#c62828','#315acb','#7946b9','#e5a221','#21956c'];
 const LEI_ANOT_SHAPES=new Set(['rect','square','circle','ellipse']);
 function leiAnotSmooth(p,level=2){
@@ -6157,7 +6157,7 @@ function leiAnotSetup(context=null){
   const key=context?P+'q-desenho-'+context.id:P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
   let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:true,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,inkMode:'auto',collapsed:true},LS.get(prefKey,{}));
   config.collapsed=true;
-  let menuMode='closed',menuTap=-Infinity,surfaceTap=null,blankTouch=null;
+  let menuMode='closed',menuTap=-Infinity,surfaceTap=null,blankTouch=null,blankHoldTimer=0;
   const scrollTouches=new Map();let twoFingerScroll=false,scrollCenter=null;
   let tool='read',previousTool='read',layout='',layouts=LS.get(key,{})||{},shared=null,geometry=null,projected=new Map(),syncCounter=0,marks=[],undo=[],redo=[],draft=null,drag=null,activeId=null,frame=0,unsaved=false,selected=-1,pressureActive=false,panelMin=true,panelDrag=null,quickOpen='',lastTap=null,readTap=null,readRestore=false,barDrag=null,barSuppress=false,inkGroup=[],inkTime=0,inkTimer=0,inkVersion=0,inkPred=[],inkBusy=false,inkNativeUnavailable=false;
   const clone=x=>JSON.parse(JSON.stringify(x));
@@ -6418,6 +6418,11 @@ function leiAnotSetup(context=null){
   // Disponível à professora para não selecionar um parágrafo ao segurar no espaço vazio.
   const surfaceTextProbe=ev=>reader.contains(ev.target)?surfaceHasText(ev):null;
   window.BUAnnotationHasText=surfaceTextProbe;
+  function cancelBlankHold(){clearTimeout(blankHoldTimer);blankHoldTimer=0;}
+  function armBlankHold(valid,activate){
+    cancelBlankHold();
+    blankHoldTimer=setTimeout(()=>{blankHoldTimer=0;if(valid()){activate();try{navigator.vibrate?.(35)}catch(_){}}},500);
+  }
   function blankGestureKind(dx,dy,elapsed,travel){
     const distance=Math.hypot(dx,dy);
     if(elapsed>=500&&travel<=9&&distance<=9)return 'erase';
@@ -6446,16 +6451,17 @@ function leiAnotSetup(context=null){
   }
   const surfaceControl=target=>target.closest?.('button,input,select,textarea,a,summary,[contenteditable],.alt,.it,.lei-anotbar,.lei-anotopts,.lei-anotquick,.lei-inkbox,.lei-bot,.lei-rail,.lei-side,.lei-hlbar,.bu-professor-btn');
   function readDown(ev){
-    if(ev.button>0||!ev.isPrimary||ev.pointerType==='pen'||svg.contains(ev.target)){readTap=null;return;}
+    if(ev.button>0||!ev.isPrimary||svg.contains(ev.target)){readTap=null;return;}
     if(surfaceControl(ev.target)){readTap=null;surfaceTap=null;return;}
     if(tool!=='read'&&t.contains(ev.target))return;
     const p=point(ev),i=t.contains(ev.target)?editHit(p):-1;
     readTap={id:ev.pointerId,p,i,x:ev.clientX,y:ev.clientY,onText:surfaceHasText(ev),time:performance.now(),travel:0};
+    const r=readTap;if(!r.onText&&i<0)armBlankHold(()=>readTap===r&&r.travel<=9,()=>{r.held=true;activateBlankTool('erase')});
   }
-  function readMove(ev){if(readTap?.id===ev.pointerId)readTap.travel=Math.max(readTap.travel,Math.hypot(ev.clientX-readTap.x,ev.clientY-readTap.y));}
+  function readMove(ev){if(readTap?.id===ev.pointerId){readTap.travel=Math.max(readTap.travel,Math.hypot(ev.clientX-readTap.x,ev.clientY-readTap.y));if(readTap.travel>9)cancelBlankHold()}}
   function readUp(ev){
     if(readTap?.id!==ev.pointerId)return;
-    const r=readTap;readTap=null;const p=point(ev),onText=surfaceHasText(ev);
+    const r=readTap;readTap=null;cancelBlankHold();if(r.held){blankTouch=null;ev.preventDefault();ev.stopPropagation();return;}const p=point(ev),onText=surfaceHasText(ev);
     if(!r.onText&&r.i<0&&activateBlankTool(blankGestureKind(ev.clientX-r.x,ev.clientY-r.y,performance.now()-r.time,r.travel))){blankTouch=null;ev.preventDefault();ev.stopPropagation();return;}
     if(Math.hypot(ev.clientX-r.x,ev.clientY-r.y)>9||performance.now()-r.time>350||onText!==r.onText){lastTap=null;surfaceTap=null;return;}
     if(onText){surfaceRead();return;}
@@ -6469,21 +6475,23 @@ function leiAnotSetup(context=null){
     blankTouch=null;if(ev.touches.length!==1||surfaceControl(ev.target)||svg.contains(ev.target)||(tool!=='read'&&t.contains(ev.target)))return;
     const a=ev.changedTouches[0];if(!a||surfaceHasText(a)||t.contains(ev.target)&&editHit(point(a))>=0)return;
     blankTouch={id:a.identifier,x:a.clientX,y:a.clientY,time:performance.now(),travel:0,claimed:false};
+    const g=blankTouch;armBlankHold(()=>blankTouch===g&&g.travel<=9,()=>{g.held=true;if(readTap)readTap.held=true;activateBlankTool('erase')});
   }
   function blankTouchMove(ev){
     const g=blankTouch;if(!g)return;
-    if(ev.touches.length!==1){blankTouch=null;return;}
-    const a=[...ev.touches].find(x=>x.identifier===g.id);if(!a){blankTouch=null;return;}
-    const dx=a.clientX-g.x,dy=a.clientY-g.y;g.travel=Math.max(g.travel,Math.hypot(dx,dy));
+    if(ev.touches.length!==1){blankTouch=null;cancelBlankHold();return;}
+    const a=[...ev.touches].find(x=>x.identifier===g.id);if(!a){blankTouch=null;cancelBlankHold();return;}
+    if(g.held){if(ev.cancelable)ev.preventDefault();return;}
+    const dx=a.clientX-g.x,dy=a.clientY-g.y;g.travel=Math.max(g.travel,Math.hypot(dx,dy));if(g.travel>9)cancelBlankHold();
     if(!g.claimed&&g.travel>=3&&(dy<0&&-dy>=Math.abs(dx)*.65||Math.abs(dx)>=Math.abs(dy)*1.15))g.claimed=true;
     if(g.claimed&&ev.cancelable)ev.preventDefault();
   }
   function blankTouchEnd(ev){
-    const g=blankTouch;blankTouch=null;if(!g||ev.touches.length)return;
+    const g=blankTouch;blankTouch=null;if(!g||ev.touches.length)return;cancelBlankHold();if(g.held){readTap=null;if(ev.cancelable)ev.preventDefault();return;}
     const a=[...ev.changedTouches].find(x=>x.identifier===g.id);if(!a)return;
     if(activateBlankTool(blankGestureKind(a.clientX-g.x,a.clientY-g.y,performance.now()-g.time,g.travel))){readTap=null;if(ev.cancelable)ev.preventDefault();}
   }
-  function blankTouchCancel(){blankTouch=null;}
+  function blankTouchCancel(){blankTouch=null;cancelBlankHold();}
   function scrollWithFingers(delta){
     let el=t.parentElement;while(el&&el!==document.body&&el!==document.documentElement){const overflow=getComputedStyle(el).overflowY;if(/auto|scroll/.test(overflow)&&el.scrollHeight>el.clientHeight+2){el.scrollTop+=delta;return;}el=el.parentElement;}window.scrollBy(0,delta);
   }
@@ -6491,7 +6499,7 @@ function leiAnotSetup(context=null){
     if(tool!=='read'&&ev.pointerType==='touch'){
       scrollTouches.set(ev.pointerId,ev.clientY);
       if(twoFingerScroll||scrollTouches.size>=2){
-        if(!twoFingerScroll){twoFingerScroll=true;if(drag?.before)marks=drag.before;draft=null;drag=null;activeId=null;pressureActive=false;lastTap=null;surfaceTap=null;deselect();draw();ui();}
+        if(!twoFingerScroll){cancelBlankHold();twoFingerScroll=true;if(drag?.before)marks=drag.before;draft=null;drag=null;activeId=null;pressureActive=false;lastTap=null;surfaceTap=null;deselect();draw();ui();}
         scrollCenter=[...scrollTouches.values()].reduce((a,b)=>a+b,0)/scrollTouches.size;
         try{svg.setPointerCapture(ev.pointerId)}catch(_){}
         ev.preventDefault();return;
@@ -6510,9 +6518,11 @@ function leiAnotSetup(context=null){
       }
     }
     deselect();pressureActive=tool!=='erase'&&leiAnotPressure(ev,config.pressureErase,config.pressureThreshold);
-    if(tool==='erase'||pressureActive){lastTap=null;drag={before};ui();const ix=hit(p);if(ix>=0)marks.splice(ix,1);draw();return}
+    const gesture={before,start:p,tapIndex,time:performance.now(),travel:0,clientX:ev.clientX,clientY:ev.clientY,clientTravel:0,blank:tapIndex<0&&!surfaceHasText(ev)};
+    function armDrawingHold(g){if(!g.blank)return;armBlankHold(()=>drag===g&&activeId===ev.pointerId&&g.clientTravel<=9&&!twoFingerScroll,()=>{marks=g.before;draft=null;pressureActive=false;g.held=true;activateBlankTool('erase');draw();ui()})}
+    if(tool==='erase'||pressureActive){lastTap=null;drag=gesture;if(!pressureActive)armDrawingHold(drag);ui();const ix=hit(p);if(ix>=0)marks.splice(ix,1);draw();return}
     if(tool==='move'){const ix=editHit(p);drag={before,ix,start:p,tapIndex,time:performance.now(),travel:0};if(ix>=0)selectMark(ix,false);else draw();return}
-    const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?leiHighAutoSize(geometry,p):config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};drag={before,start:p,tapIndex,time:performance.now(),travel:0,clientX:ev.clientX,clientY:ev.clientY,blank:ev.pointerType!=='pen'&&tapIndex<0&&!surfaceHasText(ev)};draw();
+    const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?leiHighAutoSize(geometry,p):config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};drag=gesture;if(['pen','high'].includes(tool))armDrawingHold(drag);draw();
   }
   function move(ev){
     if(scrollTouches.has(ev.pointerId)){
@@ -6522,7 +6532,7 @@ function leiAnotSetup(context=null){
         ev.preventDefault();return;
       }
     }
-    if(ev.pointerId!==activeId||!drag)return;ev.preventDefault();const p=point(ev);
+    if(ev.pointerId!==activeId||!drag)return;ev.preventDefault();if(drag.held)return;if(drag.clientX!==undefined){drag.clientTravel=Math.max(drag.clientTravel||0,Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY));if(drag.clientTravel>9)cancelBlankHold()}const p=point(ev);
     if(drag.start)drag.travel=Math.max(drag.travel||0,leiAnotDist(drag.start,p));
     if(drag.moveSelected!==undefined){const v=svg.viewBox.baseVal;marks[drag.moveSelected]=leiAnotTranslate(drag.before[drag.moveSelected],p[0]-drag.start[0],p[1]-drag.start[1],v.width,v.height);draw();return}
     if(drag.resize!==undefined){const v=svg.viewBox.baseVal;marks[drag.resize]=leiAnotResize(drag.before[drag.resize],drag.handle,p[0]-drag.start[0],p[1]-drag.start[1],v.width,v.height);draw();return}
@@ -6540,16 +6550,19 @@ function leiAnotSetup(context=null){
       if(twoFingerScroll){if(!scrollTouches.size){twoFingerScroll=false;scrollCenter=null;}else scrollCenter=[...scrollTouches.values()].reduce((a,b)=>a+b,0)/scrollTouches.size;ev.preventDefault();return;}
     }
     if(ev.pointerId!==activeId||!drag)return;ev.preventDefault();
-    const before=drag.before, canceled=ev.type==='pointercancel',wasPressure=pressureActive;activeId=null;pressureActive=false;
-    if(canceled){lastTap=null;marks=before;draft=null;drag=null;deselect();if(tool==='erase'){tool=previousTool;savePref()}draw();ui();return}
-    if(!wasPressure&&draft&&['pen','high'].includes(tool)&&drag.blank){
-      const next=blankGestureKind(ev.clientX-drag.clientX,ev.clientY-drag.clientY,performance.now()-drag.time,drag.travel||0);
-      if(next&&next!==tool){marks=before;draft=null;drag=null;activateBlankTool(next);return;}
+    cancelBlankHold();const before=drag.before, canceled=ev.type==='pointercancel',wasPressure=pressureActive;activeId=null;pressureActive=false;
+    if(drag.held){draft=null;drag=null;draw();ui();return;}
+    if(canceled){lastTap=null;marks=before;draft=null;drag=null;deselect();draw();ui();return}
+    if(!wasPressure&&['pen','high','erase'].includes(tool)&&drag.blank){
+      const next=blankGestureKind(ev.clientX-drag.clientX,ev.clientY-drag.clientY,performance.now()-drag.time,drag.clientTravel||0);
+      if(next&&next!==tool){marks=before;draft=null;drag=null;activateBlankTool(next);if(next==='erase'){try{navigator.vibrate?.(35)}catch(_){}}return;}
+      if(tool==='erase'&&performance.now()-drag.time<=350&&(drag.clientTravel||0)<=9&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<=9){marks=before;draft=null;drag=null;registerSurfaceTap(ev);draw();ui();return;}
     }
     if(!context&&!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&!drag.blank&&surfaceHasText(ev)&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time>=500){
       marks=before;draft=null;drag=null;surfaceTap=null;lastTap=null;draw();ui();
       document.dispatchEvent(new CustomEvent('bu-law-longpress',{detail:{target:svg,clientX:ev.clientX,clientY:ev.clientY,pointerType:ev.pointerType}}));return;
     }
+    if(tool==='erase'&&!wasPressure&&drag.tapIndex<0&&!drag.blank&&drag.clientX!==undefined&&(drag.clientTravel||0)<=9&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<=9&&performance.now()-drag.time<=350&&surfaceHasText(ev)){marks=before;draft=null;drag=null;surfaceRead();return;}
     // Um toque sobre letras volta ao dedo; toque em branco não troca de ferramenta.
     if(!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=350&&surfaceHasText(ev)){
       marks=before;draft=null;drag=null;surfaceRead();return;
@@ -6560,7 +6573,7 @@ function leiAnotSetup(context=null){
       ui();return;
     }
     lastTap=null;
-    if(!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&drag.tapIndex<0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=350){
+    if(!wasPressure&&draft&&['pen','high'].includes(tool)&&drag.blank&&drag.tapIndex<0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=350){
       marks=before;draft=null;drag=null;deselect();draw();ui();registerSurfaceTap(ev);return;
     }
     surfaceTap=null;
@@ -6577,7 +6590,7 @@ function leiAnotSetup(context=null){
       }
       if(draft){if(marks.length<400){marks.push(draft);if(wasPen)rememberInk(draft);else resetInk();deselect();}else toast(context?'Limite de 400 desenhos nesta questão.':'Limite de 400 desenhos nesta disposição do artigo.')}
     }
-    draft=null;drag=null;if(tool==='erase'){tool=previousTool;savePref()}if(JSON.stringify(before)!==JSON.stringify(marks))changed(before);else{draw();ui();selectionUI()}
+    draft=null;drag=null;if(JSON.stringify(before)!==JSON.stringify(marks))changed(before);else{draw();ui();selectionUI()}
   }
   bar.addEventListener('click',ev=>{
     const b=ev.target.closest('button');if(!b)return;ev.stopPropagation();const action=b.dataset.laAction;
@@ -6629,11 +6642,12 @@ function leiAnotSetup(context=null){
     draw();ui();
   }
   document.addEventListener('pointerdown',dismissOutside,true);
-  reader.addEventListener('pointerdown',readDown);reader.addEventListener('pointermove',readMove);reader.addEventListener('pointerup',readUp);reader.addEventListener('touchstart',blankTouchStart,{passive:true});reader.addEventListener('touchmove',blankTouchMove,{passive:false});reader.addEventListener('touchend',blankTouchEnd,{passive:false});reader.addEventListener('touchcancel',blankTouchCancel);const cancelRead=()=>{readTap=null;lastTap=null;surfaceTap=null};reader.addEventListener('pointercancel',cancelRead);
+  reader.addEventListener('pointerdown',readDown);reader.addEventListener('pointermove',readMove);reader.addEventListener('pointerup',readUp);reader.addEventListener('touchstart',blankTouchStart,{passive:true});reader.addEventListener('touchmove',blankTouchMove,{passive:false});reader.addEventListener('touchend',blankTouchEnd,{passive:false});reader.addEventListener('touchcancel',blankTouchCancel);const cancelRead=()=>{if(!blankTouch&&!drag)cancelBlankHold();readTap=null;lastTap=null;surfaceTap=null};reader.addEventListener('pointercancel',cancelRead);
   svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   svg.addEventListener('contextmenu',ev=>{if(tool!=='read')ev.preventDefault()});
+  const blankContextMenu=ev=>{if(!surfaceControl(ev.target)&&!surfaceHasText(ev))ev.preventDefault()};reader.addEventListener('contextmenu',blankContextMenu);
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel();fitBar();fitOptions()};window.addEventListener('resize',resized);
-  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){cancelBlankHold();ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);reader.removeEventListener('contextmenu',blankContextMenu);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
 
