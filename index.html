@@ -3387,7 +3387,7 @@ function questaoDpeAm(q) {
     const f=String(q.fundamentacao_legal||'');
     const m=/^(?:CF|Constituição Federal),?\s*arts?\.\s*(\d+)/i.exec(f);
     if(m){const n=Number(m[1]);return (n>=1&&n<=16)||(n>=18&&n<=41)||(n>=44&&n<=100)||(n>=134&&n<=135)||(n>=145&&n<=181);}
-    return ['Direitos e garantias fundamentais','Remédios constitucionais','Direitos sociais','Nacionalidade','Direitos políticos','Organização do Estado','Administração Pública na CF','Poder Legislativo','Poder Executivo'].includes(q.t)||/defensoria p[úu]blica/i.test(q.e);
+    return ['Princípios fundamentais','Direitos e garantias fundamentais','Remédios constitucionais','Direitos sociais','Nacionalidade','Direitos políticos','Organização do Estado','Administração Pública na CF','Poder Legislativo','Poder Executivo'].includes(q.t)||/defensoria p[úu]blica/i.test(q.e);
   }
   if(q.m==='Legislação Institucional')return /defensoria p[úu]blica do (?:estado d[eo] )?amazonas|lei complementar (?:federal )?n[º°o.]?\s*80\s*\/\s*1994/i.test(q.e);
   if(q.m==='Gestão de Pessoas')return /avaliação de desempenho|gestão do desempenho|cultura organizacional|motivaç|liderança/i.test(q.e);
@@ -3432,7 +3432,25 @@ document.addEventListener('change',ev=>{
   if(el.dataset.estudoTopico){const l=LS.get(P+'estudo-topicos-lidos',{});if(el.checked)l[el.dataset.estudoTopico]=true;else delete l[el.dataset.estudoTopico];LS.set(P+'estudo-topicos-lidos',l)}
 });
 const fpOf=q=>norm(q.e)+'|'+(q.o||[]).map(norm).join('|');
-function addQ(q){if(!q||!q.id||QB[q.id]||!PROVAS[q.prova]||!q.e||!Array.isArray(q.o)||q.o.length!==5)return false;if(LBLOCK.includes(q.status_legislativo)){BLOQ++;return false}const f=fpOf(q);if(FP.has(f)){DUP++;return false}FP.add(f);q.grupo=q.grupo||'basicas';QL.push(q);QB[q.id]=q;return true}
+/* Curadoria de princípios fundamentais: enunciado, alternativas e gabarito original conferidos com os arts. 1–4 do acervo. */
+const BU_CF_FUNDAMENTAIS={"fcc-al-ms-2026-25-t002-q40":{"a":2,"e":"De acordo com a Constituição Federal de 1988, a República Federativa do Brasil, formada pela união indissolúvel dos Estados e Municípios e do Distrito Federal,","o":["tem, como um de seus objetivos fundamentais, garantir o desenvolvimento nacional, sendo Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo, o Judiciário e o Ministério Público.","constitui-se em Estado Democrático de Direito, sendo que todo poder emana do povo, que o exerce exclusivamente por meio de representantes eleitos, nos termos da Constituição Federal.","constitui-se em Estado Democrático de Direito e tem como fundamentos: a soberania; a cidadania; a dignidade da pessoa humana; os valores sociais do trabalho e da livre iniciativa; o pluralismo político.","rege-se nas suas relações internacionais pelos seguintes princípios: independência nacional; prevalência dos direitos humanos; intervenção; defesa da paz; concessão de asilo político; dentre outros.","buscará, com relação aos povos da América Latina, tão-somente a integração econômica, política e social, visando à formação de uma comunidade latino-americana de nações."],"art":1},"fcc-mpe-al-2026-14-t004-q37":{"a":2,"e":"Em conformidade com a Constituição Federal de 1988, o Brasil rege-se nas suas relações internacionais, dentre outros, pelos seguintes princípios:","o":["Independência nacional e intervenção, buscando a integração exclusivamente social e cultural dos povos da América Latina, visando à formação de uma comunidade latino-americana de nações.","Repúdio ao terrorismo e não concessão de asilo político, buscando a integração econômica, política, social e cultural dos povos da América Latina, visando à formação de uma comunidade latino-americana de nações.","Prevalência dos direitos humanos e autodeterminação dos povos, buscando a integração econômica, política, social e cultural dos povos da América Latina, visando à formação de uma comunidade latino-americana de nações.","Construção de uma sociedade livre, justa e solidária e independência nacional, buscando a integração exclusivamente econômica e política dos povos da América Latina e da América Anglo-Saxônica, visando à formação de uma comunidade americana de nações.","A dignidade da pessoa humana e a igualdade entre os Estados, buscando a integração exclusivamente econômica e política dos povos da América Latina e da América Anglo-Saxônica, visando à formação de uma comunidade americana de nações."],"art":4},"fcc-mpe-pi-2025-10-t002-q33":{"a":0,"e":"De acordo com a Constituição Federal, a República Federativa do Brasil, formada pela união indissolúvel dos Estados e Municipios e do Distrito Federal, constitui-se em Estado Democrático de Direito,","o":["tendo como objetivos fundamentais, dentre outros: construir uma sociedade livre, justa e solidária; erradicar a pobreza e a marginalização; e reduzir as desigualdades sociais e regionais.","regendo-se nas suas relações internacionais pelos seguintes princípios: prevalência dos direitos humanos; garantia do desenvolvimento nacional, não concessão de asilo político.","devendo buscar exclusivamente a integração social e cultural dos povos da América Latina, visando à formação de uma comunidade latino-americana de nações.","sendo Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo, o Judiciário e o Ministério Público da União.","sendo que todo poder emana do povo, que o exerce por meio de representantes eleitos, não sendo possível o exercício do poder diretamente pelo povo."],"art":3},"fcc-mpe-se-2026-11-t001-q24":{"a":1,"e":"Considere o seguinte trecho, extraído de decisão do Supremo Tribunal Federal:\n“O art. [...] da Constituição assenta como um dos [...] do Estado brasileiro a [...] — que significa o poder político supremo dentro do território, e, no plano internacional, no tocante às relações da República Federativa do Brasil com outros Estados soberanos [..]. A [...], dicotomizada em interna e externa, tem na primeira a exteriorização da vontade popular [...] através dos representantes do povo no parlamento e no governo; na segunda, a sua expressão no plano internacional, por meio do presidente da República.”\nÀ luz da Constituição Federal, o texto em destaque refere-se à","o":["autodeterminação dos povos, consagrada como um dos objetivos fundamentais da República Federativa do Brasil.","soberania, consagrada como um dos fundamentos da República Federativa do Brasil.","separação dos poderes, consagrada como um dos princípios fundamentais do Estado brasileiro.","igualdade entre os Estados, consagrada como um dos princípios de regência da República brasileira nas suas relações internacionais.","“independência nacional, consagrada como um dos fundamentos do Estado Democrático de Direito brasileiro."],"art":1}};
+function buReclassificar(q){
+ if(!q)return q;
+ if(q.id==='fcc-cpu-pe-2026-48-t004-q43')return {...q,m:'Administração Pública',t:'Estrutura organizacional',fundamentacao_legal:'Questão de teoria: departamentalização funcional. Não depende de texto de lei.'};
+ const c=BU_CF_FUNDAMENTAIS[q.id];
+ if(c&&q.a===c.a&&q.e===c.e&&JSON.stringify(q.o)===JSON.stringify(c.o)){
+   return {...q,m:'Direito Constitucional',t:'Princípios fundamentais',fundamentacao_legal:'CF, art. '+c.art+'º'+(q.id==='fcc-mpe-se-2026-11-t001-q24'?', I':q.id==='fcc-mpe-al-2026-14-t004-q37'?', II, III e parágrafo único':'')+'.',status_legislativo:'atualizada',data_ultima_revisao:'2026-12-15'};
+ }
+ return q;
+}
+function buCfFundamental(q){
+ if(q?.m!=='Direito Constitucional'||q.t!=='Princípios fundamentais')return false;
+ const c=BU_CF_FUNDAMENTAIS[q.id];
+ if(c)return q.a===c.a&&q.e===c.e&&JSON.stringify(q.o)===JSON.stringify(c.o);
+ const f=String(q.fundamentacao_legal||'').split(/\s+[—–]\s+/)[0];
+ return /^(?:CF|Constituição Federal),?\s*art\.\s*[1-4](?:º|°)?(?=[\s,.]|$)/i.test(f)&&!/\barts\.|\bart\..*\bart\.|\b(?:lei|decreto|EC|LC)\s+\d/i.test(f);
+}
+function addQ(q){q=buReclassificar(q);if(!q||!q.id||QB[q.id]||!PROVAS[q.prova]||!q.e||!Array.isArray(q.o)||q.o.length!==5)return false;if(LBLOCK.includes(q.status_legislativo)){BLOQ++;return false}const f=fpOf(q);if(FP.has(f)){DUP++;return false}FP.add(f);q.grupo=q.grupo||'basicas';QL.push(q);QB[q.id]=q;return true}
 /* atualizações do GitHub aplicadas neste aparelho: só campos alterados, por id permanente */
 const QUPD=LS.get(P+'qupd',{}),PUPD=LS.get(P+'pupd',{}),TUPD=LS.get(P+'tupd',{});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -3889,6 +3907,10 @@ function buTrilhaSet(r,incluirPendentes=false){
   const p=PROVAS[q.prova];if(!noEscopo(q)||!p||p.banca!=='FCC'||Number(p.ano)<2025||Number(p.ano)>2026||(!incluirPendentes&&!simOk(q))||q.anulada)return false;
   if(match)return q.m===match[0]&&match[1].split('|').includes(q.t);
   if(!lei)return false;
+  if(id==='cf1')return buCfFundamental(q);
+  if(lei==='cf'&&id!=='gorc'&&q.m!=='Direito Constitucional')return false;
+  if(lei==='cf'&&id==='gorc'&&!['Direito Constitucional','Orçamento Público'].includes(q.m))return false;
+  if(q.status_legislativo==='nao_se_aplica')return false;
   const f=String(q.fundamentacao_legal||'');
   const aliases={cf:/^(?:CF|Constituição Federal)\b/i,l14133:/^Lei\s+(?:n[º°.]?\s*)?14\.133(?:\/2021)?/i,lc80:/^LC\s*(?:Federal\s*)?80(?:\/1994)?/i,lc01:/^LC\s*(?:Estadual\s*)?0?1(?:\/1990)?/i,l4077:/^Lei\s*(?:AM\s*)?4\.077/i,l1762:/^Lei\s*(?:AM\s*)?1\.762/i,ceam:/^Constituição (?:do Estado do )?Amazonas/i,ec45:/^EC\s*45/i,ec80:/^EC\s*80/i};
   if(!aliases[lei]?.test(f))return false;
@@ -4049,9 +4071,9 @@ function buCicloPhase(now=today()){
  return now>BU_CICLO_FASES[3].fim?4:Math.max(0,BU_CICLO_FASES.findIndex(f=>now<=f.fim));
 }
 function buCicloNext(state=LS.get(P+'trilha-dpe-v1',{}),review=true){
- if(review&&srsDue().length)return {r:'rev-esp',titulo:'Revisão espaçada',sub:srsDue().length+' questões vencidas'};
  const fila=buCicloFila(state),next=fila.find(o=>o.step);
  if(next)return next.step;
+ if(review&&srsDue().length)return {r:'rev-esp',titulo:'Revisão espaçada',sub:srsDue().length+' questões vencidas · revisão geral separada da trilha'};
  const sum=buCicloResumo(fila),phase=buCicloPhase(),gaps=fila.filter(o=>!o.x.treino.ready);
  if(gaps.length&&phase===0)return {r:'ciclo-estudos',titulo:'Lacunas do primeiro ciclo',sub:gaps.length+' tópicos ainda sem atingir a meta de treino'};
  if(phase>=2&&phase<3)return {r:'simulados',titulo:'Simulados completos',sub:'Treino de 60 questões e correção'};
@@ -4064,7 +4086,7 @@ function buCicloRows(rows){
 function buCicloPanel(full=false){
  const rows=buCicloFila(),sum=buCicloResumo(rows),next=rows.find(o=>o.step),after=next?rows.slice(rows.indexOf(next)+1).find(o=>o.step):null;
  const now=today(),phase=buCicloPhase(now),week=next?.week??(now>BU_CICLO_SEMANAS.at(-1).fim?BU_CICLO_SEMANAS.length-1:Math.max(0,BU_CICLO_SEMANAS.findIndex(w=>now<=w.fim))),w=BU_CICLO_SEMANAS[week],wr=rows.filter(o=>o.week===week),ws=buCicloResumo(wr);
- const action=buCicloNext(),due=srsDue().length,p=buGuideState().pending;
+ const action=buCicloNext(),due=action.r==='rev-esp'?srsDue().length:0,p=buGuideState().pending;
  const pendingNote=p?'<div class="bu-cycle-pending"><b>Atividade anterior</b><span>'+esc(p.titulo)+'</span><button type="button" class="sm" data-act="guia-abrir">Retomar / confirmar</button></div>':'';
  const pct=sum.total?Math.round(sum.done*100/sum.total):0,readPct=sum.total?Math.round(sum.read*100/sum.total):0,metas=rows.filter(o=>o.x.v.lido&&o.x.treino.ready).length;
  const calendar=BU_CICLO_FASES.map((f,i)=>'<div class="bu-cycle-phase '+(i===phase?'current':'')+'"><b>'+(i+1)+'. '+esc(f.nome)+'</b><small>'+buCicloDate(f.ini)+'–'+buCicloDate(f.fim)+'</small><small>'+esc(f.desc)+'</small></div>').join('');
@@ -4796,7 +4818,7 @@ function leiIncidenciaFCC() {
     contagem.get(chave).add(id);
   };
   Object.entries(leiAcervo.questoes||{}).forEach(([chave,ids])=>{
-    ids.filter(id=>elegiveis.has(id)).forEach(id=>somar(chave,id));
+    ids.filter(id=>elegiveis.has(id)&&(!/^cf\/art-[1-4]$/.test(chave)||buCfFundamental(QB[id]))).forEach(id=>somar(chave,id));
   });
   const normas=[
     ['cf',/^(?:CF|Constituição Federal),\s*arts?\.\s*(\d+(?:-[A-Z])?)/i],
@@ -4807,7 +4829,7 @@ function leiIncidenciaFCC() {
     const texto=QB[id].fundamentacao_legal||'';
     for(const [norma,regex] of normas){
       const m=regex.exec(texto);
-      if(m){somar(norma+'/art-'+m[1].toLowerCase(),id);break;}
+      if(m){if(norma==='cf'&&/^([1-4])$/.test(m[1])&&!buCfFundamental(QB[id]))break;somar(norma+'/art-'+m[1].toLowerCase(),id);break;}
     }
   }
   return contagem;
@@ -4921,12 +4943,14 @@ function leiDiagVinculos(n,historico=false){
   for(const original of QL){
     const q=historico&&original.status_legislativo==='pendente_revisao'?{...original,status_legislativo:'atualizada'}:original;
     const prova=PROVAS[q.prova],gabarito=gab(q);
-    if(prova?.banca!=='FCC'||prova.ano<2022||prova.ano>2026||!simOk(q)||q.anulada||!Number.isInteger(q.a)||q.a<0||q.a>4||q.status_legislativo!=='atualizada'||!['def','pos','prov'].includes(gabarito))continue;
+    if(prova?.banca!=='FCC'||prova.ano<2025||prova.ano>2026||!simOk(q)||q.anulada||!Number.isInteger(q.a)||q.a<0||q.a>4||q.status_legislativo!=='atualizada'||!['def','pos','prov'].includes(gabarito))continue;
     const curado=leiAcervo.diagnostico?.[q.id];
     const refs=curado?[]:referenciasLeiQuestao(q,leiAcervo);
     if(curado?curado.norma!==n.id:refs.length!==1||refs[0].n.id!==n.id)continue;
     const a=curado?n.prova.find(a=>a.id===curado.artigo):refs[0].a;
     if(!a?.texto?.length||!leiMarcavel(a))continue;
+    if(n.id==='cf'&&/^art-[1-4]$/.test(a.id)&&!buCfFundamental(q))continue;
+    if(n.id==='cf'&&q.m!=='Direito Constitucional')continue;
     const citacao=leiDiagCitacao(q);
     // The shared reader also accepts approximate links. A diagnosis cannot
     // turn the first article in a plural or multi-norm citation into evidence.
