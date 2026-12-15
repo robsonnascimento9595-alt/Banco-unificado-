@@ -5874,7 +5874,7 @@ function leiHighRange(mark,geometry){
   if(!covered.length)return null;
   return {start:covered[0].i,end:covered.at(-1).i,first:covered[0].word,last:covered.at(-1).word,mode:geometry.mode,...(covered[0].key&&covered.at(-1).key?{startKey:covered[0].key,endKey:covered.at(-1).key}:{})};
 }
-function leiHighSegments(range,geometry){
+function leiHighRows(range,geometry){
   if(!range||range.mode!==geometry?.mode)return null;
   const words=geometry.words||[],start=range.startKey?words.findIndex(p=>p?.key===range.startKey):range.start,end=range.endKey?words.findIndex(p=>p?.key===range.endKey):range.end,first=words[start],last=words[end];
   if(!first||!last||first.word!==range.first||last.word!==range.last)return null;
@@ -5882,19 +5882,27 @@ function leiHighSegments(range,geometry){
   for(let i=start;i<=end;i++){
     const p=words[i];if(!p)continue;
     const y=(p.y+p.b)/2;let row=rows.find(r=>Math.abs(r.y-y)<=font*.46);
-    if(!row){row={x:p.x,r:p.r,y,n:0};rows.push(row)}
-    row.x=Math.min(row.x,p.x);row.r=Math.max(row.r,p.r);row.y=(row.y*row.n+y)/(row.n+1);row.n++;
+    if(!row){row={x:p.x,r:p.r,y,n:0,top:p.y,bottom:p.b};rows.push(row)}
+    row.x=Math.min(row.x,p.x);row.r=Math.max(row.r,p.r);row.y=(row.y*row.n+y)/(row.n+1);row.n++;row.top=Math.min(row.top,p.y);row.bottom=Math.max(row.bottom,p.b);
   }
-  return rows.map(r=>[[r.x,r.y],[r.r,r.y]]);
+  return rows;
+}
+function leiHighAutoSize(geometry,p){
+  const words=geometry?.words?.filter(Boolean)||[],font=geometry?.font||18;
+  const nearest=p?words.reduce((best,w)=>{const d=Math.hypot(Math.max(w.x-p[0],0,p[0]-w.r),Math.max(w.y-p[1],0,p[1]-w.b));return !best||d<best.d?{w,d}:best;},null):null;
+  const heights=words.map(w=>w.b-w.y).filter(h=>h>0).sort((a,b)=>a-b);
+  return Math.max(1,nearest&&nearest.d<=font*2?nearest.w.b-nearest.w.y:heights.length?heights[Math.floor(heights.length/2)]:font);
 }
 function leiHighAlign(mark,geometry,range){
-  const link=range||leiHighRange(mark,geometry),segments=leiHighSegments(link,geometry);
-  if(!segments?.length)return null;
-  return {...mark,highRange:link,highSegments:segments,points:segments.flat(),smooth:0};
+  const link=range||leiHighRange(mark,geometry),rows=leiHighRows(link,geometry);
+  if(!rows?.length)return null;
+  const segments=rows.map(r=>[[r.x,(r.top+r.bottom)/2],[r.r,(r.top+r.bottom)/2]]);
+  const size=rows.reduce((max,r)=>Math.max(max,r.bottom-r.top),1);
+  return {...mark,size,highRange:link,highSegments:segments,points:segments.flat(),smooth:0};
 }
 function leiAnotSyncProject(record,target){
   const src=record.layout,s=JSON.parse(JSON.stringify(record.mark));if(!src||!target)return s;
-  if(s.tool==='high'&&s.highRange){const aligned=leiHighAlign(s,target,s.highRange);if(aligned){aligned.size=Math.max(1,s.size*(target.font||18)/(src.font||18));return aligned}}
+  if(s.tool==='high'&&s.highRange){const aligned=leiHighAlign(s,target,s.highRange);if(aligned)return aligned}
   if(src.key===target.key)return s;
   const font=(target.font||18)/(src.font||18);
   const a=record.anchor;
@@ -6200,6 +6208,7 @@ function leiAnotSetup(context=null){
   });
   function paintOne(s){
     const node=(tag,attrs)=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el};
+    if(s.tool==='high'&&s.highRange){const rows=leiHighRows(s.highRange,geometry);if(rows?.length){for(const r of rows)svg.append(node('rect',{x:r.x,y:r.top,width:Math.max(1,r.r-r.x),height:Math.max(1,r.bottom-r.top),rx:2,fill:s.color,'fill-opacity':s.opacity}));return;}}
     if(s.tool==='high'&&s.highSegments?.length){for(const seg of s.highSegments)svg.append(node('path',{d:leiAnotPath(seg,0),fill:'none',stroke:s.color,'stroke-opacity':s.opacity,'stroke-width':s.size,'stroke-linecap':'round'}));return}
     const shape=LEI_ANOT_SHAPES.has(s.tool),filled=(shape||s.tool==='text')&&s.fill&&s.fillOpacity>0;
     let el;
@@ -6330,8 +6339,8 @@ function leiAnotSetup(context=null){
     bar.querySelectorAll('[data-la-color]').forEach(b=>{const on=b.dataset.laColor===config.color;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     bar.querySelector('[data-la-action=undo]').disabled=!undo.length;bar.querySelector('[data-la-action=redo]').disabled=!redo.length;
     bar.querySelector('[data-la-action=clear]').disabled=!marks.length;
-    const high=tool==='high';$('lei-anot-cor').value=config.color;$('lei-anot-larg').value=high?config.high:config.pen;$('lei-anot-op').value=high?config.highOpacity:config.opacity;
-    $('lei-anot-lv').textContent=$('lei-anot-larg').value+' px';$('lei-anot-ov').textContent=$('lei-anot-op').value+'%';
+    const high=tool==='high';$('lei-anot-cor').value=config.color;$('lei-anot-larg').disabled=high;$('lei-anot-larg').value=high?Math.round(leiHighAutoSize(geometry)):config.pen;$('lei-anot-op').value=high?config.highOpacity:config.opacity;
+    $('lei-anot-lv').textContent=high?'Automática · acompanha a letra':$('lei-anot-larg').value+' px';$('lei-anot-ov').textContent=$('lei-anot-op').value+'%';
     $('lei-anot-smooth-group').hidden=!['pen','high'].includes(tool);
     $('lei-anot-inkmode').value=config.inkMode;$('lei-anot-smooth').value=config.smooth;$('lei-anot-smart').checked=!!config.smart;$('lei-anot-rec').value=config.recognition;$('lei-anot-pressure').checked=!!config.pressureErase;$('lei-anot-pt').value=Math.round(config.pressureThreshold*100);$('lei-anot-pv').textContent=$('lei-anot-pt').value+'%';
     $('lei-anot-text-group').hidden=tool!=='text';$('lei-anot-font').value=config.textFont;$('lei-anot-ts').value=config.textSize;$('lei-anot-tv').textContent=config.textSize+' px';
@@ -6503,7 +6512,7 @@ function leiAnotSetup(context=null){
     deselect();pressureActive=tool!=='erase'&&leiAnotPressure(ev,config.pressureErase,config.pressureThreshold);
     if(tool==='erase'||pressureActive){lastTap=null;drag={before};ui();const ix=hit(p);if(ix>=0)marks.splice(ix,1);draw();return}
     if(tool==='move'){const ix=editHit(p);drag={before,ix,start:p,tapIndex,time:performance.now(),travel:0};if(ix>=0)selectMark(ix,false);else draw();return}
-    const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?config.high:config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};drag={before,start:p,tapIndex,time:performance.now(),travel:0,clientX:ev.clientX,clientY:ev.clientY,blank:ev.pointerType!=='pen'&&tapIndex<0&&!surfaceHasText(ev)};draw();
+    const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?leiHighAutoSize(geometry,p):config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};drag={before,start:p,tapIndex,time:performance.now(),travel:0,clientX:ev.clientX,clientY:ev.clientY,blank:ev.pointerType!=='pen'&&tapIndex<0&&!surfaceHasText(ev)};draw();
   }
   function move(ev){
     if(scrollTouches.has(ev.pointerId)){
@@ -6561,10 +6570,10 @@ function leiAnotSetup(context=null){
       else if(!['pen','high'].includes(tool))draft.points=leiAnotPoints(tool,drag.start,point(ev));
       else {const end=point(ev),last=draft.points.at(-1);if(Math.hypot(last[0]-end[0],last[1]-end[1])>=1&&draft.points.length<2500)draft.points.push(end)}
       if(draft&&draft.tool==='pen'&&config.smart){const shape=leiAnotRecognize(draft.points,config.recognition);if(shape)draft={...draft,rawPoints:draft.points,...shape,fill:!!config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100}}
-      if(draft&&draft.tool==='high'&&config.smart){
+      if(draft&&draft.tool==='high'){
         const aligned=leiHighAlign(draft,geometry);
         if(aligned)draft={...aligned,rawPoints:draft.points};
-        else{const straight=leiAnotStraight(draft.points,config.recognition);if(straight)draft={...draft,rawPoints:draft.points,points:straight}}
+        else if(config.smart){const straight=leiAnotStraight(draft.points,config.recognition);if(straight)draft={...draft,rawPoints:draft.points,points:straight}}
       }
       if(draft){if(marks.length<400){marks.push(draft);if(wasPen)rememberInk(draft);else resetInk();deselect();}else toast(context?'Limite de 400 desenhos nesta questão.':'Limite de 400 desenhos nesta disposição do artigo.')}
     }
