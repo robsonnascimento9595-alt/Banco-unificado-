@@ -2340,7 +2340,44 @@
   function detach(){boardClose();close();document.body.classList.remove('bu-professor-law-stable');if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickSimple)quickSimple.remove();if(quickLawStart)quickLawStart.remove();if(quickLawResume)quickLawResume.remove();if(quickPlayback)quickPlayback.remove();if(quickBack10)quickBack10.remove();if(quickForward10)quickForward10.remove();if(quickEnd)quickEnd.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();closeTeachback();quickMenu?.remove();quickMenu=null;quickStart=null;quickSettings=null;quickTeach=null;quickMute=null;quickPause=null;quickSimple=null;quickLawStart=null;quickLawResume=null;quickPlayback=null;quickBack10=null;quickForward10=null;quickEnd=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;document.body.classList.remove('bu-professor-law-tap');}
   // Foreground controls only while headphone mode is requested.
   let headphoneMode=false,headphonePending=false,headphoneBar=null,headphoneStatus='Modo fone';
+  let foneNoticeKey='',foneNoticeQueue=Promise.resolve(),foneNoticePermissionPending=false;
+  function allowFoneNotifications(){
+    if(!('Notification' in window)||!navigator.serviceWorker)return;
+    if(Notification.permission==='default'&&!foneNoticePermissionPending&&navigator.userActivation?.isActive){
+      foneNoticePermissionPending=true;
+      Notification.requestPermission().then(()=>{foneNoticeKey='';syncFoneNotification();}).catch(()=>{}).finally(()=>{foneNoticePermissionPending=false;});
+    }
+  }
+  function syncFoneNotification(force=false){
+    if(!('Notification' in window)||!navigator.serviceWorker||Notification.permission!=='granted')return;
+    const value=floating?.dataset.state||'idle',active=headphoneMode&&current?.kind==='lei'&&['speaking','ready','paused','listening'].includes(value);
+    const key=active?(value==='paused'?'paused':value==='listening'?'listening':'playing'):'closed';
+    if(!force&&key===foneNoticeKey)return;
+    foneNoticeKey=key;
+    foneNoticeQueue=foneNoticeQueue.catch(()=>{}).then(async()=>{
+      if(key!==foneNoticeKey)return;
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(!reg?.active){foneNoticeKey='';return;}
+      if(key!==foneNoticeKey)return;
+      reg.active.postMessage(active?{type:'bu-fone-notification',paused:value==='paused',listening:value==='listening'}:{type:'bu-fone-close'});
+    }).catch(()=>{foneNoticeKey='';});
+  }
+  navigator.serviceWorker?.addEventListener('message',async event=>{
+    if(event.data?.type!=='bu-fone-action'||!headphoneMode||!frame)return;
+    const action=event.data.action;
+    try{
+      if(action==='pause'&&floating?.dataset.state!=='listening')await frame.contentWindow?.professorAlternarPausa?.();
+      if(action==='talk'){
+        if(floating?.dataset.state==='paused')await frame.contentWindow?.professorAlternarPausa?.();
+        const on=frame.contentWindow?.professorAlternarEscuta?.();
+        if(typeof on==='boolean')state(on?'listening':'ready');
+      }
+    }catch(_){}finally{syncFoneNotification(true);}
+  });
+  document.addEventListener('visibilitychange',()=>{if(headphoneMode)syncFoneNotification(true);});
+  navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(headphoneMode)syncFoneNotification(true);});
   function renderHeadphoneBar(){
+    syncFoneNotification();
     if(!headphoneMode||current?.kind!=='lei'){headphoneBar?.remove();headphoneBar=null;return;}
     if(!headphoneBar){
       const bar=document.createElement('div');headphoneBar=bar;bar.id='bu-headphone-foreground';bar.setAttribute('role','group');bar.setAttribute('aria-label','Controles do modo fone');
@@ -2363,6 +2400,7 @@
   // Direct access from the law reader; preserve a running lesson.
   function lawHeadphones(){
     if(current?.kind!=='lei'||!floating)return 'Abra um artigo da lei primeiro.';
+    allowFoneNotifications();
     headphoneMode=true;headphoneStatus='Modo fone — ativando';renderHeadphoneBar();
     showQuickMenu(false);
     if(!panel||article?.key!==current.key||['idle','ended','error'].includes(floating.dataset.state)){
