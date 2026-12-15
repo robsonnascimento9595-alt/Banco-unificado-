@@ -6312,7 +6312,7 @@ function leiAnotSetup(context=null){
     editSelected(s=>({...s,...(el.id==='laq-border'?{color:el.value}:el.id==='laq-width'?{size:+el.value}:el.id==='laq-fill'?{fill:el.checked}:el.id==='laq-color'?{fillColor:el.value,fill:true}:el.id==='laq-opacity'?{fillOpacity:+el.value/100}:{})}));
   });
   function ui(){
-    bar.classList.toggle('recolhida',!!config.collapsed);bar.classList.toggle('lei-menu-curto',!config.collapsed&&menuMode==='short');bar.querySelector('.lei-bargrip').setAttribute('aria-expanded',String(!config.collapsed));svg.classList.toggle('ativo',tool!=='read');fitBar();fitOptions();
+    bar.classList.toggle('recolhida',!!config.collapsed);bar.classList.toggle('lei-menu-curto',!config.collapsed&&menuMode==='short');const grip=bar.querySelector('.lei-bargrip');grip.setAttribute('aria-expanded',String(!config.collapsed));if(!context)grip.textContent=tool==='read'?'☝':(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[1]||'✎');grip.setAttribute('aria-label','Ferramenta atual: '+(LEI_ANOT_TOOLS.find(x=>x[0]===tool)?.[2]||tool)+' · toque para abrir ferramentas');svg.classList.toggle('ativo',tool!=='read');fitBar();fitOptions();
     bar.querySelectorAll('[data-la-tool]').forEach(b=>{const on=b.dataset.laTool===(pressureActive?'erase':tool);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     bar.querySelectorAll('[data-la-color]').forEach(b=>{const on=b.dataset.laColor===config.color;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     bar.querySelector('[data-la-action=undo]').disabled=!undo.length;bar.querySelector('[data-la-action=redo]').disabled=!redo.length;
@@ -6375,9 +6375,30 @@ function leiAnotSetup(context=null){
     }
     lastTap=next;return false;
   }
-  // Toques rápidos na superfície: um volta à leitura; dois ativam a caneta.
-  // Arrastar, escrever com stylus, tocar controles e editar objetos não são atalhos.
+  // Detecta palavras pelas caixas reais de texto, não pelo tamanho do parágrafo.
+  function surfaceHasText(ev){
+    const rect=t.getBoundingClientRect(),x=ev.clientX-rect.left,y=ev.clientY-rect.top;
+    if(x>=0&&x<=rect.width&&y>=0&&y<=rect.height&&geometry?.words)
+      return geometry.words.some(w=>w&&x>=w.x&&x<=w.r&&y>=w.y&&y<=w.b);
+    // As margens e espaços do cartão também aceitam o gesto, mas controles não.
+    const pos=document.caretPositionFromPoint?.(ev.clientX,ev.clientY);
+    const range=pos?null:document.caretRangeFromPoint?.(ev.clientX,ev.clientY);
+    const node=pos?.offsetNode||range?.startContainer,offset=pos?.offset??range?.startOffset;
+    if(node?.nodeType!==3||!reader.contains(node)||!Number.isInteger(offset))return false;
+    const probe=document.createRange();
+    for(const i of [offset,offset-1]){
+      if(i<0||i>=node.length||!node.data[i].trim())continue;
+      probe.setStart(node,i);probe.setEnd(node,i+1);
+      if([...probe.getClientRects()].some(b=>ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom))return true;
+    }
+    return false;
+  }
+  function surfaceRead(){
+    surfaceTap=null;lastTap=null;readRestore=false;deselect();tool='read';config.collapsed=true;menuMode='closed';opts.hidden=true;draw();ui();savePref();
+  }
+  // Só dois toques em espaço sem letras ativam a caneta.
   function registerSurfaceTap(ev){
+    if(surfaceHasText(ev)){surfaceTap=null;return false;}
     const now=performance.now(),next={time:now,x:ev.clientX,y:ev.clientY,type:ev.pointerType};
     const double=surfaceTap&&surfaceTap.type===next.type&&now-surfaceTap.time<=350&&Math.hypot(next.x-surfaceTap.x,next.y-surfaceTap.y)<=24;
     surfaceTap=double?null:next;
@@ -6385,15 +6406,18 @@ function leiAnotSetup(context=null){
     context?.onActivate?.();resetInk();lastTap=null;readRestore=false;deselect();tool='pen';config.collapsed=true;menuMode='closed';opts.hidden=true;window.getSelection()?.removeAllRanges();draw();ui();savePref();return true;
   }
   function readDown(ev){
-    if(tool!=='read'||ev.button>0)return;
-    if(ev.target.closest('button,input,select,textarea,a,summary,[contenteditable],.alt,.it')||ev.pointerType==='pen'){readTap=null;surfaceTap=null;return;}
-    const p=point(ev),i=editHit(p);readTap={id:ev.pointerId,p,i,time:performance.now()};
+    if(ev.button>0||!ev.isPrimary||ev.pointerType==='pen'||svg.contains(ev.target)){readTap=null;return;}
+    if(ev.target.closest('button,input,select,textarea,a,summary,[contenteditable],.alt,.it,.lei-anotbar,.lei-anotopts,.lei-anotquick,.lei-inkbox,.lei-bot,.lei-rail,.lei-side,.lei-hlbar,.bu-professor-btn')){readTap=null;surfaceTap=null;return;}
+    if(tool!=='read'&&t.contains(ev.target))return;
+    const p=point(ev),i=t.contains(ev.target)?editHit(p):-1;
+    readTap={id:ev.pointerId,p,i,x:ev.clientX,y:ev.clientY,onText:surfaceHasText(ev),time:performance.now()};
   }
   function readUp(ev){
-    if(tool!=='read'||readTap?.id!==ev.pointerId)return;
-    const r=readTap;readTap=null;const p=point(ev);
-    if(leiAnotDist(r.p,p)>9||performance.now()-r.time>450||editHit(p)!==r.i){lastTap=null;surfaceTap=null;return}
-    if(r.i>=0){surfaceTap=null;if(tapObject(r.i,p,ev)){ev.preventDefault();ev.stopPropagation()}return;}
+    if(readTap?.id!==ev.pointerId)return;
+    const r=readTap;readTap=null;const p=point(ev),onText=surfaceHasText(ev);
+    if(Math.hypot(ev.clientX-r.x,ev.clientY-r.y)>9||performance.now()-r.time>350||onText!==r.onText){lastTap=null;surfaceTap=null;return;}
+    if(onText){surfaceRead();return;}
+    if(r.i>=0){surfaceTap=null;if(editHit(p)===r.i&&tapObject(r.i,p,ev)){ev.preventDefault();ev.stopPropagation()}return;}
     lastTap=null;
     if(registerSurfaceTap(ev)){ev.preventDefault();ev.stopPropagation()}
   }
@@ -6459,6 +6483,10 @@ function leiAnotSetup(context=null){
       marks=before;draft=null;drag=null;surfaceTap=null;lastTap=null;draw();ui();
       document.dispatchEvent(new CustomEvent('bu-law-longpress',{detail:{target:svg,clientX:ev.clientX,clientY:ev.clientY,pointerType:ev.pointerType}}));return;
     }
+    // Um toque sobre letras volta ao dedo; toque em branco não troca de ferramenta.
+    if(!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=350&&surfaceHasText(ev)){
+      marks=before;draft=null;drag=null;surfaceRead();return;
+    }
     if(!wasPressure&&tool!=='erase'&&drag.resize===undefined&&drag.tapIndex>=0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=450&&editHit(drag.start)===drag.tapIndex){
       const i=drag.tapIndex,p=point(ev);marks=before;draft=null;drag=null;
       if(!tapObject(i,p,ev)){if(tool==='move')selectMark(i,false);else{deselect();draw()}}
@@ -6466,7 +6494,7 @@ function leiAnotSetup(context=null){
     }
     lastTap=null;
     if(!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&drag.tapIndex<0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=350){
-      marks=before;draft=null;drag=null;tool='read';readRestore=false;deselect();opts.hidden=true;config.collapsed=true;menuMode='closed';draw();ui();savePref();registerSurfaceTap(ev);return;
+      marks=before;draft=null;drag=null;deselect();draw();ui();registerSurfaceTap(ev);return;
     }
     surfaceTap=null;
     if(draft){
@@ -6534,11 +6562,11 @@ function leiAnotSetup(context=null){
     draw();ui();
   }
   document.addEventListener('pointerdown',dismissOutside,true);
-  t.addEventListener('pointerdown',readDown);t.addEventListener('pointerup',readUp);const cancelRead=()=>{readTap=null;lastTap=null;surfaceTap=null};t.addEventListener('pointercancel',cancelRead);
+  reader.addEventListener('pointerdown',readDown);reader.addEventListener('pointerup',readUp);const cancelRead=()=>{readTap=null;lastTap=null;surfaceTap=null};reader.addEventListener('pointercancel',cancelRead);
   svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   svg.addEventListener('contextmenu',ev=>{if(tool!=='read')ev.preventDefault()});
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel();fitBar();fitOptions()};window.addEventListener('resize',resized);
-  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);t.removeEventListener('pointerdown',readDown);t.removeEventListener('pointerup',readUp);t.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('pointercancel',cancelRead);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
 
