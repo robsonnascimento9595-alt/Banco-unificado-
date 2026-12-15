@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Banco Unificado</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d27a45"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#142b48"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Banco Unificado FCC: aplicativo de estudos para concursos com banco com 540 questões de 9 provas reais da FCC (versão 10) (com a imagem do caderno original de cada questão), uma questão por tela, cronômetro, marca-texto, riscos, anotações, professor particular com mascote, simulados, revisões, painel de desempenho e atualização do banco por arquivos JSON com status legislativo. Visual verde-oliva, creme e dourado, com cabeçalho verde, cartões arredondados e um mascote de óculos acenando na tela inicial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&display=swap" rel="stylesheet">
 <style>
@@ -748,6 +748,107 @@ body.lei-full .lei-rail button{width:34px;height:34px;font-size:16px}
 .lei-anot-pencil .lei-pencil-menu .lei-anotcor{width:27px;min-height:24px}
 .lei-leitor>.lei-anotmsg,body.lei-full .lei-leitor>.lei-anotmsg{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
 body.lei-full .lei-escuro .lei-pencil-menu{background:#2b2b2b;color:#eee;border-color:#444}
+
+/* Banco Unificado Premium — responsive visual layer; no study data changes */
+:root{--g9:#142b48;--g8:#244e7b;--g7:#285989;--g1:#e7eef8;--gold:#427db8;--gold2:#eaf1f9;--bg:#f2f5f9;--card:#fff;--line:#dfe6ee;--ink:#23364e;--mut:#63748a;--pc:#fff;--bu-rail:214px;--bu-header:60px}
+:root[data-theme=dark]{--g9:#afc9ec;--g8:#294d78;--g7:#91b9ed;--g1:#263c58;--gold:#80b0e6;--gold2:#253951;--bg:#121c2a;--card:#1b293b;--line:#34465e;--ink:#e8eff9;--mut:#aabbd1;--pc:#1b293b}
+:root.bu-rail-folded{--bu-rail:68px}
+body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+#app>.top{background:#142b48;color:#fff;padding:0!important;position:relative;z-index:35}
+#app>.top>.tin{max-width:none;margin:0}
+.bu-premium-head{min-height:var(--bu-header);display:flex;align-items:center;gap:12px;padding:9px 18px;background:#142b48}
+.bu-premium-brand,.bu-profile,.bu-rail-toggle{display:flex;align-items:center;gap:9px;border:0;background:none;color:white;font:800 16px/1.2 "Nunito Sans",sans-serif;text-align:left}
+.bu-premium-brand small{display:block;color:#c1d0e2;font-size:10px;font-weight:600;letter-spacing:.03em;margin-top:3px}
+.bu-brandmark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#ffffff20}
+.bu-brandmark svg{width:22px;height:22px}.bu-profile{margin-left:auto;border-radius:50%;background:#ffffff17;width:38px;height:38px;justify-content:center}.bu-rail-toggle{width:36px;height:38px;justify-content:center;border-radius:7px}
+#app>.top .nav{margin:0!important;padding:8px!important;gap:3px!important;overflow:visible!important}
+#app>.top .nav button{border-radius:8px!important;box-shadow:none!important;min-height:43px!important;font-weight:750!important;white-space:nowrap}
+#app>.top .nav button.on{background:#e7eef9!important;color:#24568b!important}
+#app>.top .nav .nbal{background:#dbe9fa;color:#244e7b;border:0;box-shadow:none;top:1px;right:2px}
+#app>.top .mnu{border:1px solid var(--line);border-radius:10px;padding:9px;margin:0;box-shadow:0 8px 25px #142b4820;max-height:70dvh;overflow:auto}
+#app>.top .mnu button{border-radius:7px;border:1px solid var(--line)}
+#app>.top .mnu button.on{background:var(--gold2);border-color:var(--gold)}
+#app>.top .nav .bu-desktop-nav{display:none}
+#app>main{padding:20px clamp(12px,2.5vw,30px) 48px}
+#app>main h2,#app .sh,#app .qht b{font-family:"Nunito Sans",system-ui,sans-serif;letter-spacing:-.025em}
+#app>main>h2{font-size:clamp(22px,2.4vw,29px);margin:0 0 15px}
+#app .card,#app .qcard,#app .sc,#app .lnk,#app .tri,#app .at4 button{border-radius:11px;box-shadow:0 1px 3px #142b4809}
+#app .card{border-color:var(--line)}
+#app .btn,#app .fz,#app .sm,#app .inp,#app .srow .fz{border-radius:8px}
+#app .btn:not(.ghost):not(.warn):not(:disabled),#app .fz:not(:disabled){background:#244e7b;color:white}
+#app .btn.ghost{color:var(--g7);border-color:var(--line)}
+#app .qh{background:#142b48}
+#app .qb{background:var(--card)}
+#app .qcard{border-color:var(--line)}
+#app .tag.w{background:#fff1d8;color:#805713}
+#app .tag.ok{background:#e4f2e8;color:#286d46}
+:root[data-theme=dark] #app .tag.ok{background:#233e31;color:#9ce3b3}
+#app .hi{justify-content:space-between;gap:10px;margin:0}
+#app .hi b{font-size:clamp(22px,3vw,30px);letter-spacing:-.04em;font-weight:850;line-height:1.15}
+.bu-home-kicker{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+#app .hi .bu-home-prof{display:flex;align-items:center;gap:7px;padding:6px 9px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--g7);font-size:12px}
+#app .hi .bu-home-prof img{width:32px;height:32px;border:0}
+#app .hi .bu-home-prof svg{width:14px;height:14px}
+#app .hm.h2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-content:start}
+#app .hm.h2>*{grid-column:1/-1;margin:0!important;min-width:0}
+#app .hm.h2>.mis{grid-column:1;background:var(--card);border:1px solid var(--line)}
+#app .hm.h2>.at4{grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr));align-content:stretch;gap:8px}
+#app .hm.h2>.at4 button{min-height:74px;justify-content:center}
+#app .hm.h2 .mish b,#app .hm.h2 .mish span{color:var(--ink)}
+#app .hm.h2 .mi{border-color:var(--line)}
+#app .hm.h2 .tri{border:1px solid var(--line);text-align:left;align-items:flex-start;padding:13px 12px;gap:5px}
+#app .hm.h2 .tri b{font-size:clamp(20px,2.7vw,28px);letter-spacing:-.04em}
+#app .hm.h2 .trio{gap:9px}
+#app .hm.h2 .chs{display:flex;flex-wrap:wrap;overflow:visible;gap:7px}
+#app .hm.h2 .chs button{border-radius:8px;white-space:normal}
+#app .bu-home-resume>.card,#app .bu-home-resume>.cont{margin:0;background:#203f65;color:#fff;border-color:#203f65;box-shadow:none}
+#app .bu-home-resume h3{margin:0 0 8px;color:white;font-size:17px}
+#app .bu-home-resume .lnk{background:#ffffff12;border-color:#ffffff28;color:white}
+#app .bu-home-resume .mut{color:#d2e1f2}
+#app .bu-home-resume summary{color:#d2e1f2;margin-top:8px}
+#app .cont{background:#203f65;box-shadow:none}
+#app .lei-leitor .lei-texto{font-family:Literata,Georgia,serif}
+#app .lei-leitor .lei-top{border-radius:8px}
+#app .lei-leitor .lei-fcc:not(.quente){background:var(--gold2);color:var(--g7)}
+#app .lei-menu,#app .lei-leitor,#app .lei-temas{border-radius:10px}
+#app .lei-leitor .lei-pencil-menu,#app .lei-leitor .lei-anotbar{box-shadow:0 2px 9px #142b4820}
+#app .lei-bot .lei-ok{background:#244e7b;color:white;border-color:#244e7b}
+#app .lei-leitor .lei-bot{z-index:70}
+@media(min-width:800px){
+ #app:has(>header.top)>main{width:calc(100% - var(--bu-rail));max-width:1200px;margin-left:max(var(--bu-rail),calc((100% + var(--bu-rail) - 1200px)/2));margin-right:0}
+ #app>.top .nav{position:fixed;top:var(--bu-header);bottom:0;left:0;width:var(--bu-rail);background:var(--card);color:var(--ink);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-start!important;overflow-y:auto!important;overflow-x:hidden!important;box-shadow:1px 0 5px #142b4805}
+ #app>.top .nav button{flex:0 0 auto!important;width:100%;flex-direction:row;justify-content:flex-start;gap:9px;text-align:left;padding:9px 11px!important;color:var(--mut);font-size:14px!important}
+ #app>.top .nav button svg{width:19px;height:19px}
+ #app>.top .nav .bu-desktop-nav{display:flex}
+ #app>.top .nav .nbal{position:static;margin-left:auto;min-width:0}
+ #app>.top .mnu{position:absolute;top:calc(var(--bu-header) + 6px);left:calc(var(--bu-rail) + 8px);width:min(420px,calc(100vw - var(--bu-rail) - 24px));z-index:50}
+ :root.bu-rail-folded #app>.top .nav button{justify-content:center;padding:9px!important}
+ :root.bu-rail-folded #app>.top .nav .bu-nav-label,:root.bu-rail-folded #app>.top .nav .nbal{display:none}
+ body.lei-full #app:has(>header.top)>main{width:auto;max-width:none;margin:0 auto}
+ #app:has(>header.top):has(.lei-leitor)>.top .nav{position:absolute;bottom:auto;min-height:calc(100dvh - var(--bu-header))}
+}
+@media(max-width:799px){
+ .bu-rail-toggle{display:none}
+ #app>.top .nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -3px 15px #142b4812;padding:5px 3px calc(5px + env(safe-area-inset-bottom))!important;z-index:35;display:flex;justify-content:space-around!important}
+ #app>.top .nav button{flex:1 1 0!important;color:var(--mut);font-size:10.5px!important;padding:5px 2px!important;gap:2px}
+ #app>.top .nav button svg{width:19px;height:19px}
+ #app>.top .mnu{position:fixed;left:8px;right:8px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:36;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app:has(>header.top)>main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ #app:has(.lei-leitor)>.top .nav{position:static;box-shadow:none}
+ #app:has(.lei-leitor)>.top .mnu{position:absolute;top:100%;bottom:auto}
+ #app:has(.lei-leitor)>main{padding-bottom:48px}
+ #app .hm.h2{grid-template-columns:1fr;gap:10px}
+ #app .hm.h2>.mis,#app .hm.h2>.at4{grid-column:1/-1}
+ #app .hm.h2>.at4{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #app .hm.h2 .tri{padding:10px 7px}
+}
+@media(max-width:420px){
+ .bu-premium-head{padding:8px 12px}
+ #app .hi .bu-home-prof span{display:none}
+ #app .hm.h2>.at4 button{min-height:64px;font-size:12px}
+ #app>.top .nav button{font-size:9.5px!important}
+}
+
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -3410,7 +3511,8 @@ function top(on){const nav=avisos().length,qn=QL.length,hs=location.hash.slice(1
   const tabOn=t=>t[0]==='lei-seca'?hs.startsWith('lei-seca'):t[0]==='home'?(hs===''||hs==='home'):t[0]===on&&!hs.startsWith('lei-seca');
   const menuOn=!TABS.some(tabOn);
   return`<header class="top"><div class="tin">
-  <nav class="nav">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}">${ic(t[2])}${t[1]}${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-expanded="false">${ic('menu')}Mais${nav?'<span class="dot"></span>':''}</button></nav>
+  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Alternar menu lateral" aria-expanded="${!document.documentElement.classList.contains('bu-rail-folded')}" onclick="this.setAttribute('aria-expanded',!document.documentElement.classList.toggle('bu-rail-folded'))">${ic('menu')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}</span><span>Banco Unificado<small>Seu espaço de estudos</small></span></button><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
+  <nav class="nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
   <div class="mnu" id="mnu" hidden>${MENU.map(t=>`<button class="${t[0]===on&&!TABS.some(x=>x[0]===on)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</div></div></header>`}
 const sh=(icon,t)=>`<div class="sh">${ic(icon)}${t}</div>`;
 const arw=`<span class="ar">${ic('ar')}</span>`;
@@ -5865,16 +5967,16 @@ function home(){
   const ms=missaoHoje(),feitos=ms.filter(x=>x.ok).length,a7=acerto7(),pior=piorMateria();
   const prog=mats();
   $('app').innerHTML=top('home')+`<main class="hm h2">
-  <section class="hi"><img src="mascote.webp" alt="Mascote do Banco Unificado acenando"><div><b>Oi, ${esc(NOME())}! 👋</b><button data-act="prof">Falar com o professor ›</button></div></section>
+  <section class="hi"><div><small class="bu-home-kicker">Seu espaço de estudos</small><b>Olá, ${esc(NOME())}!</b></div><button class="bu-home-prof" data-act="prof"><img src="mascote.webp" alt=""><span>Professora virtual</span>${ic('cr')}</button></section>
   ${seletorEstudo()}<div class="trio">
    <button class="tri" data-go="concursos"><b class="${dd!=null&&dd<=30?'urg':''}">${dd==null?'—':dd}</b><span>${dd==null?'defina a data da prova':dd===1?'dia para a prova':'dias para a prova'}</span></button>
    <div class="tri"><b>${diasSeguidos()}</b><span>dias seguidos</span></div>
    <div class="tri"><b>${st.tn}/${meta()}</b><span>meta de hoje</span><i class="bar"><i style="width:${Math.min(100,Math.round(st.tn*100/meta()))}%"></i></i></div>
   </div>
+  ${retomaHTML()||cont?`<div class="bu-home-resume">${retomaHTML()||cont}</div>`:''}
   <section class="card mis"><div class="mish"><b>Missão de hoje</b><span>${feitos}/${ms.length}</span></div>
    ${ms.map(x=>`<button class="mi ${x.ok?'ok':''}" data-go="${esc(x.go)}"><span class="ck">${x.ok?ic('ck'):''}</span><span class="mt">${esc(x.t)}</span>${ic('cr')}</button>`).join('')}
   </section>
-  ${retomaHTML()||cont}
   <div class="at4">
    <button data-go="questoes">${ic('qs')}<span>Questões</span></button>
    <button data-go="simulados">${ic('sim')}<span>Simulado</span></button>
