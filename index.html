@@ -4202,17 +4202,18 @@ function buGuideStep(g,b,state){
 }
 
 /* Cronograma estratégico DPE-AM: sete semanas de primeira passagem, sem apagar progresso. */
+// Primeira passagem por disciplina completa: mesma ordem dos degraus e mesmas datas globais.
 const BU_CICLO_SEMANAS=[
- {inicio:'2026-12-15',fim:'2026-12-19',ids:['cf1','adlic1','ptint','cf5','gpodc','instlc80a','jigual']},
- {inicio:'2026-12-21',fim:'2026-12-26',ids:['cf6','adlic2','ptcoes','cf12','instlc80b','cf14','jfund']},
- {inicio:'2026-12-28',fim:'2027-01-02',ids:['cf18','adlic3','ptsint','cf34','adlic4','gmod','instlc01']},
- {inicio:'2027-01-04',fim:'2027-01-09',ids:['cf37','adatos','ptver','gpess','inst4077','jinc']},
- {inicio:'2027-01-11',fim:'2027-01-16',ids:['cf44','adorg','ptpont','cf59','adserv','cf76','gorc','inst1762']},
- {inicio:'2027-01-18',fim:'2027-01-23',ids:['cf70','adctrl','cf92','adppp','cf145','adlic5','cf163','gqual','cf170','instcf']},
- {inicio:'2027-01-25',fim:'2027-01-30',ids:['gproc','instce','gmat','instec45','instec80']}
+ {inicio:'2026-12-15',fim:'2026-12-19',ids:['cf1','cf5','cf6','cf12','cf14','cf18','cf34']},
+ {inicio:'2026-12-21',fim:'2026-12-26',ids:['cf37','cf44','cf59','cf76','cf70','cf92','cf145']},
+ {inicio:'2026-12-28',fim:'2027-01-02',ids:['cf163','cf170','adlic1','adlic2','adlic3','adlic4','adatos']},
+ {inicio:'2027-01-04',fim:'2027-01-09',ids:['adorg','adserv','adctrl','adppp','adlic5','ptint']},
+ {inicio:'2027-01-11',fim:'2027-01-16',ids:['ptcoes','ptsint','ptver','ptpont','gpodc','gmod','gpess','gorc']},
+ {inicio:'2027-01-18',fim:'2027-01-23',ids:['gqual','gproc','gmat','instlc80a','instlc80b','instlc01','inst4077','inst1762','instcf','instce']},
+ {inicio:'2027-01-25',fim:'2027-01-30',ids:['instec45','instec80','jigual','jfund','jinc']}
 ];
 const BU_CICLO_FASES=[
- {nome:'Primeira passagem',ini:'2026-12-15',fim:'2027-01-30',desc:'Teoria, lei seca, questões de cada tópico e correção.'},
+ {nome:'Primeira passagem',ini:'2026-12-15',fim:'2027-01-30',desc:'Uma disciplina por vez, da base ao topo: teoria, questões e correção de cada bloco antes de avançar.'},
  {nome:'Baterias direcionadas',ini:'2027-01-31',fim:'2027-02-13',desc:'Baterias de 20–30 questões e reforço de erros; recuperar lacunas.'},
  {nome:'Simulados completos',ini:'2027-02-14',fim:'2027-02-27',desc:'Simulados de 60 questões, com correção; até dois por semana, se houver acervo suficiente.'},
  {nome:'Revisão final',ini:'2027-02-28',fim:'2027-03-06',desc:'Erros, acertos inseguros, dispositivos prioritários e retenção.'}
@@ -4272,7 +4273,7 @@ function buCicloPage(){pageWrap('','Cronograma de estudo',buCicloPanel(true)+'<b
 function buGuideNext(preferred='',review=true){return buCicloNext(LS.get(P+'trilha-dpe-v1',{}),review);}
 function buGuideOpen(next){
  if(!next?.r)return;
- if(next.block){const f=buGuideFind(next.block);if(f)LS.set(P+'trilha-materia-v1',f.g.id);LS.set(BU_GUIDE_BLOCK,next.block)}else LS.del(BU_GUIDE_BLOCK);
+ if(next.block){const f=buGuideFind(next.block);if(f){LS.set(P+'trilha-materia-v1',f.g.id);LS.set(P+'escada-materia-v1',f.g.id);}LS.set(BU_GUIDE_BLOCK,next.block)}else LS.del(BU_GUIDE_BLOCK);
  go(next.r);
 }
 function buGuideAfterBlock(id){return buGuideNext();}
