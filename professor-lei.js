@@ -2630,7 +2630,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=audio119',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=audio120',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2735,7 +2735,18 @@
   function pauseAlternativeChat(on){if(!article?.alternativeChat||!frameReady)return false;try{return frame.contentWindow?.professorLiveAuto?.(!on)===true;}catch(_){return false;}}
   function talkAlternative(){if(!article?.alternativeReview||!frameReady)return null;try{return frame.contentWindow?.professorAlternarEscuta?.()??null;}catch(_){return null;}}
   function askAlternative(text){if(!article?.alternativeReview||!frameReady)return false;try{return frame.contentWindow?.professorEnviarAtividade?.(text)===true;}catch(_){return false;}}
-  function lawChat(){if(!floating?.isConnected||current?.kind!=='lei'||!current.texto?.trim())return false;const ctx={...current,key:'lawchat:'+current.key,kind:'diagnostico',phase:'treino',lawChat:true,chatMemoryId:'lawchat:'+current.key,board:'',leitura:'',orderedLaw:false,diagramMode:false,restartLaw:false};if(panel)close();open(ctx,floating,true);return true;}
+  function lawChatEvidence(ctx){
+    try{
+      const [nid,aid,edition]=ctx.key.slice(ctx.key.indexOf(':')+1).split('/');
+      const n=leiAcervo?.normas.find(x=>x.id===nid),arts=edition==='atual'?n?.atual:n?.prova;
+      const i=arts?.findIndex(x=>x.id===aid)??-1;if(i<0)return null;
+      const clip=(x,len)=>String(x??'').slice(0,len);
+      const neighbors=arts.slice(Math.max(0,i-2),i+3).filter(a=>a.id!==aid).map(a=>({artigo:a.rotulo,texto:clip(a.texto?.join('\n'),2400),fonte:clip(a.fonte||n.fonte,500)}));
+      const evidence=closingEvidence(ctx);
+      return {norma:n.nome,edicao:edition,fonte:clip(n.fonte,500),artigos_proximos:neighbors,pegadinhas:evidence?.pegadinhas_editoriais||[],incidencia_fcc:evidence?.fcc||null,novidades:evidence?.novidades_na_edicao||[],erros_pessoais:personalLawReview(ctx).slice(0,5).map(x=>({dispositivo:x.dispositivo,resultado:x.resultado,assunto:x.assunto,motivo:x.motivo_declarado,fundamento:x.fundamento,comentario:x.comentario_correta}))};
+    }catch(_){return null;}
+  }
+  function lawChat(){if(!floating?.isConnected||current?.kind!=='lei'||!current.texto?.trim())return false;const ctx={...current,key:'lawchat:'+current.key,kind:'diagnostico',phase:'treino',lawChat:true,chatEvidence:lawChatEvidence(current),chatMemoryId:'lawchat:'+current.key,board:'',leitura:'',orderedLaw:false,diagramMode:false,restartLaw:false};if(panel)close();open(ctx,floating,true);return true;}
   function stopLawChat(){if(article?.lawChat)close();}
   function pauseLawChat(on){if(!article?.lawChat||!frameReady)return false;try{return frame.contentWindow?.professorLiveAuto?.(!on)===true;}catch(_){return false;}}
   window.BUProfessor={chatHistoryExists,teachingDialog,lawChat,stopLawChat,pauseLawChat,lawHeadphones,attach,question,explainError,explainAlternative,stopAlternative,pauseAlternativeChat,talkAlternative,askAlternative,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
