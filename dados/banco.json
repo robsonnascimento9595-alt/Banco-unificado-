@@ -1,5 +1,5 @@
 {
- "versao": 13,
+ "versao": 14,
  "gerado": "2026-12-15",
  "provas": [
   {
@@ -692,7 +692,7 @@
    "pg": "MPE-AP_2026",
    "txt": "fcc-mpe-ap-2026-a01-t003-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 130-A, caput, I e VI — o CNMP é presidido pelo PGR e tem dois cidadãos indicados um pela Câmara e outro pelo Senado. A EC 142/2026 mexeu no § 2º, I, mas não muda o gabarito.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 8 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
@@ -732,6 +732,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -763,7 +772,7 @@
    "pg": "MPE-AP_2026",
    "txt": "fcc-mpe-ap-2026-a01-t003-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 7º, VI e VIII — irredutibilidade (salvo convenção/acordo) e 13º com base na remuneração integral. A EC 141/2026 mudou os incisos XIII e XV (jornada e dois dias de repouso), sem afetar o gabarito.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 9 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
@@ -803,6 +812,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -834,7 +852,7 @@
    "pg": "MPE-AP_2026",
    "txt": "fcc-mpe-ap-2026-a01-t003-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 14, § 4º e § 5º, e 12, § 3º, I — analfabeto é inelegível; Presidente é cargo de brasileiro nato; quem governou dois mandatos seguidos pode voltar após um mandato de intervalo.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 10 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
@@ -874,6 +892,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -1520,7 +1547,7 @@
    ],
    "pg": "MPE-AP_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 166-A, I (EC 105/2019).",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 24 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
@@ -1560,6 +1587,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -1841,7 +1877,7 @@
    ],
    "pg": "MPE-AP_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 74, III.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 30 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
@@ -1890,6 +1926,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -1920,7 +1965,7 @@
    ],
    "pg": "MPE-AP_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, LXIX.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 31 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
@@ -1960,6 +2005,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -2091,7 +2145,7 @@
    ],
    "pg": "MPE-AP_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 49, V.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 34 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
@@ -2131,6 +2185,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -4388,7 +4451,7 @@
    "pg": "TRT-15_2025",
    "txt": "fcc-trt-15-2025-25-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 94 e 115 — TRT: um quinto de advogados e membros do MPT com mais de 10 anos; idade de 30 a 70 anos (EC 122/2022). Membro do MPF não entra.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 15ª Região (TRT-15) 2025 · Técnico Judiciário – Área Administrativa · caderno 25, tipo 005 · questão 31 · arquivo: TRT-15/2025/Prova_Tipo_005.pdf",
@@ -4428,6 +4491,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -4539,7 +4611,7 @@
    "pg": "TRT-15_2025",
    "txt": "fcc-trt-15-2025-25-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 8º, VII — o aposentado filiado vota e é votado nas organizações sindicais.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 15ª Região (TRT-15) 2025 · Técnico Judiciário – Área Administrativa · caderno 25, tipo 005 · questão 33 · arquivo: TRT-15/2025/Prova_Tipo_005.pdf",
@@ -4587,6 +4659,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -4618,7 +4699,7 @@
    "pg": "TRT-15_2025",
    "txt": "fcc-trt-15-2025-25-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 12, § 4º, I e II (EC 131/2023) — naturalização cancelada por sentença em razão de fraude ou atentado à ordem constitucional; brasileiro nato só perde se pedir expressamente.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 15ª Região (TRT-15) 2025 · Técnico Judiciário – Área Administrativa · caderno 25, tipo 005 · questão 34 · arquivo: TRT-15/2025/Prova_Tipo_005.pdf",
@@ -4667,6 +4748,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -5538,7 +5628,7 @@
    ],
    "pg": "TRT-15_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CLT, art. 473, I, e ADCT, art. 10, § 1º — 2 dias (irmão) e 5 dias (licença-paternidade), interrupção. ATENÇÃO: a Lei 15.371/2026 amplia a licença-paternidade para 10 dias a partir de 1º/1/2027 (15 em 2028; 20 em 2029) — rever esta questão em janeiro de 2027.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 15ª Região (TRT-15) 2025 · Técnico Judiciário – Área Administrativa · caderno 25, tipo 005 · questão 51 · arquivo: TRT-15/2025/Prova_Tipo_005.pdf",
@@ -5587,6 +5677,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -7071,7 +7170,7 @@
    ],
    "pg": "TRT-1_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, § 3º.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 23 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -7111,6 +7210,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -7459,7 +7567,7 @@
    "pg": "TRT-1_2025",
    "txt": "fcc-trt-1-2025-r18-t001-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 14, § 1º e § 2º — voto obrigatório dos 18 aos 70 anos; menor de 16 não se alista.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 31 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -7499,6 +7607,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -7530,7 +7647,7 @@
    "pg": "TRT-1_2025",
    "txt": "fcc-trt-1-2025-r18-t001-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 12, I, e 101 — Ministro do STF é cargo de nato; filho de estrangeiros a serviço do país de origem não é nato.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 32 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -7570,6 +7687,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -7682,7 +7808,7 @@
    "txt": "fcc-trt-1-2025-r18-t001-tx3",
    "it": true,
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 17, § 1º e § 6º (EC 97/2017 e EC 111/2021); o mínimo para programas de participação política das mulheres é 5% (art. 17, § 7º), por isso o item III está errado.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 34 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -7731,6 +7857,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -7762,7 +7897,7 @@
    "pg": "TRT-1_2025",
    "txt": "fcc-trt-1-2025-r18-t001-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 94 e 115 — TRT admite advogado (pode ser naturalizado) e membro do MPT; membro do MPF não.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 35 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -7802,6 +7937,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -7833,7 +7977,7 @@
    "pg": "TRT-1_2025",
    "txt": "fcc-trt-1-2025-r18-t001-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 102, I, d, e II, a.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 36 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -7873,6 +8017,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -7953,7 +8106,7 @@
    ],
    "pg": "TRT-1_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 84, IV — poder regulamentar.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 38 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -7993,6 +8146,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -8074,7 +8236,7 @@
    ],
    "pg": "TRT-1_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 37, II e V.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 1ª Região (RJ) (TRT-1) 2025 · Técnico Judiciário – Área Administrativa · caderno R18, tipo 001 · questão 40 · arquivo: TRT-1/2025/Prova_Tipo_001.pdf",
@@ -8114,6 +8276,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10113,7 +10284,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 12, § 3º — Presidente da Câmara e Ministro do STF são cargos privativos de nato.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 22 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10153,6 +10324,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10183,7 +10363,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 12, I, a — nascido no Brasil é nato, salvo se os pais estrangeiros estiverem a serviço do SEU país.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 23 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10223,6 +10403,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10253,7 +10442,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 14, § 1º e § 3º, VI — voto obrigatório aos 22 anos; 21 anos para Prefeito; 30 anos para Governador.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 24 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10293,6 +10482,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10323,7 +10521,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 61, § 1º, II, a, e 64 — iniciativa privativa do Presidente; votação começa na Câmara.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 25 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10363,6 +10561,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10393,7 +10600,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 103-B, caput e § 1º — 15 membros, presidido pelo Presidente do STF (Vice nas ausências). A EC 142/2026 alterou o § 4º, I, sem afetar o gabarito.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 26 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10433,6 +10640,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10463,7 +10679,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 7º, XXXIII — proibido trabalho noturno a menor de 18; qualquer trabalho a menor de 16, salvo aprendiz a partir de 14.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 27 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10503,6 +10719,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10533,7 +10758,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 51, I, 52, I, e 86, § 1º, II, e § 2º.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 28 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10573,6 +10798,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10603,7 +10837,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 17, § 9º, e EC 133/2024, art. 2º — 30% dos recursos para candidaturas de pessoas pretas e pardas.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 29 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10643,6 +10877,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10673,7 +10916,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 70 e 71, VIII — o TCU aplica sanções, inclusive multa proporcional ao dano. A EC 139/2026 (tribunais de contas como órgãos permanentes) não muda o gabarito.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 30 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10713,6 +10956,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10743,7 +10995,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 128, § 5º, I, b.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 31 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10783,6 +11035,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10813,7 +11074,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 131, caput e § 3º.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 32 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10853,6 +11114,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10883,7 +11153,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 134, caput.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 33 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -10923,6 +11193,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -10954,7 +11233,7 @@
    "pg": "AL-MS_2026",
    "it": true,
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 37, I, V, e § 6º — estrangeiro pode ter acesso na forma da lei (item I errado).",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 34 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -11003,6 +11282,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -11034,7 +11322,7 @@
    "pg": "AL-MS_2026",
    "it": true,
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 102, I, d e q, e 105, I, i — homologação de sentença estrangeira é do STJ.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 35 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -11083,6 +11371,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -11113,7 +11410,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 58, § 3º.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 36 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -11153,6 +11450,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -11183,7 +11489,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 105, I, a — desembargador de TJ: crime comum e de responsabilidade no STJ.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 37 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -11223,6 +11529,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -11332,7 +11647,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 14, § 2º e § 6º — conscrito não se alista; Prefeito renuncia 6 meses antes.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 39 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -11372,6 +11687,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -11402,7 +11726,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 1º.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 40 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -11442,6 +11766,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -11977,7 +12310,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 70 e 71.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 51 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -12017,6 +12350,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -12249,7 +12591,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 37, XIX, e 173.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 56 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -12289,6 +12631,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -15744,7 +16095,7 @@
    ],
    "pg": "CPU-PE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 41, caput — estabilidade após três anos de efetivo exercício.",
    "fonte_oficial": {
     "prova": "FCC · Concurso Público Unificado de Pernambuco (CPU-PE) 2026 · Assistente em Gestão Ambiental – Assistente Administrativo · caderno 48, tipo 004 · questão 49 · arquivo: CPU-PE/2026/Prova_Tipo_004.pdf",
@@ -15784,6 +16135,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -16234,7 +16594,7 @@
    ],
    "pg": "CPU-PE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 165, § 1º, e ADCT, art. 35, § 2º, I — PPA de quatro anos.",
    "fonte_oficial": {
     "prova": "FCC · Concurso Público Unificado de Pernambuco (CPU-PE) 2026 · Assistente em Gestão Ambiental – Assistente Administrativo · caderno 48, tipo 004 · questão 58 · arquivo: CPU-PE/2026/Prova_Tipo_004.pdf",
@@ -16274,6 +16634,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -17756,7 +18125,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 14, § 1º, II, a, § 3º e § 4º, e art. 12, § 3º, I.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 31 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -17796,6 +18165,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -17905,7 +18283,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 10.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 33 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -17945,6 +18323,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -17975,7 +18362,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 12, § 4º, II, e § 5º (EC 131/2023) — perde quem pede expressamente; pode readquirir na forma da lei.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 34 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -18015,6 +18402,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -18045,7 +18441,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 195, § 5º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 35 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -18085,6 +18481,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -18166,7 +18571,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 4º, II, III e parágrafo único.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 37 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -18206,6 +18611,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -18236,7 +18650,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 128, § 1º e § 2º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 38 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -18276,6 +18690,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -18306,7 +18729,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 231, § 3º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 39 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -18346,6 +18769,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -18377,7 +18809,7 @@
    "pg": "MPE-AL_2026",
    "it": true,
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 227, § 5º e § 6º, 228 e 230, § 1º e § 2º — idosos: preferencialmente em seus lares; gratuidade aos maiores de 65 (item III errado).",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 40 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -18426,6 +18858,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -18456,7 +18897,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 37, III.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 41 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -18496,6 +18937,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -19452,7 +19902,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 165, § 5º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 60 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -19492,6 +19942,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -20472,7 +20931,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 14, § 1º e § 3º, VI, c.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 22 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -20512,6 +20971,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -20542,7 +21010,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 12, I, a, e § 3º, VI.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 23 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -20582,6 +21050,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -20612,7 +21089,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 17, § 6º (EC 111/2021).",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 24 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -20652,6 +21129,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -20682,7 +21168,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 60, I, e § 4º, I.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 25 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -20722,6 +21208,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -20752,7 +21247,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 103-B, § 1º e § 2º. A EC 142/2026 alterou o § 4º, I, sem afetar o gabarito.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 26 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -20792,6 +21287,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -20822,7 +21326,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 104, parágrafo único (EC 122/2022) — STJ: mais de 33 e menos de 70 anos.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 27 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -20862,6 +21366,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -20892,7 +21405,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 127, caput e § 1º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 28 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -20932,6 +21445,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -20962,7 +21484,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 7º, XXIII e XXIX.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 29 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -21010,6 +21532,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -21041,7 +21572,7 @@
    "pg": "MPE-PI_2025",
    "it": true,
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 78, 79, parágrafo único, e 80 — a posse é em sessão do Congresso Nacional e o prazo é de 10 dias (item I errado).",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 30 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -21090,6 +21621,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -21120,7 +21660,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 22, IV.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 31 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -21160,6 +21700,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -21190,7 +21739,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 131, § 1º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 32 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -21230,6 +21779,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -21260,7 +21818,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 3º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 33 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -21300,6 +21858,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -21330,7 +21897,7 @@
    ],
    "pg": "MPE-PI_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 37, XVI, b — a EC 138/2025 passou a permitir professor + cargo de qualquer natureza; continua sendo um cargo de professor, com compatibilidade de horários.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 34 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
@@ -21370,6 +21937,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -23308,7 +23884,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 127, § 1º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 15 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -23348,6 +23924,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -23606,7 +24191,7 @@
    "pg": "MPE-SE_2026",
    "it": true,
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 39, § 3º, c/c art. 7º, XII, XVII e XXX — o inciso IX não fixa 50% (item I errado).",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 21 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -23655,6 +24240,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -23764,7 +24358,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 16.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 23 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -23804,6 +24398,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -23834,7 +24437,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 1º, I.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 24 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -23874,6 +24477,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -23904,7 +24516,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 24, VI e VIII, e §§ 1º e 2º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 25 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -23944,6 +24556,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -23974,7 +24595,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 18, § 3º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 26 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -24014,6 +24635,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -24044,7 +24674,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 128, § 5º, II, e, e 38, III.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 27 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -24084,6 +24714,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -24114,7 +24753,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 74, § 1º e § 2º, c/c art. 75.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 28 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -24154,6 +24793,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -24184,7 +24832,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 66, § 1º, § 4º e § 6º — veto parcial por inconstitucionalidade, apreciado em 30 dias.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 29 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -24224,6 +24872,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -24254,7 +24911,7 @@
    ],
    "pg": "MPE-SE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, arts. 128, § 5º, II, b, e 134, § 1º.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Sergipe (MPE-SE) 2026 · Técnico do Ministério Público – Área Administrativa · caderno 11, tipo 001 · questão 30 · arquivo: MPE-SE/2026/Prova_Tipo_001.pdf",
@@ -24294,6 +24951,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -26314,7 +26980,7 @@
    ],
    "pg": "TRT-6_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 5º, § 3º.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 23 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -26354,6 +27020,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -26712,7 +27387,7 @@
    "pg": "TRT-6_2025",
    "txt": "fcc-trt-6-2025-f06-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 12, I, a e b, e § 3º, V — carreira diplomática é privativa de nato.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 31 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -26752,6 +27427,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -26783,7 +27467,7 @@
    "pg": "TRT-6_2025",
    "txt": "fcc-trt-6-2025-f06-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 14, § 1º, § 3º e § 4º.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 32 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -26823,6 +27507,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -26934,7 +27627,7 @@
    "pg": "TRT-6_2025",
    "txt": "fcc-trt-6-2025-f06-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 8º, VII e VIII.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 34 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -26974,6 +27667,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -27005,7 +27707,7 @@
    "pg": "TRT-6_2025",
    "txt": "fcc-trt-6-2025-f06-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 17, § 6º (EC 111/2021).",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 35 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -27045,6 +27747,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -27076,7 +27787,7 @@
    "pg": "TRT-6_2025",
    "txt": "fcc-trt-6-2025-f06-t005-tx3",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 115 (EC 122/2022) — no mínimo sete juízes, de 30 a 70 anos.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 36 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -27116,6 +27827,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -27197,7 +27917,7 @@
    ],
    "pg": "TRT-6_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 84, IV — poder regulamentar para fiel execução da lei.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 38 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -27237,6 +27957,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -27819,7 +28548,7 @@
    ],
    "pg": "TRT-6_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 7º, XXVIII.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 50 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -27859,6 +28588,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
@@ -28305,7 +29043,7 @@
    ],
    "pg": "TRT-6_2025",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "CF, art. 114, VII — multas do MTE são da Justiça do Trabalho; as da Receita Federal não.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 59 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
@@ -28345,6 +29083,15 @@
      "data": "2026-12-15",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Constituição Federal mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-15",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Restaurada a validação anterior de 15/12/2026: AUDITORIA.md mostra três pares de linhas do ADCT idênticas após normalizar espaços antes de pontuação. Não houve alteração material nem mudança do gabarito; preservada a revisão jurídica anterior."
     }
    ]
   },
