@@ -438,6 +438,13 @@ details.apoio summary{padding:12px;font-weight:900;color:var(--g7);min-height:46
 .alt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid #d9d0bb;border-radius:12px;padding:9px 6px 9px 10px;touch-action:pan-y}
 :root[data-theme=dark] .alt{border-color:var(--line)}
 .alt .lt{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.8px solid #5d594d;font-weight:800;font-size:15px;margin-top:1px}
+.alt .lt[data-act="bu-alt-explain"]{cursor:pointer;background:transparent;color:inherit;padding:0;font-family:inherit;touch-action:manipulation}
+.alt.sel .lt[data-act="bu-alt-explain"],.alt.ok .lt[data-act="bu-alt-explain"]{background:var(--ok);color:#fff}
+.alt.bad .lt[data-act="bu-alt-explain"]{background:var(--bad);color:#fff}
+.alt.bu-alt-focus{outline:2px solid #e8935c;outline-offset:2px}
+.alt .lt[data-act="bu-alt-explain"]:focus-visible{outline:2px solid #e8935c;outline-offset:3px}
+.bu-alt-offer{padding:12px 14px;border:1px solid #e8935c;border-radius:12px;background:var(--card);color:var(--ink);font:600 15px/1.45 "Nunito Sans",system-ui,sans-serif}
+.bu-alt-offer .bu-alt-comment{font-family:Literata,serif;font-weight:400;white-space:pre-wrap}
 .alt .body{flex:1;padding-top:3px}
 .alt .cutb{flex:none;width:42px;height:38px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center;opacity:.35}
 .alt .cutb svg{width:22px;height:22px}
@@ -7781,6 +7788,58 @@ function buErrorOffer(qi,q,k,force=false){
   };return true;
 }
 
+/* Explicação individual: nunca marca, risca, confirma ou registra uma resposta. */
+function buAltExplain(qi,k,trigger){
+  const q=QB[qi],host=$('qm'),alt=trigger?.closest('.alt');
+  if(!q||!host||!alt||!host.contains(alt)||!Number.isInteger(k)||k<0||k>=q.o.length||S?.tab!=='q')return;
+  const previous=host.querySelector('.bu-alt-offer');
+  if(previous){previous.buDismiss?.();if(previous.dataset.k===String(k))return;}
+  const card=document.createElement('aside');card.className='bu-alt-offer';card.dataset.k=String(k);card.setAttribute('role','group');card.setAttribute('aria-label','Explicação da alternativa '+L[k]);
+  const heading=document.createElement('div');heading.className='row';heading.style.alignItems='center';
+  const avatar=document.createElement('img');avatar.src='professora-idle.svg';avatar.alt='';avatar.style.cssText='width:32px;height:32px;border-radius:50%';
+  const title=document.createElement('b');title.textContent='Professora · Alternativa '+L[k];heading.append(avatar,title);
+  const prompt=document.createElement('p');prompt.style.margin='8px 0';prompt.textContent='Quer que eu explique por que essa alternativa está certa ou errada?';
+  const actions=document.createElement('div');actions.className='row';actions.style.flexWrap='wrap';
+  const button=text=>{const b=document.createElement('button');b.type='button';b.className='sm';b.textContent=text;return b};
+  const yes=button('Sim, me explique'),no=button('Continuar questão'),listen=button('Ouvir novamente');listen.hidden=true;
+  yes.style.cssText='background:var(--g8);color:white;border-color:var(--g8)';
+  const comment=document.createElement('p');comment.className='bu-alt-comment';comment.hidden=true;comment.setAttribute('aria-live','polite');
+  actions.append(yes,listen,no);card.append(heading,prompt,comment,actions);
+  if(S.mode==='final'&&!S.fin){const warning=document.createElement('small');warning.className='mut';warning.textContent='A explicação antes do fim transforma esta questão em treino assistido.';card.insertBefore(warning,actions);}
+  alt.after(card);alt.classList.add('bu-alt-focus');trigger.setAttribute('aria-expanded','true');
+  let spoken='',started=false;
+  const active=()=>card.isConnected&&SET?.qs[S.cur]===qi&&S?.tab==='q';
+  const dismiss=()=>{if(started)stopVoice();alt.classList.remove('bu-alt-focus');trigger.setAttribute('aria-expanded','false');card.remove()};
+  card.buDismiss=dismiss;no.onclick=dismiss;card.addEventListener('click',e=>e.stopPropagation());
+  const play=()=>{if(!active()||!spoken)return;started=true;stopVoice();speak(spoken)};
+  listen.onclick=play;
+  yes.onclick=async()=>{
+    if(!active())return;
+    yes.disabled=true;prompt.hidden=true;comment.hidden=false;
+    const verified=canCorrect(q)&&!q.anulada&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&!['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo);
+    const result=q.anulada?'Questão anulada.':verified?(k===q.a?'Esta alternativa está certa.':'Esta alternativa está errada.'):'Não há correção validada para esta questão.';
+    let note=verified?String(NOTAS_ALTERNATIVAS[q.id]?.[k]||q.x?.[k]||'').trim():'';
+    // Não use comentário que entregue outras letras; o contexto da IA também contém só esta alternativa.
+    const otherLetter=new RegExp('\\b(?:alternativa|letra|opção|item)\\s*['+L.filter(letter=>letter!==L[k]).join('')+']\\b','i');
+    if(otherLetter.test(note))note='';
+    if(!note){
+      comment.textContent='Buscando uma explicação específica…';
+      try{
+        const sample=await use('sample');
+        if(sample&&active()){
+          const apoio=q.txt?txOf(q.txt):null;
+          const instruction='Explique apenas a alternativa selecionada, em português brasileiro, de forma curta e didática. Não cite nem deduza outras letras ou respostas. Identifique o erro ou acerto somente se a situação estiver validada; quando não estiver, explique o conceito sem afirmar gabarito. Cite a lei e o artigo se tiver certeza, sem inventar; aponte a pegadinha se houver. Se depender de imagem ou outra alternativa, avise. Não sugira resposta para outra letra.\nMatéria: '+q.m+'\nEnunciado: '+q.e+'\n'+(apoio?'Texto de apoio: '+[apoio.cab||'',apoio.t||''].join('\n').slice(0,12000)+'\n':'')+'Alternativa '+L[k]+': '+q.o[k]+'\nSituação: '+result;
+          const response=await sample(instruction,{cache:false});
+          note=String(response?.text||'').trim();
+          if(otherLetter.test(note))note='';
+        }
+      }catch(_){}
+    }
+    if(!active())return;
+    spoken=result+' '+(note||'Comentário específico ainda indisponível. Consulte a fundamentação após a correção.');
+    comment.textContent=spoken;yes.hidden=true;listen.hidden=false;no.textContent='Fechar explicação';play();
+  };
+}
 function questao(m){
   document.getElementById('bu-error-offer')?.remove();
   leiAnotStop();
@@ -7814,7 +7873,7 @@ function questao(m){
     const explicacao=shown&&!q.anulada&&nota(k)?`<p class="nota-alternativa">${esc(nota(k))}</p>`:'';
     const status=shown?(k===q.a?'<div class="exp"><b>Gabarito oficial.</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown?(k===q.a?ic('ck'):k===sent?ic('x'):ic('x')):isSel?ic('ck'):ic('x');
-    return`<div class="alt${c}" data-k="${k}"><span class="lt">${L[k]}</span><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="${cut[k]?'Desfazer risco da':'Riscar a'} alternativa ${L[k]}">${right}</button></div>`}).join('')}</div>
+    return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="${cut[k]?'Desfazer risco da':'Riscar a'} alternativa ${L[k]}">${right}</button></div>`}).join('')}</div>
   </div>${shown&&!q.anulada?`<button class="othb" data-act="outras">${OUTRAS.has(qi)?'▴ Esconder as outras alternativas':`▾ Ver as outras alternativas (${[0,1,2,3,4].filter(k=>k!==q.a&&k!==sent).length})`}</button>`:''}
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
   ${sent!==undefined&&!shown&&g!=='pend'?'<div class="gabh pend">Resposta confirmada. Modo simulado: o gabarito aparece ao finalizar.</div>':''}
@@ -8174,6 +8233,7 @@ function act(a,el,ev){
   if(a==='origtx'){const b=$('ogtx'),T=txOf(QB[qi].txt);if(!b||!T)return;b.hidden=!b.hidden;if(!b.innerHTML)b.innerHTML=origHTML(T.seg,T.pg);return}
   if(a==='revgab'){REV.add(qi);questao(m);return}
   if(a==='iaexp'){iaExplain(qi);return}
+  if(a==='bu-alt-explain'){buAltExplain(qi,+el.dataset.k,el);return}
   if(a==='bu-error-explain'){buErrorOffer(qi,QB[qi],S.sent[qi],true);return}
   if(a==='duvida'){openProf(qi);return}
   if((a==='clr'||a==='rv')&&S.tab!=='q'){S.tab='q';save();quiz();return act(a,el)}
