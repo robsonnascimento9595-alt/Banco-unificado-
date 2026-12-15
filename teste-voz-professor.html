@@ -310,7 +310,7 @@ window.professorDitadoParar=()=>{
 function setCapture(s,on){
   s.capture=!!on&&!s.muted;
   s.stream?.getAudioTracks().forEach(t=>{t.enabled=s.capture;});
-  if(s.mediaAudio&&navigator.mediaSession?.setMicrophoneActive){try{navigator.mediaSession.setMicrophoneActive(s.capture);}catch(_){}}
+  if(s.mediaAudio){if(navigator.mediaSession?.setMicrophoneActive){try{navigator.mediaSession.setMicrophoneActive(s.capture);}catch(_){}}updateLawMediaMetadata(s);}
   el('pauseTalk').textContent=s.capture?'Concluir pergunta':'Microfone — quero falar';
   el('pauseTalk').setAttribute('aria-pressed',String(s.capture));
 }
@@ -465,7 +465,7 @@ window.professorAtivarSegundoPlano=()=>{
 };
 function updateLawMediaMetadata(s){
   if(session!==s||!s.mediaAudio||!navigator.mediaSession||!window.MediaMetadata)return;
-  try{navigator.mediaSession.metadata=new MediaMetadata({title:law?.artigo||'Explicação da lei',artist:'Professora do Banco Unificado',album:law?.norma||'Lei Seca',artwork:[{src:new URL('icon-192.png',location.href).href,sizes:'192x192',type:'image/png'}]});}catch(_){}
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:law?.artigo||'Explicação da lei',artist:s.capture?'🎙 Ouvindo — toque em próxima faixa para concluir':'Banco Unificado · ⏭ Falar / perguntar',album:law?.norma||'Lei Seca',artwork:[{src:new URL('icon-192.png',location.href).href,sizes:'192x192',type:'image/png'}]});}catch(_){}
 }
 function updateLawMediaState(s){
   if(session!==s||!s.mediaAudio||!navigator.mediaSession)return;
@@ -478,6 +478,18 @@ function releaseLawMedia(s){
   audio.pause();audio.srcObject=null;audio.remove();
   if(s.mediaDestination){try{s.limiter.disconnect(s.mediaDestination);}catch(_){}s.mediaDestination.stream.getTracks().forEach(t=>t.stop());s.mediaDestination=null;}
   if(s.mediaRouted&&session===s){try{s.limiter.connect(s.ctx.destination);}catch(_){}s.mediaRouted=false;}
+}
+// The OS chooses which standard controls are visible. On Android, next track
+// is the fallback for the microphone action, including compatible headsets.
+async function lawMediaTalk(s){
+  if(session!==s||!s.ready||law?.kind!=='lei'||s.muted||s.mediaTalkBusy)return;
+  s.mediaTalkBusy=true;
+  try{
+    if(s.boardPaused){await toggleBoardPause();if(session!==s||s.boardPaused)return;}
+    if(s.ctx.state==='suspended'||s.ctx.state==='interrupted')await s.ctx.resume();
+    if(session===s)toggleCapture();
+  }catch(_){reportLawMedia(s,'Não foi possível abrir o microfone. Desbloqueie a tela e tente novamente.');}
+  finally{s.mediaTalkBusy=false;}
 }
 function enableLawMedia(s){
   if(s.mediaAudio)return;
@@ -495,10 +507,11 @@ function enableLawMedia(s){
       action('play',()=>{if(session!==s)return;if(audio.paused)void audio.play().catch(()=>{});if(s.boardPaused||s.simpleResume?.waiting)void toggleBoardPause().catch(()=>{});else if(s.ctx.state==='suspended'||s.ctx.state==='interrupted')void s.ctx.resume().catch(()=>{});});
       // Em fones/sistemas compatíveis, Próxima faixa é um atalho explícito para
       // abrir ou concluir a pergunta, exatamente como o botão de conversa.
-      action('nexttrack',()=>{if(session===s&&law?.kind==='lei'&&!s.boardPaused)toggleCapture();});
-      action('togglemicrophone',()=>{if(session===s&&law?.kind==='lei'&&!s.boardPaused)toggleCapture();});
+      action('nexttrack',()=>{void lawMediaTalk(s);});
+      action('togglemicrophone',()=>{void lawMediaTalk(s);});
+      if(navigator.mediaSession.setMicrophoneActive){try{navigator.mediaSession.setMicrophoneActive(s.capture);}catch(_){}}
       action('stop',()=>{if(session===s)finish(s,'Conversa encerrada. Microfone desligado.');});
-      updateLawMediaMetadata(s);updateLawMediaState(s);reportLawMedia(s,'Áudio de mídia ativado. Teste o bloqueio da tela; use Próxima faixa para falar ou concluir.');
+      updateLawMediaMetadata(s);updateLawMediaState(s);reportLawMedia(s,'Áudio de mídia ativado. Na tela bloqueada, use Pausar/Continuar e Microfone ou Próxima faixa para falar/concluir.');
     }).catch(()=>{if(session===s&&s.mediaAudio===audio){releaseLawMedia(s);reportLawMedia(s,'O navegador bloqueou a ativação do áudio. Toque em Ativar áudio em segundo plano.');}});
   }catch(_){releaseLawMedia(s);reportLawMedia(s,'Áudio em segundo plano indisponível neste navegador.');}
 }
