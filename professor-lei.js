@@ -2338,6 +2338,21 @@
     else placement(button,innerWidth-54,innerHeight*.62);
   }
   function detach(){boardClose();close();document.body.classList.remove('bu-professor-law-stable');if(floating)floating.remove();if(quickMute)quickMute.remove();if(quickPause)quickPause.remove();if(quickSimple)quickSimple.remove();if(quickLawStart)quickLawStart.remove();if(quickLawResume)quickLawResume.remove();if(quickPlayback)quickPlayback.remove();if(quickBack10)quickBack10.remove();if(quickForward10)quickForward10.remove();if(quickEnd)quickEnd.remove();if(quickVolume)quickVolume.remove();if(quickSpeed)quickSpeed.remove();if(volumeBox)volumeBox.remove();closeTeachback();quickMenu?.remove();quickMenu=null;quickStart=null;quickSettings=null;quickTeach=null;quickMute=null;quickPause=null;quickSimple=null;quickLawStart=null;quickLawResume=null;quickPlayback=null;quickBack10=null;quickForward10=null;quickEnd=null;quickVolume=null;quickSpeed=null;volumeBox=null;floating=null;current=null;document.body.classList.remove('bu-professor-law-tap');}
+  // Direct access from the law reader; preserve a running lesson.
+  function lawHeadphones(){
+    if(current?.kind!=='lei'||!floating)return 'Abra um artigo da lei primeiro.';
+    showQuickMenu(false);
+    if(!panel||article?.key!==current.key||['idle','ended','error'].includes(floating.dataset.state)){
+      open(current,floating,true);
+      return 'Iniciando explicação. O áudio usa a saída de mídia do aparelho.';
+    }
+    if(!frameReady||floating.dataset.state==='connecting')return 'Conectando a professora. Aguarde o início da explicação.';
+    try{
+      const msg=frame?.contentWindow?.professorAtivarSegundoPlano?.()||'Inicie a explicação primeiro.';
+      const note=panel?.querySelector('.bu-study-note');if(note)note.textContent=msg;
+      return msg;
+    }catch(_){return 'Não foi possível ativar o áudio em segundo plano.';}
+  }
   function headphoneButton(run){
     const b=document.createElement('button');b.type='button';b.title='Ativar áudio em segundo plano';b.setAttribute('aria-label',b.title);
     b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></svg>';
@@ -2370,16 +2385,6 @@
     quickTeach=document.createElement('button');quickTeach.type='button';quickTeach.id='bu-professor-menu-teach';quickTeach.textContent='Ensinar de volta';quickTeach.title='Explique a lei com suas palavras e receba uma correção';quickTeach.onclick=()=>{showQuickMenu(false);openTeachback();};
     const topStack=document.createElement('div'),bottomStack=document.createElement('div');topStack.className=bottomStack.className='bu-professor-stack';topStack.dataset.stack='up';bottomStack.dataset.stack='down';
     topStack.append(quickSettings,quickVolume,quickMute,quickLawStart,quickLawResume);
-    if(ctx.kind==='lei'){
-      const headphones=headphoneButton(()=>{
-        try{
-          if(!panel){open(current,button,false);showQuickMenu(false);return;}
-          const msg=frame?.contentWindow?.professorAtivarSegundoPlano?.()||'Inicie a explicação da lei primeiro.';
-          const note=panel.querySelector('.bu-study-note');if(note)note.textContent=msg;
-          showQuickMenu(false);showPanel(true);
-        }catch(_){if(panel)showPanel(true);}
-      });headphones.id='bu-professor-menu-headphones';topStack.insertBefore(headphones,quickMute);
-    }
     bottomStack.append(quickTeach,quickSimple,quickPlayback,quickEnd,volumeBox);
     // Retain internal state handlers without exposing these unused commands.
     for(const control of [quickSpeed,quickBack10,quickForward10,quickPause,quickStart])control?.remove();
@@ -2620,6 +2625,6 @@
     if(panel)close();
     showQuickMenu(false);open(ctx,floating,true);return true;
   }
-  window.BUProfessor={attach,question,explainError,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
+  window.BUProfessor={lawHeadphones,attach,question,explainError,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
   window.addEventListener('pagehide',close);
 })();
