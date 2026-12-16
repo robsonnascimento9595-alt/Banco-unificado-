@@ -6687,6 +6687,7 @@ function leiAnotSetup(context=null){
     const r=readTap;readTap=null;cancelBlankHold();if(r.held){blankTouch=null;radialFinish(ev.clientX,ev.clientY);ev.preventDefault();ev.stopPropagation();return;}const p=point(ev),onText=surfaceHasText(ev);
     if(!r.onText&&r.i<0&&activateBlankTool(blankGestureKind(ev.clientX-r.x,ev.clientY-r.y,performance.now()-r.time,r.travel,sameActivationSide(r.side,ev)))){blankTouch=null;ev.preventDefault();ev.stopPropagation();return;}
     if(Math.hypot(ev.clientX-r.x,ev.clientY-r.y)>9||performance.now()-r.time>350||onText!==r.onText){lastTap=null;surfaceTap=null;return;}
+    if(['pen','high','erase'].includes(tool)){surfaceRead();return;}
     if(onText){surfaceRead();return;}
     if(r.i>=0){surfaceTap=null;if(editHit(p)===r.i&&tapObject(r.i,p,ev)){ev.preventDefault();ev.stopPropagation()}return;}
     lastTap=null;
@@ -6734,9 +6735,9 @@ function leiAnotSetup(context=null){
     if(marks[selected]&&tool!=='erase'&&!leiAnotPressure(ev,config.pressureErase,config.pressureThreshold)){
       const v=svg.viewBox.baseVal,handles=leiAnotHandles(marks[selected],v.width,v.height);
       const nearest=handles.map(q=>({...q,dist:leiAnotDist([q.x,q.y],p)})).sort((a,b)=>a.dist-b.dist)[0];
-      if(nearest&&nearest.dist<=16){lastTap=null;drag={before,resize:selected,handle:nearest.k,start:p};return}
+      if(nearest&&nearest.dist<=16){lastTap=null;drag={before,resize:selected,handle:nearest.k,start:p,time:performance.now(),clientX:ev.clientX,clientY:ev.clientY,clientTravel:0};return}
       if(leiAnotEditHit(marks[selected],p)){
-        lastTap=null;drag={before,moveSelected:selected,start:p,travel:0};return;
+        lastTap=null;drag={before,moveSelected:selected,start:p,travel:0,time:performance.now(),clientX:ev.clientX,clientY:ev.clientY,clientTravel:0};return;
       }
     }
     deselect();pressureActive=false;
@@ -6775,19 +6776,14 @@ function leiAnotSetup(context=null){
     cancelBlankHold();const before=drag.before, canceled=ev.type==='pointercancel',wasPressure=pressureActive;activeId=null;pressureActive=false;
     if(drag.held){draft=null;drag=null;radialFinish(ev.clientX,ev.clientY,canceled);draw();ui();return;}
     if(canceled){lastTap=null;marks=before;draft=null;drag=null;deselect();draw();ui();return}
-    if(!wasPressure&&['pen','high','erase'].includes(tool)&&drag.blank){
-      const next=blankGestureKind(ev.clientX-drag.clientX,ev.clientY-drag.clientY,performance.now()-drag.time,drag.clientTravel||0,sameActivationSide(drag.side,ev));
-      if(next&&next!==tool){marks=before;draft=null;drag=null;activateBlankTool(next);if(next==='erase'){try{navigator.vibrate?.(35)}catch(_){}}return;}
-      if(tool==='erase'&&performance.now()-drag.time<=350&&(drag.clientTravel||0)<=9&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<=9){const side=drag.side;marks=before;draft=null;drag=null;if(sameActivationSide(side,ev))registerSurfaceTap(ev);else surfaceTap=null;draw();ui();return;}
+    // Any short stationary tap returns to reading, including blank areas and existing ink.
+    // Restore the pre-gesture marks so a tap with the eraser never deletes an annotation.
+    if(!wasPressure&&['pen','high','erase'].includes(tool)&&drag.clientX!==undefined&&performance.now()-drag.time<=350&&(drag.clientTravel||0)<=9&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<=9){
+      marks=before;draft=null;drag=null;surfaceRead();return;
     }
     if(!context&&!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&!drag.blank&&surfaceHasText(ev)&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time>=500){
       marks=before;draft=null;drag=null;surfaceTap=null;lastTap=null;draw();ui();
       document.dispatchEvent(new CustomEvent('bu-law-longpress',{detail:{target:svg,clientX:ev.clientX,clientY:ev.clientY,pointerType:ev.pointerType}}));return;
-    }
-    if(tool==='erase'&&!wasPressure&&drag.tapIndex<0&&!drag.blank&&drag.clientX!==undefined&&(drag.clientTravel||0)<=9&&Math.hypot(ev.clientX-drag.clientX,ev.clientY-drag.clientY)<=9&&performance.now()-drag.time<=350&&surfaceHasText(ev)){marks=before;draft=null;drag=null;surfaceRead();return;}
-    // Um toque sobre letras volta ao dedo; toque em branco não troca de ferramenta.
-    if(!wasPressure&&ev.pointerType!=='pen'&&draft&&['pen','high'].includes(tool)&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=350&&surfaceHasText(ev)){
-      marks=before;draft=null;drag=null;surfaceRead();return;
     }
     if(!wasPressure&&tool!=='erase'&&drag.resize===undefined&&drag.tapIndex>=0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=450&&editHit(drag.start)===drag.tapIndex){
       const i=drag.tapIndex,p=point(ev);marks=before;draft=null;drag=null;
@@ -6795,9 +6791,6 @@ function leiAnotSetup(context=null){
       ui();return;
     }
     lastTap=null;
-    if(!wasPressure&&draft&&['pen','high'].includes(tool)&&drag.blank&&drag.tapIndex<0&&drag.start&&Math.max(drag.travel||0,leiAnotDist(drag.start,point(ev)))<=9&&performance.now()-drag.time<=350){
-      const side=drag.side;marks=before;draft=null;drag=null;deselect();draw();ui();if(sameActivationSide(side,ev))registerSurfaceTap(ev);else surfaceTap=null;return;
-    }
     surfaceTap=null;
     if(draft){
       const wasPen=draft.tool==='pen';
@@ -6861,13 +6854,23 @@ function leiAnotSetup(context=null){
     if(readRestore){tool='read';readRestore=false;savePref()}
     draw();ui();
   }
+  let outsideReadTap=null;
+  const outsideControl=el=>el.closest?.('button,input,select,textarea,a,summary,[contenteditable],[role="button"],[data-act],[data-go],#bu-professor-panel,#bu-professor-menu,.lei-anotbar,.lei-anotopts,.lei-anotquick,.lei-inkbox');
+  function outsideReadDown(ev){
+    outsideReadTap=null;
+    if(!['pen','high','erase'].includes(tool)||!ev.isPrimary||ev.button>0||reader.contains(ev.target)||outsideControl(ev.target))return;
+    outsideReadTap={id:ev.pointerId,x:ev.clientX,y:ev.clientY,time:performance.now()};
+  }
+  function outsideReadMove(ev){const r=outsideReadTap;if(r?.id===ev.pointerId&&Math.hypot(ev.clientX-r.x,ev.clientY-r.y)>9)outsideReadTap=null;}
+  function outsideReadEnd(ev){const r=outsideReadTap;outsideReadTap=null;if(!r||r.id!==ev.pointerId||ev.type==='pointercancel'||performance.now()-r.time>350||Math.hypot(ev.clientX-r.x,ev.clientY-r.y)>9||outsideControl(ev.target))return;if(['pen','high','erase'].includes(tool))surfaceRead();}
+  document.addEventListener('pointerdown',outsideReadDown,true);document.addEventListener('pointermove',outsideReadMove,true);document.addEventListener('pointerup',outsideReadEnd,true);document.addEventListener('pointercancel',outsideReadEnd,true);
   document.addEventListener('pointerdown',dismissOutside,true);
   reader.addEventListener('pointerdown',readDown);reader.addEventListener('pointermove',readMove);reader.addEventListener('pointerup',readUp);reader.addEventListener('touchstart',blankTouchStart,{passive:true});reader.addEventListener('touchmove',blankTouchMove,{passive:false});reader.addEventListener('touchend',blankTouchEnd,{passive:false});reader.addEventListener('touchcancel',blankTouchCancel);const cancelRead=()=>{if(!blankTouch&&!drag){cancelBlankHold();radialClose();}readTap=null;lastTap=null;surfaceTap=null};reader.addEventListener('pointercancel',cancelRead);
   svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   svg.addEventListener('contextmenu',ev=>{if(tool!=='read')ev.preventDefault()});
   const blankContextMenu=ev=>{if(!surfaceControl(ev.target)&&!surfaceHasText(ev))ev.preventDefault()};reader.addEventListener('contextmenu',blankContextMenu);
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel();fitBar();fitOptions()};window.addEventListener('resize',resized);
-  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){cancelBlankHold();radialClose();ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);reader.removeEventListener('contextmenu',blankContextMenu);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){cancelBlankHold();radialClose();ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);document.removeEventListener('pointerdown',outsideReadDown,true);document.removeEventListener('pointermove',outsideReadMove,true);document.removeEventListener('pointerup',outsideReadEnd,true);document.removeEventListener('pointercancel',outsideReadEnd,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);reader.removeEventListener('contextmenu',blankContextMenu);svg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
 
