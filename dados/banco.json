@@ -1,6 +1,6 @@
 {
- "versao": 14,
- "gerado": "2026-12-15",
+ "versao": 15,
+ "gerado": "2026-12-16",
  "provas": [
   {
    "id": "fcc-mpe-ap-2026-a01-t003",
@@ -23509,11 +23509,11 @@
    "t": "Coesão e conectivos",
    "e": "Retoma um termo mencionado anteriormente na crônica a palavra sublinhada em:",
    "o": [
-    "— Deixa com ele, seu burro. Não vê que eu não posso segurar nada? (9º parágrafo)",
-    "Mal se passaram alguns minutos, senti que a pasta de cima escorregava mansamente do meu colo. (5º parágrafo)",
-    "Compreendi que ele prezava acima de tudo a sua pasta, e deixei que a tirasse. (5º parágrafo)",
-    "Compreendi que ele prezava acima de tudo a sua pasta, e deixei que a tirasse. (5º parágrafo)",
-    "A mãe ferra outro em Serginho, que dispara a chorar. (13º parágrafo)"
+    "– Deixa com ele, seu burro. Não vê q̲u̲e̲ eu não posso segurar nada? (9º parágrafo)",
+    "Mal se passaram alguns minutos, senti q̲u̲e̲ a pasta de cima escorregava mansamente do meu colo. (5º parágrafo)",
+    "Compreendi q̲u̲e̲ ele prezava acima de tudo a sua pasta, e deixei que a tirasse. (5º parágrafo)",
+    "Compreendi que ele prezava acima de tudo a sua pasta, e deixei q̲u̲e̲ a tirasse. (5º parágrafo)",
+    "A mãe ferra outro em Serginho, q̲u̲e̲ dispara a chorar. (13º parágrafo)"
    ],
    "a": 4,
    "seg": [
@@ -23537,7 +23537,16 @@
    "data_ultima_revisao": null,
    "gabarito_original": "E",
    "gabarito_original_tipo": "preliminar",
-   "historico_revisoes": []
+   "historico_revisoes": [
+    {
+     "data": "2026-12-16",
+     "autor": "Claude",
+     "campos": [
+      "o"
+     ],
+     "resumo": "Sublinhado da palavra \"que\" recolocado nas cinco alternativas e travessão da alternativa A ajustado, conforme a imagem do caderno original. Gabarito não mudou."
+    }
+   ]
   },
   {
    "id": "fcc-mpe-se-2026-11-t001-q07",
