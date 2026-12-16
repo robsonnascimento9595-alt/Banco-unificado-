@@ -2461,6 +2461,7 @@
   }
   window.addEventListener('resize',()=>{if(floating){const r=floating.getBoundingClientRect();placement(floating,r.left,r.top);}});
   function close(){
+    clearAltError();
     if(article?.lawChat)document.dispatchEvent(new CustomEvent('bu-law-chat-state',{detail:{state:'ended',key:article.key}}));
     diagramClose();flushMnemonic();resetSimpleRetry();resetLawProgress(null);document.body.classList.remove('bu-professor-law-tap');lawPlaybackPaused=false;lawTap=null;hideSimpleChoice();clearSimpleSelection();
     boardBuffer='';boardLastSpeech='';boardPreview(null);boardHighlight('');boardSketchStop();boardWritingReset();mnemonicHide();mnemonicReset();clearFollow();
@@ -2631,7 +2632,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=musica126',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=alt-erro127',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2651,6 +2652,41 @@
     const label=mode==='corrigida'?'Questão corrigida':mode==='simulado'?'Simulado assistido':'Treino acompanhado';
     mount({key:'q:'+qi+':'+mode,norma:'Questões FCC',artigo:label,texto:context,leitura,versao:mode==='corrigida'?'Comentário pós-resposta':'Dúvidas e pistas',fonte:'',situacao:'',kind:'questao',phase:mode,board:boardSubject(meta.subject),qid:String(meta.id||qi).slice(0,220),topic:String(meta.topic||'').slice(0,200)});
   }
+
+  // Underline only literal error words quoted in the audible alternative explanation.
+  const altErrorStyle=document.createElement('style');
+  altErrorStyle.textContent='#qm .alt .qtext .bu-spoken-error{text-decoration-line:underline!important;text-decoration-color:#e53935!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important;text-decoration-skip-ink:none!important}';
+  document.head.append(altErrorStyle);
+  function clearAltError(){document.querySelectorAll('.bu-spoken-error').forEach(el=>el.classList.remove('bu-spoken-error'));}
+  function altTokens(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];}
+  function alternativeSpeech(d){
+    if(!article?.alternativeReview||d.key!==article.key||d.lessonRun!==article.lessonRun||!/(?:^|\n)Situação: Esta alternativa está errada\./.test(article.texto||''))return;
+    const letter=article.key.match(/:alternative:([A-E])(?::chat)?$/)?.[1];
+    if(!letter)return;
+    const root=document.querySelector('#qm .alt.bu-alt-focus[data-k="'+('ABCDE'.indexOf(letter))+'"] .qtext');
+    if(!root)return;
+    const heard=altTokens(d.text).join(' ');
+    const marker='o erro esta no trecho ';
+    const i=heard.lastIndexOf(marker);if(i<0)return;
+    const quote=heard.slice(i+marker.length).split(' ').slice(0,16);
+    if(!quote[0])return;
+    const words=[];
+    for(const el of root.querySelectorAll('.w')){
+      const copy=el.cloneNode(true);copy.querySelectorAll('ins').forEach(x=>x.remove());
+      for(const token of altTokens(copy.textContent))words.push({token,el});
+    }
+    // Do not guess a location: only a unique contiguous literal match is accepted.
+    for(let n=Math.min(quote.length,words.length);n>=1;n--){
+      if(n===1&&quote[0].length<4)continue;
+      const hits=[];
+      for(let j=0;j+n<=words.length;j++)if(quote.slice(0,n).every((t,k)=>words[j+k].token===t))hits.push(j);
+      if(hits.length!==1)continue;
+      const start=hits[0];
+      for(const w of words.slice(start,start+n))w.el.classList.add('bu-spoken-error');
+      break;
+    }
+  }
+
   window.addEventListener('message',e=>{
     if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
     const d=e.data;if(!d)return;
@@ -2663,7 +2699,7 @@
     if(d.type==='bu-professor-simple-choice'){if(d.key===article?.key){if(d.show)showSimpleChoice();else{hideSimpleChoice();if(d.resuming){resetSimpleRetry();clearSimpleSelection();}}}return;}
     if(d.type==='bu-professor-law-step'&&article?.diagramMode){if(diagramState&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.index)){diagramState.audioIndex=d.index;diagramReveal(d.index);}return;}
     if(d.type==='bu-professor-law-step'){if(article?.kind==='lei'&&article.orderedLaw&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.index)){const root=lawRoot(article);if(root){const parts=lawParts(root);const el=parts[d.index];if(el){if(!lawFollowProgress||lawFollowProgress.key!==article.key)resetLawProgress(article);lawFollowProgress.index=d.index;saveLawResume(article,root,{el,ref:d.index===0?'caput':''});paintLawPart(el);if(d.index>0)scrollLawDown(el);}}}return;}
-    if(d.type==='bu-professor-follow'){diagramSpeech(d);followSpeech(d);try{mnemonicListen(d);}catch(_){}return;}
+    if(d.type==='bu-professor-follow'){try{alternativeSpeech(d);}catch(_){}diagramSpeech(d);followSpeech(d);try{mnemonicListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-board'){try{boardListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-board-practice'){if(d.key===boardContext?.key&&boardContext.kind==='aula'){boardNaturalFlush(d);boardPracticeAt=boardRows.length;boardPracticeDone=false;boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardEliminated.clear();boardSaveAttempt();boardPaint();boardControls();if(boardBody)boardBody.scrollTop=boardContext.practice?0:boardBody.scrollHeight;if(boardStatus)boardStatus.textContent=boardContext.practice?'Sua vez · escolha uma alternativa':'Sem questão oficial disponível';}return;}
     if(d.type==='bu-professor-board-end'){try{boardNaturalFlush(d);if(d.key===boardContext?.key&&d.complete&&boardPracticeAt>=0&&!boardAwaiting()){boardPracticeDone=true;boardSaveAttempt();boardPaint();}if(d.key===boardContext?.key&&d.complete&&!boardAwaiting()){boardFinished=true;boardControls();if(boardContext.kind==='aula')document.getElementById('bu-basic-board-slot')?.dispatchEvent(new CustomEvent('bu-basic-complete',{detail:{id:boardContext.qid}}));if(boardStatus)boardStatus.textContent='Assunto concluído · seta para avançar';}}catch(_){}return;}
