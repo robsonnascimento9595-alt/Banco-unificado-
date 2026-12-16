@@ -1227,7 +1227,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=132-diagnostico-erro"></script>
+<script src="professor-lei.js?v=133-chat-discreto"></script>
 <script src="sync-privado.js?v=merge11"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -6321,7 +6321,7 @@ function leiAnotSetup(context=null){
     bar.append(top,bottom);
   }
   reader.append(bar);
-  const opts=document.createElement('div');opts.className='lei-anotopts';opts.hidden=true;opts.innerHTML='<b>Ajustar anotação</b><label>Cor do traço / texto <input type="color" id="lei-anot-cor"></label><label>Espessura <b id="lei-anot-lv"></b><input type="range" id="lei-anot-larg" min="1" max="32"></label><label>Opacidade <b id="lei-anot-ov"></b><input type="range" id="lei-anot-op" min="10" max="100"></label><div id="lei-anot-smooth-group"><label>Suavização da escrita <select id="lei-anot-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label><small>Reduz o tremido sem alterar as palavras.</small><label>Caligrafia bonita <select id="lei-anot-inkmode"><option value="off">Desligada</option><option value="manual">Manual</option><option value="auto">Automática quando disponível</option></select></label><small>No modo automático, texto reconhecido é convertido sem perguntar; use desfazer se necessário. Sem suporte nativo em português, os traços permanecem; Aa permite conversão manual.</small><label><input type="checkbox" id="lei-anot-smart"> Corrigir formas desenhadas com a caneta</label><label>Sensibilidade <select id="lei-anot-rec"><option value="normal">Normal</option><option value="strong">Forte</option></select></label></div><label><input type="checkbox" id="lei-anot-pressure"> Pressão forte da caneta = menu de ferramentas</label><label>Pressão para abrir o menu <b id="lei-anot-pv"></b><input type="range" id="lei-anot-pt" min="55" max="95" step="5"></label><div id="lei-anot-text-group" hidden><label>Fonte <select id="lei-anot-font"><option value="clean">Limpa</option><option value="serif">Serifada</option><option value="hand">Cursiva do sistema</option><option value="pretty">Manuscrita (Caveat)</option></select></label><label>Tamanho do texto <b id="lei-anot-tv"></b><input type="range" id="lei-anot-ts" min="12" max="48"></label></div><div id="lei-anot-fill-group" hidden><label><input type="checkbox" id="lei-anot-fill"> Fundo colorido</label><label>Cor do fundo <input type="color" id="lei-anot-fc"></label><label>Opacidade do fundo <b id="lei-anot-fv"></b><input type="range" id="lei-anot-fo" min="0" max="100"></label><button type="button" class="sm" id="lei-anot-apply">Aplicar à última forma / texto</button></div><p>Use ☝ para rolar, selecionar palavras e ler normalmente.</p><button type="button" class="sm" id="lei-anot-fechar">Fechar e desenhar</button>';reader.append(opts);
+  const opts=document.createElement('div');opts.className='lei-anotopts';opts.hidden=true;opts.innerHTML='<b>Ajustar anotação</b><label>Cor do traço / texto <input type="color" id="lei-anot-cor"></label><label>Espessura <b id="lei-anot-lv"></b><input type="range" id="lei-anot-larg" min="1" max="32"></label><label>Opacidade <b id="lei-anot-ov"></b><input type="range" id="lei-anot-op" min="10" max="100"></label><div id="lei-anot-smooth-group"><label>Suavização da escrita <select id="lei-anot-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label><small>Reduz o tremido sem alterar as palavras.</small><label>Caligrafia bonita <select id="lei-anot-inkmode"><option value="off">Desligada</option><option value="manual">Manual</option></select></label><small>O desenho permanece livre. Aa permite conversão somente quando você solicitar.</small></div><label><input type="checkbox" id="lei-anot-pressure"> Pressão forte da caneta = menu de ferramentas</label><label>Pressão para abrir o menu <b id="lei-anot-pv"></b><input type="range" id="lei-anot-pt" min="55" max="95" step="5"></label><div id="lei-anot-text-group" hidden><label>Fonte <select id="lei-anot-font"><option value="clean">Limpa</option><option value="serif">Serifada</option><option value="hand">Cursiva do sistema</option><option value="pretty">Manuscrita (Caveat)</option></select></label><label>Tamanho do texto <b id="lei-anot-tv"></b><input type="range" id="lei-anot-ts" min="12" max="48"></label></div><div id="lei-anot-fill-group" hidden><label><input type="checkbox" id="lei-anot-fill"> Fundo colorido</label><label>Cor do fundo <input type="color" id="lei-anot-fc"></label><label>Opacidade do fundo <b id="lei-anot-fv"></b><input type="range" id="lei-anot-fo" min="0" max="100"></label><button type="button" class="sm" id="lei-anot-apply">Aplicar à última forma / texto</button></div><p>Use ☝ para rolar, selecionar palavras e ler normalmente.</p><button type="button" class="sm" id="lei-anot-fechar">Fechar e desenhar</button>';reader.append(opts);
   const quick=document.createElement('section');quick.className='lei-anotquick';quick.hidden=true;quick.setAttribute('aria-label','Editar desenho selecionado');
   const qIcon=(name,path)=>'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
   const qBtn=(id,label,icon)=>'<button type="button" data-laq-open="'+id+'" title="'+label+'" aria-label="'+label+'" aria-expanded="false">'+icon+'</button>';
@@ -6348,7 +6348,8 @@ function leiAnotSetup(context=null){
   const inkBox=document.createElement('div');inkBox.className='lei-inkbox';inkBox.hidden=true;inkBox.innerHTML='<button type="button" data-ink="convert" title="Converter escrita recente">Aa · Converter</button><button type="button" data-ink="dismiss" aria-label="Ocultar conversão">×</button><div class="lei-inkedit" hidden><label for="lei-ink-value">Caligrafia bonita</label><input id="lei-ink-value" type="text" maxlength="250" placeholder="Confirme ou escreva a palavra"><small id="lei-ink-help"></small><div id="lei-ink-pred"></div><button type="button" data-ink="confirm">Confirmar</button><button type="button" data-ink="cancel">Cancelar</button></div>';reader.append(inkBox);
   const msg=document.createElement('p');msg.className='lei-anotmsg';msg.setAttribute('aria-live','polite');t.insertAdjacentElement('beforebegin',msg);
   const key=context?P+'q-desenho-'+context.id:P+'lei-desenho-'+l.ch, prefKey=P+'lei-desenho-pref';
-  let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:true,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,inkMode:'auto',collapsed:true},LS.get(prefKey,{}));
+  let config=Object.assign({color:'#202124',pen:3,high:16,opacity:100,highOpacity:32,smooth:2,smart:false,recognition:'strong',pressureErase:true,pressureThreshold:.75,fill:false,fillColor:'#f6c64c',fillOpacity:30,textFont:'clean',textSize:22,inkMode:'manual',collapsed:true},LS.get(prefKey,{}));
+  config.smart=false;if(config.inkMode==='auto')config.inkMode='manual';
   config.collapsed=true;
   let menuMode='closed',menuTap=-Infinity,surfaceTap=null,blankTouch=null,blankHoldTimer=0;
   const scrollTouches=new Map();let twoFingerScroll=false,scrollCenter=null;
@@ -6535,7 +6536,7 @@ function leiAnotSetup(context=null){
     const high=tool==='high';$('lei-anot-cor').value=config.color;$('lei-anot-larg').disabled=high;$('lei-anot-larg').value=high?Math.round(leiHighAutoSize(geometry)):config.pen;$('lei-anot-op').value=high?config.highOpacity:config.opacity;
     $('lei-anot-lv').textContent=high?'Automática · acompanha a letra':$('lei-anot-larg').value+' px';$('lei-anot-ov').textContent=$('lei-anot-op').value+'%';
     $('lei-anot-smooth-group').hidden=!['pen','high'].includes(tool);
-    $('lei-anot-inkmode').value=config.inkMode;$('lei-anot-smooth').value=config.smooth;$('lei-anot-smart').checked=!!config.smart;$('lei-anot-rec').value=config.recognition;$('lei-anot-pressure').checked=!!config.pressureErase;$('lei-anot-pt').value=Math.round(config.pressureThreshold*100);$('lei-anot-pv').textContent=$('lei-anot-pt').value+'%';
+    $('lei-anot-inkmode').value=config.inkMode;$('lei-anot-smooth').value=config.smooth;$('lei-anot-pressure').checked=!!config.pressureErase;$('lei-anot-pt').value=Math.round(config.pressureThreshold*100);$('lei-anot-pv').textContent=$('lei-anot-pt').value+'%';
     $('lei-anot-text-group').hidden=tool!=='text';$('lei-anot-font').value=config.textFont;$('lei-anot-ts').value=config.textSize;$('lei-anot-tv').textContent=config.textSize+' px';
     $('lei-anot-fill-group').hidden=!(LEI_ANOT_SHAPES.has(tool)||tool==='text'||tool==='pen');
     $('lei-anot-fill').checked=!!config.fill;$('lei-anot-fc').value=config.fillColor;$('lei-anot-fo').value=config.fillOpacity;$('lei-anot-fv').textContent=config.fillOpacity+'%';
@@ -6803,11 +6804,9 @@ function leiAnotSetup(context=null){
       if(tool==='text'){const value=window.prompt('Escreva sua anotação:','');if(value?.trim())draft.text=value.trim().slice(0,250);else draft=null}
       else if(!['pen','high'].includes(tool))draft.points=leiAnotPoints(tool,drag.start,point(ev));
       else {const end=point(ev),last=draft.points.at(-1);if(Math.hypot(last[0]-end[0],last[1]-end[1])>=1&&draft.points.length<2500)draft.points.push(end)}
-      if(draft&&draft.tool==='pen'&&config.smart){const shape=leiAnotRecognize(draft.points,config.recognition);if(shape)draft={...draft,rawPoints:draft.points,...shape,fill:!!config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100}}
       if(draft&&draft.tool==='high'){
         const aligned=leiHighAlign(draft,geometry);
         if(aligned)draft={...aligned,rawPoints:draft.points};
-        else if(config.smart){const straight=leiAnotStraight(draft.points,config.recognition);if(straight)draft={...draft,rawPoints:draft.points,points:straight}}
       }
       if(draft){if(marks.length<400){marks.push(draft);if(wasPen)rememberInk(draft);else resetInk();deselect();}else toast(context?'Limite de 400 desenhos nesta questão.':'Limite de 400 desenhos nesta disposição do artigo.')}
     }
@@ -6846,7 +6845,7 @@ function leiAnotSetup(context=null){
     if(moved){barSuppress=true;menuTap=-Infinity;const r=bar.getBoundingClientRect();positionBar(r.left,r.top,true);fitOptions()}
   };
   barGrip.addEventListener('pointerup',finishBar);barGrip.addEventListener('pointercancel',finishBar);barGrip.addEventListener('lostpointercapture',finishBar);
-  opts.addEventListener('input',ev=>{const el=ev.target,high=tool==='high';if(el.id==='lei-anot-cor')config.color=el.value;if(el.id==='lei-anot-larg')config[high?'high':'pen']=+el.value;if(el.id==='lei-anot-op')config[high?'highOpacity':'opacity']=+el.value;if(el.id==='lei-anot-inkmode'){config.inkMode=el.value;resetInk()}if(el.id==='lei-anot-smooth')config.smooth=+el.value;if(el.id==='lei-anot-smart')config.smart=el.checked;if(el.id==='lei-anot-rec')config.recognition=el.value;if(el.id==='lei-anot-pressure')config.pressureErase=el.checked;if(el.id==='lei-anot-pt')config.pressureThreshold=+el.value/100;if(el.id==='lei-anot-fill')config.fill=el.checked;if(el.id==='lei-anot-fc')config.fillColor=el.value;if(el.id==='lei-anot-fo')config.fillOpacity=+el.value;if(el.id==='lei-anot-font')config.textFont=el.value;if(el.id==='lei-anot-ts')config.textSize=+el.value;savePref();ui()});
+  opts.addEventListener('input',ev=>{const el=ev.target,high=tool==='high';if(el.id==='lei-anot-cor')config.color=el.value;if(el.id==='lei-anot-larg')config[high?'high':'pen']=+el.value;if(el.id==='lei-anot-op')config[high?'highOpacity':'opacity']=+el.value;if(el.id==='lei-anot-inkmode'){config.inkMode=el.value;resetInk()}if(el.id==='lei-anot-smooth')config.smooth=+el.value;if(el.id==='lei-anot-pressure')config.pressureErase=el.checked;if(el.id==='lei-anot-pt')config.pressureThreshold=+el.value/100;if(el.id==='lei-anot-fill')config.fill=el.checked;if(el.id==='lei-anot-fc')config.fillColor=el.value;if(el.id==='lei-anot-fo')config.fillOpacity=+el.value;if(el.id==='lei-anot-font')config.textFont=el.value;if(el.id==='lei-anot-ts')config.textSize=+el.value;savePref();ui()});
   $('lei-anot-apply').onclick=()=>{const matches=s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool;const i=marks.map(matches).lastIndexOf(true);if(i<0)return;const before=clone(marks);marks[i]={...marks[i],color:config.color,size:tool==='text'?config.textSize:config.pen,opacity:config.opacity/100,fill:config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};changed(before);toast('Estilo atualizado')};
   $('lei-anot-fechar').onclick=()=>opts.hidden=true;
   function dismissOutside(ev){
@@ -8036,7 +8035,7 @@ function questao(m){
   ${shown&&!q.anulada&&!['nao_se_aplica','pendente_revisao'].includes(q.status_legislativo)&&(q.fundamentacao_legal||REFERENCIAS_QUESTOES[q.id]||REFERENCIAS_TREINO[q.id])?'<div class="row" style="margin:8px 0"><button class="sm" data-act="q-lei">Consultar artigo na Lei Seca</button></div>':''}
   ${shown&&!ok?`<div class="why"><b>Por que errei?</b><div class="row" style="margin-top:8px">${MOTIVOS.map(w=>`<button class="${S.why[qi]===w?'on':''}" data-act="why" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`:''}
   ${shown&&!ok&&S.why[qi]?'<p class="mut">Próximo passo: '+esc(MOTIVO_TREINO[S.why[qi]]||'Refaça o assunto.')+'</p>':''}
-  <div class="row" style="margin:8px 0"><button type="button" class="sm" data-act="bu-question-chat" aria-label="Bate-papo ao vivo com a professora sobre esta questão"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:5px;border-radius:50%">${window.BUProfessor?.chatHistoryExists?.('question:'+String(q.id??qi)+':whole')?'Retomar bate-papo':'Bate-papo'}</button></div>
+  <div class="row" style="margin:8px 0"><button type="button" class="sm" data-act="bu-question-chat" aria-label="Bate-papo ao vivo com a professora sobre esta questão" aria-pressed="false"><img src="professora-idle.svg" alt="" style="width:24px;height:24px;vertical-align:middle;margin-right:5px;border-radius:50%">${window.BUProfessor?.chatHistoryExists?.('question:'+String(q.id??qi)+':whole')?'Retomar bate-papo':'Bate-papo'}</button></div>
   ${confiancaHTML(qi,shown,q)}
   ${shown&&!q.anulada&&distratorTags(q).length?`<details class="peg"><summary>Treino de distratores · sinais para conferir</summary><p>${distratorTags(q).map(esc).join(' · ')}</p><p class="mut">Pistas de atenção, não regras de gabarito. Confira as justificativas disponíveis de cada alternativa.</p></details>`:''}
   <div class="actions"><button class="btn" data-act="send">${sent!==undefined?'Confirmar de novo':'Confirmar resposta'}</button>${buTrilhaFimContext()?S.fin?'<button class="btn ghost" data-act="trilha-fim-proximo">Fechar e avançar para o próximo bloco ›</button>':'<button class="btn" data-act="trilha-finalizar-bloco">Concluir questões do bloco</button>':''}</div>
@@ -8233,7 +8232,9 @@ function buQuestionChatSnapshot(q,qi){
   const phase=shown?'corrigida':S.mode==='final'&&!S.fin?'simulado':'treino';
   // Do not expose answer keys when the correction is not validated or still hidden.
   let texto=professorVozQuestaoContexto(q,qi,valid);
-  if(!valid)return {texto,phase,review:{valid:false}};
+  const selected=submitted!==undefined?submitted:S.ans[qi];
+  const selectedLetter=Number.isInteger(selected)&&selected>=0&&selected<q.o.length?L[selected]:'';
+  if(!valid)return {texto,phase,review:{valid:false,marked:selectedLetter,confirmed:submitted!==undefined}};
   const marked=L[submitted]||'',correct=L[q.a],wrong=submitted!==q.a;
   const current={resultado:wrong?'Resposta errada':'Resposta correta',marcada:marked,textoMarcado:q.o[submitted]||'',correta:correct,textoCorreto:q.o[q.a],motivoDeclarado:wrong?S.why[qi]||'Não informado pelo aluno':'Não se aplica'};
   if(wrong){
@@ -8244,7 +8245,7 @@ function buQuestionChatSnapshot(q,qi){
     });
   }
   texto+='\nDiagnóstico da resposta atual (dados; não presumir o raciocínio do aluno): '+JSON.stringify(current);
-  return {texto,phase,review:{valid:true,marked,correct,wrong}};
+  return {texto,phase,review:{valid:true,marked,correct,wrong,confirmed:true}};
 }
 /* Ferramentas de estudo: comandos estritos, contexto local e seleção explícita. */
 function buCoachContext(){
@@ -8405,6 +8406,7 @@ function act(a,el,ev){
   if(a==='iaexp'){iaExplain(qi);return}
   if(a==='bu-alt-explain'){buAltExplain(qi,+el.dataset.k,el);return}
   if(a==='bu-question-chat'){
+    if(window.BUProfessor?.questionChatActive?.()){window.BUProfessor.stopAlternative();return;}
     document.getElementById('bu-error-offer')?.remove();
     document.querySelector('#qm .bu-alt-offer')?.buDismiss?.();
     stopVoice();
