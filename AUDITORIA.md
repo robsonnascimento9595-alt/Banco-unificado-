@@ -1,26 +1,11 @@
-# 🤖 Auditoria diária — 2026-12-15
+# 🤖 Auditoria diária — 2026-12-16
 
-🔴 3 erros · 🟡 2 alertas · ⚪ 0 avisos
+🔴 1 erros · 🟡 2 alertas · ⚪ 0 avisos
 
 > Feito por robô, sem IA: confere fatos (lei oficial mudou? trecho riscado existe? gabarito bate? recurso sumiu?). Ele NÃO julga se uma explicação está juridicamente certa — isso continua sendo leitura humana/IA.
 
-## ⚖️ Mudou: Constituição Federal
-Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+## 🔴 Erros (1)
 
-**Linhas novas:**
-+ II  serão extintas as contribuições previstas na alínea b do inciso I e no inciso IV do caput do art. 195 e a contribuição para o Programa de Integração Social de que trata o art. 239, todos da Constituição Federal , desde que instituída a contribuição referida no inciso I deste caput ; (Redação dada pela Emenda Constitucional nº 143, de 2026)
-+ b) enquadrados nas hipóteses de bens considerados prejudiciais à saúde ou ao meio ambiente para fins de incidência do imposto previsto no inciso VIII do caput do art. 153 da Constituição Federal , nos termos da lei complementar que o instituiu, observado o disposto no inciso II do caput do art. 126-A deste Ato das Disposições Constitucionais Transitórias. (Redação dada pela Emenda Constitucional nº 143, de 2026)
-+ I  será cobrado o imposto previsto no inciso VIII do caput do art. 153 da Constituição Federal ; e (Incluído pela Emenda Constitucional nº 143, de 2026)
-
-**Linhas que saíram:**
-− II  serão extintas as contribuições previstas na alínea b do inciso I e no inciso IV do caput do art. 195 e a contribuição para o Programa de Integração Social de que trata o art. 239, todos da Constituição Federal, desde que instituída a contribuição referida no inciso I deste caput ; (Redação dada pela Emenda Constitucional nº 143, de 2026)
-− b) enquadrados nas hipóteses de bens considerados prejudiciais à saúde ou ao meio ambiente para fins de incidência do imposto previsto no inciso VIII do caput do art. 153 da Constituição Federal, nos termos da lei complementar que o instituiu, observado o disposto no inciso II do caput do art. 126-A deste Ato das Disposições Constitucionais Transitórias . (Redação dada pela Emenda Constitucional nº 143, de 2026)
-− I  será cobrado o imposto previsto no inciso VIII do caput do art. 153 da Constituição Federal; e (Incluído pela Emenda Constitucional nº 143, de 2026)
-
-## 🔴 Erros (3)
-
-- **Leis** · `Constituição Federal` — O texto oficial MUDOU (3 linhas novas, 3 saíram). Conferir questões e Lei Seca. Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-- **Leis** · `Constituição Federal` — 91 questão(ões) que citam essa lei foram marcadas como "pendente de revisão" e saíram dos simulados até a conferência.
 - **Banco** · `fcc-mpe-se-2026-11-t001-q06` — Duas alternativas iguais (se a prova diferencia por sublinhado/negrito, o destaque se perdeu na digitação).
 
 ## 🟡 Alertas (2)
