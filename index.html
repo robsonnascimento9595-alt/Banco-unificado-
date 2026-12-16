@@ -1227,7 +1227,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=133-chat-discreto"></script>
+<script src="professor-lei.js?v=134-caneta-livre"></script>
 <script src="sync-privado.js?v=merge11"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -8232,9 +8232,9 @@ function buQuestionChatSnapshot(q,qi){
   const phase=shown?'corrigida':S.mode==='final'&&!S.fin?'simulado':'treino';
   // Do not expose answer keys when the correction is not validated or still hidden.
   let texto=professorVozQuestaoContexto(q,qi,valid);
-  const selected=submitted!==undefined?submitted:S.ans[qi];
-  const selectedLetter=Number.isInteger(selected)&&selected>=0&&selected<q.o.length?L[selected]:'';
-  if(!valid)return {texto,phase,review:{valid:false,marked:selectedLetter,confirmed:submitted!==undefined}};
+  const letter=k=>Number.isInteger(k)&&k>=0&&k<q.o.length?L[k]:'';
+  const selectedLetter=letter(S.ans[qi]),submittedLetter=letter(submitted),markedLetter=submittedLetter||selectedLetter;
+  if(!valid)return {texto,phase,review:{valid:false,marked:markedLetter,selected:selectedLetter,submitted:submittedLetter,confirmed:submitted!==undefined}};
   const marked=L[submitted]||'',correct=L[q.a],wrong=submitted!==q.a;
   const current={resultado:wrong?'Resposta errada':'Resposta correta',marcada:marked,textoMarcado:q.o[submitted]||'',correta:correct,textoCorreto:q.o[q.a],motivoDeclarado:wrong?S.why[qi]||'Não informado pelo aluno':'Não se aplica'};
   if(wrong){
@@ -8245,7 +8245,7 @@ function buQuestionChatSnapshot(q,qi){
     });
   }
   texto+='\nDiagnóstico da resposta atual (dados; não presumir o raciocínio do aluno): '+JSON.stringify(current);
-  return {texto,phase,review:{valid:true,marked,correct,wrong,confirmed:true}};
+  return {texto,phase,review:{valid:true,marked,selected:selectedLetter,submitted:submittedLetter,correct,wrong,confirmed:true}};
 }
 /* Ferramentas de estudo: comandos estritos, contexto local e seleção explícita. */
 function buCoachContext(){
