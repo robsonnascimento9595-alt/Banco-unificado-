@@ -2632,7 +2632,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=alt-erro127',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=questao-chat131',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2768,6 +2768,11 @@
     if(panel)close();
     showQuickMenu(false);open(ctx,floating,true);return true;
   }
+  function questionChat(){
+    if(!floating?.isConnected||current?.kind!=='questao'||!current.texto?.trim())return false;
+    const ctx={...current,key:current.key+':whole-question:chat',artigo:'Questão completa',leitura:'',versao:'Bate-papo ao vivo',board:'',alternativeReview:true,alternativeChat:true,chatMemoryId:'question:'+current.qid+':whole'};
+    if(panel)close();showQuickMenu(false);open(ctx,floating,true);return true;
+  }
   function stopAlternative(){if(article?.alternativeReview)close();}
   function pauseAlternativeChat(on){if(!article?.alternativeChat||!frameReady)return false;try{return frame.contentWindow?.professorLiveAuto?.(!on)===true;}catch(_){return false;}}
   function talkAlternative(){if(!article?.alternativeReview||!frameReady)return null;try{return frame.contentWindow?.professorAlternarEscuta?.()??null;}catch(_){return null;}}
@@ -2786,6 +2791,6 @@
   function lawChat(){if(!floating?.isConnected||current?.kind!=='lei'||!current.texto?.trim())return false;const ctx={...current,key:'lawchat:'+current.key,kind:'diagnostico',phase:'treino',lawChat:true,chatEvidence:lawChatEvidence(current),chatMemoryId:'lawchat:'+current.key,board:'',leitura:'',orderedLaw:false,diagramMode:false,restartLaw:false};if(panel)close();open(ctx,floating,true);return true;}
   function stopLawChat(){if(article?.lawChat)close();}
   function pauseLawChat(on){if(!article?.lawChat||!frameReady)return false;try{return frame.contentWindow?.professorLiveAuto?.(!on)===true;}catch(_){return false;}}
-  window.BUProfessor={chatHistoryExists,teachingDialog,lawChat,stopLawChat,pauseLawChat,lawHeadphones,attach,question,explainError,explainAlternative,stopAlternative,pauseAlternativeChat,talkAlternative,askAlternative,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
+  window.BUProfessor={chatHistoryExists,teachingDialog,lawChat,stopLawChat,pauseLawChat,lawHeadphones,attach,question,questionChat,explainError,explainAlternative,stopAlternative,pauseAlternativeChat,talkAlternative,askAlternative,lesson,essay,coach,directed,diagramFor,diagramEligible,collapseDirected,navigate,close:detach};
   window.addEventListener('pagehide',close);
 })();
