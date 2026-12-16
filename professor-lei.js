@@ -2632,7 +2632,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=questao-chat131',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=diagnostico-erro132',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload)showPanel(false);
   }
@@ -2660,14 +2660,25 @@
   function clearAltError(){document.querySelectorAll('.bu-spoken-error').forEach(el=>el.classList.remove('bu-spoken-error'));}
   function altTokens(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];}
   function alternativeSpeech(d){
-    if(!article?.alternativeReview||d.key!==article.key||d.lessonRun!==article.lessonRun||!/(?:^|\n)Situação: Esta alternativa está errada\./.test(article.texto||''))return;
-    const letter=article.key.match(/:alternative:([A-E])(?::chat)?$/)?.[1];
-    if(!letter)return;
-    const root=document.querySelector('#qm .alt.bu-alt-focus[data-k="'+('ABCDE'.indexOf(letter))+'"] .qtext');
-    if(!root)return;
+    if(!article?.alternativeReview||d.key!==article.key||d.lessonRun!==article.lessonRun)return;
     const heard=altTokens(d.text).join(' ');
     const marker='o erro esta no trecho ';
     const i=heard.lastIndexOf(marker);if(i<0)return;
+    const whole=article.key.endsWith(':whole-question:chat');
+    let letter;
+    if(whole){
+      const review=article.questionReview;
+      if(!review?.valid||article.phase!=='corrigida')return;
+      const prefix=heard.slice(0,i);
+      letter=prefix.match(/(?:alternativa|letra|opcao) ([a-e])\s*$/)?.[1]?.toUpperCase();
+      if(!letter||letter===review.correct)return;
+    }else{
+      if(!/(?:^|\n)Situação: Esta alternativa está errada\./.test(article.texto||''))return;
+      letter=article.key.match(/:alternative:([A-E])(?::chat)?$/)?.[1];
+    }
+    if(!letter)return;
+    const root=document.querySelector('#qm .alt'+(whole?'':'.bu-alt-focus')+'[data-k="'+('ABCDE'.indexOf(letter))+'"] .qtext');
+    if(!root)return;
     const quote=heard.slice(i+marker.length).split(' ').slice(0,16);
     if(!quote[0])return;
     const words=[];
@@ -2768,9 +2779,9 @@
     if(panel)close();
     showQuickMenu(false);open(ctx,floating,true);return true;
   }
-  function questionChat(){
+  function questionChat(snapshot){
     if(!floating?.isConnected||current?.kind!=='questao'||!current.texto?.trim())return false;
-    const ctx={...current,key:current.key+':whole-question:chat',artigo:'Questão completa',leitura:'',versao:'Bate-papo ao vivo',board:'',alternativeReview:true,alternativeChat:true,chatMemoryId:'question:'+current.qid+':whole'};
+    const ctx={...current,texto:typeof snapshot?.texto==='string'&&snapshot.texto.trim()?snapshot.texto:current.texto,phase:snapshot?.phase||current.phase,questionReview:snapshot?.review||null,key:current.key+':whole-question:chat',artigo:'Questão completa',leitura:'',versao:'Bate-papo ao vivo',board:'',alternativeReview:true,alternativeChat:true,chatMemoryId:'question:'+current.qid+':whole'};
     if(panel)close();showQuickMenu(false);open(ctx,floating,true);return true;
   }
   function stopAlternative(){if(article?.alternativeReview)close();}
