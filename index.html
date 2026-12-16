@@ -1227,7 +1227,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=131-chat-radial"></script>
+<script src="professor-lei.js?v=132-diagnostico-erro"></script>
 <script src="sync-privado.js?v=merge11"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -8226,6 +8226,26 @@ function professorVozQuestaoContexto(q,qi,shown){
     (q.fundamentacao_legal?'\nFundamentação disponível: '+q.fundamentacao_legal:'')+
     (q.status_legislativo?'\nSituação legislativa: '+q.status_legislativo:'');
 }
+// Capture the actual answer and self-reported reason at the moment the conversation opens.
+function buQuestionChatSnapshot(q,qi){
+  const submitted=S.sent[qi],shown=submitted!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
+  const valid=shown&&!q.anulada&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&!['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo);
+  const phase=shown?'corrigida':S.mode==='final'&&!S.fin?'simulado':'treino';
+  // Do not expose answer keys when the correction is not validated or still hidden.
+  let texto=professorVozQuestaoContexto(q,qi,valid);
+  if(!valid)return {texto,phase,review:{valid:false}};
+  const marked=L[submitted]||'',correct=L[q.a],wrong=submitted!==q.a;
+  const current={resultado:wrong?'Resposta errada':'Resposta correta',marcada:marked,textoMarcado:q.o[submitted]||'',correta:correct,textoCorreto:q.o[q.a],motivoDeclarado:wrong?S.why[qi]||'Não informado pelo aluno':'Não se aplica'};
+  if(wrong){
+    const ajustes=CORRECOES_ALTERNATIVAS[q.id]?.[submitted]||[];
+    current.trechosDeReferencia=ajustes.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&q.o[submitted]?.includes(x[0])).slice(0,6);
+    current.errosAnterioresRelacionados=errosEscopo().filter(e=>e.q!==qi&&!e.res&&QB[e.q]?.m===q.m&&q.t&&QB[e.q]?.t===q.t&&canCorrect(QB[e.q])&&!QB[e.q].anulada&&!['desatualizada','alterada_por_lei','pendente_revisao'].includes(QB[e.q].status_legislativo)).slice(-3).map(e=>{
+      const prev=QB[e.q];return {assunto:prev.t,marcada:L[e.k],correta:L[prev.a],motivoDeclarado:e.why||'Não informado'};
+    });
+  }
+  texto+='\nDiagnóstico da resposta atual (dados; não presumir o raciocínio do aluno): '+JSON.stringify(current);
+  return {texto,phase,review:{valid:true,marked,correct,wrong}};
+}
 /* Ferramentas de estudo: comandos estritos, contexto local e seleção explícita. */
 function buCoachContext(){
  const errors=errosEscopo().filter(e=>!e.res),counts={},topics={};
@@ -8388,7 +8408,7 @@ function act(a,el,ev){
     document.getElementById('bu-error-offer')?.remove();
     document.querySelector('#qm .bu-alt-offer')?.buDismiss?.();
     stopVoice();
-    if(!window.BUProfessor?.questionChat?.())toast('Não foi possível abrir o bate-papo. Confira a professora ao vivo.');
+    if(!window.BUProfessor?.questionChat?.(buQuestionChatSnapshot(QB[qi],qi)))toast('Não foi possível abrir o bate-papo. Confira a professora ao vivo.');
     return;
   }
   if(a==='bu-error-explain'){buErrorOffer(qi,QB[qi],S.sent[qi],true);return}
