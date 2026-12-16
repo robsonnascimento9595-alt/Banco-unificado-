@@ -201,6 +201,32 @@ body.lei-full .lei-leitor .bu-professor-btn{font-size:13px;color:var(--ink)}
 #bu-professor-float{position:fixed;z-index:850;width:60px;height:60px;padding:0;border:2px solid #e8935c;border-radius:50%;background:var(--card);box-shadow:0 3px 12px #0003;touch-action:none;user-select:none;cursor:grab;display:grid;place-items:center}
 #bu-professor-float[data-state=speaking] img{animation:none}#bu-professor-float[data-state=listening]{box-shadow:0 0 0 4px #81ad9c66,0 3px 12px #0003}#bu-professor-float img{animation:none!important;transition:none!important}#bu-professor-float:active{cursor:grabbing}#bu-professor-float img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}#bu-professor-float .bu-professor-mic{position:absolute;right:-2px;bottom:-2px;font:12px/1.3 system-ui;background:var(--card);border:1px solid var(--line);border-radius:50%;padding:3px;pointer-events:none}#bu-professor-float .bu-professor-status{position:absolute;left:50%;top:-27px;transform:translateX(-50%);font:700 11px/1.3 system-ui;white-space:nowrap;padding:4px 8px;border-radius:10px;background:#f9edda;color:#69452c;border:1px solid #e2bb91;pointer-events:none}#bu-professor-float .bu-professor-status:empty{display:none}#bu-professor-float[data-state=listening] .bu-professor-status{background:#e2f0e7;color:#28513d;border-color:#91bba3}#bu-professor-float[data-state=speaking] .bu-professor-status{background:#ffe0bd;color:#77401a}#bu-professor-float[data-state=muted] .bu-professor-status,#bu-professor-float[data-state=error] .bu-professor-status{background:#eee;color:#444;border-color:#bbb}
 </style>
+<style>
+/* Questões em tela cheia: leitura limpa, sem mudar a correção nem o progresso. */
+.alt.cut:not(.ok):not(.bad){display:none!important}
+.bu-cut-restore{display:block;margin:7px 0 0 auto;border:0;background:transparent;color:var(--mut);font:600 12px/1.4 system-ui;cursor:pointer;padding:5px 2px}
+.bu-qfocus-controls{display:none}
+body.bu-qfocus #app .qh,body.bu-qfocus #app .qb,body.bu-qfocus #app .tb,body.bu-qfocus #app .snav{display:none!important}
+body.bu-qfocus #app .qm{max-width:1100px;width:100%;box-sizing:border-box;padding:clamp(8px,2vw,24px) clamp(10px,3vw,32px) max(20px,env(safe-area-inset-bottom));margin:auto}
+body.bu-qfocus #app .qcard{padding:clamp(8px,2vw,22px)!important;border:0;border-radius:0;background:transparent;min-width:0}
+body.bu-qfocus #app .qcard>:not(.q-anot-area):not(.gabh):not(.bu-qfocus-controls){display:none!important}
+body.bu-qfocus #app .q-anot-area>:not(.apoio):not(.qimg):not(.stemwrap):not(.alts):not(.bu-cut-restore):not(.bu-alt-offer):not(canvas):not(svg){display:none!important}
+body.bu-qfocus #app .qcard .lei-anotbar{display:none!important}
+body.bu-qfocus #app .stemwrap{margin:0 0 clamp(12px,2vw,24px)}
+body.bu-qfocus #app .stem,body.bu-qfocus #app .qtext{line-height:1.55;overflow-wrap:anywhere}
+body.bu-qfocus #app .alts{gap:clamp(7px,1.2vw,14px)}
+body.bu-qfocus #app .alt{gap:clamp(7px,1.3vw,14px);padding:clamp(7px,1.1vw,14px);align-items:flex-start;min-width:0}
+body.bu-qfocus #app .alt.oth:not(.cut){display:flex}
+body.bu-qfocus #app .alt .body{min-width:0}
+body.bu-qfocus #app .alt .cutb{width:34px;height:34px;opacity:.65}
+body.bu-qfocus .bu-qfocus-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+body.bu-qfocus .bu-qfocus-top{margin:0 0 8px}
+body.bu-qfocus .bu-qfocus-bottom{margin:16px 0 0;padding-bottom:64px}
+body.bu-qfocus .bu-qfocus-bottom .btn{flex:1;min-width:120px}
+body.bu-qfocus:not(.bu-qfocus-corrected) #bu-professor-float,body.bu-qfocus:not(.bu-qfocus-corrected) #bu-error-offer{display:none!important}
+body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
+@media(max-width:480px){body.bu-qfocus #app .qm{padding-inline:8px}body.bu-qfocus #app .qcard{padding:6px!important}body.bu-qfocus #app .alt .lt{width:28px;height:28px}body.bu-qfocus #app .alt .cutb{width:30px}}
+</style>
 </head>
 <body>
 <style>
@@ -4575,6 +4601,7 @@ function buTrilhaPage(){
 
 const PAGES={home,'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
+  BU_QFOCUS=false;document.body.classList.remove('bu-qfocus','bu-qfocus-corrected');
   document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
   const enteringHome=r==='home'&&(first||buGuideLastScreen!=='home'),initialResume=first&&buGuideState().pending?.r===r&&buGuideCycleMatch(buGuideState().pending);
@@ -7965,12 +7992,15 @@ async function iaExplain(qi){const s=await use('sample'),box=$('iaexp');if(!s||!
   catch(e){const b=$('iaexp');if(b)b.innerHTML=`<p class="mut">${e&&e.code==='rate_limited'?'Muitos pedidos seguidos. Tente daqui a pouco.':'Não foi possível gerar a explicação agora.'}</p>`}}
 
 /* ---------- tela da questão ---------- */
+let BU_QFOCUS=false;
+function buQFocusSync(shown=false){document.body.classList.toggle('bu-qfocus',!!(BU_QFOCUS&&SET&&S?.tab==='q'));document.body.classList.toggle('bu-qfocus-corrected',!!(BU_QFOCUS&&SET&&S?.tab==='q'&&shown));}
 function quiz(){
+  buQFocusSync();
   document.getElementById('bu-error-offer')?.remove();
   leiAnotStop();
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],done=SET.qs.filter(i=>S.sent[i]!==undefined).length,fav=LS.get(P+'fav',[]).some(x=>x.q===qi);
   $('app').innerHTML=`<header class="qh"><div class="qhr"><button class="ib" data-go="home" aria-label="Voltar ao início">${ic('back')}</button><div class="qht"><b>${esc(S.tab==='q'?q.m:SET.title)}</b><small>${esc(S.tab==='q'?fonte(q):SET.title)}</small></div>
-  <button class="ib ${fav?'on':''}" data-act="fav" aria-label="Favoritar">${ic('bm')}</button><div class="mw"><button class="ib" data-act="aa" aria-label="Tamanho da letra">Aa</button><div class="mn" id="aa" hidden><div class="mrow"><button data-act="fs-">A−</button><button data-act="fs+">A+</button></div></div></div>
+  ${S.tab==='q'?'<button class="ib" data-act="bu-qfocus" aria-label="Tela cheia" title="Tela cheia">⛶</button>':''}<button class="ib ${fav?'on':''}" data-act="fav" aria-label="Favoritar">${ic('bm')}</button><div class="mw"><button class="ib" data-act="aa" aria-label="Tamanho da letra">Aa</button><div class="mn" id="aa" hidden><div class="mrow"><button data-act="fs-">A−</button><button data-act="fs+">A+</button></div></div></div>
   <div class="mw"><button class="ib" data-act="menu" aria-label="Menu">${ic('more')}</button><div class="mn" id="mn" hidden>${[['q','Questões'],['m','Mapa'],['e','Erros'],['r','Resultado']].map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}
   <button data-act="mode">${S.mode==='final'?'Modo simulado (gabarito no final) · trocar':'Modo aprendizagem (gabarito na hora) · trocar'}</button><button data-act="rv">${S.rv[qi]?'Desmarcar revisão':'Marcar para revisão'}</button><button data-act="audio">${LS.get(P+'audio',false)?'Áudio no erro: ligado':'Áudio no erro: desligado'}</button><button data-act="clr">Limpar marcas da questão</button><button data-act="copyq">📋 Copiar questão</button>${S.fin?'':'<button data-act="fin">Finalizar</button>'}</div></div></div></header>
   <div class="qb"><div class="qbr"><span class="clk">${ic('clock')}<span id="qtm">${mmss(S.qt[qi]||0)}</span></span><button class="cb tbt tmap ${S.tab==='m'?'on':''}" data-tab="${S.tab==='m'?'q':'m'}">${S.tab==='m'?'Questão':'Mapa'}</button><span class="cnt">${S.cur+1} de ${n}</span><span class="pgb"><i style="width:${Math.round(done*100/n)}%"></i></span><button class="cb" data-act="prev" aria-label="Anterior" ${S.cur?'':'disabled'}>${ic('cl')}</button><button class="cb" data-act="next" aria-label="Próxima" ${S.cur<n-1?'':'disabled'}>${ic('cr')}</button><button class="cb tbt" data-act="copyq" aria-label="Copiar questão">📋</button></div></div>
@@ -8134,6 +8164,7 @@ function questao(m){
   leiAnotStop();
   {const q0=QB[SET.qs[S.cur]];if(q0&&(q0.orig||q0.fmt)&&!OG.has('x'+q0.id)){OG.add(q0.id);OG.add('x'+q0.id)}}
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],sent=S.sent[qi],g=gab(q),shown=sent!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
+  buQFocusSync(shown);
   const apoio=q.txt?txOf(q.txt):null;
   const apoioVisivel=apoio&&(apoio.t?.trim()||apoio.seg?.length
     ||(apoio.cab&&!/^Atenção: (?:Para responder às questões de números \d+ a \d+, considere a Constituição Federal de 1988|Considere a Constituição Federal de 1988 para responder às questões de números \d+ a \d+)\.$/i.test(apoio.cab.trim())));
@@ -8142,7 +8173,7 @@ function questao(m){
   const pv=PROVAS[q.prova]||{};const badge=g==='prov'?'<span class="chip w">Gabarito preliminar</span>':g==='pend'?`<span class="chip b">${pv.gabarito==='a_confirmar'?'Gabarito a confirmar':'Correção pendente'}</span>`:g==='pos'?'<span class="chip">Gabarito pós-recursos</span>':g==='prop'?'<span class="chip">Comentário didático</span>':'<span class="chip">Gabarito definitivo</span>';
   const nota=k=>NOTAS_ALTERNATIVAS[q.id]?.[k]||x[k];
   const order=shown?[q.a].concat([0,1,2,3,4].filter(k=>k!==q.a)):[];
-  m.innerHTML=`<div class="qcard q-anot-host"><details class="meta" ${OG.has(qi)?'open':''}><summary class="qi" aria-label="Detalhes da questão: fonte e tempo">ⓘ <span>fonte e tempo</span></summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
+  m.innerHTML=`<div class="qcard q-anot-host"><div class="bu-qfocus-controls bu-qfocus-top"><span class="mut">${S.cur+1} / ${n}</span><button class="sm" data-act="bu-qfocus" aria-label="Sair da tela cheia">⛶ Sair</button></div><details class="meta" ${OG.has(qi)?'open':''}><summary class="qi" aria-label="Detalhes da questão: fonte e tempo">ⓘ <span>fonte e tempo</span></summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
   <div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 ${OG.has(qi)?'Esconder':'Ver'} no caderno original</button>${q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':''}</div>
   <div id="ogw" ${OG.has(qi)?'':'hidden'}>${OG.has(qi)?origHTML(q.seg,q.pg):''}</div>
   <div class="tt"><span>${esc(fonteLonga(q))}</span><span style="margin-left:auto">Simulado: <b id="tm">${fmt(SET.dur-S.used)}</b></span><button data-act="pause">${S.paused&&!S.fin?'▶ Continuar':'⏸ Pausar'}</button></div></details>
@@ -8161,8 +8192,9 @@ function questao(m){
     if(ajustes.length)c+=' corrigida';
     const explicacao=buErrorOfferEligible(q,sent,shown)&&k===Number(sent)?buErroRodapeHTML(q,k):'';
     const status=shown?(k===q.a?'<div class="exp"><b>Gabarito oficial.</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
-    const right=shown?(k===q.a?ic('ck'):k===sent?ic('x'):ic('x')):isSel?ic('ck'):ic('x');
-    return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="${cut[k]?'Desfazer risco da':'Riscar a'} alternativa ${L[k]}">${right}</button></div>`}).join('')}</div>
+    const right=shown&&k===q.a?ic('ck'):ic('x');
+    return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>`}).join('')}</div>
+  ${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length?`<button type="button" class="bu-cut-restore" data-act="bu-restore-cuts">Restaurar eliminadas (${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length})</button>`:''}
   </div>${shown&&!q.anulada?`<button class="othb" data-act="outras">${OUTRAS.has(qi)?'▴ Esconder as outras alternativas':`▾ Ver as outras alternativas (${[0,1,2,3,4].filter(k=>k!==q.a&&k!==sent).length})`}</button>`:''}
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
   ${sent!==undefined&&!shown&&g!=='pend'?'<div class="gabh pend">Resposta confirmada. Modo simulado: o gabarito aparece ao finalizar.</div>':''}
@@ -8182,7 +8214,7 @@ function questao(m){
   ${confiancaHTML(qi,shown,q)}
   ${shown&&!q.anulada&&distratorTags(q).length?`<details class="peg"><summary>Treino de distratores · sinais para conferir</summary><p>${distratorTags(q).map(esc).join(' · ')}</p><p class="mut">Pistas de atenção, não regras de gabarito. Confira as justificativas disponíveis de cada alternativa.</p></details>`:''}
   <div class="actions"><button class="btn" data-act="send">${sent!==undefined?'Confirmar de novo':'Confirmar resposta'}</button>${buTrilhaFimContext()?S.fin?'<button class="btn ghost" data-act="trilha-fim-proximo">Fechar e avançar para o próximo bloco ›</button>':'<button class="btn" data-act="trilha-finalizar-bloco">Concluir questões do bloco</button>':''}</div>
-  <details class="meta mais"><summary>Mais opções</summary><div class="actions">${S.fin?'':'<button class="btn ghost" data-act="fin">Finalizar</button>'}<button class="btn ghost" data-act="prev" ${S.cur?'':'disabled'}>‹ Anterior</button><button class="btn ghost" data-act="next" ${S.cur<n-1?'':'disabled'}>Próxima ›</button></div></details></div>
+  <div class="bu-qfocus-controls bu-qfocus-bottom"><button class="sm" data-act="prev" ${S.cur?'':'disabled'} aria-label="Anterior">‹</button>${sent===undefined?'<button class="btn" data-act="send">Confirmar resposta</button>':shown&&buErrorOfferEligible(q,sent,shown)?'<button class="btn ghost" data-act="bu-error-explain">Explicar erro</button>':shown?'<button class="btn ghost" data-act="bu-question-chat">Perguntar à professora</button>':'<button class="btn ghost" data-act="send">Confirmar de novo</button>'}<button class="sm" data-act="${S.cur<n-1?'next':'fin'}" ${S.cur<n-1||!S.fin?'':'disabled'}>${S.cur<n-1?'Próxima ›':'Finalizar'}</button></div><details class="meta mais"><summary>Mais opções</summary><div class="actions">${S.fin?'':'<button class="btn ghost" data-act="fin">Finalizar</button>'}<button class="btn ghost" data-act="prev" ${S.cur?'':'disabled'}>‹ Anterior</button><button class="btn ghost" data-act="next" ${S.cur<n-1?'':'disabled'}>Próxima ›</button></div></details></div>
   <button class="snav l" data-act="prev" aria-label="Anterior" ${S.cur?'':'disabled'}>${ic('cl')}</button><button class="snav r" data-act="${S.cur<n-1?'next':'fin'}" aria-label="${S.cur<n-1?'Próxima':'Finalizar'}" ${S.cur<n-1||!S.fin?'':'disabled'}>${ic(S.cur<n-1?'cr':'ck')}</button>
   <div class="tb"><div class="tbi">${toolbar(q)}</div></div>`;
   if(buErrorOfferEligible(q,sent,shown)){buErroRodapeCarregar(qi,q,sent,shown);buErrorOffer(qi,q,sent);}
@@ -8300,7 +8332,7 @@ function setupItems(qi){document.querySelectorAll('.it').forEach(el=>{let pts=nu
 
 /* ---------- toques ---------- */
 function tapWord(w,qi){snap(qi);const key=w.dataset.z+':'+w.dataset.i,mk=S.mk[qi]=S.mk[qi]||{},c=TOOL==='mark'?'my':'mb';if(mk[key]===c){delete mk[key];w.classList.remove(c)}else{w.classList.remove('my','mg','mp','mb');mk[key]=c;w.classList.add(c)}save()}
-function toggleCut(qi,k){snap(qi);const c=S.cut[qi]=S.cut[qi]||{};if(c[k])delete c[k];else{c[k]=1;if(S.ans[qi]===k){delete S.ans[qi];if(S.sent[qi]!==undefined)delete S.sent[qi]}}save();questao($('qm'))}
+function toggleCut(qi,k){if(S.sent[qi]!==undefined&&canCorrect(QB[qi])&&(S.mode!=='final'||S.fin))return;const existing=S.cut[qi]||{};if(!existing[k]&&QB[qi].o.filter((_,i)=>!existing[i]).length<=1)return toast('Mantenha pelo menos uma alternativa');snap(qi);const c=S.cut[qi]=S.cut[qi]||{};if(c[k])delete c[k];else{c[k]=1;if(S.ans[qi]===k){delete S.ans[qi];if(S.sent[qi]!==undefined)delete S.sent[qi]}}save();questao($('qm'))}
 function selAlt(qi,k){const prev=S.ans[qi];if(prev===k)return;snap(qi);const h=S.hist[qi]=S.hist[qi]||[];h.push(prev===undefined?-1:prev);if(h.length>20)h.shift();
   if(k===undefined)delete S.ans[qi];else S.ans[qi]=k;if(S.sent[qi]!==undefined&&S.sent[qi]!==k)delete S.sent[qi]}
 let sw=null,supp=false,lastTap={w:null,t:0};
@@ -8325,7 +8357,7 @@ document.addEventListener('click',e=>{
     const prev=S.ans[qi];lastTap={w,t:now,prev,snapped:false};
     if((S.cut[qi]||{})[k])return toast('Alternativa riscada: toque no × para desfazer');
     const hadSent=S.sent[qi]!==undefined;if(prev!==k)lastTap.snapped=true;selAlt(qi,k);save();
-    if(hadSent&&S.sent[qi]===undefined)questao($('qm'));else{document.querySelectorAll('.alt').forEach(x=>{const on=+x.dataset.k===k;x.classList.toggle('sel',on);const b=x.querySelector('.cutb');if(b)b.innerHTML=ic(on?'ck':'x')});const u=document.querySelector('.tbi [data-act=undo]');if(u){u.disabled=false;u.style.opacity=''}}return}
+    if(hadSent&&S.sent[qi]===undefined)questao($('qm'));else{document.querySelectorAll('.alt').forEach(x=>{const on=+x.dataset.k===k;x.classList.toggle('sel',on);const b=x.querySelector('.cutb');if(b)b.innerHTML=ic('x')});const u=document.querySelector('.tbi [data-act=undo]');if(u){u.disabled=false;u.style.opacity=''}}return}
   const w=e.target.closest('.stem .w');if(w&&!inkOn)tapWord(w,qi)});
 
 /* ---------- marca-texto por seleção ---------- */
@@ -8454,6 +8486,8 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='bu-qfocus'){if(!SET||S?.tab!=='q')return;BU_QFOCUS=!BU_QFOCUS;if(BU_QFOCUS)window.BUProfessor?.close();quiz();window.scrollTo(0,0);return;}
+  if(a==='bu-restore-cuts'){if(!SET||S?.tab!=='q')return;const id=SET.qs[S.cur];snap(id);delete S.cut[id];save();questao($('qm'));return;}
   if(a==='trilha-atalho'){ev?.preventDefault();ev?.stopPropagation();return buTrilhaShortcut(el.dataset.id,el);}
   if(a==='escada-materia'){if(!BU_TRILHA.some(g=>g.id===el.dataset.id))return;LS.set(P+'escada-materia-v1',el.dataset.id);const host=$('bu-stair');if(host){host.outerHTML=buEscadaHTML(buCicloFila(),el.dataset.id)}return;}
   if(a==='guia-abrir'){buGuideOffer();return;}
@@ -8575,7 +8609,7 @@ function act(a,el,ev){
     if(SET.kind==='esp'&&firstSend){const s=LS.get(P+'srs',{}),c=s[qi]||{l:0};if(ok){c.l++;if(c.l>=INT.length)delete s[qi];else{c.due=addDays(today(),INT[c.l]);s[qi]=c}}LS.set(P+'srs',s)}
     BU_ERROR_OFFER_DISMISSED.delete(buErrorOfferKey(qi,k));save();quiz();
     if(S.mode==='final'&&!S.fin)toast('Resposta confirmada · gabarito no final');else if(q.anulada)toast('Questão anulada: ponto para todos');else if(ok)toast('✅ Você acertou!',1);else if(!buErrorOffer(qi,q,k))speakErr(q,k);
-    const h=document.querySelector('#qm .gabh');if(h)h.scrollIntoView({block:'center',behavior:'smooth'});return}
+    const h=document.querySelector('#qm .gabh');if(h&&!BU_QFOCUS)h.scrollIntoView({block:'center',behavior:'smooth'});return}
   if(a==='clr'){snap(qi);delete S.mk[qi];delete S.sk[qi];delete S.cut[qi];delete S.vx[qi];save();questao(m);return}
   if(a==='copyq'){const q=QB[qi],s=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi];copy(`[${q.m}] ${q.e}\nCerta: ${q.a==null?'(gabarito pendente)':L[q.a]+') '+q.o[q.a]}`+(s===undefined?'\nMarquei: (em branco)':s===q.a?`\nMarquei: ${L[s]}) (acertei)`:`\nMarquei: ${L[s]}) ${q.o[s]}`));return}
   if(a==='ink'){leiAnot?.read();inkOn=!inkOn;$('sw').classList.toggle('inkon',inkOn);el.textContent=inkOn?'✋ Parar de escrever':'✏️ Escrever no enunciado';return}
