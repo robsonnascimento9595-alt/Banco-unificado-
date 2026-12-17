@@ -3473,7 +3473,9 @@ const DPE_ASSUNTOS_CORRELATOS = new Set([
   'fcc-mpe-al-2026-14-t004-q54','fcc-mpe-al-2026-14-t004-q55','fcc-mpe-al-2026-14-t004-q56',
   'fcc-mpe-al-2026-14-t004-q60','fcc-mpe-pi-2025-10-t002-q50',
   'fcc-trt-6-2025-f06-t005-q17','fcc-trt-6-2025-f06-t005-q38','fcc-trt-6-2025-f06-t005-q43',
-  'fcc-trt-6-2025-f06-t005-q48'
+  'fcc-trt-6-2025-f06-t005-q48',
+  // DPE-AM 2023: responsabilidade do Estado (CF, art. 37, § 6º) e administração de materiais (Anexo II).
+  'fcc-dpe-am-2023-b-t001-q28','fcc-dpe-am-2023-b-t001-q59','fcc-dpe-am-2023-b-t001-q60'
 ]);
 const DPE_ASSUNTOS_FORA = new Set([
   // Composição, provimento e competências específicas de tribunais, além de detalhes de outras carreiras.
@@ -4091,9 +4093,9 @@ function buPrioridadeFonte(){
 }
 const buTrilhaBlocos=()=>BU_TRILHA.flatMap(g=>g.blocos);
 /* Curadoria cruzada: questões reais do próprio acervo cuja fundamentação constitucional é direta; sem alterar a disciplina original. */
-const BU_CF_QUESTOES_CRUZADAS={"cf5":["fcc-mpe-ap-2026-a01-t003-q31","fcc-trt-1-2025-r18-t001-q23","fcc-trt-6-2025-f06-t005-q23"],"cf6":["fcc-trt-6-2025-f06-t005-q50"],"cf37":["fcc-trt-1-2025-r18-t001-q40","fcc-cpu-pe-2026-48-t004-q49","fcc-mpe-al-2026-14-t004-q41"],"cf44":["fcc-mpe-ap-2026-a01-t003-q34"],"cf70":["fcc-mpe-ap-2026-a01-t003-q30","fcc-al-ms-2026-25-t002-q51"],"cf163":["fcc-mpe-ap-2026-a01-t003-q24","fcc-cpu-pe-2026-48-t004-q58","fcc-mpe-al-2026-14-t004-q60"],"cf170":["fcc-al-ms-2026-25-t002-q56"]};
+const BU_CF_QUESTOES_CRUZADAS={"cf5":["fcc-mpe-ap-2026-a01-t003-q31","fcc-trt-1-2025-r18-t001-q23","fcc-trt-6-2025-f06-t005-q23"],"cf6":["fcc-trt-6-2025-f06-t005-q50"],"cf37":["fcc-dpe-am-2023-b-t001-q28","fcc-dpe-am-2022-ago-b-t004-q29","fcc-trt-1-2025-r18-t001-q40","fcc-cpu-pe-2026-48-t004-q49","fcc-mpe-al-2026-14-t004-q41"],"cf44":["fcc-mpe-ap-2026-a01-t003-q34"],"cf70":["fcc-mpe-ap-2026-a01-t003-q30","fcc-al-ms-2026-25-t002-q51"],"cf163":["fcc-mpe-ap-2026-a01-t003-q24","fcc-cpu-pe-2026-48-t004-q58","fcc-mpe-al-2026-14-t004-q60"],"cf170":["fcc-al-ms-2026-25-t002-q56"]};
 /* Curadoria temática adicional: preserva questão, gabarito e prova de origem. */
-const BU_DPE_VINCULOS_ADICIONAIS={"gpess":["fcc-trt-15-2025-25-t005-q44","fcc-trt-15-2025-25-t005-q46","fcc-trt-15-2025-25-t005-q47","fcc-al-ms-2026-25-t002-q74","fcc-cpu-pe-2026-48-t004-q41","fcc-cpu-pe-2026-48-t004-q48","fcc-cpu-pe-2026-48-t004-q50","fcc-cpu-pe-2026-48-t004-q51","fcc-cpu-pe-2026-48-t004-q57","fcc-mpe-al-2026-14-t004-q54","fcc-mpe-pi-2025-10-t002-q50","fcc-trt-6-2025-f06-t005-q43"],"gpodc":["fcc-al-ms-2026-25-t002-q64","fcc-cpu-pe-2026-48-t004-q36","fcc-mpe-al-2026-14-t004-q56"],"gqual":["fcc-al-ms-2026-25-t002-q70","fcc-al-ms-2026-25-t002-q73","fcc-al-ms-2026-25-t002-q79","fcc-cpu-pe-2026-48-t004-q38","fcc-cpu-pe-2026-48-t004-q59"],"gproc":["fcc-al-ms-2026-25-t002-q68","fcc-trt-6-2025-f06-t005-q48"],"gmat":["fcc-al-ms-2026-25-t002-q65"],"gmod":["fcc-al-ms-2026-25-t002-q76","fcc-mpe-al-2026-14-t004-q55"],"adorg":["fcc-al-ms-2026-25-t002-q61"],"adserv":["fcc-al-ms-2026-25-t002-q44"],"cf37":["fcc-cpu-pe-2026-48-t004-q54"],"jinc":["fcc-trt-15-2025-25-t005-q18","fcc-trt-1-2025-r18-t001-q22"],"instcf":["fcc-mpe-se-2026-11-t001-q30"]};
+const BU_DPE_VINCULOS_ADICIONAIS={"gpess":["fcc-trt-15-2025-25-t005-q44","fcc-trt-15-2025-25-t005-q46","fcc-trt-15-2025-25-t005-q47","fcc-al-ms-2026-25-t002-q74","fcc-cpu-pe-2026-48-t004-q41","fcc-cpu-pe-2026-48-t004-q48","fcc-cpu-pe-2026-48-t004-q50","fcc-cpu-pe-2026-48-t004-q51","fcc-cpu-pe-2026-48-t004-q57","fcc-mpe-al-2026-14-t004-q54","fcc-mpe-pi-2025-10-t002-q50","fcc-trt-6-2025-f06-t005-q43"],"gpodc":["fcc-al-ms-2026-25-t002-q64","fcc-cpu-pe-2026-48-t004-q36","fcc-mpe-al-2026-14-t004-q56"],"gqual":["fcc-al-ms-2026-25-t002-q70","fcc-al-ms-2026-25-t002-q73","fcc-al-ms-2026-25-t002-q79","fcc-cpu-pe-2026-48-t004-q38","fcc-cpu-pe-2026-48-t004-q59"],"gproc":["fcc-al-ms-2026-25-t002-q68","fcc-trt-6-2025-f06-t005-q48"],"gmat":["fcc-al-ms-2026-25-t002-q65","fcc-dpe-am-2023-b-t001-q59","fcc-dpe-am-2023-b-t001-q60"],"gorc":["fcc-dpe-am-2023-b-t001-q57","fcc-dpe-am-2022-ago-b-t004-q56"],"adlic4":["fcc-dpe-am-2023-b-t001-q33","fcc-dpe-am-2022-ago-b-t004-q30"],"gmod":["fcc-al-ms-2026-25-t002-q76","fcc-mpe-al-2026-14-t004-q55"],"adorg":["fcc-al-ms-2026-25-t002-q61"],"adserv":["fcc-al-ms-2026-25-t002-q44"],"cf37":["fcc-cpu-pe-2026-48-t004-q54"],"jinc":["fcc-trt-15-2025-25-t005-q18","fcc-trt-1-2025-r18-t001-q22"],"instcf":["fcc-mpe-se-2026-11-t001-q30"]};
 function buTrilhaSet(r,incluirPendentes=false){
  const m=/^trilha-q-([a-z0-9]+)(?:-r(\d+))?$/.exec(r);if(!m)return null;
  const b=buTrilhaBlocos().find(x=>x[0]===m[1]);if(!b)return null;
@@ -5004,7 +5006,8 @@ const DPE_AM_IDS = {
     "fcc-trt-6-2025-f06-t005-q23",
     "fcc-trt-6-2025-f06-t005-q33",
     "fcc-trt-15-2025-25-t005-q32",
-    "fcc-mpe-se-2026-11-t001-q30"
+    "fcc-mpe-se-2026-11-t001-q30",
+    "fcc-dpe-am-2022-ago-b-t004-q15"
   ],
   "institucionais": [
     "fcc-al-ms-2026-25-t002-q40",
