@@ -209,7 +209,7 @@ body.lei-full .lei-leitor .bu-professor-btn{font-size:13px;color:var(--ink)}
 body.bu-qfocus #app .qh,body.bu-qfocus #app .qb,body.bu-qfocus #app .tb,body.bu-qfocus #app .snav{display:none!important}
 body.bu-qfocus #app .qm{max-width:1100px;width:100%;box-sizing:border-box;padding:clamp(8px,2vw,24px) clamp(10px,3vw,32px) max(20px,env(safe-area-inset-bottom));margin:auto}
 body.bu-qfocus #app .qcard{padding:clamp(8px,2vw,22px)!important;border:0;border-radius:0;background:transparent;min-width:0}
-body.bu-qfocus #app .qcard>:not(.q-anot-area):not(.gabh):not(.bu-qfocus-controls){display:none!important}
+body.bu-qfocus #app .qcard>:not(.q-anot-area):not(.gabh):not(.bu-qfocus-controls):not(.bu-origem){display:none!important}
 body.bu-qfocus #app .q-anot-area>:not(.apoio):not(.qimg):not(.stemwrap):not(.alts):not(.bu-cut-restore):not(.bu-alt-offer):not(canvas):not(svg){display:none!important}
 body.bu-qfocus #app .qcard .lei-anotbar{display:none!important}
 body.bu-qfocus #app .stemwrap{margin:0 0 clamp(12px,2vw,24px)}
@@ -679,6 +679,7 @@ body.lei-full .lei-leitor>.lei-fcc{display:inline-flex!important}
 @media (max-width:560px){.lei-top{grid-template-columns:minmax(0,1fr) auto auto!important;gap:6px}.lei-top h3{grid-column:1!important;justify-self:start!important;text-align:left!important;font-size:14.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .lei-top .lei-pos{grid-column:2!important;grid-row:1!important;padding:2px 8px;font-size:12.5px}.lei-top .lei-pos b{font-size:14px}.lei-top .lei-pos small{font-size:11px}
 .lei-top .lei-tbtn{grid-column:3!important;grid-row:1!important;flex-wrap:nowrap}.lei-top .lei-tbtn .tx{display:none}.lei-top .lei-tbtn button{min-width:40px;padding:6px 10px}.lei-top .lei-prog{grid-row:2}}
+.bu-origem{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 0 10px;font-size:14px;line-height:1.35}.bu-origem b{font-weight:800}.bu-origem span{font-size:12.5px;opacity:.75}
 .fcc-selo{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fde0d2;color:#9a2d10;margin:0 0 8px}.fcc-selo svg{width:16px;height:16px}
 details.meta>summary.qi{font-size:15px;color:var(--g7);font-weight:800;width:max-content;cursor:pointer}details.meta>summary.qi span{font-size:12.5px;font-weight:600;color:var(--mut)}
 .qchips{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none;align-items:center}.qchips button{flex:none;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px;white-space:nowrap}.qchips button b{background:var(--gold2);color:var(--g9);border-radius:999px;padding:0 7px;font-size:12.5px}.qchips button svg{color:var(--g7);width:18px;height:18px}.qchips button.on{background:var(--gold);border-color:var(--gold);color:#fff}.qchips.mot button{padding:6px 11px;font-size:13px}
@@ -3941,6 +3942,13 @@ const buFccRotulo=q=>buFccAdaptada(q)?'FCC — adaptada à legislação (não é
 const fonte=q=>{const p=PROVAS[q.prova]||{};if(q.origem==='autoral'||q.autoria)return ['Autoral: '+(q.autoria||'não identificada'),q.ano||'ano não cadastrado','Prova-alvo: '+(q.prova_alvo||'não cadastrada'),'Não oficial FCC'].join(' • ');return [p.banca==='FCC'?buFccRotulo(q):p.banca||'Origem não confirmada',p.ano,p.orgao||p.concurso,p.cargo,p.tipo?'Tipo '+p.tipo:null,q.num?'Q'+q.num:null].filter(Boolean).join(' • ')};
 const fonteLonga=q=>{const p=PROVAS[q.prova]||{};return[p.banca,p.concurso,p.ano,p.cargo?'Cargo '+p.cargo:'',p.tipo?'tipo '+p.tipo:'','Questão '+q.num].filter(Boolean).join(' · ')};
 
+// Selo visível em toda questão real da FCC: banca, ano e órgão da prova de origem.
+function buOrigemHTML(q){
+  const p=PROVAS[q?.prova];if(!p||p.banca!=='FCC'||q.origem==='autoral'||q.autoria)return '';
+  const org=p.orgao||p.concurso,nome=p.concurso&&p.concurso!==org?p.concurso:'';
+  return `<div class="bu-origem"><b>${esc([p.banca,p.ano,org].filter(Boolean).join(' · '))}</b>${nome?`<span>${esc(nome)}</span>`:''}</div>`;
+}
+
 /* ---------- números ---------- */
 function score(r,set,st){st=st||Object.assign(blank(),estadoConjunto(r));let ok=0,bad=0;set.qs.forEach(i=>{const s=st.sent[i],q=QB[i];if(s===undefined||!q||!canCorrect(q))return;isOk(q,s)?ok++:bad++});const done=ok+bad;return{ok,bad,done,n:set.qs.length,pct:done?Math.round(ok*100/done):0,st}}
 function stats(){const lg=logEscopo(),td=today(),t=lg.filter(x=>x.d===td),tok=t.filter(x=>x.ok).length,aok=lg.filter(x=>x.ok).length,tm=LS.get(P+'time',{});return{lg,tn:t.length,tok,tp:t.length?Math.round(tok*100/t.length):0,an:lg.length,aok,abad:lg.length-aok,ap:lg.length?Math.round(aok*100/lg.length):0,t,tt:tm[td]||0,ta:Object.values(tm).reduce((a,b)=>a+b,0),uq:new Set(lg.filter(x=>x.q).map(x=>x.q)).size}}
@@ -5639,7 +5647,7 @@ function leiDiagPagina(n,finalizado=false){
   const {q,sig}=v.get(pend),apoio=q.txt?txOf(q.txt):null;
   const restantes=sess.fila.filter(id=>v.has(id)&&sess.assinaturas[id]===v.get(id).sig&&!Object.hasOwn(sess.respostas,id)).length;
   pageWrap('home','Diagnóstico de conhecimento',leiNav()+voltar+`<section class="card q-anot-host"><h3>${esc(n.nome)} · ${feito+1}/${feito+restantes}</h3><p class="mut">${esc(fonte(q))}${gab(q)==='prov'?' · gabarito preliminar':''} · Sem consulta</p>
-  ${calcBoardHTML(q)}<div class="q-anot-area">${apoio?`<details open><summary>Texto de apoio</summary><div style="white-space:pre-wrap;font-family:Literata,serif">${apoio.cab?esc(apoio.cab)+'<br>':''}${words(apoio.t||'','tx')}</div>${apoio.seg?.length?origHTML(apoio.seg,q.pg):''}</details>`:''}
+  ${buOrigemHTML(q)}${calcBoardHTML(q)}<div class="q-anot-area">${apoio?`<details open><summary>Texto de apoio</summary><div style="white-space:pre-wrap;font-family:Literata,serif">${apoio.cab?esc(apoio.cab)+'<br>':''}${words(apoio.t||'','tx')}</div>${apoio.seg?.length?origHTML(apoio.seg,q.pg):''}</details>`:''}
   ${q.seg&&q.pg?`<details><summary>Ver caderno original da FCC</summary>${origHTML(q.seg,q.pg)}</details>`:''}
   <div class="stem" style="white-space:pre-wrap">${q.it?stemHTML(q).replace(/<button class="vb"[^>]*><\/button>/g,''):words(q.e,'s')}</div>
   ${(q.img||[]).filter(src=>typeof src==='string'&&/^data:image\//.test(src)).map(src=>`<img class="qimg" src="${esc(src)}" alt="Imagem da questão">`).join('')}
@@ -7823,7 +7831,7 @@ function buscaPage(){pageWrap('questoes','Buscar questões',seletorEstudo()+`<in
 function avisosPage(){const a=avisos();pageWrap('','Avisos',a.length?a.map(x=>`<button class="lnk" data-go="${x[1]}"><span style="flex:1">${esc(x[0])}</span>${ic('cr')}</button>`).join(''):'<p class="mut">Tudo em dia. 👏</p>');audCard()}
 function audCard(){const pg=document.querySelector('main')||document.body;const d=document.createElement('div');d.className='card';d.style.marginTop='14px';d.innerHTML='<b>🤖 Robô de auditoria</b><p class="mut sm">Carregando…</p>';pg.appendChild(d);fetch('dados/auditoria.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const u='https://github.com/robsonnascimento9595-alt/Banco-unificado-/blob/main/AUDITORIA.md';const m=(j.mudancas||[]).map(x=>esc(x.nome)).join(', ');d.innerHTML=`<b>🤖 Robô de auditoria</b><p class="sm" style="margin:6px 0">Última checagem: ${esc(j.data)} · 🔴 ${j.erro} erros · 🟡 ${j.alerta} alertas</p>${m?`<p class="sm" style="margin:6px 0;color:#b3261e">⚖️ Lei mudou: ${m}</p>`:''}<a class="sm" href="${u}" target="_blank" rel="noopener">Ver relatório completo</a>`}).catch(()=>{d.querySelector('p').textContent='Relatório ainda não gerado.'})}
 function markPage(){const rv=LS.get(P+'rvl',[]).filter(x=>noEscopo(QB[x.q])),fv=LS.get(P+'fav',[]).filter(x=>noEscopo(QB[x.q]));
-  const item=(x,kind)=>{const q=QB[x.q],s=getSet(x.r);if(!q||!s)return'';return`<div class="card"><div class="mut">${esc(q.m)} · ${esc(s.title)}</div><p>${esc(q.e).replace(/\n/g,'<br>')}</p><div class="row"><button class="btn" data-act="openq" data-r="q-${slug(x.q)}" data-q="${x.q}">Abrir questão</button><button class="btn ghost" data-act="unmark" data-kind="${kind}" data-r="${x.r}" data-q="${x.q}">Tirar</button></div></div>`};
+  const item=(x,kind)=>{const q=QB[x.q],s=getSet(x.r);if(!q||!s)return'';return`<div class="card"><div class="mut">${esc(q.m)} · ${esc(s.title)}</div>${buOrigemHTML(q)}<p>${esc(q.e).replace(/\n/g,'<br>')}</p><div class="row"><button class="btn" data-act="openq" data-r="q-${slug(x.q)}" data-q="${x.q}">Abrir questão</button><button class="btn ghost" data-act="unmark" data-kind="${kind}" data-r="${x.r}" data-q="${x.q}">Tirar</button></div></div>`};
   pageWrap('revisoes','Marcadas',seletorEstudo()+`<h3>Marcadas para revisão (${rv.length})</h3>${rv.length?rv.slice().reverse().map(x=>item(x,'rvl')).join(''):'<p class="mut">No menu ⋮ da questão, toque em “Marcar para revisão”.</p>'}<h3>Favoritas (${fv.length})</h3>${fv.length?fv.slice().reverse().map(x=>item(x,'fav')).join(''):'<p class="mut">Toque no marcador do topo da questão.</p>'}`)}
 
 /* ---------- caderno de erros ---------- */
@@ -7833,7 +7841,7 @@ function errBody(){const all=errosEscopo(),td=today(),pend=all.filter(e=>!e.res)
   <div class="row" style="margin-bottom:12px"><button class="btn gold" data-go="rev-erros">🔁 Refazer estes erros</button><button class="btn ghost" data-act="copyerr">📋 Copiar erros</button></div>
   ${mots.length?`<div class="qchips mot"><span class="mut">Motivo:</span><button class="${erM?'':'on'}" data-erm="">Todos</button>${mots.map(m=>`<button class="${erM===m?'on':''}" data-erm="${esc(m)}">${esc(m)}</button>`).join('')}</div>`:''}
   ${list.length?list.map(e=>{const q=QB[e.q],t=getSet(e.r);return`<div class="card er-item"><div class="mut">${esc(q.m)} · ${esc(q.t||'')} · ${t?esc(t.title):''} · ${br(e.day)}${e.res?' · <span class="tag ok">revisado ✓</span>':''}</div>
-  ${prioridadeQuestaoHTML(q)}${referenciaQuestaoHTML(q)}<p>${esc(q.e).replace(/\n/g,'<br>')}</p><p><b style="color:var(--bad)">Você marcou ${L[e.k]})</b> ${esc(q.o[e.k])}</p>${e.why?`<p><span class="tag bad">Motivo: ${esc(e.why)}</span></p>`:''}<p class="mut">Onde errou: ${esc((q.x||[])[e.k]||'Comentário ainda não preparado.')}</p>
+  ${buOrigemHTML(q)}${prioridadeQuestaoHTML(q)}${referenciaQuestaoHTML(q)}<p>${esc(q.e).replace(/\n/g,'<br>')}</p><p><b style="color:var(--bad)">Você marcou ${L[e.k]})</b> ${esc(q.o[e.k])}</p>${e.why?`<p><span class="tag bad">Motivo: ${esc(e.why)}</span></p>`:''}<p class="mut">Onde errou: ${esc((q.x||[])[e.k]||'Comentário ainda não preparado.')}</p>
   <p><b style="color:var(--ok)">Certa ${L[q.a]})</b> ${esc(q.o[q.a])}</p><p>${esc((q.x||[])[q.a]||'')}</p>${q.s?`<details class="simp"><summary><b>💡 Me explique simples</b></summary>${safeHTML(q.s)}</details>`:''}</div>`}).join(''):'<p class="mut">Nenhum erro aqui. 👏</p>'}`}
 function copyErr(){const all=errosEscopo(),td=today(),list=erF==='hoje'?all.filter(e=>e.day===td):all;
   if(!list.length)return toast('Nenhum erro para copiar');
@@ -8243,7 +8251,7 @@ function questao(m){
   <div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 ${OG.has(qi)?'Esconder':'Ver'} no caderno original</button>${q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':''}</div>
   <div id="ogw" ${OG.has(qi)?'':'hidden'}>${OG.has(qi)?origHTML(q.seg,q.pg):''}</div>
   <div class="tt"><span>${esc(fonteLonga(q))}</span><span style="margin-left:auto">Simulado: <b id="tm">${fmt(SET.dur-S.used)}</b></span><button data-act="pause">${S.paused&&!S.fin?'▶ Continuar':'⏸ Pausar'}</button></div></details>
-  ${calcBoardHTML(q)}<div class="q-anot-area">${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
+  ${buOrigemHTML(q)}${calcBoardHTML(q)}<div class="q-anot-area">${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
   ${(q.img||[]).map((src,i)=>/^data:image\//.test(src)?`<img class="qimg" src="${esc(src)}" alt="Imagem ${i+1} da questão">`:'').join('')}
   ${fccSelo(q)}${prioridadeQuestaoHTML(q)}
   ${referenciaQuestaoHTML(q)}
