@@ -53,3 +53,12 @@ Este documento estabelece um protocolo; não confirma integração automática e
 - Comparar lotes equivalentes, por disciplina, dificuldade e tamanho, usando uma rubrica de 100 pontos: correção e fundamentação (40), fidelidade ao estilo FCC (25), aderência ao edital (20), qualidade dos distratores e clareza (15). Erro material, ambiguidade sem solução ou conteúdo fora do edital impedem aprovação, independentemente da nota.
 - Publicar a pontuação e o crédito de destaque da IA com melhor desempenho somente após revisão documentada. Informar amostra, critérios, divergências e empates; não inventar notas nem declarar vencedora sem avaliação. Distinguir autoria de melhor desempenho e não atribuir a uma IA contribuições da outra.
 - Após a prova, quando houver caderno e gabarito oficiais, comparar a aderência temática e de estilo dos lotes produzidos previamente, sem confundir coincidência de assunto com previsão exata da questão.
+
+
+## Identificação obrigatória por questão (17/12/2026)
+- Oficial FCC: conservar ID, banca, ano, órgão/concurso, cargo, tipo/caderno e número original; vincular ao caderno e gabarito. Não modificar autoria de questão real.
+- Inédita de IA: registrar `origem: "autoral"`, `autoria: "ChatGPT"` ou `"Claude"` somente quando houver evidência de autoria, `ano` de elaboração, `prova_alvo: "DPE-AM 2027"`, ID único, bloco da trilha, subassunto, fundamento e revisão cruzada. Prova-alvo não é prova de origem.
+- Lote legado sem documentação individual: mostrar autoria não identificada. Não inventar ano, prova ou revisão. O lote CF de 86 itens foi identificado na página original como ChatGPT, com revisão Claude pendente.
+- Priorizar provas anteriores DPE-AM (2019, 2022, 2023) pertinentes ao edital atual e FCC 2025–2026; completar lacunas com questões originais mais elaboradas, sem confundir treinamento com frequência estatística observada.
+- Metas intensivas por disciplina: Constitucional 360; Administrativo 330; Português 300; Administração 270; Legislação da Defensoria 120; Jurídicos e Institucionais 120. Total 1.500, além de 8 simulados de 60. A matriz por degrau está em BU_TREINO_ALVO, no index.html. As metas não significam questões já importadas. A primeira passagem e o progresso anterior são preservados.
+- Claude: elaborar lotes separados e devolver com autoria declarada e justificativas; ChatGPT deve revisar antes da liberação, e vice-versa. Nunca sinalizar revisão realizada sem retorno efetivo. 
