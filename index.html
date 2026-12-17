@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){let v='deus';try{const s=localStorage.getItem('bu-edition-v3');if(['pro','max','deus'].includes(s))v=s}catch(e){}document.documentElement.dataset.edition=v;document.documentElement.dataset.theme=v==='max'?'dark':'light'})();</script>
 <title>Banco Unificado</title>
-<script src="dados/cf-autoral.js?v=2"></script>
+<script src="dados/cf-autoral.js?v=3"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#244e7b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Banco Unificado FCC: aplicativo de estudos para concursos com banco com 540 questões de 9 provas reais da FCC (versão 10) (com a imagem do caderno original de cada questão), uma questão por tela, cronômetro, marca-texto, riscos, anotações, professor particular com mascote, simulados, revisões, painel de desempenho e atualização do banco por arquivos JSON com status legislativo. Visual verde-oliva, creme e dourado, com cabeçalho verde, cartões arredondados e um mascote de óculos acenando na tela inicial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&display=swap" rel="stylesheet">
@@ -3512,7 +3512,7 @@ const buDisciplinaExcluida=q=>/^(inform[aá]tica|matem[aá]tica(?: e racioc[ií]
 function escopoQuestao(q){
  if(!q||buDisciplinaExcluida(q))return 'outros';
  const p=PROVAS[q.prova];
- if(!p||p.banca!=='FCC'||Number(p.ano)<2025||Number(p.ano)>2026)return 'outros';
+ if(!p||p.banca!=='FCC'||(Number(p.ano)<2025&&!(/DPE.?AM|Defensoria Pública do Estado do Amazonas/i.test([p.orgao,p.concurso].join(' '))&&Number(p.ano)>=2019))||Number(p.ano)>2026)return 'outros';
  return questaoDpeAm(q)||Object.values(DPE_AM_IDS).some(ids=>ids.includes(q.id))?'dpe':'outros';
 }
 const noEscopo=q=>escopoQuestao(q)===modoEstudo();
@@ -3903,7 +3903,7 @@ function stemHTML(q){
   if(!q.it)return words(q.e,'s');
   const ctr={i:0},out=[];let items=[];const flush=()=>{if(items.length){out.push(`<div class="its">${items.join('')}</div>`);items=[]}};
   q.e.split('\n').forEach(ln=>{const m=/^(I|II|III|IV|V|VI)[.\-–)]\s*(.*)$/.exec(ln);if(m){items.push(`<div class="it" data-k="${m[1]}"><span class="rn">${m[1]}.</span><div class="itt">${words(m[2],'s',ctr)}</div><button class="vb" data-act="vb" aria-label="Item ${m[1]}: verdadeiro ou falso"></button></div>`)}else{flush();out.push(`<div>${words(ln,'s',ctr)}</div>`)}});flush();return out.join('')}
-const fonte=q=>{const p=PROVAS[q.prova]||{};return[p.banca,(p.concurso||'')+' '+(p.ano||''),'Q'+q.num].filter(Boolean).join(' • ')};
+const fonte=q=>{const p=PROVAS[q.prova]||{};if(q.origem==='autoral'||q.autoria)return ['Autoral: '+(q.autoria||'não identificada'),q.ano||'ano não cadastrado','Prova-alvo: '+(q.prova_alvo||'não cadastrada'),'Não oficial FCC'].join(' • ');return [p.banca||'Origem não confirmada',p.ano,p.orgao||p.concurso,p.cargo,p.tipo?'Tipo '+p.tipo:null,q.num?'Q'+q.num:null].filter(Boolean).join(' • ')};
 const fonteLonga=q=>{const p=PROVAS[q.prova]||{};return[p.banca,p.concurso,p.ano,p.cargo?'Cargo '+p.cargo:'',p.tipo?'tipo '+p.tipo:'','Questão '+q.num].filter(Boolean).join(' · ')};
 
 /* ---------- números ---------- */
@@ -4094,6 +4094,8 @@ const BU_ESCADA_COTAS={
  instcf:.5,instlc80a:.5,instlc80b:.75,instlc01:.75,instce:.25,instec45:.125,instec80:.125,inst4077:.5,inst1762:.5,
  jfund:1.5,jigual:1.5,jinc:1
 };
+const BU_TREINO_ALVO={"cf1":15,"cf5":80,"cf6":30,"cf12":40,"cf14":45,"cf37":45,"cf18":25,"cf34":5,"cf44":8,"cf59":35,"cf70":5,"cf76":6,"cf92":6,"cf145":5,"cf163":5,"cf170":5,"adorg":65,"adatos":75,"adserv":30,"adppp":15,"adlic1":25,"adlic2":35,"adlic3":10,"adlic4":30,"adlic5":10,"adctrl":35,"ptint":90,"ptsint":65,"ptver":25,"ptpont":50,"ptcoes":70,"gpodc":55,"gmod":20,"gpess":65,"gqual":25,"gproc":30,"gorc":45,"gmat":30,"instcf":5,"instlc80a":20,"instlc80b":20,"instlc01":25,"instce":4,"instec45":3,"instec80":3,"inst4077":20,"inst1762":20,"jfund":55,"jigual":35,"jinc":30};
+function buTreinoAlvoHTML(id,set){const n=BU_TREINO_ALVO[id]||0,d=window.BU_CF_AUTORAL_DATA,idx=d?.blocks?.findIndex(b=>b.id===id)??-1,aut=(idx<0?[]:d.questions.filter(q=>q.b===idx)),fcc=set.qs.length,cg=aut.filter(q=>q.autoria==='ChatGPT').length,cl=aut.filter(q=>q.autoria==='Claude').length,other=aut.length-cg-cl;return '<p class="mut bu-stair-note"><b>Meta intensiva: '+n+' questões distintas</b> · FCC disponíveis: '+fcc+' · ChatGPT: '+cg+' · Claude: '+cl+(other?' · Autoria não confirmada: '+other:'')+' · faltam até '+Math.max(0,n-fcc-aut.length)+' para preencher a meta. Autorais ficam separadas; revisão cruzada pendente não conta como validação. Meta estratégica, não incidência medida.</p>';}
 const buEscadaNum=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});
 function buEscadaMeta(id){
  const cota=BU_ESCADA_COTAS[id]??0;
@@ -4137,7 +4139,7 @@ function buPredDistribuicao(selected=''){
 }
 function buAutoralCount(id){const d=window.BU_CF_AUTORAL_DATA;if(!d?.blocks||!d?.questions)return 0;const i=d.blocks.findIndex(b=>b.id===id);return i<0?0:d.questions.filter(q=>q.b===i).length;}
 function buAutoralTotal(){return window.BU_CF_AUTORAL_DATA?.questions?.length||0;}
-function buAutoralLink(id){const n=buAutoralCount(id);return n?'<a class="bu-autoral-chip" href="treino-constitucional.html?bloco='+encodeURIComponent(id)+'" title="Treinar questões autorais deste degrau" onclick="event.stopPropagation()">'+ic('qs')+' '+n+' geradas</a>':'';}
+function buAutoralLink(id){const n=buAutoralCount(id);return n?'<a class="bu-autoral-chip" href="treino-constitucional.html?bloco='+encodeURIComponent(id)+'" title="Treinar questões autorais deste degrau" onclick="event.stopPropagation()">'+ic('qs')+' '+n+' autorais</a>':'';}
 function buEscadaHTML(rows,subjectId){
  const g=BU_TRILHA.find(x=>x.id===subjectId)||buTrilhaOrdenada()[0],list=rows.filter(o=>o.g.id===g.id);
  const expected=BU_PRIORIDADE_DPE[g.id].atual??BU_PRIORIDADE_DPE[g.id].estimativa;
@@ -4148,9 +4150,9 @@ function buEscadaHTML(rows,subjectId){
  const first=list.find(o=>o.step)||list.find(o=>!o.x.v.lido);
  return '<div class="bu-stair" id="bu-stair"><div class="bu-cycle-header"><div><small class="bu-home-kicker">ESCADA DE APRENDIZAGEM · BASE → TOPO</small><h2>'+esc(g.nome)+'</h2></div><span class="bu-cycle-date">'+expected+' questões '+(BU_PRIORIDADE_DPE[g.id].atual==null?'previstas':'do edital')+' · Peso '+BU_PRIORIDADE_DPE[g.id].peso+'</span></div>'+selector+
  '<section class="bu-pred-mini bu-stair-weights" aria-label="Distribuição e pesos das disciplinas">'+buPredDistribuicao(g.id)+'</section>'+
- '<div class="bu-stair-summary-wrap"><div class="bu-stair-summary"><b>'+list.filter(o=>o.x.pass).length+'/'+list.length+' degraus concluídos · '+totals.done+' com meta de domínio atingida</b><span>Planejamento: '+totals.n+' questões distintas por tópico (somatório) · '+totals.min+' acertos mínimos somados</span>'+(totals.blocked?'<span>'+totals.blocked+' degrau(s) com acervo insuficiente.</span>':'')+'</div>'+(g.id==='cf'&&buAutoralTotal()?'<a class="bu-autoral-total" href="treino-constitucional.html">'+ic('qs')+'<span>'+buAutoralTotal()+' questões geradas<small>Bateria autoral · estilo FCC</small></span></a>':'')+'</div>'+
+ '<div class="bu-stair-summary-wrap"><div class="bu-stair-summary"><b>'+list.filter(o=>o.x.pass).length+'/'+list.length+' degraus concluídos · '+totals.done+' com meta de domínio atingida</b><span>Meta intensiva: '+list.reduce((s,o)=>s+(BU_TREINO_ALVO[o.b[0]]||0),0)+' questões distintas por tópico (somatório) · Primeira passagem: '+totals.n · '+totals.min+' acertos mínimos somados</span>'+(totals.blocked?'<span>'+totals.blocked+' degrau(s) com acervo insuficiente.</span>':'')+'</div>'+(g.id==='cf'&&buAutoralTotal()?'<a class="bu-autoral-total" href="treino-constitucional.html">'+ic('qs')+'<span>'+buAutoralTotal()+' questões geradas<small>Bateria autoral · estilo FCC</small></span></a>':'')+'</div>'+
  '<div class="bu-stair-goal"><span>TOPO · '+expected+' questões da matéria</span><small>Objetivo: dominar todos os degraus</small></div>'+
- '<div class="bu-stair-steps">'+steps.map(({o,t,i,cum})=>'<details class="bu-stair-step '+(o.x.pass||o.x.v.lido&&t.ready?'ready':o===first?'current':'')+'" style="--indent:'+Math.min(i,8)+'" '+(!o.x.pass&&!(o.x.v.lido&&t.ready)&&o===first?'open':'')+'><summary><span class="bu-stair-number">'+(o.x.pass||o.x.v.lido&&t.ready?'✓':i+1)+'</span><span class="bu-stair-name"><b>'+esc(o.b[1])+'</b><small>'+esc(buTrilhaLabel(o.b))+' · '+esc(o.x.v.lido&&t.ready?'Concluído · meta atingida':o.x.pass?'Primeira passagem concluída · revisão pendente':buEscadaStatus(o.x))+'</small></span>'+(g.id==='cf'?buAutoralLink(o.b[0]):'')+'<span class="bu-stair-share">'+buEscadaNum(cum)+' / '+expected+'<small>cota acumulada</small></span></summary><div class="bu-stair-content"><p>'+esc(o.b[6])+'</p>'+buEscadaDetalhe(t)+'<button class="btn ghost" data-go="trilha/'+o.g.id+'/'+o.b[0]+'">Abrir degrau '+ic('cr')+'</button></div></details>').join('')+'</div>'+
+ '<div class="bu-stair-steps">'+steps.map(({o,t,i,cum})=>'<details class="bu-stair-step '+(o.x.pass||o.x.v.lido&&t.ready?'ready':o===first?'current':'')+'" style="--indent:'+Math.min(i,8)+'" '+(!o.x.pass&&!(o.x.v.lido&&t.ready)&&o===first?'open':'')+'><summary><span class="bu-stair-number">'+(o.x.pass||o.x.v.lido&&t.ready?'✓':i+1)+'</span><span class="bu-stair-name"><b>'+esc(o.b[1])+'</b><small>'+esc(buTrilhaLabel(o.b))+' · '+esc(o.x.v.lido&&t.ready?'Concluído · meta atingida':o.x.pass?'Primeira passagem concluída · revisão pendente':buEscadaStatus(o.x))+'</small></span>'+(g.id==='cf'?buAutoralLink(o.b[0]):'')+'<span class="bu-stair-share">'+buEscadaNum(cum)+' / '+expected+'<small>cota acumulada</small></span></summary><div class="bu-stair-content"><p>'+esc(o.b[6])+'</p>'+buEscadaDetalhe(t)+buTreinoAlvoHTML(o.b[0],o.x.set)+'<button class="btn ghost" data-go="trilha/'+o.g.id+'/'+o.b[0]+'">Abrir degrau '+ic('cr')+'</button></div></details>').join('')+'</div>'+
  '<div class="bu-stair-base">BASE · Comece de baixo e avance para cima</div><p class="mut bu-stair-note">Cotas fracionárias distribuem a estimativa total entre temas, não são quantidade literal nem probabilidade de uma questão. Meta pedagógica por degrau: arredondar para cima 8 + 5 × cota; mínimo de 90% de acertos. A mesma questão não aumenta a amostra. Acertos sem confiança informada contam provisoriamente; repetição não comprova generalização. Nenhuma amostra garante a prova.</p></div>';
 }
 
