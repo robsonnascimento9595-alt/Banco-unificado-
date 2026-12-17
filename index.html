@@ -3618,6 +3618,8 @@ function safeHTML(h){try{const d=new DOMParser().parseFromString('<div>'+String(
 const STL={pendente_revisao:'Pendente de revisão',atualizada:'Conferida: de acordo com a lei vigente',desatualizada:'Desatualizada: a lei mudou depois da prova',alterada_por_lei:'Gabarito afetado por mudança na lei',nao_se_aplica:'Não depende de lei'};
 function legHTML(q){const st=q.status_legislativo,fo=q.fonte_oficial||{},orig=q.gabarito_original,cur=q.a!=null?L[q.a]:null,lk=/^https:\/\/[^\s"<>]+$/.test(fo.legislacao||'')?`<a style="overflow-wrap:anywhere" href="${esc(fo.legislacao)}" target="_blank" rel="noopener">${esc(fo.legislacao)}</a>`:esc(fo.legislacao||'—');
   return`<details class="rc"><summary>⚖️ Atualização legislativa: ${esc(STL[st]||'Não informada')}</summary><table class="pv">
+  <tr><td>Corte DPE-AM 2027</td><td>30/10/2026 · item 13.2 do edital. Mudanças com vigência posterior não entram na correção da prova, salvo retificação expressa.</td></tr>
+  <tr><td>Natureza da revisão</td><td>${esc(q.adaptacao_legislativa?.resumo||'Revisão registrada no histórico; alterações do texto ou gabarito devem ser identificadas explicitamente.')}</td></tr>
   <tr><td>Fundamentação legal</td><td>${esc(q.fundamentacao_legal||'Ainda não preenchida')}</td></tr>
   <tr><td>Fonte oficial da lei</td><td>${lk}</td></tr>
   <tr><td>Fonte oficial da questão</td><td>${esc(fo.prova||fonteLonga(q))}</td></tr>
@@ -3903,7 +3905,9 @@ function stemHTML(q){
   if(!q.it)return words(q.e,'s');
   const ctr={i:0},out=[];let items=[];const flush=()=>{if(items.length){out.push(`<div class="its">${items.join('')}</div>`);items=[]}};
   q.e.split('\n').forEach(ln=>{const m=/^(I|II|III|IV|V|VI)[.\-–)]\s*(.*)$/.exec(ln);if(m){items.push(`<div class="it" data-k="${m[1]}"><span class="rn">${m[1]}.</span><div class="itt">${words(m[2],'s',ctr)}</div><button class="vb" data-act="vb" aria-label="Item ${m[1]}: verdadeiro ou falso"></button></div>`)}else{flush();out.push(`<div>${words(ln,'s',ctr)}</div>`)}});flush();return out.join('')}
-const fonte=q=>{const p=PROVAS[q.prova]||{};if(q.origem==='autoral'||q.autoria)return ['Autoral: '+(q.autoria||'não identificada'),q.ano||'ano não cadastrado','Prova-alvo: '+(q.prova_alvo||'não cadastrada'),'Não oficial FCC'].join(' • ');return [p.banca||'Origem não confirmada',p.ano,p.orgao||p.concurso,p.cargo,p.tipo?'Tipo '+p.tipo:null,q.num?'Q'+q.num:null].filter(Boolean).join(' • ')};
+const buFccAdaptada=q=>!!(q.adaptacao_legislativa?.alterou_enunciado||q.adaptacao_legislativa?.alterou_alternativas||q.adaptacao_legislativa?.alterou_gabarito||(q.gabarito_original&&q.a!=null&&String(q.gabarito_original).trim().toUpperCase()!=='ABCDE'[q.a]));
+const buFccRotulo=q=>buFccAdaptada(q)?'FCC — adaptada à legislação (não é gabarito oficial da versão adaptada)':q.status_legislativo==='atualizada'?'FCC — atualizada (revisão legislativa)':q.status_legislativo==='pendente_revisao'?'FCC — revisão pendente':q.status_legislativo==='nao_se_aplica'?'FCC — original (teoria)':'FCC — original';
+const fonte=q=>{const p=PROVAS[q.prova]||{};if(q.origem==='autoral'||q.autoria)return ['Autoral: '+(q.autoria||'não identificada'),q.ano||'ano não cadastrado','Prova-alvo: '+(q.prova_alvo||'não cadastrada'),'Não oficial FCC'].join(' • ');return [p.banca==='FCC'?buFccRotulo(q):p.banca||'Origem não confirmada',p.ano,p.orgao||p.concurso,p.cargo,p.tipo?'Tipo '+p.tipo:null,q.num?'Q'+q.num:null].filter(Boolean).join(' • ')};
 const fonteLonga=q=>{const p=PROVAS[q.prova]||{};return[p.banca,p.concurso,p.ano,p.cargo?'Cargo '+p.cargo:'',p.tipo?'tipo '+p.tipo:'','Questão '+q.num].filter(Boolean).join(' · ')};
 
 /* ---------- números ---------- */
@@ -4097,7 +4101,7 @@ const BU_ESCADA_COTAS={
  jfund:1.5,jigual:1.5,jinc:1
 };
 const BU_TREINO_ALVO={"cf1":15,"cf5":80,"cf6":30,"cf12":40,"cf14":45,"cf37":45,"cf18":25,"cf34":5,"cf44":8,"cf59":35,"cf70":5,"cf76":6,"cf92":6,"cf145":5,"cf163":5,"cf170":5,"adorg":65,"adatos":75,"adserv":30,"adppp":15,"adlic1":25,"adlic2":35,"adlic3":10,"adlic4":30,"adlic5":10,"adctrl":35,"ptint":90,"ptsint":65,"ptver":25,"ptpont":50,"ptcoes":70,"gpodc":55,"gmod":20,"gpess":65,"gqual":25,"gproc":30,"gorc":45,"gmat":30,"instcf":5,"instlc80a":20,"instlc80b":20,"instlc01":25,"instce":4,"instec45":3,"instec80":3,"inst4077":20,"inst1762":20,"jfund":55,"jigual":35,"jinc":30};
-function buTreinoAlvoHTML(id,set){const n=BU_TREINO_ALVO[id]||0,d=window.BU_CF_AUTORAL_DATA,idx=d?.blocks?.findIndex(b=>b.id===id)??-1,aut=(idx<0?[]:d.questions.filter(q=>q.b===idx)),fcc=set.qs.length,cg=aut.filter(q=>q.autoria==='ChatGPT').length,cl=aut.filter(q=>q.autoria==='Claude').length,other=aut.length-cg-cl;return '<p class="mut bu-stair-note"><b>Meta intensiva: '+n+' questões distintas</b> · FCC disponíveis: '+fcc+' · ChatGPT: '+cg+' · Claude: '+cl+(other?' · Autoria não confirmada: '+other:'')+' · lacuna numérica: '+Math.max(0,n-fcc-aut.length)+' para preencher a meta. Autorais ficam separadas; revisão cruzada pendente não conta como validação. Meta estratégica, não incidência medida. Autorais desta seleção: intermediárias/avançadas (estimativa).</p>';}
+function buTreinoAlvoHTML(id,set){const n=BU_TREINO_ALVO[id]||0,d=window.BU_CF_AUTORAL_DATA,idx=d?.blocks?.findIndex(b=>b.id===id)??-1,aut=(idx<0?[]:d.questions.filter(q=>q.b===idx)),fcc=set.qs.length,cg=aut.filter(q=>q.autoria==='ChatGPT').length,cl=aut.filter(q=>q.autoria==='Claude').length,other=aut.length-cg-cl;return '<p class="mut bu-stair-note"><b>Meta intensiva: '+n+' questões distintas</b> · FCC disponíveis: '+fcc+' · ChatGPT: '+cg+' · Claude: '+cl+(other?' · Autoria não confirmada: '+other:'')+' · lacuna numérica: '+Math.max(0,n-fcc-aut.length)+' para preencher a meta. Autorais ficam separadas; revisão cruzada pendente não conta como validação. Meta estratégica, não incidência medida. Prioridade para questões FCC com gabarito identificado e revisão conforme o corte de 30/10/2026. Autorais desta seleção: intermediárias/avançadas (estimativa).</p>';}
 const buEscadaNum=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});
 function buEscadaMeta(id){
  const cota=BU_ESCADA_COTAS[id]??0;
@@ -7827,7 +7831,7 @@ function doImport(txt){let j;try{j=JSON.parse(txt)}catch(e){return'Texto inváli
   return`Importadas: ${add} · duplicadas descartadas: ${dup} · recusadas (sem prova real identificada ou incompletas): ${rej}${bad?' · provas recusadas: '+bad:''}. Recarregando…`}
 
 /* ---------- GitHub: conferir, aplicar, desfazer e exportar ---------- */
-const ST_OK=Object.keys(STL),GH_Q=['e','o','a','m','mo','t','grupo','parte','txt','x','s','p','c','r','err','rev','it','fmt','ocr','seg','pg','img','anulada','orig','status_legislativo','fundamentacao_legal','fonte_oficial','data_ultima_revisao','gabarito_original_tipo','historico_revisoes'];
+const ST_OK=Object.keys(STL),GH_Q=['e','o','a','m','mo','t','grupo','parte','txt','x','s','p','c','r','err','rev','it','fmt','ocr','seg','pg','img','anulada','orig','status_legislativo','fundamentacao_legal','fonte_oficial','data_ultima_revisao','gabarito_original_tipo','historico_revisoes','adaptacao_legislativa','corte_legislativo'];
 const GH_P=['gabarito','gabinfo','fix','anuladas','obs','fonte','total','extracao'];
 let GHP=null;
 function fullBankJSON(){return JSON.stringify({versao:BANK.versao,gerado:today(),provas:PL(),textos:TEXTOS,questoes:QL,relatorio:BANK.relatorio||[]},null,1)}
@@ -8195,7 +8199,7 @@ function questao(m){
     const ajustes=temCorrecoes?(CORRECOES_ALTERNATIVAS[q.id]?.[k]||(legado&&legado!=='*'?[[legado,'']]:[])):[];
     if(ajustes.length)c+=' corrigida';
     const explicacao=buErrorOfferEligible(q,sent,shown)&&k===Number(sent)?buErroRodapeHTML(q,k):'';
-    const status=shown?(k===q.a?'<div class="exp"><b>Gabarito oficial.</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
+    const status=shown?(k===q.a?'<div class="exp"><b>'+(buFccAdaptada(q)?'Gabarito adaptado (não oficial).':'Gabarito oficial.')+'</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown&&k===q.a?ic('ck'):ic('x');
     return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>`}).join('')}</div>
   ${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length?`<button type="button" class="bu-cut-restore" data-act="bu-restore-cuts">Restaurar eliminadas (${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length})</button>`:''}
