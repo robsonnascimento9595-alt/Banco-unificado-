@@ -1,5 +1,5 @@
 {
- "versao": 16,
+ "versao": 17,
  "gerado": "2026-12-17",
  "provas": [
   {
@@ -2106,11 +2106,11 @@
    "id": "fcc-mpe-ap-2026-a01-t003-q32",
    "prova": "fcc-mpe-ap-2026-a01-t003",
    "num": 32,
-   "m": "Direito Administrativo",
+   "m": "Direito Constitucional",
    "mo": "Noções de Direito Administrativo",
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
-   "t": "Geral",
+   "t": "Administração Pública na CF",
    "e": "Durante uma operação policial em área dominada pelo tráfico, um morador da área não envolvido com a atividade criminosa acabou por falecer, vitimado por disparo de arma de fogo. Nesse caso, consoante a jurisprudência do STF, a responsabilidade estatal",
    "o": [
     "será afastada, pois a intervenção policial é considerada estrito cumprimento do dever legal, não se podendo exigir dos agentes públicos comportamento distinto, em razão da periculosidade da situação.",
@@ -2130,13 +2130,13 @@
    "pg": "MPE-AP_2026",
    "ocr": true,
    "status_legislativo": "atualizada",
-   "fundamentacao_legal": "STF, Tema 1.237 (ARE 1.385.315) — morte em operação policial: o Estado responde, salvo se provar excludente (risco administrativo).",
+   "fundamentacao_legal": "CF, art. 37, § 6º; STF, Tema 1.237 (ARE 1.385.315) — morte em operação policial: o Estado responde, salvo se provar excludente (risco administrativo).",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 32 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 003.",
     "legislacao": ""
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-17",
    "gabarito_original": "B",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -2149,6 +2149,17 @@
       "data_ultima_revisao"
      ],
      "resumo": "Revisão legislativa (atualizada). STF, Tema 1.237 (ARE 1.385.315) — morte em operação policial: o Estado responde, salvo se provar excludente (risco administrativo)."
+    },
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "m",
+      "t",
+      "fundamentacao_legal",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Recuperada para a DPE-AM (cargo A): responsabilidade estatal do art. 37, § 6º (Administração Pública na CF). STF, Tema 1.237 conferido (julgado em 2024, anterior ao corte de 30/10/2026). Matéria reclassificada de Direito Administrativo/Geral; citação constitucional acrescentada à fundamentação. Gabarito oficial preservado."
     }
    ]
   },
@@ -13416,7 +13427,7 @@
    "mo": "Direito Administrativo",
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
-   "t": "Geral",
+   "t": "Atos administrativos",
    "e": "A apreensão, no âmbito de um estabelecimento privado de comercialização de fármacos, de documentos comprobatórios de aquisições de produtos farmacêuticos irregulares e desprovidos de aprovação pelos órgãos de saúde e sanitários competentes",
    "o": [
     "permite a lacração do estabelecimento e o cancelamento do registro de funcionamento, cabendo ao particular, se tiver êxito em demonstrar a regularidade de sua atuação em juízo, instituir nova pessoa jurídica para a retomada das atividades de comércio.",
@@ -13442,7 +13453,7 @@
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 002.",
     "legislacao": ""
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-17",
    "gabarito_original": "E",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -13455,6 +13466,15 @@
       "data_ultima_revisao"
      ],
      "resumo": "Revisão legislativa (atualizada). Doutrina — poder de polícia com contraditório diferido em situação de risco."
+    },
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "t",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Recuperada para a DPE-AM (cargo A): as alternativas giram em torno da autoexecutoriedade (atributo dos atos administrativos, tópico expresso) e do contraditório diferido na medida de polícia. Assunto reclassificado de \"Geral\". Gabarito oficial preservado."
     }
    ]
   },
@@ -20304,7 +20324,7 @@
    "mo": "Noções de Administração Pública",
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
-   "t": "Geral",
+   "t": "Comportamento organizacional",
    "e": "No contexto da gestão de pessoas na administração pública,",
    "o": [
     "a estabilidade do servidor público impede a realização de avaliação de desempenho ou a responsabilização funcional.",
@@ -20330,7 +20350,7 @@
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 004.",
     "legislacao": ""
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-17",
    "gabarito_original": "E",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -20343,6 +20363,15 @@
       "data_ultima_revisao"
      ],
      "resumo": "Revisão legislativa (nao_se_aplica). Questão de teoria (Administração Pública / Gestão de Pessoas / controle); não depende de texto de lei."
+    },
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "t",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Recuperada para a DPE-AM (cargo A): avaliação de desempenho e motivação, tópicos expressos de Noções de Administração. Assunto reclassificado de \"Geral\". Gabarito oficial preservado."
     }
    ]
   },
@@ -20604,7 +20633,7 @@
    "mo": "Noções de Administração Pública",
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
-   "t": "Gestão de projetos",
+   "t": "Governança e transparência",
    "e": "No contexto do gerenciamento de riscos na administração pública, a gestão de riscos",
    "o": [
     "restringe-se à área financeira, não sendo aplicável a outras áreas da administração pública.",
@@ -20630,7 +20659,7 @@
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 004.",
     "legislacao": ""
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-17",
    "gabarito_original": "E",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -20643,6 +20672,15 @@
       "data_ultima_revisao"
      ],
      "resumo": "Revisão legislativa (nao_se_aplica). Questão de teoria (Administração Pública / Gestão de Pessoas / controle); não depende de texto de lei."
+    },
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "t",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Recuperada para a DPE-AM (cargo A): gestão de riscos como componente de governança (Noções de Administração: governança e accountability). Não cobra PERT/CPM. Assunto reclassificado de \"Gestão de projetos\". Gabarito oficial preservado."
     }
    ]
   },
@@ -26022,7 +26060,7 @@
    "mo": "Noções de Direito Constitucional",
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
-   "t": "Administração Pública na CF",
+   "t": "Funções essenciais à Justiça",
    "e": "As pessoas aprovadas em concurso público para ingresso em carreiras vinculadas a funções essenciais à Justiça devem observar que, pela Constituição Federal, lhes é vedado expressamente o exercício da advocacia como membros",
    "o": [
     "do Ministério Público, apenas, já que as carreiras da Advocacia Pública e da Defensoria Pública pressupõem o exercício da advocacia.",
@@ -26104,6 +26142,15 @@
       "data_ultima_revisao"
      ],
      "resumo": "Conferida com o texto oficial da CF de 17/12/2026. A única mudança foi no art. 7º, XV (repouso semanal remunerado de 2 dias, EC 141/2026), que não é o fundamento desta questão. Gabarito mantido."
+    },
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "t",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Recuperada para a DPE-AM (cargo A), Legislação da Defensoria: CF, art. 134, § 1º (vedação da advocacia fora das atribuições institucionais), comparado ao art. 128, § 5º, II, b. Redação conferida no texto oficial da CF. Assunto reclassificado. Gabarito oficial preservado."
     }
    ]
   },
@@ -29334,7 +29381,7 @@
    "mo": "Noções de Direito Administrativo",
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
-   "t": "Agentes públicos",
+   "t": "Atos administrativos",
    "e": "Considere que um servidor público tenha requerido afastamento para participar de um curso fora de seu local de exercício e seu pedido tenha sido deferido. Pouco antes da data informada para a realização do curso, o superior hierárquico do servidor recebeu uma denúncia anônima, imputando como inautêntica a notícia do evento. Efetuadas diligências, constatou-se que o curso, de fato, não existia. O ato de deferimento do pedido de afastamento para participação do curso",
    "o": [
     "deve ser revogado pela autoridade que emitiu o ato, ante o comprovado vício de legalidade.",
@@ -29360,7 +29407,7 @@
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 005.",
     "legislacao": ""
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-17",
    "gabarito_original": "B",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -29373,6 +29420,15 @@
       "data_ultima_revisao"
      ],
      "resumo": "Revisão legislativa (atualizada). Lei 4.717/1965, art. 2º, d; doutrina — vício de motivo (inexistente) não admite convalidação."
+    },
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "t",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Recuperada para a DPE-AM (cargo A): núcleo é ato administrativo (teoria dos motivos determinantes, anulação e convalidação), tópico expresso do Anexo II. Assunto reclassificado de \"Agentes públicos\". Gabarito oficial preservado."
     }
    ]
   },
@@ -29781,11 +29837,11 @@
    "id": "fcc-trt-6-2025-f06-t005-q50",
    "prova": "fcc-trt-6-2025-f06-t005",
    "num": 50,
-   "m": "Direito do Trabalho",
+   "m": "Direito Constitucional",
    "mo": "Noções de Direito do Trabalho",
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
-   "t": "Geral",
+   "t": "Direitos sociais",
    "e": "A Constituição Federal de 1988, em seu Título II, que prevê os direitos e garantias fundamentais, indicou, de forma exemplificativa, direitos fundamentais dos trabalhadores urbanos e rurais, entre os quais",
    "o": [
     "seguro contra acidentes de trabalho, a cargo do empregador, sem excluir a indenização a que este está obrigado, em caso de dolo ou culpa.",
@@ -29867,6 +29923,16 @@
       "data_ultima_revisao"
      ],
      "resumo": "Conferida com o texto oficial da CF de 17/12/2026. A única mudança foi no art. 7º, XV (repouso semanal remunerado de 2 dias, EC 141/2026), que não é o fundamento desta questão. Gabarito mantido."
+    },
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "m",
+      "t",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Recuperada para a DPE-AM (cargo A): literalidade da CF, art. 7º (direitos sociais). Incisos XII, XXIII, XXV, XXVIII e XXXIV conferidos no texto oficial; a EC 141/2026 não alterou esses incisos. Matéria reclassificada de Direito do Trabalho. Gabarito oficial preservado."
     }
    ]
   },

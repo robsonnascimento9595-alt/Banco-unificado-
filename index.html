@@ -3480,12 +3480,12 @@ const DPE_ASSUNTOS_FORA = new Set([
   'fcc-trt-15-2025-25-t005-q31','fcc-trt-6-2025-f06-t005-q36',
   'fcc-trt-1-2025-r18-t001-q36','fcc-al-ms-2026-25-t002-q26','fcc-al-ms-2026-25-t002-q35','fcc-al-ms-2026-25-t002-q37',
   'fcc-mpe-pi-2025-10-t002-q26','fcc-mpe-pi-2025-10-t002-q27',
-  'fcc-mpe-se-2026-11-t001-q27','fcc-mpe-se-2026-11-t001-q30',
+  'fcc-mpe-se-2026-11-t001-q27',
   // Temas periféricos ao recorte de direitos fundamentais, inclusão e administração geral.
   'fcc-mpe-al-2026-14-t004-q35','fcc-mpe-al-2026-14-t004-q39',
   'fcc-trt-15-2025-25-t005-q19','fcc-trt-6-2025-f06-t005-q22','fcc-trt-6-2025-f06-t005-q25',
   'fcc-trt-1-2025-r18-t001-q25','fcc-mpe-al-2026-14-t004-q46',
-  'fcc-trt-6-2025-f06-t005-q37','fcc-trt-6-2025-f06-t005-q41',
+  'fcc-trt-6-2025-f06-t005-q37',
   'fcc-al-ms-2026-25-t002-q54','fcc-mpe-al-2026-14-t004-q44','fcc-mpe-al-2026-14-t004-q45',
   'fcc-mpe-pi-2025-10-t002-q32','fcc-mpe-pi-2025-10-t002-q41','fcc-mpe-se-2026-11-t001-q33',
   'fcc-trt-1-2025-r18-t001-q21','fcc-trt-1-2025-r18-t001-q24',
@@ -4093,7 +4093,7 @@ const buTrilhaBlocos=()=>BU_TRILHA.flatMap(g=>g.blocos);
 /* Curadoria cruzada: questões reais do próprio acervo cuja fundamentação constitucional é direta; sem alterar a disciplina original. */
 const BU_CF_QUESTOES_CRUZADAS={"cf5":["fcc-mpe-ap-2026-a01-t003-q31","fcc-trt-1-2025-r18-t001-q23","fcc-trt-6-2025-f06-t005-q23"],"cf6":["fcc-trt-6-2025-f06-t005-q50"],"cf37":["fcc-trt-1-2025-r18-t001-q40","fcc-cpu-pe-2026-48-t004-q49","fcc-mpe-al-2026-14-t004-q41"],"cf44":["fcc-mpe-ap-2026-a01-t003-q34"],"cf70":["fcc-mpe-ap-2026-a01-t003-q30","fcc-al-ms-2026-25-t002-q51"],"cf163":["fcc-mpe-ap-2026-a01-t003-q24","fcc-cpu-pe-2026-48-t004-q58","fcc-mpe-al-2026-14-t004-q60"],"cf170":["fcc-al-ms-2026-25-t002-q56"]};
 /* Curadoria temática adicional: preserva questão, gabarito e prova de origem. */
-const BU_DPE_VINCULOS_ADICIONAIS={"gpess":["fcc-trt-15-2025-25-t005-q44","fcc-trt-15-2025-25-t005-q46","fcc-trt-15-2025-25-t005-q47","fcc-al-ms-2026-25-t002-q74","fcc-cpu-pe-2026-48-t004-q41","fcc-cpu-pe-2026-48-t004-q48","fcc-cpu-pe-2026-48-t004-q50","fcc-cpu-pe-2026-48-t004-q51","fcc-cpu-pe-2026-48-t004-q57","fcc-mpe-al-2026-14-t004-q54","fcc-mpe-pi-2025-10-t002-q50","fcc-trt-6-2025-f06-t005-q43"],"gpodc":["fcc-al-ms-2026-25-t002-q64","fcc-cpu-pe-2026-48-t004-q36","fcc-mpe-al-2026-14-t004-q56"],"gqual":["fcc-al-ms-2026-25-t002-q70","fcc-al-ms-2026-25-t002-q73","fcc-al-ms-2026-25-t002-q79","fcc-cpu-pe-2026-48-t004-q38","fcc-cpu-pe-2026-48-t004-q59"],"gproc":["fcc-al-ms-2026-25-t002-q68","fcc-trt-6-2025-f06-t005-q48"],"gmat":["fcc-al-ms-2026-25-t002-q65"],"gmod":["fcc-al-ms-2026-25-t002-q76","fcc-mpe-al-2026-14-t004-q55"],"adorg":["fcc-al-ms-2026-25-t002-q61"],"adserv":["fcc-al-ms-2026-25-t002-q44"],"cf37":["fcc-cpu-pe-2026-48-t004-q54"],"jinc":["fcc-trt-15-2025-25-t005-q18","fcc-trt-1-2025-r18-t001-q22"]};
+const BU_DPE_VINCULOS_ADICIONAIS={"gpess":["fcc-trt-15-2025-25-t005-q44","fcc-trt-15-2025-25-t005-q46","fcc-trt-15-2025-25-t005-q47","fcc-al-ms-2026-25-t002-q74","fcc-cpu-pe-2026-48-t004-q41","fcc-cpu-pe-2026-48-t004-q48","fcc-cpu-pe-2026-48-t004-q50","fcc-cpu-pe-2026-48-t004-q51","fcc-cpu-pe-2026-48-t004-q57","fcc-mpe-al-2026-14-t004-q54","fcc-mpe-pi-2025-10-t002-q50","fcc-trt-6-2025-f06-t005-q43"],"gpodc":["fcc-al-ms-2026-25-t002-q64","fcc-cpu-pe-2026-48-t004-q36","fcc-mpe-al-2026-14-t004-q56"],"gqual":["fcc-al-ms-2026-25-t002-q70","fcc-al-ms-2026-25-t002-q73","fcc-al-ms-2026-25-t002-q79","fcc-cpu-pe-2026-48-t004-q38","fcc-cpu-pe-2026-48-t004-q59"],"gproc":["fcc-al-ms-2026-25-t002-q68","fcc-trt-6-2025-f06-t005-q48"],"gmat":["fcc-al-ms-2026-25-t002-q65"],"gmod":["fcc-al-ms-2026-25-t002-q76","fcc-mpe-al-2026-14-t004-q55"],"adorg":["fcc-al-ms-2026-25-t002-q61"],"adserv":["fcc-al-ms-2026-25-t002-q44"],"cf37":["fcc-cpu-pe-2026-48-t004-q54"],"jinc":["fcc-trt-15-2025-25-t005-q18","fcc-trt-1-2025-r18-t001-q22"],"instcf":["fcc-mpe-se-2026-11-t001-q30"]};
 function buTrilhaSet(r,incluirPendentes=false){
  const m=/^trilha-q-([a-z0-9]+)(?:-r(\d+))?$/.exec(r);if(!m)return null;
  const b=buTrilhaBlocos().find(x=>x[0]===m[1]);if(!b)return null;
@@ -5003,7 +5003,8 @@ const DPE_AM_IDS = {
     "fcc-trt-1-2025-r18-t001-q33",
     "fcc-trt-6-2025-f06-t005-q23",
     "fcc-trt-6-2025-f06-t005-q33",
-    "fcc-trt-15-2025-25-t005-q32"
+    "fcc-trt-15-2025-25-t005-q32",
+    "fcc-mpe-se-2026-11-t001-q30"
   ],
   "institucionais": [
     "fcc-al-ms-2026-25-t002-q40",
