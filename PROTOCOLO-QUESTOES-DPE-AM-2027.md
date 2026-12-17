@@ -62,3 +62,21 @@ Este documento estabelece um protocolo; não confirma integração automática e
 - Priorizar provas anteriores DPE-AM (2019, 2022, 2023) pertinentes ao edital atual e FCC 2025–2026; completar lacunas com questões originais mais elaboradas, sem confundir treinamento com frequência estatística observada.
 - Metas intensivas por disciplina: Constitucional 360; Administrativo 330; Português 300; Administração 270; Legislação da Defensoria 120; Jurídicos e Institucionais 120. Total 1.500, além de 8 simulados de 60. A matriz por degrau está em BU_TREINO_ALVO, no index.html. As metas não significam questões já importadas. A primeira passagem e o progresso anterior são preservados.
 - Claude: elaborar lotes separados e devolver com autoria declarada e justificativas; ChatGPT deve revisar antes da liberação, e vice-versa. Nunca sinalizar revisão realizada sem retorno efetivo. 
+
+
+## Prioridade de expansão: questões reais FCC (17/12/2026)
+A meta de 1.500 questões distintas deve ser preenchida prioritariamente com FCC, e não com novas baterias autorais. Priorizar os cadernos do próprio cargo DPE-AM, depois cargos administrativos de nível médio de defensorias, MPs e tribunais, especialmente 2025–2026; ampliar a 2023–2024 quando necessário. Não contabilizar cadernos localizados como questões incorporadas. Obter permissão para republicação ou utilizar referências/links de acesso quando a reprodução não for autorizada. Não copiar em massa bases de terceiros. Conferir cada caderno e gabarito, deduplicar e classificar por subassunto e lacuna da trilha.
+### Fontes localizadas para triagem (não importadas)
+- DPE-AM 2019: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2019-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo
+- DPE-AM fevereiro/2022: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo
+- DPE-AM agosto/2022: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-especialidade-assistente-tecnico-administrativo
+- DPE-AM 2023: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2023-dpe-am-assistente-tecnico-de-defensoria-especialidade-assistente-tecnico-administrativo
+- Portal da banca: https://www.concursosfcc.com.br/
+### Revisão normativa e rastreabilidade
+- Corte de prova DPE-AM: 30/10/2026, item 13.2 e Anexo II do Edital 01/2026. A retificação 02/2026 de 03/12/2026 mantém os demais itens. Distinguir texto vigente hoje de texto exigível no concurso, inclusive vigência escalonada e regras transitórias.
+- FCC original: enunciado, alternativas e gabarito preservados. Se o comentário for revisto ou a questão conferida com a lei, rotular FCC — atualizada (revisão legislativa).
+- FCC adaptada à legislação: quando houver mudança material de enunciado, alternativa ou gabarito, criar versão com ID próprio, vinculada à questão original; nunca reescrever o gabarito oficial original nem reaproveitar resposta anterior como resposta da versão nova. Registrar adaptacao_legislativa: {id_original, alterou_enunciado, alterou_alternativas, alterou_gabarito, resumo, norma, url, data}; corte_legislativo: "2026-10-30". Exibir gabarito adaptado, não oficial. Não contar duas versões do mesmo item como duas questões distintas para a meta. Se não houver adaptação inequívoca, bloquear.
+- Não trocar legislação local de outro ente como se fosse mera atualização da mesma lei. Se for uma inédita inspirada no modelo, rotular como autoral.
+- Exemplo EC 138/2025, art. 37, XVI, b: acumulação de professor com outro cargo de qualquer natureza, respeitada compatibilidade de horários e demais condições. https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc138.htm
+- EC 131/2023: nacionalidade, sem perda automática pela mera aquisição de outra. https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc131.htm
+- EC 141/2026: publicada em 16/10/2026, observar art. 6º (transição gradual da jornada) e art. 10 (vigência do repouso semanal após dois meses). Não aplicar indiscriminadamente a redação consolidada de dezembro à prova com corte em outubro. https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm
