@@ -3530,9 +3530,36 @@ function estudoLido(q){
   return Object.entries(LS.get(P+'lei-seca-v1',{}).leituras||{}).some(([k,d])=>k.endsWith(chave)&&d?.v);
 }
 const treinoPool=()=>pool().filter(q=>!estudoSoLidos()||estudoLido(q));
+function buResumoAcervoDpe(){
+ const atuais=pool(),ids=new Set(atuais.map(q=>q.id));
+ const cadastradas=new Set(BANK.questoes.concat(IMP.questoes||[]).filter(q=>q?.id&&PROVAS[q.prova]).map(q=>q.id));
+ const feitas=new Set(LS.get(P+'log',[]).filter(x=>ids.has(x.q)).map(x=>x.q));
+ const autoral=window.BU_CF_AUTORAL_DATA,autorais=new Set((autoral?.questions||[]).map(q=>q.id).filter(Boolean));
+ const historico=LS.get('bu-cf-autoral-intensivo-v1',{})||{};
+ const autoraisFeitas=[...autorais].filter(id=>typeof historico[id]?.ok==='boolean').length;
+ const fora=QL.filter(q=>!ids.has(q.id)).length;
+ const bloqueadas=[...cadastradas].filter(id=>!QB[id]).length;
+ const resolviveis=atuais.filter(q=>simOk(q)&&canCorrect(q));
+ const pendentes=resolviveis.filter(q=>!feitas.has(q.id)).length;
+ const revisao=atuais.filter(q=>!simOk(q)||!canCorrect(q)).length;
+ const total=ids.size+autorais.size,resolvidas=feitas.size+autoraisFeitas;
+ const pct=total?Math.round(100*resolvidas/total):0;
+ return {fcc:cadastradas.size,d:ids.size,feitas:feitas.size,fora,bloqueadas,pendentes,revisao,autorais:autorais.size,autoraisFeitas,total,resolvidas,pct};
+}
 function seletorEstudo(){
- const d=pool().length;
- return `<section class="card"><b>Preparação exclusiva · DPE-AM</b><p class="mut">${d} questões no recorte temático do cargo A. Informática, RLM e outros conteúdos fora do recorte estão arquivados, sem apagar seu histórico.</p><label class="row" style="gap:8px"><input type="checkbox" id="estudo-lidos" ${estudoSoLidos()?'checked':''}> Sortear somente assuntos já estudados</label></section>`;
+ const a=buResumoAcervoDpe();
+ const tile=(label,n,sub='')=>`<div style="min-width:0;padding:8px 10px;border:1px solid var(--line,#dce2e7);border-radius:9px"><span class="mut sm">${label}</span><div style="font-size:1.22rem;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums">${n}</div>${sub?'<span class="mut sm">'+sub+'</span>':''}</div>`;
+ return `<section class="card"><b>Preparação exclusiva · DPE-AM</b>
+ <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:12px"><b>Questões já resolvidas</b><b style="font-variant-numeric:tabular-nums">${a.resolvidas} de ${a.total} · ${a.pct}%</b></div>
+ <div role="progressbar" aria-label="Progresso de questões distintas na DPE-AM" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.pct}" style="height:7px;border-radius:8px;background:rgba(128,128,128,.20);overflow:hidden;margin:7px 0 12px"><div style="height:100%;width:${a.pct}%;background:#27845e;border-radius:8px"></div></div>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px">
+ ${tile('FCC no recorte DPE-AM',a.d,a.feitas+' resolvidas')}
+ ${tile('Autorais no treino',a.autorais,a.autoraisFeitas+' resolvidas')}
+ ${tile('FCC cadastradas no acervo',a.fcc)}
+ ${tile('FCC fora do recorte',a.fora,'Histórico preservado')}
+ </div>
+ <p class="mut sm" style="margin:9px 0">FCC ainda não feitas e liberadas: <b>${a.pendentes}</b>${a.revisao?' · No recorte, indisponíveis para treino: '+a.revisao:''}${a.bloqueadas?' · Cadastro FCC não incorporado ao acervo ativo (bloqueio, duplicidade ou validação): '+a.bloqueadas:''}. Cada questão confirmada conta uma única vez; autorais não são questões oficiais FCC.</p>
+ <label class="row" style="gap:8px"><input type="checkbox" id="estudo-lidos" ${estudoSoLidos()?'checked':''}> Sortear somente assuntos já estudados</label></section>`;
 }
 function estudoMarcacoes(){
   const temas=[...new Map(pool().map(q=>[estudoTopico(q),q])).values()].sort((a,b)=>(a.m+' '+a.t).localeCompare(b.m+' '+b.t,'pt-BR'));
