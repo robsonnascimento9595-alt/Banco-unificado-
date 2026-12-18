@@ -1,6 +1,6 @@
 {
- "versao": 19,
- "gerado": "2026-12-17",
+ "versao": 20,
+ "gerado": "2026-12-18",
  "provas": [
   {
    "id": "fcc-mpe-ap-2026-a01-t003",
@@ -214,6 +214,26 @@
    "extracao": "Transcrição feita pelo ChatGPT a partir do PDF do caderno; sublinhados marcados no texto. Sem imagem das páginas no banco.",
    "fix": [
     "2026-12-17: prova importada; legislação conferida no corte de 30/10/2026."
+   ],
+   "anuladas": []
+  },
+  {
+   "id": "fcc-dpe-am-2022-fev-b01-t001",
+   "banca": "FCC",
+   "orgao": "DPE-AM",
+   "concurso": "Defensoria Pública do Estado do Amazonas",
+   "ano": 2022,
+   "cargo": "Assistente Técnico de Defensoria – Assistente Técnico Administrativo",
+   "caderno": "B01",
+   "tipo": "001",
+   "total": 60,
+   "data": "2022-02-05",
+   "gabarito": "preliminar",
+   "gabinfo": "Relação de gabaritos FCC para cargo B01, tipo 001; Q30 = B. Definitividade não confirmada. https://arquivos.qconcursos.com/prova/arquivo_gabarito/88957/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo-gabarito.pdf",
+   "fonte": "https://arquivos.qconcursos.com/prova/arquivo_prova/88957/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo-prova.pdf",
+   "extracao": "Registro parcial: apenas Q30, em versão adaptada à Lei 14.133/2021; caderno original por link.",
+   "fix": [
+    "2026-12-18: Q30 adaptada à nova lei; restantes 59 questões não importadas."
    ],
    "anuladas": []
   }
@@ -37782,6 +37802,180 @@
     "adoção do critério do menor preço."
    ],
    "s": "<p>⚠️ <b>Questão desatualizada</b>: a Lei 10.520/2002 foi revogada. Na Lei 14.133/2021, a garantia de proposta pode ser exigida (art. 58), até 1% do valor estimado.</p>"
+  },
+  {
+   "id": "fcc-dpe-am-2022-ago-b-t004-q21-l14133-v1",
+   "prova": "fcc-dpe-am-2022-ago-b-t004",
+   "num": 21,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — DPE-AM (agosto/2022), questão 21 — corrigida para a nova legislação (adaptação não oficial).\n\nQual das alternativas indica uma modalidade de licitação prevista no art. 28 da Lei nº 14.133/2021?",
+   "o": [
+    "a parceria público-privada.",
+    "o regime diferenciado de contratações.",
+    "o concurso.",
+    "a tomada de preços.",
+    "o sistema de registro de preços."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 28, III; arts. 78, IV, e 193, II.",
+   "fonte_oficial": {
+    "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2022 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 004 · questão 21 · DPE-AM/2022 (agosto)/caderno B, tipo 004 (transcrição em Markdown do PDF oficial)",
+    "gabarito": "FCC · Relação de gabaritos da FCC (impressão de 11/11/2023), tipo 4; o documento não indica se é definitivo. Original: https://arquivos.qconcursos.com/prova/arquivo_gabarito/103611/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-especialidade-assistente-tecnico-administrativo-gabarito.pdf",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "importacao",
+      "x",
+      "err",
+      "s",
+      "t",
+      "status_legislativo"
+     ],
+     "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "Adaptada da Q21 FCC, tipo 004. A lei de regência foi substituída pela Lei 14.133/2021; o pregão, agora também modalidade dessa lei, foi trocado por tomada de preços para manter resposta única. O registro de preços foi identificado pelo nome correto (procedimento auxiliar). Gabarito histórico C preservado; gabarito adaptado C não oficial."
+    }
+   ],
+   "x": [
+    "PPP é uma modalidade de contrato de concessão, regida pela Lei 11.079/2004; não é modalidade licitatória do art. 28.",
+    "O antigo RDC não integra a lista de modalidades da Lei 14.133/2021. Os dispositivos do regime anterior sobre o RDC foram revogados pelo art. 193, II.",
+    "Correta. Concurso é modalidade expressamente prevista no art. 28, III, da Lei 14.133/2021.",
+    "Tomada de preços era modalidade da Lei 8.666/1993; não consta no rol do art. 28 da Lei 14.133/2021.",
+    "Registro de preços é procedimento auxiliar (art. 78, IV), e não uma modalidade de licitação."
+   ],
+   "err": [
+    "parceria público-privada",
+    "regime diferenciado de contratações",
+    "",
+    "tomada de preços",
+    "sistema de registro de preços"
+   ],
+   "s": "<p><b>Macete: PCCLD.</b> Pregão, Concorrência, Concurso, Leilão e Diálogo competitivo (art. 28). Convite e tomada de preços ficaram fora da nova lei. Registro de preços é procedimento auxiliar, não modalidade.</p><p>Questão FCC adaptada à lei exigida no edital; a versão corrigida não tem gabarito oficial da banca.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2022-ago-b-t004-q21",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "C",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Adaptada da Q21 FCC, tipo 004. A lei de regência foi substituída pela Lei 14.133/2021; o pregão, agora também modalidade dessa lei, foi trocado por tomada de preços para manter resposta única. O registro de preços foi identificado pelo nome correto (procedimento auxiliar). Gabarito histórico C preservado; gabarito adaptado C não oficial.",
+    "norma": "Lei 14.133/2021, arts. 28, 78 e 193",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-18"
+   }
+  },
+  {
+   "id": "fcc-dpe-am-2022-fev-b01-t001-q30-l14133-v1",
+   "prova": "fcc-dpe-am-2022-fev-b01-t001",
+   "num": 30,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — DPE-AM (fevereiro/2022), questão 30 — corrigida para a nova legislação (adaptação não oficial).\n\nÀ luz da Lei nº 14.133/2021, examine as seguintes categorias:\nI. Concorrência.\nII. Convite.\nIII. Tomada de preços.\nIV. Contrato administrativo.\nV. Pregão.\n\nQuais delas constituem modalidades de licitação no regime da nova lei?",
+   "o": [
+    "I, II e V.",
+    "I e V, apenas.",
+    "II e III, apenas.",
+    "IV e V, apenas.",
+    "I e III, apenas."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 28, I a V e § 2º; art. 193, II.",
+   "fonte_oficial": {
+    "prova": "FCC · DPE-AM · fevereiro/2022 · Assistente Técnico Administrativo · caderno B01, tipo 001, Q30 · https://arquivos.qconcursos.com/prova/arquivo_prova/88957/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo-prova.pdf",
+    "gabarito": "FCC · cargo B01, tipo 001, questão 30, letra B · https://arquivos.qconcursos.com/prova/arquivo_gabarito/88957/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo-gabarito.pdf (definitividade não confirmada).",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "preliminar",
+   "corte_legislativo": "2026-10-30",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "Adaptada da Q30 FCC, caderno B01 tipo 001, fevereiro/2022 (prova e gabarito consultados). A lista é julgada exclusivamente conforme art. 28 da Lei 14.133/2021. Convite e tomada de preços deixaram de ser modalidades nesse regime; a alternativa B foi ajustada para conter apenas concorrência e pregão. Gabarito histórico B confirmado no documento da FCC, sem confirmação de definitividade; gabarito adaptado B não oficial. Original disponível por referência externa, não importado integralmente."
+    }
+   ],
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2022-fev-b01-t001-q30",
+    "versao": 1,
+    "original_catalogado_por_link": true,
+    "url_prova_original": "https://arquivos.qconcursos.com/prova/arquivo_prova/88957/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo-prova.pdf",
+    "url_gabarito_original": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/88957/fcc-2022-dpe-am-assistente-tecnico-de-defensoria-assistente-tecnico-administrativo-gabarito.pdf",
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "B",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Adaptada da Q30 FCC, caderno B01 tipo 001, fevereiro/2022 (prova e gabarito consultados). A lista é julgada exclusivamente conforme art. 28 da Lei 14.133/2021. Convite e tomada de preços deixaram de ser modalidades nesse regime; a alternativa B foi ajustada para conter apenas concorrência e pregão. Gabarito histórico B confirmado no documento da FCC, sem confirmação de definitividade; gabarito adaptado B não oficial. Original disponível por referência externa, não importado integralmente.",
+    "norma": "Lei 14.133/2021, art. 28 e art. 193, II",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-18"
+   },
+   "x": [
+    "Inclui II (convite), modalidade que não consta da nova lei.",
+    "Correta. Concorrência (art. 28, II) e pregão (art. 28, I) são as duas modalidades presentes na lista de itens.",
+    "Convite e tomada de preços eram modalidades da Lei 8.666/1993; não estão no art. 28 da Lei 14.133/2021.",
+    "Contrato administrativo (IV) não é modalidade de licitação, embora pregão seja.",
+    "Tomada de preços (III) não é modalidade na nova lei; somente a concorrência está correta nessa alternativa."
+   ],
+   "err": [
+    "II",
+    "",
+    "II e III",
+    "IV",
+    "III"
+   ],
+   "s": "<p><b>Nova lei = PCCLD:</b> Pregão, Concorrência, Concurso, Leilão e Diálogo competitivo (art. 28). Nesta lista, somente concorrência (I) e pregão (V) pertencem ao rol. As antigas modalidades convite e tomada de preços não pertencem ao novo regime; contrato é o ajuste celebrado, não modalidade licitatória.</p><p>Na prova de 2022, a banca considerou a legislação admitida à época. Aqui, responda exclusivamente pela Lei 14.133/2021.</p>"
   }
  ],
  "relatorio": [
@@ -38016,7 +38210,7 @@
    "duplicadas": 0,
    "com_pendencia": 4,
    "pendencias": [
-    "Q21: desatualizada",
+    "Q21: original desatualizada (bloqueada); adaptação à Lei 14.133/2021 disponível e não contada em duplicidade.",
     "Q42: alterada_por_lei",
     "Q54: pendente_revisao",
     "Q60: desatualizada"
@@ -38029,6 +38223,23 @@
     "Direito Administrativo": 16,
     "Administração Pública": 5,
     "Orçamento Público": 2
+   }
+  },
+  {
+   "prova": "fcc-dpe-am-2022-fev-b01-t001",
+   "orgao": "DPE-AM",
+   "ano": 2022,
+   "previstas": 60,
+   "extraidas": 0,
+   "importadas": 1,
+   "duplicadas": 0,
+   "com_pendencia": 0,
+   "pendencias": [
+    "Apenas Q30 adaptada; 59 questões não importadas. Original e gabarito histórico acessíveis por link; definitividade não confirmada."
+   ],
+   "gabarito": "preliminar",
+   "materias": {
+    "Direito Administrativo": 1
    }
   }
  ]
