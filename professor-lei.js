@@ -2652,7 +2652,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=duplex-comparacao136',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=radar-treino137',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload||ctx.key?.endsWith(':whole-question:chat'))showPanel(false);
   }
@@ -2670,7 +2670,7 @@
     if(typeof context!=='string'||!context.trim()){detach();return;}
     const mode=['treino','simulado','corrigida'].includes(phase)?phase:'treino';
     const label=mode==='corrigida'?'Questão corrigida':mode==='simulado'?'Simulado assistido':'Treino acompanhado';
-    mount({key:'q:'+qi+':'+mode,norma:'Questões FCC',artigo:label,texto:context,leitura,versao:mode==='corrigida'?'Comentário pós-resposta':'Dúvidas e pistas',fonte:'',situacao:'',kind:'questao',phase:mode,board:boardSubject(meta.subject),qid:String(meta.id||qi).slice(0,220),topic:String(meta.topic||'').slice(0,200)});
+    mount({key:'q:'+qi+':'+mode,norma:meta.autoral?'Questões autorais · Não oficial FCC':'Questões FCC',artigo:label,texto:context,leitura,versao:mode==='corrigida'?'Comentário pós-resposta':'Dúvidas e pistas',fonte:'',situacao:'',kind:'questao',phase:mode,board:boardSubject(meta.subject),qid:String(meta.id||qi).slice(0,220),topic:String(meta.topic||'').slice(0,200)});
   }
 
   // Underline only literal error words quoted in the audible alternative explanation.
@@ -2754,9 +2754,10 @@
     mount({key:'essay:'+id,norma:'Redação',artigo:'Oficina de redação',texto:'Tema: '+(tema||'Ainda não escolhido')+'\nRascunho: '+(texto||'Ainda não escrito').slice(0,30000),versao:'Orientação didática',kind:'redacao',fonte:'',situacao:''});
   }
   function coach(context){
-    if(typeof context!=='string'||!context.trim())return;
-    mount({key:'coach',norma:'Diagnóstico',artigo:'Plano de estudo',texto:context,versao:'Histórico local',kind:'diagnostico',fonte:'',situacao:''});
-    if(floating)open(current,floating);
+    if(typeof context!=='string'||!context.trim())return false;
+    const ctx={key:'coach',norma:'Diagnóstico',artigo:'Plano de estudo',texto:context,versao:'Histórico local',kind:'diagnostico',fonte:'',situacao:'',diagnosisChat:true,chatMemoryId:'diagnostico-geral'};
+    mount(ctx);if(!floating?.isConnected)return false;
+    if(panel)close();open(ctx,floating,true);return !!panel;
   }
   function directed(n,a,{explicit=false,routeKey='',leitura='',selectTap=false}={}){
     if(!n||!a||!Array.isArray(a.texto)||!a.texto.length)return;

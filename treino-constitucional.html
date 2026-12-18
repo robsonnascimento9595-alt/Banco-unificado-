@@ -5,7 +5,7 @@ const D=window.BU_CF_AUTORAL_DATA,$=id=>document.getElementById(id);
 const materia=new URLSearchParams(location.search).get('materia')||'',prefixes={cf:'cf',adm:'ad',inst:'inst',gest:'g',port:'pt',jur:'j'},prefix=prefixes[materia]||'',suffix=prefix?'-'+materia:'',activeQuestions=D.questions.filter(q=>!prefix||D.blocks[q.b].id.startsWith(prefix));
 const key='bu-cf-autoral-intensivo-v1',allKey='bu-cf-autoral-bateria-completa-v1'+suffix,advKey='bu-cf-autoral-avancado-v1'+suffix,lastKey='bu-cf-autoral-ultima-bateria'+suffix;
 function read(k,f){try{return JSON.parse(localStorage.getItem(k)||'null')??f}catch{return f}}
-let history=read(key,{}),allSession=null,sessionKind='all';const advancedQuestions=activeQuestions.filter(q=>q.level==='intermediario-avancado');
+let history={...read(key,{}),...read('bu3-autoral-historico-v1',{})},allSession=null,sessionKind='all';const advancedQuestions=activeQuestions.filter(q=>q.level==='intermediario-avancado');
 const byId=new Map([...D.questions,...(D.legacyQuestions||[])].map(q=>[q.id,q]));
 let queue=[],pos=0,score=0,answered=false,done=0,mode='other',finished=false,choice=null;
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
@@ -13,7 +13,7 @@ function save(){store(key,history)}
 function sessionKey(kind){return kind==='advanced'?advKey:allKey}
 function saveAll(){if(!store(sessionKey(sessionKind),allSession))$('all-status').textContent='Atenção: não foi possível salvar neste navegador.'}
 function validSession(s){return s&&Array.isArray(s.ids)&&s.ids.length>0&&s.ids.every(id=>byId.has(id))&&Number.isInteger(s.pos)&&s.pos>=0&&s.pos<s.ids.length&&s.responses&&typeof s.responses==='object'}
-function getSession(kind){const s=read(sessionKey(kind),null);return validSession(s)?s:null}
+function getSession(kind){const route='autoral-q-'+(kind==='advanced'?'advanced':materia?'materia':'all')+(materia?'-'+materia:'');const main=read('bu3-st-'+route,null);if(main?.qs?.length){const s={ids:main.qs,pos:main.cur,responses:main.sent||{},finished:!!main.fin};if(validSession(s))return s;}const s=read(sessionKey(kind),null);return validSession(s)?s:null}
 function stats(){let a=activeQuestions.filter(q=>history[q.id]),c=a.filter(q=>history[q.id].ok).length;$('compact-stats').textContent=a.length+'/'+activeQuestions.length+' feitas · '+c+' certas';$('stats').textContent=a.length+'/'+activeQuestions.length+' questões feitas · '+c+' acertos na última tentativa · '+(a.length-c)+' erros pendentes';$('bar').max=activeQuestions.length;$('bar').value=a.length;allStatus()}
 function allStatus(){for(const kind of ['all','advanced']){const adv=kind==='advanced',s=getSession(kind),button=$(adv?'advanced':'all'),status=$(adv?'advanced-status':'all-status'),restart=$(adv?'restart-advanced':'restart-all'),nq=adv?advancedQuestions.length:activeQuestions.length;restart.hidden=!s;button.disabled=!nq;if(!s){button.textContent=adv?'Estilo FCC · '+nq+' questões mais elaboradas':'Resolver todas as '+nq+' questões';status.textContent=adv?'Casos práticos, assertivas e exceções · nível intermediário/avançado.':'Inclui questões contextualizadas dos seis ciclos. Posição salva automaticamente.';continue}const n=s.ids.filter(id=>Number.isInteger(s.responses[id])).length;const legacy=s.ids.some(id=>byId.get(id)?.arquivada);button.textContent=(adv?'Estilo FCC · ':'')+(s.finished?'Ver resultado':'Continuar · questão '+(s.pos+1)+' de '+s.ids.length);status.textContent=n+'/'+s.ids.length+' respondidas · '+(s.finished?'bateria concluída':'posição salva neste navegador')+(s.ids.length<nq?' · lote anterior preservado; reinicie para incluir as novas':'')+(legacy?' · contém questões básicas arquivadas':'');}}
 D.blocks.forEach((b,i)=>{if(prefix&&!b.id.startsWith(prefix))return;let op=document.createElement('option');op.value=i;op.textContent=(b.disciplina||'Constitucional')+' · '+b.name+(b.arts?' · arts. '+b.arts:'');$('block').append(op)});
@@ -28,13 +28,24 @@ function paintAnswer(i){answered=true;$('confirm').hidden=true;$('next').hidden=
 function answer(i){if(answered||finished)return;let q=queue[pos],ok=i===q.a;done++;score+=Number(ok);history[q.id]={ok,at:Date.now()};save();if(mode==='all'){allSession.responses[q.id]=i;delete allSession.draft;allSession.pos=pos;saveAll()}paintAnswer(i);stats();}
 function result(){finished=true;$('confirm').hidden=true;$('next').hidden=true;unfocusQuiz();$('meta').textContent='Bateria encerrada';$('stem').textContent=score+'/'+done+' acertos'+(done?' · '+Math.round(score/done*100)+'%':'');$('opts').replaceChildren();$('feedback').textContent=done<queue.length?'Questões não respondidas continuam disponíveis.':'Escolha outro bloco ou revise seus erros.';$('next').disabled=true;$('finish').textContent='Voltar ao treino';}
 function pause(){unfocusQuiz();if(mode==='all'){saveAll();$('quiz').hidden=true;allStatus();$(sessionKind==='advanced'?'advanced':'all').scrollIntoView({behavior:'smooth'});}else if(finished){$('quiz').hidden=true;}else result();}
-$('all').onclick=()=>openAll(true,'all');$('advanced').onclick=()=>openAll(true,'advanced');$('restart-all').onclick=()=>{if(confirm('Reiniciar a bateria completa com o acervo atual? O histórico geral será mantido.')){newAll('all');openAll(true,'all')}};$('restart-advanced').onclick=()=>{if(confirm('Reiniciar o treino FCC? O histórico geral será mantido.')){newAll('advanced');openAll(true,'advanced')}};
-$('start').onclick=()=>start(activeQuestions.filter(q=>q.b===Number($('block').value)).sort((a,b)=>Number(b.level==='intermediario-avancado')-Number(a.level==='intermediario-avancado')||Number(!!history[a.id])-Number(!!history[b.id])));
-$('mixed').onclick=()=>{let pool=advancedQuestions.length?advancedQuestions.slice():activeQuestions.slice();for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}pool.sort((a,b)=>Number(!!history[a.id])-Number(!!history[b.id]));start(pool.slice(0,10))};
-$('errors').onclick=()=>start(activeQuestions.filter(q=>history[q.id]&&!history[q.id].ok));
-$('next').onclick=()=>{if(!answered||finished)return;if(pos+1>=queue.length){if(mode==='all'){allSession.finished=true;saveAll();allStatus()}result();return}pos++;if(mode==='all'){allSession.pos=pos;saveAll();allStatus()}show()};
-$('confirm').onclick=()=>{if(choice!==null)answer(choice)};$('finish').onclick=pause;
+// Preserve the legacy menu and saved batches; hand off each study action to the
+// complete Banco Unificado quiz, which migrates its old position and responses.
+function mainQuiz(kind,scope=materia){location.href='index.html#autoral-q-'+kind+(scope?'-'+encodeURIComponent(scope):'')}
+function restart(kind){
+ if(!confirm('Reiniciar esta bateria? O histórico geral será mantido.'))return;
+ const route='autoral-q-'+(kind==='advanced'?'advanced':materia?'materia':'all')+(materia?'-'+materia:'');
+ localStorage.removeItem('bu3-st-'+route);
+ // Preserve historical answers in the independent history, as before.
+ newAll(kind);mainQuiz(kind==='advanced'?'advanced':materia?'materia':'all');
+}
+$('all').onclick=()=>mainQuiz(materia?'materia':'all');
+$('advanced').onclick=()=>mainQuiz('advanced');
+$('restart-all').onclick=()=>restart('all');
+$('restart-advanced').onclick=()=>restart('advanced');
+$('start').onclick=()=>mainQuiz('bloco',D.blocks[Number($('block').value)]?.id||'');
+$('mixed').onclick=()=>mainQuiz('mixed');
+$('errors').onclick=()=>mainQuiz('errors');
 stats();
 const requested=new URLSearchParams(location.search).get('bloco'),selected=D.blocks.findIndex(b=>b.id===requested);
-if(selected>=0){$('block').value=String(selected);$('start').click();}else {const last=read(lastKey,'all'),kind=last==='advanced'?'advanced':'all',s=getSession(kind);if(s&&!s.finished)openAll(false,kind);}
+if(selected>=0){$('block').value=String(selected);mainQuiz('bloco',requested);}
 </script></html>
