@@ -1,5 +1,5 @@
 {
- "versao": 20,
+ "versao": 21,
  "gerado": "2026-12-18",
  "provas": [
   {
@@ -774,13 +774,13 @@
    "txt": "fcc-mpe-ap-2026-a01-t003-tx3",
    "ocr": true,
    "status_legislativo": "atualizada",
-   "fundamentacao_legal": "CF, art. 130-A, caput, I e VI — o CNMP é presidido pelo PGR e tem dois cidadãos indicados um pela Câmara e outro pelo Senado. A EC 142/2026 mexeu no § 2º, I, mas não muda o gabarito.",
+   "fundamentacao_legal": "CF, art. 130-A, caput, I e VI — o CNMP é presidido pelo PGR e tem dois cidadãos indicados um pela Câmara e outro pelo Senado. A EC 142/2026 mexeu no § 2º, I, mas não muda o gabarito. Atenção: EC 142/2026 publicada em dezembro, posterior ao corte DPE-AM de 30/10/2026; não aplicar suas mudanças ao concurso sem retificação.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 8 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 003.",
     "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
    },
-   "data_ultima_revisao": "2026-12-17",
+   "data_ultima_revisao": "2026-12-18",
    "gabarito_original": "C",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -836,8 +836,18 @@
       "data_ultima_revisao"
      ],
      "resumo": "Conferida com o texto oficial da CF de 17/12/2026. A única mudança foi no art. 7º, XV (repouso semanal remunerado de 2 dias, EC 141/2026), que não é o fundamento desta questão. Gabarito mantido."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "fundamentacao_legal",
+      "corte_legislativo"
+     ],
+     "resumo": "Demarcado corte do edital; competências alteradas pela EC 142/2026 não qualificam resposta do concurso. Gabarito permanece compatível."
     }
-   ]
+   ],
+   "corte_legislativo": "2026-10-30"
   },
   {
    "id": "fcc-mpe-ap-2026-a01-t003-q09",
@@ -868,13 +878,13 @@
    "txt": "fcc-mpe-ap-2026-a01-t003-tx3",
    "ocr": true,
    "status_legislativo": "atualizada",
-   "fundamentacao_legal": "CF, art. 7º, VI e VIII — irredutibilidade (salvo convenção/acordo) e 13º com base na remuneração integral. A EC 141/2026 mudou os incisos XIII e XV (jornada e dois dias de repouso), sem afetar o gabarito.",
+   "fundamentacao_legal": "CF, art. 7º, VI e VIII. EC 141/2026, arts. 6º e 10: publicada em outubro; na data de corte (30/10/2026) ainda não decorrera o prazo de dois meses para os dois dias de repouso e a etapa de 42h semanais; a jornada de 40h tem transição posterior. Os incisos VI e VIII não foram alterados.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Amapá (MPE-AP) 2026 · Técnico Ministerial – Apoio Administrativo · caderno A01, tipo 003 · questão 9 · arquivo: MPE-AP/2026/Prova_Tipo_003.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 003.",
     "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
    },
-   "data_ultima_revisao": "2026-12-17",
+   "data_ultima_revisao": "2026-12-18",
    "gabarito_original": "A",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -931,8 +941,18 @@
       "NOTAS_ALTERNATIVAS (index.html)"
      ],
      "resumo": "Conferida com o texto oficial da CF de 17/12/2026. O art. 7º, XV, passou a garantir 2 dias de repouso semanal remunerado, um deles preferencialmente aos domingos (EC 141/2026). A alternativa D continua errada (\"sempre aos domingos\" e \"oito horas\" nos turnos). Gabarito A mantido; explicação da D atualizada."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "fundamentacao_legal",
+      "corte_legislativo"
+     ],
+     "resumo": "Esclarecido o calendário de vigência da EC 141/2026; gabarito mantido."
     }
-   ]
+   ],
+   "corte_legislativo": "2026-10-30"
   },
   {
    "id": "fcc-mpe-ap-2026-a01-t003-q10",
@@ -11058,13 +11078,13 @@
    "pg": "AL-MS_2026",
    "ocr": true,
    "status_legislativo": "atualizada",
-   "fundamentacao_legal": "CF, art. 103-B, caput e § 1º — 15 membros, presidido pelo Presidente do STF (Vice nas ausências). A EC 142/2026 alterou o § 4º, I, sem afetar o gabarito.",
+   "fundamentacao_legal": "CF, art. 103-B, caput e § 1º — 15 membros, presidido pelo Presidente do STF (Vice nas ausências). A EC 142/2026 alterou o § 4º, I, sem afetar o gabarito. Atenção: EC 142/2026 publicada em dezembro, posterior ao corte DPE-AM de 30/10/2026; não aplicar suas mudanças ao concurso sem retificação.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 26 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 002.",
     "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
    },
-   "data_ultima_revisao": "2026-12-17",
+   "data_ultima_revisao": "2026-12-18",
    "gabarito_original": "D",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -11120,8 +11140,18 @@
       "data_ultima_revisao"
      ],
      "resumo": "Conferida com o texto oficial da CF de 17/12/2026. A única mudança foi no art. 7º, XV (repouso semanal remunerado de 2 dias, EC 141/2026), que não é o fundamento desta questão. Gabarito mantido."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "fundamentacao_legal",
+      "corte_legislativo"
+     ],
+     "resumo": "Demarcado corte do edital; competências alteradas pela EC 142/2026 não qualificam resposta do concurso. Gabarito permanece compatível."
     }
-   ]
+   ],
+   "corte_legislativo": "2026-10-30"
   },
   {
    "id": "fcc-al-ms-2026-25-t002-q27",
@@ -12875,7 +12905,7 @@
    ],
    "pg": "AL-MS_2026",
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "desatualizada",
    "fundamentacao_legal": "Lei 14.133/2021, art. 90, § 2º e § 4º.",
    "fonte_oficial": {
     "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 49 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
@@ -12896,8 +12926,18 @@
       "fonte_oficial.legislacao"
      ],
      "resumo": "Revisão legislativa (atualizada). Lei 14.133/2021, art. 90, § 2º e § 4º."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "substituida_por"
+     ],
+     "resumo": "Original histórico preservado; usar adaptação fcc-al-ms-2026-25-t002-q49-l14133-v1. A alternativa histórica C empregava 'deve' embora o § 2º do art. 90 estabeleça faculdade. Ajustado para 'poderá', com ordenação e condições iniciais, e explicitada a fase de negociação após recusas; versão e gabarito adaptados não oficiais."
     }
-   ]
+   ],
+   "substituida_por": "fcc-al-ms-2026-25-t002-q49-l14133-v1"
   },
   {
    "id": "fcc-al-ms-2026-25-t002-q50",
@@ -22222,13 +22262,13 @@
    "pg": "MPE-PI_2025",
    "ocr": true,
    "status_legislativo": "atualizada",
-   "fundamentacao_legal": "CF, art. 103-B, § 1º e § 2º. A EC 142/2026 alterou o § 4º, I, sem afetar o gabarito.",
+   "fundamentacao_legal": "CF, art. 103-B, § 1º e § 2º. A EC 142/2026 alterou o § 4º, I, sem afetar o gabarito. Atenção: EC 142/2026 publicada em dezembro, posterior ao corte DPE-AM de 30/10/2026; não aplicar suas mudanças ao concurso sem retificação.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado do Piauí (MPE-PI) 2025 · Técnico Ministerial – Área Administrativa · caderno 10, tipo 002 · questão 26 · arquivo: MPE-PI/2025/Prova_Tipo_002.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 002.",
     "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
    },
-   "data_ultima_revisao": "2026-12-17",
+   "data_ultima_revisao": "2026-12-18",
    "gabarito_original": "D",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -22284,8 +22324,18 @@
       "data_ultima_revisao"
      ],
      "resumo": "Conferida com o texto oficial da CF de 17/12/2026. A única mudança foi no art. 7º, XV (repouso semanal remunerado de 2 dias, EC 141/2026), que não é o fundamento desta questão. Gabarito mantido."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "fundamentacao_legal",
+      "corte_legislativo"
+     ],
+     "resumo": "Demarcado corte do edital; competências alteradas pela EC 142/2026 não qualificam resposta do concurso. Gabarito permanece compatível."
     }
-   ]
+   ],
+   "corte_legislativo": "2026-10-30"
   },
   {
    "id": "fcc-mpe-pi-2025-10-t002-q27",
@@ -29892,13 +29942,13 @@
    "pg": "TRT-6_2025",
    "ocr": true,
    "status_legislativo": "atualizada",
-   "fundamentacao_legal": "Lei 605/1949, art. 7º, c. Observação: a EC 141/2026 garante dois dias de repouso semanal remunerado (vigência a partir de 16/12/2026); o cálculo do art. 7º da Lei 605 continua o mesmo.",
+   "fundamentacao_legal": "Lei 605/1949, art. 7º, c; CF, art. 7º, XV, no corte DPE-AM de 30/10/2026. A EC 141/2026, art. 10, I, estabeleceu vigência da alteração relativa aos dois dias de repouso após dois meses da publicação; a redação histórica e a resposta do corte permanecem. Não usar como descrição da regra constitucional posterior a essa vigência.",
    "fonte_oficial": {
     "prova": "FCC · Tribunal Regional do Trabalho da 6ª Região (PE) (TRT-6) 2025 · Técnico Judiciário – Área Administrativa · caderno F06, tipo 005 · questão 49 · arquivo: TRT-6/2025/Prova_Tipo_005.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 005.",
     "legislacao": ""
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-18",
    "gabarito_original": "B",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -29911,8 +29961,18 @@
       "data_ultima_revisao"
      ],
      "resumo": "Revisão legislativa (atualizada). Lei 605/1949, art. 7º, c. Observação: a EC 141/2026 garante dois dias de repouso semanal remunerado (vigência a partir de 16/12/2026); o cálculo do art. 7º da L"
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "fundamentacao_legal",
+      "corte_legislativo"
+     ],
+     "resumo": "Demarcado o marco temporal da questão de 2025; disciplina de Direito do Trabalho fora do bloco específico DPE-AM."
     }
-   ]
+   ],
+   "corte_legislativo": "2026-10-30"
   },
   {
    "id": "fcc-trt-6-2025-f06-t005-q50",
@@ -31629,7 +31689,7 @@
    ],
    "a": 0,
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "desatualizada",
    "fundamentacao_legal": "Lei 8.429/1992, arts. 9º, 10 e 11 (redação da Lei 14.230/2021)",
    "fonte_oficial": {
     "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2023 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 001 · questão 18 · DPE-AM/2023/caderno B, tipo 001 (transcrição em Markdown do PDF oficial)",
@@ -31652,6 +31712,15 @@
       "status_legislativo"
      ],
      "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "substituida_por"
+     ],
+     "resumo": "Original histórico preservado; usar adaptação fcc-dpe-am-2023-b-t001-q18-l8429-v1. A definição original não explicitava dolo e confundia ilegalidade genérica com improbidade tipificada. A alternativa correta foi ajustada aos arts. 1º, 9º–11, sem alterar o gabarito histórico; correção não oficial."
     }
    ],
    "x": [
@@ -31668,7 +31737,8 @@
     "omissão consistente em não dar publicidade a ato público, mesmo que de forma culposa.",
     "abandonar o emprego por mais de 30 dias sem apresentar a devida justificativa, causando prejuízo ao serviço."
    ],
-   "s": "<p>Três tipos de improbidade na Lei 8.429/1992:</p><ul><li><b>Art. 9º</b>: enriquecimento ilícito.</li><li><b>Art. 10</b>: prejuízo ao erário.</li><li><b>Art. 11</b>: violação de princípios.</li></ul><p>💭 <b>Curiosidade:</b> desde a Lei 14.230/2021, só há improbidade com <b>dolo</b>. Este tema não está no edital do cargo A de 2026.</p>"
+   "s": "<p>Três tipos de improbidade na Lei 8.429/1992:</p><ul><li><b>Art. 9º</b>: enriquecimento ilícito.</li><li><b>Art. 10</b>: prejuízo ao erário.</li><li><b>Art. 11</b>: violação de princípios.</li></ul><p>💭 <b>Curiosidade:</b> desde a Lei 14.230/2021, só há improbidade com <b>dolo</b>. Este tema não está no edital do cargo A de 2026.</p>",
+   "substituida_por": "fcc-dpe-am-2023-b-t001-q18-l8429-v1"
   },
   {
    "id": "fcc-dpe-am-2023-b-t001-q19",
@@ -32132,6 +32202,15 @@
       "status_legislativo"
      ],
      "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "substituida_por"
+     ],
+     "resumo": "Original histórico preservado; usar adaptação fcc-dpe-am-2023-b-t001-q26-l14133-v1. A definição original cobrava convite, modalidade extinta no novo regime. Adaptada para a definição de diálogo competitivo, mantendo o eixo de identificação das modalidades e a letra histórica D; gabarito da adaptação não oficial."
     }
    ],
    "x": [
@@ -32148,7 +32227,8 @@
     "",
     "Registro de preços."
    ],
-   "s": "<p>⚠️ <b>Questão desatualizada.</b> O convite existia na Lei 8.666/1993, revogada. Pela Lei 14.133/2021 (art. 28), as modalidades são: <b>pregão, concorrência, concurso, leilão e diálogo competitivo</b>.</p>"
+   "s": "<p>⚠️ <b>Questão desatualizada.</b> O convite existia na Lei 8.666/1993, revogada. Pela Lei 14.133/2021 (art. 28), as modalidades são: <b>pregão, concorrência, concurso, leilão e diálogo competitivo</b>.</p>",
+   "substituida_por": "fcc-dpe-am-2023-b-t001-q26-l14133-v1"
   },
   {
    "id": "fcc-dpe-am-2023-b-t001-q27",
@@ -32649,7 +32729,7 @@
    ],
    "a": 0,
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "desatualizada",
    "fundamentacao_legal": "CF, art. 6º (redação dada pela EC 90/2015)",
    "fonte_oficial": {
     "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2023 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 001 · questão 35 · DPE-AM/2023/caderno B, tipo 001 (transcrição em Markdown do PDF oficial)",
@@ -32672,6 +32752,15 @@
       "status_legislativo"
      ],
      "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "substituida_por"
+     ],
+     "resumo": "Original histórico preservado; usar adaptação fcc-dpe-am-2023-b-t001-q35-cf6-v1. O lazer já constava da redação de 1988; a alternativa histórica A não atende ao comando sobre inclusão por emenda. Substituída por transporte, introduzido pela EC 90/2015, preservando a letra original e separando a correção não oficial."
     }
    ],
    "x": [
@@ -32688,7 +32777,8 @@
     "a liberdade de crença.",
     "a função social da propriedade."
    ],
-   "s": "<p>Direitos sociais (art. 6º): educação, saúde, alimentação, trabalho, moradia, transporte, <b>lazer</b>, segurança, previdência, proteção à maternidade e à infância, assistência aos desamparados.</p><p>💭 <b>Curiosidade:</b> o lazer está no texto desde 1988. Os acrescentados por emenda foram <b>moradia</b> (EC 26/2000), <b>alimentação</b> (EC 64/2010) e <b>transporte</b> (EC 90/2015). A questão se resolve por eliminação: as outras alternativas são direitos individuais do art. 5º.</p>"
+   "s": "<p>Direitos sociais (art. 6º): educação, saúde, alimentação, trabalho, moradia, transporte, <b>lazer</b>, segurança, previdência, proteção à maternidade e à infância, assistência aos desamparados.</p><p>💭 <b>Curiosidade:</b> o lazer está no texto desde 1988. Os acrescentados por emenda foram <b>moradia</b> (EC 26/2000), <b>alimentação</b> (EC 64/2010) e <b>transporte</b> (EC 90/2015). A questão se resolve por eliminação: as outras alternativas são direitos individuais do art. 5º.</p>",
+   "substituida_por": "fcc-dpe-am-2023-b-t001-q35-cf6-v1"
   },
   {
    "id": "fcc-dpe-am-2023-b-t001-q36",
@@ -33129,7 +33219,7 @@
    ],
    "a": 0,
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "desatualizada",
    "fundamentacao_legal": "CF, art. 37, XVI, c (EC 34/2001); EC 138/2025 alterou a alínea b",
    "fonte_oficial": {
     "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2023 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 001 · questão 43 · DPE-AM/2023/caderno B, tipo 001 (transcrição em Markdown do PDF oficial)",
@@ -33152,6 +33242,15 @@
       "status_legislativo"
      ],
      "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "substituida_por"
+     ],
+     "resumo": "Original histórico preservado; usar adaptação fcc-dpe-am-2023-b-t001-q43-ec138-v1. Precisado o limite de dois vínculos e incorporada a EC 138/2025. Retirada a ambiguidade de 'mais de um' e de dois cargos de professor em pessoas jurídicas diversas. Correção não oficial."
     }
    ],
    "x": [
@@ -33168,7 +33267,8 @@
     "quando se tratar de pessoas jurídicas públicas diversas",
     "mais de um emprego técnico"
    ],
-   "s": "<p>Acumulação permitida (art. 37, XVI), com compatibilidade de horários:</p><ul><li>a) <b>2 de professor</b>;</li><li>b) <b>1 de professor + 1 de qualquer natureza</b> (redação da EC 138/2025);</li><li>c) <b>2 de profissional de saúde</b> com profissão regulamentada.</li></ul><p>💭 <b>Curiosidade:</b> antes da EC 138/2025, a alínea b dizia “professor com outro técnico ou científico”. Isso não muda a resposta desta questão.</p>"
+   "s": "<p>Acumulação permitida (art. 37, XVI), com compatibilidade de horários:</p><ul><li>a) <b>2 de professor</b>;</li><li>b) <b>1 de professor + 1 de qualquer natureza</b> (redação da EC 138/2025);</li><li>c) <b>2 de profissional de saúde</b> com profissão regulamentada.</li></ul><p>💭 <b>Curiosidade:</b> antes da EC 138/2025, a alínea b dizia “professor com outro técnico ou científico”. Isso não muda a resposta desta questão.</p>",
+   "substituida_por": "fcc-dpe-am-2023-b-t001-q43-ec138-v1"
   },
   {
    "id": "fcc-dpe-am-2023-b-t001-q44",
@@ -35662,7 +35762,7 @@
    ],
    "a": 0,
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "desatualizada",
    "fundamentacao_legal": "Doutrina — permissão de serviço público; Lei 8.987/1995, arts. 2º, IV, e 40",
    "fonte_oficial": {
     "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2022 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 004 · questão 25 · DPE-AM/2022 (agosto)/caderno B, tipo 004 (transcrição em Markdown do PDF oficial)",
@@ -35685,6 +35785,15 @@
       "status_legislativo"
      ],
      "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "substituida_por"
+     ],
+     "resumo": "Original histórico preservado; usar adaptação fcc-dpe-am-2022-ago-b-t004-q25-l8987-v1. O original utiliza a concepção doutrinária de ato unilateral. Para evitar ensinar essa classificação como regra da Lei 8.987/1995, a versão corrigida cobra expressamente a formalização legal da permissão de serviço público por contrato de adesão, de caráter precário e revogável unilateralmente."
     }
    ],
    "x": [
@@ -35701,7 +35810,8 @@
     "unilateral, vinculado, voltado ao uso de bem público ou à prestação de serviço público.",
     "bilateral, discricionário, que faculta a quem preenche os requisitos legais o exercício de uma atividade."
    ],
-   "s": "<p><b>Permissão</b> (doutrina clássica): ato <b>unilateral</b>, <b>discricionário</b> e <b>precário</b>; a Administração “permite” ao particular executar um serviço público.</p><p>💭 Lei 8.987/1995, art. 40: a permissão de serviço público é formalizada por <b>contrato de adesão</b>. Se a questão citar a lei, essa é a resposta; se pedir a doutrina, ato unilateral e discricionário.</p>"
+   "s": "<p><b>Permissão</b> (doutrina clássica): ato <b>unilateral</b>, <b>discricionário</b> e <b>precário</b>; a Administração “permite” ao particular executar um serviço público.</p><p>💭 Lei 8.987/1995, art. 40: a permissão de serviço público é formalizada por <b>contrato de adesão</b>. Se a questão citar a lei, essa é a resposta; se pedir a doutrina, ato unilateral e discricionário.</p>",
+   "substituida_por": "fcc-dpe-am-2022-ago-b-t004-q25-l8987-v1"
   },
   {
    "id": "fcc-dpe-am-2022-ago-b-t004-q26",
@@ -36705,6 +36815,15 @@
       "status_legislativo"
      ],
      "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026. Gabarito afetado pela EC 131/2023: “atividade nociva ao interesse nacional” saiu do art. 12, § 4º, I."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "substituida_por"
+     ],
+     "resumo": "Original histórico preservado; usar adaptação fcc-dpe-am-2022-ago-b-t004-q42-ec131-v1. Substituída a antiga hipótese de atividade nociva ao interesse nacional pelas atuais hipóteses de fraude na naturalização ou atentado à ordem constitucional e ao Estado Democrático; letra histórica B preservada, gabarito adaptado não oficial."
     }
    ],
    "x": [
@@ -36721,7 +36840,8 @@
     "exercer cargo de carreira diplomática, desde que não possua função de chefia ou de gerência.",
     "ter a naturalização cancelada, por decisão administrativa, em razão do cometimento de crime hediondo no território nacional."
    ],
-   "s": "<p>⚠️ <b>Gabarito afetado pela EC 131/2023.</b> Hoje, CF, art. 12, § 4º: perde a nacionalidade quem: I) tiver a naturalização cancelada <b>por sentença judicial</b>, por <b>fraude</b> na naturalização ou <b>atentado contra a ordem constitucional e o Estado Democrático</b>; II) pedir expressamente a perda, salvo se ficar apátrida.</p>"
+   "s": "<p>⚠️ <b>Gabarito afetado pela EC 131/2023.</b> Hoje, CF, art. 12, § 4º: perde a nacionalidade quem: I) tiver a naturalização cancelada <b>por sentença judicial</b>, por <b>fraude</b> na naturalização ou <b>atentado contra a ordem constitucional e o Estado Democrático</b>; II) pedir expressamente a perda, salvo se ficar apátrida.</p>",
+   "substituida_por": "fcc-dpe-am-2022-ago-b-t004-q42-ec131-v1"
   },
   {
    "id": "fcc-dpe-am-2022-ago-b-t004-q43",
@@ -37785,6 +37905,15 @@
       "status_legislativo"
      ],
      "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "substituida_por"
+     ],
+     "resumo": "Original histórico preservado; usar adaptação fcc-dpe-am-2022-ago-b-t004-q60-l14133-v1. A Lei 10.520/2002 vedava garantia de proposta no pregão. O art. 58 da Lei 14.133/2021 admite a exigência e fixa limite de 1%. Enunciado e alternativas adaptados ao regime vigente; gabarito da adaptação não oficial."
     }
    ],
    "x": [
@@ -37801,7 +37930,8 @@
     "exigência de fiança.",
     "adoção do critério do menor preço."
    ],
-   "s": "<p>⚠️ <b>Questão desatualizada</b>: a Lei 10.520/2002 foi revogada. Na Lei 14.133/2021, a garantia de proposta pode ser exigida (art. 58), até 1% do valor estimado.</p>"
+   "s": "<p>⚠️ <b>Questão desatualizada</b>: a Lei 10.520/2002 foi revogada. Na Lei 14.133/2021, a garantia de proposta pode ser exigida (art. 58), até 1% do valor estimado.</p>",
+   "substituida_por": "fcc-dpe-am-2022-ago-b-t004-q60-l14133-v1"
   },
   {
    "id": "fcc-dpe-am-2022-ago-b-t004-q21-l14133-v1",
@@ -37976,6 +38106,740 @@
     "III"
    ],
    "s": "<p><b>Nova lei = PCCLD:</b> Pregão, Concorrência, Concurso, Leilão e Diálogo competitivo (art. 28). Nesta lista, somente concorrência (I) e pregão (V) pertencem ao rol. As antigas modalidades convite e tomada de preços não pertencem ao novo regime; contrato é o ajuste celebrado, não modalidade licitatória.</p><p>Na prova de 2022, a banca considerou a legislação admitida à época. Aqui, responda exclusivamente pela Lei 14.133/2021.</p>"
+  },
+  {
+   "id": "fcc-dpe-am-2023-b-t001-q26-l14133-v1",
+   "prova": "fcc-dpe-am-2023-b-t001",
+   "num": 26,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — DPE-AM (2023), questão 26 — corrigida para a legislação vigente (adaptação não oficial).\n\nPara contratar uma solução cuja especificação técnica ainda não consegue definir com suficiente precisão, a Administração dialoga com licitantes selecionados por critérios objetivos. Encerrados os diálogos, os participantes apresentam suas propostas finais. A modalidade descrita pela Lei nº 14.133/2021 é",
+   "o": [
+    "Leilão.",
+    "Tomada de preços.",
+    "Concurso.",
+    "Diálogo competitivo.",
+    "Registro de preços."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 6º, XLII, art. 28, V, e art. 32.",
+   "fonte_oficial": {
+    "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2023 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 001 · questão 26 · DPE-AM/2023/caderno B, tipo 001 (transcrição em Markdown do PDF oficial)",
+    "gabarito": "FCC · Relação de gabaritos da FCC publicada em 23/10/2023, tipo 1, com todas as questões marcadas “gabarito sem alteração”.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "importacao",
+      "x",
+      "err",
+      "s",
+      "t",
+      "status_legislativo"
+     ],
+     "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "A definição original cobrava convite, modalidade extinta no novo regime. Adaptada para a definição de diálogo competitivo, mantendo o eixo de identificação das modalidades e a letra histórica D; gabarito da adaptação não oficial."
+    }
+   ],
+   "x": [
+    "Leilão é utilizado para alienação de bens, com critério de maior lance (art. 6º, XL).",
+    "Tomada de preços não integra as modalidades do art. 28.",
+    "Concurso seleciona trabalho técnico, científico ou artístico (art. 6º, XXXIX).",
+    "Correta. O diálogo competitivo permite desenvolver soluções com licitantes previamente selecionados antes das propostas finais, nas hipóteses do art. 32 (art. 6º, XLII).",
+    "Registro de preços é procedimento auxiliar (art. 78, IV), não modalidade."
+   ],
+   "err": [
+    "Leilão.",
+    "Tomada de preços.",
+    "Concurso.",
+    "",
+    "Registro de preços."
+   ],
+   "s": "<p><b>PeCoCoLeDi</b>: Pregão, Concorrência, Concurso, Leilão e Diálogo competitivo. No diálogo competitivo, a Administração precisa de uma solução que ainda não consegue especificar adequadamente: dialoga antes de receber propostas finais. Convite e tomada de preços ficaram fora da nova lei.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2023-b-t001-q26",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "D",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "A definição original cobrava convite, modalidade extinta no novo regime. Adaptada para a definição de diálogo competitivo, mantendo o eixo de identificação das modalidades e a letra histórica D; gabarito da adaptação não oficial.",
+    "norma": "Lei 14.133/2021, art. 6º, XLII, art. 28, V, e art. 32.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-18"
+   }
+  },
+  {
+   "id": "fcc-dpe-am-2022-ago-b-t004-q60-l14133-v1",
+   "prova": "fcc-dpe-am-2022-ago-b-t004",
+   "num": 60,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — DPE-AM (2022-08), questão 60 — corrigida para a legislação vigente (adaptação não oficial).\n\nSobre a garantia de proposta no pregão realizado sob a Lei nº 14.133/2021, assinale a alternativa correta.",
+   "o": [
+    "Pode ser exigida como requisito de pré-habilitação, limitada a 1% do valor estimado da contratação.",
+    "É expressamente vedada em qualquer pregão.",
+    "É obrigatória em todos os pregões, no percentual de 5%.",
+    "Pode chegar a 10% do valor estimado da contratação.",
+    "Somente pode ser exigida após a assinatura do contrato."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 58, caput e §§ 1º–4º; art. 193, II, b.",
+   "fonte_oficial": {
+    "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2022 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 004 · questão 60 · DPE-AM/2022 (agosto)/caderno B, tipo 004 (transcrição em Markdown do PDF oficial)",
+    "gabarito": "FCC · Relação de gabaritos da FCC (impressão de 11/11/2023), tipo 4; o documento não indica se é definitivo.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "importacao",
+      "x",
+      "err",
+      "s",
+      "t",
+      "status_legislativo"
+     ],
+     "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "A Lei 10.520/2002 vedava garantia de proposta no pregão. O art. 58 da Lei 14.133/2021 admite a exigência e fixa limite de 1%. Enunciado e alternativas adaptados ao regime vigente; gabarito da adaptação não oficial."
+    }
+   ],
+   "x": [
+    "Correta. Art. 58, caput e § 1º: a exigência acontece na apresentação da proposta, como requisito de pré-habilitação, e o teto é 1%.",
+    "A vedação era da lei antiga; o art. 58 permite a exigência.",
+    "É facultativa e limitada a 1%, não obrigatória nem de 5%.",
+    "O limite legal para garantia de proposta é 1%, não 10%.",
+    "Pode ser exigida na apresentação da proposta, antes do contrato."
+   ],
+   "err": [
+    "",
+    "expressamente vedada",
+    "obrigatória",
+    "10%",
+    "após a assinatura do contrato"
+   ],
+   "s": "<p>Antes: garantia de proposta vedada no pregão pela Lei 10.520/2002. Agora: <b>pode exigir até 1%</b> do valor estimado, como requisito de pré-habilitação (art. 58). Não confunda garantia de proposta com garantia contratual.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2022-ago-b-t004-q60",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "A",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "A Lei 10.520/2002 vedava garantia de proposta no pregão. O art. 58 da Lei 14.133/2021 admite a exigência e fixa limite de 1%. Enunciado e alternativas adaptados ao regime vigente; gabarito da adaptação não oficial.",
+    "norma": "Lei 14.133/2021, art. 58, caput e §§ 1º–4º; art. 193, II, b.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-18"
+   }
+  },
+  {
+   "id": "fcc-dpe-am-2022-ago-b-t004-q42-ec131-v1",
+   "prova": "fcc-dpe-am-2022-ago-b-t004",
+   "num": 42,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Nacionalidade",
+   "e": "FCC — DPE-AM (2022-08), questão 42 — corrigida para a legislação vigente (adaptação não oficial).\n\nCarina é brasileira naturalizada. Considerando o art. 12 da Constituição Federal, com a redação da EC nº 131/2023, ela poderá",
+   "o": [
+    "exercer qualquer cargo público, sem distinção constitucional entre brasileiros natos e naturalizados.",
+    "ter cancelada sua naturalização por sentença judicial em razão de fraude no processo de naturalização ou atentado contra a ordem constitucional e o Estado Democrático.",
+    "exercer cargo de oficial das Forças Armadas se não tiver função de chefia.",
+    "exercer cargo de carreira diplomática se não tiver função de gerência.",
+    "ter cancelada sua naturalização por simples decisão administrativa em virtude de crime hediondo."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 12, §§ 2º, 3º e 4º, I e II (EC 131/2023).",
+   "fonte_oficial": {
+    "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2022 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 004 · questão 42 · DPE-AM/2022 (agosto)/caderno B, tipo 004 (transcrição em Markdown do PDF oficial)",
+    "gabarito": "FCC · Relação de gabaritos da FCC (impressão de 11/11/2023), tipo 4; o documento não indica se é definitivo.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc131.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "importacao",
+      "x",
+      "err",
+      "s",
+      "t",
+      "status_legislativo"
+     ],
+     "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026. Gabarito afetado pela EC 131/2023: “atividade nociva ao interesse nacional” saiu do art. 12, § 4º, I."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "Substituída a antiga hipótese de atividade nociva ao interesse nacional pelas atuais hipóteses de fraude na naturalização ou atentado à ordem constitucional e ao Estado Democrático; letra histórica B preservada, gabarito adaptado não oficial."
+    }
+   ],
+   "x": [
+    "A Constituição prevê cargos privativos de brasileiro nato (art. 12, §§ 2º e 3º).",
+    "Correta. São as duas hipóteses de cancelamento judicial da naturalização do art. 12, § 4º, I, na redação da EC 131/2023.",
+    "Oficial das Forças Armadas é cargo privativo de brasileiro nato (art. 12, § 3º, VI).",
+    "A carreira diplomática é privativa de brasileiro nato (art. 12, § 3º, V).",
+    "Cancelamento da naturalização exige sentença judicial e os fundamentos constitucionais específicos; crime hediondo, por si só, não é hipótese autônoma."
+   ],
+   "err": [
+    "exercer qualquer cargo público, sem distinção constitucional entre brasileiros natos e naturalizados.",
+    "",
+    "exercer cargo de oficial das Forças Armadas se não tiver função de chefia.",
+    "exercer cargo de carreira diplomática se não tiver função de gerência.",
+    "ter cancelada sua naturalização por simples decisão administrativa em virtude de crime hediondo."
+   ],
+   "s": "<p>Perda da nacionalidade (EC 131/2023): <b>fraude na naturalização ou atentado à ordem constitucional e ao Estado Democrático</b>, mediante sentença judicial; ou pedido expresso de perda, salvo apatridia. Adquirir outra nacionalidade não implica perda automática.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2022-ago-b-t004-q42",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "B",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Substituída a antiga hipótese de atividade nociva ao interesse nacional pelas atuais hipóteses de fraude na naturalização ou atentado à ordem constitucional e ao Estado Democrático; letra histórica B preservada, gabarito adaptado não oficial.",
+    "norma": "CF, art. 12, §§ 2º, 3º e 4º, I e II (EC 131/2023).",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc131.htm",
+    "data": "2026-12-18"
+   }
+  },
+  {
+   "id": "fcc-dpe-am-2023-b-t001-q43-ec138-v1",
+   "prova": "fcc-dpe-am-2023-b-t001",
+   "num": 43,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Administração Pública na CF",
+   "e": "FCC — DPE-AM (2023), questão 43 — corrigida para a legislação vigente (adaptação não oficial).\n\nConsiderando o art. 37, XVI, da Constituição, na redação da EC nº 138/2025, e havendo compatibilidade de horários e observância do teto constitucional, é permitida a acumulação remunerada de",
+   "o": [
+    "dois cargos ou empregos privativos de profissionais de saúde com profissões regulamentadas.",
+    "três cargos de professor na mesma unidade da Federação.",
+    "um cargo de professor com dois cargos de profissionais de saúde.",
+    "um cargo de professor com outro cargo apenas se for técnico ou científico.",
+    "dois empregos administrativos comuns, sem que nenhum seja de professor ou de profissional de saúde."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 37, XVI, alíneas a, b e c, e XVII (EC 138/2025).",
+   "fonte_oficial": {
+    "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2023 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 001 · questão 43 · DPE-AM/2023/caderno B, tipo 001 (transcrição em Markdown do PDF oficial)",
+    "gabarito": "FCC · Relação de gabaritos da FCC publicada em 23/10/2023, tipo 1, com todas as questões marcadas “gabarito sem alteração”.",
+    "legislacao": "https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc138.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "importacao",
+      "x",
+      "err",
+      "s",
+      "t",
+      "status_legislativo"
+     ],
+     "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "Precisado o limite de dois vínculos e incorporada a EC 138/2025. Retirada a ambiguidade de 'mais de um' e de dois cargos de professor em pessoas jurídicas diversas. Correção não oficial."
+    }
+   ],
+   "x": [
+    "Correta. A alínea c admite dois cargos ou empregos privativos de profissionais de saúde com profissões regulamentadas.",
+    "A alínea a permite dois, não três cargos de professor.",
+    "A alínea b se refere a um cargo de professor mais outro cargo, não três vínculos.",
+    "Desde a EC 138/2025, o outro cargo pode ser de qualquer natureza, não apenas técnico ou científico.",
+    "Não há exceção geral para dois empregos administrativos comuns nessa situação."
+   ],
+   "err": [
+    "",
+    "três",
+    "dois cargos",
+    "apenas se for técnico ou científico",
+    "dois empregos administrativos comuns"
+   ],
+   "s": "<p><b>2P / P + qualquer / 2S</b>: dois professores; um professor com outro cargo de qualquer natureza (EC 138/2025); dois profissionais de saúde com profissões regulamentadas. Compatibilidade de horários e teto em todos os casos.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2023-b-t001-q43",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "A",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Precisado o limite de dois vínculos e incorporada a EC 138/2025. Retirada a ambiguidade de 'mais de um' e de dois cargos de professor em pessoas jurídicas diversas. Correção não oficial.",
+    "norma": "CF, art. 37, XVI, alíneas a, b e c, e XVII (EC 138/2025).",
+    "url": "https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc138.htm",
+    "data": "2026-12-18"
+   }
+  },
+  {
+   "id": "fcc-dpe-am-2023-b-t001-q35-cf6-v1",
+   "prova": "fcc-dpe-am-2023-b-t001",
+   "num": 35,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos sociais",
+   "e": "FCC — DPE-AM (2023), questão 35 — corrigida para a legislação vigente (adaptação não oficial).\n\nQual dos direitos a seguir foi expressamente incorporado ao rol do art. 6º da Constituição Federal por emenda constitucional posterior à sua promulgação?",
+   "o": [
+    "o transporte.",
+    "o acesso à justiça.",
+    "a manifestação do pensamento.",
+    "a liberdade de crença.",
+    "a função social da propriedade."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 6º; EC 90/2015 (transporte); EC 26/2000 (moradia); EC 64/2010 (alimentação).",
+   "fonte_oficial": {
+    "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2023 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 001 · questão 35 · DPE-AM/2023/caderno B, tipo 001 (transcrição em Markdown do PDF oficial)",
+    "gabarito": "FCC · Relação de gabaritos da FCC publicada em 23/10/2023, tipo 1, com todas as questões marcadas “gabarito sem alteração”.",
+    "legislacao": "https://www2.camara.leg.br/legin/fed/emecon/2015/emendaconstitucional-90-15-setembro-2015-781520-publicacaooriginal-148098-pl.html"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "importacao",
+      "x",
+      "err",
+      "s",
+      "t",
+      "status_legislativo"
+     ],
+     "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "O lazer já constava da redação de 1988; a alternativa histórica A não atende ao comando sobre inclusão por emenda. Substituída por transporte, introduzido pela EC 90/2015, preservando a letra original e separando a correção não oficial."
+    }
+   ],
+   "x": [
+    "Correta. A EC 90/2015 acrescentou o transporte ao art. 6º.",
+    "Acesso à justiça é garantia do art. 5º, XXXV, e não inclusão no rol do art. 6º.",
+    "A manifestação do pensamento é protegida pelo art. 5º, IV.",
+    "Liberdade de crença está protegida pelo art. 5º, VI.",
+    "A função social da propriedade aparece no art. 5º, XXIII e art. 170, III, não como acréscimo ao rol do art. 6º."
+   ],
+   "err": [
+    "",
+    "o acesso à justiça.",
+    "a manifestação do pensamento.",
+    "a liberdade de crença.",
+    "a função social da propriedade."
+   ],
+   "s": "<p><b>MAT:</b> Moradia (2000), Alimentação (2010), Transporte (2015). Esses direitos foram adicionados ao caput por emendas. Lazer já existia em 1988.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2023-b-t001-q35",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "A",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "O lazer já constava da redação de 1988; a alternativa histórica A não atende ao comando sobre inclusão por emenda. Substituída por transporte, introduzido pela EC 90/2015, preservando a letra original e separando a correção não oficial.",
+    "norma": "CF, art. 6º; EC 90/2015 (transporte); EC 26/2000 (moradia); EC 64/2010 (alimentação).",
+    "url": "https://www2.camara.leg.br/legin/fed/emecon/2015/emendaconstitucional-90-15-setembro-2015-781520-publicacaooriginal-148098-pl.html",
+    "data": "2026-12-18"
+   }
+  },
+  {
+   "id": "fcc-dpe-am-2023-b-t001-q18-l8429-v1",
+   "prova": "fcc-dpe-am-2023-b-t001",
+   "num": 18,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "basicas",
+   "parte": "Conhecimentos Gerais",
+   "t": "Improbidade administrativa",
+   "e": "FCC — DPE-AM (2023), questão 18 — corrigida para a legislação vigente (adaptação não oficial).\n\nSegundo a Lei nº 8.429/1992, com a redação dada pela Lei nº 14.230/2021, considera-se ato de improbidade administrativa, ressalvados os tipos previstos em leis especiais, a prática de",
+   "o": [
+    "conduta dolosa tipificada na lei como enriquecimento ilícito, lesão ao erário ou atentado contra princípios da Administração Pública.",
+    "qualquer crime de corrupção praticado por particular, independentemente do preenchimento dos requisitos da Lei de Improbidade.",
+    "qualquer ato que posteriormente gere vantagem ao agente público, ainda que não haja dolo.",
+    "omissão de publicidade de ato oficial, mesmo quando meramente culposa.",
+    "abandono do emprego por mais de 30 dias, automaticamente caracterizado como improbidade."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 8.429/1992, art. 1º, §§ 1º–3º, e arts. 9º, 10 e 11 (Lei 14.230/2021).",
+   "fonte_oficial": {
+    "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2023 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 001 · questão 18 · DPE-AM/2023/caderno B, tipo 001 (transcrição em Markdown do PDF oficial)",
+    "gabarito": "FCC · Relação de gabaritos da FCC publicada em 23/10/2023, tipo 1, com todas as questões marcadas “gabarito sem alteração”.",
+    "legislacao": "https://planalto.gov.br/ccivil_03/leis/l8429compilada.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "importacao",
+      "x",
+      "err",
+      "s",
+      "t",
+      "status_legislativo"
+     ],
+     "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "A definição original não explicitava dolo e confundia ilegalidade genérica com improbidade tipificada. A alternativa correta foi ajustada aos arts. 1º, 9º–11, sem alterar o gabarito histórico; correção não oficial."
+    }
+   ],
+   "x": [
+    "Correta. Art. 1º, §§ 1º–3º: exige-se conduta dolosa tipificada, não bastando a mera voluntariedade. As três categorias constam dos arts. 9º–11.",
+    "O crime de corrupção não equivale automaticamente à improbidade; a lei exige seus próprios requisitos.",
+    "Vantagem por si só não basta; exige-se dolo e tipificação.",
+    "Mera culpa não configura improbidade pela regra atual; verificar também os requisitos do art. 11.",
+    "Abandono pode ser infração disciplinar, mas não é automaticamente ato de improbidade."
+   ],
+   "err": [
+    "",
+    "qualquer crime de corrupção praticado por particular, independentemente do preenchimento dos requisitos da Lei de Improbidade.",
+    "qualquer ato que posteriormente gere vantagem ao agente público, ainda que não haja dolo.",
+    "omissão de publicidade de ato oficial, mesmo quando meramente culposa.",
+    "abandono do emprego por mais de 30 dias, automaticamente caracterizado como improbidade."
+   ],
+   "s": "<p><b>9, 10, 11:</b> enriquecimento ilícito, lesão ao erário e atentado aos princípios. A Lei 14.230/2021 exige dolo e conduta tipificada. Nem toda ilegalidade é improbidade. Estude este item como complementar quando não estiver no recorte do edital.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2023-b-t001-q18",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "A",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "A definição original não explicitava dolo e confundia ilegalidade genérica com improbidade tipificada. A alternativa correta foi ajustada aos arts. 1º, 9º–11, sem alterar o gabarito histórico; correção não oficial.",
+    "norma": "Lei 8.429/1992, art. 1º, §§ 1º–3º, e arts. 9º, 10 e 11 (Lei 14.230/2021).",
+    "url": "https://planalto.gov.br/ccivil_03/leis/l8429compilada.htm",
+    "data": "2026-12-18"
+   }
+  },
+  {
+   "id": "fcc-dpe-am-2022-ago-b-t004-q25-l8987-v1",
+   "prova": "fcc-dpe-am-2022-ago-b-t004",
+   "num": 25,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Serviços públicos",
+   "e": "FCC — DPE-AM (2022-08), questão 25 — corrigida para a legislação vigente (adaptação não oficial).\n\nDe acordo com a Lei nº 8.987/1995, a permissão de serviço público será formalizada mediante",
+   "o": [
+    "contrato de adesão, observada a precariedade e a revogabilidade unilateral pelo poder concedente.",
+    "ato vinculado de controle, sem necessidade de licitação.",
+    "contrato bilateral irrevogável, que concede ao particular direito permanente à prestação do serviço.",
+    "ato unilateral vinculado, dispensada a licitação e a formalização contratual.",
+    "licença administrativa para exercício de atividade privada, mediante simples preenchimento dos requisitos legais."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 8.987/1995, art. 2º, IV, e art. 40.",
+   "fonte_oficial": {
+    "prova": "FCC · Defensoria Pública do Estado do Amazonas (DPE-AM) 2022 · Assistente Técnico de Defensoria – Assistente Técnico Administrativo · caderno B, tipo 004 · questão 25 · DPE-AM/2022 (agosto)/caderno B, tipo 004 (transcrição em Markdown do PDF oficial)",
+    "gabarito": "FCC · Relação de gabaritos da FCC (impressão de 11/11/2023), tipo 4; o documento não indica se é definitivo.",
+    "legislacao": "https://planalto.gov.br/ccivil_03/leis/l8987compilada.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-17",
+     "autor": "Claude",
+     "campos": [
+      "importacao",
+      "x",
+      "err",
+      "s",
+      "t",
+      "status_legislativo"
+     ],
+     "resumo": "Importada da transcrição em Markdown do caderno oficial (feita pelo ChatGPT a partir do PDF). Gabarito conferido com a relação oficial da FCC. Comentários e \"Me explique simples\" escritos pelo Claude; legislação conferida em dados/fontes no corte de 30/10/2026."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "O original utiliza a concepção doutrinária de ato unilateral. Para evitar ensinar essa classificação como regra da Lei 8.987/1995, a versão corrigida cobra expressamente a formalização legal da permissão de serviço público por contrato de adesão, de caráter precário e revogável unilateralmente."
+    }
+   ],
+   "x": [
+    "Correta. Art. 40: contrato de adesão, observadas precariedade e revogabilidade unilateral; art. 2º, IV: delegação a título precário mediante licitação.",
+    "Não é ato vinculado de controle e exige licitação.",
+    "A permissão é precária e revogável unilateralmente.",
+    "A lei exige licitação e formalização mediante contrato de adesão.",
+    "Permissão de serviço público é delegação; não se confunde com licença para atividade privada."
+   ],
+   "err": [
+    "",
+    "ato vinculado de controle, sem necessidade de licitação.",
+    "contrato bilateral irrevogável, que concede ao particular direito permanente à prestação do serviço.",
+    "ato unilateral vinculado, dispensada a licitação e a formalização contratual.",
+    "licença administrativa para exercício de atividade privada, mediante simples preenchimento dos requisitos legais."
+   ],
+   "s": "<p><b>Permissão de serviço público:</b> licitação + contrato de adesão + precariedade. Cuidado: permissão de uso de bem público e permissão de serviço público não são a mesma coisa. O art. 40 exige contrato de adesão para serviço público.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-dpe-am-2022-ago-b-t004-q25",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "A",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "O original utiliza a concepção doutrinária de ato unilateral. Para evitar ensinar essa classificação como regra da Lei 8.987/1995, a versão corrigida cobra expressamente a formalização legal da permissão de serviço público por contrato de adesão, de caráter precário e revogável unilateralmente.",
+    "norma": "Lei 8.987/1995, art. 2º, IV, e art. 40.",
+    "url": "https://planalto.gov.br/ccivil_03/leis/l8987compilada.htm",
+    "data": "2026-12-18"
+   }
+  },
+  {
+   "id": "fcc-al-ms-2026-25-t002-q49-l14133-v1",
+   "prova": "fcc-al-ms-2026-25-t002",
+   "num": 49,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — AL-MS (2026), questão 49 — corrigida para a legislação vigente (adaptação não oficial).\n\nA vencedora de uma licitação para prestação de serviços de alimentação não comparece para assinar o contrato no prazo e nas condições definidos no edital. A Administração ainda necessita do serviço. Conforme a Lei nº 14.133/2021, poderá",
+   "o": [
+    "contratar qualquer licitante sem observar a classificação, se o preço for até 10% maior que o da vencedora.",
+    "somente instaurar nova licitação, sendo proibida a convocação de remanescentes.",
+    "convocar os licitantes remanescentes, na ordem de classificação, para contratar nas condições propostas pela vencedora, sem impor a aceitação a eles.",
+    "obrigar todos os remanescentes a celebrar o contrato nas condições da vencedora, com as mesmas sanções do adjudicatário.",
+    "aceitar desde logo as propostas dos remanescentes sem lhes oferecer as condições da vencedora e sem observar a ordem de classificação."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 90, §§ 2º, 4º a 6º.",
+   "fonte_oficial": {
+    "prova": "FCC · Assembleia Legislativa de Mato Grosso do Sul (AL-MS) 2026 · Técnico Legislativo – Área Administrativa · caderno 25, tipo 002 · questão 49 · arquivo: AL-MS/2026/Prova_Tipo_002.pdf",
+    "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 002.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-18",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "preliminar",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-11",
+     "autor": "Claude",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal",
+      "data_ultima_revisao",
+      "fonte_oficial.legislacao"
+     ],
+     "resumo": "Revisão legislativa (atualizada). Lei 14.133/2021, art. 90, § 2º e § 4º."
+    },
+    {
+     "data": "2026-12-18",
+     "autor": "ChatGPT",
+     "campos": [
+      "adaptacao_legislativa",
+      "e",
+      "o",
+      "a",
+      "x",
+      "err",
+      "s",
+      "status_legislativo",
+      "fundamentacao_legal",
+      "fonte_oficial",
+      "corte_legislativo"
+     ],
+     "resumo": "A alternativa histórica C empregava 'deve' embora o § 2º do art. 90 estabeleça faculdade. Ajustado para 'poderá', com ordenação e condições iniciais, e explicitada a fase de negociação após recusas; versão e gabarito adaptados não oficiais."
+    }
+   ],
+   "x": [
+    "Não há autorização geral para ignorar classificação ou aplicar acréscimo fixo de 10%.",
+    "A convocação de remanescentes é admitida pelo § 2º.",
+    "Correta. O § 2º autoriza, mas não obriga, a convocação ordenada nas condições do vencedor. Se ninguém aceitar, cabe avaliar a negociação prevista no § 4º.",
+    "Não se impõe a contratação de todos os remanescentes nas mesmas condições e não se transfere automaticamente a sanção prevista para o adjudicatário.",
+    "A negociação de condições diversas pressupõe a situação e os critérios do § 4º; a ordem de classificação deve ser respeitada."
+   ],
+   "err": [
+    "contratar qualquer licitante sem observar a classificação, se o preço for até 10% maior que o da vencedora.",
+    "somente instaurar nova licitação, sendo proibida a convocação de remanescentes.",
+    "",
+    "obrigar todos os remanescentes a celebrar o contrato nas condições da vencedora, com as mesmas sanções do adjudicatário.",
+    "aceitar desde logo as propostas dos remanescentes sem lhes oferecer as condições da vencedora e sem observar a ordem de classificação."
+   ],
+   "s": "<p><b>Vencedor recusou?</b> A Administração <b>pode</b> chamar os próximos colocados, na ordem, oferecendo as condições do vencedor (art. 90, § 2º). Se ninguém aceitar, aplica-se o § 4º. Faculdade não é obrigação.</p>",
+   "corte_legislativo": "2026-10-30",
+   "adaptacao_legislativa": {
+    "id_original": "fcc-al-ms-2026-25-t002-q49",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "C",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "A alternativa histórica C empregava 'deve' embora o § 2º do art. 90 estabeleça faculdade. Ajustado para 'poderá', com ordenação e condições iniciais, e explicitada a fase de negociação após recusas; versão e gabarito adaptados não oficiais.",
+    "norma": "Lei 14.133/2021, art. 90, §§ 2º, 4º a 6º.",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-18"
+   }
   }
  ],
  "relatorio": [
@@ -38059,8 +38923,10 @@
    "extraidas": 80,
    "importadas": 80,
    "duplicadas": 0,
-   "com_pendencia": 0,
-   "pendencias": [],
+   "com_pendencia": 1,
+   "pendencias": [
+    "Q49: original bloqueado; substituído no treino por versão adaptada, sem duplicar contagem."
+   ],
    "gabarito": "preliminar",
    "materias": {
     "Língua Portuguesa": 10,
@@ -38185,9 +39051,12 @@
    "extraidas": 60,
    "importadas": 60,
    "duplicadas": 0,
-   "com_pendencia": 1,
+   "com_pendencia": 4,
    "pendencias": [
-    "Q26: desatualizada"
+    "Q26: original bloqueado; substituído no treino por versão adaptada, sem duplicar contagem.",
+    "Q43: original bloqueado; substituído no treino por versão adaptada, sem duplicar contagem.",
+    "Q35: original bloqueado; substituído no treino por versão adaptada, sem duplicar contagem.",
+    "Q18: original bloqueado; substituído no treino por versão adaptada, sem duplicar contagem."
    ],
    "gabarito": "preliminar",
    "materias": {
@@ -38208,12 +39077,13 @@
    "extraidas": 60,
    "importadas": 60,
    "duplicadas": 0,
-   "com_pendencia": 4,
+   "com_pendencia": 5,
    "pendencias": [
     "Q21: original desatualizada (bloqueada); adaptação à Lei 14.133/2021 disponível e não contada em duplicidade.",
-    "Q42: alterada_por_lei",
+    "Q42: original bloqueado; substituído no treino por versão adaptada, sem duplicar contagem.",
     "Q54: pendente_revisao",
-    "Q60: desatualizada"
+    "Q60: original bloqueado; substituído no treino por versão adaptada, sem duplicar contagem.",
+    "Q25: original bloqueado; substituído no treino por versão adaptada, sem duplicar contagem."
    ],
    "gabarito": "preliminar",
    "materias": {
