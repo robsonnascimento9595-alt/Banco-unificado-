@@ -1354,7 +1354,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
-<script src="professor-lei.js?v=135-chat-turno"></script>
+<script src="professor-lei.js?v=136-duplex-comparacao"></script>
 <script src="sync-privado.js?v=merge11"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -8250,20 +8250,18 @@ function buAltExplain(qi,k,trigger,autoStart=false){
   const start=async(asChat=false)=>{
     if(!active())return;
     yes.disabled=true;prompt.hidden=true;comment.hidden=false;
-    const verified=canCorrect(q)&&!q.anulada&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&!['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo);
-    const result=q.anulada?'Questão anulada.':verified?(k===q.a?'Esta alternativa está certa.':'Esta alternativa está errada.'):'Não há correção validada para esta questão.';
+    const snapshot=buQuestionChatSnapshot(q,qi),verified=snapshot.review.valid;
+    const result=q.anulada?'Questão anulada.':verified?(k===q.a?'Esta alternativa está certa.':'Esta alternativa está errada.'):'Correção ainda não confirmada ou não validada. Explique o conceito sem revelar gabarito.';
     let note=verified?String(NOTAS_ALTERNATIVAS[q.id]?.[k]||q.x?.[k]||'').trim():'';
-    // Letras de resposta explícitas, não artigos ou conjunções minúsculas.
-    const otherLetter=new RegExp('\\b(?:[Aa]lternativa|[Ll]etra|[Oo]pção)\\s+['+[...L].filter(letter=>letter!==L[k]).join('')+']\\b');
-    if(otherLetter.test(note))note='';
-    const apoio=q.txt?txOf(q.txt):null;
-    const context='Matéria: '+q.m+'\nEnunciado: '+q.e+'\n'+(apoio?'Texto de apoio: '+[apoio.cab||'',apoio.t||''].join('\n').slice(0,12000)+'\n':'')+'Alternativa '+L[k]+': '+q.o[k]+'\nSituação: '+result+(note?'\nComentário de referência: '+note:'')+((q.img?.length||q.fmt)?'\nPode haver imagem ou formatação essencial que não foi transmitida.':'');
+    // A questão nunca é recortada pela letra que está em foco. A mesma fotografia
+    // usada no bate-papo completo protege gabarito oculto e fornece A–E na íntegra.
+    const context=snapshot.texto+'\nAlternativa em foco: '+L[k]+'\nTexto da alternativa em foco: '+q.o[k]+'\nSituação: '+result+(note?'\nComentário de referência da alternativa em foco: '+note:'');
     const launchLive=()=>{
       if(!active())return false;
       stopVoice();
-      if(!window.BUProfessor?.explainAlternative?.(context,L[k],asChat))return false;
+      if(!window.BUProfessor?.explainAlternative?.(context,L[k],asChat,snapshot))return false;
       started=true;chatMode=asChat;micPaused=false;
-      if(asChat){comment.hidden=true;chatStatus.hidden=false;chatStatus.textContent='Conectando à professora… O microfone será aberto automaticamente na sua vez.';chat.textContent='Encerrar bate-papo';mic.hidden=false;mic.textContent='Pausar microfone';for(const b of [yes,listen,next,again,talk])b.hidden=true;no.textContent='Fechar explicação';return true;}
+      if(asChat){comment.hidden=true;chatStatus.hidden=false;chatStatus.textContent='Conectando à professora… O microfone ficará disponível para você interromper quando falar.';chat.textContent='Encerrar bate-papo';mic.hidden=false;mic.textContent='Pausar microfone';for(const b of [yes,listen,next,again,talk])b.hidden=true;no.textContent='Fechar explicação';return true;}
       comment.hidden=false;chatStatus.hidden=true;mic.hidden=true;chat.textContent=window.BUProfessor?.chatHistoryExists?.('question:'+String(q.id??qi)+':'+L[k])?'Retomar bate-papo':'Bate-papo';comment.textContent=note?result+' '+note:'A professora ao vivo foi acionada para analisar esta alternativa. Acompanhe o áudio; se não conectar, confira a configuração de voz na mascote.';
       yes.hidden=true;for(const b of [listen,next,again,talk])b.hidden=false;listen.textContent='Ouvir novamente';listen.onclick=launchLive;no.textContent='Fechar explicação';talk.textContent='Falar com a professora';return true;
     };
@@ -8274,10 +8272,9 @@ function buAltExplain(qi,k,trigger,autoStart=false){
       try{
         const sample=await use('sample');
         if(sample&&active()){
-          const instruction='Explique apenas a alternativa selecionada, em português brasileiro, de forma curta e didática. Não cite nem deduza outras letras ou respostas. Aponte o trecho errado e a regra correta; use um exemplo se ajudar. Identifique o erro ou acerto somente se a situação estiver validada; quando não estiver, explique o conceito sem afirmar gabarito. Cite a lei e o artigo se tiver certeza, sem inventar. Se depender de imagem ou outra alternativa, avise. Não sugira resposta para outra letra.\n'+context;
+          const instruction='Explique primeiro a alternativa em foco, em português brasileiro, de forma curta e didática. A questão completa está no contexto. Após correção validada, compare o trecho decisivo com a alternativa correta e explique diferenças entre as letras solicitadas; antes da confirmação, compare apenas os conceitos, sem revelar, confirmar ou deduzir o gabarito. Cite a lei e o artigo quando fundamentados; avise se faltar imagem.\n'+context;
           const response=await sample(instruction,{cache:false});
           note=String(response?.text||'').trim();
-          if(otherLetter.test(note))note='';
         }
       }catch(_){}
       if(!active())return;
