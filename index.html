@@ -5,10 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){let v='deus';try{const s=localStorage.getItem('bu-edition-v3');if(['pro','max','deus'].includes(s))v=s}catch(e){}document.documentElement.dataset.edition=v;document.documentElement.dataset.theme=v==='max'?'dark':'light'})();</script>
 <title>Banco Unificado</title>
-<script src="dados/cf-autoral.js?v=9"></script>
+<link rel="preload" as="script" href="dados/cf-autoral.js?v=9">
+<link rel="preload" as="script" href="professor-lei.js?v=137-radar-treino">
+<link rel="preload" as="script" href="sync-privado.js?v=merge12-fast">
+<script>
+// Begin the question download while the browser parses the interface. No remote
+// account or cloud sync is required to open the locally saved study session.
+window.__buBankRequest=(async()=>{
+ const url='dados/banco.json?rev=15-20261216',key=new URL('dados/banco.json',location.href).href;
+ let refresh=false;try{refresh=sessionStorage.getItem('bu-refresh-bank')==='1';sessionStorage.removeItem('bu-refresh-bank')}catch(_){}
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
+ const read=async r=>{if(!r?.ok)throw Error('Acervo indisponível');const j=await r.json();if(!Array.isArray(j.questoes)||!Array.isArray(j.provas)||!Number.isFinite(j.versao))throw Error('Formato de acervo inválido');return j};
+ try{
+   const r=await fetch(url+(refresh?'&conferencia=1':''),{cache:'no-cache',signal:ctl.signal});
+   const copy=(!navigator.serviceWorker?.controller&&'caches' in window&&location.protocol.startsWith('http'))?r.clone():null;
+   const j=await read(r);
+   if(copy)caches.open('bu-lei-offline-v1').then(c=>c.put(key,copy)).catch(()=>{});
+   return {data:j,saved:r.headers.get('X-BU-Saved')==='1'};
+ }catch(_){
+   try{const c=await caches.open('bu-lei-offline-v1');return {data:await read(await c.match(key)),saved:true}}catch(_){return null}
+ }finally{clearTimeout(timer)}
+})();
+</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#244e7b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Banco Unificado FCC: aplicativo de estudos para concursos com banco com 540 questões de 9 provas reais da FCC (versão 10) (com a imagem do caderno original de cada questão), uma questão por tela, cronômetro, marca-texto, riscos, anotações, professor particular com mascote, simulados, revisões, painel de desempenho e atualização do banco por arquivos JSON com status legislativo. Visual verde-oliva, creme e dourado, com cabeçalho verde, cartões arredondados e um mascote de óculos acenando na tela inicial.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: acolhedor, premium e organizado, como na imagem de referência do usuário
    IDEA: uma mesa de estudo: cabeçalho laranja, papel creme, o mascote acenando
@@ -288,7 +309,8 @@ table.pv td.n,table.pv th.n{text-align:right;white-space:nowrap;font-variant-num
 .scroll{overflow-x:auto}
 @media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}table.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}}
 </style>
-<div id="app"><main><p class="mut">Abrindo o Banco Unificado FCC…</p></main></div>
+<div id="app"><main style="max-width:620px;margin:0 auto;padding:24px 16px" aria-busy="true"><div class="card" role="status"><h2 style="margin-top:0">Banco Unificado FCC</h2><p class="mut">Preparando seu espaço de estudo…</p><p class="mut sm">Seu progresso já salvo neste aparelho será mantido.</p><button type="button" class="btn ghost" id="bu-start-retry" hidden onclick="location.reload()">Tentar novamente</button></div></main></div>
+<script>setTimeout(()=>{const b=document.getElementById('bu-start-retry');if(b)b.hidden=false},8000)</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t.tHead&&t.tHead.rows[0].cells[i]?t.tHead.rows[0].cells[i].textContent:'')}}).observe(document,{childList:true,subtree:true})</script>
 <div id="toast" role="status"></div>
 <div class="dlg" id="dlg" hidden><div class="dlgb" id="dlgb"></div></div>
@@ -1374,8 +1396,9 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
+<script src="dados/cf-autoral.js?v=9"></script>
 <script src="professor-lei.js?v=137-radar-treino"></script>
-<script src="sync-privado.js?v=merge11"></script>
+<script src="sync-privado.js?v=merge12-fast"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -3539,7 +3562,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 </script>
 <script>
 {
-const BANK={"versao":5,"provas":[],"textos":{},"questoes":[],"relatorio":[]};let LOADERR=0;
+const BANK={"versao":5,"provas":[],"textos":{},"questoes":[],"relatorio":[]};let LOADERR=0,BANK_SAVED=false,BU_BANK_READY=false;
 /* REGRA DO BANCO: só entram questões de provas reais de banca (concurso, ano e banca identificados). Questão criada por IA é recusada.
    NOVAS QUESTÕES: acrescente provas em BANK.provas e questões em BANK.questoes, no formato:
    {id, prova, num, m (matéria), t (assunto), grupo:'basicas'|'especificas', e (enunciado), o:[5 alternativas], a:0-4, x:[comentário de cada alternativa], p (pegadinha), s (explique simples, HTML), c (curiosidade), r (resolução/fundamento), txt (id do texto de apoio), it:true se tiver itens I–IV, err:{índice:'trecho errado'}, anulada} */
@@ -4216,7 +4239,7 @@ function go(r){
   if(r.startsWith('q-')){const q=QL.find(x=>slug(x.id)===r.slice(2)),m=escopoQuestao(q);if(m==='geral'||m==='dpe')trocarModo(m)}
   if(location.hash!=='#'+r)location.hash=r;else render()
 }
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>{if(BU_BANK_READY)render()});
 
 /* Trilha DPE-AM: mapa editorial do Anexo II, cargo A. Prioridades pedagógicas, não probabilidades. */
 const BU_TRILHA=[
@@ -4405,7 +4428,16 @@ function buEscadaHTML(rows,subjectId){
  '<div class="bu-stair-base">BASE · Comece de baixo e avance para cima</div><p class="mut bu-stair-note">Cotas fracionárias distribuem a estimativa total entre temas, não são quantidade literal nem probabilidade de uma questão. Meta pedagógica por degrau: arredondar para cima 8 + 5 × cota; mínimo de 90% de acertos. A mesma questão não aumenta a amostra. Acertos sem confiança informada contam provisoriamente; repetição não comprova generalização. Nenhuma amostra garante a prova.</p></div>';
 }
 
+// The home page asks for the same block several times. Share a calculation
+// ONLY during this synchronous render; subsequent screens always read live data.
+let buHomeStatusCache=null;
 function buTrilhaStatus(b,state=LS.get(P+'trilha-dpe-v1',{})){
+ if(!buHomeStatusCache)return buTrilhaStatusCompute(b,state);
+ const key=b[0]+'|'+JSON.stringify(state[b[0]]||{});
+ if(!buHomeStatusCache.has(key))buHomeStatusCache.set(key,buTrilhaStatusCompute(b,state));
+ return buHomeStatusCache.get(key);
+}
+function buTrilhaStatusCompute(b,state){
  const v=state[b[0]]||{},r='trilha-q-'+b[0]+(v.round?'-r'+v.round:''),set=buTrilhaSet(r),sc=score(r,set);
  const treino=buEscadaInfo(b,set,LS.get(P+'log',[]));treino.nMeta=buEscadaMeta(b[0]).n;
  const pass=!!v.lido&&(!!v.primeiraPassagem||!!(sc.n&&sc.done===sc.n)||!!(treino.available&&treino.n>=treino.available)||!!treino.ready);
@@ -7749,6 +7781,9 @@ function buRadarEditalSwitch(peso){
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-radar-peso]');if(b)buRadarEditalSwitch(Number(b.dataset.radarPeso));});
 function home(){
+ buHomeStatusCache=new Map();try{buHomeRender()}finally{buHomeStatusCache=null}
+}
+function buHomeRender(){
  const state=LS.get(P+'trilha-dpe-v1',{}),action=buGuideNext(),pendingGuide=buGuidePending(),f=(pendingGuide&&buGuideBlockFor(pendingGuide))||buGuideFind(action.block);
  const g=f?.g||BU_TRILHA.find(x=>x.id===LS.get(P+'trilha-materia-v1','cf'))||BU_TRILHA[0],next=f?.b||null;
  const rows=g.blocos.map(b=>({b,x:buTrilhaStatus(b,state)})),current=rows.find(o=>o.b[0]===next?.[0]),passed=rows.filter(o=>o.x.pass),allPending=rows.filter(o=>!o.x.pass&&o!==current);
@@ -7767,6 +7802,7 @@ function home(){
  $('app').innerHTML=top('home')+`<main class="hm h2 bu-study-home bu-hybrid-home">
   <section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Olá, ${esc(NOME())}!</b><small class="mut" style="display:block;font-size:12px">Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>${dd}</strong><small>DIAS PARA A PROVA</small></div><button id="bu-home-sync" type="button" class="bu-home-sync" data-act="sync-quick" aria-label="Sincronizar tablet e celular" title="Sincronizar tablet e celular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.8-1L20 9M4 15l2.1 3A7 7 0 0 0 18 17"/></svg><span aria-live="polite">Sincronizar</span></button><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>
   <section class="card bu-hybrid-hero"><div class="bu-hybrid-hero-line"><div><div class="bu-hybrid-eyebrow">${ic('book')} ${heroTop}</div><h2 class="bu-hybrid-title">${esc(nextTitle)}</h2><p class="bu-hybrid-hero-sub">${esc(sub)}${next?' · '+esc(action.sub||''):''}</p></div><button class="btn bu-hybrid-continue" data-act="ciclo-continuar">Continuar estudando ${ic('cr')}</button></div>${current?'<div class="bu-hybrid-meter-grid"><div id="bu-hybrid-theory">'+buHybridTheoryMeter(f,state,current.x)+'</div><div>'+meterQuestion+'</div></div>':''}</section>
+  ${LOADERR?'<p class="mut" role="status">Acervo de questões indisponível. Seu progresso foi mantido. <button class="sm" data-act="trilha-atualizar-acervo">Tentar novamente</button></p>':BANK_SAVED?'<p class="mut sm" role="status">Acervo salvo no aparelho · a versão publicada será conferida quando houver conexão. <button class="sm" data-act="trilha-atualizar-acervo">Conferir agora</button></p>':''}
   <nav class="bu-hybrid-quick" aria-label="Acesso rápido"><button data-go="lei-seca">${ic('book')}<span>Lei seca</span></button><button data-go="questoes">${ic('qs')}<span>Questões</span></button><button data-go="simulados">${ic('sim')}<span>Simulados</span></button><button data-go="erros">${ic('cap')}<span>Meus erros</span></button></nav>
   <div class="bu-hybrid-panels">
     <section class="card bu-hybrid-panel"><div class="bu-hybrid-panel-head"><div><h2>Meu ciclo de estudos</h2><small>${esc(g.nome)} · ${passed.length}/${total} primeira passagem</small></div><button class="sm" data-go="ciclo-estudos">Ver ciclo ${ic('cr')}</button></div>
@@ -8821,7 +8857,7 @@ function act(a,el,ev){
   if(a==='guia-abrir'){buGuideOffer();return;}
   if(a==='ciclo-continuar'){const p=buGuidePending();if(p){buGuideOffer();return;}buGuideOpen(buGuideNext());return;}
   if(a==='trilha-ler'||a==='trilha-rever'){const id=el.dataset.id;if(!buTrilhaBlocos().some(b=>b[0]===id))return;const d=LS.get(P+'trilha-dpe-v1',{}),v=d[id]||{};if(a==='trilha-ler'){v.lido=!v.lido;if(!v.lido)delete v.primeiraPassagem;}else v.round=(v.round||0)+1;d[id]=v;LS.set(P+'trilha-dpe-v1',d);buTrilhaPage();return;}
-  if(a==='trilha-atualizar-acervo'){window.BUStudy?.flush?.();location.reload();return;}
+  if(a==='trilha-atualizar-acervo'){window.BUStudy?.flush?.();try{sessionStorage.setItem('bu-refresh-bank','1')}catch(_){}location.reload();return;}
   if(a==='trilha-sem-questoes'){const f=buGuideFind(el.dataset.id);if(f&&buTrilhaStatus(f.b).v.lido&&!buTrilhaStatus(f.b).set.qs.length)return buGuideNoQuestions(f);return;}
   if(a==='trilha-finalizar-bloco'){
     if(!buTrilhaFimContext())return;
@@ -8992,10 +9028,16 @@ let tick=0;setInterval(()=>{if(document.visibilityState!=='visible')return;
 document.addEventListener('visibilitychange',save);window.addEventListener('pagehide',()=>{save();if(RED&&RED.texto&&RED.texto.trim())saveRed(true)});
 window.addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setTimeout(()=>{if(INK)INK.size()},250)});
 document.addEventListener('keydown',e=>{if(!SET||S.tab!=='q'||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||!$('dlg').hidden)return;if(e.key==='ArrowRight')act('next');if(e.key==='ArrowLeft')act('prev')});
-(async()=>{try{const r=await fetch('dados/banco.json?rev=15-20261216',{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();BANK.provas=j.provas||[];BANK.textos=j.textos||{};BANK.questoes=j.questoes||[];BANK.relatorio=j.relatorio||[];BANK.versao=j.versao||BANK.versao;BANK.gerado=j.gerado||'';const bv=LS.get(P+'bankfull',0);if(BANK.versao>=9&&bv<BANK.versao){const bk={};['qimp','qupd','pupd','tupd'].forEach(k=>{bk[k]=LS.get(P+k,null)});LS.set(P+'bkp-antes-v'+BANK.versao,bk);IMP.provas=[];IMP.questoes=[];IMP.textos={};LS.set(P+'qimp',IMP);['qupd','pupd','tupd'].forEach(k=>LS.set(P+k,{}));[QUPD,PUPD,TUPD].forEach(o=>Object.keys(o).forEach(x=>delete o[x]));LS.set(P+'bankfull',BANK.versao)}}catch(e){LOADERR=1}buildBank();try{if(await window.BUSync?.prepare?.()===false)return;}catch(_){}render();if(LOADERR)toast('Não consegui carregar o arquivo de questões. Recarregue a página.')})();
+(async()=>{try{const result=await window.__buBankRequest;if(!result)throw Error('acervo');const j=result.data;BANK_SAVED=result.saved;BANK.provas=j.provas||[];BANK.textos=j.textos||{};BANK.questoes=j.questoes||[];BANK.relatorio=j.relatorio||[];BANK.versao=j.versao||BANK.versao;BANK.gerado=j.gerado||'';const bv=LS.get(P+'bankfull',0);if(BANK.versao>=9&&bv<BANK.versao){const bk={};['qimp','qupd','pupd','tupd'].forEach(k=>{bk[k]=LS.get(P+k,null)});LS.set(P+'bkp-antes-v'+BANK.versao,bk);IMP.provas=[];IMP.questoes=[];IMP.textos={};LS.set(P+'qimp',IMP);['qupd','pupd','tupd'].forEach(k=>LS.set(P+k,{}));[QUPD,PUPD,TUPD].forEach(o=>Object.keys(o).forEach(x=>delete o[x]));LS.set(P+'bankfull',BANK.versao)}}catch(e){LOADERR=1}buildBank();BU_BANK_READY=true;render();if(LOADERR)toast('Não consegui carregar o arquivo de questões. Recarregue a página.');
+// Give the first screen a paint before checking the private cloud backup.
+requestAnimationFrame(()=>setTimeout(()=>window.BUSync?.prepare?.().catch(()=>{}),0));})();
 }
 
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('lei-offline.js').catch(()=>{}))}catch(_){}
+try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.hostname)){
+ const warm=worker=>worker?.postMessage({type:'bu-warm-start'});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>warm(navigator.serviceWorker.controller));
+ navigator.serviceWorker.register('lei-offline.js').then(()=>navigator.serviceWorker.ready).then(reg=>warm(reg.active)).catch(()=>{});
+}}catch(_){}
 </script>
 </body>
 </html>

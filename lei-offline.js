@@ -1,26 +1,60 @@
-/* Offline apenas para os arquivos de leitura e os recursos básicos do Banco. */
+/* Cache de abertura e leitura. Mantém o cache antigo e nunca toca no progresso. */
 const cacheLei='bu-lei-offline-v1';
-const basicos=new Set(['','index.html','dados/banco.json','dados/lei-seca.json','mascote.webp','avatar.webp']);
+const basicos=new Set(['','index.html','dados/banco.json','dados/lei-seca.json','mascote.webp','avatar.webp','manifest.webmanifest','icon-192.png','icon-512.png','professora-idle.svg','professora-speaking.svg','professora-listening.svg','professor-robo.svg','dados/videos.json','dados/auditoria.json']);
+const scripts=new Set(['dados/cf-autoral.js','professor-lei.js','sync-privado.js']);
+const warmFiles=['index.html','dados/banco.json','dados/cf-autoral.js?v=9','professor-lei.js?v=137-radar-treino','sync-privado.js?v=merge12-fast','mascote.webp','avatar.webp','professora-idle.svg'];
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+function savedBank(response){const h=new Headers(response.headers);h.set('X-BU-Saved','1');return new Response(response.body,{status:response.status,statusText:response.statusText,headers:h});}
+function usable(res,relative){return res.ok&&(!relative.endsWith('.json')||!(res.headers.get('content-type')||'').includes('text/html'));}
+async function network(request,cache,key,relative){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),14000);
+ try{
+  const res=await fetch(request,{cache:'no-cache',signal:ctl.signal});
+  if(!usable(res,relative))throw Error('Recurso indisponível');
+  // Complete the cache write in parallel with the response stream.
+  const done=cache.put(key,res.clone()).catch(()=>{});
+  return {response:res,done};
+ }finally{clearTimeout(timer)}
+}
 self.addEventListener('fetch',event=>{
-  const url=new URL(event.request.url),scope=new URL(self.registration.scope);
-  if(event.request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
-  const relative=url.pathname.slice(scope.pathname.length);
-  if(!basicos.has(relative)||url.searchParams.has('conferencia'))return;
-  event.respondWith((async()=>{
-    const cache=await caches.open(cacheLei);
-    const key=new URL(relative,scope).href;
-    try{
-      const res=await fetch(event.request,{cache:'no-store'});
-      if(res.ok)await cache.put(key,res.clone()).catch(()=>{});
-      return res;
-    }catch(error){
-      const saved=await cache.match(key);
-      if(saved)return saved;
-      throw error;
-    }
-  })());
+ const url=new URL(event.request.url),scope=new URL(self.registration.scope);
+ if(event.request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+ const relative=url.pathname.slice(scope.pathname.length),script=scripts.has(relative);
+ if(!basicos.has(relative)&&!script)return;
+ // A legislative verification must always consult the published server edition.
+ if(url.searchParams.has('conferencia')&&relative!=='dados/banco.json')return;
+ const fresh=url.searchParams.has('conferencia');
+ const key=script?url.href:new URL(relative||'index.html',scope).href;
+ const request=event.request;
+ const work=(async()=>{
+  const cache=await caches.open(cacheLei);
+  const saved=await cache.match(key)||(!relative?await cache.match(scope.href):relative==='index.html'?await cache.match(scope.href):null);
+  // Versioned scripts use their exact URL as a key; revalidate even when a
+  // publisher forgot to bump the version. Never substitute a different URL.
+  const updating=network(request,cache,key,relative);
+  const done=updating.then(x=>x.done).catch(()=>{});
+  if(saved&&!fresh){
+   // Prefer the current publication if it is quick; otherwise open with the
+   // saved copy and complete the update in the background for the next access.
+   let timer;const fast=await Promise.race([updating.catch(()=>null),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),400)})]);clearTimeout(timer);
+   return {response:fast?.response||(relative==='dados/banco.json'?savedBank(saved):saved),done};
+  }
+  try{const next=await updating;return {response:next.response,done}}
+  catch(e){if(saved)return {response:relative==='dados/banco.json'?savedBank(saved):saved,done};throw e}
+ })();
+ event.respondWith(work.then(x=>x.response));
+ event.waitUntil(work.then(x=>x.done).catch(()=>{}));
+});
+let warming=null;
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='bu-warm-start'||!event.source?.id)return;
+ if(!warming)warming=(async()=>{
+  const scope=new URL(self.registration.scope),cache=await caches.open(cacheLei);
+  // Only fill missing resources; do not download the full legal library or pages on startup.
+  await Promise.allSettled(warmFiles.map(async path=>{const url=new URL(path,scope).href;if(await cache.match(url))return;const res=await network(url,cache,url,path);await res.done;}));
+ })().finally(()=>{warming=null});
+ event.waitUntil(warming);
 });
 
 /* Controles do modo fone na central de notificações do Android. */
