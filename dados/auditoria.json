@@ -1,93 +1,21 @@
 {
- "data": "2026-12-17",
- "erro": 2,
- "alerta": 11,
+ "data": "2026-12-18",
+ "erro": 0,
+ "alerta": 3,
  "info": 0,
- "mudancas": [
-  {
-   "id": "cf",
-   "nome": "Constituição Federal",
-   "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-   "entrou": [
-    "XV - repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos; (Redação dada pela Emenda Constitucional nº 141, de 2026) (Vigência)"
-   ],
-   "saiu": [
-    "XV - repouso semanal remunerado, preferencialmente aos domingos; (Vide Emenda Constitucional nº 141, de 2026) (Vigência)"
-   ]
-  }
- ],
+ "mudancas": [],
  "achados": [
-  {
-   "nivel": "erro",
-   "area": "Leis",
-   "onde": "Constituição Federal",
-   "msg": "O texto oficial MUDOU (1 linhas novas, 1 saíram). Conferir questões e Lei Seca. Fonte: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "LC Federal 80/1994 (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "LC Estadual 01/1990 (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://sapl.al.am.leg.br/norma/796"
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "Lei AM 4.077/2014 (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://sapl.al.am.leg.br/norma/8531"
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "Lei AM 1.762/1986 (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://sapl.al.am.leg.br/norma/6213"
-  },
   {
    "nivel": "alerta",
    "area": "Leis",
    "onde": "Constituição Federal (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142"
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "EC 45/2004 (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://legis.senado.leg.br/norma/540648/publicacao/15713656"
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "EC 80/2014 (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://www2.camara.leg.br/legin/fed/emecon/2014/emendaconstitucional-80-4-junho-2014-778857-publicacaooriginal-144316-pl.html"
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "Constituição do Amazonas (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://sapl.al.am.leg.br/norma/10048"
-  },
-  {
-   "nivel": "alerta",
-   "area": "Leis",
-   "onde": "Lei 14.133/2021 (fonte da Lei Seca)",
-   "msg": "Não consegui baixar (fetch failed). Fonte: https://www2.camara.leg.br/legin/fed/lei/2021/lei-14133-1-abril-2021-791222-normaatualizada-pl.html"
+   "msg": "Não consegui baixar (HTTP 404). Fonte: https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142"
   },
   {
    "nivel": "alerta",
    "area": "Leis",
    "onde": "Normas complementares (fonte da Lei Seca)",
    "msg": "Não consegui baixar (fetch failed). Fonte: https://transparencia.defensoria.am.def.br/atos-normativos/leis/"
-  },
-  {
-   "nivel": "erro",
-   "area": "Leis",
-   "onde": "Constituição Federal",
-   "msg": "91 questão(ões) que citam essa lei foram marcadas como \"pendente de revisão\" e saíram dos simulados até a conferência."
   },
   {
    "nivel": "alerta",
