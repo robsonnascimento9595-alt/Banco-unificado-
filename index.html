@@ -4452,10 +4452,11 @@ function buGuideStep(g,b,state){
 
 /* Cronograma estratégico DPE-AM: sete semanas de primeira passagem, sem apagar progresso. */
 // Primeira passagem por disciplina completa: mesma ordem dos degraus e mesmas datas globais.
+const BU_CICLO_CF=BU_TRILHA.find(g=>g.id==='cf').blocos.map(b=>b[0]);
 const BU_CICLO_SEMANAS=[
- {inicio:'2026-12-15',fim:'2026-12-19',ids:['cf1','cf5','cf6','cf12','cf14','cf18','cf34']},
- {inicio:'2026-12-21',fim:'2026-12-26',ids:['cf37','cf44','cf59','cf76','cf70','cf92','cf145']},
- {inicio:'2026-12-28',fim:'2027-01-02',ids:['cf163','cf170','adlic1','adlic2','adlic3','adlic4','adatos']},
+ {inicio:'2026-12-15',fim:'2026-12-19',ids:BU_CICLO_CF.slice(0,7)},
+ {inicio:'2026-12-21',fim:'2026-12-26',ids:BU_CICLO_CF.slice(7,14)},
+ {inicio:'2026-12-28',fim:'2027-01-02',ids:[...BU_CICLO_CF.slice(14),'adlic1','adlic2','adlic3','adlic4','adatos']},
  {inicio:'2027-01-04',fim:'2027-01-09',ids:['adorg','adserv','adctrl','adppp','adlic5','ptint']},
  {inicio:'2027-01-11',fim:'2027-01-16',ids:['ptcoes','ptsint','ptver','ptpont','gpodc','gmod','gpess','gorc']},
  {inicio:'2027-01-18',fim:'2027-01-23',ids:['gqual','gproc','gmat','instlc80a','instlc80b','instlc01','inst4077','inst1762','instcf','instce']},
@@ -5285,7 +5286,7 @@ const leiAtiva=e=>leiFila(e).find(n=>n.prova.some(leiMarcavel)&&!leiAndamento(e,
 const leiProximoArt=(e,n)=>n.prova.find(a=>leiMarcavel(a)&&!e.leituras[leiChaveLeitura(leiCiclo(e),n,a)]?.v);
 const leiFonte=(url,texto)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(texto)}</a>`;
 function leiValidaAcervo(a) {
-  return a?.versao===1&&a.corte==='2026-10-30'&&Array.isArray(a.normas)&&a.normas.length
+  return [1,2].includes(a?.versao)&&a.corte==='2026-10-30'&&Array.isArray(a.normas)&&a.normas.length
     &&a.normas.every(n=>/^[a-z0-9-]+$/.test(n.id)&&/^https:\/\//.test(n.fonte)&&Array.isArray(n.prova)
       &&[...n.prova,...(n.atual||[])].every(d=>/^[a-z0-9-]+$/.test(d.id)&&Array.isArray(d.texto)&&d.texto.every(t=>typeof t==='string')));
 }
@@ -5303,7 +5304,7 @@ function leiPagina(rota='lei-seca') {
     leiCarregando.then(()=>{
       if(location.hash.slice(1)!==rota)return;
       if(leiAcervo)leiPagina(rota);
-      else pageWrap('home','Lei Seca — Ler e Reler','<div class="card"><p>Não foi possível carregar a legislação.</p><button class="btn" data-go="lei-seca">Tentar novamente</button></div>');
+      else pageWrap('home','Lei Seca — Ler e Reler','<div class="card"><p>Não foi possível carregar a legislação.</p><button class="btn" data-go="'+esc(rota)+'">Tentar novamente</button></div>');
     });
     return;
   }
