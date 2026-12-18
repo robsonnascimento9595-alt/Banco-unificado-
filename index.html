@@ -3866,6 +3866,11 @@ const MOTIVOS=['Não sabia o conteúdo','Confundi conceitos','Falta de atenção
 
 function gab(q){if(q.origem==='autoral')return Number.isInteger(q.a)?'prop':'pend';const p=PROVAS[q.prova]||{};if(q.anulada)return'def';if(q.a==null||p.gabarito==='aguardando'||p.gabarito==='pendente'||p.gabarito==='a_confirmar')return'pend';return p.gabarito==='preliminar'?'prov':p.gabarito==='definitivo'?'def':p.gabarito==='pos_recursos'?'pos':'prop'}
 const canCorrect=q=>gab(q)!=='pend';
+const BU_GAB_ADAPTADO='Gabarito adaptado — não oficial';
+function buGabaritoRotulo(q,g=gab(q)){
+  if(buFccAdaptada(q))return g==='pend'?'Correção adaptada pendente — não oficial':BU_GAB_ADAPTADO;
+  return {prov:GABTXT.preliminar,pos:GABTXT.pos_recursos,def:GABTXT.definitivo,prop:q.origem==='autoral'?'Gabarito autoral — não oficial':'Comentário didático'}[g]||(PROVAS[q.prova]?.gabarito==='a_confirmar'?GABTXT.a_confirmar:GABTXT.aguardando);
+}
 const isOk=(q,k)=>!!q.anulada||k===q.a;
 
 function lsKeys(){const k=[];try{for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(x&&x.startsWith(P))k.push(x)}}catch(e){}return k}
@@ -3904,12 +3909,16 @@ function estadoConjunto(r){
   return st;
 }
 function stQs(r){const st=estadoConjunto(r);return st&&st.qs&&st.qs.length?st.qs.filter(i=>QB[i]):null}
-function getSet(r){
+function buRotularRecorte(s){
+  if(s.kind!=='prova'||!s.qs.some(id=>QB[id]&&buFccAdaptada(QB[id])))return s;
+  return {...s,title:s.title+' · Recorte atualizado para a DPE-AM'};
+}
+function getSet(r,semRotulo=false){
   const split=buGrupoRota(r);
   if(split){
-    const s=split.base.startsWith('autoral-q-')?buAutoralSet(split.base,split.grupo):getSet(split.base);if(!s)return null;
+    const s=split.base.startsWith('autoral-q-')?buAutoralSet(split.base,split.grupo):getSet(split.base,true);if(!s)return null;
     const qs=s.qs.filter(id=>buGrupoDpe(QB[id])===split.grupo);
-    return {...s,title:s.title+' · '+BU_GRUPOS_DPE[split.grupo].nome,grupo:split.grupo,base:split.base,key:s.key?s.key+'-'+split.grupo:undefined,dur:s.kind==='prova'?Math.max(600,Math.round(s.dur*qs.length/Math.max(1,getSet(split.base).qs.length))):Math.max(600,qs.length*180),qs};
+    return buRotularRecorte({...s,title:s.title+' · '+BU_GRUPOS_DPE[split.grupo].nome,grupo:split.grupo,base:split.base,key:s.key?s.key+'-'+split.grupo:undefined,dur:s.kind==='prova'?Math.max(600,Math.round(s.dur*qs.length/Math.max(1,getSet(split.base).qs.length))):Math.max(600,qs.length*180),qs});
   }
   if(r.startsWith('autoral-q-'))return buAutoralSet(r);
   if(r==='todas-fcc'){
@@ -3920,7 +3929,8 @@ function getSet(r){
   const s=getSetOriginal(r);if(!s)return s;
   if(r.startsWith('dpe-sab-')||r.startsWith('dpe-am-treino-'))return {...s,qs:s.qs.filter(id=>noEscopo(QB[id]))};
   const automatic=/^(rr|opgab|adapt)-|^rev-(erros|esp)$/.test(r);
-  return {...s,qs:s.qs.filter(id=>(noEscopo(QB[id])||(r==='favs'&&QB[id]?.origem==='autoral'))&&(!automatic||!estudoSoLidos()||estudoLido(QB[id])))};
+  const comEscopo={...s,qs:s.qs.filter(id=>(noEscopo(QB[id])||(r==='favs'&&QB[id]?.origem==='autoral'))&&(!automatic||!estudoSoLidos()||estudoLido(QB[id])))};
+  return semRotulo?comEscopo:buRotularRecorte(comEscopo);
 }
 function getSetOriginal(r){
   const radar=/^radar-q-(\d{8})-(.+)--(.+)$/.exec(r);
@@ -7807,7 +7817,7 @@ function buEscolherGrupoPage(base){
   const done=qs.filter(id=>st.sent?.[id]!==undefined).length,has=!!(done||Object.keys(st.ans||{}).length||st.cur||st.used),label=st.fin?'Ver resultado':has?'Continuar':'Começar';
   return '<button type="button" class="bu-grupo-opcao" data-go="'+esc(r)+'" '+(qs.length?'':'disabled')+'><span class="bu-grupo-info"><b>'+esc(meta.nome)+'</b><small>'+esc(meta.descricao)+'</small><span class="bu-grupo-track"><i style="width:'+(qs.length?Math.round(done*100/qs.length):0)+'%"></i></span><small>'+done+' de '+qs.length+' respondidas</small></span><span class="bu-grupo-acao"><strong>'+qs.length+'</strong><small>'+label+' ›</small></span></button>';
  }).join('');
- pageWrap(back,'Escolha por onde começar','<section class="card"><h3>'+esc(set.title)+'</h3><p class="mut">Divisão conforme o edital da DPE-AM. Cada bloco guarda sua posição.</p><div class="bu-grupo-grid">'+groups+'</div><div class="row" style="margin-top:14px"><button class="btn ghost" data-go="'+esc(base)+'" '+(set.qs.length?'':'disabled')+'>'+((full.done||Object.keys(st.ans||{}).length||st.cur||st.used)?(st.fin?'Ver bateria completa':'Continuar bateria completa'):'Fazer bateria completa')+' ('+set.qs.length+')</button><button class="sm" data-go="'+back+'">Voltar</button></div></section>');
+ pageWrap(back,'Escolha por onde começar','<section class="card"><h3>'+esc(set.title)+'</h3><p class="mut">Divisão para estudar conforme o edital atual da DPE-AM. Cada bloco guarda sua posição.</p><div class="bu-grupo-grid">'+groups+'</div><div class="row" style="margin-top:14px"><button class="btn ghost" data-go="'+esc(base)+'" '+(set.qs.length?'':'disabled')+'>'+((full.done||Object.keys(st.ans||{}).length||st.cur||st.used)?(st.fin?'Ver bateria completa':'Continuar bateria completa'):'Fazer bateria completa')+' ('+set.qs.length+')</button><button class="sm" data-go="'+back+'">Voltar</button></div></section>');
 }
 function provaRow(p){const r='prova-'+p.id,s=getSet(r),n=s.qs.length;
   const g=`<span class="tag ${p.gabarito==='definitivo'||p.gabarito==='pos_recursos'?'ok':p.gabarito==='preliminar'?'w':'n'}">${GABTXT[p.gabarito]||'Correção pendente'}</span>`;
@@ -8487,11 +8497,12 @@ function questao(m){
     ||(apoio.cab&&!/^Atenção: (?:Para responder às questões de números \d+ a \d+, considere a Constituição Federal de 1988|Considere a Constituição Federal de 1988 para responder às questões de números \d+ a \d+)\.$/i.test(apoio.cab.trim())));
   const rl=q.m==='Raciocínio Lógico'||q.ink,prevTxt=S.cur>0&&(QB[SET.qs[S.cur-1]]||{}).txt===q.txt;
   const mk=S.mk[qi]||{},sk=S.sk[qi]||{},cut=S.cut[qi]||{},vx=S.vx[qi]||{},ok=shown&&isOk(q,sent),x=q.x||[];
-  const pv=PROVAS[q.prova]||{};const badge=g==='prov'?'<span class="chip w">Gabarito preliminar</span>':g==='pend'?`<span class="chip b">${pv.gabarito==='a_confirmar'?'Gabarito a confirmar':'Correção pendente'}</span>`:g==='pos'?'<span class="chip">Gabarito pós-recursos</span>':g==='prop'?'<span class="chip">Comentário didático</span>':'<span class="chip">Gabarito definitivo</span>';
+  const pv=PROVAS[q.prova]||{},adaptada=buFccAdaptada(q);
+  const badge='<span class="chip'+(g==='pend'?' b':g==='prov'||adaptada?' w':'')+'">'+esc(!adaptada&&g==='prop'?'Comentário didático':buGabaritoRotulo(q,g))+'</span>';
   const nota=k=>NOTAS_ALTERNATIVAS[q.id]?.[k]||x[k];
   const order=shown?[q.a].concat([0,1,2,3,4].filter(k=>k!==q.a)):[];
   m.innerHTML=`<div class="qcard q-anot-host"><div class="bu-qfocus-controls bu-qfocus-top"><span class="mut">${S.cur+1} / ${n}</span><button class="sm" data-act="bu-qfocus" aria-label="Sair da tela cheia">⛶ Sair</button></div><details class="meta" ${OG.has(qi)?'open':''}><summary class="qi" aria-label="Detalhes da questão: fonte e tempo">ⓘ <span>fonte e tempo</span></summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
-  ${q.origem!=='autoral'?'<div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 '+(OG.has(qi)?'Esconder':'Ver')+' no caderno original</button>'+(q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':'')+'</div>':''}
+  ${q.origem!=='autoral'&&(!adaptada||q.seg?.length||q.pg)?'<div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 '+(OG.has(qi)?'Esconder':'Ver')+(adaptada?' questão de origem no caderno':' no caderno original')+'</button>'+(q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':'')+'</div>':''}
   <div id="ogw" ${OG.has(qi)?'':'hidden'}>${OG.has(qi)?origHTML(q.seg,q.pg):''}</div>
   <div class="tt"><span>${esc(fonteLonga(q))}</span><span style="margin-left:auto">Simulado: <b id="tm">${fmt(SET.dur-S.used)}</b></span><button data-act="pause">${S.paused&&!S.fin?'▶ Continuar':'⏸ Pausar'}</button></div></details>
   ${buOrigemHTML(q)}${calcBoardHTML(q)}<div class="q-anot-area">${apoioVisivel?(()=>{const T=apoio;return`<details class="apoio" ${prevTxt?'':'open'}><summary>Texto de apoio</summary>${T.cab?`<div class="tx leg">${esc(T.cab)}</div>`:''}${T.t?`<div class="tx">${words(T.t,'tx')}</div>`:''}${T.seg&&T.seg.length?`<div class="tx"><button class="sm" data-act="origtx">📄 Ver texto no caderno original</button><div id="ogtx" hidden></div></div>`:''}</details>`})():''}
@@ -8508,7 +8519,7 @@ function questao(m){
     const ajustes=temCorrecoes?(CORRECOES_ALTERNATIVAS[q.id]?.[k]||(legado&&legado!=='*'?[[legado,'']]:[])):[];
     if(ajustes.length)c+=' corrigida';
     const explicacao=buErrorOfferEligible(q,sent,shown)&&k===Number(sent)?buErroRodapeHTML(q,k):'';
-    const status=shown?(k===q.a?'<div class="exp"><b>'+(q.origem==='autoral'?'Gabarito autoral (revisão pendente).':buFccAdaptada(q)?'Gabarito adaptado (não oficial).':'Gabarito oficial.')+'</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
+    const status=shown?(k===q.a?'<div class="exp"><b>'+(q.origem==='autoral'?'Gabarito autoral (revisão pendente).':adaptada?BU_GAB_ADAPTADO+'.':'Gabarito oficial.')+'</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown&&k===q.a?ic('ck'):ic('x');
     return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>`}).join('')}</div>
   ${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length?`<button type="button" class="bu-cut-restore" data-act="bu-restore-cuts">Restaurar eliminadas (${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length})</button>`:''}
@@ -8698,13 +8709,13 @@ function speakErr(q,k){if(!LS.get(P+'audio',false))return;speak(`Errou. Você ma
 const fmtAI=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function profCtx(q,qi){if(!q)return'Sem questão aberta: dúvida geral de estudo para concursos da FCC.';
   const k=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi],shown=S.sent[qi]!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
-  return`QUESTÃO EM RESOLUÇÃO (${fonteLonga(q)}) · Matéria: ${q.m}${q.t?' · Assunto: '+q.t:''}\n${q.txt&&txOf(q.txt)?'Texto de apoio: '+(txOf(q.txt).cab+'\n'+txOf(q.txt).t).slice(0,3500)+'\n':''}Enunciado: ${q.e}\n${q.o.map((t,i)=>L[i]+') '+t).join('\n')}\nAlternativa marcada pelo aluno: ${k===undefined?'nenhuma ainda':L[k]}\n${shown?'Gabarito oficial: '+L[q.a]+(q.x?'\nComentários: '+q.x.map((c,i)=>L[i]+': '+c).join(' | '):''):'O aluno AINDA NÃO confirmou a resposta: NÃO revele o gabarito; dê pistas e faça perguntas que o levem ao raciocínio.'}`}
+  return`QUESTÃO EM RESOLUÇÃO (${fonteLonga(q)}) · Matéria: ${q.m}${q.t?' · Assunto: '+q.t:''}\n${q.txt&&txOf(q.txt)?'Texto de apoio: '+(txOf(q.txt).cab+'\n'+txOf(q.txt).t).slice(0,3500)+'\n':''}Enunciado: ${q.e}\n${q.o.map((t,i)=>L[i]+') '+t).join('\n')}\nAlternativa marcada pelo aluno: ${k===undefined?'nenhuma ainda':L[k]}\n${shown?buGabaritoRotulo(q)+': '+L[q.a]+(q.x?'\nComentários: '+q.x.map((c,i)=>L[i]+': '+c).join(' | '):''):'O aluno AINDA NÃO confirmou a resposta: NÃO revele o gabarito; dê pistas e faça perguntas que o levem ao raciocínio.'}`}
 /* Contexto de voz: gabarito e comentários só depois da correção autorizada. */
 function professorVozQuestaoContexto(q,qi,shown){
   if(!q)return '';
   const apoio=q.txt?txOf(q.txt):null;
   const k=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi];
-  const texto='Questão ('+fonteLonga(q)+')'+(q.origem==='autoral'?' · Questão de treino não oficial; não atribua à FCC.':'')+' · Matéria: '+q.m+(q.t?' · Assunto: '+q.t:'')+'\n'+
+  const texto='Questão ('+fonteLonga(q)+')'+(q.origem==='autoral'?' · Questão de treino não oficial; não atribua à FCC.':buFccAdaptada(q)?' · Versão adaptada de questão da FCC; não atribua o enunciado nem a correção desta versão à banca.':'')+' · Matéria: '+q.m+(q.t?' · Assunto: '+q.t:'')+'\n'+
     (apoio?'Texto de apoio: '+[apoio.cab||'',apoio.t||''].join('\n').slice(0,18000)+'\n':'')+
     'Enunciado: '+q.e+'\n'+q.o.map((t,i)=>L[i]+') '+t).join('\n')+
     '\nAlternativa marcada: '+(Number.isInteger(k)&&k>=0&&k<5?L[k]:'nenhuma')+
@@ -8713,7 +8724,7 @@ function professorVozQuestaoContexto(q,qi,shown){
   if(q.anulada)return texto+'\nQuestão anulada; não atribua uma alternativa correta.';
   if(!Number.isInteger(q.a)||q.a<0||q.a>4)return texto+'\nGabarito não confirmado; não invente resposta.';
   const notas=q.o.map((_,i)=>L[i]+': '+(NOTAS_ALTERNATIVAS[q.id]?.[i]||(q.x||[])[i]||'Comentário não disponível')).join(' | ');
-  return texto+'\nGabarito registrado ('+String(gab(q))+'): '+L[q.a]+'\nComentários: '+notas+(q.origem==='autoral'&&q.r?'\nResolução autoral, sujeita a revisão: '+q.r:'')+
+  return texto+'\n'+buGabaritoRotulo(q)+': '+L[q.a]+'\nComentários: '+notas+(q.origem==='autoral'&&q.r?'\nResolução autoral, sujeita a revisão: '+q.r:'')+
     (q.fundamentacao_legal?'\nFundamentação disponível: '+q.fundamentacao_legal:'')+
     (q.status_legislativo?'\nSituação legislativa: '+q.status_legislativo:'');
 }
