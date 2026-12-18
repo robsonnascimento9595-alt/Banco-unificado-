@@ -30,7 +30,7 @@ function result(){finished=true;$('confirm').hidden=true;$('next').hidden=true;u
 function pause(){unfocusQuiz();if(mode==='all'){saveAll();$('quiz').hidden=true;allStatus();$(sessionKind==='advanced'?'advanced':'all').scrollIntoView({behavior:'smooth'});}else if(finished){$('quiz').hidden=true;}else result();}
 // Preserve the legacy menu and saved batches; hand off each study action to the
 // complete Banco Unificado quiz, which migrates its old position and responses.
-function mainQuiz(kind,scope=materia){location.href='index.html#autoral-q-'+kind+(scope?'-'+encodeURIComponent(scope):'')}
+function mainQuiz(kind,scope=materia){location.href='index.html#'+(!scope&&['all','advanced','mixed','errors'].includes(kind)?'escolher/':'')+'autoral-q-'+kind+(scope?'-'+encodeURIComponent(scope):'')}
 function restart(kind){
  if(!confirm('Reiniciar esta bateria? O histórico geral será mantido.'))return;
  const route='autoral-q-'+(kind==='advanced'?'advanced':materia?'materia':'all')+(materia?'-'+materia:'');

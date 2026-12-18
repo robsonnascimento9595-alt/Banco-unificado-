@@ -1298,6 +1298,16 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .bu-hybrid-board-text small{font-size:11px;display:block;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}
 .bu-hybrid-board-count{flex:none;font-size:13px;font-weight:800}
 .bu-hybrid-board .i:last-child{flex:none;width:15px}
+.bu-grupo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#app .bu-grupo-opcao{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+#app .bu-grupo-opcao:not(:disabled):hover,#app .bu-grupo-opcao:not(:disabled):focus-visible{border-color:var(--g7);background:var(--g1)}
+.bu-grupo-info,.bu-grupo-acao{display:flex;flex-direction:column;gap:7px;min-width:0}
+.bu-grupo-info b{font-size:17px}.bu-grupo-info small{font-size:12px;color:var(--mut)}
+.bu-grupo-acao{align-items:flex-end;color:var(--g7);white-space:nowrap}
+.bu-grupo-acao strong{font-size:24px;line-height:1}.bu-grupo-acao small{font-size:11px;font-weight:750}
+.bu-grupo-track{height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.bu-grupo-track i{display:block;height:100%;background:var(--g7);border-radius:5px}
+@media(max-width:580px){.bu-grupo-grid{grid-template-columns:1fr}}
 .bu-hybrid-exam{display:flex;height:28px;border-radius:7px;overflow:hidden;margin:8px 0 10px}
 #app .bu-hybrid-exam{height:auto;min-height:32px;gap:2px}
 #app .bu-hybrid-exam button{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;white-space:nowrap;line-height:1.2;padding:8px 6px;border:0;border-radius:5px;background:var(--g1);color:var(--g7)}
@@ -3749,10 +3759,25 @@ function buAutoralRegister(){
   QB[q.id]={...q,origem:'autoral',prova:'',m:b.disciplina||'Direito Constitucional',t:b.name,grupo:/^(pt|inst|j)/.test(b.id)?'basicas':'especificas',autoralBlock:b.id,topic:b.name,r:q.x||'',x:[],status_legislativo:'autoral_revisao_pendente'};
  }
 }
-function buAutoralSet(r){
+const BU_GRUPOS_DPE={basicas:{nome:'Básicas',descricao:'Português · Legislação da Defensoria · Conhecimentos Jurídicos e Institucionais'},especificas:{nome:'Específicas',descricao:'Direito Constitucional · Direito Administrativo · Noções de Administração'}};
+function buGrupoDpe(q){
+ if(!q)return '';
+ if(q.origem==='autoral')return q.grupo==='basicas'?'basicas':'especificas';
+ if(Object.values(DPE_AM_IDS).some(ids=>ids.includes(q.id)))return 'basicas';
+ if(['Língua Portuguesa','Português','Legislação Institucional','Legislação da Defensoria','Conhecimentos Jurídicos e Institucionais','Direitos Humanos','Direitos das Pessoas com Deficiência'].includes(q.m))return 'basicas';
+ return 'especificas';
+}
+function buEscolhaBase(r){
+ return /^(?:todas-fcc|autoral-q-(?:all|advanced|errors|mixed)|prova-[a-z0-9_-]+)$/i.test(r);
+}
+function buGrupoRota(r){
+ const m=/^(.+)\/(basicas|especificas)$/.exec(r);
+ return m&&(buEscolhaBase(m[1])||/^(mt|as)-[a-z0-9-]+$/i.test(m[1]))?{base:m[1],grupo:m[2]}:null;
+}
+function buAutoralSet(r,grupo=''){
  const m=/^autoral-q-(all|advanced|errors|mixed|bloco|materia)(?:-([a-z0-9]+))?$/.exec(r);if(!m)return null;
  const d=window.BU_CF_AUTORAL_DATA,kind=m[1],scope=m[2]||'',prefix={cf:'cf',adm:'ad',inst:'inst',gest:'g',port:'pt',jur:'j'}[scope]||'',history=buAutoralHistory();
- let qs=(d?.questions||[]).filter(q=>QB[q.id]?.origem==='autoral'&&(kind==='bloco'?d.blocks[q.b]?.id===scope:!prefix||d.blocks[q.b]?.id.startsWith(prefix)));
+ let qs=(d?.questions||[]).filter(q=>QB[q.id]?.origem==='autoral'&&(!grupo||buGrupoDpe(QB[q.id])===grupo)&&(kind==='bloco'?d.blocks[q.b]?.id===scope:!prefix||d.blocks[q.b]?.id.startsWith(prefix)));
  if(kind==='advanced')qs=qs.filter(q=>q.level==='intermediario-avancado');
  if(kind==='errors')qs=qs.filter(q=>history[q.id]?.ok===false);
  if(kind==='mixed'){qs=qs.sort((a,b)=>Number(!!history[a.id])-Number(!!history[b.id])||Number(b.level==='intermediario-avancado')-Number(a.level==='intermediario-avancado')).slice(0,10);}
@@ -3858,6 +3883,16 @@ function weakMats(){const lg=logEscopo(),b={};lg.forEach(x=>{if(!x.m)return;cons
 const SK=r=>P+'st-'+r+(/^(rr|opgab|adapt)-|^rev-(erros|esp)$/.test(r)?'--'+modoEstudo():'');
 function estadoConjunto(r){
   const chave=SK(r),novo=LS.get(chave,null);if(novo)return novo;
+  const split=buGrupoRota(r);
+  if(split){
+    const before=estadoConjunto(split.base),set=getSet(r);if(!before?.qs?.length||!set?.qs?.length)return {};
+    const valid=new Set(set.qs),ids=before.qs.filter(id=>valid.has(id));if(!ids.length)return {};
+    const cur=retomaPosicao(before,ids),st={...before,qs:ids,cur,questaoAtual:ids[cur]};
+    for(const k of ['ans','sent','mk','sk','cut','vx','hist','why','rv','qt','us','logged','conf','confSent'])if(before[k])st[k]=Object.fromEntries(Object.entries(before[k]).filter(([id])=>valid.has(id)));
+    st.used=Object.values(st.qt||{}).reduce((a,b)=>a+b,0);
+    st.fin=!!before.fin&&set.qs.every(id=>st.sent?.[id]!==undefined);st.paused=st.fin;st.tab=st.fin?'r':'q';
+    return st;
+  }
   if(r.startsWith('autoral-q-'))return buAutoralMigrate(r)||{};
   if(chave===P+'st-'+r)return {};
   // Preserve old rounds, without deleting or overwriting their original keys.
@@ -3870,6 +3905,12 @@ function estadoConjunto(r){
 }
 function stQs(r){const st=estadoConjunto(r);return st&&st.qs&&st.qs.length?st.qs.filter(i=>QB[i]):null}
 function getSet(r){
+  const split=buGrupoRota(r);
+  if(split){
+    const s=split.base.startsWith('autoral-q-')?buAutoralSet(split.base,split.grupo):getSet(split.base);if(!s)return null;
+    const qs=s.qs.filter(id=>buGrupoDpe(QB[id])===split.grupo);
+    return {...s,title:s.title+' · '+BU_GRUPOS_DPE[split.grupo].nome,grupo:split.grupo,base:split.base,key:s.key?s.key+'-'+split.grupo:undefined,dur:s.kind==='prova'?Math.max(600,Math.round(s.dur*qs.length/Math.max(1,getSet(split.base).qs.length))):Math.max(600,qs.length*180),qs};
+  }
   if(r.startsWith('autoral-q-'))return buAutoralSet(r);
   if(r==='todas-fcc'){
     const qs=treinoPool().filter(q=>simOk(q)&&canCorrect(q)).map(q=>q.id);
@@ -4815,7 +4856,7 @@ function render(){
     LS.set(P+'last',r);
     if(SET.kind==='rr'){const l=LS.get(P+'rrlist',[]);if(!l.includes(r)){l.unshift(r);LS.set(P+'rrlist',l.slice(0,60))}}
     if(!dpeAtualizaTempo()){save();quiz()}}
-  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='trilha'||r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else (PAGES[r]||home)();
+  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='trilha'||r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else if(r.startsWith('escolher/'))buEscolherGrupoPage(r.slice(9));else (PAGES[r]||home)();
     if(empty)toast(r==='rev-erros'?'Nenhum erro pendente para revisar 👏':r==='rev-esp'?'Nada vencido na revisão espaçada hoje 👏':'Ainda não há questões importadas aqui')}
   window.scrollTo(0,0);
   if(buGuideFinalize===r){buGuideFinalize='';if(S&&SET){if(!S.fin&&SET.qs.every(id=>S.sent[id]!==undefined))finalize();if(S.fin){buGuideFinishQuiz(r);return;}}}
@@ -7730,7 +7771,7 @@ function home(){
   <details class="card bu-hybrid-more"><summary>Mapa completo das disciplinas</summary><section class="bu-subjects">${subjects}${buPrioridadeFonte()}</section></details>
   <details class="card bu-hybrid-more"><summary>Cronograma estratégico e escada de aprendizagem</summary><button class="btn" style="width:100%" data-go="ciclo-estudos">Abrir cronograma completo e escada ${ic('cr')}</button><button class="btn ghost" style="width:100%;margin-top:8px" data-go="meu-cronograma">Abrir meu cronograma</button></details>
   <details class="card bu-hybrid-more"><summary>Radar de vulnerabilidades e central de revisão</summary><div class="bu-home-aside"><section class="card"><div class="bu-home-section-title"><h2>Radar de vulnerabilidades</h2><span class="mut">${weak.length} tema(s)</span></div><p class="bu-radar-recommend"><b>Próximo movimento:</b> ${due?'Faça a revisão espaçada vencida.':weak.length?'Reforce '+esc(weak[0].t)+'.':'Continue o próximo tópico da trilha.'}</p>${weak.length?buRadarRows(weak.slice(0,3)):'<p class="bu-radar-empty">Sem pontos fracos identificados na amostra elegível. Continue praticando.</p>'}<button class="btn ghost" data-go="radar" style="width:100%;margin-top:10px">Abrir radar completo</button></section><section class="card"><div class="bu-home-section-title"><h2>Central de revisão</h2><span class="mut">${due} vencidas</span></div><div class="bu-max-line"><span>Revisão espaçada</span><b>${due}</b></div><div class="bu-max-line"><span>Erros a reforçar</span><b>${pending}</b></div><button class="btn" data-go="revisoes" style="width:100%;margin-top:10px">Revisar conteúdos</button></section></div></details>
-  <details class="card bu-hybrid-more"><summary>Mais ferramentas e preparação intensiva</summary><div class="bu-hybrid-extra-links"><button data-go="aulas-basicas">${ic('book')} Aulas</button><button data-go="meu-cronograma">${ic('list')} Cronograma</button><button data-go="redacao">${ic('red')} Redação</button><button data-go="dpe-am-gerais">${ic('book')} Matérias comuns</button><button data-act="estudo-sabado">${ic('clock')} Simulado de sábado</button><button data-go="videos">${ic('yt')} Vídeos</button><button data-go="inteligencia">${ic('des')} Central de inteligência</button><a href="#autoral-q-all">${ic('qs')} Treino intensivo · ${buAutoralTotal()||'Ver'} autorais</a></div>${buPreparacaoIntensivaHTML(state)}</details>
+  <details class="card bu-hybrid-more"><summary>Mais ferramentas e preparação intensiva</summary><div class="bu-hybrid-extra-links"><button data-go="aulas-basicas">${ic('book')} Aulas</button><button data-go="meu-cronograma">${ic('list')} Cronograma</button><button data-go="redacao">${ic('red')} Redação</button><button data-go="dpe-am-gerais">${ic('book')} Matérias comuns</button><button data-act="estudo-sabado">${ic('clock')} Simulado de sábado</button><button data-go="videos">${ic('yt')} Vídeos</button><button data-go="inteligencia">${ic('des')} Central de inteligência</button><a href="#escolher/autoral-q-all">${ic('qs')} Treino intensivo · ${buAutoralTotal()||'Ver'} autorais</a></div>${buPreparacaoIntensivaHTML(state)}</details>
   ${resume?`<details class="card bu-hybrid-more bu-other-resume"><summary>Outras atividades em andamento</summary>${resume}</details>`:''}
   <details class="card bu-hybrid-more bu-home-scope"><summary>Recorte do banco <span class="mut">Só DPE-AM</span></summary>${seletorEstudo()}</details>
  </main>`;
@@ -7756,7 +7797,18 @@ function drawEvo(box,days){if(!box)return;const data=evoData(days||14);
 function srow(r,s,extra){const sc=score(r,s),started=sc.done||Object.keys(sc.st.ans).length||sc.st.cur||sc.st.used||sc.st.questaoAtual;
   const ocultar=s.kind==='dpe-sab'&&!sc.st.fin;
   const stt=sc.st.fin?'Finalizado':started?'Em andamento · '+sc.done+'/'+sc.n:'Não iniciado';
-  return`<div class="srow"><div class="si"><b>${esc(s.title)}</b><div class="mut">${s.qs.length} questões · ${durTxt(s.dur)} · ${stt}</div>${extra||''}</div><div class="scr"><div class="g">✔ ${ocultar?'—':sc.ok}</div><div class="r">✘ ${ocultar?'—':sc.bad}</div><div class="mut">${!ocultar&&sc.done?sc.pct+'%':'—'}</div></div><button class="fz" data-go="${r}" ${s.qs.length?'':'disabled'}>${sc.st.fin?'Ver':started?'Seguir':'Fazer'}</button></div>`}
+  return`<div class="srow"><div class="si"><b>${esc(s.title)}</b><div class="mut">${s.qs.length} questões · ${durTxt(s.dur)} · ${stt}</div>${extra||''}</div><div class="scr"><div class="g">✔ ${ocultar?'—':sc.ok}</div><div class="r">✘ ${ocultar?'—':sc.bad}</div><div class="mut">${!ocultar&&sc.done?sc.pct+'%':'—'}</div></div><button class="fz" data-go="${buEscolhaBase(r)?'escolher/'+r:r}" ${s.qs.length?'':'disabled'}>${sc.st.fin?'Ver':started?'Seguir':'Fazer'}</button></div>`}
+function buEscolherGrupoPage(base){
+ const set=buEscolhaBase(base)?getSet(base):null;
+ if(!set){questoesPage();return;}
+ const st=Object.assign(blank(),estadoConjunto(base)),full=score(base,set,st),back=base.startsWith('prova-')?'simulados':'questoes';
+ const groups=Object.entries(BU_GRUPOS_DPE).map(([g,meta])=>{
+  const r=base+'/'+g,s=getSet(r),qs=s?.qs||[],st=estadoConjunto(r);
+  const done=qs.filter(id=>st.sent?.[id]!==undefined).length,has=!!(done||Object.keys(st.ans||{}).length||st.cur||st.used),label=st.fin?'Ver resultado':has?'Continuar':'Começar';
+  return '<button type="button" class="bu-grupo-opcao" data-go="'+esc(r)+'" '+(qs.length?'':'disabled')+'><span class="bu-grupo-info"><b>'+esc(meta.nome)+'</b><small>'+esc(meta.descricao)+'</small><span class="bu-grupo-track"><i style="width:'+(qs.length?Math.round(done*100/qs.length):0)+'%"></i></span><small>'+done+' de '+qs.length+' respondidas</small></span><span class="bu-grupo-acao"><strong>'+qs.length+'</strong><small>'+label+' ›</small></span></button>';
+ }).join('');
+ pageWrap(back,'Escolha por onde começar','<section class="card"><h3>'+esc(set.title)+'</h3><p class="mut">Divisão conforme o edital da DPE-AM. Cada bloco guarda sua posição.</p><div class="bu-grupo-grid">'+groups+'</div><div class="row" style="margin-top:14px"><button class="btn ghost" data-go="'+esc(base)+'" '+(set.qs.length?'':'disabled')+'>'+((full.done||Object.keys(st.ans||{}).length||st.cur||st.used)?(st.fin?'Ver bateria completa':'Continuar bateria completa'):'Fazer bateria completa')+' ('+set.qs.length+')</button><button class="sm" data-go="'+back+'">Voltar</button></div></section>');
+}
 function provaRow(p){const r='prova-'+p.id,s=getSet(r),n=s.qs.length;
   const g=`<span class="tag ${p.gabarito==='definitivo'||p.gabarito==='pos_recursos'?'ok':p.gabarito==='preliminar'?'w':'n'}">${GABTXT[p.gabarito]||'Correção pendente'}</span>`;
   if(!n)return`<div class="srow"><div class="si"><b>${esc(p.banca+' · '+p.concurso+' '+p.ano)}</b><div class="mut">${esc(p.cargo||'')} · 0 de ${p.total||'?'} questões importadas</div><div>${g} <span class="tag w">Aguardando PDFs</span></div></div><button class="fz" disabled>Fazer</button></div>`;
@@ -7831,14 +7883,14 @@ function basicLessonsPage(r='aulas-basicas'){
 
 
 /* ---------- questões ---------- */
-function matBlock(list,title,icon){const wm=weakMats();return`<div class="card"><div class="sh" style="margin-top:0">${ic(icon)}${title}</div>${list.length?list.map(m=>{const r='mt-'+slug(m),s=getSet(r),t=matStatus(slug(m)),ass=[...new Set(pool().filter(q=>q.m===m).map(q=>q.t||'Geral'))],b=wm[m],p=b&&b.n?Math.round(b.ok*100/b.n):null;
-  return srow(r,s,`<span class="b80" title="% de acerto (linha = 80%)"><i style="width:${p||0}%;background:${p==null?'transparent':p<80?'var(--bad)':'var(--okb)'}"></i><em></em></span>`+(t?`<span class="tag ${t[0]}">${t[1]}</span>`:'')+(ass.length>1?`<details class="ant"><summary>Assuntos (${ass.length})</summary>${ass.map(a=>srow('as-'+slug(m)+'--'+slug(a),getSet('as-'+slug(m)+'--'+slug(a)))).join('')}</details>`:''))}).join(''):'<div class="empty">Nenhuma questão importada ainda.</div>'}</div>`}
-function questoesPage(){const bas=mats('basicas'),esp=mats('especificas');
+function matBlock(list,title,icon,grupo){const wm=weakMats();return`<div class="card"><div class="sh" style="margin-top:0">${ic(icon)}${title}</div>${list.length?list.map(m=>{const r='mt-'+slug(m)+'/'+grupo,s=getSet(r),t=matStatus(slug(m)+'-'+grupo)||matStatus(slug(m)),ass=[...new Set(pool().filter(q=>q.m===m&&buGrupoDpe(q)===grupo).map(q=>q.t||'Geral'))],b=wm[m],p=b&&b.n?Math.round(b.ok*100/b.n):null;
+  return srow(r,s,`<span class="b80" title="% de acerto (linha = 80%)"><i style="width:${p||0}%;background:${p==null?'transparent':p<80?'var(--bad)':'var(--okb)'}"></i><em></em></span>`+(t?`<span class="tag ${t[0]}">${t[1]}</span>`:'')+(ass.length>1?`<details class="ant"><summary>Assuntos (${ass.length})</summary>${ass.map(a=>srow('as-'+slug(m)+'--'+slug(a)+'/'+grupo,getSet('as-'+slug(m)+'--'+slug(a)+'/'+grupo))).join('')}</details>`:''))}).join(''):'<div class="empty">Nenhuma questão importada ainda.</div>'}</div>`}
+function questoesPage(){const porGrupo=g=>[...new Set(pool().filter(q=>buGrupoDpe(q)===g).map(q=>q.m))],bas=porGrupo('basicas'),esp=porGrupo('especificas');
   const lg0=logEscopo(),feitas0=new Set(lg0.map(x=>x.q)),novas0=treinoPool().filter(q=>simOk(q)&&canCorrect(q)&&!feitas0.has(q.id)).length,err0=new Set(errosEscopo().filter(e=>!e.res&&simOk(QB[e.q])&&(!estudoSoLidos()||estudoLido(QB[e.q]))).map(e=>e.q)).size;
-  pageWrap('questoes','Banco de questões',`<button class="bu-search-link" data-go="busca">${ic('search')}<span>Buscar matéria, assunto ou prova</span>${ic('cr')}</button>`+seletorEstudo()+retomaHTML('questoes')+estudoMarcacoes()+`<div class="card"><div class="row"><button class="btn" data-go="todas-fcc">Fazer todas · FCC (${getSet('todas-fcc').qs.length})</button><button class="btn ghost" data-go="autoral-q-all">Fazer todas · Autorais (${buAutoralTotal()})</button></div><small class="mut">Progresso salvo automaticamente. As autorais ficam separadas das questões oficiais.</small></div><div class="qchips"><button data-act="quick" data-k="new" data-n="20">${ic('play')}Só não feitas <b>${novas0}</b></button><button data-act="quick" data-k="err" data-n="30">${ic('cap')}Só erradas <b>${err0}</b></button><button data-go="favs">${ic('bm')}Favoritas <b>${getSet('favs').qs.length}</b></button><button data-go="montar">${ic('con')}Banca e ano</button></div>
+  pageWrap('questoes','Banco de questões',`<button class="bu-search-link" data-go="busca">${ic('search')}<span>Buscar matéria, assunto ou prova</span>${ic('cr')}</button>`+seletorEstudo()+retomaHTML('questoes')+estudoMarcacoes()+`<div class="card"><div class="row"><button class="btn" data-go="escolher/todas-fcc">Fazer todas · FCC (${getSet('todas-fcc').qs.length})</button><button class="btn ghost" data-go="escolher/autoral-q-all">Fazer todas · Autorais (${buAutoralTotal()})</button></div><small class="mut">Progresso salvo automaticamente. As autorais ficam separadas das questões oficiais.</small></div><div class="qchips"><button data-act="quick" data-k="new" data-n="20">${ic('play')}Só não feitas <b>${novas0}</b></button><button data-act="quick" data-k="err" data-n="30">${ic('cap')}Só erradas <b>${err0}</b></button><button data-go="favs">${ic('bm')}Favoritas <b>${getSet('favs').qs.length}</b></button><button data-go="montar">${ic('con')}Banca e ano</button></div>
   <div class="card"><b>Treino direcionado</b><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="quick" data-k="distrator" data-n="20">Distratores FCC (${treinoPool().filter(q=>simOk(q)&&!q.anulada&&distratorTags(q).length).length})</button><button class="btn ghost" data-act="quick" data-k="inseguro" data-n="20">Acertos inseguros (${treinoPool().filter(q=>simOk(q)&&!q.anulada&&acertosInseguros(logEscopo()).includes(q.id)).length})</button></div><p class="mut">Distratores: seleção de questões reais por sinais no enunciado ou alternativas, não por classificação oficial. Acertos inseguros continuam valendo pontos.</p></div>
    <p class="mut">${pool().length} questões neste modo · regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
-  <div class="card"><button class="btn gold" data-go="aulas-basicas">Estudar matérias básicas com a lousa</button></div><div class="bu-mat-grid">${matBlock(bas,'Matérias Básicas','books')}${matBlock(esp,'Matérias Específicas','scale')}</div>
+  <div class="card"><button class="btn gold" data-go="aulas-basicas">Estudar matérias básicas com a lousa</button></div><div class="bu-mat-grid">${matBlock(bas,'Matérias Básicas','books','basicas')}${matBlock(esp,'Matérias Específicas','scale','especificas')}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Por concurso</div>${PL().some(p=>pool().some(q=>q.prova===p.id))?PL().filter(p=>pool().some(q=>q.prova===p.id)).map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
   <div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="montar">Montar simulado</button><button class="btn ghost" data-go="favs">${ic('bm')}Favoritas (${getSet('favs').qs.length})</button><button class="btn ghost" data-go="busca">${ic('search')}Buscar</button><button class="btn ghost" data-go="importar">Importar questões</button></div>`)}
 
@@ -7928,7 +7980,7 @@ function simPage(){const td=today().replace(/-/g,''),st=stats(),og=getSet('opgab
   const rank=Object.entries(rk).map(([m,b])=>[m,b,Math.round(b.ok*100/b.n)]).sort((a,b)=>b[2]-a[2]||b[1].n-a[1].n);
   const cs=Object.entries(LS.get(P+'cust',{})).filter(([k])=>getSet('cust-'+k)?.qs.length).sort((a,b)=>b[0]-a[0]);
   const pp=proximaProva();
-  pageWrap('simulados','Simulados',seletorEstudo()+retomaHTML('simulado')+`<div class="pre3"><button ${pp?`data-go="prova-${pp.id}"`:'data-go="montar"'}>${ic('sim')}<b>Prova por recorte</b><small>${pp?esc(pp.concurso+' '+pp.ano):'escolher prova'}</small></button><button data-act="quick" data-k="rand" data-n="20">${ic('clock')}<b>20 rápidas</b><small>sorteio · 1h</small></button><button data-go="rev-erros">${ic('cap')}<b>Só meus erros</b><small>${pendingErr().length} pendente(s)</small></button></div>${modoEstudo()==='dpe'?dpeSabadoCard():''}${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Meus simulados</div><button class="btn ghost" data-go="montar">⚙ Personalizar (matéria, assunto, quantidade)</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
+  pageWrap('simulados','Simulados',seletorEstudo()+retomaHTML('simulado')+`<div class="pre3"><button ${pp?`data-go="escolher/prova-${pp.id}"`:'data-go="montar"'}>${ic('sim')}<b>Prova por recorte</b><small>${pp?esc(pp.concurso+' '+pp.ano):'escolher prova'}</small></button><button data-act="quick" data-k="rand" data-n="20">${ic('clock')}<b>20 rápidas</b><small>sorteio · 1h</small></button><button data-go="rev-erros">${ic('cap')}<b>Só meus erros</b><small>${pendingErr().length} pendente(s)</small></button></div>${modoEstudo()==='dpe'?dpeSabadoCard():''}${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Meus simulados</div><button class="btn ghost" data-go="montar">⚙ Personalizar (matéria, assunto, quantidade)</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('rocket')}Operação Gabarito</div><p class="mut">Até 60 questões sorteadas do modo selecionado, conforme a cobertura do banco. O “domínio” na tela inicial é o seu % de acerto nela.</p>${og&&og.qs.length?srow('opgab-'+td,og):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('target')}Simulado adaptativo</div><p class="mut">Até 20 questões, puxando primeiro as matérias em que você mais erra e as questões que já errou.</p>${ad&&ad.qs.length?srow('adapt-'+td,ad):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Simulados por concurso</div>${PL().some(p=>pool().some(q=>q.prova===p.id))?PL().filter(p=>pool().some(q=>q.prova===p.id)).map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
@@ -8270,7 +8322,7 @@ function quiz(){
   $('app').innerHTML=`<header class="qh"><div class="qhr"><button class="ib" data-go="home" aria-label="Voltar ao início">${ic('back')}</button><div class="qht"><b>${esc(S.tab==='q'?q.m:SET.title)}</b><small>${esc(S.tab==='q'?fonte(q):SET.title)}</small></div>
   ${S.tab==='q'?'<button class="ib" data-act="bu-qfocus" aria-label="Tela cheia" title="Tela cheia">⛶</button>':''}<button class="ib ${fav?'on':''}" data-act="fav" aria-label="Favoritar">${ic('bm')}</button><div class="mw"><button class="ib" data-act="aa" aria-label="Tamanho da letra">Aa</button><div class="mn" id="aa" hidden><div class="mrow"><button data-act="fs-">A−</button><button data-act="fs+">A+</button></div></div></div>
   <div class="mw"><button class="ib" data-act="menu" aria-label="Menu">${ic('more')}</button><div class="mn" id="mn" hidden>${[['q','Questões'],['m','Mapa'],['e','Erros'],['r','Resultado']].map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}
-  <button data-act="mode">${S.mode==='final'?'Modo simulado (gabarito no final) · trocar':'Modo aprendizagem (gabarito na hora) · trocar'}</button><button data-act="rv">${S.rv[qi]?'Desmarcar revisão':'Marcar para revisão'}</button><button data-act="audio">${LS.get(P+'audio',false)?'Áudio no erro: ligado':'Áudio no erro: desligado'}</button><button data-act="clr">Limpar marcas da questão</button><button data-act="copyq">📋 Copiar questão</button>${S.fin?'':'<button data-act="fin">Finalizar</button>'}</div></div></div></header>
+  ${buEscolhaBase(SET.base||route)?'<button data-go="escolher/'+esc(SET.base||route)+'">Escolher básicas / específicas</button>':''}<button data-act="mode">${S.mode==='final'?'Modo simulado (gabarito no final) · trocar':'Modo aprendizagem (gabarito na hora) · trocar'}</button><button data-act="rv">${S.rv[qi]?'Desmarcar revisão':'Marcar para revisão'}</button><button data-act="audio">${LS.get(P+'audio',false)?'Áudio no erro: ligado':'Áudio no erro: desligado'}</button><button data-act="clr">Limpar marcas da questão</button><button data-act="copyq">📋 Copiar questão</button>${S.fin?'':'<button data-act="fin">Finalizar</button>'}</div></div></div></header>
   <div class="qb"><div class="qbr"><span class="clk">${ic('clock')}<span id="qtm">${mmss(S.qt[qi]||0)}</span></span><button class="cb tbt tmap ${S.tab==='m'?'on':''}" data-tab="${S.tab==='m'?'q':'m'}">${S.tab==='m'?'Questão':'Mapa'}</button><span class="cnt">${S.cur+1} de ${n}</span><span class="pgb"><i style="width:${Math.round(done*100/n)}%"></i></span><button class="cb" data-act="prev" aria-label="Anterior" ${S.cur?'':'disabled'}>${ic('cl')}</button><button class="cb" data-act="next" aria-label="Próxima" ${S.cur<n-1?'':'disabled'}>${ic('cr')}</button><button class="cb tbt" data-act="copyq" aria-label="Copiar questão">📋</button></div></div>
   <main class="qm" id="qm"></main>`;
   const m=$('qm');
@@ -8918,7 +8970,7 @@ function resultado(m){const sc=score(route,SET,S),n=SET.qs.length,blankN=SET.qs.
   ${(()=>{const f=buGuideFind(/^trilha-q-(cf\d+)(?:-r\d+)?$/.exec(route)?.[1]);return f?buCfFontesHTML(f.b,SET):''})()}
   <div class="card"><table class="pv"><tr><th>Disciplina</th><th class="n">Acertos</th><th>Situação</th></tr>${Object.entries(byM).map(([k,b])=>{const p=Math.round(b.ok*100/b.n);return`<tr><td>${esc(k)}</td><td class="n">${b.ok}/${b.n} · ${p}%</td><td>${p>=80?'<span class="tag ok">Concluído</span>':'<span class="tag bad">Refazer em 48h</span>'}</td></tr>`}).join('')}</table></div>
   <div class="card"><b>Questões erradas</b>${wrong.length?wrong.map(([qi,i])=>`<button class="lnk" data-act="goq" data-i="${i}"><span style="flex:1">Q${i+1} · ${esc(QB[qi].m)} · ${esc(QB[qi].t||'')}</span>›</button>`).join(''):'<p class="mut">Nenhuma. 👏</p>'}</div>
-  <div class="actions">${wrong.length?'<button class="btn gold" data-go="'+(SET.kind==='autoral'?'autoral-q-errors':'rev-erros')+'">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
+  <div class="actions">${SET.grupo&&buEscolhaBase(SET.base)?'<button class="btn" data-go="escolher/'+esc(SET.base)+'">Escolher outro bloco</button>':''}${wrong.length?'<button class="btn gold" data-go="'+(SET.kind==='autoral'?'escolher/autoral-q-errors':'rev-erros')+'">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
 
 /* ---------- cronômetros e tempo de estudo ---------- */
 let tick=0;setInterval(()=>{if(document.visibilityState!=='visible')return;
