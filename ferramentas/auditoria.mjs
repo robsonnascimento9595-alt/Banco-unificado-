@@ -111,7 +111,7 @@ for (const q of banco.questoes) {
   const chave = (q.e + (q.o || []).join('|')).toLowerCase().replace(/\W+/g, '');
   if (enunciados.has(chave)) add('alerta', 'Banco', onde, `Questão duplicada de ${enunciados.get(chave)}.`); else enunciados.set(chave, q.id);
   for (const [txt, nome] of [[q.e, 'enunciado'], ...(q.o || []).map((o, k) => [o, 'alternativa ' + L[k]])])
-    for (const [re, msg] of OCR) if (re.test((txt || '').replace(/https?:\/\/\S+/g, ''))) { add('alerta', 'OCR', onde, `${nome}: ${msg} → "${(txt.match(re) || [''])[0].trim()}"`); break; }
+    for (const [re, msg] of OCR) if (re.test((txt || '').replace(/https?:\/\/\S+/g, 'endereçoweb'))) { add('alerta', 'OCR', onde, `${nome}: ${msg} → "${(txt.match(re) || [''])[0].trim()}"`); break; }
   if (q.status_legislativo === 'atualizada' && !q.fundamentacao_legal) add('alerta', 'Banco', onde, 'Marcada como "conferida" mas sem fundamentação legal.');
   if (/n[ãa]o conferido|fica fora dos simulados/i.test(q.fundamentacao_legal || '') && q.status_legislativo !== 'pendente_revisao') add('erro', 'Banco', onde, 'Fundamentação diz que não foi conferida, mas a questão está liberada para simulados.');
 }
