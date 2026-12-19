@@ -1,6 +1,6 @@
 {
- "versao": 21,
- "gerado": "2026-12-18",
+ "versao": 22,
+ "gerado": "2026-12-19",
  "provas": [
   {
    "id": "fcc-mpe-ap-2026-a01-t003",
@@ -37942,7 +37942,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Licitações e contratos",
-   "e": "FCC — DPE-AM (agosto/2022), questão 21 — corrigida para a nova legislação (adaptação não oficial).\n\nQual das alternativas indica uma modalidade de licitação prevista no art. 28 da Lei nº 14.133/2021?",
+   "e": "FCC — DPE-AM (agosto/2022), questão 21 — corrigida para a nova legislação (adaptação não oficial).\nQual das alternativas indica uma modalidade de licitação prevista no art. 28 da Lei nº 14.133/2021?",
    "o": [
     "a parceria público-privada.",
     "o regime diferenciado de contratações.",
@@ -37993,6 +37993,14 @@
       "corte_legislativo"
      ],
      "resumo": "Adaptada da Q21 FCC, tipo 004. A lei de regência foi substituída pela Lei 14.133/2021; o pregão, agora também modalidade dessa lei, foi trocado por tomada de preços para manter resposta única. O registro de preços foi identificado pelo nome correto (procedimento auxiliar). Gabarito histórico C preservado; gabarito adaptado C não oficial."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
@@ -38034,7 +38042,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Licitações e contratos",
-   "e": "FCC — DPE-AM (fevereiro/2022), questão 30 — corrigida para a nova legislação (adaptação não oficial).\n\nÀ luz da Lei nº 14.133/2021, examine as seguintes categorias:\nI. Concorrência.\nII. Convite.\nIII. Tomada de preços.\nIV. Contrato administrativo.\nV. Pregão.\n\nQuais delas constituem modalidades de licitação no regime da nova lei?",
+   "e": "FCC — DPE-AM (fevereiro/2022), questão 30 — corrigida para a nova legislação (adaptação não oficial).\nÀ luz da Lei nº 14.133/2021, examine as seguintes categorias:\nI. Concorrência.\nII. Convite.\nIII. Tomada de preços.\nIV. Contrato administrativo.\nV. Pregão.\nQuais delas constituem modalidades de licitação no regime da nova lei?",
    "o": [
     "I, II e V.",
     "I e V, apenas.",
@@ -38073,6 +38081,14 @@
       "corte_legislativo"
      ],
      "resumo": "Adaptada da Q30 FCC, caderno B01 tipo 001, fevereiro/2022 (prova e gabarito consultados). A lista é julgada exclusivamente conforme art. 28 da Lei 14.133/2021. Convite e tomada de preços deixaram de ser modalidades nesse regime; a alternativa B foi ajustada para conter apenas concorrência e pregão. Gabarito histórico B confirmado no documento da FCC, sem confirmação de definitividade; gabarito adaptado B não oficial. Original disponível por referência externa, não importado integralmente."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "adaptacao_legislativa": {
@@ -38116,7 +38132,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Licitações e contratos",
-   "e": "FCC — DPE-AM (2023), questão 26 — corrigida para a legislação vigente (adaptação não oficial).\n\nPara contratar uma solução cuja especificação técnica ainda não consegue definir com suficiente precisão, a Administração dialoga com licitantes selecionados por critérios objetivos. Encerrados os diálogos, os participantes apresentam suas propostas finais. A modalidade descrita pela Lei nº 14.133/2021 é",
+   "e": "FCC — DPE-AM (2023), questão 26 — corrigida para a legislação vigente (adaptação não oficial).\nPara contratar uma solução cuja especificação técnica ainda não consegue definir com suficiente precisão, a Administração dialoga com licitantes selecionados por critérios objetivos. Encerrados os diálogos, os participantes apresentam suas propostas finais. A modalidade descrita pela Lei nº 14.133/2021 é",
    "o": [
     "Leilão.",
     "Tomada de preços.",
@@ -38167,6 +38183,14 @@
       "corte_legislativo"
      ],
      "resumo": "A definição original cobrava convite, modalidade extinta no novo regime. Adaptada para a definição de diálogo competitivo, mantendo o eixo de identificação das modalidades e a letra histórica D; gabarito da adaptação não oficial."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
@@ -38208,7 +38232,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Licitações e contratos",
-   "e": "FCC — DPE-AM (2022-08), questão 60 — corrigida para a legislação vigente (adaptação não oficial).\n\nSobre a garantia de proposta no pregão realizado sob a Lei nº 14.133/2021, assinale a alternativa correta.",
+   "e": "FCC — DPE-AM (2022-08), questão 60 — corrigida para a legislação vigente (adaptação não oficial).\nSobre a garantia de proposta no pregão realizado sob a Lei nº 14.133/2021, assinale a alternativa correta.",
    "o": [
     "Pode ser exigida como requisito de pré-habilitação, limitada a 1% do valor estimado da contratação.",
     "É expressamente vedada em qualquer pregão.",
@@ -38259,6 +38283,14 @@
       "corte_legislativo"
      ],
      "resumo": "A Lei 10.520/2002 vedava garantia de proposta no pregão. O art. 58 da Lei 14.133/2021 admite a exigência e fixa limite de 1%. Enunciado e alternativas adaptados ao regime vigente; gabarito da adaptação não oficial."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
@@ -38300,7 +38332,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Nacionalidade",
-   "e": "FCC — DPE-AM (2022-08), questão 42 — corrigida para a legislação vigente (adaptação não oficial).\n\nCarina é brasileira naturalizada. Considerando o art. 12 da Constituição Federal, com a redação da EC nº 131/2023, ela poderá",
+   "e": "FCC — DPE-AM (2022-08), questão 42 — corrigida para a legislação vigente (adaptação não oficial).\nCarina é brasileira naturalizada. Considerando o art. 12 da Constituição Federal, com a redação da EC nº 131/2023, ela poderá",
    "o": [
     "exercer qualquer cargo público, sem distinção constitucional entre brasileiros natos e naturalizados.",
     "ter cancelada sua naturalização por sentença judicial em razão de fraude no processo de naturalização ou atentado contra a ordem constitucional e o Estado Democrático.",
@@ -38351,6 +38383,14 @@
       "corte_legislativo"
      ],
      "resumo": "Substituída a antiga hipótese de atividade nociva ao interesse nacional pelas atuais hipóteses de fraude na naturalização ou atentado à ordem constitucional e ao Estado Democrático; letra histórica B preservada, gabarito adaptado não oficial."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
@@ -38392,7 +38432,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Administração Pública na CF",
-   "e": "FCC — DPE-AM (2023), questão 43 — corrigida para a legislação vigente (adaptação não oficial).\n\nConsiderando o art. 37, XVI, da Constituição, na redação da EC nº 138/2025, e havendo compatibilidade de horários e observância do teto constitucional, é permitida a acumulação remunerada de",
+   "e": "FCC — DPE-AM (2023), questão 43 — corrigida para a legislação vigente (adaptação não oficial).\nConsiderando o art. 37, XVI, da Constituição, na redação da EC nº 138/2025, e havendo compatibilidade de horários e observância do teto constitucional, é permitida a acumulação remunerada de",
    "o": [
     "dois cargos ou empregos privativos de profissionais de saúde com profissões regulamentadas.",
     "três cargos de professor na mesma unidade da Federação.",
@@ -38443,6 +38483,14 @@
       "corte_legislativo"
      ],
      "resumo": "Precisado o limite de dois vínculos e incorporada a EC 138/2025. Retirada a ambiguidade de 'mais de um' e de dois cargos de professor em pessoas jurídicas diversas. Correção não oficial."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
@@ -38484,7 +38532,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Direitos sociais",
-   "e": "FCC — DPE-AM (2023), questão 35 — corrigida para a legislação vigente (adaptação não oficial).\n\nQual dos direitos a seguir foi expressamente incorporado ao rol do art. 6º da Constituição Federal por emenda constitucional posterior à sua promulgação?",
+   "e": "FCC — DPE-AM (2023), questão 35 — corrigida para a legislação vigente (adaptação não oficial).\nQual dos direitos a seguir foi expressamente incorporado ao rol do art. 6º da Constituição Federal por emenda constitucional posterior à sua promulgação?",
    "o": [
     "o transporte.",
     "o acesso à justiça.",
@@ -38535,6 +38583,14 @@
       "corte_legislativo"
      ],
      "resumo": "O lazer já constava da redação de 1988; a alternativa histórica A não atende ao comando sobre inclusão por emenda. Substituída por transporte, introduzido pela EC 90/2015, preservando a letra original e separando a correção não oficial."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
@@ -38576,7 +38632,7 @@
    "grupo": "basicas",
    "parte": "Conhecimentos Gerais",
    "t": "Improbidade administrativa",
-   "e": "FCC — DPE-AM (2023), questão 18 — corrigida para a legislação vigente (adaptação não oficial).\n\nSegundo a Lei nº 8.429/1992, com a redação dada pela Lei nº 14.230/2021, considera-se ato de improbidade administrativa, ressalvados os tipos previstos em leis especiais, a prática de",
+   "e": "FCC — DPE-AM (2023), questão 18 — corrigida para a legislação vigente (adaptação não oficial).\nSegundo a Lei nº 8.429/1992, com a redação dada pela Lei nº 14.230/2021, considera-se ato de improbidade administrativa, ressalvados os tipos previstos em leis especiais, a prática de",
    "o": [
     "conduta dolosa tipificada na lei como enriquecimento ilícito, lesão ao erário ou atentado contra princípios da Administração Pública.",
     "qualquer crime de corrupção praticado por particular, independentemente do preenchimento dos requisitos da Lei de Improbidade.",
@@ -38627,6 +38683,14 @@
       "corte_legislativo"
      ],
      "resumo": "A definição original não explicitava dolo e confundia ilegalidade genérica com improbidade tipificada. A alternativa correta foi ajustada aos arts. 1º, 9º–11, sem alterar o gabarito histórico; correção não oficial."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
@@ -38668,7 +38732,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Serviços públicos",
-   "e": "FCC — DPE-AM (2022-08), questão 25 — corrigida para a legislação vigente (adaptação não oficial).\n\nDe acordo com a Lei nº 8.987/1995, a permissão de serviço público será formalizada mediante",
+   "e": "FCC — DPE-AM (2022-08), questão 25 — corrigida para a legislação vigente (adaptação não oficial).\nDe acordo com a Lei nº 8.987/1995, a permissão de serviço público será formalizada mediante",
    "o": [
     "contrato de adesão, observada a precariedade e a revogabilidade unilateral pelo poder concedente.",
     "ato vinculado de controle, sem necessidade de licitação.",
@@ -38719,6 +38783,14 @@
       "corte_legislativo"
      ],
      "resumo": "O original utiliza a concepção doutrinária de ato unilateral. Para evitar ensinar essa classificação como regra da Lei 8.987/1995, a versão corrigida cobra expressamente a formalização legal da permissão de serviço público por contrato de adesão, de caráter precário e revogável unilateralmente."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
@@ -38760,7 +38832,7 @@
    "grupo": "especificas",
    "parte": "Conhecimentos Específicos",
    "t": "Licitações e contratos",
-   "e": "FCC — AL-MS (2026), questão 49 — corrigida para a legislação vigente (adaptação não oficial).\n\nA vencedora de uma licitação para prestação de serviços de alimentação não comparece para assinar o contrato no prazo e nas condições definidos no edital. A Administração ainda necessita do serviço. Conforme a Lei nº 14.133/2021, poderá",
+   "e": "FCC — AL-MS (2026), questão 49 — corrigida para a legislação vigente (adaptação não oficial).\nA vencedora de uma licitação para prestação de serviços de alimentação não comparece para assinar o contrato no prazo e nas condições definidos no edital. A Administração ainda necessita do serviço. Conforme a Lei nº 14.133/2021, poderá",
    "o": [
     "contratar qualquer licitante sem observar a classificação, se o preço for até 10% maior que o da vencedora.",
     "somente instaurar nova licitação, sendo proibida a convocação de remanescentes.",
@@ -38809,6 +38881,14 @@
       "corte_legislativo"
      ],
      "resumo": "A alternativa histórica C empregava 'deve' embora o § 2º do art. 90 estabeleça faculdade. Ajustado para 'poderá', com ordenação e condições iniciais, e explicitada a fase de negociação após recusas; versão e gabarito adaptados não oficiais."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "Claude",
+     "campos": [
+      "e"
+     ],
+     "resumo": "Removida linha em branco duplicada entre o aviso de adaptação e o enunciado (alerta \"espaço duplo\" da auditoria). Texto do enunciado não foi alterado."
     }
    ],
    "x": [
