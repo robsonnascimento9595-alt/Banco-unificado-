@@ -1,14 +1,23 @@
-# 🤖 Auditoria diária — 2026-12-18
+# 🤖 Auditoria diária — 2026-12-19
 
-🔴 0 erros · 🟡 3 alertas · ⚪ 0 avisos
+🔴 0 erros · 🟡 12 alertas · ⚪ 0 avisos
 
 > Feito por robô, sem IA: confere fatos (lei oficial mudou? trecho riscado existe? gabarito bate? recurso sumiu?). Ele NÃO julga se uma explicação está juridicamente certa — isso continua sendo leitura humana/IA.
 
-## 🟡 Alertas (3)
+## 🟡 Alertas (12)
 
 - **Leis** · `Constituição Federal (fonte da Lei Seca)` — Não consegui baixar (HTTP 404). Fonte: https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142
 - **Leis** · `Normas complementares (fonte da Lei Seca)` — Não consegui baixar (fetch failed). Fonte: https://transparencia.defensoria.am.def.br/atos-normativos/leis/
-- **OCR** · `fcc-trt-6-2025-f06-t005-q30` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2022-ago-b-t004-q21-l14133-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2022-fev-b01-t001-q30-l14133-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2023-b-t001-q26-l14133-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2022-ago-b-t004-q60-l14133-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2022-ago-b-t004-q42-ec131-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2023-b-t001-q43-ec138-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2023-b-t001-q35-cf6-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2023-b-t001-q18-l8429-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-dpe-am-2022-ago-b-t004-q25-l8987-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-al-ms-2026-25-t002-q49-l14133-v1` — enunciado: espaço duplo → ""
 
 ## 📋 Comando para as IAs (Claude e ChatGPT)
 

@@ -1,7 +1,7 @@
 {
- "data": "2026-12-18",
+ "data": "2026-12-19",
  "erro": 0,
- "alerta": 3,
+ "alerta": 12,
  "info": 0,
  "mudancas": [],
  "achados": [
@@ -20,7 +20,61 @@
   {
    "nivel": "alerta",
    "area": "OCR",
-   "onde": "fcc-trt-6-2025-f06-t005-q30",
+   "onde": "fcc-dpe-am-2022-ago-b-t004-q21-l14133-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-dpe-am-2022-fev-b01-t001-q30-l14133-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-dpe-am-2023-b-t001-q26-l14133-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-dpe-am-2022-ago-b-t004-q60-l14133-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-dpe-am-2022-ago-b-t004-q42-ec131-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-dpe-am-2023-b-t001-q43-ec138-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-dpe-am-2023-b-t001-q35-cf6-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-dpe-am-2023-b-t001-q18-l8429-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-dpe-am-2022-ago-b-t004-q25-l8987-v1",
+   "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "alerta",
+   "area": "OCR",
+   "onde": "fcc-al-ms-2026-25-t002-q49-l14133-v1",
    "msg": "enunciado: espaço duplo → \"\""
   }
  ]
