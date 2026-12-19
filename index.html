@@ -9101,34 +9101,44 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
     if (canHighlight) { CSS.highlights.delete('bu-lei-lida'); CSS.highlights.delete('bu-lei-ponto'); }
     if (s) for (const l of s.lines) l.classList.remove('bu-read-line-done','bu-read-line-now');
   }
-  function paint(s, end) {
+  function paint(s, preview=[], point=s.point) {
     if (active !== s || !s.root.isConnected) return;
-    end = Math.max(0, Math.min(end, s.tokens.length));
-    s.shown = end; clearPaint(s);
-    if (!end) return;
-    const curr = s.tokens[end-1];
+    clearPaint(s);
+    const indexes=[...new Set([...s.marked,...preview])].filter(i=>i>=0&&i<s.tokens.length).sort((a,b)=>a-b);
+    const curr=s.tokens[point];
     if (canHighlight) {
-      const ranges = [];
-      // Separate text-node ranges preserve personal marks and never include editorial labels.
-      let first = null, last = null;
-      for (let i=0; i<end; i++) {
-        const t = s.tokens[i];
-        if (first && (first.node !== t.node || first.part !== t.part)) {
-          const r = new Range(); r.setStart(first.node,first.start); r.setEnd(last.node,last.end); ranges.push(r); first = null;
-        }
-        if (!first) first = t;
-        last = t;
+      const ranges=[];
+      // Blue only for passages actually followed; never color skipped text or parentheses.
+      let first=null,last=null,lastIndex=-2;
+      const flush=()=>{if(!first)return;const r=new Range();r.setStart(first.node,first.start);r.setEnd(last.node,last.end);ranges.push(r);first=null;};
+      for(const i of indexes){
+        const t=s.tokens[i];
+        if(first&&(i!==lastIndex+1||first.node!==t.node||first.part!==t.part))flush();
+        if(!first)first=t;last=t;lastIndex=i;
       }
-      if (first) { const r=new Range(); r.setStart(first.node,first.start); r.setEnd(last.node,last.end); ranges.push(r); }
-      CSS.highlights.set('bu-lei-lida', new Highlight(...ranges));
-      const r=new Range(); r.setStart(curr.node,curr.start); r.setEnd(curr.node,curr.end);
-      const h=new Highlight(r); h.priority=1; CSS.highlights.set('bu-lei-ponto',h);
+      flush();
+      if(ranges.length)CSS.highlights.set('bu-lei-lida',new Highlight(...ranges));
+      if(curr){const r=new Range();r.setStart(curr.node,curr.start);r.setEnd(curr.node,curr.end);
+        const h=new Highlight(r);h.priority=1;CSS.highlights.set('bu-lei-ponto',h);}
     } else {
-      for (const line of s.lines) {
-        if(line===curr.line){line.classList.add('bu-read-line-now');break;}
-        line.classList.add('bu-read-line-done');
-      }
+      for(const i of indexes)s.tokens[i].line.classList.add('bu-read-line-done');
+      if(curr)curr.line.classList.add('bu-read-line-now');
     }
+  }
+  function readingKey(root,tokens){
+    // Keep a small, local reading bookmark, separate from the existing study progress.
+    let hash=2166136261;
+    for(const t of tokens)for(const c of t.word+' ')hash=Math.imul(hash^c.charCodeAt(0),16777619);
+    const directed=root.closest('[data-bu-directed]')?.dataset.buDirected||'';
+    return 'bu3-lei-azul-v1:'+location.hash+'|'+directed+'|'+(hash>>>0).toString(36);
+  }
+  function loadCursor(key,length){
+    try{const raw=localStorage.getItem(key);if(raw===null)return null;
+      const n=Number(raw);return Number.isInteger(n)&&n>=0&&n<=length?n:null;}catch(_){return null;}
+  }
+  function saveCursor(s){
+    if(!Number.isInteger(s.confirmed))return;
+    try{localStorage.setItem(s.key,String(s.confirmed));}catch(_){}
   }
   function status(s, message) {
     if (!s.tools.isConnected) return;
@@ -9142,17 +9152,48 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
     for (const b of s.tools.querySelectorAll('button')) b.setAttribute('aria-pressed','false');
     status(s,''); clearPaint(s);
   }
-  // Follow verified matches only. A short forward search handles spoken numbers,
-  // article labels and occasional missing words without jumping across the article.
-  function align(tokens, cursor, phrase) {
-    const heard = words(phrase);
-    for (let i=0; i<heard.length && cursor<tokens.length; i++) {
-      if (heard[i] === tokens[cursor].word) {cursor++;continue;}
-      for (let j=cursor+1; j<Math.min(cursor+13,tokens.length-1); j++) {
-        if (heard[i]===tokens[j].word && heard[i+1]===tokens[j+1].word) {cursor=j+1;break;}
+  // Locate spoken phrases across the entire article. Near matches are allowed to
+  // continue naturally; a distant or backward jump needs a stronger text anchor.
+  function indexTokens(tokens){
+    const index=new Map();
+    tokens.forEach((t,i)=>{if(!index.has(t.word))index.set(t.word,[]);index.get(t.word).push(i);});
+    return index;
+  }
+  function align(tokens,index,cursor,heard,visible=()=>false){
+    const matched=[];let lastHeard=-1;
+    for(let i=0;i<heard.length;){
+      const candidates=(index.get(heard[i])||[]).map(j=>{
+        let run=1;
+        while(i+run<heard.length&&j+run<tokens.length&&heard[i+run]===tokens[j+run].word)run++;
+        const distance=cursor===null?Infinity:Math.abs(j-cursor);
+        return {j,run,distance,near:cursor!==null&&j>=cursor&&j<=cursor+8};
+      });
+      candidates.sort((a,b)=>b.run-a.run||Number(b.near)-Number(a.near)||a.distance-b.distance);
+      let best=candidates[0];
+      if(!best){i++;continue;}
+      const rivals=candidates.filter(c=>c.run===best.run);
+      // For repeated phrases, prefer the current text neighborhood OR a unique
+      // visible occurrence, but do not guess between distant identical phrases.
+      const exact=rivals.find(c=>c.distance===0);
+      if(exact)best=exact;
+      else if(!best.near&&rivals.length>1){
+        const onscreen=rivals.filter(c=>visible(tokens[c.j]));
+        if(onscreen.length===1)best=onscreen[0];
+        else {i++;continue;}
       }
+      const unique=rivals.length===1;
+      const acceptable=best.distance===0 || (best.near&&best.run>=2) ||
+        (best.run>=3&&(unique||best.near||rivals.filter(c=>visible(tokens[c.j])).length===1)) ||
+        (best.run===2&&unique&&(heard[i].length>2||heard[i+1].length>2));
+      if(!acceptable){i++;continue;}
+      for(let k=0;k<best.run;k++)matched.push(best.j+k);
+      cursor=best.j+best.run;lastHeard=i+best.run-1;i+=best.run;
     }
-    return cursor;
+    return {cursor,matched,tail:heard.slice(Math.max(lastHeard+1,heard.length-5))};
+  }
+  function visibleToken(t){
+    const box=t.line.getBoundingClientRect();
+    return box.bottom>0&&box.top<innerHeight;
   }
   function startVoice(s) {
     if (!Speech) {startFinger(s,'Reconhecimento indisponível. Siga o texto com o dedo.');return;}
@@ -9162,16 +9203,23 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
       window.BUProfessor?.stopLawChat?.(); window.speechSynthesis?.cancel();
       const rec = new Speech(); s.rec=rec;
       rec.lang='pt-BR'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
-      rec.onstart=()=>{if(active===s)status(s,'Ouvindo sua leitura… parênteses são ignorados. Toque para ajustar o ponto.');};
+      rec.onstart=()=>{if(active===s)status(s,'Ouvindo… comece ou retome em qualquer inciso. Parênteses são ignorados.');};
       rec.onresult=e=>{
         if(active!==s||s.mode!=='voice')return;
-        let cursor=s.confirmed;
+        let cursor=s.confirmed,carry=s.carry,preview=[],point=s.point;
         for(let i=e.resultIndex;i<e.results.length;i++){
-          const result=e.results[i];cursor=align(s.tokens,cursor,result[0].transcript);
-          if(result.isFinal)s.confirmed=cursor;
+          const result=e.results[i],heard=[...carry,...words(result[0].transcript)];
+          const match=align(s.tokens,s.index,cursor,heard,visibleToken);
+          cursor=match.cursor;carry=match.tail;
+          if(match.matched.length)point=match.matched.at(-1);
+          if(result.isFinal){
+            for(const j of match.matched)s.marked.add(j);
+            s.confirmed=cursor;s.carry=carry;s.point=point;
+            if(match.matched.length)saveCursor(s);
+          }else preview.push(...match.matched);
         }
-        paint(s,Math.max(s.shown,cursor));
-        if(s.confirmed>=s.tokens.length){s.mode='done';try{rec.abort()}catch(_){}status(s,'Fim do trecho. Toque para reler ou desative o destaque.');}
+        paint(s,preview,point);
+        // Even at the end, keep following if the reader returns to an earlier passage.
       };
       rec.onerror=e=>{
         if(active!==s||s.mode!=='voice')return;
@@ -9186,20 +9234,22 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
     } catch (_) {startFinger(s,'Microfone indisponível. Siga com o dedo.');}
   }
   function startFinger(s,message='Toque ou deslize sobre o texto para acompanhar a leitura.') {
-    s.mode='finger'; clearTimeout(s.restart);
+    s.mode='finger'; s.carry=[]; clearTimeout(s.restart);
     try{s.rec?.abort();}catch(_){}
     s.root.classList.add('bu-read-finger');
     for(const b of s.tools.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.readMode==='finger'));
     status(s,message);
   }
   function begin(tools,root,mode) {
-    if(active?.root===root && (active.mode===mode || (mode==='voice'&&active.mode==='done'))) {stop();return;}
+    if(active?.root===root && active.mode===mode) {stop();return;}
     stop();
     root.closest('.lei-leitor')?.querySelector('[data-la-tool="read"]')?.click();
     const {tokens,lines}=scan(root);
     if(!tokens.length){tools.querySelector('.bu-read-status').textContent='Abra um trecho de texto para acompanhar.';return;}
-    const s={tools,root,tokens,lines,mode,shown:0,confirmed:0,rec:null,restart:null};
+    const key=readingKey(root,tokens),saved=loadCursor(key,tokens.length);
+    const s={tools,root,tokens,lines,mode,key,index:indexTokens(tokens),marked:new Set(),confirmed:saved,point:saved!==null&&saved>0?saved-1:-1,carry:[],rec:null,restart:null};
     active=s;tools.querySelector('[data-read-mode="'+mode+'"]').setAttribute('aria-pressed','true');
+    if(s.point>=0)paint(s);
     if(mode==='voice')startVoice(s);else startFinger(s);
   }
   function atPoint(s,x,y) {
@@ -9208,12 +9258,24 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
     const caret=document.caretRangeFromPoint?.(x,y) || (()=>{const c=document.caretPositionFromPoint?.(x,y);return c?{startContainer:c.offsetNode,startOffset:c.offset}:null;})();
     if(!caret||!s.root.contains(caret.startContainer))return;
     const i=s.tokens.findIndex(t=>t.node===caret.startContainer && caret.startOffset>=t.start && caret.startOffset<=t.end);
-    if(i>=0 && s.shown!==i+1){s.confirmed=i+1;paint(s,i+1);}
+    if(i<0)return;
+    if(s.mode==='finger'){
+      // Drag can trace a short continuous passage; a fresh tap starts at its own word.
+      const prior=s.dragPoint;
+      if(s.dragging&&Number.isInteger(prior)&&Math.abs(i-prior)<=24){
+        for(let j=Math.min(prior,i);j<=Math.max(prior,i);j++)s.marked.add(j);
+      }else s.marked.add(i);
+      s.dragPoint=i;s.confirmed=i+1;
+    }else{
+      // Reanchor the microphone at the tapped word, without pretending the lead-in was read.
+      s.confirmed=i;s.carry=[];
+    }
+    s.point=i;saveCursor(s);paint(s);
   }
   document.addEventListener('pointerdown',e=>{
     const s=active;if(!s||!s.root.contains(e.target)||e.target.closest('button,a,[data-act],.lei-i'))return;
-    if(s.mode==='finger'||s.mode==='voice'||s.mode==='done')atPoint(s,e.clientX,e.clientY);
-    if(s.mode==='finger')s.pointer=e.pointerId;
+    if(s.mode==='finger'){s.dragging=true;s.dragPoint=null;s.pointer=e.pointerId;}
+    if(s.mode==='finger'||s.mode==='voice')atPoint(s,e.clientX,e.clientY);
   },true);
   document.addEventListener('pointermove',e=>{
     const s=active;if(s?.mode==='finger'&&s.pointer===e.pointerId)atPoint(s,e.clientX,e.clientY);
@@ -9221,7 +9283,7 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
   document.addEventListener('touchmove',e=>{
     const s=active;if(s?.mode==='finger'&&e.touches.length===1&&s.root.contains(e.target)){const t=e.touches[0];atPoint(s,t.clientX,t.clientY);}
   },{passive:true});
-  for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>{if(active)active.pointer=null;},{passive:true});
+  for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>{if(active){active.pointer=null;active.dragging=false;active.dragPoint=null;}},{passive:true});
   function install() {
     pending=false;
     if(active && (!active.root.isConnected||!active.root.getClientRects().length||!active.tokens[0].node.isConnected))stop();
