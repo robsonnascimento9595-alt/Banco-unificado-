@@ -12,7 +12,7 @@
 // Begin the question download while the browser parses the interface. No remote
 // account or cloud sync is required to open the locally saved study session.
 window.__buBankRequest=(async()=>{
- const url='dados/banco.json?rev=23-acervo-20261219',key=new URL('dados/banco.json',location.href).href;
+ const url='dados/banco.json?rev=24-feedback-20261219',key=new URL('dados/banco.json',location.href).href;
  let refresh=false;try{refresh=sessionStorage.getItem('bu-refresh-bank')==='1';sessionStorage.removeItem('bu-refresh-bank')}catch(_){}
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
  const read=async r=>{if(!r?.ok)throw Error('Acervo indisponível');const j=await r.json();if(!Array.isArray(j.questoes)||!Array.isArray(j.provas)||!Number.isFinite(j.versao))throw Error('Formato de acervo inválido');return j};
@@ -3854,7 +3854,7 @@ function legHTML(q){const st=q.status_legislativo,fo=q.fonte_oficial||{},orig=q.
   <tr><td>Última revisão</td><td>${q.data_ultima_revisao?esc(br(q.data_ultima_revisao)+'/'+String(q.data_ultima_revisao).slice(0,4)):'Nunca revisada'}</td></tr>
   <tr><td>Gabarito original</td><td><b>${esc(orig||'Anulada')}</b>${orig&&cur&&orig!==cur?` · gabarito usado agora: <b>${cur}</b>`:''}</td></tr></table></details>`}
 const txOf=id=>{const t=TEXTOS[id];if(!t)return null;return typeof t==='string'?{cab:'',t,seg:null}:t};
-const GABTXT={definitivo:'Gabarito definitivo',pos_recursos:'Gabarito pós-recursos',preliminar:'Gabarito preliminar',a_confirmar:'Gabarito a confirmar',aguardando:'Correção pendente'};
+const GABTXT={definitivo:'Gabarito definitivo',pos_recursos:'Gabarito pós-recursos',preliminar:'Gabarito preliminar',a_confirmar:'Gabarito a confirmar',revisado_acervo:'Gabarito revisado do acervo — definitivo não confirmado',aguardando:'Correção pendente'};
 const PL=()=>Object.values(PROVAS);
 const BAS=['Português','Língua Portuguesa'];
 const mats=g=>[...new Set(pool().filter(q=>!g||q.grupo===g).map(q=>q.m))];
@@ -8478,9 +8478,13 @@ function buErroRodapeLocal(q,k){
   const note=String(NOTAS_ALTERNATIVAS[q.id]?.[k]||q.x?.[k]||'').trim();
   return note.replace(/^\s*(?:[A-E]\)\s*)?(?:Errada|Incorreta)\s*[.:–-]\s*/i,'');
 }
+function buAcervoResumoCorrecao(q){
+  return q.acervo_curado&&['atualizada','nao_se_aplica'].includes(q.status_legislativo)&&typeof q.r==='string'?q.r.trim():'';
+}
 function buErroRodapeHTML(q,k){
   const note=buErroRodapeLocal(q,k)||LS.get(buErroRodapeChave(q,k),'');
-  return '<p class="bu-erro-rodape" aria-live="polite" '+(note?'':'hidden')+' data-bu-erro-rodape="'+esc(buErroRodapeChave(q,k))+'">'+(note?'<b>Onde errei:</b> '+esc(note):'')+'</p>';
+  const resumo=note?'':buAcervoResumoCorrecao(q);
+  return '<p class="bu-erro-rodape" aria-live="polite" '+(note||resumo?'':'hidden')+' data-bu-erro-rodape="'+esc(buErroRodapeChave(q,k))+'">'+(note?'<b>Onde errei:</b> '+esc(note):resumo?'<b>Resumo da correção:</b> '+esc(resumo):'')+'</p>';
 }
 async function buErroRodapeLive(prompt){
   let password='';try{password=sessionStorage.getItem('bu-professor-access-session-v1')||localStorage.getItem('bu-professor-access-device-v1')||'';}catch(_){}
@@ -8749,7 +8753,7 @@ function speakErr(q,k){if(!LS.get(P+'audio',false))return;speak(`Errou. Você ma
 const fmtAI=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function profCtx(q,qi){if(!q)return'Sem questão aberta: dúvida geral de estudo para concursos da FCC.';
   const k=S.sent[qi]!==undefined?S.sent[qi]:S.ans[qi],shown=S.sent[qi]!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
-  return`QUESTÃO EM RESOLUÇÃO (${fonteLonga(q)}) · Matéria: ${q.m}${q.t?' · Assunto: '+q.t:''}\n${q.txt&&txOf(q.txt)?'Texto de apoio: '+(txOf(q.txt).cab+'\n'+txOf(q.txt).t).slice(0,3500)+'\n':''}Enunciado: ${q.e}\n${q.o.map((t,i)=>L[i]+') '+t).join('\n')}\nAlternativa marcada pelo aluno: ${k===undefined?'nenhuma ainda':L[k]}\n${shown?buGabaritoRotulo(q)+': '+L[q.a]+(q.x?'\nComentários: '+q.x.map((c,i)=>L[i]+': '+c).join(' | '):''):'O aluno AINDA NÃO confirmou a resposta: NÃO revele o gabarito; dê pistas e faça perguntas que o levem ao raciocínio.'}`}
+  return`QUESTÃO EM RESOLUÇÃO (${fonteLonga(q)}) · Matéria: ${q.m}${q.t?' · Assunto: '+q.t:''}\n${q.txt&&txOf(q.txt)?'Texto de apoio: '+(txOf(q.txt).cab+'\n'+txOf(q.txt).t).slice(0,3500)+'\n':''}Enunciado: ${q.e}\n${q.o.map((t,i)=>L[i]+') '+t).join('\n')}\nAlternativa marcada pelo aluno: ${k===undefined?'nenhuma ainda':L[k]}\n${shown?buGabaritoRotulo(q)+': '+L[q.a]+(q.x?'\nComentários: '+q.x.map((c,i)=>L[i]+': '+c).join(' | '):'')+(buAcervoResumoCorrecao(q)?'\nResumo da correção: '+buAcervoResumoCorrecao(q):''):'O aluno AINDA NÃO confirmou a resposta: NÃO revele o gabarito; dê pistas e faça perguntas que o levem ao raciocínio.'}`}
 /* Contexto de voz: gabarito e comentários só depois da correção autorizada. */
 function professorVozQuestaoContexto(q,qi,shown){
   if(!q)return '';
@@ -8765,6 +8769,7 @@ function professorVozQuestaoContexto(q,qi,shown){
   if(!Number.isInteger(q.a)||q.a<0||q.a>4)return texto+'\nGabarito não confirmado; não invente resposta.';
   const notas=q.o.map((_,i)=>L[i]+': '+(NOTAS_ALTERNATIVAS[q.id]?.[i]||(q.x||[])[i]||'Comentário não disponível')).join(' | ');
   return texto+'\n'+buGabaritoRotulo(q)+': '+L[q.a]+'\nComentários: '+notas+(q.origem==='autoral'&&q.r?'\nResolução autoral, sujeita a revisão: '+q.r:'')+
+    (buAcervoResumoCorrecao(q)?'\nResumo da correção: '+buAcervoResumoCorrecao(q):'')+
     (q.fundamentacao_legal?'\nFundamentação disponível: '+q.fundamentacao_legal:'')+
     (q.status_legislativo?'\nSituação legislativa: '+q.status_legislativo:'');
 }

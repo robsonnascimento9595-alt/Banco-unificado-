@@ -1,5 +1,5 @@
 {
- "versao": 23,
+ "versao": 24,
  "gerado": "2026-12-19",
  "provas": [
   {
@@ -40052,12 +40052,36 @@
       "fundamentacao_legal"
      ],
      "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "x",
+      "err",
+      "s"
+     ],
+     "resumo": "Comentários por alternativa, trechos para destaque e conclusão, conferidos na legislação do edital. Enunciado, alternativas e gabarito preservados."
     }
    ],
    "r": "Soberania e pluralismo político são fundamentos; plenitude de defesa e inviolabilidade domiciliar são garantias do art. 5º.",
-   "s": "<p>Soberania e pluralismo político são fundamentos; plenitude de defesa e inviolabilidade domiciliar são garantias do art. 5º.</p>",
+   "s": "<p>Soberania e pluralismo político são fundamentos; plenitude de defesa e inviolabilidade domiciliar são garantias do art. 5º.</p><p>Conclusão: soberania e pluralismo são fundamentos do art. 1º; as outras duas expressões são garantias do art. 5º.</p>",
    "acervo_curado": true,
-   "referencia_acervo": "pdf-0076"
+   "referencia_acervo": "pdf-0076",
+   "x": [
+    "O item II está fora da lista: plenitude de defesa é garantia do Tribunal do Júri (art. 5º, XXXVIII, a). Faltou incluir o pluralismo político.",
+    "Os itens II e IV são garantias do art. 5º, não fundamentos do art. 1º. Soberania e pluralismo político são os únicos fundamentos da lista.",
+    "Plenitude de defesa (II) e inviolabilidade do domicílio (IV) são garantias do art. 5º, XXXVIII, a, e XI.",
+    "O item IV é uma garantia do art. 5º, XI. Além do pluralismo político (III), falta incluir a soberania (I).",
+    "Correta. A soberania (I) e o pluralismo político (III) integram a lista de fundamentos do art. 1º, incisos I e V, da Constituição."
+   ],
+   "err": [
+    "II",
+    "II",
+    "II e IV",
+    "IV",
+    ""
+   ]
   },
   {
    "id": "fcc-acervo-gran-2022-pdf-0078",
@@ -40190,12 +40214,36 @@
       "fundamentacao_legal"
      ],
      "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    },
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "x",
+      "err",
+      "s"
+     ],
+     "resumo": "Comentários por alternativa, trechos para destaque e conclusão, conferidos na legislação do edital. Enunciado, alternativas e gabarito preservados."
     }
    ],
    "r": "Agente de contratação é designado entre servidores efetivos ou empregados públicos permanentes. B define sobrepreço, C define ata de registro de preços e E define empreitada integral, não global.",
-   "s": "<p>Agente de contratação é designado entre servidores efetivos ou empregados públicos permanentes. B define sobrepreço, C define ata de registro de preços e E define empreitada integral, não global.</p>",
+   "s": "<p>Agente de contratação é designado entre servidores efetivos ou empregados públicos permanentes. B define sobrepreço, C define ata de registro de preços e E define empreitada integral, não global.</p><p>Conclusão: sobrepreço é preço expressivamente acima da referência de mercado; superfaturamento exige dano à Administração.</p>",
    "acervo_curado": true,
-   "referencia_acervo": "pdf-0322"
+   "referencia_acervo": "pdf-0322",
+   "x": [
+    "O texto define sítio eletrônico oficial (art. 6º, LII). O catálogo padroniza itens para a licitação e indica preços (LI).",
+    "Preço orçado ou contratado expressivamente acima da referência de mercado é sobrepreço. Superfaturamento exige dano ao patrimônio da Administração (art. 6º, LVI e LVII).",
+    "Documento que registra objeto, preços, fornecedores e condições é a ata. O sistema é o conjunto de procedimentos para registrar os preços (art. 6º, XLV e XLVI).",
+    "Correta. O agente é designado entre servidores efetivos ou empregados públicos do quadro permanente e conduz a licitação até a homologação (art. 6º, LX, e art. 8º, caput).",
+    "A entrega do empreendimento completo, em condições de operação, caracteriza a empreitada integral. Na empreitada por preço global, o que define o regime é o preço certo e total (art. 6º, XXIX e XXX)."
+   ],
+   "err": [
+    "catálogo eletrônico de padronização de compras, serviços e obras",
+    "superfaturamento",
+    "sistema de registro de preços",
+    "",
+    "empreitada por preço global"
+   ]
   },
   {
    "id": "fcc-acervo-gran-2022-pdf-0328",
