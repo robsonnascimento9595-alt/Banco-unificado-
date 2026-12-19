@@ -9048,5 +9048,197 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
  navigator.serviceWorker.register('lei-offline.js').then(()=>navigator.serviceWorker.ready).then(reg=>warm(reg.active)).catch(()=>{});
 }}catch(_){}
 </script>
+<script>
+/* Acompanhamento azul da Lei Seca — auxilia a leitura própria, sem alterar a lei. */
+(() => {
+  'use strict';
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const canHighlight = !!(window.CSS?.highlights && window.Highlight);
+  let active = null, pending = false;
+  const installed = new WeakMap();
+  const clean = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const words = s => Array.from(s.matchAll(/[\p{L}\p{N}]+/gu), m => clean(m[0]));
+  const style = document.createElement('style');
+  style.textContent = `
+    .bu-read-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:7px 0 5px}
+    body.lei-full .lei-leitor > .bu-read-tools{display:flex!important}
+    .bu-read-tools button{font-size:.78rem;min-height:30px;line-height:1.2;padding:5px 8px;cursor:pointer}
+    .bu-read-tools button[aria-pressed="true"]{background:#d3e7fa!important;color:#164e91!important;border-color:#6396c6!important}
+    .bu-read-status{font-size:.72rem;color:var(--mut,#716d67);flex-basis:100%;margin:0}
+    .bu-read-status:empty{display:none}
+    ::highlight(bu-lei-lida){color:#1352a0;background-color:#cde6ff}
+    ::highlight(bu-lei-ponto){color:#fff;background-color:#2563a6}
+    .bu-read-line-done{color:#1352a0!important;background-color:#cde6ff!important}
+    .bu-read-line-now{color:#fff!important;background-color:#2563a6!important}
+    .bu-read-line-done *{color:inherit!important}.bu-read-line-now *{color:inherit!important}
+    .bu-read-finger{touch-action:pan-y;cursor:crosshair}
+    .lei-texto.lei-lembrar .bu-read-line-done,.lei-texto.lei-lembrar .bu-read-line-now{background:transparent!important}
+  `;
+  document.head.append(style);
+
+  function scan(root) {
+    // Only visible literal lines, excluding editorial notes, diagrams and thematic captions.
+    const tokens = [], lines = [];
+    for (const line of root.querySelectorAll('[data-lei-line]')) {
+      if (!line.getClientRects().length) continue;
+      const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement.closest('.lei-i,.lei-it,.lei-lembrar b:not(.lb):not(.rev),[hidden]')) continue;
+        for (const m of node.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+          tokens.push({node, line, start:m.index, end:m.index + m[0].length, word:clean(m[0])});
+        }
+      }
+      if (tokens.at(-1)?.line === line) lines.push(line);
+    }
+    return {tokens, lines};
+  }
+  function clearPaint(s) {
+    if (canHighlight) { CSS.highlights.delete('bu-lei-lida'); CSS.highlights.delete('bu-lei-ponto'); }
+    if (s) for (const l of s.lines) l.classList.remove('bu-read-line-done','bu-read-line-now');
+  }
+  function paint(s, end) {
+    if (active !== s || !s.root.isConnected) return;
+    end = Math.max(0, Math.min(end, s.tokens.length));
+    s.shown = end; clearPaint(s);
+    if (!end) return;
+    const curr = s.tokens[end-1];
+    if (canHighlight) {
+      const ranges = [];
+      // Separate text-node ranges preserve personal marks and never include editorial labels.
+      let first = null, last = null;
+      for (let i=0; i<end; i++) {
+        const t = s.tokens[i];
+        if (first && first.node !== t.node) {
+          const r = new Range(); r.setStart(first.node,first.start); r.setEnd(last.node,last.end); ranges.push(r); first = null;
+        }
+        if (!first) first = t;
+        last = t;
+      }
+      if (first) { const r=new Range(); r.setStart(first.node,first.start); r.setEnd(last.node,last.end); ranges.push(r); }
+      CSS.highlights.set('bu-lei-lida', new Highlight(...ranges));
+      const r=new Range(); r.setStart(curr.node,curr.start); r.setEnd(curr.node,curr.end);
+      const h=new Highlight(r); h.priority=1; CSS.highlights.set('bu-lei-ponto',h);
+    } else {
+      for (const line of s.lines) {
+        if(line===curr.line){line.classList.add('bu-read-line-now');break;}
+        line.classList.add('bu-read-line-done');
+      }
+    }
+  }
+  function status(s, message) {
+    if (!s.tools.isConnected) return;
+    s.tools.querySelector('.bu-read-status').textContent = message;
+  }
+  function stop() {
+    const s=active; if(!s)return;
+    active=null; clearTimeout(s.restart);
+    try{s.rec?.abort();}catch(_){}
+    s.mode=''; s.root.classList.remove('bu-read-finger');
+    for (const b of s.tools.querySelectorAll('button')) b.setAttribute('aria-pressed','false');
+    status(s,''); clearPaint(s);
+  }
+  // Follow verified matches only. A short forward search handles spoken numbers,
+  // article labels and occasional missing words without jumping across the article.
+  function align(tokens, cursor, phrase) {
+    const heard = words(phrase);
+    for (let i=0; i<heard.length && cursor<tokens.length; i++) {
+      if (heard[i] === tokens[cursor].word) {cursor++;continue;}
+      for (let j=cursor+1; j<Math.min(cursor+13,tokens.length-1); j++) {
+        if (heard[i]===tokens[j].word && heard[i+1]===tokens[j+1].word) {cursor=j+1;break;}
+      }
+    }
+    return cursor;
+  }
+  function startVoice(s) {
+    if (!Speech) {startFinger(s,'Reconhecimento indisponível. Siga o texto com o dedo.');return;}
+    // The browser may transmit audio to its speech recognition service.
+    if (!window.confirm('Acompanhar sua leitura pelo microfone? O serviço de voz do navegador pode processar o áudio. Você pode parar a qualquer momento.')) {stop();return;}
+    try {
+      window.BUProfessor?.stopLawChat?.(); window.speechSynthesis?.cancel();
+      const rec = new Speech(); s.rec=rec;
+      rec.lang='pt-BR'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+      rec.onstart=()=>{if(active===s)status(s,'Ouvindo sua leitura… toque no texto para ajustar o ponto.');};
+      rec.onresult=e=>{
+        if(active!==s||s.mode!=='voice')return;
+        let cursor=s.confirmed;
+        for(let i=e.resultIndex;i<e.results.length;i++){
+          const result=e.results[i];cursor=align(s.tokens,cursor,result[0].transcript);
+          if(result.isFinal)s.confirmed=cursor;
+        }
+        paint(s,Math.max(s.shown,cursor));
+        if(s.confirmed>=s.tokens.length){s.mode='done';try{rec.abort()}catch(_){}status(s,'Fim do trecho. Toque para reler ou desative o destaque.');}
+      };
+      rec.onerror=e=>{
+        if(active!==s||s.mode!=='voice')return;
+        if(e.error==='aborted'||e.error==='no-speech')return;
+        try{rec.abort()}catch(_){}startFinger(s,'Não foi possível usar o microfone. Siga com o dedo.');
+      };
+      rec.onend=()=>{
+        if(active!==s||s.mode!=='voice'||document.hidden)return;
+        s.restart=setTimeout(()=>{if(active===s&&s.mode==='voice'){try{rec.start()}catch(_){startFinger(s,'Microfone indisponível. Siga com o dedo.');}}},350);
+      };
+      s.mode='voice'; status(s,'Ativando microfone…');rec.start();
+    } catch (_) {startFinger(s,'Microfone indisponível. Siga com o dedo.');}
+  }
+  function startFinger(s,message='Toque ou deslize sobre o texto para acompanhar a leitura.') {
+    s.mode='finger'; clearTimeout(s.restart);
+    try{s.rec?.abort();}catch(_){}
+    s.root.classList.add('bu-read-finger');
+    for(const b of s.tools.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.readMode==='finger'));
+    status(s,message);
+  }
+  function begin(tools,root,mode) {
+    if(active?.root===root && (active.mode===mode || (mode==='voice'&&active.mode==='done'))) {stop();return;}
+    stop();
+    root.closest('.lei-leitor')?.querySelector('[data-la-tool="read"]')?.click();
+    const {tokens,lines}=scan(root);
+    if(!tokens.length){tools.querySelector('.bu-read-status').textContent='Abra um trecho de texto para acompanhar.';return;}
+    const s={tools,root,tokens,lines,mode,shown:0,confirmed:0,rec:null,restart:null};
+    active=s;tools.querySelector('[data-read-mode="'+mode+'"]').setAttribute('aria-pressed','true');
+    if(mode==='voice')startVoice(s);else startFinger(s);
+  }
+  function atPoint(s,x,y) {
+    if (!s.root.contains(document.elementFromPoint(x,y))) return;
+    if(s.root.querySelector('.lei-desenho-svg.ativo'))return;
+    const caret=document.caretRangeFromPoint?.(x,y) || (()=>{const c=document.caretPositionFromPoint?.(x,y);return c?{startContainer:c.offsetNode,startOffset:c.offset}:null;})();
+    if(!caret||!s.root.contains(caret.startContainer))return;
+    const i=s.tokens.findIndex(t=>t.node===caret.startContainer && caret.startOffset>=t.start && caret.startOffset<=t.end);
+    if(i>=0 && s.shown!==i+1){s.confirmed=i+1;paint(s,i+1);}
+  }
+  document.addEventListener('pointerdown',e=>{
+    const s=active;if(!s||!s.root.contains(e.target)||e.target.closest('button,a,[data-act],.lei-i'))return;
+    if(s.mode==='finger'||s.mode==='voice'||s.mode==='done')atPoint(s,e.clientX,e.clientY);
+    if(s.mode==='finger')s.pointer=e.pointerId;
+  },true);
+  document.addEventListener('pointermove',e=>{
+    const s=active;if(s?.mode==='finger'&&s.pointer===e.pointerId)atPoint(s,e.clientX,e.clientY);
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    const s=active;if(s?.mode==='finger'&&e.touches.length===1&&s.root.contains(e.target)){const t=e.touches[0];atPoint(s,t.clientX,t.clientY);}
+  },{passive:true});
+  for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>{if(active)active.pointer=null;},{passive:true});
+  function install() {
+    pending=false;
+    if(active && (!active.root.isConnected||!active.root.getClientRects().length||!active.tokens[0].node.isConnected))stop();
+    const roots=document.querySelectorAll('#lei-texto,[data-bu-directed-body] > .lei-texto');
+    for(const root of roots) {
+      if(!root.querySelector('[data-lei-line]')||installed.get(root)?.isConnected)continue;
+      const tools=document.createElement('div');tools.className='bu-read-tools';
+      tools.innerHTML='<button class="sm" type="button" data-read-mode="voice" aria-pressed="false" title="Destaque acompanha sua voz">🎙 Minha voz</button><button class="sm" type="button" data-read-mode="finger" aria-pressed="false" title="Toque ou deslize para avançar o destaque">☝ Com o dedo</button><small class="bu-read-status" role="status"></small>';
+      root.before(tools);installed.set(root,tools);
+      for(const b of tools.querySelectorAll('button'))b.addEventListener('click',()=>begin(tools,root,b.dataset.readMode));
+    }
+  }
+  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(install);}};
+  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  addEventListener('hashchange',stop);addEventListener('pagehide',stop);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  // Do not keep the microphone open while the professor's chat is active.
+  document.addEventListener('bu-law-chat-state',e=>{if(active?.mode==='voice' && ['connecting','listening','speaking'].includes(e.detail?.state))stop();});
+  install();
+})();
+
+</script>
 </body>
 </html>
