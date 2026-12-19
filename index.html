@@ -9077,16 +9077,20 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
   document.head.append(style);
 
   function scan(root) {
-    // Only visible literal lines, excluding editorial notes, diagrams and thematic captions.
+    // Only visible literal lines; parentheses are optional during reading.
+    // Keep their text in the DOM, but do not make them a required spoken passage.
     const tokens = [], lines = [];
     for (const line of root.querySelectorAll('[data-lei-line]')) {
       if (!line.getClientRects().length) continue;
       const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
-      let node;
+      let node, depth=0, part=0;
       while ((node = walker.nextNode())) {
         if (node.parentElement.closest('.lei-i,.lei-it,.lei-lembrar b:not(.lb):not(.rev),[hidden]')) continue;
-        for (const m of node.data.matchAll(/[\p{L}\p{N}]+/gu)) {
-          tokens.push({node, line, start:m.index, end:m.index + m[0].length, word:clean(m[0])});
+        for (const m of node.data.matchAll(/[()]|[\p{L}\p{N}]+/gu)) {
+          if(m[0]==='('){depth++;part++;continue;}
+          if(m[0]===')'){depth=Math.max(0,depth-1);part++;continue;}
+          if(depth)continue;
+          tokens.push({node, line, part, start:m.index, end:m.index + m[0].length, word:clean(m[0])});
         }
       }
       if (tokens.at(-1)?.line === line) lines.push(line);
@@ -9109,7 +9113,7 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
       let first = null, last = null;
       for (let i=0; i<end; i++) {
         const t = s.tokens[i];
-        if (first && first.node !== t.node) {
+        if (first && (first.node !== t.node || first.part !== t.part)) {
           const r = new Range(); r.setStart(first.node,first.start); r.setEnd(last.node,last.end); ranges.push(r); first = null;
         }
         if (!first) first = t;
@@ -9158,7 +9162,7 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
       window.BUProfessor?.stopLawChat?.(); window.speechSynthesis?.cancel();
       const rec = new Speech(); s.rec=rec;
       rec.lang='pt-BR'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
-      rec.onstart=()=>{if(active===s)status(s,'Ouvindo sua leitura… toque no texto para ajustar o ponto.');};
+      rec.onstart=()=>{if(active===s)status(s,'Ouvindo sua leitura… parênteses são ignorados. Toque para ajustar o ponto.');};
       rec.onresult=e=>{
         if(active!==s||s.mode!=='voice')return;
         let cursor=s.confirmed;
