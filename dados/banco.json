@@ -1,5 +1,5 @@
 {
- "versao": 22,
+ "versao": 23,
  "gerado": "2026-12-19",
  "provas": [
   {
@@ -236,6 +236,86 @@
     "2026-12-18: Q30 adaptada à nova lei; restantes 59 questões não importadas."
    ],
    "anuladas": []
+  },
+  {
+   "id": "fcc-acervo-csv-2017",
+   "banca": "FCC",
+   "orgao": "Acervo complementar · CSV fornecido",
+   "concurso": "Coleção de questões selecionadas para DPE-AM (não é caderno de prova)",
+   "ano": 2017,
+   "cargo": "Não informado no CSV",
+   "caderno": "Acervo complementar",
+   "tipo": "Curadoria",
+   "total": 5,
+   "gabarito": "revisado_acervo",
+   "gabinfo": "Respostas de fonte secundária revisadas individualmente. Não constituem confirmação de gabarito oficial definitivo. Adaptações têm gabarito não oficial.",
+   "fonte": "CSV de questões fornecido pelo usuário",
+   "extracao": "Recorte de estudo, não uma prova completa; referência individual em cada questão.",
+   "fix": [
+    "2026-12-19: Revisão individual no corte de 2026-10-30."
+   ],
+   "anuladas": [],
+   "curadoria_acervo": true
+  },
+  {
+   "id": "fcc-acervo-csv-2018",
+   "banca": "FCC",
+   "orgao": "Acervo complementar · CSV fornecido",
+   "concurso": "Coleção de questões selecionadas para DPE-AM (não é caderno de prova)",
+   "ano": 2018,
+   "cargo": "Não informado no CSV",
+   "caderno": "Acervo complementar",
+   "tipo": "Curadoria",
+   "total": 9,
+   "gabarito": "revisado_acervo",
+   "gabinfo": "Respostas de fonte secundária revisadas individualmente. Não constituem confirmação de gabarito oficial definitivo. Adaptações têm gabarito não oficial.",
+   "fonte": "CSV de questões fornecido pelo usuário",
+   "extracao": "Recorte de estudo, não uma prova completa; referência individual em cada questão.",
+   "fix": [
+    "2026-12-19: Revisão individual no corte de 2026-10-30."
+   ],
+   "anuladas": [],
+   "curadoria_acervo": true
+  },
+  {
+   "id": "fcc-acervo-gran-2022",
+   "banca": "FCC",
+   "orgao": "Acervo complementar · Gran",
+   "concurso": "Coleção de questões selecionadas para DPE-AM (não é caderno de prova)",
+   "ano": 2022,
+   "cargo": "Vários cargos",
+   "caderno": "Acervo complementar",
+   "tipo": "Curadoria",
+   "total": 54,
+   "gabarito": "revisado_acervo",
+   "gabinfo": "Respostas de fonte secundária revisadas individualmente. Não constituem confirmação de gabarito oficial definitivo. Adaptações têm gabarito não oficial.",
+   "fonte": "E-book Gran, 11/2023",
+   "extracao": "Recorte de estudo, não uma prova completa; referência individual em cada questão.",
+   "fix": [
+    "2026-12-19: Revisão individual no corte de 2026-10-30."
+   ],
+   "anuladas": [],
+   "curadoria_acervo": true
+  },
+  {
+   "id": "fcc-acervo-gran-2023",
+   "banca": "FCC",
+   "orgao": "Acervo complementar · Gran",
+   "concurso": "Coleção de questões selecionadas para DPE-AM (não é caderno de prova)",
+   "ano": 2023,
+   "cargo": "Vários cargos",
+   "caderno": "Acervo complementar",
+   "tipo": "Curadoria",
+   "total": 1,
+   "gabarito": "revisado_acervo",
+   "gabinfo": "Respostas de fonte secundária revisadas individualmente. Não constituem confirmação de gabarito oficial definitivo. Adaptações têm gabarito não oficial.",
+   "fonte": "E-book Gran, 11/2023",
+   "extracao": "Recorte de estudo, não uma prova completa; referência individual em cada questão.",
+   "fix": [
+    "2026-12-19: Revisão individual no corte de 2026-10-30."
+   ],
+   "anuladas": [],
+   "curadoria_acervo": true
   }
  ],
  "textos": {
@@ -38920,6 +39000,3435 @@
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
     "data": "2026-12-18"
    }
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0001",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 1,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Fiscalização e Tribunais de Contas",
+   "e": "Nos termos estabelecidos na Constituição Federal de 1988, é finalidade do sistema de controle interno",
+   "o": [
+    "avaliar o cumprimento das metas previstas no plano plurianual, a execução dos programas de governo e dos orçamentos da União.",
+    "apreciar as contas prestadas anualmente pelo Presidente da República, mediante parecer prévio que deverá ser elaborado em sessenta dias a contar de seu recebimento.",
+    "julgar as contas dos administradores e demais responsáveis por dinheiro, bens e valores públicos da Administração direta e indireta, incluídas as fundações e sociedades instituídas e mantidas pelo Poder Público federal, e as contas daqueles que derem causa a perda, extravio ou outra irregularidade de que resulte prejuízo ao erário público.",
+    "apreciar, para fins de registro, a legalidade dos atos de admissão de pessoal, a qualquer título, na Administração direta e indireta, incluídas as fundações instituídas e mantidas pelo Poder Público, excetuadas as nomeações para cargo de provimento em comissão, bem como a das concessões de aposentadorias, reformas e pensões, ressalvadas as melhorias posteriores que não alterem o fundamento legal do ato concessório.",
+    "fiscalizar a aplicação de quaisquer recursos repassados pela União mediante convênio, acordo, ajuste ou outros instrumentos congêneres, a Estado, ao Distrito Federal ou a Município."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 74, I",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FONTE: FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL DE CONTAS DE GOIÁS TCE GO - GO / ANALISTA DE CONTROLE EXTERNO - ÁREA: CONTABILIDADE / QUESTÃO: 90 — item 1, página PDF 5.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Controle interno avalia metas do PPA e execução de programas e orçamentos. As demais atribuições são do TCU, nos termos do art. 71.",
+   "s": "<p>Controle interno avalia metas do PPA e execução de programas e orçamentos. As demais atribuições são do TCU, nos termos do art. 71.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0001"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0008",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 8,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Administração Pública na CF",
+   "e": "Carlos Eduardo será nomeado servidor público para cargo de provimento efetivo em virtude de concurso público. Atendidas as demais condições, de acordo com a Constituição Federal, Carlos Eduardo adquirirá estabilidade após",
+   "o": [
+    "três anos de efetivo exercício e, sendo estável, perderá o cargo somente em virtude de sentença judicial transitada em julgado.",
+    "dois anos de efetivo exercício e, sendo estável, perderá o cargo somente em virtude de sentença judicial transitada em julgado, mediante processo administrativo em que lhe seja assegurada ampla defesa.",
+    "três anos de efetivo exercício e, sendo estável, perderá o cargo: em virtude de sentença judicial transitada em julgado; mediante processo administrativo em que lhe seja assegurada ampla defesa; mediante procedimento de avaliação periódica de desempenho, na forma de lei complementar, assegurada ampla defesa.",
+    "dois anos de efetivo exercício e, sendo estável, perderá o cargo: em virtude de sentença judicial transitada em julgado; mediante processo administrativo em que lhe seja assegurada ampla defesa; mediante procedimento de avaliação periódica de desempenho, na forma de lei complementar, assegurada ampla defesa.",
+    "cinco anos de efetivo exercício e, sendo estável, perderá o cargo somente em virtude de sentença judicial transitada em julgado."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 41, caput e § 1º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / PROCURADORIA GERAL DO ESTADO PGE AM - AM / ASSISTENTE PROCURATORIAL / QUESTÃO: 37 — item 8, página PDF 9.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Estabilidade após três anos de efetivo exercício. O § 1º admite perda do cargo por sentença definitiva, PAD com ampla defesa ou avaliação periódica com ampla defesa. Também há a hipótese excepcional do art. 169, § 4º.",
+   "s": "<p>Estabilidade após três anos de efetivo exercício. O § 1º admite perda do cargo por sentença definitiva, PAD com ampla defesa ou avaliação periódica com ampla defesa. Também há a hipótese excepcional do art. 169, § 4º.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0008"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0010",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 10,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Administração Pública na CF",
+   "e": "A responsabilidade civil do Estado pelos danos causados por seus agentes é",
+   "o": [
+    "subjetiva em relação a terceiros e permite o direito de regresso do Estado contra o servidor responsável independentemente de dolo ou culpa.",
+    "objetiva em relação a terceiros e não permite o direito de regresso do Estado contra o servidor público responsável.",
+    "objetiva em relação a terceiros e permite o direito de regresso do Estado contra o servidor público responsável independentemente de dolo ou culpa.",
+    "subjetiva em relação a terceiros e permite o direito de regresso do Estado contra o servidor público responsável nos casos de dolo ou culpa.",
+    "objetiva em relação a terceiros e permite o direito de regresso do Estado contra o servidor público responsável nos casos de dolo ou culpa."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 37, § 6º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DE AMAZONAS DPE AM - AM / ANALISTA JUDICIÁRIO DE DEFENSORIA: ESPECIALIDADE - CIÊNCIAS JURÍDICAS / QUESTÃO: 28 — item 10, página PDF 10.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "A responsabilidade perante o lesado é objetiva; o regresso contra o agente pressupõe dolo ou culpa.",
+   "s": "<p>A responsabilidade perante o lesado é objetiva; o regresso contra o agente pressupõe dolo ou culpa.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0010"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0011",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 11,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos e garantias fundamentais",
+   "e": "Atenção: Para responder à questão de número 11, considere a Constituição Federal de 1988. Augusto, advogado e sócio de determinado escritório de advocacia, é proprietário de um imóvel na área urbana de Teresina. No caso de iminente perigo público, a autoridade competente",
+   "o": [
+    "não poderá usar da propriedade Augusto, por ser ela particular, salvo em caso de desapropriação por interesse social, mediante justa e prévia indenização em dinheiro.",
+    "poderá usar da propriedade particular de Augusto, assegurando a ele indenização ulterior, independentemente de dano.",
+    "poderá usar da propriedade particular de Augusto, assegurando a ele indenização ulterior, se houver dano.",
+    "não poderá usar da propriedade de Augusto por ser ela particular, salvo em caso de desapropriação por necessidade pública, mediante justa e prévia indenização em dinheiro.",
+    "poderá usar da propriedade particular de Augusto, sem direito à indenização, mesmo que haja dano."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 5º, XXV",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 22ª REGIÃO TRT 22 - BR / TÉCNICO JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 30 — item 11, página PDF 11.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Requisição administrativa por perigo público iminente: uso da propriedade particular com indenização posterior somente se houver dano.",
+   "s": "<p>Requisição administrativa por perigo público iminente: uso da propriedade particular com indenização posterior somente se houver dano.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0011"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0013",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 13,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Administração Pública na CF",
+   "e": "O teto remuneratório dos servidores públicos previstos no inciso XI do art. 37 da Constituição Federal de 1988",
+   "o": [
+    "não é autoaplicável, dependendo de legislação de cada um dos entes da Federação para ser executado.",
+    "é inaplicável a certos ocupantes de emprego na Administração Indireta.",
+    "é aplicável apenas aos agentes políticos e servidores públicos que recebam sua remuneração por meio de subsídios.",
+    "deve ser aplicado sobre a somatória das remunerações, em caso de acumulação regular de cargos, empregos ou funções públicas.",
+    "corresponde, para todos os servidores dos Estados e do Distrito Federal, ao subsídio de Desembargador."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 37, XI e § 9º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 22ª REGIÃO TRT 22 - BR / ANALISTA JUDICIÁRIO - ÁREA JUDICIÁRIA - OFICIAL DE JUSTIÇA AVALIADOR FEDERAL / QUESTÃO: 24 — item 13, página PDF 12.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "O teto alcança estatais que recebam recursos do ente para despesas de pessoal ou custeio geral; não todas as empresas estatais. Acumulação lícita: teto por vínculo, conforme STF.",
+   "s": "<p>O teto alcança estatais que recebam recursos do ente para despesas de pessoal ou custeio geral; não todas as empresas estatais. Acumulação lícita: teto por vínculo, conforme STF.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0013"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0019",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 19,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Poder Executivo",
+   "e": "Supondo-se que o Presidente da República, cumpridos os requisitos legais, tenha sido submetido a julgamento em razão de ser acusado de praticar crime contra o livre exercício do Poder Judiciário e, por essa razão, ficou suspenso de suas funções após a instauração do processo. Embora tenha tudo ocorrido de acordo com a lei, passaram-se 161 dias dessa instauração e o julgamento ainda não foi concluído. Nesse caso, com base apenas nas informações fornecidas, é possível afirmar que, de acordo com a Constituição Federal de 1988, o julgamento ocorre perante o",
+   "o": [
+    "Supremo Tribunal Federal, não podendo retornar, ainda, ao exercício de suas funções.",
+    "Senado Federal, podendo retornar ao exercício de suas funções.",
+    "Senado Federal, não podendo retornar, ainda, ao exercício de suas funções.",
+    "Supremo Tribunal Federal, podendo retornar ao exercício de suas funções.",
+    "Congresso Nacional, não podendo retornar, ainda, ao exercício de suas funções."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 85, II e art. 86, §§ 1º e 2º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 23ª REGIÃO TRT 23 - BR / ANALISTA JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 23 — item 19, página PDF 14.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Crime de responsabilidade: julgamento no Senado. Suspensão após instauração; só cessa por prazo após 180 dias sem conclusão do julgamento.",
+   "s": "<p>Crime de responsabilidade: julgamento no Senado. Suspensão após instauração; só cessa por prazo após 180 dias sem conclusão do julgamento.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0019"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0030",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 30,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Nacionalidade",
+   "e": "Marlene, 28 anos de idade, brasileira naturalizada, cogitou candidatar-se para o cargo de Deputado Federal, nas eleições gerais do ano em curso. Diante da situação hipotética acima mencionada, Marlene",
+   "o": [
+    "somente poderia se candidatar, independentemente da idade, aos cargos do Poder Legislativo, mas não aos do Poder Executivo, pois são eles privativos de brasileiros natos.",
+    "poderia candidatar-se ao cargo de Deputado Federal, bem como ser eleita; contudo, não poderia ser escolhida Presidente da Câmara dos Deputados, pois esse cargo é privativo de brasileiro nato.",
+    "não poderia ser candidata ao cargo de Deputado Federal, pois, embora tenha a idade mínima para tanto, esse cargo é privativo de brasileiro nato.",
+    "não poderia ser candidata ao cargo de Deputado Federal, pois a idade mínima para tanto é de 30 anos; mas poderia ser candidata ao cargo de Deputado Estadual, para o qual se exige idade mínima de 21 anos.",
+    "poderia se candidatar aos cargos de Deputado Federal e Estadual, mas não aos cargos de Senador, Governador e Presidente da República, pois, além de não ter a idade mínima para ocupar tais cargos, são eles privativos de brasileiros natos."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 12, § 3º, II; art. 14, § 3º, VI, c",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL DE CONTAS DE GOIÁS TCE GO - GO / ANALISTA DE CONTROLE EXTERNO - ÁREA: CONTABILIDADE / QUESTÃO: 34 — item 30, página PDF 20.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Naturalizada pode ser deputada federal (idade mínima 21 anos), mas a presidência da Câmara é reservada a brasileiro nato.",
+   "s": "<p>Naturalizada pode ser deputada federal (idade mínima 21 anos), mas a presidência da Câmara é reservada a brasileiro nato.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0030"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0032",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 32,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos e garantias fundamentais",
+   "e": "Quando o texto constitucional de 1988 assegura que ninguém será obrigado a fazer ou deixar de fazer algo senão em virtude de lei, está se referindo ao princípio",
+   "o": [
+    "do contraditório e da ampla defesa.",
+    "da legalidade.",
+    "da isonomia.",
+    "do devido processo legal.",
+    "da inafastabilidade da jurisdição."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 5º, II",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DE AMAZONAS DPE AM - AM / ASSISTENTE TÉCNICO DE DEFENSORIA - ASSISTENTE TÉCNICO ADMINISTRATIVO / QUESTÃO: 46 — item 32, página PDF 21.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Legalidade: ninguém é obrigado a fazer ou deixar de fazer algo sem fundamento legal.",
+   "s": "<p>Legalidade: ninguém é obrigado a fazer ou deixar de fazer algo sem fundamento legal.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0032"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0033",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 33,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Processo legislativo",
+   "e": "Atenção: Para responder à questão de números 33, considere a Constituição Federal de 1988. Suponha-se que o Presidente da República, sendo o caso de relevância e urgência, vise editar uma medida provisória sobre direito eleitoral e outra medida provisória sobre a carreira dos membros do Ministério Público. Nesse caso, a edição de referidas medidas provisórias é",
+   "o": [
+    "permitida apenas na primeira hipótese, devendo ser submetida de imediato à Câmara dos Deputados pelo Presidente da República.",
+    "permitida apenas na primeira hipótese, devendo ser submetida de imediato ao Congresso Nacional pelo Presidente da República.",
+    "permitida em ambas as hipóteses, devendo ser submetidas de imediato ao Congresso Nacional pelo Presidente da República.",
+    "vedada em ambas as hipóteses, em razão das matérias que visam tratar.",
+    "vedada apenas na primeira hipótese, devendo, no segundo caso, ser submetida de imediato ao Congresso Nacional pelo Presidente da República."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 62, § 1º, I, a e c",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 22ª REGIÃO TRT 22 - BR / ANALISTA JUDICIÁRIO - ÁREA JUDICIÁRIA - OFICIAL DE JUSTIÇA AVALIADOR FEDERAL / QUESTÃO: 27 — item 33, página PDF 21.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Medida provisória não pode versar sobre direito eleitoral nem sobre organização do Judiciário ou do MP, carreira e garantia de seus membros.",
+   "s": "<p>Medida provisória não pode versar sobre direito eleitoral nem sobre organização do Judiciário ou do MP, carreira e garantia de seus membros.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0033"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0035",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 35,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos e garantias fundamentais",
+   "e": "Sobre os direitos e deveres individuais e coletivos, a Constituição Federal estabelece:",
+   "o": [
+    "Todos podem reunir-se pacificamente, sem armas, em locais abertos ao público, desde que não frustrem outra reunião anteriormente convocada para o mesmo local, sendo exigida autorização por escrito da autoridade competente.",
+    "É a todos assegurada, independentemente do pagamento de taxas, a obtenção de certidões em repartições públicas para defesa de direitos e esclarecimento de situações de interesse pessoal.",
+    "A casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação policial.",
+    "É plena a liberdade de associação para fins lícitos, inclusive a de caráter paramilitar.",
+    "No caso de iminente perigo público, a autoridade competente poderá usar de propriedade particular, assegurada ao proprietário prévia e justa indenização em dinheiro."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 5º, XXXIV, b",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / POLÍCIA MILITAR DO AMAPÁ PM AP - AP / SOLDADO / QUESTÃO: 14 — item 35, página PDF 22.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Certidões para defesa de direitos e situações de interesse pessoal são gratuitas. Reunião exige aviso prévio, não autorização; ingresso domiciliar por ordem é judicial e diurno; associação paramilitar é proibida.",
+   "s": "<p>Certidões para defesa de direitos e situações de interesse pessoal são gratuitas. Reunião exige aviso prévio, não autorização; ingresso domiciliar por ordem é judicial e diurno; associação paramilitar é proibida.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0035"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0037",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 37,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Poder Judiciário",
+   "e": "O Superior Tribunal de Justiça é competente para julgar mandado de segurança e habeas data em face",
+   "o": [
+    "do Tribunal de Contas da União.",
+    "de chefe de missão diplomática.",
+    "de Ministro de Estado.",
+    "do Procurador-Geral da República.",
+    "do Presidente do Senado Federal."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 105, I, b",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DA PARAÍBA DPE PB - PB / DEFENSOR PÚBLICO / QUESTÃO: 89 — item 37, página PDF 23.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Mandado de segurança e habeas data contra Ministro de Estado são de competência originária do STJ, ressalvadas competências constitucionais específicas.",
+   "s": "<p>Mandado de segurança e habeas data contra Ministro de Estado são de competência originária do STJ, ressalvadas competências constitucionais específicas.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0037"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0042",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 42,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Poder Legislativo",
+   "e": "Nos termos da Constituição Federal, é da competência exclusiva do Congresso Nacional",
+   "o": [
+    "proceder à tomada de contas do Presidente da República, quando não lhe forem apresentadas dentro de sessenta dias após a abertura da sessão legislativa.",
+    "fixar o subsídio de Deputados Federais e Senadores e, com a sanção do Presidente da República, os subsídios do Presidente e Vice Presidente da República e dos Ministros do Supremo Tribunal Federal.",
+    "julgar anualmente as contas prestadas pelo Presidente da República e apreciar os relatórios sobre a execução dos planos de governo.",
+    "processar e julgar o Presidente e o Vice-Presidente da República nos crimes de responsabilidade, bem como os Ministros de Estado e os Comandantes da Marinha, do Exército e da Aeronáutica nos crimes da mesma natureza conexos com aqueles.",
+    "processar e julgar os Ministros do Supremo Tribunal Federal, os membros do Conselho Nacional de Justiça e do Conselho Nacional do Ministério Público, o Procurador-Geral da República e o Advogado-Geral da União nos crimes de responsabilidade."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 49, IX",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / MINISTÉRIO PÚBLICO DE PERNAMBUCO MPE PE - PE / PROMOTOR DE JUSTIÇA / QUESTÃO: 55 — item 42, página PDF 25.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "O Congresso julga as contas anuais do Presidente; a Câmara toma contas se não apresentadas. O Senado julga crimes de responsabilidade nas hipóteses do art. 52.",
+   "s": "<p>O Congresso julga as contas anuais do Presidente; a Câmara toma contas se não apresentadas. O Senado julga crimes de responsabilidade nas hipóteses do art. 52.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0042"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0043",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 43,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Organização do Estado",
+   "e": "Diante do que dispõe a Constituição Federal sobre as competências dos entes federativos, é competência comum da União, dos Estados, do Distrito Federal e dos Municípios: I – preservar as florestas, a fauna e a flora. II – planejar e promover a defesa permanente contra as calamidades públicas, especialmente as secas e as inundações. III. zelar pela guarda da Constituição, das leis e das instituições democráticas. IV – organizar, manter e executar a inspeção do trabalho. V – explorar, diretamente ou mediante autorização, concessão ou permissão, os serviços de radiodifusão sonora e de sons e imagens. Está correto o que se afirma APENAS em",
+   "o": [
+    "I e V.",
+    "I e III.",
+    "II e IV.",
+    "I, III e IV.",
+    "II e V."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 23, I e VII; art. 21",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 4ª REGIÃO TRT 4 - BR / ANALISTA JUDICIÁRIO - ÁREA JUDICIÁRIA / QUESTÃO: 31 — item 43, página PDF 25.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Zelar pela Constituição e preservar florestas, fauna e flora são competências comuns. As demais condutas do enunciado são da União.",
+   "s": "<p>Zelar pela Constituição e preservar florestas, fauna e flora são competências comuns. As demais condutas do enunciado são da União.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0043"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0051",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 51,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos sociais",
+   "e": "De acordo com a Constituição Federal de 1988, com relação aos direitos sociais, é PROIBIDO àquele que possui mais de 16 e menos de 18 anos, o trabalho",
+   "o": [
+    "perigoso ou insalubre, apenas.",
+    "de qualquer tipo, sem exceção.",
+    "de qualquer tipo, salvo na condição de aprendiz.",
+    "noturno, perigoso ou insalubre.",
+    "noturno, apenas."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 7º, XXXIII",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 23ª REGIÃO TRT 23 - BR / ANALISTA JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 27 — item 51, página PDF 29.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Menor de 18: proibidos trabalho noturno, perigoso e insalubre. Trabalho em geral a partir de 16, salvo aprendizagem a partir de 14.",
+   "s": "<p>Menor de 18: proibidos trabalho noturno, perigoso e insalubre. Trabalho em geral a partir de 16, salvo aprendizagem a partir de 14.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0051"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0054",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 54,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Poder Executivo",
+   "e": "Considerando apenas as informações fornecidas, em situação hipotética, admitida acusação contra o Presidente da República, por dois terços da Câmara dos Deputados, pela prática de crime de responsabilidade, será ele submetido a julgamento perante o",
+   "o": [
+    "Senado Federal, ficando suspenso de suas funções se recebida a denúncia ou queixa- crime, sendo que, decorrido o prazo de noventa dias, se o julgamento não estiver concluído, cessará o seu afastamento, sem prejuízo do regular prosseguimento do processo.",
+    "Supremo Tribunal Federal, ficando suspenso de suas funções após a instauração do processo, sendo que, decorrido o prazo de cento e oitenta dias, se o julgamento não estiver concluído, cessará o seu afastamento, sem prejuízo do regular prosseguimento do processo.",
+    "Senado Federal, ficando suspenso de suas funções após a instauração do processo, sendo que, decorrido o prazo de cento e oitenta dias, se o julgamento não estiver concluído, cessará o seu afastamento, sem prejuízo do regular prosseguimento do processo.",
+    "Supremo Tribunal Federal, ficando suspenso de suas funções se recebida a denúncia ou queixa- crime por essa Corte, sendo que, decorrido o prazo de noventa dias, se o julgamento não estiver concluído, cessará o seu afastamento, sem prejuízo do regular prosseguimento do processo.",
+    "Supremo Tribunal Federal, ficando suspenso de suas funções se recebida a denúncia ou queixa-crime por essa Corte, sendo que, decorrido o prazo de cento e oitenta dias, se o julgamento não estiver concluído, cessará o seu afastamento e o processo será arquivado."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 86, caput e §§ 1º e 2º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 23ª REGIÃO TRT 23 - BR / TÉCNICO JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 24 — item 54, página PDF 31.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Crime de responsabilidade: Senado, suspensão após instauração, encerrada após 180 dias se julgamento não concluído, sem extinguir o processo.",
+   "s": "<p>Crime de responsabilidade: Senado, suspensão após instauração, encerrada após 180 dias se julgamento não concluído, sem extinguir o processo.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0054"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0055",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 55,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos e garantias fundamentais",
+   "e": "Maria Amélia estava regando as flores no jardim de sua casa, às dez horas da noite, quando se sentiu mal e desmaiou. Eduardo, corretor de imóveis que havia saído para fazer uma caminhada, estava passando na frente da casa de Maria Amélia quando a viu cair. Imediatamente, Eduardo penetrou na casa de Maria Amélia para prestar-lhe socorro, sem o seu consentimento. Em conformidade com a Constituição Federal de 1988, Eduardo",
+   "o": [
+    "não agiu corretamente, pois a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador em nenhuma circunstância.",
+    "agiu corretamente, pois a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial.",
+    "não agiu corretamente, pois a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de desastre, tratando-se de policial ou bombeiro.",
+    "não agiu corretamente, pois a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo durante o dia, por determinação judicial.",
+    "agiu corretamente, pois a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo para prestar socorro, ou, em qualquer horário, por determinação judicial."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 5º, XI",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 23ª REGIÃO TRT 23 - BR / TÉCNICO JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 26 — item 55, página PDF 31.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Socorro, desastre e flagrante permitem entrada sem consentimento a qualquer hora. Ordem judicial é durante o dia.",
+   "s": "<p>Socorro, desastre e flagrante permitem entrada sem consentimento a qualquer hora. Ordem judicial é durante o dia.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0055"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0059",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 59,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Processo legislativo",
+   "e": "De acordo com o artigo 60, 4, da Constituição Federal, constitui cláusula pétrea:",
+   "o": [
+    "O presidencialismo.",
+    "A separação dos Poderes.",
+    "O voto censitário e secreto.",
+    "O voto obrigatório.",
+    "A forma republicana de governo."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 60, § 4º, III",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DE AMAZONAS DPE AM - AM / ASSISTENTE TÉCNICO DE DEFENSORIA - ASSISTENTE TÉCNICO ADMINISTRATIVO / QUESTÃO: 45 — item 59, página PDF 33.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Separação dos Poderes é cláusula pétrea expressa; também federação, voto direto/secreto/universal/periódico e direitos e garantias individuais.",
+   "s": "<p>Separação dos Poderes é cláusula pétrea expressa; também federação, voto direto/secreto/universal/periódico e direitos e garantias individuais.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0059"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0064",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 64,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos e garantias fundamentais",
+   "e": "A exemplo do que ocorreu com a “Convenção Internacional sobre os direitos das Pessoas com Deficiência e seu Protocolo Facultativo”, segundo disposto na Constituição Federal, um tratado internacional de direitos humanos aprovado em dois turnos, em cada casa do Congresso Nacional, por três quintos dos votos dos respectivos membros, será equivalente",
+   "o": [
+    "à Lei Delegada.",
+    "à Lei Complementar.",
+    "à Lei Ordinária.",
+    "ao Decreto Legislativo.",
+    "à Emenda Constitucional."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 5º, § 3º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DE AMAZONAS DPE AM - AM / ASSISTENTE TÉCNICO DE DEFENSORIA - ASSISTENTE TÉCNICO ADMINISTRATIVO / QUESTÃO: 48 — item 64, página PDF 36.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Tratados de direitos humanos aprovados em cada Casa, em dois turnos, por três quintos dos membros equivalem a emenda constitucional.",
+   "s": "<p>Tratados de direitos humanos aprovados em cada Casa, em dois turnos, por três quintos dos membros equivalem a emenda constitucional.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0064"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0065",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 65,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Organização do Estado",
+   "e": "Atenção: A questão de número 65 refere-se ao conteúdo Programático de Noções de Direito Constitucional e foi baseada na Constituição Federal de 1988. Com relação aos recursos minerais e às terras tradicionalmente ocupadas pelos índios:",
+   "o": [
+    "apenas os recursos minerais pertencem à União, excluindo-se os do subsolo.",
+    "são bens da União, excluindo-se os recursos minerais do subsolo.",
+    "apenas os recursos minerais pertencem à União, inclusive os do subsolo.",
+    "apenas as terras tradicionalmente ocupadas pelos índios pertencem à União.",
+    "são bens da União, inclusive os recursos minerais do subsolo."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 20, IX e XI",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL DE JUSTIÇA DO CEARÁ TJ CE - CE / ANALISTA JUDICIÁRIO - ÁREA CIÊNCIA DA COMPUTAÇÃO - SISTEMAS DA INFORMAÇÃO / QUESTÃO: 21 — item 65, página PDF 36.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Recursos minerais, inclusive do subsolo, e terras tradicionalmente ocupadas por povos indígenas pertencem à União.",
+   "s": "<p>Recursos minerais, inclusive do subsolo, e terras tradicionalmente ocupadas por povos indígenas pertencem à União.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0065"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0072",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 72,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos sociais",
+   "e": "Segundo o que estabelece a Constituição Federal acerca das normas de proteção ao trabalho do menor,",
+   "o": [
+    "é proibido o trabalho noturno, perigoso ou insalubre a menores de dezoito anos.",
+    "o empregador, além do salário, deverá custear a educação do trabalhador carente menor de dezoito anos, mediante o fornecimento de bolsa de estudo, desde que comprovada a matrícula em estabelecimento regular de ensino.",
+    "é proibido qualquer trabalho a menores de dezesseis anos, salvo na condição de aprendiz, a partir de doze anos.",
+    "a jornada de trabalho do maior de dezesseis e menor de dezoito anos não deverá ultrapassar seis horas diárias.",
+    "a remuneração do serviço do menor de dezoito anos deverá ser, no mínimo, cinquenta por cento maior que a do trabalhador adulto."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 7º, XXXIII",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / POLÍCIA MILITAR DO AMAPÁ PM AP - AP / SOLDADO / QUESTÃO: 17 — item 72, página PDF 39.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Proíbe-se trabalho noturno, perigoso ou insalubre para menores de 18; aprendiz a partir de 14.",
+   "s": "<p>Proíbe-se trabalho noturno, perigoso ou insalubre para menores de 18; aprendiz a partir de 14.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0072"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0073",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 73,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Processo legislativo",
+   "e": "De acordo com a Constituição Federal, a apresentação à Câmara dos Deputados de um projeto de lei federal de iniciativa popular que tenha a finalidade de criar emprego público na administração direta",
+   "o": [
+    "é possível, desde que o projeto de lei seja subscrito por, no mínimo, três por cento do eleitorado nacional.",
+    "é possível, desde que o projeto de lei seja subscrito por, no mínimo, um por cento do eleitorado nacional, distribuído pelo menos por cinco Estados, com não menos de três décimos por cento dos eleitores de cada um deles.",
+    "não é possível, pois para a criação de cargos, funções ou empregos públicos é necessária a emenda da Constituição, que ocorrerá somente mediante proposta de um terço, no mínimo, dos membros da Câmara dos Deputados ou do Senado Federal ou, ainda, do Presidente da República.",
+    "é possível, desde que o projeto de lei seja subscrito por, no mínimo, um por cento da população nacional, distribuído pelo menos por cinco Estados, com não menos de três décimos por cento da população de cada um deles.",
+    "não é possível, tendo em vista que as leis que disponham sobre criação de cargos, funções ou empregos públicos são de competência privativa do Presidente da República."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 61, § 1º, II, a",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 23ª REGIÃO TRT 23 - BR / ANALISTA JUDICIÁRIO - ÁREA JUDICIÁRIA / QUESTÃO: 24 — item 73, página PDF 40.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Criação de cargos, funções e empregos da administração direta federal é matéria de iniciativa privativa presidencial; iniciativa popular não a substitui.",
+   "s": "<p>Criação de cargos, funções e empregos da administração direta federal é matéria de iniciativa privativa presidencial; iniciativa popular não a substitui.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0073"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0074",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 74,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Poder Legislativo",
+   "e": "Segundo o que dispõe a Constituição Federal, é da competência exclusiva do Congresso Nacional:",
+   "o": [
+    "avaliar periodicamente a funcionalidade do Sistema Tributário Nacional, em sua estrutura e seus componentes, e o desempenho das administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios.",
+    "autorizar, por dois terços de seus membros, a instauração de processo contra o Presidente e o Vice-Presidente da República e os Ministros de Estado.",
+    "fiscalizar e controlar, diretamente, ou por qualquer de suas Casas, os atos do Poder Executivo, incluídos os da administração indireta.",
+    "aprovar, por maioria absoluta e por voto secreto, a exoneração, de ofício, do Procurador- Geral da República antes do término de seu mandato.",
+    "aprovar previamente, por voto secreto, após arguição em sessão secreta, a escolha dos chefes de missão diplomática de caráter permanente."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 49, X",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 4ª REGIÃO TRT 4 - BR / ANALISTA JUDICIÁRIO - ÁREA JUDICIÁRIA / QUESTÃO: 32 — item 74, página PDF 40.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Congresso, diretamente ou por suas Casas, fiscaliza e controla atos do Executivo, inclusive da administração indireta. As outras atribuições são das Casas individualmente.",
+   "s": "<p>Congresso, diretamente ou por suas Casas, fiscaliza e controla atos do Executivo, inclusive da administração indireta. As outras atribuições são das Casas individualmente.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0074"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0076",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 76,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Princípios fundamentais",
+   "e": "Considere os seguintes itens: I – a soberania. II – a plenitude de defesa. III – o pluralismo político. IV – a inviolabilidade do domicílio. São fundamentos da República Federativa do Brasil previstos no art. 1 da Constituição Federal o que consta de",
+   "o": [
+    "I e II, apenas.",
+    "I, II, III e IV.",
+    "II e IV, apenas.",
+    "III e IV, apenas.",
+    "I e III, apenas."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 1º, I e V",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DE AMAZONAS DPE AM - AM / ASSISTENTE TÉCNICO DE DEFENSORIA - ASSISTENTE TÉCNICO ADMINISTRATIVO / QUESTÃO: 34 — item 76, página PDF 41.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Soberania e pluralismo político são fundamentos; plenitude de defesa e inviolabilidade domiciliar são garantias do art. 5º.",
+   "s": "<p>Soberania e pluralismo político são fundamentos; plenitude de defesa e inviolabilidade domiciliar são garantias do art. 5º.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0076"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0078",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 78,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Direitos políticos",
+   "e": "São hipóteses de perda ou de suspensão dos direitos políticos previstas na Constituição Federal:",
+   "o": [
+    "Existência de processo criminal em andamento e condenação por improbidade administrativa.",
+    "Cancelamento da naturalização por sentença transitada em julgado e incapacidade civil absoluta.",
+    "Ausência de alistamento militar obrigatório e decretação de prisão civil por débitos alimentares.",
+    "Perda da nacionalidade e condenação em processo por apuração de ato infracional.",
+    "Inclusão de débito na Dívida Ativa da União e incapacidade civil relativa."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 15, I e II",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DE AMAZONAS DPE AM - AM / ASSISTENTE TÉCNICO DE DEFENSORIA - ASSISTENTE TÉCNICO ADMINISTRATIVO / QUESTÃO: 37 — item 78, página PDF 42.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Cancelamento da naturalização por sentença transitada em julgado e incapacidade civil absoluta estão no dispositivo. A EC 131/2023 mudou as causas de cancelamento no art. 12, não a hipótese do art. 15.",
+   "s": "<p>Cancelamento da naturalização por sentença transitada em julgado e incapacidade civil absoluta estão no dispositivo. A EC 131/2023 mudou as causas de cancelamento no art. 12, não a hipótese do art. 15.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0078"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0321",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 321,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "Entre as novidades da Lei n. 14.133/2021 – Lei de Licitações e Contratos Administrativos, está a inclusão formal da modalidade de licitação denominada",
+   "o": [
+    "diálogo competitivo.",
+    "leilão.",
+    "credenciamento.",
+    "tomada de preços.",
+    "concurso."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 28",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 22ª REGIÃO TRT 22 - BR / ANALISTA JUDICIÁRIO - ÁREA APOIO ESPECIALIZADO - ESPECIALIDADE: BIBLIOTECONOMIA / QUESTÃO: 30 — item 321, página PDF 162.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "O diálogo competitivo é modalidade introduzida pela Lei 14.133. Credenciamento é procedimento auxiliar; tomada de preços deixou de ser modalidade.",
+   "s": "<p>O diálogo competitivo é modalidade introduzida pela Lei 14.133. Credenciamento é procedimento auxiliar; tomada de preços deixou de ser modalidade.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0321"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0322",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 322,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "Para os fins da Lei n. 14.133/2021 (nova Lei de Licitações), considera-se",
+   "o": [
+    "catálogo eletrônico de padronização de compras, serviços e obras: sítio da internet, certificado digitalmente por autoridade certificadora, no qual o ente federativo divulga de forma centralizada as informações e os serviços de governo digital dos seus órgãos e entidades.",
+    "superfaturamento: preço orçado para licitação ou contratado em valor expressivamente superior aos preços referenciais de mercado, seja de apenas um item, se a licitação ou a contratação for por preços unitários de serviço, seja do valor global do objeto, se a licitação ou a contratação for por tarefa, empreitada por preço global ou empreitada integral, semi- integrada ou integrada.",
+    "sistema de registro de preços: documento vinculativo e obrigacional, com característica de compromisso para futura contratação, no qual são registrados o objeto, os preços, os fornecedores, os órgãos participantes e as condições a serem praticadas, conforme as disposições contidas no edital da licitação, no aviso ou instrumento de contratação direta e nas propostas apresentadas.",
+    "agente de contratação: pessoa designada pela autoridade competente, entre servidores efetivos ou empregados públicos dos quadros permanentes da Administração pública, para tomar decisões, acompanhar o trâmite da licitação, dar impulso ao procedimento licitatório e executar quaisquer outras atividades necessárias ao bom andamento do certame até a homologação.",
+    "empreitada por preço global: contratação de empreendimento em sua integralidade, compreendida a totalidade das etapas de obras, serviços e instalações necessárias, sob inteira responsabilidade do contratado até sua entrega ao contratante em condições de entrada em operação, com características adequadas às finalidades para as quais foi contratado e atendidos os requisitos técnicos e legais para sua utilização com segurança estrutural e operacional."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 6º, LX",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 4ª REGIÃO TRT 4 - BR / ANALISTA JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 55 — item 322, página PDF 163.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Agente de contratação é designado entre servidores efetivos ou empregados públicos permanentes. B define sobrepreço, C define ata de registro de preços e E define empreitada integral, não global.",
+   "s": "<p>Agente de contratação é designado entre servidores efetivos ou empregados públicos permanentes. B define sobrepreço, C define ata de registro de preços e E define empreitada integral, não global.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0322"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0328",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 328,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Atos administrativos",
+   "e": "Suponha que determinado agente público tenha expedido licença para instalação de estabelecimento comercial, dada a constatação de cumprimento de todos os requisitos legais e normativos aplicáveis. Posteriormente, verificou-se que referido agente não detinha competência para expedição do ato, o qual estava na alçada decisória de autoridade superior e, por não se tratar de competência exclusiva, seria passível de delegação ou avocação. O ato em questão",
+   "o": [
+    "é passível de convalidação (ratificação) pela autoridade que detém a competência legal para a sua prática.",
+    "deve ser revogado pela autoridade que o praticou, eis que, em razão de seu caráter discricionário, não comporta convalidação em sentido estrito.",
+    "deve ser anulado pela autoridade que detém competência para sua prática, desde que mantidos os efeitos produzidos até a anulação.",
+    "é nulo, não sendo passível de convalidação em razão da ocorrência de vício insanável (usurpação de competência).",
+    "é anulável, porém produz efeitos enquanto não declarado inválido judicialmente, descabendo a anulação em sede administrativa."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 9.784/1999, art. 55 (regra federal de convalidação)",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 9ª REGIÃO TRT 9 - BR / ANALISTA JUDICIÁRIO- ÁREA JUDICIÁRIA - ESPECIALIDADE: OFICIAL DE JUSTIÇA AVALIADOR FEDERAL / QUESTÃO: 57 — item 328, página PDF 166.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Vício de competência não exclusiva pode ser sanável, na ausência de lesão ao interesse público e prejuízo a terceiros. Revogação corrige mérito, não ilegalidade.",
+   "s": "<p>Vício de competência não exclusiva pode ser sanável, na ausência de lesão ao interesse público e prejuízo a terceiros. Revogação corrige mérito, não ilegalidade.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0328"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0329",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 329,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Organização administrativa",
+   "e": "No que concerne às entidades integrantes da Administração Pública indireta, é correto afirmar que empresas públicas e sociedades de economia mista",
+   "o": [
+    "são instituídas de forma diversa, sendo as empresas públicas criadas por lei, para exploração de atividades que envolvam imperativos de segurança nacional, e as sociedades de economia mista instituídas nos termos da legislação societária.",
+    "são, ambas, sujeitas ao regime jurídico de direito público, parcialmente derrogado por normas de direito privado relativas a regime tributário e trabalhista, dotadas de imunidade em relação ao seu patrimônio e renda.",
+    "atuam no mercado em caráter subsidiário à iniciativa privada, tendo como traço distintivo a personalidade jurídica de direito público atribuída às empresas públicas, cuja presença é reservada a setores monopolistas.",
+    "possuem, como traço distintivo, a atuação da primeira na prestação de serviços públicos, enquanto apenas às segundas é possível conferir autorização legal para exploração de atividade econômica.",
+    "dependem, ambas, de autorização legislativa para serem instituídas e, quando atuam em regime de competição com a iniciativa privada, tal instituição somente é possível se identificado relevante interesse coletivo ou imperativos de segurança nacional."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, arts. 37, XIX e 173, caput",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / PROCURADORIA GERAL DO ESTADO PGE AM - AM / ASSISTENTE PROCURATORIAL / QUESTÃO: 46 — item 329, página PDF 167.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Estatais têm personalidade privada e dependem de autorização legal. Exploração direta de atividade econômica tem os pressupostos constitucionais de segurança nacional ou relevante interesse coletivo.",
+   "s": "<p>Estatais têm personalidade privada e dependem de autorização legal. Exploração direta de atividade econômica tem os pressupostos constitucionais de segurança nacional ou relevante interesse coletivo.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0329"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0330",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 330,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Organização administrativa",
+   "e": "Considere: I – Empresa Pública é pessoa jurídica de direito público e sociedade de economia mista é pessoa jurídica de direito privado na qual há participação do Poder Público na sua gestão e organização. II – As fundações instituídas e mantidas pelo Poder Público integram a Administração Pública Indireta, seja federal, estadual ou municipal. III. A autarquia é pessoa jurídica de direito privado; a fundação pode ser de direito público ou privado. Com relação às entidades da Administração Indireta, é correto o que se afirma APENAS em",
+   "o": [
+    "II e III.",
+    "III.",
+    "I e II.",
+    "I.",
+    "II."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 37, XIX; doutrina de organização administrativa",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 5ª REGIÃO TRT 5 - BR / ANALISTA JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 50 — item 330, página PDF 167.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Somente II. Empresa pública é pessoa de direito privado; autarquia é pessoa de direito público. Fundações públicas integram a administração indireta.",
+   "s": "<p>Somente II. Empresa pública é pessoa de direito privado; autarquia é pessoa de direito público. Fundações públicas integram a administração indireta.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0330"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0331",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 331,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Atos administrativos",
+   "e": "Quando se afirma que determinado ato administrativo foi praticado com base na discricionariedade da Administração significa que",
+   "o": [
+    "possui elementos de conveniência e oportunidade, avaliados pela autoridade prolatora, os quais constituem o mérito do ato, sendo passível de revogação com base na autotutela.",
+    "fundamenta-se em razões de fato e de direito não tipificadas em lei e não está sujeito a requisitos de forma, situando-se na esfera de informalidade, que é excepcional na Administração pública.",
+    "situa-se na esfera de opção política do agente público e, uma vez praticado, não comporta revisão, salvo quando verificado desvio de finalidade.",
+    "prescinde de motivação, caracterizando o exercício das competências de gestão conferidas legalmente às autoridades competentes para a consecução das finalidades públicas.",
+    "não é passível de anulação em sede judicial, salvo se verificado vício de competência, vedada a convalidação/ratificação em sede administrativa."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 9.784/1999, art. 53; doutrina",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 22ª REGIÃO TRT 22 - BR / ANALISTA JUDICIÁRIO - ÁREA ADMINISTRATIVA - ESPECIALIDADE: CONTABILIDADE / QUESTÃO: 48 — item 331, página PDF 168.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Mérito envolve conveniência e oportunidade. Ato discricionário pode ser revogado, respeitados direitos adquiridos e limites legais; seus vícios também são controláveis judicialmente.",
+   "s": "<p>Mérito envolve conveniência e oportunidade. Ato discricionário pode ser revogado, respeitados direitos adquiridos e limites legais; seus vícios também são controláveis judicialmente.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0331"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0333",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 333,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Atos administrativos",
+   "e": "No que diz respeito aos atributos do Ato Administrativo, a",
+   "o": [
+    "exigibilidade é o atributo pelo qual a Administração pública tem o poder de exigir que a obrigação imposta seja cumprida, sob pena de sanções legais, dependendo de prévia autorização judicial.",
+    "autoexecutoriedade é o atributo pelo qual o ato administrativo pode ser posto em execução pela própria Administração pública, com a necessidade de prévia intervenção do Poder Judiciário.",
+    "imperatividade é o atributo pelo qual os atos administrativos se impõem a terceiros, mediante a sua concordância explícita, e está presente em todos os atos administrativos.",
+    "presunção de legitimidade é um atributo presente em todos os atos administrativos e decorre da sujeição da Administração pública à lei. Assim, os atos administrativos, até prova em contrário, presumem-se em conformidade com o sistema normativo.",
+    "tipicidade é o atributo pelo qual o ato administrativo deve corresponder a figuras definidas pela lei de forma prévia, ou que venham a ser definidas em momento posterior a sua prática ou concretização, como aptas a produzir determinados resultados."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "nao_se_aplica",
+   "fundamentacao_legal": "Doutrina: atributos do ato administrativo",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / SECRETARIA DE ADMINISTRAÇÃO DO ESTADO DO AMAPÁ SEAD AP - AP / SOLDADO QPPM / QUESTÃO: 22 — item 333, página PDF 169.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": ""
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Presunção de legitimidade é relativa. Imperatividade e autoexecutoriedade não estão em todos os atos, e não exigem sempre autorização judicial.",
+   "s": "<p>Presunção de legitimidade é relativa. Imperatividade e autoexecutoriedade não estão em todos os atos, e não exigem sempre autorização judicial.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0333"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0339",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 339,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Parcerias público-privadas",
+   "e": "A União Federal pretende realizar licitação para contratação de parceria público-privada, na modalidade patrocinada. De acordo com a Lei n. 11.079/2004, que instituiu normas gerais para licitação e contratação de parceria público-privada no âmbito da Administração pública, na hipótese narrada,",
+   "o": [
+    "haverá repartição subjetiva de riscos entre as partes envolvidas.",
+    "não haverá compartilhamento com a Administração pública de ganhos econômicos efetivos do parceiro privado decorrentes da redução do risco de crédito dos financiamentos utilizados pelo parceiro privado.",
+    "o período de prestação dos serviços poderá ser fixado em quatro anos.",
+    "além da tarifa cobrada dos usuários, haverá contraprestação pecuniária do parceiro público ao parceiro privado.",
+    "não será aplicada nenhuma outra legislação, ainda que em caráter subsidiário."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 11.079/2004, art. 2º, §§ 1º e 4º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 14ª REGIÃO TRT 14 - BR / ANALISTA JUDICIÁRIO – ÁREA OFICIAL DE JUSTIÇA / QUESTÃO: 34 — item 339, página PDF 171.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079compilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Concessão patrocinada combina tarifa dos usuários e contraprestação pública. Prazo mínimo de prestação do serviço: cinco anos.",
+   "s": "<p>Concessão patrocinada combina tarifa dos usuários e contraprestação pública. Prazo mínimo de prestação do serviço: cinco anos.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0339"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0340",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 340,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "A nova Lei de Licitações (Lei n. 14.133/2021) trouxe, em seu texto, como inovação, a",
+   "o": [
+    "fase de julgamento das propostas anteceder a da habilitação.",
+    "obrigatoriedade de se publicizar o montante do orçamento a ser desembolsado no contrato.",
+    "forma de licitação presencial, como regra, e eletrônica, como exceção.",
+    "proibição da contratação semi-integrada.",
+    "instituição do sistema fechado de oferecimento de lances."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 17, IV e V e § 1º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DO MATO GROSSO DPE MT - MT / DEFENSOR PÚBLICO DE 1ª CLASSE / QUESTÃO: 77 — item 340, página PDF 171.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "A regra é julgamento antes da habilitação; a antecipação da habilitação exige motivação, explicitação dos benefícios e previsão no edital.",
+   "s": "<p>A regra é julgamento antes da habilitação; a antecipação da habilitação exige motivação, explicitação dos benefícios e previsão no edital.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0340"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0341",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 341,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "Ao definir as modalidades de licitação, a Lei n. 14.133/2021 (Lei de Licitações e Contratos Administrativos) estabelece que se utiliza",
+   "o": [
+    "o pregão, para aquisição de bens imóveis ou de bens móveis, cujo critério de julgamento poderá ser o de menor preço ou o de maior desconto.",
+    "a licitação internacional, para as hipóteses em que haja cotação de preços em moeda estrangeira, devendo ser processada no exterior, na sede da representação brasileira, para ser executada em território nacional.",
+    "a concorrência, para contratação de bens e serviços especiais e de obras e serviços comuns e especiais de engenharia.",
+    "o concurso, para escolha de trabalho técnico, científico e artístico, sendo restrita aos candidatos que estejam vinculados a universidades ou escolas técnicas federais.",
+    "o leilão, para aquisição de bens e serviços comuns a quem oferecer o maior lance."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 6º, XXXVIII e art. 29",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 5ª REGIÃO TRT 5 - BR / ANALISTA JUDICIÁRIO - ÁREA CONTABILIDADE / QUESTÃO: 20 — item 341, página PDF 172.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Concorrência: bens e serviços especiais, obras e serviços comuns e especiais de engenharia, observada a regra do pregão para bens e serviços comuns.",
+   "s": "<p>Concorrência: bens e serviços especiais, obras e serviços comuns e especiais de engenharia, observada a regra do pregão para bens e serviços comuns.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0341"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0345",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 345,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Atos administrativos",
+   "e": "Quando determinado ato administrativo discricionário apresenta vício em relação ao motivo consignado pela autoridade para fundamentar sua edição,",
+   "o": [
+    "constata-se desvio de finalidade passível de controle pelo Poder Judiciário, que poderá sanar o vício mediante provimento jurisdicional para evitar a anulação do ato.",
+    "poderá ser mantido, pois o motivo corresponde a requisito de forma e não a elemento essencial do ato, de modo que sua inexistência não representa falha que enseje anulação.",
+    "poderá ser anulado judicialmente com base na Teoria dos Motivos Determinantes, quando verificada a inexistência ou falsidade das razões de fato ou de direito consignadas.",
+    "somente poderá ser anulado em sede administrativa, com base na autotutela da Administração, vedada a anulação em sede judicial.",
+    "poderá ser revogado com base em novo juízo de conveniência e oportunidade, sendo passível de anulação apenas se constatado motivo contrário à lei ou aos princípios que regem a Administração."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 5º, XXXV; teoria dos motivos determinantes",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 5ª REGIÃO TRT 5 - BR / ANALISTA JUDICIÁRIO - ÁREA JUDICIÁRIA / QUESTÃO: 29 — item 345, página PDF 173.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "A Administração vincula-se aos motivos que declara. Razões inexistentes ou falsas podem ensejar anulação judicial, inclusive em atos discricionários.",
+   "s": "<p>A Administração vincula-se aos motivos que declara. Razões inexistentes ou falsas podem ensejar anulação judicial, inclusive em atos discricionários.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0345"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0346",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 346,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Poderes administrativos",
+   "e": "Quanto aos poderes administrativos é",
+   "o": [
+    "vinculado aquele em que sempre há margem de liberdade para o exercício, nos limites da lei.",
+    "de polícia aquele em que sempre há margem de liberdade para o exercício, nos limites da lei.",
+    "vinculado aquele em que não há margem de liberdade para o exercício.",
+    "de polícia aquele em que não há margem de liberdade para o exercício.",
+    "discricionário aquele em que não há margem de liberdade para o exercício."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "nao_se_aplica",
+   "fundamentacao_legal": "Doutrina: poderes administrativos",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 5ª REGIÃO TRT 5 - BR / ANALISTA JUDICIÁRIO - ÁREA CONTABILIDADE / QUESTÃO: 49 — item 346, página PDF 174.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": ""
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Ato vinculado não admite juízo de conveniência e oportunidade; polícia pode ter atos vinculados ou discricionários.",
+   "s": "<p>Ato vinculado não admite juízo de conveniência e oportunidade; polícia pode ter atos vinculados ou discricionários.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0346"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0352",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 352,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "Conforme expressa previsão legal, NÃO se subordinam ao regime da Lei de Licitações e Contratos Administrativos (Lei n. 14.133/2021) os contratos",
+   "o": [
+    "que visem à prestação de serviços por microempresas e empresas de pequeno porte, sujeitas a normas previstas em legislação própria.",
+    "de locação.",
+    "que tenham por objeto operação de crédito, interno ou externo, e gestão de dívida pública.",
+    "de alienação e concessão de direito real de uso de bens.",
+    "de tecnologia da informação e de comunicação."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 3º, I",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 5ª REGIÃO TRT 5 - BR / TÉCNICO JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 19 — item 352, página PDF 176.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Operações de crédito e gestão de dívida pública, inclusive contratações conexas, não se subordinam à Lei 14.133.",
+   "s": "<p>Operações de crédito e gestão de dívida pública, inclusive contratações conexas, não se subordinam à Lei 14.133.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0352"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0357",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 357,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Parcerias público-privadas",
+   "e": "Acerca do que estabelece a legislação sobre Parceria Público-Privada (Lei n. 11.079/2004):",
+   "o": [
+    "As cláusulas dos contratos de parceria público-privada devem, entre outros pontos, prever a repartição de riscos entre as partes, inclusive os referentes a caso fortuito, força maior, fato do príncipe e álea econômica extraordinária.",
+    "A concessão patrocinada é o contrato de prestação de serviços de que a Administração Pública seja a usuária direta ou indireta, ainda que envolva execução de obra ou fornecimento e instalação de bens.",
+    "É vedada a celebração de contrato de parceria público-privada cujo valor do contrato seja inferior a R$ 50.000.000,00)",
+    "É permitida a celebração de contrato de parceria público-privada que tenha como objeto único o fornecimento de mão de obra, o fornecimento e a instalação de equipamentos ou a execução de obra pública.",
+    "Atendendo-se ao princípio da eficiência, é permitida a celebração de contrato de parceria público-privada, ainda que o período de prestação do serviço seja inferior a 5 anos."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 11.079/2004, arts. 2º, § 4º e 5º, III",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 23ª REGIÃO TRT 23 - BR / ANALISTA JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 34 — item 357, página PDF 178.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079compilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "PPP exige repartição contratual de riscos. Valor mínimo R$ 10 milhões, mínimo cinco anos de prestação e não admite objeto único de mão de obra/equipamentos/obra.",
+   "s": "<p>PPP exige repartição contratual de riscos. Valor mínimo R$ 10 milhões, mínimo cinco anos de prestação e não admite objeto único de mão de obra/equipamentos/obra.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0357"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0361",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 361,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "A União Federal realizou contratação direta, por dispensa de licitação, para atender uma situação emergencial, seguindo todos os requisitos estabelecidos na Lei n. 14.133/2021) Considerando tratar-se, portanto, de contrato administrativo celebrado em caso de urgência, ele terá sua eficácia a partir de",
+   "o": [
+    "sua assinatura, seguida de publicação no Portal Nacional de Contratações Públicas (PNCP) no prazo de dez dias úteis, sob pena de nulidade.",
+    "publicação no Portal Nacional de Contratações Públicas (PNCP), que deverá ocorrer no prazo de cinco dias úteis contados da assinatura, sob pena de nulidade.",
+    "sua assinatura, seguida de publicação no Portal Nacional de Contratações Públicas (PNCP), no prazo de vinte dias úteis, sob pena de nulidade.",
+    "publicação no Portal Nacional de Contratações Públicas (PNCP), que deverá ocorrer no prazo de quinze dias úteis contados da assinatura, sob pena de nulidade.",
+    "sua assinatura, seguida de publicação no Portal Nacional de Contratações Públicas (PNCP), no prazo de cinco dias úteis, sob pena de nulidade."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 94, II e § 1º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 14ª REGIÃO TRT 14 - BR / ANALISTA JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 35 — item 361, página PDF 180.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Contrato urgente tem eficácia na assinatura, com divulgação no PNCP no prazo da contratação direta (dez dias úteis), sob pena de nulidade.",
+   "s": "<p>Contrato urgente tem eficácia na assinatura, com divulgação no PNCP no prazo da contratação direta (dez dias úteis), sob pena de nulidade.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0361"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0362",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 362,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "A Lei n. 14.133/2021 traz expressamente em seu texto os princípios a serem observados nas licitações públicas. O princípio que implica na vedação à concentração de atribuições em um único sujeito e a exigência do fracionamento do exercício de funções mais suscetíveis a riscos entre uma multiplicidade de agentes públicos, de modo a reduzir a possibilidade de ocultação de erros e de ocorrência de fraudes na respectiva contratação denomina-se",
+   "o": [
+    "razoabilidade.",
+    "competitividade.",
+    "julgamento objetivo.",
+    "julgamento nacional sustentável.",
+    "segregação de funções."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, arts. 5º e 7º, § 1º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 14ª REGIÃO TRT 14 - BR / TÉCNICO JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 32 — item 362, página PDF 180.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Segregação de funções reduz concentração de atribuições de risco, erros e fraudes.",
+   "s": "<p>Segregação de funções reduz concentração de atribuições de risco, erros e fraudes.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0362"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0363",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 363,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Poderes administrativos",
+   "e": "Fiscais da prefeitura de um determinado município, após receberem uma série de denúncias de que um estabelecimento comercial, situado no centro daquela localidade, promovia shows de música ao vivo, com o uso de caixas de som, amplificadores, microfones, instrumentos e aparelhos musicais, sem tratamento acústico eficiente para conter os ruídos, incomodando, assim, a vizinhança, constataram, em diligência ao local, após medição realizada, que os ruídos emitidos estavam, de fato, muito acima dos níveis máximos permitidos pela legislação vigente. Diante de tal constatação, os fiscais autuaram o estabelecimento, aplicando uma multa decorrente do descumprimento da legislação e advertiram os responsáveis pelo local que, em caso de reincidência, o estabelecimento poderia ser interditado. Diante dessa situação hipotética, os fiscais agiram amparados pelo poder",
+   "o": [
+    "disciplinar.",
+    "discricionário.",
+    "normativo.",
+    "hierárquico.",
+    "de polícia."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "nao_se_aplica",
+   "fundamentacao_legal": "Doutrina: poder de polícia",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 23ª REGIÃO TRT 23 - BR / TÉCNICO JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 31 — item 363, página PDF 181.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": ""
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Fiscalizar e sancionar infração de estabelecimento privado configura poder de polícia, que restringe atividades particulares em benefício coletivo.",
+   "s": "<p>Fiscalizar e sancionar infração de estabelecimento privado configura poder de polícia, que restringe atividades particulares em benefício coletivo.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0363"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0375",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 375,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Controle da administração",
+   "e": "No que toca à Administração Pública, o controle judicial poderá ser exercido por meio de",
+   "o": [
+    "pedido de revisão.",
+    "recurso hierárquico próprio e impróprio.",
+    "mandado de segurança individual e coletivo.",
+    "reclamação administrativa.",
+    "pedido de reconsideração."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 5º, LXIX e LXX",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEPARTAMENTO DE TRÂNSITO DO AMAPÁ DETRAN AP - AP / ASSISTENTE ADMINISTRATIVO / QUESTÃO: 27 — item 375, página PDF 187.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Mandado de segurança individual/coletivo é meio de controle judicial. Os demais instrumentos listados são administrativos.",
+   "s": "<p>Mandado de segurança individual/coletivo é meio de controle judicial. Os demais instrumentos listados são administrativos.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0375"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0380",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 380,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Atos administrativos",
+   "e": "Com referência aos atos administrativos, o desvio de poder",
+   "o": [
+    "torna anulável o ato administrativo.",
+    "é vício que atinge a sua finalidade.",
+    "é termo genérico, tendo como espécie o abuso de poder.",
+    "ocorre quando há excesso nos limites de sua competência.",
+    "tem como exemplo a usurpação de poder."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "nao_se_aplica",
+   "fundamentacao_legal": "Doutrina: abuso de poder, desvio de finalidade",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DO MATO GROSSO DPE MT - MT / DEFENSOR PÚBLICO DE 1ª CLASSE / QUESTÃO: 79 — item 380, página PDF 188.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": ""
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Desvio de poder é desvio da finalidade legal; excesso de poder diz respeito à competência.",
+   "s": "<p>Desvio de poder é desvio da finalidade legal; excesso de poder diz respeito à competência.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0380"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0386",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 386,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "Nos termos da Lei n. 14.133/2021, constituem, dentre outras, modalidades licitatórias aquelas a seguir descritas, EXCETO:",
+   "o": [
+    "tomada de preços.",
+    "leilão.",
+    "concorrência.",
+    "concurso.",
+    "diálogo competitivo."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 28",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 14ª REGIÃO TRT 14 - BR / ANALISTA JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 33 — item 386, página PDF 191.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Tomada de preços não integra as cinco modalidades atuais: pregão, concorrência, concurso, leilão e diálogo competitivo.",
+   "s": "<p>Tomada de preços não integra as cinco modalidades atuais: pregão, concorrência, concurso, leilão e diálogo competitivo.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0386"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0397",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 397,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Serviços públicos",
+   "e": "O princípio da generalidade, quando se refere ao serviço público, encampa a ideia de que",
+   "o": [
+    "o serviço deve ser prestado independentemente do poder aquisitivo do usuário, evitando- se o alijamento deste em relação ao universo da prestação do serviço.",
+    "os serviços devem ser prestados com a maior amplitude possível e sem discriminação aos seus usuários, não se admitindo preferências arbitrárias.",
+    "os serviços devem ser taxados, independentemente do poder aquisitivo de seus usuários e na medida de sua utilização, de forma genérica e impessoal.",
+    "o serviço deve ser prestado, sem interrupção, a um número indeterminado de pessoas, independentemente de suas características jurídicas e pessoais.",
+    "os serviços devem ser contínuos, atualizados em relação aos seus processos tecnológicos e globais, independentemente de sua natureza."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 8.987/1995, art. 6º, § 1º; doutrina",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEFENSORIA PÚBLICA DO ESTADO DO CEARÁ DPE CE - CE / DEFENSOR PÚBLICO DE ENTRÂNCIA INICIAL / QUESTÃO: 74 — item 397, página PDF 195.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Generalidade significa acesso amplo e sem discriminação arbitrária; continuidade e modicidade são princípios distintos.",
+   "s": "<p>Generalidade significa acesso amplo e sem discriminação arbitrária; continuidade e modicidade são princípios distintos.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0397"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0052",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 52,
+   "m": "Orçamento Público",
+   "mo": "Orçamento Público",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "PPA, LDO e LOA",
+   "e": "O instrumento de planejamento de um ente público indica que, no período de 2022 a 2025, serão implementados 21 quilômetros de novos corredores de ônibus, sendo que 11 quilômetros serão implementados na região norte e o restante será implementado na região sul do referido ente. De acordo com a Constituição Federal de 1988, essa informação deve ter sido estabelecida na lei que institui o",
+   "o": [
+    "Orçamento de Investimento que integra a Lei Orçamentária Anual.",
+    "Orçamento Fiscal que integra a Lei Orçamentária Anual.",
+    "Plano Plurianual.",
+    "Orçamento de Investimento que integra a Lei de Diretrizes Orçamentárias.",
+    "Anexo de Metas Fiscais que integra a Lei de Diretrizes Orçamentárias."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 165, § 1º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 23ª REGIÃO TRT 23 - BR / ANALISTA JUDICIÁRIO - ÁREA: ADMINISTRATIVA / QUESTÃO: 52 — item 52, página PDF 30.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "PPA organiza de forma regionalizada diretrizes, objetivos e metas para despesas de capital e programas continuados.",
+   "s": "<p>PPA organiza de forma regionalizada diretrizes, objetivos e metas para despesas de capital e programas continuados.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0052"
+  },
+  {
+   "id": "fcc-acervo-gran-2023-pdf-0563",
+   "prova": "fcc-acervo-gran-2023",
+   "num": 563,
+   "m": "Orçamento Público",
+   "mo": "Orçamento Público",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "PPA, LDO e LOA",
+   "e": "Nos termos dispostos na Constituição Federal de 1988, o Presidente da República poderá enviar mensagem ao Congresso Nacional para propor modificação no projeto da Lei Orçamentária Anual, desde que",
+   "o": [
+    "não iniciada a votação, na Comissão mista permanente de Senadores e Deputados, da parte cuja alteração é proposta.",
+    "não se refira à matéria relacionada a crédito adicional.",
+    "não se refira à anulação de despesa.",
+    "a alteração se limite ao serviço da dívida.",
+    "a alteração se limite a despesas com pessoal e seus encargos."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 166, § 5º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2023 / COMPANHIA PERNAMBUCANA DE GÁS COPERGAS - PE / ANALISTA - ÁREA: CONTADOR / QUESTÃO: 58 — item 563, página PDF 268.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Presidente pode propor modificação enquanto não iniciada a votação da parte correspondente na Comissão mista.",
+   "s": "<p>Presidente pode propor modificação enquanto não iniciada a votação da parte correspondente na Comissão mista.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0563"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0567",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 567,
+   "m": "Orçamento Público",
+   "mo": "Orçamento Público",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "PPA, LDO e LOA",
+   "e": "Nos termos da Constituição Federal, a norma incumbida de orientar a elaboração da Lei Orçamentária Anual é uma",
+   "o": [
+    "lei complementar.",
+    "lei ordinária.",
+    "lei delegada.",
+    "resolução legislativa.",
+    "portaria do órgão central de planejamento."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 165, II e § 2º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / DEPARTAMENTO DE TRÂNSITO DO AMAPÁ DETRAN AP - AP / ANALISTA DE GESTÃO E TRÂNSITO / QUESTÃO: 41 — item 567, página PDF 270.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "A LDO é lei ordinária e orienta a elaboração da LOA.",
+   "s": "<p>A LDO é lei ordinária e orienta a elaboração da LOA.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0567"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0631",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 631,
+   "m": "Orçamento Público",
+   "mo": "Orçamento Público",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "PPA, LDO e LOA",
+   "e": "Constarão do plano plurianual da União:",
+   "o": [
+    "metas e prioridades da administração pública federal.",
+    "diretrizes de política fiscal e respectivas metas.",
+    "diretrizes, objetivos e metas para as despesas de capital.",
+    "orçamento de investimento das estatais.",
+    "disposições acerca de alterações na legislação tributária."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 165, § 1º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 4ª REGIÃO TRT 4 - BR / ANALISTA JUDICIÁRIO - ÁREA ADMINISTRATIVA - ESPECIALIDADE: CONTABILIDADE / QUESTÃO: 45 — item 631, página PDF 298.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "PPA estabelece diretrizes, objetivos e metas regionalizados para despesas de capital e decorrentes e programas continuados.",
+   "s": "<p>PPA estabelece diretrizes, objetivos e metas regionalizados para despesas de capital e decorrentes e programas continuados.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0631"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0639",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 639,
+   "m": "Orçamento Público",
+   "mo": "Orçamento Público",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Princípios orçamentários",
+   "e": "Ao verificar se a Lei Orçamentária Anual contém dispositivo estranho à previsão da receita e à fixação da despesa, o avaliador está considerando o princípio orçamentário denominado:",
+   "o": [
+    "exclusividade.",
+    "unidade.",
+    "discriminação.",
+    "orçamento bruto.",
+    "publicidade."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 165, § 8º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / SECRETARIA DE FAZENDA DO PERNAMBUCO SEFAZ PE - PE / AUDITOR FISCAL DO TESOURO ESTADUAL AFTE / QUESTÃO: 71 — item 639, página PDF 300.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Exclusividade: LOA não traz matéria estranha à previsão de receitas e fixação de despesas, salvo autorizações expressas do dispositivo.",
+   "s": "<p>Exclusividade: LOA não traz matéria estranha à previsão de receitas e fixação de despesas, salvo autorizações expressas do dispositivo.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0639"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0692",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 692,
+   "m": "Orçamento Público",
+   "mo": "Orçamento Público",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Princípios orçamentários",
+   "e": "O princípio do orçamento bruto determina a inclusão de receitas e despesas",
+   "o": [
+    "por seus valores líquidos.",
+    "conforme originalmente rascunhadas por cada unidade orçamentária.",
+    "sem deduções ou compensações.",
+    "a cada exercício fiscal novamente na Lei Orçamentária.",
+    "todos em uma única Lei Orçamentária Anual."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 4.320/1964, art. 6º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 5ª REGIÃO TRT 5 - BR / ANALISTA JUDICIÁRIO - ÁREA CONTABILIDADE / QUESTÃO: 39 — item 692, página PDF 323.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "Orçamento bruto: receitas e despesas constam pelo total, vedadas deduções.",
+   "s": "<p>Orçamento bruto: receitas e despesas constam pelo total, vedadas deduções.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0692"
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0742",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 742,
+   "m": "Orçamento Público",
+   "mo": "Orçamento Público",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "PPA, LDO e LOA",
+   "e": "O orçamento fiscal",
+   "o": [
+    "está compreendido na Lei Orçamentária Anual.",
+    "não engloba entidades da administração indireta.",
+    "abrange os gastos da seguridade social.",
+    "é capítulo do plano plurianual.",
+    "é o somatório dos recursos destinados à atividade de fiscalização."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, art. 165, § 5º, I",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / PROCURADORIA GERAL DO ESTADO PGE AM - AM / TÉCNICO EM GESTÃO PROCURATORIAL - ÁREA: ADMINISTRAÇÃO / QUESTÃO: 33 — item 742, página PDF 344.",
+    "gabarito": "Gabarito do acervo fornecido (fonte secundária, não confirmado como oficial definitivo); resposta revisada pelo ChatGPT.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "status_legislativo",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revisão individual das alternativas e do gabarito do acervo no corte do edital. Não confirmado como gabarito oficial definitivo."
+    }
+   ],
+   "r": "LOA compreende orçamento fiscal, de investimento das estatais e da seguridade social.",
+   "s": "<p>LOA compreende orçamento fiscal, de investimento das estatais e da seguridade social.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0742"
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0003-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 3,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nA Administração pretende licitar a aquisição de bens comuns, com especificações objetivamente definidas, sem se tratar de hipótese de contratação direta. A modalidade é escolhida",
+   "o": [
+    "pelo valor estimado, mediante convite ou tomada de preços.",
+    "pelo maior ou menor número de interessados, exclusivamente.",
+    "pelo critério da autoridade, podendo utilizar o leilão para adquirir os bens.",
+    "obrigatoriamente pela concorrência, qualquer que seja o objeto.",
+    "pela natureza do objeto, sendo obrigatório o pregão nessa hipótese."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, arts. 6º, XLI e XXXVIII, 28 e 29",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 3, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "A regra de seleção por faixa de valor não corresponde ao novo regime; enunciado e alternativas refeitos."
+    }
+   ],
+   "r": "O pregão é obrigatório para bens e serviços comuns, nos termos do art. 29. O valor não define modalidade como na antiga Lei 8.666.",
+   "s": "<p>O pregão é obrigatório para bens e serviços comuns, nos termos do art. 29. O valor não define modalidade como na antiga Lei 8.666.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0003",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0003",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "E",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "A regra de seleção por faixa de valor não corresponde ao novo regime; enunciado e alternativas refeitos.",
+    "norma": "Lei 14.133/2021, arts. 6º, XLI e XXXVIII, 28 e 29",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0011-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 11,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nEm pregão regido pela Lei 14.133/2021, um licitante impugna o procedimento por ter sido realizado o julgamento das propostas antes da análise da habilitação. O edital não prevê inversão excepcional das fases. A impugnação",
+   "o": [
+    "procede, pois a habilitação deve sempre anteceder o julgamento.",
+    "procede se o valor estimado exceder o limite da concorrência.",
+    "procede, pois apenas no diálogo competitivo é permitido julgar antes da habilitação.",
+    "improcede, pois o julgamento antecede a habilitação na ordem legal ordinária.",
+    "improcede apenas se forem examinados os documentos de habilitação de todos os licitantes."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 17, IV e V e § 1º",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 11, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Lei 10.520/2002 revogada. Corrigida a premissa sobre a antiga inversão de fases."
+    }
+   ],
+   "r": "Ordem ordinária: julgamento e depois habilitação. A habilitação antecipada só é possível com os requisitos do § 1º.",
+   "s": "<p>Ordem ordinária: julgamento e depois habilitação. A habilitação antecipada só é possível com os requisitos do § 1º.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0011",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0011",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "D",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Lei 10.520/2002 revogada. Corrigida a premissa sobre a antiga inversão de fases.",
+    "norma": "Lei 14.133/2021, art. 17, IV e V e § 1º",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0013-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 13,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nDurante a reforma de uma escola pública, contratada sob a Lei 14.133/2021, constata-se a necessidade justificada de acréscimo quantitativo de 40% do valor inicial atualizado do contrato, sem transfigurar seu objeto. A Administração",
+   "o": [
+    "deve realizar nova licitação, porque todo acréscimo é limitado a 25%.",
+    "pode impor o acréscimo unilateral, pois se trata de reforma de edifício e o percentual não ultrapassa 50%.",
+    "depende necessariamente de anuência do contratado, mesmo dentro do limite legal.",
+    "pode também impor supressão de 40% nas mesmas condições.",
+    "pode aumentar o objeto em até 100% sem justificativa."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, arts. 124, I, b; 125 e 126",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 13, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Lei revogada substituída; percentual, condição de reforma e vedação à transfiguração explicitados."
+    }
+   ],
+   "r": "Reforma de edifício/equipamento permite acréscimos de até 50%; supressões continuam limitadas a 25% em alterações unilaterais.",
+   "s": "<p>Reforma de edifício/equipamento permite acréscimos de até 50%; supressões continuam limitadas a 25% em alterações unilaterais.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0013",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0013",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "B",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Lei revogada substituída; percentual, condição de reforma e vedação à transfiguração explicitados.",
+    "norma": "Lei 14.133/2021, arts. 124, I, b; 125 e 126",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0025-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 25,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nEm pregão para aquisição de bens comuns, pelo critério de menor preço, a Administração fixou prazo de nove dias úteis para apresentação de propostas, contado da divulgação do edital. O prazo é",
+   "o": [
+    "ilegal, pois o mínimo é quinze dias úteis.",
+    "legal, pois o mínimo aplicável é oito dias úteis.",
+    "ilegal, pois o mínimo é dez dias úteis.",
+    "legal, pois o máximo é cinco dias úteis.",
+    "legal apenas se a contratação for por dispensa."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 55, I, a",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 25, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Substituída a Lei 10.520 pelo art. 55 e especificado o objeto e critério para evitar generalização."
+    }
+   ],
+   "r": "Para aquisição de bens com menor preço ou maior desconto, o prazo mínimo é oito dias úteis.",
+   "s": "<p>Para aquisição de bens com menor preço ou maior desconto, o prazo mínimo é oito dias úteis.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0025",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0025",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "B",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Substituída a Lei 10.520 pelo art. 55 e especificado o objeto e critério para evitar generalização.",
+    "norma": "Lei 14.133/2021, art. 55, I, a",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0041-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 41,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nNa execução de uma licitação regida pela Lei 14.133/2021, o agente de contratação deve observar as exigências previamente estabelecidas no edital, sem inovar arbitrariamente durante o certame. Essa obrigação exprime o princípio",
+   "o": [
+    "da adjudicação compulsória, que obriga sempre a celebração do contrato.",
+    "do sigilo obrigatório do orçamento em todas as hipóteses.",
+    "do julgamento objetivo, que restringe todo certame ao menor preço.",
+    "da vinculação ao edital.",
+    "da competitividade, que impede toda exigência de qualificação."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 5º",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 41, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Atualizado o nome do princípio e corrigidos distratores para a nova lei."
+    }
+   ],
+   "r": "Vinculação ao edital: Administração e licitantes devem respeitar regras válidas do instrumento convocatório.",
+   "s": "<p>Vinculação ao edital: Administração e licitantes devem respeitar regras válidas do instrumento convocatório.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0041",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0041",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "D",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Atualizado o nome do princípio e corrigidos distratores para a nova lei.",
+    "norma": "Lei 14.133/2021, art. 5º",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0051-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 51,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nUma contratada deixou injustificadamente de cumprir cláusulas de um contrato administrativo regido pela Lei 14.133/2021. A Administração, consideradas a gravidade e as circunstâncias da infração, pode",
+   "o": [
+    "apenas aplicar advertência, vedada a extinção contratual.",
+    "promover a extinção do contrato, por ato unilateral escrito quando cabível, formalmente motivado e assegurados contraditório e ampla defesa.",
+    "extinguir o contrato verbalmente, sem processo.",
+    "anular obrigatoriamente a licitação por fato superveniente.",
+    "extinguir o contrato sem permitir defesa, ainda que a culpa seja controvertida."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 137, I; art. 138",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 51, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Atualizada terminologia de rescisão para extinção e garantias do processo."
+    }
+   ],
+   "r": "Descumprimento de normas, cláusulas, especificações, projetos ou prazos é motivo legal de extinção; exige motivação, contraditório e ampla defesa.",
+   "s": "<p>Descumprimento de normas, cláusulas, especificações, projetos ou prazos é motivo legal de extinção; exige motivação, contraditório e ampla defesa.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0051",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0051",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "B",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Atualizada terminologia de rescisão para extinção e garantias do processo.",
+    "norma": "Lei 14.133/2021, art. 137, I; art. 138",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0061-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 61,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nEm licitação regida pela Lei 14.133/2021, o licitante pretende recorrer do julgamento das propostas e da habilitação. A respeito do recurso,",
+   "o": [
+    "a intenção deve ser apresentada somente após a homologação.",
+    "as razões devem ser apresentadas oralmente na mesma sessão.",
+    "o prazo para razões é de quinze dias corridos.",
+    "a intenção de recorrer deve ser manifestada imediatamente, sob pena de preclusão, sendo o prazo das razões recursais de três dias úteis, na forma da lei.",
+    "é vedado recurso contra julgamento das propostas."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 165, I, b e c e § 1º, I",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 61, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Revogada Lei 10.520; ajustadas manifestação de intenção e contagem de prazo."
+    }
+   ],
+   "r": "O art. 165 exige manifestação imediata de intenção nos casos de julgamento e habilitação/inabilitação; razões recursais em três dias úteis, contados conforme § 1º.",
+   "s": "<p>O art. 165 exige manifestação imediata de intenção nos casos de julgamento e habilitação/inabilitação; razões recursais em três dias úteis, contados conforme § 1º.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0061",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0061",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "D",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Revogada Lei 10.520; ajustadas manifestação de intenção e contagem de prazo.",
+    "norma": "Lei 14.133/2021, art. 165, I, b e c e § 1º, I",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0064-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 64,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nEm um novo procedimento de contratação iniciado sob a Lei 14.133/2021, a unidade administrativa cogita usar a modalidade convite. Duas empresas questionam a ausência de convite. Considerando exclusivamente esse regime,",
+   "o": [
+    "a modalidade convite não pode ser utilizada, por não integrar o rol legal de modalidades.",
+    "apenas empresa cadastrada com trinta horas de antecedência pode participar do convite.",
+    "o convite integra o rol quando o valor for inferior ao limite da dispensa.",
+    "o edital pode criar modalidade convite se houver três propostas.",
+    "a unidade poderá combinar convite e tomada de preços por decisão motivada."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 28, caput e § 2º",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 64, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Convite extinto; não reaproveitada a antiga regra de cadastramento."
+    }
+   ],
+   "r": "As modalidades são taxativas: pregão, concorrência, concurso, leilão e diálogo competitivo; não se criam ou combinam modalidades.",
+   "s": "<p>As modalidades são taxativas: pregão, concorrência, concurso, leilão e diálogo competitivo; não se criam ou combinam modalidades.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0064",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0064",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "A",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Convite extinto; não reaproveitada a antiga regra de cadastramento.",
+    "norma": "Lei 14.133/2021, art. 28, caput e § 2º",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2018-csv-administrativo-0071-adapt-v1",
+   "prova": "fcc-acervo-csv-2018",
+   "num": 71,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2018 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nPara contrato administrativo ordinário regido pela Lei 14.133/2021, que não se enquadre em hipótese de urgência, a divulgação no Portal Nacional de Contratações Públicas é requisito de",
+   "o": [
+    "existência do contrato e deve ocorrer antes de sua assinatura.",
+    "vigência, sem prazo legal.",
+    "eficácia, observado o prazo de vinte dias úteis após licitação ou dez dias úteis em contratação direta.",
+    "validade, exclusivamente, em até cinco dias corridos.",
+    "mera publicidade facultativa."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 94, caput, I e II e § 1º",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 71, ano 2018; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "O antigo extrato no Diário Oficial foi substituído pelo regime de divulgação do PNCP."
+    }
+   ],
+   "r": "A divulgação no PNCP constitui condição de eficácia. Urgência é exceção: eficácia na assinatura, sem afastar o dever de divulgação no prazo legal.",
+   "s": "<p>A divulgação no PNCP constitui condição de eficácia. Urgência é exceção: eficácia na assinatura, sem afastar o dever de divulgação no prazo legal.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0071",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0071",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "C",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "O antigo extrato no Diário Oficial foi substituído pelo regime de divulgação do PNCP.",
+    "norma": "Lei 14.133/2021, art. 94, caput, I e II e § 1º",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2017-csv-administrativo-0077-adapt-v1",
+   "prova": "fcc-acervo-csv-2017",
+   "num": 77,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2017 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nO Município pretende vender imóvel de sua propriedade, regularmente desafetado, não adquirido por procedimento judicial ou dação em pagamento. Não ocorre hipótese legal de licitação dispensada. Para a alienação, a Lei 14.133/2021 exige",
+   "o": [
+    "somente avaliação do imóvel e convite.",
+    "apenas autorização do prefeito, independentemente de avaliação.",
+    "licitação na modalidade pregão, sendo vedada avaliação prévia.",
+    "concorrência obrigatória e ausência de autorização legislativa.",
+    "interesse público devidamente justificado, avaliação prévia, autorização legislativa e licitação por leilão."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 76, caput e I",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 77, ano 2017; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Atualizada a modalidade de alienação e explicitadas exceções relevantes."
+    }
+   ],
+   "r": "Alienação de imóvel segue, em regra, avaliação, interesse público, autorização legislativa e leilão; a lei prevê hipóteses específicas de dispensa e exceções.",
+   "s": "<p>Alienação de imóvel segue, em regra, avaliação, interesse público, autorização legislativa e leilão; a lei prevê hipóteses específicas de dispensa e exceções.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0077",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0077",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "E",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Atualizada a modalidade de alienação e explicitadas exceções relevantes.",
+    "norma": "Lei 14.133/2021, art. 76, caput e I",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2017-csv-administrativo-0126-adapt-v1",
+   "prova": "fcc-acervo-csv-2017",
+   "num": 126,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2017 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nUm órgão federal precisa adquirir móveis de escritório com padrões de desempenho e qualidade objetivamente definidos, por especificações usuais de mercado. Não se trata de contratação direta. A modalidade cabível é",
+   "o": [
+    "tomada de preços.",
+    "convite.",
+    "leilão.",
+    "concurso.",
+    "pregão."
+   ],
+   "a": 4,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, arts. 6º, XIII e XLI, e 29",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 126, ano 2017; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "E",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Retiradas modalidades extintas e exigência indevida de registro de preços."
+    }
+   ],
+   "r": "Bens comuns demandam pregão; a faixa de preço não define a modalidade.",
+   "s": "<p>Bens comuns demandam pregão; a faixa de preço não define a modalidade.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0126",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0126",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "E",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Retiradas modalidades extintas e exigência indevida de registro de preços.",
+    "norma": "Lei 14.133/2021, arts. 6º, XIII e XLI, e 29",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2017-csv-administrativo-0240-adapt-v1",
+   "prova": "fcc-acervo-csv-2017",
+   "num": 240,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2017 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nEmpresas constituem consórcio para participar de licitação regida pela Lei 14.133/2021. No que diz respeito aos atos praticados em consórcio, respondem",
+   "o": [
+    "solidariamente, tanto na fase de licitação quanto na de execução do contrato.",
+    "subsidiariamente e somente na fase de execução.",
+    "solidariamente na licitação e subsidiariamente na execução.",
+    "individualmente em qualquer situação, conforme as cotas.",
+    "solidariamente apenas a empresa líder."
+   ],
+   "a": 0,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 15, V",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 240, ano 2017; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "A",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Atualizado fundamento legal e explicitadas as duas fases."
+    }
+   ],
+   "r": "A responsabilidade dos integrantes é solidária pelos atos em consórcio na licitação e na execução.",
+   "s": "<p>A responsabilidade dos integrantes é solidária pelos atos em consórcio na licitação e na execução.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0240",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0240",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "A",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Atualizado fundamento legal e explicitadas as duas fases.",
+    "norma": "Lei 14.133/2021, art. 15, V",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2017-csv-administrativo-0274-adapt-v1",
+   "prova": "fcc-acervo-csv-2017",
+   "num": 274,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2017 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nUm edital de concorrência regido pela Lei 14.133/2021 apresenta cláusula que uma empresa considera irregular. Em relação à impugnação do edital, é correto afirmar:",
+   "o": [
+    "somente licitante previamente habilitado tem legitimidade.",
+    "qualquer pessoa é parte legítima, devendo protocolar pedido até três dias úteis antes da abertura do certame.",
+    "o pedido só pode ser apresentado após a abertura das propostas.",
+    "o prazo é de dez dias corridos após a homologação.",
+    "a resposta pode ser divulgada depois da abertura, sem qualquer limite."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 164, caput e parágrafo único",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesAdministrativoFCC.csv, registro 274, ano 2017; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Reescrita a questão com legitimidade, prazo e resposta do novo regime."
+    }
+   ],
+   "r": "Qualquer pessoa pode impugnar ou pedir esclarecimento até três dias úteis antes da abertura; resposta em até três dias úteis, limitada ao último dia útil anterior à abertura.",
+   "s": "<p>Qualquer pessoa pode impugnar ou pedir esclarecimento até três dias úteis antes da abertura; resposta em até três dias úteis, limitada ao último dia útil anterior à abertura.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-administrativo-0274",
+   "adaptacao_legislativa": {
+    "id_original": "csv-administrativo-0274",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "B",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Reescrita a questão com legitimidade, prazo e resposta do novo regime.",
+    "norma": "Lei 14.133/2021, art. 164, caput e parágrafo único",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0327-adapt-v1",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 327,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2022 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nEm alterações unilaterais quantitativas de contratos regidos pela Lei 14.133/2021, o contratado deve aceitar, nas mesmas condições contratuais, acréscimos ou supressões até qual percentual do valor inicial atualizado, e qual o limite específico para acréscimos em reforma de edifício ou equipamento?",
+   "o": [
+    "15% e 25%.",
+    "20% e 50%.",
+    "25% e 50%.",
+    "25% e 75%.",
+    "50% e 75%."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 125",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL DE CONTAS DE GOIÁS TCE GO - GO / ANALISTA DE CONTROLE EXTERNO - ÁREA: TECNOLOGIA DA INFORMAÇÃO / QUESTÃO: 100 — item 327, página PDF 166.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Atualizada a Lei 8.666/1993 para art. 125 da Lei 14.133/2021; excluída premissa inadequada sobre equilíbrio."
+    }
+   ],
+   "r": "Regra: 25% para acréscimos e supressões; reforma de edifício/equipamento: 50% somente para acréscimos.",
+   "s": "<p>Regra: 25% para acréscimos e supressões; reforma de edifício/equipamento: 50% somente para acréscimos.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0327",
+   "adaptacao_legislativa": {
+    "id_original": "pdf-0327",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "C",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Atualizada a Lei 8.666/1993 para art. 125 da Lei 14.133/2021; excluída premissa inadequada sobre equilíbrio.",
+    "norma": "Lei 14.133/2021, art. 125",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0392-adapt-v1",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 392,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Licitações e contratos",
+   "e": "FCC — 2022 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nA Lei 14.133/2021 define como modalidades de licitação o pregão e a concorrência, além de",
+   "o": [
+    "leilão, convite e compra direta.",
+    "tomada de preços, concurso e pregão reverso.",
+    "concurso, leilão e diálogo competitivo.",
+    "convite, credenciamento e leilão.",
+    "registro de preços, concurso e diálogo competitivo."
+   ],
+   "a": 2,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 14.133/2021, art. 28",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL DE CONTAS DE GOIÁS TCE GO - GO / ANALISTA DE CONTROLE EXTERNO - ÁREA: TECNOLOGIA DA INFORMAÇÃO / QUESTÃO: 99 — item 392, página PDF 194.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "C",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Refeito o rol de modalidades da lei revogada e as alternativas."
+    }
+   ],
+   "r": "Cinco modalidades: pregão, concorrência, concurso, leilão e diálogo competitivo. Credenciamento e SRP são procedimentos auxiliares.",
+   "s": "<p>Cinco modalidades: pregão, concorrência, concurso, leilão e diálogo competitivo. Credenciamento e SRP são procedimentos auxiliares.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0392",
+   "adaptacao_legislativa": {
+    "id_original": "pdf-0392",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "C",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Refeito o rol de modalidades da lei revogada e as alternativas.",
+    "norma": "Lei 14.133/2021, art. 28",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-csv-2017-csv-constitucional-0265-adapt-v1",
+   "prova": "fcc-acervo-csv-2017",
+   "num": 265,
+   "m": "Direito Constitucional",
+   "mo": "Direito Constitucional",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Nacionalidade",
+   "e": "FCC — 2017 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nUm brasileiro naturalizado foi condenado no exterior por comprovado envolvimento em tráfico ilícito de entorpecentes praticado após a naturalização. Considerando a Constituição Federal, na redação vigente em 30/10/2026, relativa à extradição e à perda da nacionalidade, é correto afirmar que",
+   "o": [
+    "é brasileiro nato e não admite extradição.",
+    "a naturalização é cancelada automaticamente por decisão administrativa.",
+    "nenhum brasileiro naturalizado pode ser extraditado por fato posterior à naturalização.",
+    "pode ser extraditado na forma da lei; o cancelamento da naturalização por sentença judicial exige fraude no processo de naturalização ou atentado contra a ordem constitucional e o Estado Democrático.",
+    "perde automaticamente a nacionalidade brasileira ao adquirir outra nacionalidade."
+   ],
+   "a": 3,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "CF, arts. 12, § 4º, I e 5º, LI; EC 131/2023",
+   "fonte_oficial": {
+    "prova": "FCC atribuída pelo CSV questoesConstitucionalFCC.csv, registro 265, ano 2017; órgão e prova não informados.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc131.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "D",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "EC 131/2023: retirada hipótese de atividade nociva ao interesse nacional e alterada regra de perda da nacionalidade."
+    }
+   ],
+   "r": "Naturalizado pode ser extraditado por comprovado envolvimento em tráfico ilícito, na forma legal, mesmo após naturalização. Cancelamento judicial da naturalização exige fraude no processo ou atentado à ordem constitucional e ao Estado Democrático; velha hipótese de atividade nociva saiu do texto.",
+   "s": "<p>Naturalizado pode ser extraditado por comprovado envolvimento em tráfico ilícito, na forma legal, mesmo após naturalização. Cancelamento judicial da naturalização exige fraude no processo ou atentado à ordem constitucional e ao Estado Democrático; velha hipótese de atividade nociva saiu do texto.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "csv-constitucional-0265",
+   "adaptacao_legislativa": {
+    "id_original": "csv-constitucional-0265",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "D",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "EC 131/2023: retirada hipótese de atividade nociva ao interesse nacional e alterada regra de perda da nacionalidade.",
+    "norma": "CF, arts. 12, § 4º, I e 5º, LI; EC 131/2023",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc131.htm",
+    "data": "2026-12-19"
+   }
+  },
+  {
+   "id": "fcc-acervo-gran-2022-pdf-0347-adapt-v1",
+   "prova": "fcc-acervo-gran-2022",
+   "num": 347,
+   "m": "Direito Administrativo",
+   "mo": "Direito Administrativo",
+   "grupo": "especificas",
+   "parte": "Conhecimentos Específicos",
+   "t": "Atos administrativos",
+   "e": "FCC — 2022 — corrigida para a legislação vigente em 30/10/2026 (adaptação não oficial).\n\nNo âmbito federal, quanto a ato administrativo de efeitos favoráveis a seu destinatário de boa-fé e sem efeitos patrimoniais contínuos, o direito da Administração de anulá-lo",
+   "o": [
+    "decai em dez anos da prática do ato.",
+    "decai em cinco anos da data da prática do ato.",
+    "decai em noventa dias da publicação.",
+    "não se submete à decadência.",
+    "prescreve em cento e vinte dias."
+   ],
+   "a": 1,
+   "ocr": false,
+   "status_legislativo": "atualizada",
+   "fundamentacao_legal": "Lei 9.784/1999, art. 54 e § 1º",
+   "fonte_oficial": {
+    "prova": "FCC, conforme identificação no e-book Gran de 11/2023 — FUNDAÇÃO CARLOS CHAGAS - FCC 2022 / TRIBUNAL REGIONAL DO TRABALHO DA 5ª REGIÃO TRT 5 - BR / ANALISTA JUDICIÁRIO - ÁREA CONTABILIDADE / QUESTÃO: 51 — item 347, página PDF 174.",
+    "gabarito": "Gabarito da versão adaptada elaborado e conferido pelo ChatGPT; não oficial FCC.",
+    "legislacao": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
+   },
+   "data_ultima_revisao": "2026-12-19",
+   "corte_legislativo": "2026-10-30",
+   "gabarito_original": "B",
+   "gabarito_original_tipo": "acervo_secundario",
+   "historico_revisoes": [
+    {
+     "data": "2026-12-19",
+     "autor": "ChatGPT",
+     "campos": [
+      "e",
+      "o",
+      "a",
+      "fundamentacao_legal"
+     ],
+     "resumo": "Incluída delimitação de boa-fé e ausência de efeitos patrimoniais contínuos para eliminar generalização imprecisa da questão histórica."
+    }
+   ],
+   "r": "Em regra o prazo decadencial federal é de cinco anos, salvo comprovada má-fé; efeitos patrimoniais contínuos contam do primeiro pagamento.",
+   "s": "<p>Em regra o prazo decadencial federal é de cinco anos, salvo comprovada má-fé; efeitos patrimoniais contínuos contam do primeiro pagamento.</p>",
+   "acervo_curado": true,
+   "referencia_acervo": "pdf-0347",
+   "adaptacao_legislativa": {
+    "id_original": "pdf-0347",
+    "versao": 1,
+    "alterou_enunciado": true,
+    "alterou_alternativas": true,
+    "alterou_gabarito": false,
+    "gabarito_adaptado": "B",
+    "gabarito_adaptado_oficial": false,
+    "resumo": "Incluída delimitação de boa-fé e ausência de efeitos patrimoniais contínuos para eliminar generalização imprecisa da questão histórica.",
+    "norma": "Lei 9.784/1999, art. 54 e § 1º",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+    "data": "2026-12-19"
+   }
   }
  ],
  "relatorio": [
@@ -39190,6 +42699,77 @@
    "gabarito": "preliminar",
    "materias": {
     "Direito Administrativo": 1
+   }
+  },
+  {
+   "prova": "fcc-acervo-csv-2017",
+   "orgao": "Acervo complementar · CSV fornecido",
+   "ano": 2017,
+   "previstas": 5,
+   "extraidas": 5,
+   "importadas": 5,
+   "duplicadas": 0,
+   "com_pendencia": 0,
+   "pendencias": [
+    "Recorte complementar, gabaritos do acervo secundário revisados; versões adaptadas não oficiais; caderno original definitivo não confirmado."
+   ],
+   "gabarito": "revisado_acervo",
+   "materias": {
+    "Direito Administrativo": 4,
+    "Direito Constitucional": 1
+   }
+  },
+  {
+   "prova": "fcc-acervo-csv-2018",
+   "orgao": "Acervo complementar · CSV fornecido",
+   "ano": 2018,
+   "previstas": 9,
+   "extraidas": 9,
+   "importadas": 9,
+   "duplicadas": 0,
+   "com_pendencia": 0,
+   "pendencias": [
+    "Recorte complementar, gabaritos do acervo secundário revisados; versões adaptadas não oficiais; caderno original definitivo não confirmado."
+   ],
+   "gabarito": "revisado_acervo",
+   "materias": {
+    "Direito Administrativo": 9
+   }
+  },
+  {
+   "prova": "fcc-acervo-gran-2022",
+   "orgao": "Acervo complementar · Gran",
+   "ano": 2022,
+   "previstas": 54,
+   "extraidas": 54,
+   "importadas": 54,
+   "duplicadas": 0,
+   "com_pendencia": 0,
+   "pendencias": [
+    "Recorte complementar, gabaritos do acervo secundário revisados; versões adaptadas não oficiais; caderno original definitivo não confirmado."
+   ],
+   "gabarito": "revisado_acervo",
+   "materias": {
+    "Direito Constitucional": 24,
+    "Direito Administrativo": 24,
+    "Orçamento Público": 6
+   }
+  },
+  {
+   "prova": "fcc-acervo-gran-2023",
+   "orgao": "Acervo complementar · Gran",
+   "ano": 2023,
+   "previstas": 1,
+   "extraidas": 1,
+   "importadas": 1,
+   "duplicadas": 0,
+   "com_pendencia": 0,
+   "pendencias": [
+    "Recorte complementar, gabaritos do acervo secundário revisados; versões adaptadas não oficiais; caderno original definitivo não confirmado."
+   ],
+   "gabarito": "revisado_acervo",
+   "materias": {
+    "Orçamento Público": 1
    }
   }
  ]

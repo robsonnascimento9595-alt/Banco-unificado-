@@ -12,7 +12,7 @@
 // Begin the question download while the browser parses the interface. No remote
 // account or cloud sync is required to open the locally saved study session.
 window.__buBankRequest=(async()=>{
- const url='dados/banco.json?rev=15-20261216',key=new URL('dados/banco.json',location.href).href;
+ const url='dados/banco.json?rev=23-acervo-20261219',key=new URL('dados/banco.json',location.href).href;
  let refresh=false;try{refresh=sessionStorage.getItem('bu-refresh-bank')==='1';sessionStorage.removeItem('bu-refresh-bank')}catch(_){}
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
  const read=async r=>{if(!r?.ok)throw Error('Acervo indisponível');const j=await r.json();if(!Array.isArray(j.questoes)||!Array.isArray(j.provas)||!Number.isFinite(j.versao))throw Error('Formato de acervo inválido');return j};
@@ -3655,6 +3655,8 @@ const buDisciplinaExcluida=q=>/^(inform[aá]tica|matem[aá]tica(?: e racioc[ií]
 function escopoQuestao(q){
  if(!q||buDisciplinaExcluida(q))return 'outros';
  const p=PROVAS[q.prova];
+ // O acervo antigo somente entra como complemento após aprovação individual explícita.
+ if(p?.curadoria_acervo===true&&q.acervo_curado===true&&['atualizada','nao_se_aplica'].includes(q.status_legislativo)&&!q.anulada&&Number.isInteger(q.a)&&q.a>=0&&q.a<5)return 'dpe';
  if(!p||p.banca!=='FCC'||(Number(p.ano)<2025&&!(/DPE.?AM|Defensoria Pública do Estado do Amazonas/i.test([p.orgao,p.concurso].join(' '))&&Number(p.ano)>=2019))||Number(p.ano)>2026)return 'outros';
  return questaoDpeAm(q)||Object.values(DPE_AM_IDS).some(ids=>ids.includes(q.id))?'dpe':'outros';
 }
@@ -3892,6 +3894,7 @@ const canCorrect=q=>gab(q)!=='pend';
 const BU_GAB_ADAPTADO='Gabarito adaptado — não oficial';
 function buGabaritoRotulo(q,g=gab(q)){
   if(buFccAdaptada(q))return g==='pend'?'Correção adaptada pendente — não oficial':BU_GAB_ADAPTADO;
+  if(q.acervo_curado)return 'Gabarito revisado do acervo secundário — definitivo não confirmado';
   return {prov:GABTXT.preliminar,pos:GABTXT.pos_recursos,def:GABTXT.definitivo,prop:q.origem==='autoral'?'Gabarito autoral — não oficial':'Comentário didático'}[g]||(PROVAS[q.prova]?.gabarito==='a_confirmar'?GABTXT.a_confirmar:GABTXT.aguardando);
 }
 const isOk=(q,k)=>!!q.anulada||k===q.a;
@@ -4164,7 +4167,7 @@ function stemHTML(q){
   const ctr={i:0},out=[];let items=[];const flush=()=>{if(items.length){out.push(`<div class="its">${items.join('')}</div>`);items=[]}};
   q.e.split('\n').forEach(ln=>{const m=/^(I|II|III|IV|V|VI)[.\-–)]\s*(.*)$/.exec(ln);if(m){items.push(`<div class="it" data-k="${m[1]}"><span class="rn">${m[1]}.</span><div class="itt">${words(m[2],'s',ctr)}</div><button class="vb" data-act="vb" aria-label="Item ${m[1]}: verdadeiro ou falso"></button></div>`)}else{flush();out.push(`<div>${words(ln,'s',ctr)}</div>`)}});flush();return out.join('')}
 const buFccAdaptada=q=>!!(q.adaptacao_legislativa?.alterou_enunciado||q.adaptacao_legislativa?.alterou_alternativas||q.adaptacao_legislativa?.alterou_gabarito||(q.gabarito_original&&q.a!=null&&String(q.gabarito_original).trim().toUpperCase()!=='ABCDE'[q.a]));
-const buFccRotulo=q=>buFccAdaptada(q)?'FCC — adaptada à legislação (não é gabarito oficial da versão adaptada)':q.status_legislativo==='atualizada'?'FCC — atualizada (revisão legislativa)':q.status_legislativo==='pendente_revisao'?'FCC — revisão pendente':q.status_legislativo==='nao_se_aplica'?'FCC — original (teoria)':'FCC — original';
+const buFccRotulo=q=>buFccAdaptada(q)?'FCC — adaptada à legislação (não é gabarito oficial da versão adaptada)':q.acervo_curado?'FCC conforme acervo complementar — gabarito revisado, não oficial definitivo':q.status_legislativo==='atualizada'?'FCC — atualizada (revisão legislativa)':q.status_legislativo==='pendente_revisao'?'FCC — revisão pendente':q.status_legislativo==='nao_se_aplica'?'FCC — original (teoria)':'FCC — original';
 const fonte=q=>{const p=PROVAS[q.prova]||{};if(q.origem==='autoral'||q.autoria)return ['Autoral: '+(q.autoria||'não identificada'),q.ano||'ano não cadastrado','Prova-alvo: '+(q.prova_alvo||'não cadastrada'),'Não oficial FCC'].join(' • ');return [p.banca==='FCC'?buFccRotulo(q):p.banca||'Origem não confirmada',p.ano,p.orgao||p.concurso,p.cargo,p.tipo?'Tipo '+p.tipo:null,q.num?'Q'+q.num:null].filter(Boolean).join(' • ')};
 const fonteLonga=q=>{if(q.origem==='autoral')return fonte(q);const p=PROVAS[q.prova]||{};return[p.banca,p.concurso,p.ano,p.cargo?'Cargo '+p.cargo:'',p.tipo?'tipo '+p.tipo:'','Questão '+q.num].filter(Boolean).join(' · ')};
 
@@ -4172,6 +4175,7 @@ const fonteLonga=q=>{if(q.origem==='autoral')return fonte(q);const p=PROVAS[q.pr
 function buOrigemHTML(q){
   if(q?.origem==='autoral')return '<div class="bu-origem"><b>Autoral · '+esc(q.autoria||'Autoria não identificada')+'</b><span>Treino DPE-AM · Não oficial FCC · revisão cruzada pendente</span></div>';
   const p=PROVAS[q?.prova];if(!p||p.banca!=='FCC'||q.origem==='autoral'||q.autoria)return '';
+  if(p.curadoria_acervo&&q.acervo_curado)return `<div class="bu-origem"><b>${esc(p.ano+' · '+(buFccAdaptada(q)?'FCC — corrigida para a legislação (adaptação não oficial)':'FCC conforme acervo fornecido · revisão individual'))}</b><span>${esc(q.fonte_oficial?.prova||p.orgao)} · Gabarito definitivo não confirmado</span></div>`;
   const org=p.orgao||p.concurso,nome=p.concurso&&p.concurso!==org?p.concurso:'';
   return `<div class="bu-origem"><b>${esc([p.banca,p.ano,org].filter(Boolean).join(' · '))}</b>${nome?`<span>${esc(nome)}</span>`:''}</div>`;
 }
