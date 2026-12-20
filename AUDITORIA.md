@@ -1,23 +1,28 @@
-# 🤖 Auditoria diária — 2026-12-19
+# 🤖 Auditoria diária — 2026-12-20
 
-🔴 0 erros · 🟡 12 alertas · ⚪ 0 avisos
+🔴 0 erros · 🟡 17 alertas · ⚪ 0 avisos
 
 > Feito por robô, sem IA: confere fatos (lei oficial mudou? trecho riscado existe? gabarito bate? recurso sumiu?). Ele NÃO julga se uma explicação está juridicamente certa — isso continua sendo leitura humana/IA.
 
-## 🟡 Alertas (12)
+## 🟡 Alertas (17)
 
-- **Leis** · `Constituição Federal (fonte da Lei Seca)` — Não consegui baixar (HTTP 404). Fonte: https://www2.camara.leg.br/atividade-legislativa/legislacao/constituicao1988/arquivos/copy_of_constituicaotextoatualizado_ec-142
-- **Leis** · `Normas complementares (fonte da Lei Seca)` — Não consegui baixar (fetch failed). Fonte: https://transparencia.defensoria.am.def.br/atos-normativos/leis/
-- **OCR** · `fcc-dpe-am-2022-ago-b-t004-q21-l14133-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-dpe-am-2022-fev-b01-t001-q30-l14133-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-dpe-am-2023-b-t001-q26-l14133-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-dpe-am-2022-ago-b-t004-q60-l14133-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-dpe-am-2022-ago-b-t004-q42-ec131-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-dpe-am-2023-b-t001-q43-ec138-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-dpe-am-2023-b-t001-q35-cf6-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-dpe-am-2023-b-t001-q18-l8429-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-dpe-am-2022-ago-b-t004-q25-l8987-v1` — enunciado: espaço duplo → ""
-- **OCR** · `fcc-al-ms-2026-25-t002-q49-l14133-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0003-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0011-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0013-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0025-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0041-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0051-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0061-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0064-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2018-csv-administrativo-0071-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2017-csv-administrativo-0077-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2017-csv-administrativo-0126-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2017-csv-administrativo-0240-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2017-csv-administrativo-0274-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-gran-2022-pdf-0327-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-gran-2022-pdf-0392-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-csv-2017-csv-constitucional-0265-adapt-v1` — enunciado: espaço duplo → ""
+- **OCR** · `fcc-acervo-gran-2022-pdf-0347-adapt-v1` — enunciado: espaço duplo → ""
 
 ## 📋 Comando para as IAs (Claude e ChatGPT)
 
