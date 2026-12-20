@@ -164,18 +164,16 @@ body.lei-full .lei-leitor>.lei-chips{display:none!important}
 
 /* Lei seca: barra lateral de anotação manual */
 .lei-leitor.lei-anotavel{padding-left:64px}
-.lei-texto.lei-desenhavel,.q-anot-area.lei-desenhavel{position:relative;isolation:isolate;touch-action:manipulation}
+.lei-texto.lei-desenhavel,.q-anot-area.lei-desenhavel{position:relative;z-index:0;isolation:isolate;touch-action:manipulation}
 .q-anot-area{display:flow-root;min-width:0}.q-anot-host.lei-anotavel{position:relative}
 @media(max-width:1080px){.q-anot-host.lei-anotavel{padding-left:max(54px,env(safe-area-inset-left))}}
 @media(max-width:460px){.q-anot-host.lei-anotavel{padding-left:48px;padding-right:10px}.q-anot-host .lei-anotbar{left:3px;width:40px;padding:3px 2px}.q-anot-host .lei-anotbar button{width:33px;min-height:30px}.q-anot-host .lei-anotbar .lei-anotcor{width:26px;min-height:23px}}
 .q-anot-host>.lei-anotmsg{margin:0 0 8px}.q-anot-host .lei-desenho-svg.ativo{cursor:crosshair}
 .lei-desenho-svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4}
-/* Real highlighter compositing: color tints the paper, never washes out dark ink.
-   Only highlights use blending; pen, eraser and editing handles remain on top. */
-.lei-marca-svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:3;mix-blend-mode:multiply}
+/* The marker is paper/background, never an overlay on the glyphs. The
+   isolated reading surface keeps negative z-index above its own background. */
+.lei-marca-svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:-1;mix-blend-mode:normal}
 .lei-marca-svg *{pointer-events:none}
-:root[data-theme=dark] .lei-marca-svg,.lei-escuro .lei-marca-svg{mix-blend-mode:screen}
-body.lei-full .lei-leitor:not(.lei-escuro) .lei-marca-svg{mix-blend-mode:multiply}
 .lei-desenho-svg.ativo{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .lei-desenho-svg *{pointer-events:none}
 .lei-anotbar{position:fixed;left:6px;top:50%;transform:translateY(-50%);z-index:72;display:flex;flex-direction:column;align-items:center;gap:3px;width:48px;max-height:74dvh;overflow-y:auto;overscroll-behavior:contain;padding:5px 3px;background:var(--card,#fff);color:var(--ink,#29231e);border:1px solid var(--line,#ddd);border-radius:16px;box-shadow:0 3px 12px #0002;user-select:none;-webkit-user-select:none}
@@ -6692,6 +6690,8 @@ function leiAnotSetup(context=null){
   if((!context&&!l?.a)||!t||!reader||!t.textContent.trim())return;
   reader.classList.add('lei-anotavel');t.classList.add('lei-desenhavel');
   const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),highSvg=document.createElementNS(NS,'svg');
+  const nativeMarker=!!(window.CSS?.highlights&&window.Highlight),markerStyle=document.createElement('style');
+  const markerNames=[],markerGroups=new Map();if(nativeMarker)document.head.append(markerStyle);
   highSvg.setAttribute('class','lei-marca-svg');highSvg.setAttribute('aria-hidden','true');
   svg.setAttribute('class','lei-desenho-svg');svg.setAttribute('aria-hidden','true');t.append(highSvg,svg);
   const bar=document.createElement('aside');bar.className='lei-anotbar';bar.setAttribute('aria-label',context?'Ferramentas de anotação da questão':'Ferramentas de anotação da Lei Seca');
@@ -6797,15 +6797,69 @@ function leiAnotSetup(context=null){
       if(!commitInk(inkField.value))toast('Informe a palavra antes de confirmar.');
     }
   });
+  // Native CSS highlights paint beneath the real glyphs; the font is never
+  // re-colored by the marker. Existing saved highRange records work unchanged.
+  function markerAlpha(s){
+    const value=Number(s.opacity);
+    const dark=!!t.closest('.lei-escuro')||(!document.body.classList.contains('lei-full')&&document.documentElement.dataset.theme==='dark');
+    return Math.max(0,Math.min(dark?.34:.52,Number.isFinite(value)?value:.32));
+  }
+  function markerColor(s){
+    const hex=String(s.color||'#e5a221');
+    const m=/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex);
+    const rgb=m?m.slice(1).map(x=>parseInt(x,16)):[229,162,33];
+    return 'rgba('+rgb.join(',')+','+markerAlpha(s)+')';
+  }
+  function markerClear(){
+    if(nativeMarker)for(const name of markerNames)CSS.highlights.delete(name);
+    markerNames.length=0;markerGroups.clear();
+    if(nativeMarker)markerStyle.textContent='';
+  }
+  function markerRangeWords(range){
+    if(!range||!geometry||range.mode!==geometry.mode)return [];
+    const words=geometry.words||[],start=range.startKey?words.findIndex(p=>p?.key===range.startKey):range.start,end=range.endKey?words.findIndex(p=>p?.key===range.endKey):range.end;
+    const selected=range.block!=null?words.filter(p=>p?.block===range.block):words.slice(start,end+1).filter(Boolean);
+    return selected[0]?.word===range.first&&selected.at(-1)?.word===range.last?selected:[];
+  }
+  function markerNativeWords(s,selected){
+    if(!nativeMarker||!selected.length)return false;
+    const ranges=[],color=markerColor(s);let first=null,last=null;
+    const flush=()=>{if(!first)return;try{const range=new Range();range.setStart(first.textNode,first.from);range.setEnd(last.textNode,last.to);ranges.push(range);}catch(_){}first=null;};
+    for(const p of selected){
+      if(!p.textNode?.isConnected)continue;
+      if(first&&(p.textNode!==last.textNode||p.i!==last.i+1))flush();
+      if(!first)first=p;last=p;
+    }
+    flush();
+    if(!ranges.length)return false;
+    if(!markerGroups.has(color))markerGroups.set(color,[]);
+    markerGroups.get(color).push(...ranges);return true;
+  }
+  function markerPublish(){
+    if(!nativeMarker)return;
+    const styles=[];
+    for(const [color,ranges] of markerGroups){
+      const name='bu-lei-marca-'+markerNames.length,h=new Highlight(...ranges);
+      h.priority=-1;CSS.highlights.set(name,h);markerNames.push(name);
+      // No color declaration: keep the inherited, original ink color.
+      styles.push('::highlight('+name+'){background-color:'+color+'}');
+    }
+    markerStyle.textContent=styles.join('\n');
+  }
   function paintOne(s){
     const node=(tag,attrs)=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el};
     if(s.tool==='high'&&s.highArea){
       const b=leiAnotBounds(s.points);
-      highSvg.append(node('rect',{x:b.x,y:b.y,width:Math.max(1,b.w),height:Math.max(1,b.h),rx:2,fill:s.color,'fill-opacity':s.opacity}));
+      // Opaque question alternatives can cover the underlay; supplement only
+      // those word backgrounds with a native highlight, not a foreground stroke.
+      markerNativeWords(s,(geometry?.words||[]).filter(p=>p?.opaqueSurface&&p.r>=b.x&&p.x<=b.x+b.w&&p.b>=b.y&&p.y<=b.y+b.h));
+      highSvg.append(node('rect',{x:b.x,y:b.y,width:Math.max(1,b.w),height:Math.max(1,b.h),rx:2,fill:s.color,'fill-opacity':markerAlpha(s)}));
       return;
     }
-    if(s.tool==='high'&&s.highRange){const rows=leiHighRows(s.highRange,geometry);if(rows?.length){for(const r of rows)highSvg.append(node('rect',{x:r.x,y:r.top,width:Math.max(1,r.r-r.x),height:Math.max(1,r.bottom-r.top),rx:2,fill:s.color,'fill-opacity':s.opacity}));return;}}
-    if(s.tool==='high'&&s.highSegments?.length){for(const seg of s.highSegments)highSvg.append(node('path',{d:leiAnotPath(seg,0),fill:'none',stroke:s.color,'stroke-opacity':s.opacity,'stroke-width':s.size,'stroke-linecap':'round'}));return}
+    if(s.tool==='high'&&s.highRange){
+      if(markerNativeWords(s,markerRangeWords(s.highRange)))return;
+      const rows=leiHighRows(s.highRange,geometry);if(rows?.length){for(const r of rows)highSvg.append(node('rect',{x:r.x,y:r.top,width:Math.max(1,r.r-r.x),height:Math.max(1,r.bottom-r.top),rx:2,fill:s.color,'fill-opacity':markerAlpha(s)}));return;}}
+    if(s.tool==='high'&&s.highSegments?.length){for(const seg of s.highSegments)highSvg.append(node('path',{d:leiAnotPath(seg,0),fill:'none',stroke:s.color,'stroke-opacity':markerAlpha(s),'stroke-width':s.size,'stroke-linecap':'round'}));return}
     const shape=LEI_ANOT_SHAPES.has(s.tool),filled=(shape||s.tool==='text')&&s.fill&&s.fillOpacity>0;
     let el;
     if(s.tool==='text'){
@@ -6818,7 +6872,7 @@ function leiAnotSetup(context=null){
       }else svg.append(el);
       return;
     }
-    const attrs={fill:filled?s.fillColor:'none','fill-opacity':filled?s.fillOpacity:0,stroke:s.color,'stroke-opacity':s.opacity,'stroke-width':s.size,'stroke-linecap':'round','stroke-linejoin':'round'};
+    const attrs={fill:filled?s.fillColor:'none','fill-opacity':filled?s.fillOpacity:0,stroke:s.color,'stroke-opacity':s.tool==='high'?markerAlpha(s):s.opacity,'stroke-width':s.size,'stroke-linecap':'round','stroke-linejoin':'round'};
     if(shape&&s.points.length>2){
       const b=leiAnotBounds(s.points);
       if(s.tool==='rect'||s.tool==='square')el=node('rect',{x:b.x,y:b.y,width:b.w,height:b.h,...attrs});
@@ -6827,7 +6881,7 @@ function leiAnotSetup(context=null){
     (s.tool==='high'?highSvg:svg).append(el);
   }
   function draw(){
-    highSvg.replaceChildren();svg.replaceChildren();marks.forEach(paintOne);if(draft)paintOne(draft);
+    markerClear();highSvg.replaceChildren();svg.replaceChildren();marks.forEach(paintOne);if(draft)paintOne(draft);markerPublish();
     const s=marks[selected];if(s){
       const b=s.tool==='text'?leiAnotTextBounds(s):leiAnotBounds(s.points),pad=6;
       const r=document.createElementNS(NS,'rect');for(const [k,v] of Object.entries({x:b.x-pad,y:b.y-pad,width:b.w+pad*2,height:b.h+pad*2,fill:'none',stroke:'#3178ce','stroke-width':1,'stroke-dasharray':'4 3'}))r.setAttribute(k,v);svg.append(r);
@@ -6945,7 +6999,8 @@ function leiAnotSetup(context=null){
     $('lei-anot-apply').disabled=!marks.some(s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool);status()
   }
   function textGeometry(w,hh,mode,next){
-    const r=t.getBoundingClientRect(),words=[],walker=document.createTreeWalker(t,NodeFilter.SHOW_TEXT),wordParts=new Map();
+    const r=t.getBoundingClientRect(),words=[],walker=document.createTreeWalker(t,NodeFilter.SHOW_TEXT),wordParts=new Map(),opaqueCache=new WeakMap();
+    function hasOpaqueSurface(el){if(!el||el===t)return false;if(opaqueCache.has(el))return opaqueCache.get(el);const cs=getComputedStyle(el),bg=cs.backgroundColor;const value=(bg!=='transparent'&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='rgba(0,0,0,0)')||cs.backgroundImage!=='none'||hasOpaqueSurface(el.parentElement);opaqueCache.set(el,value);return value;}
     let node,idx=0;const range=document.createRange();
     while((node=walker.nextNode())){
       if(svg.contains(node)||highSvg.contains(node)||!node.nodeValue?.trim())continue;
@@ -6957,7 +7012,7 @@ function leiAnotSetup(context=null){
         range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);
         const box=range.getBoundingClientRect();const i=idx++;
         const part=base?(wordParts.get(base)||0):0;if(base)wordParts.set(base,part+1);
-        if(box.width>0&&box.height>0)words.push({i,word:m[0],x:box.left-r.left,y:box.top-r.top,r:box.right-r.left,b:box.bottom-r.top,...(base?{key:base+':'+part}:{}),...(block!=null?{block}:{})});
+        if(box.width>0&&box.height>0)words.push({i,word:m[0],x:box.left-r.left,y:box.top-r.top,r:box.right-r.left,b:box.bottom-r.top,textNode:node,from:m.index,to:m.index+m[0].length,opaqueSurface:hasOpaqueSurface(node.parentElement),...(base?{key:base+':'+part}:{}),...(block!=null?{block}:{})});
       }
     }
     // Word offsets are stable between normal and full screen when the text format is unchanged.
@@ -7334,7 +7389,7 @@ function leiAnotSetup(context=null){
   svg.addEventListener('contextmenu',ev=>{if(tool!=='read')ev.preventDefault()});
   const blankContextMenu=ev=>{if(radialMenu||!surfaceControl(ev.target)&&!surfaceHasText(ev))ev.preventDefault()};reader.addEventListener('contextmenu',blankContextMenu);
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel();fitBar();fitOptions()};window.addEventListener('resize',resized);
-  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){cancelBlankHold();radialClose();ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);document.removeEventListener('pointerdown',outsideReadDown,true);document.removeEventListener('pointermove',outsideReadMove,true);document.removeEventListener('pointerup',outsideReadEnd,true);document.removeEventListener('pointercancel',outsideReadEnd,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);reader.removeEventListener('contextmenu',blankContextMenu);svg.remove();highSvg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  leiAnot={excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){cancelBlankHold();radialClose();ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);document.removeEventListener('pointerdown',outsideReadDown,true);document.removeEventListener('pointermove',outsideReadMove,true);document.removeEventListener('pointerup',outsideReadEnd,true);document.removeEventListener('pointercancel',outsideReadEnd,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);reader.removeEventListener('contextmenu',blankContextMenu);markerClear();markerStyle.remove();svg.remove();highSvg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
 
