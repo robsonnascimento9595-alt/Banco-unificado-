@@ -6342,7 +6342,7 @@ function leiTextoFormatado(n,a,v,marca,modo,auto) {
 
 /* Anotações vetoriais por artigo e versão visual: nunca altera o texto literal. */
 let leiAnot=null;
-const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto livre'],['erase','⌫','Borracha ativa até trocar de ferramenta'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
+const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto · arraste entre dois pontos para preencher a área'],['erase','⌫','Borracha ativa até trocar de ferramenta'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
 const LEI_ANOT_COLORS=['#202124','#c62828','#315acb','#7946b9','#e5a221','#21956c'];
 const LEI_ANOT_SHAPES=new Set(['rect','square','circle','ellipse']);
 function leiAnotSmooth(p,level=2){
@@ -6379,7 +6379,7 @@ function leiAnotLayoutInfo(key){
 }
 // A highlighter follows the actual text row, not the wobble of the user's hand.
 function leiHighRange(mark,geometry){
-  if(mark.tool!=='high'||!geometry?.words?.length)return null;
+  if(mark.tool!=='high'||mark.highArea||!geometry?.words?.length)return null;
   const pts=mark.rawPoints||mark.points;
   if(pts.length<2)return null;
   const b=leiAnotBounds(pts),a=pts[0],z=pts.at(-1),font=geometry.font||18;
@@ -6406,6 +6406,25 @@ function leiHighRows(range,geometry){
     row.x=Math.min(row.x,p.x);row.r=Math.max(row.r,p.r);row.y=(row.y*row.n+y)/(row.n+1);row.n++;row.top=Math.min(row.top,p.y);row.bottom=Math.max(row.bottom,p.b);
   }
   return rows;
+}
+// Rectangular highlighter: opposite drag corners define the area; a straight
+// horizontal gesture keeps a readable one-line thickness. Existing strokes are preserved.
+function leiHighAreaPoints(a,b,size,w,h){
+  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+  const axis=(u,v,min,limit)=>{
+    let lo=Math.min(u,v),hi=Math.max(u,v);
+    const len=Math.min(limit,Math.max(hi-lo,min));
+    const mid=(lo+hi)/2;
+    lo=clamp(mid-len/2,0,Math.max(0,limit-len));
+    return [lo,lo+len];
+  };
+  const [x,r]=axis(a[0],b[0],Math.max(1,size*.45),w);
+  const [y,d]=axis(a[1],b[1],Math.max(1,size),h);
+  return [[x,y],[r,d]];
+}
+function leiHighAreaHit(s,p){
+  const b=leiAnotBounds(s.points),pad=4;
+  return p[0]>=b.x-pad&&p[0]<=b.x+b.w+pad&&p[1]>=b.y-pad&&p[1]<=b.y+b.h+pad;
 }
 function leiHighAutoSize(geometry,p){
   const words=geometry?.words?.filter(Boolean)||[],font=geometry?.font||18;
@@ -6499,6 +6518,7 @@ function leiAnotPoints(tool,a,b){
   return [a,b];
 }
 function leiAnotHit(s,p){
+  if(s.tool==='high'&&s.highArea)return leiHighAreaHit(s,p);
   if(s.tool==='high'&&s.highSegments?.length)return s.highSegments.some(points=>leiAnotHit({...s,points,highSegments:null},p));
   if(s.tool==='text'){const b=leiAnotTextBounds(s);return p[0]>=b.x-3&&p[0]<=b.x+b.w+3&&p[1]>=b.y-3&&p[1]<=b.y+b.h+3}
   if(leiAnotFillHit(s,p))return true;
@@ -6732,6 +6752,11 @@ function leiAnotSetup(context=null){
   });
   function paintOne(s){
     const node=(tag,attrs)=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el};
+    if(s.tool==='high'&&s.highArea){
+      const b=leiAnotBounds(s.points);
+      svg.append(node('rect',{x:b.x,y:b.y,width:Math.max(1,b.w),height:Math.max(1,b.h),rx:2,fill:s.color,'fill-opacity':s.opacity}));
+      return;
+    }
     if(s.tool==='high'&&s.highRange){const rows=leiHighRows(s.highRange,geometry);if(rows?.length){for(const r of rows)svg.append(node('rect',{x:r.x,y:r.top,width:Math.max(1,r.r-r.x),height:Math.max(1,r.bottom-r.top),rx:2,fill:s.color,'fill-opacity':s.opacity}));return;}}
     if(s.tool==='high'&&s.highSegments?.length){for(const seg of s.highSegments)svg.append(node('path',{d:leiAnotPath(seg,0),fill:'none',stroke:s.color,'stroke-opacity':s.opacity,'stroke-width':s.size,'stroke-linecap':'round'}));return}
     const shape=LEI_ANOT_SHAPES.has(s.tool),filled=(shape||s.tool==='text')&&s.fill&&s.fillOpacity>0;
@@ -7135,7 +7160,7 @@ function leiAnotSetup(context=null){
     function armDrawingHold(g){if(!g.blank)return;const show=()=>{marks=g.before;draft=null;pressureActive=false;g.held=true;radialOpen(g.clientX,g.clientY);draw();ui()};if(leiAnotPressure(ev,config.pressureErase,config.pressureThreshold)){show();try{navigator.vibrate?.(35)}catch(_){}}else armBlankHold(()=>drag===g&&activeId===ev.pointerId&&g.clientTravel<=9&&!twoFingerScroll,show)}
     if(tool==='erase'||pressureActive){lastTap=null;drag=gesture;if(!pressureActive)armDrawingHold(drag);if(drag.held)return;ui();const ix=hit(p);if(ix>=0)marks.splice(ix,1);draw();return}
     if(tool==='move'){const ix=editHit(p);drag={before,ix,start:p,tapIndex,time:performance.now(),travel:0};if(ix>=0)selectMark(ix,false);else draw();return}
-    const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?leiHighAutoSize(geometry,p):config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};drag=gesture;if(['pen','high'].includes(tool))armDrawingHold(drag);draw();
+    const high=tool==='high';draft={tool,points:[p],color:config.color,size:tool==='text'?config.textSize:high?leiHighAutoSize(geometry,p):config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:config.smooth,fill:(LEI_ANOT_SHAPES.has(tool)||tool==='text')&&config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};if(high){const v=svg.viewBox.baseVal;draft={...draft,highArea:true,highRange:null,points:leiHighAreaPoints(p,p,draft.size,v.width,v.height)}}drag=gesture;if(['pen','high'].includes(tool))armDrawingHold(drag);draw();
   }
   function move(ev){
     if(scrollTouches.has(ev.pointerId)){
@@ -7153,7 +7178,8 @@ function leiAnotSetup(context=null){
     if(tool==='erase'||pressureActive){const i=hit(p);if(i>=0){marks.splice(i,1);draw()}else draw();return}
     if(tool==='move'){if(drag.ix>=0){const src=drag.before[drag.ix],dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];const v=svg.viewBox.baseVal;marks[drag.ix]=leiAnotTranslate(src,dx,dy,v.width,v.height);draw()}return}
     if(!draft||tool==='text')return;
-    if(tool==='pen'||tool==='high'){const samples=ev.getCoalescedEvents?.()||[];for(const q of [...samples.map(point),p]){const last=draft.points.at(-1);if(Math.hypot(last[0]-q[0],last[1]-q[1])>=1.2&&draft.points.length<2500)draft.points.push(q)}}
+    if(tool==='high'){const v=svg.viewBox.baseVal;draft.points=leiHighAreaPoints(drag.start,p,draft.size,v.width,v.height)}
+    else if(tool==='pen'){const samples=ev.getCoalescedEvents?.()||[];for(const q of [...samples.map(point),p]){const last=draft.points.at(-1);if(Math.hypot(last[0]-q[0],last[1]-q[1])>=1.2&&draft.points.length<2500)draft.points.push(q)}}
     else draft.points=leiAnotPoints(tool,drag.start,p);
     if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
   }
@@ -7185,12 +7211,18 @@ function leiAnotSetup(context=null){
     if(draft){
       const wasPen=draft.tool==='pen';
       if(tool==='text'){const value=window.prompt('Escreva sua anotação:','');if(value?.trim())draft.text=value.trim().slice(0,250);else draft=null}
-      else if(!['pen','high'].includes(tool))draft.points=leiAnotPoints(tool,drag.start,point(ev));
-      else {const end=point(ev),last=draft.points.at(-1);if(Math.hypot(last[0]-end[0],last[1]-end[1])>=1&&draft.points.length<2500)draft.points.push(end)}
-      if(draft&&draft.tool==='high'){
-        const aligned=leiHighAlign(draft,geometry);
-        if(aligned)draft={...aligned,rawPoints:draft.points};
+      else if(tool==='high'){
+        const end=point(ev),v=svg.viewBox.baseVal;
+        draft.points=leiHighAreaPoints(drag.start,end,draft.size,v.width,v.height);
+        // Preserve the existing automatic text-row alignment for a horizontal
+        // gesture; multi-line/diagonal gestures are always filled rectangles.
+        if(Math.abs(end[1]-drag.start[1])<=draft.size*.55){
+          const raw=[drag.start,end],aligned=leiHighAlign({...draft,highArea:false,points:raw},geometry);
+          if(aligned)draft={...aligned,rawPoints:raw};
+        }
       }
+      else if(tool!=='pen')draft.points=leiAnotPoints(tool,drag.start,point(ev));
+      else {const end=point(ev),last=draft.points.at(-1);if(Math.hypot(last[0]-end[0],last[1]-end[1])>=1&&draft.points.length<2500)draft.points.push(end)}
       if(draft){if(marks.length<400){marks.push(draft);if(wasPen)rememberInk(draft);else resetInk();deselect();}else toast(context?'Limite de 400 desenhos nesta questão.':'Limite de 400 desenhos nesta disposição do artigo.')}
     }
     draft=null;drag=null;if(JSON.stringify(before)!==JSON.stringify(marks))changed(before);else{draw();ui();selectionUI()}
@@ -7229,7 +7261,7 @@ function leiAnotSetup(context=null){
   };
   barGrip.addEventListener('pointerup',finishBar);barGrip.addEventListener('pointercancel',finishBar);barGrip.addEventListener('lostpointercapture',finishBar);
   opts.addEventListener('input',ev=>{const el=ev.target,high=tool==='high';if(el.id==='lei-anot-cor')setAnnotationColor(el.value);if(el.id==='lei-anot-larg')config[high?'high':'pen']=+el.value;if(el.id==='lei-anot-op')config[high?'highOpacity':'opacity']=+el.value;if(el.id==='lei-anot-inkmode'){config.inkMode=el.value;resetInk()}if(el.id==='lei-anot-smooth')config.smooth=+el.value;if(el.id==='lei-anot-pressure')config.pressureErase=el.checked;if(el.id==='lei-anot-pt')config.pressureThreshold=+el.value/100;if(el.id==='lei-anot-fill')config.fill=el.checked;if(el.id==='lei-anot-fc')config.fillColor=el.value;if(el.id==='lei-anot-fo')config.fillOpacity=+el.value;if(el.id==='lei-anot-font')config.textFont=el.value;if(el.id==='lei-anot-ts')config.textSize=+el.value;savePref();ui()});
-  $('lei-anot-apply').onclick=()=>{const matches=s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool;const i=marks.map(matches).lastIndexOf(true);if(i<0)return;const before=clone(marks);marks[i]={...marks[i],color:config.color,size:tool==='text'?config.textSize:config.pen,opacity:config.opacity/100,fill:config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};changed(before);toast('Estilo atualizado')};
+  $('lei-anot-apply').onclick=()=>{const matches=s=>tool==='pen'?LEI_ANOT_SHAPES.has(s.tool):s.tool===tool;const i=marks.map(matches).lastIndexOf(true);if(i<0)return;const before=clone(marks);marks[i]={...marks[i],color:config.color,size:tool==='text'?config.textSize:tool==='high'?marks[i].size:config.pen,opacity:(tool==='high'?config.highOpacity:config.opacity)/100,fill:config.fill,fillColor:config.fillColor,fillOpacity:config.fillOpacity/100,font:config.textFont};changed(before);toast('Estilo atualizado')};
   $('lei-anot-fechar').onclick=()=>opts.hidden=true;
   function dismissOutside(ev){
     if(compactBar&&!config.collapsed&&!bar.contains(ev.target)&&!opts.contains(ev.target)&&!quick.contains(ev.target)&&!inkBox.contains(ev.target)){
