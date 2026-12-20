@@ -6348,7 +6348,7 @@ function leiTextoFormatado(n,a,v,marca,modo,auto) {
 
 /* Anotações vetoriais por artigo e versão visual: nunca altera o texto literal. */
 let leiAnot=null;
-const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto · arraste entre dois pontos para preencher a área'],['erase','⌫','Borracha ativa até trocar de ferramenta'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
+const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto · atravesse um inciso para marcá-lo inteiro'],['erase','⌫','Borracha ativa até trocar de ferramenta'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
 const LEI_ANOT_COLORS=['#202124','#c62828','#315acb','#7946b9','#e5a221','#21956c'];
 const LEI_ANOT_SHAPES=new Set(['rect','square','circle','ellipse']);
 function leiAnotSmooth(p,level=2){
@@ -6400,13 +6400,41 @@ function leiHighRange(mark,geometry){
   if(!covered.length)return null;
   return {start:covered[0].i,end:covered.at(-1).i,first:covered[0].word,last:covered.at(-1).word,mode:geometry.mode,...(covered[0].key&&covered.at(-1).key?{startKey:covered[0].key,endKey:covered.at(-1).key}:{})};
 }
+// A diagonal swipe across a single legal device highlights the entire device
+// (caput, inciso, alínea or paragraph), including its wrapped lines.
+function leiHighBlockRange(geometry,a,b){
+  if(!geometry||geometry.mode==='questao')return null;
+  const font=geometry.font||18;
+  if(Math.abs(b[1]-a[1])<font*.65||Math.abs(b[0]-a[0])<font*1.8)return null;
+  if(!geometry.legalBlocks){
+    const byBlock=new Map();
+    for(const p of geometry.words||[]){
+      if(p?.block==null)continue;
+      if(!byBlock.has(p.block))byBlock.set(p.block,[]);
+      byBlock.get(p.block).push(p);
+    }
+    geometry.legalBlocks=[...byBlock.entries()].map(([block,words])=>({block,words,
+      x:Math.min(...words.map(p=>p.x)),r:Math.max(...words.map(p=>p.r)),
+      y:Math.min(...words.map(p=>p.y)),bottom:Math.max(...words.map(p=>p.b))}));
+  }
+  const dist=q=>Math.hypot(Math.max(q.x-a[0],0,a[0]-q.r),Math.max(q.y-a[1],0,a[1]-q.bottom));
+  const target=geometry.legalBlocks.reduce((best,q)=>!best||dist(q)<dist(best)?q:best,null);
+  if(!target||dist(target)>font*.8)return null;
+  // A clear cross-block drag keeps the existing free rectangular marker.
+  // Small overshoot at the end of a long inciso is deliberately tolerated.
+  if(b[1]<target.y-font*.85||b[1]>target.bottom+font*.85)return null;
+  if(Math.abs(b[0]-a[0])<Math.min(target.r-target.x,Math.max(font*1.8,(target.r-target.x)*.20)))return null;
+  if(target.bottom-target.y<font*1.25)return null;
+  const first=target.words[0],last=target.words.at(-1);
+  return {start:first.i,end:last.i,first:first.word,last:last.word,mode:geometry.mode,block:target.block};
+}
 function leiHighRows(range,geometry){
   if(!range||range.mode!==geometry?.mode)return null;
-  const words=geometry.words||[],start=range.startKey?words.findIndex(p=>p?.key===range.startKey):range.start,end=range.endKey?words.findIndex(p=>p?.key===range.endKey):range.end,first=words[start],last=words[end];
+  const words=geometry.words||[],start=range.startKey?words.findIndex(p=>p?.key===range.startKey):range.start,end=range.endKey?words.findIndex(p=>p?.key===range.endKey):range.end;
+  const selected=range.block!=null?words.filter(p=>p?.block===range.block):words.slice(start,end+1).filter(Boolean),first=selected[0],last=selected.at(-1);
   if(!first||!last||first.word!==range.first||last.word!==range.last)return null;
   const rows=[],font=geometry.font||18;
-  for(let i=start;i<=end;i++){
-    const p=words[i];if(!p)continue;
+  for(const p of selected){
     const y=(p.y+p.b)/2;let row=rows.find(r=>Math.abs(r.y-y)<=font*.46);
     if(!row){row={x:p.x,r:p.r,y,n:0,top:p.y,bottom:p.b};rows.push(row)}
     row.x=Math.min(row.x,p.x);row.r=Math.max(row.r,p.r);row.y=(row.y*row.n+y)/(row.n+1);row.n++;row.top=Math.min(row.top,p.y);row.bottom=Math.max(row.bottom,p.b);
@@ -6444,6 +6472,18 @@ function leiHighAlign(mark,geometry,range){
   const segments=rows.map(r=>[[r.x,(r.top+r.bottom)/2],[r.r,(r.top+r.bottom)/2]]);
   const size=rows.reduce((max,r)=>Math.max(max,r.bottom-r.top),1);
   return {...mark,size,highRange:link,highSegments:segments,points:segments.flat(),smooth:0};
+}
+function leiHighGesture(mark,geometry,a,b,w,h,final=false){
+  const size=leiHighAutoSize(geometry,a),raw=[a,b];
+  const area={...mark,size,points:leiHighAreaPoints(a,b,size,w,h),highArea:true,highRange:null,highSegments:null,rawPoints:raw};
+  const block=leiHighBlockRange(geometry,a,b);
+  if(block){const full=leiHighAlign({...area,highArea:false,points:raw},geometry,block);if(full)return full;}
+  // Keep the established word-level highlight on short horizontal strokes.
+  if(final&&Math.abs(b[1]-a[1])<=size*.55){
+    const row=leiHighAlign({...area,highArea:false,points:raw},geometry);
+    if(row)return row;
+  }
+  return area;
 }
 function leiAnotSyncProject(record,target){
   const src=record.layout,s=JSON.parse(JSON.stringify(record.mark));if(!src||!target)return s;
@@ -6910,13 +6950,14 @@ function leiAnotSetup(context=null){
     while((node=walker.nextNode())){
       if(svg.contains(node)||highSvg.contains(node)||!node.nodeValue?.trim())continue;
       const span=context&&node.parentElement?.closest('.w[data-z][data-i]');
+      const block=!context?node.parentElement?.closest('[data-lei-line]')?.dataset.leiLine:null;
       if(context&&node.parentElement?.closest('ins.acerto-trecho'))continue;
       const base=span?span.dataset.z+':'+span.dataset.i:null;
       for(const m of node.nodeValue.matchAll(/\S+/gu)){
         range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);
         const box=range.getBoundingClientRect();const i=idx++;
         const part=base?(wordParts.get(base)||0):0;if(base)wordParts.set(base,part+1);
-        if(box.width>0&&box.height>0)words.push({i,word:m[0],x:box.left-r.left,y:box.top-r.top,r:box.right-r.left,b:box.bottom-r.top,...(base?{key:base+':'+part}:{})});
+        if(box.width>0&&box.height>0)words.push({i,word:m[0],x:box.left-r.left,y:box.top-r.top,r:box.right-r.left,b:box.bottom-r.top,...(base?{key:base+':'+part}:{}),...(block!=null?{block}:{})});
       }
     }
     // Word offsets are stable between normal and full screen when the text format is unchanged.
@@ -7185,7 +7226,7 @@ function leiAnotSetup(context=null){
     if(tool==='erase'||pressureActive){const i=hit(p);if(i>=0){marks.splice(i,1);draw()}else draw();return}
     if(tool==='move'){if(drag.ix>=0){const src=drag.before[drag.ix],dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];const v=svg.viewBox.baseVal;marks[drag.ix]=leiAnotTranslate(src,dx,dy,v.width,v.height);draw()}return}
     if(!draft||tool==='text')return;
-    if(tool==='high'){const v=svg.viewBox.baseVal;draft.points=leiHighAreaPoints(drag.start,p,draft.size,v.width,v.height)}
+    if(tool==='high'){const v=svg.viewBox.baseVal;draft=leiHighGesture(draft,geometry,drag.start,p,v.width,v.height)}
     else if(tool==='pen'){const samples=ev.getCoalescedEvents?.()||[];for(const q of [...samples.map(point),p]){const last=draft.points.at(-1);if(Math.hypot(last[0]-q[0],last[1]-q[1])>=1.2&&draft.points.length<2500)draft.points.push(q)}}
     else draft.points=leiAnotPoints(tool,drag.start,p);
     if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
@@ -7220,13 +7261,7 @@ function leiAnotSetup(context=null){
       if(tool==='text'){const value=window.prompt('Escreva sua anotação:','');if(value?.trim())draft.text=value.trim().slice(0,250);else draft=null}
       else if(tool==='high'){
         const end=point(ev),v=svg.viewBox.baseVal;
-        draft.points=leiHighAreaPoints(drag.start,end,draft.size,v.width,v.height);
-        // Preserve the existing automatic text-row alignment for a horizontal
-        // gesture; multi-line/diagonal gestures are always filled rectangles.
-        if(Math.abs(end[1]-drag.start[1])<=draft.size*.55){
-          const raw=[drag.start,end],aligned=leiHighAlign({...draft,highArea:false,points:raw},geometry);
-          if(aligned)draft={...aligned,rawPoints:raw};
-        }
+        draft=leiHighGesture(draft,geometry,drag.start,end,v.width,v.height,true);
       }
       else if(tool!=='pen')draft.points=leiAnotPoints(tool,drag.start,point(ev));
       else {const end=point(ev),last=draft.points.at(-1);if(Math.hypot(last[0]-end[0],last[1]-end[1])>=1&&draft.points.length<2500)draft.points.push(end)}
