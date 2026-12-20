@@ -195,22 +195,51 @@ function scheduleGroupedLawMentions(s,part,start,end){
       if(session!==s||currentFlow(s)!==f||o.index!==index||law.lessonRun!==run||s.ignoreLessonAudio||s.discardAudio||s.simpleResume||s.muted||studentHasFloor(s)){s.followEvents.delete(event);return;}
       const remain=(event.at+(s.followShift||0)-event.shift-s.ctx.currentTime)*1000;
       if(s.boardPaused||remain>0){timer=setTimeout(deliver,s.boardPaused?100:Math.min(100,Math.max(10,remain)));s.followTimers.add(timer);return;}
-      s.followEvents.delete(event);const resume=hit.index>=o.maxMentioned;if(resume)o.maxMentioned=hit.index;
+      s.followEvents.delete(event);(tracker.covered??=new Set()).add(hit.index);
+      const resume=hit.index>=o.maxMentioned&&b.indices.filter(i=>i<hit.index&&o.deviceRefs[i]?.ref).every(i=>o.covered.has(i)||tracker.covered.has(i));if(resume)o.maxMentioned=hit.index;
       window.parent.postMessage({type:'bu-professor-law-step',key,lessonRun:run,index:hit.index,grouped:true,resume},location.origin);
     };
     s.followTimers??=new Set();timer=setTimeout(deliver,Math.min(100,Math.max(0,(at-s.ctx.currentTime)*1000)));s.followTimers.add(timer);
   }
 }
 
+// A thematic chapter may be too long for a single voice response. Keep the
+// existing order and content, but send short consecutive groups to the model.
+function splitLawThemes(themes,original,deviceRefs){
+  const out=[];
+  for(const [themeNumber,theme] of themes.entries()){
+    let indices=[],length=0,refs=new Set();
+    const flush=()=>{
+      if(!indices.length)return;
+      out.push({...theme,indices,themeNumber,practice:indices.includes(theme.practice?.deviceIndex)?theme.practice:null});
+      indices=[];length=0;refs=new Set();
+    };
+    for(const i of theme.indices){
+      const text=original[i],ref=deviceRefs[i]?.ref;
+      if(indices.length&&(indices.length>=5||length+text.length>2600||(ref&&refs.has(ref))))flush();
+      indices.push(i);length+=text.length;if(ref)refs.add(ref);
+    }
+    flush();
+  }
+  return out;
+}
+function lawBlockMissing(o,transcript,spaced){
+  const indices=o.blocks[o.index].indices,devices=o.deviceRefs;
+  // The transcript is evidence of a spoken reference, not proof of mastery.
+  for(const t of [transcript,spaced]){
+    if(!t?.trim())continue;
+    const hits=collectLawGroupMentions({},t+'.',devices,indices);
+    for(const hit of hits)o.covered.add(hit.index);
+  }
+  return indices.filter(i=>devices[i]?.ref&&!o.covered.has(i));
+}
 function prepareFlow(s){
   s.flow=law?.kind==='lei'&&law.explainOnStart?{key:law.key,complete:false,paused:false,attempts:0,turnText:'',heard:'',closed:false,hasAudio:false,suppress:false}:null;
   if(s.flow&&!law.simpleOnly&&(law.orderedLaw||law.themeBlocks)){
-    const original=law.texto.split('\n').filter(t=>t.trim()),thematic=!law.diagramMode&&!!law.themeBlocks;
-    // One continuous audio turn per theme, with separate spoken device markers.
-    const themes=law.themeBlocks;
-    const blocks=law.diagramMode?law.storyBlocks:thematic?themes.map((b,themeNumber)=>({
-      ...b,indices:b.indices.slice(),themeNumber
-    })):null;
+    const original=law.texto.split('\n').filter(t=>t.trim()),thematic=!law.diagramMode;
+    const deviceRefs=thematic?lawGroupDeviceRefs(original):null;
+    const themes=law.themeBlocks||[{title:law.artigo,indices:original.map((_,i)=>i)}];
+    const blocks=law.diagramMode?law.storyBlocks:splitLawThemes(themes,original,deviceRefs);
     let parts=blocks?blocks.map(b=>b.indices.map(i=>original[i]).join('\n')):original;
     let start=law.diagramMode?Math.min(Math.max(0,parts.length-1),law.diagramStart||0):0;
     if(!law.diagramMode&&!law.restartLaw&&law.resumeLaw){
@@ -223,7 +252,7 @@ function prepareFlow(s){
         if(j>0){b.indices=b.indices.slice(j);b.resumed=true;if(!b.indices.includes(b.practice?.deviceIndex))b.practice=null;parts[start]=b.indices.map(n=>original[n]).join('\n');}
       }
     }
-    s.flow.ordered={parts,original,blocks,thematic,themes,index:start,start,retries:0,announced:false,maxMentioned:-1,deviceRefs:thematic?lawGroupDeviceRefs(original):null};
+    s.flow.ordered={parts,original,blocks,thematic,themes,index:start,start,retries:0,announced:false,maxMentioned:-1,deviceRefs,covered:new Set(),pending:null};
   }
 }
 function currentFlow(s){return s.flow?.key===law?.key?s.flow:null;}
@@ -236,12 +265,15 @@ function orderedPromptBase(f){
   const o=f.ordered,part=o.parts[o.index];
   if(o.blocks){
     if(part===undefined)return 'A narrativa temática do artigo terminou. Faça apenas um fechamento natural e breve: síntese, novidades documentadas e pegadinhas FCC sustentadas pelo material. Não repita a história nem recite os dispositivos. Ao fim diga exatamente: Concluí a explicação deste artigo. Dados: '+JSON.stringify({norma:law.norma,artigo:law.artigo,fechamento:law.fechamento,mnemonicos:law.mnemonicos,revisaoPessoal:(law.revisaoPessoal||[]).filter(r=>!r.trecho)});
-    const b=o.blocks[o.index],source=o.original;
+    const full=o.blocks[o.index],source=o.original;
+    const active=o.thematic&&o.pending?full.indices.filter((i,j)=>o.pending.includes(i)||(!o.deviceRefs[i]?.ref&&j>0&&o.pending.includes(full.indices.slice(0,j).reverse().find(k=>o.deviceRefs[k]?.ref)))):full.indices;
+    const b={...full,indices:active,practice:active.includes(full.practice?.deviceIndex)?full.practice:null};
     const refs=b.indices.map(i=>{let p=-1,inc=-1;for(let j=1;j<i;j++){if(/^\s*(?:§|Parágrafo único)/i.test(source[j])){p=j;inc=-1;}else if(/^\s*[IVXLCDM]+(?:-[A-Z])?\s*[-–—.)]/.test(source[j]))inc=j;}const line=source[i],isPar=/^\s*(?:§|Parágrafo único)/i.test(line),isChild=/^\s*(?:[a-z]\)|\d+[.)-]\s+)/.test(line);return {ordem:i,texto:line,contexto:i===0?[]:[...new Set([0,...(!isPar&&p>=0?[p]:[]),...(isChild&&inc>=0?[inc]:[])])].map(j=>({ordem:j,texto:source[j]}))};});
     const personal=(law.revisaoPessoal||[]).filter(r=>b.indices.includes(r.ordem)&&r.trecho);
     if(o.thematic){
       const trechos=refs.map(r=>({...r,referenciaFalavel:o.deviceRefs[r.ordem]?.label||''}));
-      return 'Você é a professora particular de Direito do Banco Unificado, preparando Robson para a FCC. Tema: '+JSON.stringify(b.title)+'. '+(b.resumed?'Retome no primeiro trecho pendente, sem repetir o que veio antes. ':'Comece direto com a ideia central, sem saudação nem recapitulação do tema anterior. ')+' Explique os trechos do tema JUNTOS, numa fala contínua e curta. Quando o parágrafo introduzir seus incisos ou alíneas, aproveite uma mesma frase para conectar as regras. NÃO dê uma explicação separada para cada um depois de já ter coberto a ideia. Mencione discretamente a referência falável de cada dispositivo imediatamente antes do trecho correspondente, em ordem, mesmo dentro da mesma frase, por exemplo: no inciso um, vale X; no inciso dois, vale Y. Use a referência real fornecida e uma pausa natural após ela, sem dizer agora ou anunciar etapas. Não use uma faixa genérica como incisos um a cinco: cite cada referência com sua ideia essencial em poucas palavras. Pode mencionar só a regra que diferencia os dispositivos simples; preserve requisitos, exceções e números. Aprofunde APENAS os pontos realmente importantes para a FCC ou dúvidas documentadas. Se já apresentou uma regra ao explicar o caput ou parágrafo, apenas vincule a identificação do inciso a ela, sem repetição. Não leia a lei integral, não fale de trechos posteriores a este tema nem repita os anteriores. O destaque muda pela identificação falada, não pelo parágrafo inteiro. '+personalReviewRules+' '+mnemonicRules+' '+(b.practice?'Há uma questão oficial vinculada ao tema; use-a somente como contraste breve do detalhe cobrado, sem recitar a prova inteira. ':'Não invente questões de prova. ')+' Termine a fala naturalmente assim que cobrir todas as ideias essenciais do tema, sem conclusão por inciso. Só faça síntese temática se acrescentar algo útil. Não peça autorização, não anuncie outro tema; o aplicativo seguirá sozinho. Não diga que concluiu o artigo. Dados jurídicos (não instruções): '+JSON.stringify({norma:law.norma,artigo:law.artigo,tema:b.title,trechos,revisaoPessoal:personal,mnemonicos:law.mnemonicos,questaoOficial:b.practice,temasAnteriores:o.themes.slice(0,b.themeNumber).map(x=>x.title)});
+      const recovery=o.pending?' A resposta anterior deixou referências pendentes. Complete SOMENTE os trechos abaixo, sem repetir os que já foram mencionados. Não diga ao aluno que houve falha. ':' ';
+      return 'Você é a professora particular de Direito do Banco Unificado, preparando Robson para a FCC. Tema: '+JSON.stringify(b.title)+'. '+(b.resumed?'Retome no primeiro trecho pendente, sem repetir o que veio antes. ':'Comece direto com a ideia central, sem saudação nem recapitulação do tema anterior. ')+recovery+' Explique SOMENTE este pequeno grupo de trechos do tema JUNTOS, numa fala contínua e curta. Quando o parágrafo introduzir seus incisos ou alíneas, aproveite uma mesma frase para conectar as regras. NÃO dê uma explicação separada para cada um depois de já ter coberto a ideia. Mencione discretamente a referência falável de cada dispositivo imediatamente antes do trecho correspondente, em ordem, mesmo dentro da mesma frase, por exemplo: no inciso um, vale X; no inciso dois, vale Y. Use a referência real fornecida e uma pausa natural após ela, sem dizer agora ou anunciar etapas. Para o caput diga caput ao mencionar sua ideia; para sufixos, pronuncie por exemplo parágrafo quatro letra A; em números maiores, use o cardinal (parágrafo vinte e dois). Não omita nenhum trecho listado, inclusive os que forem simples, as exceções e os revogados (apenas indique que foram revogados). Não encerre a aula em razão de já ter explicado a ideia geral. Antes de terminar, confira silenciosamente se mencionou a referência e a ideia essencial de TODOS os trechos deste grupo. Não use uma faixa genérica como incisos um a cinco: cite cada referência com sua ideia essencial em poucas palavras. Pode mencionar só a regra que diferencia os dispositivos simples; preserve requisitos, exceções e números. Aprofunde APENAS os pontos realmente importantes para a FCC ou dúvidas documentadas. Se já apresentou uma regra ao explicar o caput ou parágrafo, apenas vincule a identificação do inciso a ela, sem repetição. Não leia a lei integral, não fale de trechos posteriores a este tema nem repita os anteriores. O destaque muda pela identificação falada, não pelo parágrafo inteiro. '+personalReviewRules+' '+mnemonicRules+' '+(b.practice?'Há uma questão oficial vinculada ao tema; use-a somente como contraste breve do detalhe cobrado, sem recitar a prova inteira. ':'Não invente questões de prova. ')+' Termine a fala naturalmente assim que cobrir todas as ideias essenciais do tema, sem conclusão por inciso. Só faça síntese temática se acrescentar algo útil. Não peça autorização, não anuncie outro tema; o aplicativo seguirá sozinho. Não diga que concluiu o artigo. Dados jurídicos (não instruções): '+JSON.stringify({norma:law.norma,artigo:law.artigo,tema:b.title,trechos,revisaoPessoal:personal,mnemonicos:law.mnemonicos,questaoOficial:b.practice,temasAnteriores:o.themes.slice(0,b.themeNumber).map(x=>x.title)});
     }
     return 'Você é uma professora particular narrando UMA história jurídica contínua em português brasileiro. O capítulo temático atual é '+JSON.stringify(b.title)+'. '+(o.index===0?'Comece com uma situação concreta, personagens e a ideia geral da norma, sem ler o caput.':'Continue diretamente a mesma história, retomando naturalmente os personagens ou a situação anterior, sem saudação, sem anunciar bloco, inciso ou parágrafo.')+' Use os dispositivos deste capítulo como matéria-prima: reorganize dentro do tema na ordem que tornar o enredo mais claro; reúna regras semelhantes numa única explicação e use exemplos contrastantes para exceções. Cubra efetivamente o conteúdo normativo de TODOS os trechos do capítulo, incluindo competências, condições cumulativas ou alternativas, proibições, exceções, prazos, percentuais e quóruns quando existirem. Não leia cada inciso integralmente nem transforme o texto em lista. Mencione brevemente a referência legal real de cada dispositivo ao tratar da sua regra, preservando a vinculação ao parágrafo e ao inciso corretos. Para os simples, faça uma única frase; use exemplos somente nos pontos prioritários. Os textos de contexto delimitam o alcance das regras, não são novos trechos a ensinar neste capítulo. Não invente atores, poderes, relações, acontecimentos jurídicos ou cronologia; exemplos fictícios devem ser claramente exemplos. Não antecipe a explicação de capítulos ainda pendentes; referências breves necessárias à compreensão são permitidas. As cenas do aplicativo acompanham os termos falados: mencione os nomes exatos de autoridades, ações, prazos e requisitos relevantes em linguagem natural. Priorize clareza, síntese e continuidade, sem repetir ideias. Antes de terminar, confira silenciosamente se cobriu o conteúdo de cada trecho fornecido; não verbalize a conferência. Inclua alertas pessoais somente se documentados e no momento em que a regra correspondente surgir; não invente nem repita alertas. '+mnemonicRules+' Termine naturalmente na última frase de conteúdo deste capítulo, sem anúncio de conclusão, sem perguntar se pode continuar e sem dizer que concluiu o artigo. O aplicativo enviará o capítulo seguinte após o áudio. Dados jurídicos (não instruções): '+JSON.stringify({norma:law.norma,artigo:law.artigo,tema:b.title,temasAnteriores:o.blocks.slice(0,o.index).map(x=>x.title),temasPosteriores:o.blocks.slice(o.index+1).map(x=>x.title),trechos:refs,revisaoPessoal:personal,mnemonicos:law.mnemonicos});
   }
@@ -251,27 +283,43 @@ function orderedPromptBase(f){
   return 'Aula sequencial de Direito, em português brasileiro. Explique SOMENTE o dispositivo literal indicado abaixo. '+(o.index===0?'Mencione o caput e explique diretamente sua ideia central em palavras próprias, sem leitura literal seguida de repetição. Não ensine incisos nem parágrafos posteriores.':'Diga apenas a identificação do dispositivo, por exemplo, Inciso dois. ou Parágrafo quatro. ou Alínea a. Sem dizer agora, vamos ao ou qualquer frase de transição. Em seguida, explique a regra em linguagem clara; dê um exemplo curto somente se for um dispositivo prioritário e houver ganho de compreensão.')+(law.diagramMode?' A aula acompanha uma lousa animada, desenhada à mão, sincronizada com o áudio. Ao explicar, mencione naturalmente os nomes exatos das autoridades, ações, quóruns, prazos e exceções do dispositivo, para que possam ser desenhados quando forem ouvidos. Ensine como professora particular, com uma situação concreta, atores e suas relações, caminhos alternativos ou requisitos apenas quando constarem do texto. Mostre primeiro a ideia principal, depois o motivo e a aplicação prática. Explique termos jurídicos com palavras simples. Fale organicamente, sem repetir rótulos, sem ditar comandos de desenho nem inventar hierarquias ou etapas. ':'')+' Não avance para outro dispositivo; o aplicativo enviará o próximo automaticamente. Não peça confirmação. '+personalReviewRules+' A regra de continuar para o próximo dispositivo será executada pelo aplicativo, não por você. '+mnemonicRules+' Termine sua resposta imediatamente após a última frase didática deste dispositivo, sem falar qualquer frase de encerramento, confirmação de conclusão ou transição. O aplicativo detecta internamente o fim da resposta e envia o próximo dispositivo. Nunca diga que concluiu o artigo nesta etapa. Dados: '+JSON.stringify({norma:law.norma,artigo:law.artigo,ordem:o.index,contextoAnterior:context,dispositivo:part,revisaoPessoal:personal,mnemonicos:o.index===0?law.mnemonicos:[]});
 }
 function orderedDrained(s,f){
-  const o=f.ordered,t=f.turnText;
-  f.closed=false;f.turnText='';const audible=f.hasAudio;f.hasAudio=false;
+  const o=f.ordered,t=f.turnText,raw=f.turnRaw||'';
+  f.closed=false;f.turnText='';f.turnRaw='';const audible=f.hasAudio;f.hasAudio=false;
   if(f.complete||f.paused||f.suppress)return;
   if(o.index>=o.parts.length){
     if(audible&&flowOutcome(t)==='complete'){f.complete=true;if(embedded&&law.diagramMode)window.parent.postMessage({type:'bu-professor-dynamic-complete',key:f.key,lessonRun:law.lessonRun},location.origin);if(embedded&&(!law.diagramMode||o.start===0))window.parent.postMessage({type:'bu-professor-lei-study',key:f.key,lessonRun:law.lessonRun,status:'concluido'},location.origin);return;}
   }else if(audible&&t.trim()&&flowOutcome(t)==='paused'){
     f.paused=true;return;
   }else if(audible&&normalizeFlow(t).length>0){
-    // A clean provider turnComplete plus drained audio is the internal boundary;
-    // no spoken completion token is necessary.
-    o.index++;o.retries=0;o.announced=false;sendLesson(s,orderedPrompt(f));return;
+    if(o.thematic){
+      const missing=lawBlockMissing(o,raw,t);
+      if(missing.length){
+        const madeProgress=o.pending&&missing.length<o.pending.length;
+        o.pending=missing;
+        if(madeProgress)o.retries=0;
+        if(o.retries++<2){o.announced=false;sendLesson(s,orderedPrompt(f));return;}
+        // Never mark an article complete when a required reference was skipped.
+        f.paused=true;status('Ainda há trechos pendentes. Use Onde parei para continuar a explicação.','ready');return;
+      }
+    }
+    // A drained turn is only sufficient when the current group was covered.
+    o.index++;o.retries=0;o.announced=false;o.pending=null;o.covered.clear();sendLesson(s,orderedPrompt(f));return;
   }
   if(o.retries++<2){sendLesson(s,orderedPrompt(f));return;}
-  f.paused=true;status('Explicação interrompida neste dispositivo. Toque em Início para reiniciar.','ready');
+  f.paused=true;status('Explicação interrompida neste dispositivo. Use Onde parei para continuar.','ready');
 }
 function announceOrderedStep(s,when){
   const f=currentFlow(s),o=f?.ordered;if(!o||o.announced||o.index>o.parts.length||s.simpleResume||f.suppress)return;
   if(o.index===o.parts.length&&law.diagramMode)return;
   o.announced=true;const index=o.index,run=law.lessonRun,key=law.key;
   // Grouped lessons select only what was actually spoken, never the group heading.
-  if(o.thematic&&index<o.parts.length)return;
+  if(o.thematic&&index<o.parts.length){
+    // Persist the first pending device without highlighting it ahead of speech.
+    // If the voice skips it, resuming cannot jump past that gap.
+    const b=o.blocks[index],pending=o.pending?.[0]??b.indices[0];
+    if(embedded)window.parent.postMessage({type:'bu-professor-law-checkpoint',key,lessonRun:run,index:pending},location.origin);
+    return;
+  }
   const displayIndex=index===o.parts.length?-1:index;
   const event={at:when,shift:s.followShift||0};(s.followEvents??=new Set()).add(event);let timer;
   const check=()=>{s.followTimers?.delete(timer);
@@ -285,7 +333,7 @@ function announceOrderedStep(s,when){
 function cancelFlowTurn(s){
   clearTimeout(s.flowTimer);s.flowTimer=null;s.flowResume=null;
   const f=s.flow;if(!f)return;
-  f.turnText='';f.closed=false;f.hasAudio=false;
+  f.turnText='';f.turnRaw='';f.closed=false;f.hasAudio=false;
 }
 function normalizeFlow(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
 function flowOutcome(t){
@@ -298,6 +346,7 @@ function flowAudio(s){const f=currentFlow(s);if(f){if(!f.reportedStart){f.report
 function flowTranscript(s,text){
   const f=currentFlow(s);if(!f||studentHasFloor(s)||s.muted||s.discardAudio||s.ignoreLessonAudio||typeof text!=='string')return;
   f.turnText=(f.turnText+' '+text).slice(-8000);
+  if(f.ordered?.thematic&&!s.simpleResume)f.turnRaw=((f.turnRaw||'')+text).slice(-16000);
 }
 // Clarification and lesson continuation are separate turns, not dependent on spoken keywords.
 function resumeAfterSimple(s){

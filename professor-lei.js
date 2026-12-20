@@ -2694,7 +2694,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=aula-tematica141',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=aula-completa142',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload||ctx.key?.endsWith(':whole-question:chat'))showPanel(false);
   }
@@ -2765,6 +2765,12 @@
     if(d.type==='bu-professor-dynamic-complete'){const q=diagramState;if(q&&d.key===article?.key&&d.lessonRun===article.lessonRun){dynSave(q,q.nodes.length-1,true);q.counter.textContent='Artigo concluído';q.live.textContent='Explicação do artigo concluída.';q.clarifying=false;}return;}
     if(d.type==='bu-professor-lei-study'){if(d.key===article?.key&&d.lessonRun===article.lessonRun&&article.kind==='lei'&&['iniciado','concluido'].includes(d.status)){if(d.status==='concluido'){try{localStorage.removeItem(resumePrefix+article.key);}catch(_){}}window.dispatchEvent(new CustomEvent('bu-lei-estudo-professora',{detail:{key:d.key,status:d.status}}));}return;}
     if(d.type==='bu-professor-simple-choice'){if(d.key===article?.key){if(d.show)showSimpleChoice();else{hideSimpleChoice();if(d.resuming){resetSimpleRetry();clearSimpleSelection();}}}return;}
+    if(d.type==='bu-professor-law-checkpoint'){
+      if(article?.kind==='lei'&&article.orderedLaw&&!article.diagramMode&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.index)){
+        const root=lawRoot(article),el=root&&lawPartBySource(article,root,d.index);
+        if(el)saveLawResume(article,root,{el,sourceIndex:d.index,ref:d.index===0?'caput':''});
+      }return;
+    }
     if(d.type==='bu-professor-law-step'&&article?.diagramMode){if(diagramState&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.index)){diagramState.audioIndex=d.index;diagramReveal(d.index);}return;}
     if(d.type==='bu-professor-law-step'){
       if(article?.kind==='lei'&&article.orderedLaw&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.index)){
