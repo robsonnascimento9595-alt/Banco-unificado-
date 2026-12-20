@@ -2694,7 +2694,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=aula-objetiva140',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=aula-tematica141',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload||ctx.key?.endsWith(':whole-question:chat'))showPanel(false);
   }
@@ -2774,7 +2774,8 @@
         if(!el){showLawFollowExcerpt(root,source);return;}
         if(!lawFollowProgress||lawFollowProgress.key!==article.key)resetLawProgress(article);
         lawFollowProgress.index=lawParts(root).indexOf(el);
-        saveLawResume(article,root,{el,sourceIndex:d.index,ref:d.index===0?'caput':''});
+        // A comparison can highlight an earlier device without moving the saved study point back.
+        if(!d.grouped||d.resume!==false)saveLawResume(article,root,{el,sourceIndex:d.index,ref:d.index===0?'caput':''});
         paintLawPart(el);if(d.index>0)scrollLawDown(el);
       }return;
     }
