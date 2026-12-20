@@ -162,14 +162,23 @@
     if(lastLawTap&&performance.now()-lastLawTap.time<400){e.preventDefault();e.stopImmediatePropagation();}
   },true);
   function saveLawResume(ctx,root,hit){
-    const index=hit.el?lawParts(root).indexOf(hit.el):-1,text=hit.el?partText(hit.el):'';
-    const sourceLines=sourceLawLines(ctx),sourceIndex=Number.isInteger(hit.sourceIndex)?hit.sourceIndex:sourceLines.findIndex((_,i)=>lawPartBySource(ctx,root,i)===hit.el),sourceText=sourceLines[sourceIndex]?.text||'';
-    if(index<0||!text)return;
-    try{localStorage.setItem(resumePrefix+ctx.key,JSON.stringify({signature:lawSignature(ctx),index,text,sourceIndex,sourceText,ref:hit.ref,updated:Date.now()}));}catch(_){}
+    const index=hit.el&&root?lawParts(root).indexOf(hit.el):-1,text=hit.el?partText(hit.el):'';
+    const sourceLines=sourceLawLines(ctx),sourceIndex=Number.isInteger(hit.sourceIndex)?hit.sourceIndex:hit.el&&root?sourceLines.findIndex((_,i)=>lawPartBySource(ctx,root,i)===hit.el):-1,sourceText=sourceLines[sourceIndex]?.text||'';
+    // The article's literal source is authoritative even when directed reading hides the device.
+    if(sourceIndex<0||!sourceText)return;
+    try{localStorage.setItem(resumePrefix+ctx.key,JSON.stringify({signature:lawSignature(ctx),index,text:text||sourceText,sourceIndex,sourceText,ref:hit.ref||'',updated:Date.now()}));}catch(_){}
   }
   function readLawResume(ctx){
     if(ctx?.kind!=='lei')return null;
-    try{const data=JSON.parse(localStorage.getItem(resumePrefix+ctx.key)||'null');const root=lawRoot(ctx);if(!data||data.signature!==lawSignature(ctx)||!Number.isInteger(data.index)||!root)return null;const sourceIndex=Number.isInteger(data.sourceIndex)&&data.sourceIndex>=0?data.sourceIndex:-1;const parts=lawParts(root);const exact=sourceIndex>=0?lawPartBySource(ctx,root,sourceIndex):null,el=exact||parts[data.index];if(!el||(!exact&&partText(el)!==data.text))return null;return {el,index:parts.indexOf(el),text:partText(el),sourceIndex:exact?sourceIndex:undefined,sourceText:exact?sourceLawLines(ctx)[sourceIndex]?.text:undefined,ref:data.ref||''};}catch(_){return null;}
+    try{
+      const data=JSON.parse(localStorage.getItem(resumePrefix+ctx.key)||'null'),root=lawRoot(ctx);
+      if(!data||data.signature!==lawSignature(ctx))return null;
+      const lines=sourceLawLines(ctx),canonical=lawFollowCanonical(data.sourceText||data.text);
+      let sourceIndex=Number.isInteger(data.sourceIndex)&&data.sourceIndex>=0&&canonical&&lawFollowCanonical(lines[data.sourceIndex]?.text)===canonical?data.sourceIndex:-1;
+      if(sourceIndex<0){const hits=lines.map((x,i)=>({i,text:lawFollowCanonical(x.text)})).filter(x=>canonical&&x.text===canonical);if(hits.length!==1)return null;sourceIndex=hits[0].i;}
+      const el=root?lawPartBySource(ctx,root,sourceIndex):null;
+      return {el,index:el?lawParts(root).indexOf(el):-1,text:el?partText(el):lines[sourceIndex].text,sourceIndex,sourceText:lines[sourceIndex].text,ref:data.ref||''};
+    }catch(_){return null;}
   }
   function fullRestartView(ctx,root){
     if(!ctx.key.startsWith('foco:'))return;
@@ -1083,8 +1092,8 @@
     if(!resume)fullRestartView(ctx,root);
     const parts=lawParts(root),saved=readLawResume(ctx);
     const live=article?.key===ctx.key&&lawFollowProgress?.key===ctx.key?parts[lawFollowProgress.index]:null;
-    const target=resume?(saved?.el||live||(followNode?.isConnected&&root.contains(followNode)?followNode:null)):(parts[0]||root);
-    if(!target){const label=floating?.querySelector('.bu-professor-status');if(label)label.textContent='Ainda não há trecho salvo neste artigo';return false;}
+    const target=resume?(saved?saved.el:live||(followNode?.isConnected&&root.contains(followNode)?followNode:null)):(parts[0]||root);
+    if(!target&&!saved){const label=floating?.querySelector('.bu-professor-status');if(label)label.textContent='Ainda não há trecho salvo neste artigo';return false;}
     // Início is a new lesson, not just a scroll shortcut.
     if(!resume){
       if(!floating)return false;
@@ -1095,7 +1104,22 @@
       open({...ctx,restartLaw:true,orderedLaw:true,resumeLaw:null,simpleOnly:'',leitura:ctx.texto},floating,true);
       return true;
     }
-    const rect=target.getBoundingClientRect();window.scrollBy({top:rect.top-80,left:0,behavior:'smooth'});
+    if(!floating)return false;
+    // Resume is a playback command, not just a scroll shortcut.
+    let point=saved;
+    if(!point&&target){
+      const sourceIndex=sourceLawLines(ctx).findIndex((_,i)=>lawPartBySource(ctx,root,i)===target);
+      if(sourceIndex>=0){point={el:target,index:parts.indexOf(target),text:partText(target),sourceIndex,sourceText:sourceLawLines(ctx)[sourceIndex].text,ref:''};saveLawResume(ctx,root,point);}
+    }
+    if(!point){const label=floating.querySelector('.bu-professor-status');if(label)label.textContent='Ainda não há trecho salvo neste artigo';return false;}
+    if(target){const rect=target.getBoundingClientRect();window.scrollBy({top:rect.top-80,left:0,behavior:'smooth'});}
+    // A still-paused audio session can continue at its exact audio position.
+    if(article?.key===ctx.key&&lawPlaybackPaused){
+      try{if(frame?.contentWindow?.professorRetomarAudioPausado?.(ctx.key,article.lessonRun)){if(point.el)paintLawPart(point.el);else showLawFollowExcerpt(root,{text:point.sourceText});return true;}}catch(_){}
+    }
+    // After an interruption, closure or incomplete model turn, start fresh at the saved source index.
+    state('connecting');
+    open({...ctx,restartLaw:false,resumeFromCheckpoint:true,orderedLaw:true,simpleOnly:'',leitura:ctx.texto},floating,true,false,point);
     return true;
   }
   function resetLawProgress(ctx,index=-1){lawFollowProgress=ctx?{key:ctx.key,index,changed:performance.now(),candidate:-1,since:0,hits:0,lastText:'',markerTail:''}:null;}
@@ -2453,7 +2477,7 @@
     quickMute=document.createElement('button');quickMute.type='button';quickMute.id='bu-professor-quickmute';quickMute.hidden=true;quickMute.setAttribute('aria-label','Silenciar microfone e voz');quickMute.addEventListener('click',e=>{e.stopPropagation();try{const muted=frame?.contentWindow?.professorAlternarMudo?.();if(typeof muted==='boolean')state(muted?'muted':'ready');}catch(_){showPanel(true);}});document.body.append(quickMute);
     quickPause=document.createElement('button');quickPause.type='button';quickPause.id='bu-professor-quickpause';quickPause.hidden=true;quickPause.title='Toque para falar';quickPause.setAttribute('aria-label',quickPause.title);quickPause.onclick=()=>{try{const on=frame?.contentWindow?.professorAlternarEscuta?.();if(typeof on==='boolean')state(on?'listening':'ready');}catch(_){showPanel(true);}};document.body.append(quickPause);
     quickSimple=document.createElement('button');quickSimple.type='button';quickSimple.id='bu-professor-quicksimple';quickSimple.hidden=true;quickSimple.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="13.5" r="7.5"/><path d="M5.5 11.5h.1m7.8 0h.1M7 17l4-1.4M16.5 4.5a2.7 2.7 0 1 1 4.2 2.2c-1.2.8-1.7 1.2-1.7 2.5M19 12h.01"/><path d="M4.7 9.6l2-.7m5.4.1 2 .8"/></svg>';quickSimple.title='Me explique simples — simplificar o trecho selecionado ou o que a professora acabou de explicar';quickSimple.setAttribute('aria-label',quickSimple.title);let simpleTarget='';quickSimple.addEventListener('pointerdown',e=>{simpleTarget=simpleExcerpt();e.preventDefault();});quickSimple.onclick=()=>{const excerpt=simpleTarget||simpleExcerpt();simpleTarget='';quickSimplify(excerpt);};document.body.append(quickSimple);
-    function lawJump(label,id,resume){const b=document.createElement('button');b.type='button';b.id=id;b.className='bu-professor-law-jump';b.hidden=true;b.textContent=label;b.title=resume?'Localizar o último dispositivo explicado neste artigo':'Reiniciar a explicação do artigo desde o começo';b.setAttribute('aria-label',b.title);b.onclick=()=>jumpLawPosition(resume);document.body.append(b);return b;}
+    function lawJump(label,id,resume){const b=document.createElement('button');b.type='button';b.id=id;b.className='bu-professor-law-jump';b.hidden=true;b.textContent=label;b.title=resume?'Continuar a explicação pelo último dispositivo salvo':'Reiniciar a explicação do artigo desde o começo';b.setAttribute('aria-label',b.title);b.onclick=()=>jumpLawPosition(resume);document.body.append(b);return b;}
     quickLawStart=lawJump('↑ Início','bu-professor-law-start',false);quickLawResume=lawJump('Onde parei','bu-professor-law-resume',true);
     quickPlayback=document.createElement('button');quickPlayback.type='button';quickPlayback.id='bu-professor-playback';quickPlayback.hidden=true;quickPlayback.textContent='Ⅱ';quickPlayback.title='Pausar explicação';quickPlayback.setAttribute('aria-label',quickPlayback.title);
     quickPlayback.onclick=async()=>{const button=quickPlayback;button.disabled=true;try{const paused=await frame?.contentWindow?.professorAlternarPausa?.();if(typeof paused!=='boolean'){button.title='Inicie a explicação primeiro';if(boardStatus)boardStatus.textContent='Inicie a explicação primeiro.';}}catch(_){button.title='Não foi possível pausar ou continuar';}finally{button.disabled=false;}};
@@ -2498,7 +2522,7 @@
     button.addEventListener('contextmenu',e=>e.preventDefault());
     button.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)showQuickMenu(!!quickMenu?.hidden);});
     // Preload the same-origin player only; no session, microphone or API call until a deliberate touch.
-    if(ctx.kind==='lei'){const saved=readLawResume(ctx);if(saved){paintLawPart(saved.el);label.textContent='Retomar trecho';}if(hasRememberedAccess())open(ctx,button,false,true);}
+    if(ctx.kind==='lei'){const saved=readLawResume(ctx);if(saved){if(saved.el)paintLawPart(saved.el);else showLawFollowExcerpt(lawRoot(ctx),{text:saved.sourceText});label.textContent='Retomar trecho';}if(hasRememberedAccess())open(ctx,button,false,true);}
   }
   window.addEventListener('resize',()=>{if(floating){const r=floating.getBoundingClientRect();placement(floating,r.left,r.top);}});
   function close(){
@@ -2660,17 +2684,17 @@
     save.onclick=()=>{const value=ta.value.trim();if(!value){status.textContent='Escreva sua recomendação primeiro.';return;}const data=teachingRecords();if(teachingPreferences().some(x=>x.toLowerCase()===value.toLowerCase())){status.textContent='Essa recomendação já está salva.';return;}if(teachingPreferences().length>=30){status.textContent='Limite de 30 recomendações. Exclua uma antes de adicionar outra.';return;}data[crypto.randomUUID()]={text:value,t:Date.now()};if(!saveTeachingRecords(data)){status.textContent='Não foi possível salvar no aparelho.';return;}ta.value='';draw();status.textContent='Salva para as próximas conversas. Aplique na conversa atual dizendo como prefere que ela explique.';};
     end.onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.append(h,p,ta,actions,status,items);document.body.append(dialog);draw();dialog.showModal();
   }
-  function open(ctx,button,autoStart=false,preload=false){
-    const resume=autoStart&&!ctx.restartLaw?readLawResume(ctx):null;
+  function open(ctx,button,autoStart=false,preload=false,resumePoint=null){
+    const resume=autoStart&&!ctx.restartLaw?(resumePoint||readLawResume(ctx)):null;
     const thematic=ctx.kind==='lei'&&autoStart&&!ctx.simpleOnly&&!ctx.diagramMode;
     const requested={...ctx,teachingPreferences:teachingPreferences(),lawTeachingProfile:ctx.kind==='lei'?lawTeachingProfile(ctx):ctx.lawChat?ctx.lawTeachingProfile:null,...(thematic?{orderedLaw:true,themeBlocks:lawAudioThemes(ctx)}:{}),lessonRun:++lawRunSerial,resumeLaw:resume&&!ctx.simpleOnly?{index:resume.sourceIndex??resume.index,text:resume.sourceText||resume.text,ref:resume.ref}:null,explainOnStart:autoStart&&ctx.kind==='lei'&&!ctx.simpleOnly,...(ctx.kind==='lei'&&autoStart?{fechamento:closingEvidence(ctx),revisaoPessoal:personalLawReview(ctx),mnemonicos:mnemonicKnown(ctx).map(({name,meaning,scope})=>({name,meaning,scope}))}:{})};
-    if(panel){if(!preload&&quickEnd)quickEnd.disabled=false;if(autoStart){lawPlaybackPaused=false;resetLawProgress(ctx,resume?.index??-1);if(!ctx.simpleOnly){resetSimpleRetry();clearSimpleSelection();}hideSimpleChoice();clearFollow();if(resume&&!ctx.simpleOnly)paintLawPart(resume.el);else if(ctx.restartLaw&&lawRoot(ctx)){const first=lawParts(lawRoot(ctx))[0];if(first)paintLawPart(first);}article=requested;const note=panel.querySelector('.bu-professor-context');if(note)note.textContent=ctx.norma+' — '+ctx.artigo;if(!frameReady){pendingAutoStart=true;showPanel(true);return;}try{const f=frame?.contentWindow;const ok=ctx.kind==='lei'?f?.professorTrocarContexto?.(requested):f?.professorIniciar?.();if(ok){showPanel(false);return;}}catch(_){}showPanel(true);}else if(!preload)showPanel(panel.classList.contains('bu-professor-hidden'));return;}
+    if(panel){if(!preload&&quickEnd)quickEnd.disabled=false;if(autoStart){lawPlaybackPaused=false;resetLawProgress(ctx,resume?.index??-1);if(!ctx.simpleOnly){resetSimpleRetry();clearSimpleSelection();}hideSimpleChoice();clearFollow();if(resume&&!ctx.simpleOnly){if(resume.el)paintLawPart(resume.el);else showLawFollowExcerpt(lawRoot(ctx),{text:resume.sourceText});}else if(ctx.restartLaw&&lawRoot(ctx)){const first=lawParts(lawRoot(ctx))[0];if(first)paintLawPart(first);}article=requested;const note=panel.querySelector('.bu-professor-context');if(note)note.textContent=ctx.norma+' — '+ctx.artigo;if(!frameReady){pendingAutoStart=true;showPanel(true);return;}try{const f=frame?.contentWindow;const ok=ctx.kind==='lei'?f?.professorTrocarContexto?.(requested):f?.professorIniciar?.();if(ok){showPanel(false);return;}}catch(_){}showPanel(true);}else if(!preload)showPanel(panel.classList.contains('bu-professor-hidden'));return;}
     if(location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io'){
       alert('O professor por voz está disponível na versão GitHub Pages do Banco Unificado.');return;
     }
     if(!ctx.texto.trim()||ctx.texto.length>100000){alert('Não há conteúdo suficiente para o professor.');return;}
     if(!preload&&quickEnd)quickEnd.disabled=false;
-    autoHidePending=!preload;frameReady=false;pendingAutoStart=autoStart;article=requested;if(autoStart)resetLawProgress(ctx,resume?.index??-1);if(resume&&!ctx.simpleOnly)paintLawPart(resume.el);opener=button;if(opener!==floating)opener.setAttribute('aria-expanded','true');
+    autoHidePending=!preload;frameReady=false;pendingAutoStart=autoStart;article=requested;if(autoStart)resetLawProgress(ctx,resume?.index??-1);if(resume&&!ctx.simpleOnly){if(resume.el)paintLawPart(resume.el);else showLawFollowExcerpt(lawRoot(ctx),{text:resume.sourceText});}opener=button;if(opener!==floating)opener.setAttribute('aria-expanded','true');
     panel=document.createElement('aside');panel.id='bu-professor-panel';panel.setAttribute('aria-label','Professor ao Vivo');
     const head=document.createElement('div');head.className='bu-professor-head';
     const title=document.createElement('strong');title.textContent='⠿ Professora ao Vivo';title.title='Segure e arraste para mover';
@@ -2694,7 +2718,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=aula-completa142',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=retomada143',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload||ctx.key?.endsWith(':whole-question:chat'))showPanel(false);
   }
@@ -2768,7 +2792,7 @@
     if(d.type==='bu-professor-law-checkpoint'){
       if(article?.kind==='lei'&&article.orderedLaw&&!article.diagramMode&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.index)){
         const root=lawRoot(article),el=root&&lawPartBySource(article,root,d.index);
-        if(el)saveLawResume(article,root,{el,sourceIndex:d.index,ref:d.index===0?'caput':''});
+        if(root)saveLawResume(article,root,{el,sourceIndex:d.index,ref:d.index===0?'caput':''});
       }return;
     }
     if(d.type==='bu-professor-law-step'&&article?.diagramMode){if(diagramState&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.index)){diagramState.audioIndex=d.index;diagramReveal(d.index);}return;}
@@ -2777,7 +2801,7 @@
         if(d.index===-1){clearFollow();return;} // article-wide conclusion, no single device
         const root=lawRoot(article),source=sourceLawLines(article)[d.index];if(!root||!source)return;
         const el=lawPartBySource(article,root,d.index);
-        if(!el){showLawFollowExcerpt(root,source);return;}
+        if(!el){if(!d.grouped||d.resume!==false)saveLawResume(article,root,{el:null,sourceIndex:d.index,ref:d.index===0?'caput':''});showLawFollowExcerpt(root,source);return;}
         if(!lawFollowProgress||lawFollowProgress.key!==article.key)resetLawProgress(article);
         lawFollowProgress.index=lawParts(root).indexOf(el);
         // A comparison can highlight an earlier device without moving the saved study point back.

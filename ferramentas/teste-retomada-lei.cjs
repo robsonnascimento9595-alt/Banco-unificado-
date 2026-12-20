@@ -1,0 +1,76 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),path=require('node:path');
+const root=path.join(__dirname,'..');
+const parent=fs.readFileSync(path.join(root,'professor-lei.js'),'utf8');
+const voice=fs.readFileSync(path.join(root,'teste-voz-professor.html'),'utf8');
+const between=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert.ok(i>=0&&j>i,a);return s.slice(i,j);};
+const lines=['Art. 1º Regra geral.','I - primeiro.','II - segundo.','III - terceiro.'];
+const nodes=lines.map((text,i)=>({textContent:text,dataset:{leiLine:String(i)},getBoundingClientRect:()=>({top:120}),isConnected:true}));
+let visible=nodes.slice(),storage=new Map(),calls=[],painted=[],excerpts=[],scrolled=[];
+const ctx={key:'lei:teste/art-1/prova',kind:'lei',norma:'Teste',artigo:'Art. 1º',texto:lines.join('\n')};
+const docRoot={querySelectorAll:()=>visible,contains:e=>visible.includes(e)};
+const floating={querySelector:()=>({textContent:''})};
+const player={professorTrocarContexto:d=>{calls.push(d);return true;}};
+const c=vm.createContext({current:ctx,article:{...ctx,lessonRun:4},diagramState:null,lawFollowProgress:null,followNode:null,floating,frame:{contentWindow:player},frameReady:true,lawPlaybackPaused:false,quickEnd:{},panel:{querySelector:()=>null},lawRunSerial:4,document:{getElementById:()=>docRoot},window:{scrollBy:v=>scrolled.push(v)},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},ownText:n=>[n],state:()=>{},paintLawPart:e=>painted.push(e),showLawFollowExcerpt:(r,v)=>excerpts.push(v.text),clearSimpleSelection:()=>{},resetSimpleRetry:()=>{},hideSimpleChoice:()=>{},clearFollow:()=>{},teachingPreferences:()=>[],lawTeachingProfile:()=>null,lawAudioThemes:()=>[{title:'Tema',indices:[0,1,2,3]}],closingEvidence:()=>null,personalLawReview:()=>[],mnemonicKnown:()=>[],showPanel:()=>{},performance:{now:()=>0}});
+vm.runInContext(between(parent,"const resumePrefix=","  function showLawFollowExcerpt"),c);
+vm.runInContext(between(parent,"  function saveLawResume","  function fullRestartView"),c);
+vm.runInContext(between(parent,"  function jumpLawPosition","  function acceptLawProgress"),c);
+vm.runInContext(between(parent,"  function open(ctx,button","  function attach(l)"),c);
+c.docRoot=docRoot;c.nodes=nodes;
+vm.runInContext('saveLawResume(current,docRoot,{el:nodes[2],sourceIndex:2});',c);
+assert.equal(vm.runInContext('jumpLawPosition(true)',c),true);
+assert.equal(calls.length,1);
+assert.equal(calls[0].resumeLaw.index,2);
+assert.equal(calls[0].resumeLaw.text,lines[2]);
+assert.equal(calls[0].resumeFromCheckpoint,true);
+assert.equal(calls[0].restartLaw,false);
+assert.equal(calls[0].explainOnStart,true);
+assert.equal(painted.at(-1),nodes[2]);
+console.log('OK: botão envia ordem real ao player, retoma inciso II e sincroniza destaque.');
+// Preserve the exact source even when the reader filters out the saved device.
+visible=[nodes[0],nodes[3]];
+vm.runInContext('saveLawResume(current,docRoot,{el:null,sourceIndex:2});',c);
+assert.equal(vm.runInContext('readLawResume(current).sourceIndex',c),2);
+assert.equal(vm.runInContext('readLawResume(current).el',c),null);
+assert.equal(vm.runInContext('jumpLawPosition(true)',c),true);
+assert.equal(calls.at(-1).resumeLaw.index,2);
+assert.equal(excerpts.at(-1),lines[2]);
+console.log('OK: ponto salvo por índice literal, inclusive com trecho oculto.');
+// If the current audio is still paused, do not regenerate the current device.
+visible=nodes.slice();c.lawPlaybackPaused=true;
+player.professorRetomarAudioPausado=(key,run)=>key===ctx.key&&run===c.article.lessonRun;
+const before=calls.length;
+assert.equal(vm.runInContext('jumpLawPosition(true)',c),true);
+assert.equal(calls.length,before);
+console.log('OK: sessão pausada retoma áudio existente sem gerar nova aula.');
+// When the voice session was closed, a new request still receives the saved checkpoint.
+c.lawPlaybackPaused=false;c.article=null;player.professorRetomarAudioPausado=()=>false;
+assert.equal(vm.runInContext('jumpLawPosition(true)',c),true);
+assert.equal(calls.at(-1).resumeLaw.index,2);
+console.log('OK: retomada após interrupção sem sessão ativa.');
+// Reject a stale checkpoint instead of teaching the wrong device after a changed legal text.
+c.current={...ctx,texto:ctx.texto+'\nIV - novo.'};
+c.article=null;c.lawFollowProgress=null;
+assert.equal(vm.runInContext('readLawResume(current)',c),null);
+assert.equal(vm.runInContext('jumpLawPosition(true)',c),false);
+console.log('OK: alteração do texto invalida posição antiga.');
+// Verify the actual parsed request is passed to a fresh voice session.
+let stopped=0,started=0;const old={};
+const v=vm.createContext({law:null,session:old,parseLawTeachingProfile:()=>null,showContext:()=>{},status:()=>{},finish:s=>{assert.equal(s,old);stopped++;v.session=null;},window:{professorTemAcesso:()=>true,professorIniciar:()=>{started++;return true;}}});
+vm.runInContext(between(voice,'function parseStoryBlocks','function showContext'),v);
+vm.runInContext(between(voice,'function changeLesson','function suspendLesson'),v);
+v.request=calls[0];
+assert.equal(vm.runInContext('changeLesson(request)',v),true);
+assert.equal(stopped,1);
+assert.equal(started,1);
+assert.equal(v.law.restartLaw,false);
+assert.equal(v.law.resumeLaw.index,2);
+assert.equal(v.law.resumeLaw.text,lines[2]);
+console.log('OK: player descarta sessão antiga e conserva o ponto de início ao reconectar.');
+// Use the real flow and deliberately duplicate text to test source-position preference.
+vm.runInContext(between(voice,'function lawGroupDeviceRefs','function announceOrderedStep'),v);
+const repeated=['Art. 2º.','I - texto igual.','§ 1º Outra regra.','I - texto igual.'];
+v.law={...v.law,texto:repeated.join('\n'),resumeLaw:{index:3,text:repeated[3]},themeBlocks:[{title:'Caput',indices:[0,1]},{title:'Parágrafo',indices:[2,3]}]};
+v.session={};
+vm.runInContext('prepareFlow(session)',v);
+assert.equal(v.session.flow.ordered.blocks[v.session.flow.ordered.index].indices[0],3);
+console.log('OK: incisos de texto idêntico retomam a ocorrência correta.');

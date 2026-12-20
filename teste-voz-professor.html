@@ -65,7 +65,7 @@ function parseStoryBlocks(raw,text){
 }
 function parseContext(d){
   if(!d||typeof d.texto!=='string'||!d.texto.trim()||d.texto.length>100000||typeof d.norma!=='string'||typeof d.artigo!=='string')return null;
-  return {key:String(d.key||'').slice(0,500),explainOnStart:d.explainOnStart===true,errorReview:d.kind==='questao'&&d.phase==='corrigida'&&d.errorReview===true,alternativeReview:d.kind==='questao'&&d.alternativeReview===true,alternativeChat:d.kind==='questao'&&d.alternativeReview===true&&d.alternativeChat===true,alternativeFocus:d.kind==='questao'&&/^[A-E]$/.test(d.alternativeFocus)?d.alternativeFocus:'',questionReview:d.kind==='questao'&&d.questionReview&&typeof d.questionReview==='object'?{valid:d.phase==='corrigida'&&d.questionReview.valid===true&&/^[A-E]$/.test(d.questionReview.correct),marked:/^[A-E]$/.test(d.questionReview.marked)?d.questionReview.marked:'',selected:/^[A-E]$/.test(d.questionReview.selected)?d.questionReview.selected:'',confirmed:d.questionReview.confirmed===true,submitted:/^[A-E]$/.test(d.questionReview.submitted)?d.questionReview.submitted:d.questionReview.confirmed===true&&/^[A-E]$/.test(d.questionReview.marked)?d.questionReview.marked:'',correct:d.phase==='corrigida'&&d.questionReview.valid===true&&/^[A-E]$/.test(d.questionReview.correct)?d.questionReview.correct:'',wrong:d.phase==='corrigida'&&d.questionReview.valid===true&&d.questionReview.wrong===true}:null,diagnosisChat:d.kind==='diagnostico'&&d.diagnosisChat===true,lawChat:d.kind==='diagnostico'&&d.lawChat===true,chatEvidence:d.lawChat===true&&d.chatEvidence&&typeof d.chatEvidence==='object'&&JSON.stringify(d.chatEvidence).length<=45000?d.chatEvidence:null,chatMemoryId:typeof d.chatMemoryId==='string'?d.chatMemoryId.slice(0,400):'',lawTeachingProfile:parseLawTeachingProfile(d.lawTeachingProfile),teachingPreferences:Array.isArray(d.teachingPreferences)?d.teachingPreferences.filter(x=>typeof x==='string').slice(0,30).map(x=>x.slice(0,500)):[],lessonRun:Number.isSafeInteger(d.lessonRun)?d.lessonRun:0,restartLaw:d.restartLaw===true,orderedLaw:d.kind==='lei'&&(d.orderedLaw===true||d.restartLaw===true),diagramMode:d.kind==='lei'&&d.diagramMode===true,storyBlocks:d.kind==='lei'&&d.diagramMode===true?parseStoryBlocks(d.storyBlocks,d.texto):null,themeBlocks:d.kind==='lei'&&d.diagramMode!==true?parseStoryBlocks(d.themeBlocks,d.texto):null,diagramStart:d.kind==='lei'&&Number.isInteger(d.diagramStart)?Math.max(0,d.diagramStart):0,simpleOnly:d.kind==='lei'&&typeof d.simpleOnly==='string'?d.simpleOnly.slice(0,4000):'',simpleLevel:d.simpleLevel===3?3:d.simpleLevel===2?2:1,resumeLaw:d.kind==='lei'&&typeof d.resumeLaw?.text==='string'&&d.resumeLaw.text.trim()&&d.resumeLaw.text.length<=20000&&Number.isInteger(d.resumeLaw.index)&&d.resumeLaw.index>=0?{index:d.resumeLaw.index,text:d.resumeLaw.text,ref:String(d.resumeLaw.ref||'').slice(0,80)}:null,kind:['questao','lei','redacao','diagnostico','aula'].includes(d.kind)?d.kind:'lei',phase:['treino','simulado','corrigida','aula'].includes(d.phase)?d.phase:'treino',norma:d.norma.slice(0,300),artigo:d.artigo.slice(0,200),texto:d.texto,leitura:typeof d.leitura==='string'?d.leitura.slice(0,100000):'',versao:String(d.versao||'').slice(0,200),fonte:String(d.fonte||'').slice(0,1000),situacao:String(d.situacao||'').slice(0,200),fechamento:d.kind==='lei'&&d.fechamento&&typeof d.fechamento==='object'&&JSON.stringify(d.fechamento).length<=50000?d.fechamento:null,mnemonicos:d.kind==='lei'&&Array.isArray(d.mnemonicos)?d.mnemonicos.slice(0,10):[],revisaoPessoal:d.kind==='lei'&&Array.isArray(d.revisaoPessoal)&&JSON.stringify(d.revisaoPessoal).length<=180000?d.revisaoPessoal.slice(0,40):[],board:['questao','aula'].includes(d.kind)&&['Português','RLM','Informática'].includes(d.board)?d.board:'',topic:String(d.topic||'').slice(0,200),fccExamples:d.kind==='aula'&&Array.isArray(d.fccExamples)&&JSON.stringify(d.fccExamples).length<=45000?d.fccExamples.slice(0,2):[],resumeChoice:d.kind==='aula'&&/^[A-E]$/.test(d.resumeChoice)?d.resumeChoice:'',practice:d.kind==='aula'&&d.practice?.real===true&&typeof d.practice.officialSource==='string'&&typeof d.practice.officialAnswer==='string'&&typeof d.practice.statement==='string'&&JSON.stringify(d.practice).length<=25000?d.practice:null};
+  return {key:String(d.key||'').slice(0,500),explainOnStart:d.explainOnStart===true,errorReview:d.kind==='questao'&&d.phase==='corrigida'&&d.errorReview===true,alternativeReview:d.kind==='questao'&&d.alternativeReview===true,alternativeChat:d.kind==='questao'&&d.alternativeReview===true&&d.alternativeChat===true,alternativeFocus:d.kind==='questao'&&/^[A-E]$/.test(d.alternativeFocus)?d.alternativeFocus:'',questionReview:d.kind==='questao'&&d.questionReview&&typeof d.questionReview==='object'?{valid:d.phase==='corrigida'&&d.questionReview.valid===true&&/^[A-E]$/.test(d.questionReview.correct),marked:/^[A-E]$/.test(d.questionReview.marked)?d.questionReview.marked:'',selected:/^[A-E]$/.test(d.questionReview.selected)?d.questionReview.selected:'',confirmed:d.questionReview.confirmed===true,submitted:/^[A-E]$/.test(d.questionReview.submitted)?d.questionReview.submitted:d.questionReview.confirmed===true&&/^[A-E]$/.test(d.questionReview.marked)?d.questionReview.marked:'',correct:d.phase==='corrigida'&&d.questionReview.valid===true&&/^[A-E]$/.test(d.questionReview.correct)?d.questionReview.correct:'',wrong:d.phase==='corrigida'&&d.questionReview.valid===true&&d.questionReview.wrong===true}:null,diagnosisChat:d.kind==='diagnostico'&&d.diagnosisChat===true,lawChat:d.kind==='diagnostico'&&d.lawChat===true,chatEvidence:d.lawChat===true&&d.chatEvidence&&typeof d.chatEvidence==='object'&&JSON.stringify(d.chatEvidence).length<=45000?d.chatEvidence:null,chatMemoryId:typeof d.chatMemoryId==='string'?d.chatMemoryId.slice(0,400):'',lawTeachingProfile:parseLawTeachingProfile(d.lawTeachingProfile),teachingPreferences:Array.isArray(d.teachingPreferences)?d.teachingPreferences.filter(x=>typeof x==='string').slice(0,30).map(x=>x.slice(0,500)):[],lessonRun:Number.isSafeInteger(d.lessonRun)?d.lessonRun:0,restartLaw:d.restartLaw===true,resumeFromCheckpoint:d.kind==='lei'&&d.resumeFromCheckpoint===true,orderedLaw:d.kind==='lei'&&(d.orderedLaw===true||d.restartLaw===true),diagramMode:d.kind==='lei'&&d.diagramMode===true,storyBlocks:d.kind==='lei'&&d.diagramMode===true?parseStoryBlocks(d.storyBlocks,d.texto):null,themeBlocks:d.kind==='lei'&&d.diagramMode!==true?parseStoryBlocks(d.themeBlocks,d.texto):null,diagramStart:d.kind==='lei'&&Number.isInteger(d.diagramStart)?Math.max(0,d.diagramStart):0,simpleOnly:d.kind==='lei'&&typeof d.simpleOnly==='string'?d.simpleOnly.slice(0,4000):'',simpleLevel:d.simpleLevel===3?3:d.simpleLevel===2?2:1,resumeLaw:d.kind==='lei'&&typeof d.resumeLaw?.text==='string'&&d.resumeLaw.text.trim()&&d.resumeLaw.text.length<=20000&&Number.isInteger(d.resumeLaw.index)&&d.resumeLaw.index>=0?{index:d.resumeLaw.index,text:d.resumeLaw.text,ref:String(d.resumeLaw.ref||'').slice(0,80)}:null,kind:['questao','lei','redacao','diagnostico','aula'].includes(d.kind)?d.kind:'lei',phase:['treino','simulado','corrigida','aula'].includes(d.phase)?d.phase:'treino',norma:d.norma.slice(0,300),artigo:d.artigo.slice(0,200),texto:d.texto,leitura:typeof d.leitura==='string'?d.leitura.slice(0,100000):'',versao:String(d.versao||'').slice(0,200),fonte:String(d.fonte||'').slice(0,1000),situacao:String(d.situacao||'').slice(0,200),fechamento:d.kind==='lei'&&d.fechamento&&typeof d.fechamento==='object'&&JSON.stringify(d.fechamento).length<=50000?d.fechamento:null,mnemonicos:d.kind==='lei'&&Array.isArray(d.mnemonicos)?d.mnemonicos.slice(0,10):[],revisaoPessoal:d.kind==='lei'&&Array.isArray(d.revisaoPessoal)&&JSON.stringify(d.revisaoPessoal).length<=180000?d.revisaoPessoal.slice(0,40):[],board:['questao','aula'].includes(d.kind)&&['Português','RLM','Informática'].includes(d.board)?d.board:'',topic:String(d.topic||'').slice(0,200),fccExamples:d.kind==='aula'&&Array.isArray(d.fccExamples)&&JSON.stringify(d.fccExamples).length<=45000?d.fccExamples.slice(0,2):[],resumeChoice:d.kind==='aula'&&/^[A-E]$/.test(d.resumeChoice)?d.resumeChoice:'',practice:d.kind==='aula'&&d.practice?.real===true&&typeof d.practice.officialSource==='string'&&typeof d.practice.officialAnswer==='string'&&typeof d.practice.statement==='string'&&JSON.stringify(d.practice).length<=25000?d.practice:null};
 }
 function showContext(){
   if(session?.mediaAudio)updateLawMediaMetadata(session);
@@ -244,7 +244,11 @@ function prepareFlow(s){
     let start=law.diagramMode?Math.min(Math.max(0,parts.length-1),law.diagramStart||0):0;
     if(!law.diagramMode&&!law.restartLaw&&law.resumeLaw){
       const saved=law.resumeLaw,norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-      let i=original.findIndex(t=>norm(t)===norm(saved.text));if(i<0)i=Math.min(original.length-1,saved.index);
+      // Prefer the exact source index to distinguish identical literal devices.
+      const indexed=Number.isInteger(saved.index)&&saved.index>=0&&saved.index<original.length?saved.index:-1;
+      const exact=indexed>=0&&norm(original[indexed])===norm(saved.text)?indexed:-1;
+      const matches=original.map((t,k)=>norm(t)===norm(saved.text)?k:-1).filter(k=>k>=0);
+      const i=exact>=0?exact:matches.length===1?matches[0]:Math.max(0,indexed);
       start=blocks?Math.max(0,blocks.findIndex(b=>b.indices.includes(i))):Math.max(0,i);
       if(thematic&&blocks?.[start]){
         // Resume at the selected literal device, never the beginning of its theme.
@@ -419,7 +423,7 @@ function nextLesson(s){
 function changeLesson(d){
   const ctx=parseContext(d);if(!ctx)return false;
   // An explicit restart must not wait for an old model turn or reuse its conversation.
-  if(ctx.kind==='lei'&&ctx.restartLaw)return restartLawLesson(ctx);
+  if(ctx.kind==='lei'&&(ctx.restartLaw||ctx.resumeFromCheckpoint&&ctx.resumeLaw))return restartLawLesson(ctx,!ctx.restartLaw&&!!ctx.resumeLaw);
   const s=session;
   if(s&&isDuplexContext(law)!==isDuplexContext(ctx)){finish(s,'Modo de voz alterado.');law=ctx;showContext();return window.professorIniciar();}
   law=ctx;showContext();
@@ -431,16 +435,16 @@ function changeLesson(d){
   if(!s.ready)return true;
   status('Preparando o artigo selecionado…','ready');nextLesson(s);return true;
 }
-function restartLawLesson(ctx){
-  const fresh={...ctx,explainOnStart:true,restartLaw:true,orderedLaw:true,resumeLaw:null,simpleOnly:'',simpleLevel:1,leitura:ctx.texto};
+function restartLawLesson(ctx,resuming=false){
+  const fresh={...ctx,explainOnStart:true,restartLaw:!resuming,orderedLaw:true,resumeLaw:resuming?ctx.resumeLaw:null,simpleOnly:'',simpleLevel:1,leitura:ctx.texto};
   const previous=session;
   if(previous){
     previous.simpleResume=null;previous.nextLesson=null;previous.ignoreLessonAudio=true;
-    finish(previous,'Conversa encerrada para reiniciar o artigo.');
+    finish(previous,resuming?'Conversa encerrada para retomar o trecho salvo.':'Conversa encerrada para reiniciar o artigo.');
   }
   law=fresh;showContext();
-  if(!window.professorTemAcesso()){status('Inicie a conversa para explicar o artigo desde o começo.','ready');return false;}
-  status('Reiniciando a explicação pelo caput…','connecting');
+  if(!window.professorTemAcesso()){status(resuming?'Inicie a conversa para retomar o trecho salvo.':'Inicie a conversa para explicar o artigo desde o começo.','ready');return false;}
+  status(resuming?'Retomando a explicação pelo trecho salvo…':'Reiniciando a explicação pelo caput…','connecting');
   return window.professorIniciar();
 }
 function suspendLesson(){
@@ -457,7 +461,7 @@ window.addEventListener('message',event=>{
   if(session){if(d.autoStart===true)changeLesson(d);return;}
   const ctx=parseContext(d);if(!ctx)return;law=ctx;showContext();
   status('Contexto recebido. Inicie quando quiser.');
-  if(d.autoStart===true&&savedPassword().length>=32){if(ctx.kind==='lei'&&ctx.restartLaw)restartLawLesson(ctx);else window.professorIniciar();}else if(d.autoStart===true&&(ctx.diagnosisChat||ctx.alternativeChat&&ctx.artigo==='Questão completa')){status('Acesso necessário. Abra as configurações da professora para iniciar.','error');}
+  if(d.autoStart===true&&savedPassword().length>=32){if(ctx.kind==='lei'&&(ctx.restartLaw||ctx.resumeFromCheckpoint&&ctx.resumeLaw))restartLawLesson(ctx,!ctx.restartLaw&&!!ctx.resumeLaw);else window.professorIniciar();}else if(d.autoStart===true&&(ctx.diagnosisChat||ctx.alternativeChat&&ctx.artigo==='Questão completa')){status('Acesso necessário. Abra as configurações da professora para iniciar.','error');}
 });
 function leituraPrompt(ctx){
   if(ctx.diagnosisChat)return 'Converse de forma breve sobre os dados do diagnóstico, sem ler os números todos nem presumir causas. Ouça as perguntas, esclareça e dê uma recomendação por vez. Dados: '+ctx.texto;
@@ -846,6 +850,12 @@ async function toggleBoardPause(){
 }
 window.professorAlternarPausaLousa=toggleBoardPause;
 window.professorAlternarPausa=toggleBoardPause;
+window.professorRetomarAudioPausado=(key,run)=>{
+  const s=session,f=s&&currentFlow(s);
+  if(law?.key!==key||law.lessonRun!==run||!s?.boardPaused||!s.ready||s.muted||s.ignoreLessonAudio||s.pauseBusy||!f||f.complete||f.paused||s.simpleResume)return false;
+  toggleBoardPause().catch(()=>status('Não foi possível continuar o áudio. Toque em Onde parei para tentar novamente.','ready'));
+  return true;
+};
 function releaseBoardPause(s){
   if(!s.boardPaused)return;s.boardPaused=false;notifyBoardPause(s,false);if(session===s)s.ctx.resume().catch(()=>{});
 }
