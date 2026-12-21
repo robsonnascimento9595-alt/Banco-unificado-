@@ -19,7 +19,7 @@ for(const q of d.questoes){
 }
 // Pendente: bloqueado, sem rota e com aviso de revisão do ChatGPT.
 assert.equal(run("buPreditivoValidado(undefined,buPredCfg('preditivo-dpe-am-2027-02'))"),false);
-run("buPreditivoRegistrar()");assert.equal(Object.keys(w.QB).length,0);
+run("buPreditivoRegistrar()");assert.ok(Object.values(w.QB).every(q=>q.preditivo!=='preditivo-dpe-am-2027-02'));
 assert.equal(run("getSet('preditivo-dpe-am-2027-02')"),null);
 assert.match(run("buPreditivoCard()"),/Caderno 02[\s\S]*revisão cruzada do ChatGPT/);
 assert.equal(run("buPredDe('preditivo-dpe-am-2027-02-erros')"),'preditivo-dpe-am-2027-02');
@@ -27,10 +27,10 @@ assert.equal(run("buPredDe('preditivo-dpe-am-2027-02-erros')"),'preditivo-dpe-am
 d.status='validado';d.auditoria={revisor:'ChatGPT',parecer:'FIXTURE',data:'2026-12-20'};
 for(const q of d.questoes)q.revisao_cruzada={status:'aprovada',revisor:'ChatGPT',parecer:'FIXTURE'};
 assert.equal(run("buPreditivoValidado(undefined,buPredCfg('preditivo-dpe-am-2027-02'))"),true);
-run("buPreditivoRegistrar()");assert.equal(Object.keys(w.QB).length,60);
+run("buPreditivoRegistrar()");assert.equal(Object.values(w.QB).filter(q=>q.preditivo==='preditivo-dpe-am-2027-02').length,60);
 assert.equal(run("getSet('preditivo-dpe-am-2027-02').qs.length"),60);
 assert.equal(run("getSet('preditivo-dpe-am-2027-02/basicas').qs.length"),20);
 assert.equal(run("getSet('preditivo-dpe-am-2027-02').predId"),'preditivo-dpe-am-2027-02');
-assert.equal(run("getSet(BU_PREDITIVO_ID)"),null);
+assert.equal(run("getSet(BU_PREDITIVO_ID).qs.length"),60);
 assert.equal(run("retomaTipo('preditivo-dpe-am-2027-02')"),'simulado');
 console.log('OK: Caderno 02 — 60 questões, matriz 12/4/4/13/17/10, gabarito 12 por letra, err/x completos, bloqueio e liberação conferidos.');

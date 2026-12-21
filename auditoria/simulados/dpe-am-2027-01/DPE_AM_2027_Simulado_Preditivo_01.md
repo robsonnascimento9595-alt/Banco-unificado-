@@ -36,7 +36,7 @@ Uma boa administração não precisa escolher entre números e pessoas. Precisa,
 
 (B) os atrasos no atendimento presencial decorrem sobretudo da insuficiência de servidores nas unidades.
 
-(C) a eficiência do atendimento inclui obstáculos anteriores à chegada do cidadão ao serviço.
+(C) a eficiência do atendimento deve considerar os obstáculos anteriores à chegada do cidadão.
 
 (D) os indicadores de desempenho devem ser substituídos pela análise qualitativa da experiência dos usuários.
 
@@ -613,7 +613,7 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) II e III.
 
-**48.** A União pretende iniciar investimento cuja execução ultrapassará um exercício financeiro, sem prévia inclusão no plano plurianual nem lei que autorize essa inclusão. De acordo com a CF,
+**48.** A União pretende iniciar investimento cuja execução ultrapassará um exercício financeiro, sem prévia inclusão no plano plurianual nem lei que autorize essa inclusão. De acordo com a CF, o início desse investimento está
 
 (A) autorizado mediante previsão na LOA, dispensada a inclusão no plano plurianual.
 

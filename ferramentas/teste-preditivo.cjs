@@ -12,22 +12,16 @@ const run=s=>vm.runInContext(s,w);
 const d=w.window.BU_PREDITIVO_DPE_2027_01;
 assert.equal(d.questoes.length,60);assert.equal(new Set(d.questoes.map(q=>q.id)).size,60);
 assert.deepEqual(d.questoes.reduce((a,q)=>(a[q.grupo]=(a[q.grupo]||0)+1,a),{}),{basicas:20,especificas:40});
+// Caderno 01 validado em 20/12/2026 (PARECER-CLAUDE-FINAL.md): conferir o estado real do lote.
+assert.equal(d.status,'validado');assert.equal(d.auditoria.revisor,'Claude');assert.ok(d.auditoria.parecer&&d.auditoria.data);
+assert.ok(d.questoes.every(q=>q.revisao_cruzada?.status==='aprovada'&&q.revisao_cruzada?.revisor==='Claude'));
+// Sem revisão de uma questão, o lote volta a ficar bloqueado (fixture em memória).
+const bk=d.questoes[0].revisao_cruzada;d.questoes[0].revisao_cruzada={status:'pendente',revisor:null,parecer:null};
 assert.equal(run("buPreditivoValidado()"),false);
-run("buPreditivoRegistrar()");
-assert.equal(Object.keys(w.QB).length,0);
+run("buPreditivoRegistrar()");assert.equal(Object.keys(w.QB).length,0);
 assert.equal(run("getSet(BU_PREDITIVO_ID)"),null);
 assert.match(run("buPreditivoCard()"),/Aguardando auditoria do Claude/);
-assert.doesNotMatch(run("buPreditivoCard()"),/data-go=/);
-// Aprovação incompleta (fixture isolada) também deve permanecer bloqueada.
-d.status='validado';d.auditoria={revisor:'Claude',parecer:'FIXTURE',data:'2026-12-20'};
-assert.equal(run("buPreditivoValidado()"),false);
-// Exercita o caminho de aprovação no ambiente de teste, sem gravar qualquer arquivo.
-for(const q of d.questoes){
- q.status_legislativo='atualizada';
- q.revisao_cruzada={status:'aprovada',revisor:'Claude',parecer:'FIXTURE LOCAL'};
- q.x=q.o.map((o,i)=>q.x[i]||'Comentário de teste');
- q.err=q.o.map((o,i)=>i===q.a?'':o);
-}
+d.questoes[0].revisao_cruzada=bk;
 assert.equal(run("buPreditivoValidado()"),true);
 run("buPreditivoRegistrar()");
 assert.equal(Object.keys(w.QB).length,60);

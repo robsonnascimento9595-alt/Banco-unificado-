@@ -7,11 +7,11 @@ window.BU_PREDITIVO_DPE_2027_01={
   "autoria": "ChatGPT",
   "origem": "autoral",
   "corte_legislativo": "2026-10-30",
-  "status": "pendente_auditoria",
+  "status": "validado",
   "auditoria": {
-    "revisor": null,
-    "parecer": null,
-    "data": null
+    "revisor": "Claude",
+    "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md",
+    "data": "2026-12-20"
   },
   "textos": {
     "dpe27-preditivo01-t1": {
@@ -41,7 +41,7 @@ window.BU_PREDITIVO_DPE_2027_01={
       "o": [
         "a espera pelo atendimento pode ser eliminada com a adoção de serviços digitais em todas as unidades.",
         "os atrasos no atendimento presencial decorrem sobretudo da insuficiência de servidores nas unidades.",
-        "a eficiência do atendimento inclui obstáculos anteriores à chegada do cidadão ao serviço.",
+        "a eficiência do atendimento deve considerar os obstáculos anteriores à chegada do cidadão.",
         "os indicadores de desempenho devem ser substituídos pela análise qualitativa da experiência dos usuários.",
         "a simplificação dos procedimentos torna secundária a organização física das filas de atendimento."
       ],
@@ -67,9 +67,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q01: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -97,6 +97,15 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "o",
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas; ajuste de redação."
         }
       ],
       "txt": "dpe27-preditivo01-t1",
@@ -144,8 +153,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: Texto I, § 2: referente compreende deslocamento, documentos, ajuda e retorno ao domicílio. Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q02: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -181,6 +190,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t1",
@@ -227,9 +244,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q03: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -256,6 +273,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t1",
@@ -302,9 +327,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q04: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -331,6 +356,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t1",
@@ -377,9 +410,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q05: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -407,6 +440,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t1",
@@ -453,9 +494,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q06: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -483,6 +524,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t1",
@@ -529,9 +578,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q07: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -559,6 +608,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t2",
@@ -605,9 +662,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q08: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -635,6 +692,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t2",
@@ -681,9 +746,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q09: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -710,6 +775,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t2",
@@ -756,9 +829,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q10: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -785,6 +858,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t2",
@@ -831,9 +912,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q11: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -860,6 +941,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t2",
@@ -910,9 +999,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q12: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -944,6 +1033,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Substituída por questão de ortografia/acentuação para cobrir lacuna do edital; gabarito A mantido; reauditoria necessária."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "txt": "dpe27-preditivo01-t2",
@@ -993,8 +1090,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: CF, art. 134, § 2º, redação inserida pela EC 45/2004 (dados/fontes/cf.txt). Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q13: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1032,6 +1129,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1082,8 +1187,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: CF, art. 134, § 4º; LC 80, art. 3º e LC-AM 01/1990, art. 40, caput/§§ 1º–2º (dados/fontes/estaduais/lc01/original.txt). Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q14: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1119,6 +1224,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1168,9 +1281,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q15: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1215,6 +1328,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção anterior conferida; substituída por questão inédita do art. 37-A da Lei 1.762 (Lei 8.197/2026), gabarito mantido; reauditoria necessária."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1262,9 +1383,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q16: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1291,6 +1412,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1339,8 +1468,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: LC 80, art. 4º, II e VII (dados/fontes/lc80.txt). Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q17: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1376,6 +1505,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1425,8 +1562,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: CF, art. 5º, caput; LBI, art. 4º, § 1º (Planalto). Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q18: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1462,6 +1599,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1509,9 +1654,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q19: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1538,6 +1683,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1587,8 +1740,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: CF, art. 5º, X; LGPD, arts. 5º, II, e 6º, III (dados/fontes/l13709.txt). Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q20: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1626,6 +1779,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1673,9 +1834,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q21: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1702,6 +1863,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1750,9 +1919,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q22: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1780,6 +1949,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1827,9 +2004,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q23: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1859,6 +2036,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1906,9 +2091,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q24: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -1937,6 +2122,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -1984,9 +2177,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q25: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2014,6 +2207,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2061,9 +2262,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q26: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2091,6 +2292,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2138,9 +2347,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q27: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2168,6 +2377,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2215,9 +2432,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q28: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2245,6 +2462,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2293,8 +2518,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: Lei 14.133, art. 74, I e § 1º (dados/fontes/l14133.txt). Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q29: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2329,6 +2554,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2376,9 +2609,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q30: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2406,6 +2639,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2453,9 +2694,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q31: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2484,6 +2725,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2531,9 +2780,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q32: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2560,6 +2809,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2608,8 +2865,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: Lei 14.133, art. 83 (dados/fontes/l14133.txt). Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q33: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2645,6 +2902,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2692,9 +2957,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q34: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2721,6 +2986,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2768,9 +3041,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q35: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2799,6 +3072,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2847,9 +3128,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q36: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2879,6 +3160,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -2927,9 +3216,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q37: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -2971,6 +3260,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Divergência da correção Claude: inciso XV ainda não vigente no corte; reformulada a assertiva III com art. 10, I, da EC 141/2026. Gabarito E mantido; reauditoria necessária."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3020,8 +3317,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: CF, art. 12, I, c (EC 54/2007) e § 4º (EC 131/2023), dados/fontes/cf.txt. Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q38: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3060,6 +3357,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3107,9 +3412,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q39: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3136,6 +3441,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3184,9 +3497,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q40: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3214,6 +3527,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3261,9 +3582,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q41: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3291,6 +3612,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3338,9 +3667,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q42: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3369,6 +3698,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3416,9 +3753,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q43: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3446,6 +3783,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3493,9 +3838,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q44: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3523,6 +3868,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3571,8 +3924,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: CF, art. 58, § 3º e art. 5º, XII; distinção entre investigação e reserva de jurisdição. Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q45: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3607,6 +3960,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3654,9 +4015,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q46: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3684,6 +4045,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3731,9 +4100,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q47: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3760,6 +4129,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3775,7 +4152,7 @@ window.BU_PREDITIVO_DPE_2027_01={
       "m": "Direito Constitucional",
       "t": "orçamento",
       "grupo": "especificas",
-      "e": "A União pretende iniciar investimento cuja execução ultrapassará um exercício financeiro, sem prévia inclusão no plano plurianual nem lei que autorize essa inclusão. De acordo com a CF,",
+      "e": "A União pretende iniciar investimento cuja execução ultrapassará um exercício financeiro, sem prévia inclusão no plano plurianual nem lei que autorize essa inclusão. De acordo com a CF, o início desse investimento está",
       "o": [
         "autorizado mediante previsão na LOA, dispensada a inclusão no plano plurianual.",
         "autorizado por portaria da autoridade competente, se houver previsão de despesa.",
@@ -3807,9 +4184,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q48: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3837,6 +4214,15 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas; ajuste de redação."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3884,9 +4270,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q49: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3916,6 +4302,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -3964,9 +4358,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q50: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -3994,6 +4388,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4042,9 +4444,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q51: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4072,6 +4474,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4120,9 +4530,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q52: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4150,6 +4560,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4198,9 +4616,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q53: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (C); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4228,6 +4646,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4276,9 +4702,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q54: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4307,6 +4733,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4355,9 +4789,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q55: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (B); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4386,6 +4820,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4434,9 +4876,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q56: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4464,6 +4906,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4513,8 +4963,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: TCU, Referencial Básico de Governança, 3ª ed., capítulo 3; governança orienta e monitora gestão. Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q57: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (D); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4552,6 +5002,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4602,8 +5060,8 @@ window.BU_PREDITIVO_DPE_2027_01={
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
         "status": "aprovada",
-        "revisor": "ChatGPT",
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — correção de Claude conferida: CF, art. 165, § 8º e Lei 4.320, art. 6º. Conferência final do caderno por Claude ainda pendente."
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q58: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4642,6 +5100,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "revisao_cruzada"
           ],
           "resumo": "Correção do Claude conferida nas fontes; refinamentos documentais, revisão final do lote pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4691,9 +5157,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q59: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (A); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4721,6 +5187,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"
@@ -4769,9 +5243,9 @@ window.BU_PREDITIVO_DPE_2027_01={
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CHATGPT.md — edição e revisão interna ChatGPT; requer conferência da versão final pelo Claude."
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE-FINAL.md — Q60: resolvida às cegas pelo Claude em 20/12/2026 com a mesma resposta (E); fundamento e comentários A–E conferidos."
       },
       "historico_revisoes": [
         {
@@ -4799,6 +5273,14 @@ window.BU_PREDITIVO_DPE_2027_01={
             "data_ultima_revisao"
           ],
           "resumo": "Preenchidos comentários A–E, destaques err, explicação simples, fontes e status; revisão interna, com melhorias de estilo onde cabível; gabarito preservado."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência final do Claude: gabarito confirmado por resolução às cegas."
         }
       ],
       "data_ultima_revisao": "2026-12-20"

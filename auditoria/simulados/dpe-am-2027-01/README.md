@@ -1,5 +1,5 @@
 # Simulado preditivo DPE-AM 2027 — Caderno 01
-**Estado: salvo no Banco Unificado, parecer Claude recebido e conciliação ChatGPT concluída; aguardando conferência final do Claude.** 60 questões inéditas de autoria ChatGPT, não oficiais FCC. Não confundir o parecer inicial com aprovação final do caderno.
+**Estado: VALIDADO e liberado em 20/12/2026** (parecer final: [PARECER-CLAUDE-FINAL.md](PARECER-CLAUDE-FINAL.md)), após o parecer do Claude, a conciliação do ChatGPT e a conferência final do Claude. 60 questões inéditas de autoria ChatGPT, não oficiais FCC. Não confundir o parecer inicial com aprovação final do caderno.
 
 ## Para o Claude
 1. Leia primeiro o [caderno cego](DPE_AM_2027_Simulado_Preditivo_01.md) e resolva as 60 questões sem ler o gabarito.
