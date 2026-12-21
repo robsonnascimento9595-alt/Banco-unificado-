@@ -4728,20 +4728,24 @@ const BU_CF18_TEMAS=[
 ];
 function buCf18LessonHTML(){
  const x=buTrilhaStatus(buGuideFind('cf18').b),next=Math.min(BU_CF18_TEMAS.length,Math.max(0,Number(x.v.aulaTematicaEtapa)||0));
- return '<section class="card" id="bu-cf18-aula"><h3>Aula única · Organização do Estado</h3><p class="mut">CF, arts. 18–33 · explicação por situações práticas, comparações e pegadinhas FCC · cerca de 6–8 min, conforme o ritmo e as dúvidas.</p><ol>'+BU_CF18_TEMAS.map((t,i)=>'<li data-cf18-tema="'+i+'">'+esc(t.titulo)+' <small class="mut">· arts. '+t.inicio+'–'+t.fim+'</small>'+(i<next?' ✓':'')+'</li>').join('')+'</ol><p id="bu-cf18-status" class="mut" role="status">'+(x.v.lido?'Teoria registrada.':next?'Retomada: '+next+'/'+BU_CF18_TEMAS.length+' temas concluídos.':'Pronta para iniciar.')+'</p><button id="bu-cf18-start" class="btn gold">'+(next>0&&next<BU_CF18_TEMAS.length?'▶ Continuar aula temática':x.v.lido?'▶ Revisar aula temática':'▶ Iniciar aula temática')+'</button><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div><button id="bu-cf18-pratica" class="btn '+(x.v.lido?'':'ghost')+'">'+(x.v.lido?'Resolver questões do bloco':'Ir às questões após a aula')+'</button><p class="mut">A prioridade é uma estimativa pedagógica, não uma promessa de cobrança. O texto integral permanece disponível em Ler lei seca. O domínio será avaliado nas questões.</p></section>';
+ return '<section class="card" id="bu-cf18-aula"><h3>Aula única · Organização do Estado</h3><p class="mut">CF, arts. 18–33 · explicação por situações práticas, comparações e pegadinhas FCC · cerca de 6–8 min, conforme o ritmo e as dúvidas.</p><ol>'+BU_CF18_TEMAS.map((t,i)=>'<li data-cf18-tema="'+i+'">'+esc(t.titulo)+' <small class="mut">· arts. '+t.inicio+'–'+t.fim+'</small>'+(i<next?' ✓':'')+'</li>').join('')+'</ol><p id="bu-cf18-status" class="mut" role="status">'+(x.v.lido?'Teoria registrada.':next?'Retomada: '+next+'/'+BU_CF18_TEMAS.length+' temas concluídos.':'Pronta para iniciar.')+'</p><div class="row"><button type="button" id="bu-cf18-start" class="btn gold" style="flex:1;min-width:0;white-space:normal">'+(next>0&&next<BU_CF18_TEMAS.length?'▶ Continuar aula temática':x.v.lido?'▶ Revisar aula temática':'▶ Iniciar aula temática')+'</button><button type="button" id="bu-cf18-restart" class="btn ghost" aria-label="Recomeçar aula temática desde o primeiro tema">⏮ Início</button></div><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div><button id="bu-cf18-pratica" class="btn '+(x.v.lido?'':'ghost')+'">'+(x.v.lido?'Resolver questões do bloco':'Ir às questões após a aula')+'</button><p class="mut">A prioridade é uma estimativa pedagógica, não uma promessa de cobrança. O texto integral permanece disponível em Ler lei seca. O domínio será avaliado nas questões.</p></section>';
 }
 function buCf18LessonBind(){
  const root=document.getElementById('bu-cf18-aula');if(!root)return;
- const f=buGuideFind('cf18'),start=root.querySelector('#bu-cf18-start'),status=root.querySelector('#bu-cf18-status'),practice=root.querySelector('#bu-cf18-pratica');
+ const f=buGuideFind('cf18'),start=root.querySelector('#bu-cf18-start'),restart=root.querySelector('#bu-cf18-restart'),status=root.querySelector('#bu-cf18-status'),practice=root.querySelector('#bu-cf18-pratica');
+ // A abertura da tela só mostra o progresso; a voz aguarda a escolha do aluno.
+ window.BUProfessor?.close();
+ let loading=false,active=false;
  const slot=root.querySelector('#bu-basic-board-slot');
  const get=()=>LS.get(P+'trilha-dpe-v1',{}),saveNext=(next)=>{const state=get(),old=state.cf18||{};state.cf18={...old,aulaTematicaEtapa:next,updatedAt:Date.now()};return LS.set(P+'trilha-dpe-v1',state);};
- const showNext=next=>{for(const el of root.querySelectorAll('[data-cf18-tema]')){const i=Number(el.dataset.cf18Tema),t=BU_CF18_TEMAS[i];el.textContent=t.titulo+' · arts. '+t.inicio+'–'+t.fim+(i<next?' ✓':'');}status.textContent=next===BU_CF18_TEMAS.length?'Aula concluída. Agora é hora das questões.':'Tema '+(next+1)+' de '+BU_CF18_TEMAS.length+' · '+BU_CF18_TEMAS[next].titulo;};
- slot.addEventListener('bu-block-lesson-progress',ev=>{const d=ev.detail;if(d?.id!=='cf18-tematica'||!Number.isInteger(d.next)||d.next<1||d.next>BU_CF18_TEMAS.length)return;
+ const showNext=next=>{for(const el of root.querySelectorAll('[data-cf18-tema]')){const i=Number(el.dataset.cf18Tema),t=BU_CF18_TEMAS[i];el.textContent=t.titulo+' · arts. '+t.inicio+'–'+t.fim+(i<next?' ✓':'');}status.textContent=next===BU_CF18_TEMAS.length?'Aula concluída. Agora é hora das questões.':'Tema '+(next+1)+' de '+BU_CF18_TEMAS.length+' · '+BU_CF18_TEMAS[next].titulo;start.textContent=next===BU_CF18_TEMAS.length?'▶ Revisar aula temática':'▶ Continuar aula temática';};
+ slot.addEventListener('bu-block-lesson-progress',ev=>{const d=ev.detail;if(!active||d?.id!=='cf18-tematica'||!Number.isInteger(d.next)||d.next<1||d.next>BU_CF18_TEMAS.length)return;
  if(!saveNext(d.next)){status.textContent='Não foi possível salvar o ponto de retomada.';return;}showNext(d.next);
  if(d.next===BU_CF18_TEMAS.length){if(!buGuideMarkRead('cf18')){status.textContent='Aula terminada, mas a conclusão não pôde ser salva.';return;}practice.classList.remove('ghost');practice.textContent='Resolver questões do bloco';}
  });
  practice.onclick=()=>{const state=get();if(!state.cf18?.lido){toast('Conclua a aula ou marque a teoria manualmente na trilha.');return;}const pilot=buPilotStep(f.b,state);if(pilot&&pilot.r.startsWith('piloto-q-'))return buGuideOpen(pilot);const x=buTrilhaStatus(f.b,state);if(!x.set.qs.length)return buGuideNoQuestions(f);buGuideQuizEntry=x.r;buGuideOpen({r:x.r,block:'cf18'});};
- start.onclick=async()=>{start.disabled=true;status.textContent='Carregando a Constituição na edição de prova…';
+ const launch=async(fromBeginning=false)=>{if(loading)return;loading=true;start.disabled=restart.disabled=true;status.textContent='Carregando a Constituição na edição de prova…';
+ if(fromBeginning){active=false;window.BUProfessor?.close();}
  try{if(!window.BUProfessor?.lesson||location.protocol!=='https:'||location.hostname!=='robsonnascimento9595-alt.github.io')throw Error('Professora por voz disponível na versão GitHub Pages.');if(!leiAcervo){leiCarregando??=leiBuscarAcervo().then(a=>{leiAcervo=a;return a;}).finally(()=>{leiCarregando=null});await leiCarregando;}
  if(!root.isConnected)return;
  const n=leiAcervo?.normas.find(x=>x.id==='cf'),arts=n?buGuideLawRange(f.b,n.prova):[];
@@ -4749,11 +4753,13 @@ function buCf18LessonBind(){
  const qs=buTrilhaSet('trilha-q-cf18').qs.map(id=>QB[id]).filter(Boolean);
  const blockThemes=BU_CF18_TEMAS.map(t=>{const counts={};for(const q of qs){const k=Number(/\barts?\.\s*(\d+)/i.exec(q.fundamentacao_legal||'')?.[1]);if(k>=t.inicio&&k<=t.fim){const key=String(q.t||'Geral');counts[key]=(counts[key]||0)+1;}}const evidence=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>k+': '+v).join('; ');
  return {title:t.titulo,focus:t.foco,evidence: evidence||'Sem incidência vinculada por fundamento principal neste recorte.',text:arts.filter(a=>{const k=Number(/^art-(\d+)/.exec(a.id)?.[1]);return k>=t.inicio&&k<=t.fim;}).map(a=>a.rotulo+'\n'+a.texto.join('\n')).join('\n\n')};});
- const old=get().cf18||{},next=Math.min(BU_CF18_TEMAS.length,Math.max(0,Number(old.aulaTematicaEtapa)||0)),blockStart=next===BU_CF18_TEMAS.length?0:next;
- if(next===BU_CF18_TEMAS.length&&!saveNext(0))throw Error('Não consegui salvar o reinício.');
- showNext(blockStart);
+ const old=get().cf18||{},next=Math.min(BU_CF18_TEMAS.length,Math.max(0,Number(old.aulaTematicaEtapa)||0)),blockStart=fromBeginning||next===BU_CF18_TEMAS.length?0:next;
+ if((fromBeginning||next===BU_CF18_TEMAS.length)&&!saveNext(0))throw Error('Não consegui salvar o reinício.');
+ showNext(blockStart);active=true;
  window.BUProfessor.lesson('Aula única da Constituição Federal, no recorte do edital DPE-AM. Edição de prova: '+leiAcervo.corte+'. Dados FCC são contagens do acervo do app, não previsões. Utilize apenas o conteúdo legal de cada tema.',{id:'cf18-tematica',subject:'Direito Constitucional',topic:'Organização do Estado · arts. 18–33',blockThemes,blockStart},true);
- }catch(e){if(root.isConnected)status.textContent=e.message||'Não foi possível carregar a aula. Tente novamente.';}finally{if(root.isConnected)start.disabled=false;}};
+ }catch(e){active=false;if(root.isConnected)status.textContent=e.message||'Não foi possível carregar a aula. Tente novamente.';}finally{loading=false;if(root.isConnected)start.disabled=restart.disabled=false;}};
+ start.onclick=()=>launch(false);
+ restart.onclick=()=>launch(true);
 }
 
 function buGuideStep(g,b,state){
@@ -5077,6 +5083,8 @@ function buTrilhaPage(){
 
 const PAGES={home,'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
+  // Não deixe uma sessão temática antiga continuar ao reabrir ou sair da tela.
+  if(document.getElementById('bu-cf18-aula'))window.BUProfessor?.close();
   BU_QFOCUS=false;document.body.classList.remove('bu-qfocus','bu-qfocus-corrected');
   document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
