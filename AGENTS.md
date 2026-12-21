@@ -20,6 +20,12 @@ Este repositório é o **Banco Unificado FCC**, o app de estudos do Robson para 
 - Separar créditos, IDs e métricas de questões oficiais e autorais, ocultar gabarito até a confirmação e preservar os simulados anteriores e o histórico de respostas. Usar questões oficiais elegíveis quando o simulado for composto por questões reais, sem duplicá-las no banco.
 - Concluir a tarefa verificando a integração e publicação, informando o caminho no app, o estado da revisão e eventuais limitações. Se não houver acesso ao repositório, indicar claramente que a integração está pendente e não dizer que foi salva.
 
+## Método permanente de examinador FCC (20/12/2026)
+
+- Antes de elaborar ou revisar qualquer simulado inédito, ler e aplicar [auditoria/METODO-EXAMINADOR-FCC.md](auditoria/METODO-EXAMINADOR-FCC.md), com base no padrão das provas reais DPE-AM de 2022 e 2023. Priorizar lei seca/comandos incompletos, conceitos clássicos, alternativas compactas, distratores de troca única e poucas questões I–III de três itens.
+- Abrir o texto oficial no corte do edital antes de escrever; rastrear leis posteriores a 2025 e não confundir redação atual com redação de prova. Cobrir as cinco normas de Legislação da Defensoria ao longo dos cadernos; não limitar a LC 80.
+- Além do teto de 20% de corretas mais longas (incluindo empate) do protocolo, impedir que uma correta seja pelo menos 8% mais longa que a segunda maior. Usar 12 respostas por letra, sem inventar padrões previsíveis. Provar por teste e revisar semanticamente cada distrator. Registrar autoria, revisão e correções; integrar ao `BU_PREDITIVOS` e manter bloqueio até revisão cruzada real.
+
 ## Estrutura
 
 - `index.html`: o app inteiro (HTML, CSS e JS num arquivo só).

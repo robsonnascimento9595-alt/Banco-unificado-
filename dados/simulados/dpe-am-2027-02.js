@@ -1,4 +1,4 @@
-/* Lote autoral (Claude) separado do acervo FCC. Não liberar antes da revisão cruzada do ChatGPT. */
+/* Lote autoral Claude, revisão cruzada e ajustes ChatGPT. Não é FCC oficial. */
 window.BU_PREDITIVO_DPE_2027_02={
   "id": "preditivo-dpe-am-2027-02",
   "titulo": "Simulado Preditivo DPE-AM 2027 · Caderno 02",
@@ -7,7 +7,7 @@ window.BU_PREDITIVO_DPE_2027_02={
   "autoria": "Claude",
   "origem": "autoral",
   "corte_legislativo": "2026-10-30",
-  "status": "pendente_auditoria",
+  "status": "validado",
   "matriz": {
     "Língua Portuguesa": 12,
     "Legislação da Defensoria": 4,
@@ -17,9 +17,9 @@ window.BU_PREDITIVO_DPE_2027_02={
     "Administração": 10
   },
   "auditoria": {
-    "revisor": null,
-    "parecer": null,
-    "data": null
+    "revisor": "ChatGPT",
+    "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md",
+    "data": "2026-12-20"
   },
   "textos": {
     "dpe27-preditivo02-t1": {
@@ -76,9 +76,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -94,6 +94,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t1"
@@ -140,9 +149,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -158,6 +167,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t1"
@@ -204,9 +222,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -222,6 +240,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t1"
@@ -268,9 +295,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -286,6 +313,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t1"
@@ -332,9 +368,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -350,6 +386,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t1"
@@ -396,9 +441,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -414,6 +459,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t1"
@@ -460,9 +514,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -478,6 +532,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t1"
@@ -524,9 +587,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -542,6 +605,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t1"
@@ -588,9 +660,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -606,6 +678,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t2"
@@ -645,16 +726,16 @@ window.BU_PREDITIVO_DPE_2027_02={
         ""
       ],
       "r": "enviar algo A alguém + A Defensoria (artigo feminino) = “à Defensoria”.\nFundamento: Norma-padrão: emprego do acento grave indicativo de crase.",
-      "s": "<p><table><tr><th>Nunca crase</th><th>Exemplo</th></tr><tr><td>antes de verbo</td><td>a organizar</td></tr><tr><td>antes de “uma”</td><td>a uma senhora</td></tr><tr><td>“a” + plural</td><td>a pessoas</td></tr><tr><td>palavras repetidas</td><td>ponta a ponta</td></tr></table>Regra de ouro: troque por masculino — “enviados AO Defensor” → então é <b>à Defensoria</b>.</p><p><b>Fundamento:</b> Norma-padrão: emprego do acento grave indicativo de crase.</p>",
+      "s": "<p><table><tr><th>Nunca crase</th><th>Exemplo</th></tr><tr><td>antes de verbo</td><td>a organizar</td></tr><tr><td>antes do artigo indefinido “uma”</td><td>a uma senhora</td></tr><tr><td>“a” + plural</td><td>a pessoas</td></tr><tr><td>palavras repetidas</td><td>ponta a ponta</td></tr></table>Regra de ouro: troque por masculino — “enviados AO Defensor” → então é <b>à Defensoria</b>.</p><p><b>Fundamento:</b> Norma-padrão: emprego do acento grave indicativo de crase.</p>",
       "fundamentacao_legal": "Norma-padrão: emprego do acento grave indicativo de crase.",
       "fontes_de_revisao": [],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -670,6 +751,16 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Macete especifica artigo indefinido: não vale para “uma” numeral em indicação de hora."
         }
       ],
       "txt": "dpe27-preditivo02-t2"
@@ -690,23 +781,23 @@ window.BU_PREDITIVO_DPE_2027_02={
         "mas não dispensa-os",
         "mas não lhes dispensa",
         "mas não os dispensa",
-        "mas não dispensa-lhes",
-        "mas não dispensa eles"
+        "mas não as dispensa",
+        "mas não o dispensa"
       ],
       "a": 2,
       "x": [
         "Errada: o advérbio “não” atrai o pronome (próclise obrigatória).",
         "Errada: “dispensar” é transitivo direto: pede “os”, não “lhes”.",
         "Correta: “dispensar” é transitivo direto (dispensa algo) → pronome “os”; o “não” obriga a próclise: “não os dispensa”.",
-        "Errada: duas falhas — “lhes” (objeto indireto) e ênclise depois de “não”.",
-        "Errada: pronome reto (“eles”) não funciona como objeto na norma-padrão."
+        "Errada: “critérios” é masculino plural; o pronome deve ser “os”.",
+        "Errada: “critérios” está no plural; exige “os”."
       ],
       "err": [
         "dispensa-os",
         "lhes",
         "",
-        "dispensa-lhes",
-        "dispensa eles"
+        "as",
+        "o dispensa"
       ],
       "r": "“dispensar” é transitivo direto (dispensa algo) → pronome “os”; o “não” obriga a próclise: “não os dispensa”.\nFundamento: Norma-padrão: colocação pronominal (próclise por palavra negativa) e regência.",
       "s": "<p>Dois passos: 1) <b>dispensa algo</b> (sem preposição) → <b>o/os</b>. 2) <b>palavra negativa</b> (não, nunca) puxa o pronome para antes do verbo → <b>não os dispensa</b>.</p><p><b>Fundamento:</b> Norma-padrão: colocação pronominal (próclise por palavra negativa) e regência.</p>",
@@ -716,9 +807,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -734,6 +825,18 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa D: “critérios” é masculino plural; o pronome deve ser “os”. Alternativa E: “critérios” está no plural; exige “os”."
         }
       ],
       "txt": "dpe27-preditivo02-t2"
@@ -780,9 +883,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -798,6 +901,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ],
       "txt": "dpe27-preditivo02-t2"
@@ -817,7 +929,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "o": [
         "em triplo todos os prazos.",
         "em dobro apenas os prazos recursais.",
-        "em quádruplo os prazos para contestar.",
+        "em quádruplo todos os prazos.",
         "em dobro todos os prazos.",
         "em dobro somente os prazos criminais."
       ],
@@ -825,7 +937,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "x": [
         "Errada: o prazo é em dobro, não em triplo.",
         "Errada: são TODOS os prazos, não só os recursais.",
-        "Errada: não existe prazo em quádruplo na LC 80.",
+        "Errada: o art. 128, I, estabelece contagem em dobro, não em quádruplo.",
         "Correta: LC 80/1994, art. 128, I — “…contando-se-lhes em dobro todos os prazos”.",
         "Errada: vale em qualquer processo e grau de jurisdição, não só no crime."
       ],
@@ -846,9 +958,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -864,6 +976,17 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa C: o art. 128, I, estabelece contagem em dobro, não em quádruplo."
         }
       ]
     },
@@ -881,39 +1004,39 @@ window.BU_PREDITIVO_DPE_2027_02={
       "e": "Nos termos da Lei Complementar estadual nº 01/1990, o Corregedor-Geral da Defensoria Pública do Estado do Amazonas é indicado dentre os integrantes da classe mais elevada da carreira, em lista tríplice formada pelo",
       "o": [
         "Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de dois anos, permitida uma recondução.",
-        "Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de quatro anos, vedada a recondução.",
-        "Colégio de Defensores, e nomeado pelo Defensor Público-Geral para mandato de dois anos, vedada a recondução.",
+        "Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de quatro anos, permitida uma recondução.",
+        "Colégio de Defensores, e nomeado pelo Defensor Público-Geral para mandato de dois anos, permitida uma recondução.",
         "Conselho Superior, e nomeado pelo Governador do Estado para mandato de dois anos, permitida uma recondução.",
-        "Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de três anos, permitidas duas reconduções."
+        "Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de dois anos, permitidas duas reconduções."
       ],
       "a": 0,
       "x": [
         "Correta: LC-AM 01/1990, art. 19 (redação da LC 154/2015) — lista tríplice do Conselho Superior, nomeação pelo Defensor Público-Geral, “mandato de 2 (dois) anos, permitida uma recondução”.",
-        "Errada: o mandato é de dois anos, permitida uma recondução.",
+        "Errada: o mandato é de dois anos.",
         "Errada: a lista tríplice é formada pelo Conselho Superior.",
         "Errada: quem nomeia é o Defensor Público-Geral, não o Governador.",
-        "Errada: são dois anos e uma recondução."
+        "Errada: a lei permite uma recondução, não duas."
       ],
       "err": [
         "",
         "quatro anos",
         "Colégio de Defensores",
         "Governador do Estado",
-        "três anos"
+        "duas reconduções"
       ],
       "r": "LC-AM 01/1990, art. 19 (redação da LC 154/2015) — lista tríplice do Conselho Superior, nomeação pelo Defensor Público-Geral, “mandato de 2 (dois) anos, permitida uma recondução”.\nFundamento: LC estadual 01/1990, art. 19, caput e § 2º (redação da LC 154/2015).",
       "s": "<p>Corregedor-Geral (AM): <b>lista tríplice do Conselho Superior → DPG nomeia → 2 anos + 1 recondução</b>. Destituição: proposta do DPG + 2/3 do Conselho Superior (§ 2º).</p><p><b>Fundamento:</b> LC estadual 01/1990, art. 19, caput e § 2º (redação da LC 154/2015).</p>",
       "fundamentacao_legal": "LC estadual 01/1990, art. 19, caput e § 2º (redação da LC 154/2015).",
       "fontes_de_revisao": [
-        "https://sapl.al.am.leg.br/"
+        "https://sapl.al.am.leg.br/norma/796"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -929,6 +1052,19 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa B: o mandato é de dois anos. Alternativa C: a lista tríplice é formada pelo Conselho Superior. Alternativa E: a lei permite uma recondução, não duas. Link oficial específico para a fonte."
         }
       ]
     },
@@ -949,7 +1085,7 @@ window.BU_PREDITIVO_DPE_2027_02={
         "seleção interna.",
         "progressão horizontal.",
         "processo de promoção.",
-        "enquadramento funcional."
+        "enquadramento na carreira."
       ],
       "a": 2,
       "x": [
@@ -957,28 +1093,28 @@ window.BU_PREDITIVO_DPE_2027_02={
         "Errada: seleção interna é a aplicação de critérios entre os servidores inscritos no processo de promoção (art. 3º, X).",
         "Correta: Lei 4.077/2014, art. 3º, VI — progressão horizontal: evolução para o Padrão seguinte, mantida a Classe.",
         "Errada: processo de promoção é o procedimento que organiza os atos da progressão (art. 3º, XI).",
-        "Errada: o enquadramento é a posição inicial do servidor no plano, não a evolução de padrão."
+        "Errada: enquadramento é o ato que oficializa a mudança funcional na carreira do servidor (art. 3º, XVII); a evolução para o padrão seguinte é progressão horizontal."
       ],
       "err": [
         "progressão vertical",
         "seleção interna",
         "",
         "processo de promoção",
-        "enquadramento funcional"
+        "enquadramento"
       ],
-      "r": "Lei 4.077/2014, art. 3º, VI — progressão horizontal: evolução para o Padrão seguinte, mantida a Classe.\nFundamento: Lei estadual 4.077/2014, art. 3º, VI, VII, X e XI.",
-      "s": "<p><table><tr><th>Progressão</th><th>Muda</th><th>Como</th></tr><tr><td>Horizontal ↔</td><td>PADRÃO (mesma classe)</td><td>avaliação ou estágio probatório</td></tr><tr><td>Vertical ↕</td><td>CLASSE (A→B→C)</td><td>titulação + avaliação</td></tr></table>Macete: <b>horizontal anda de lado (padrão); vertical sobe de andar (classe)</b>.</p><p><b>Fundamento:</b> Lei estadual 4.077/2014, art. 3º, VI, VII, X e XI.</p>",
-      "fundamentacao_legal": "Lei estadual 4.077/2014, art. 3º, VI, VII, X e XI.",
+      "r": "Lei 4.077/2014, art. 3º, VI — progressão horizontal: evolução para o Padrão seguinte, mantida a Classe.\nFundamento: Lei estadual 4.077/2014, art. 3º, VI, VII, X, XI e XVII.",
+      "s": "<p><table><tr><th>Progressão</th><th>Muda</th><th>Como</th></tr><tr><td>Horizontal ↔</td><td>PADRÃO (mesma classe)</td><td>avaliação ou estágio probatório</td></tr><tr><td>Vertical ↕</td><td>CLASSE (A→B→C)</td><td>titulação + avaliação</td></tr></table>Macete: <b>horizontal anda de lado (padrão); vertical sobe de andar (classe)</b>.</p><p><b>Fundamento:</b> Lei estadual 4.077/2014, art. 3º, VI, VII, X, XI e XVII.</p>",
+      "fundamentacao_legal": "Lei estadual 4.077/2014, art. 3º, VI, VII, X, XI e XVII.",
       "fontes_de_revisao": [
-        "https://sapl.al.am.leg.br/"
+        "https://sapl.al.am.leg.br/norma/8531"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -994,6 +1130,22 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa E: enquadramento é o ato que oficializa a mudança funcional na carreira do servidor (art. 3º, XVII); a evolução para o padrão seguinte é progressão horizontal. Acrescentado inciso XVII para o conceito de enquadramento. Link oficial específico para a fonte. Distrator de mesmo domínio, com extensão comparável."
         }
       ]
     },
@@ -1010,40 +1162,40 @@ window.BU_PREDITIVO_DPE_2027_02={
       "grupo": "basicas",
       "e": "Conforme a Lei estadual nº 1.762/1986, que dispõe sobre o Estatuto dos Funcionários Públicos Civis do Estado do Amazonas, a posse ocorrerá no prazo de",
       "o": [
-        "quinze dias, contados da nomeação, prorrogável uma única vez, por igual período.",
+        "quinze dias, contados da publicação do ato de provimento, prorrogável por igual período.",
         "trinta dias, contados da entrada em exercício do servidor, prorrogável por igual período.",
         "trinta dias, contados da publicação do ato de provimento, vedada a prorrogação.",
-        "sessenta dias, contados da nomeação, prorrogável a critério exclusivo do nomeado.",
+        "trinta dias, contados da publicação do ato de provimento, prorrogável por até quinze dias.",
         "trinta dias, contados da publicação do ato de provimento, prorrogável por igual período."
       ],
       "a": 4,
       "x": [
-        "Errada: são trinta dias, contados da publicação do ato de provimento.",
+        "Errada: o prazo inicial é de trinta dias.",
         "Errada: a contagem é da publicação do ato de provimento; a posse vem antes do exercício.",
         "Errada: o § 1º permite prorrogação por igual período.",
-        "Errada: são trinta dias, e a prorrogação é a juízo da autoridade competente para empossar.",
+        "Errada: a prorrogação é por igual período, isto é, trinta dias, a juízo da autoridade competente.",
         "Correta: Lei 1.762/1986, art. 41 — trinta dias da publicação do ato de provimento no Diário Oficial; § 1º: prorrogável por igual período, a juízo da autoridade competente para empossar."
       ],
       "err": [
         "quinze dias",
         "entrada em exercício",
         "vedada a prorrogação",
-        "sessenta dias",
+        "até quinze dias",
         ""
       ],
       "r": "Lei 1.762/1986, art. 41 — trinta dias da publicação do ato de provimento no Diário Oficial; § 1º: prorrogável por igual período, a juízo da autoridade competente para empossar.\nFundamento: Lei estadual 1.762/1986, art. 41, caput e §§ 1º e 2º.",
       "s": "<p>Posse no Estatuto do AM: <b>30 dias da publicação + prorrogação por mais 30</b> (decide a autoridade que empossa). Não tomou posse? O ato de provimento é <b>tornado sem efeito</b> (§ 2º).</p><p><b>Fundamento:</b> Lei estadual 1.762/1986, art. 41, caput e §§ 1º e 2º.</p>",
       "fundamentacao_legal": "Lei estadual 1.762/1986, art. 41, caput e §§ 1º e 2º.",
       "fontes_de_revisao": [
-        "https://sapl.al.am.leg.br/"
+        "https://sapl.al.am.leg.br/norma/6213"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1059,6 +1211,19 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa A: o prazo inicial é de trinta dias. Alternativa D: a prorrogação é por igual período, isto é, trinta dias, a juízo da autoridade competente. Link oficial específico para a fonte."
         }
       ]
     },
@@ -1075,40 +1240,40 @@ window.BU_PREDITIVO_DPE_2027_02={
       "grupo": "basicas",
       "e": "Nos termos da Constituição do Estado do Amazonas, é vedado aos membros da Defensoria Pública Estadual o exercício da advocacia privada, assegurando-se-lhes, dentre outras previstas em lei, as garantias de",
       "o": [
-        "independência funcional, vitaliciedade, irredutibilidade dos subsídios e inamovibilidade.",
+        "independência funcional, inamovibilidade, irredutibilidade dos subsídios e vitaliciedade.",
         "independência funcional, inamovibilidade, irredutibilidade dos subsídios e estabilidade.",
-        "autonomia financeira, inamovibilidade, irredutibilidade dos subsídios e estabilidade.",
-        "independência funcional, vitaliciedade, foro por prerrogativa e estabilidade.",
-        "unidade, indivisibilidade, inamovibilidade e irredutibilidade dos subsídios."
+        "autonomia funcional, inamovibilidade, irredutibilidade dos subsídios e estabilidade.",
+        "independência funcional, foro por prerrogativa de função, irredutibilidade dos subsídios e estabilidade.",
+        "independência funcional, inamovibilidade, irredutibilidade dos subsídios e indivisibilidade."
       ],
       "a": 1,
       "x": [
-        "Errada: defensor público não tem vitaliciedade (garantia de juízes e membros do MP); tem estabilidade.",
+        "Errada: a garantia prevista é estabilidade, não vitaliciedade.",
         "Correta: Constituição do AM, art. 103, I a IV — independência funcional, inamovibilidade, irredutibilidade dos subsídios e estabilidade.",
-        "Errada: autonomia é da instituição (art. 102, § 1º) e não é financeira; a garantia do membro é a independência funcional.",
-        "Errada: vitaliciedade e foro não estão no rol do art. 103.",
-        "Errada: unidade e indivisibilidade são princípios institucionais, não garantias dos membros."
+        "Errada: autonomia funcional é da instituição (art. 102, § 1º); a garantia do membro é independência funcional.",
+        "Errada: o art. 103 enumera a inamovibilidade, não foro por prerrogativa de função.",
+        "Errada: indivisibilidade é princípio institucional; a garantia do membro é estabilidade."
       ],
       "err": [
         "vitaliciedade",
         "",
-        "autonomia financeira",
-        "vitaliciedade",
-        "unidade, indivisibilidade"
+        "autonomia funcional",
+        "foro por prerrogativa de função",
+        "indivisibilidade"
       ],
       "r": "Constituição do AM, art. 103, I a IV — independência funcional, inamovibilidade, irredutibilidade dos subsídios e estabilidade.\nFundamento: Constituição do Estado do Amazonas, arts. 102, § 1º, e 103.",
       "s": "<p>Garantias do defensor (CE-AM, art. 103): <b>I-I-I-E</b> → <b>I</b>ndependência funcional, <b>I</b>namovibilidade, <b>I</b>rredutibilidade, <b>E</b>stabilidade. Vitaliciedade é de juiz e promotor.</p><p><b>Fundamento:</b> Constituição do Estado do Amazonas, arts. 102, § 1º, e 103.</p>",
       "fundamentacao_legal": "Constituição do Estado do Amazonas, arts. 102, § 1º, e 103.",
       "fontes_de_revisao": [
-        "https://sapl.al.am.leg.br/"
+        "https://sapl.al.am.leg.br/norma/10048"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1124,6 +1289,19 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa A: a garantia prevista é estabilidade, não vitaliciedade. Alternativa C: autonomia funcional é da instituição (art. 102, § 1º); a garantia do membro é independência funcional. Alternativa D: o art. 103 enumera a inamovibilidade, não foro por prerrogativa de função. Alternativa E: indivisibilidade é princípio institucional; a garantia do membro é estabilidade. Link oficial específico para a fonte."
         }
       ]
     },
@@ -1171,9 +1349,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1189,6 +1367,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -1203,31 +1390,31 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Conhecimentos Jurídicos e Institucionais",
       "t": "Direito antidiscriminatório — racismo",
       "grupo": "basicas",
-      "e": "De acordo com a Constituição Federal, a prática do racismo constitui crime",
+      "e": "De acordo com o art. 5º, XLII, da Constituição Federal, a prática do racismo constitui crime",
       "o": [
         "inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei.",
-        "afiançável e imprescritível, sujeito à pena de detenção, nos termos da lei.",
-        "inafiançável e insuscetível de graça ou anistia, sujeito à pena de detenção.",
+        "afiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei.",
+        "inafiançável e imprescritível, sujeito à pena de detenção, nos termos da lei.",
         "inafiançável e prescritível, sujeito à pena de reclusão, nos termos da lei.",
-        "imprescritível e insuscetível de anistia, sujeito à pena de detenção."
+        "inafiançável e insuscetível de graça ou anistia, sujeito à pena de reclusão, nos termos da lei."
       ],
       "a": 0,
       "x": [
         "Correta: CF, art. 5º, XLII — “a prática do racismo constitui crime inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei”.",
-        "Errada: é inafiançável, e a pena é de reclusão.",
-        "Errada: “insuscetível de graça ou anistia” é dos crimes do inciso XLIII (tortura, tráfico, terrorismo, hediondos); a pena do racismo é de reclusão.",
+        "Errada: o inciso XLII qualifica o racismo como inafiançável.",
+        "Errada: a pena prevista no inciso é reclusão.",
         "Errada: o racismo é imprescritível.",
-        "Errada: mistura o XLIII (anistia) com o XLII; a pena é de reclusão."
+        "Errada: o inciso XLII prevê imprescritibilidade; a expressão insuscetível de graça ou anistia está no inciso XLIII."
       ],
       "err": [
         "",
         "afiançável",
-        "insuscetível de graça ou anistia",
+        "detenção",
         "prescritível",
-        "detenção"
+        "insuscetível de graça ou anistia"
       ],
       "r": "CF, art. 5º, XLII — “a prática do racismo constitui crime inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei”.\nFundamento: CF, art. 5º, XLII, XLIII e XLIV.",
-      "s": "<p><table><tr><th>Crime</th><th>Inafiançável</th><th>Imprescritível</th><th>Sem graça/anistia</th></tr><tr><td>Racismo (XLII)</td><td>✔</td><td>✔</td><td>—</td></tr><tr><td>Ação de grupos armados (XLIV)</td><td>✔</td><td>✔</td><td>—</td></tr><tr><td>Tortura, tráfico, terrorismo, hediondos — TTTH (XLIII)</td><td>✔</td><td>—</td><td>✔</td></tr></table>Macete: <b>RAÇÃO</b> (RA-cismo + a-ÇÃO de grupos armados) é imprescritível.</p><p><b>Fundamento:</b> CF, art. 5º, XLII, XLIII e XLIV.</p>",
+      "s": "<p><table><tr><th>Crime</th><th>Inafiançável</th><th>Imprescritível</th><th>Sem graça/anistia</th></tr><tr><td>Racismo (XLII)</td><td>✔</td><td>✔</td><td>—</td></tr><tr><td>Ação de grupos armados (XLIV)</td><td>✔</td><td>✔</td><td>—</td></tr><tr><td>Tortura, tráfico, terrorismo, hediondos — TTTH (XLIII)</td><td>✔</td><td>—</td><td>✔</td></tr></table>O traço “—” significa que o inciso indicado não prevê essa característica. Macete: <b>RAÇÃO</b> (RA-cismo + a-ÇÃO de grupos armados) é imprescritível.</p><p><b>Fundamento:</b> CF, art. 5º, XLII, XLIII e XLIV.</p>",
       "fundamentacao_legal": "CF, art. 5º, XLII, XLIII e XLIV.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
@@ -1236,9 +1423,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1254,6 +1441,20 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Delimitação expressa do inciso constitucional. Alternativa B: o inciso XLII qualifica o racismo como inafiançável. Alternativa C: a pena prevista no inciso é reclusão. Alternativa E: o inciso XLII prevê imprescritibilidade; a expressão insuscetível de graça ou anistia está no inciso XLIII. Legenda distingue silêncio do inciso de exclusão categórica."
         }
       ]
     },
@@ -1268,30 +1469,30 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Conhecimentos Jurídicos e Institucionais",
       "t": "Direito antidiscriminatório — discriminação indireta",
       "grupo": "basicas",
-      "e": "Um edital exige de todos os candidatos altura mínima sem relação com as atribuições do cargo. O critério é aparentemente neutro, mas, na prática, exclui de modo desproporcional mulheres e pessoas de determinados grupos étnicos. No direito antidiscriminatório, a situação caracteriza",
+      "e": "Um edital exige de todos os candidatos altura mínima sem relação com as atribuições do cargo. O critério é aparentemente neutro, mas, na prática, exclui de modo desproporcional pessoas de determinado grupo étnico. No direito antidiscriminatório, a situação caracteriza",
       "o": [
         "discriminação direta, pois o critério se refere expressamente ao grupo prejudicado.",
-        "ação afirmativa, pois o critério diferencia os candidatos por características físicas.",
+        "ação afirmativa, pois o critério busca favorecer um grupo historicamente desfavorecido.",
         "igualdade formal legítima, pois a exigência se aplica igualmente a todos os candidatos.",
         "discriminação indireta, pois um critério aparentemente neutro gera desvantagem a um grupo.",
-        "discriminação positiva, pois o critério busca compensar desigualdades históricas."
+        "restrição proporcional, pois o requisito corresponde a uma necessidade inerente ao cargo."
       ],
       "a": 3,
       "x": [
         "Errada: o critério não menciona sexo nem etnia; a discriminação direta é a que usa expressamente o fator proibido.",
-        "Errada: ação afirmativa é medida que favorece grupo em desvantagem para corrigir desigualdade, não que o exclui.",
+        "Errada: a exigência não favorece nem compensa desigualdade; gera exclusão sem justificativa.",
         "Errada: aplicar a mesma regra a todos não afasta a discriminação quando o efeito é desproporcional e sem justificativa.",
-        "Correta: discriminação indireta é a que decorre de dispositivo, prática ou critério aparentemente neutro capaz de causar desvantagem particular a um grupo (Convenção Interamericana contra o Racismo, art. 1, item 2 — Decreto 10.932/2022, com status de emenda constitucional).",
-        "Errada: discriminação positiva é sinônimo de ação afirmativa (beneficia o grupo), o oposto do caso."
+        "Correta: discriminação indireta é a que decorre de dispositivo, prática ou critério aparentemente neutro capaz de causar desvantagem particular a um grupo, sem objetivo ou justificativa razoável e legítima (Convenção Interamericana contra o Racismo, art. 1, item 2 — Convenção promulgada pelo Decreto 10.932/2022 e aprovada nos termos do art. 5º, § 3º, da CF).",
+        "Errada: o enunciado informa que não existe relação com as atribuições do cargo."
       ],
       "err": [
         "se refere expressamente ao grupo prejudicado",
         "ação afirmativa",
         "igualdade formal legítima",
         "",
-        "discriminação positiva"
+        "restrição proporcional"
       ],
-      "r": "discriminação indireta é a que decorre de dispositivo, prática ou critério aparentemente neutro capaz de causar desvantagem particular a um grupo (Convenção Interamericana contra o Racismo, art. 1, item 2 — Decreto 10.932/2022, com status de emenda constitucional).\nFundamento: Convenção Interamericana contra o Racismo, a Discriminação Racial e Formas Correlatas de Intolerância, art. 1, item 2 (Decreto 10.932/2022; CF, art. 5º, § 3º).",
+      "r": "discriminação indireta é a que decorre de dispositivo, prática ou critério aparentemente neutro capaz de causar desvantagem particular a um grupo, sem objetivo ou justificativa razoável e legítima (Convenção Interamericana contra o Racismo, art. 1, item 2 — Convenção promulgada pelo Decreto 10.932/2022 e aprovada nos termos do art. 5º, § 3º, da CF).\nFundamento: Convenção Interamericana contra o Racismo, a Discriminação Racial e Formas Correlatas de Intolerância, art. 1, item 2 (Decreto 10.932/2022; CF, art. 5º, § 3º).",
       "s": "<p><b>Direta</b>: a regra fala do grupo (“só homens”). <b>Indireta</b>: a regra parece neutra (“altura mínima”), mas o <b>efeito</b> derruba um grupo. Ação afirmativa = ajuda o grupo.</p><p><b>Fundamento:</b> Convenção Interamericana contra o Racismo, a Discriminação Racial e Formas Correlatas de Intolerância, art. 1, item 2 (Decreto 10.932/2022; CF, art. 5º, § 3º).</p>",
       "fundamentacao_legal": "Convenção Interamericana contra o Racismo, a Discriminação Racial e Formas Correlatas de Intolerância, art. 1, item 2 (Decreto 10.932/2022; CF, art. 5º, § 3º).",
       "fontes_de_revisao": [
@@ -1301,9 +1502,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1319,6 +1520,20 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Recorte étnico corresponde ao âmbito do tratado invocado. Alternativa B: a exigência não favorece nem compensa desigualdade; gera exclusão sem justificativa. Alternativa E: o enunciado informa que não existe relação com as atribuições do cargo. Comentário inclui a ressalva expressa da Convenção. Status constitucional atribuído à Convenção, não ao decreto promulgador."
         }
       ]
     },
@@ -1359,14 +1574,16 @@ window.BU_PREDITIVO_DPE_2027_02={
       "r": "poder de polícia é a atividade que limita ou disciplina direito, interesse ou liberdade em razão do interesse público (conceito legal no art. 78 do CTN).\nFundamento: Doutrina; Código Tributário Nacional, art. 78.",
       "s": "<p>Restringe o particular em nome da coletividade (fiscalização, alvará, multa de vigilância sanitária) = <b>poder de polícia</b>. Pune o servidor = disciplinar.</p><p><b>Fundamento:</b> Doutrina; Código Tributário Nacional, art. 78.</p>",
       "fundamentacao_legal": "Doutrina; Código Tributário Nacional, art. 78.",
-      "fontes_de_revisao": [],
-      "status_legislativo": "nao_se_aplica",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm"
+      ],
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1382,6 +1599,17 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "status_legislativo",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Link oficial específico para a fonte. Classificação legislativa: o art. 78 do CTN é fonte expressa e foi consultado."
         }
       ]
     },
@@ -1427,9 +1655,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1445,6 +1673,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -1459,27 +1696,27 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Direito Administrativo",
       "t": "Atos administrativos — anulação e decadência",
       "grupo": "especificas",
-      "e": "Nos termos da Lei nº 9.784/1999, o direito da Administração de anular os atos administrativos de que decorram efeitos favoráveis para os destinatários decai em",
+      "e": "Nos termos do caput do art. 54 da Lei nº 9.784/1999, o direito da Administração de anular os atos administrativos de que decorram efeitos favoráveis para os destinatários decai em",
       "o": [
         "cinco anos, contados da data em que foram praticados, salvo comprovada má-fé.",
-        "dez anos, contados da ciência do vício pela autoridade, salvo comprovada má-fé.",
+        "dez anos, contados da data em que foram praticados, salvo comprovada má-fé.",
         "cinco anos, contados da data em que foram praticados, ainda que comprovada má-fé.",
-        "três anos, contados da publicação do ato, salvo comprovada má-fé.",
-        "dois anos, contados da data em que foram praticados, ainda que comprovada má-fé."
+        "cinco anos, contados da data em que o vício foi descoberto, salvo comprovada má-fé.",
+        "dois anos, contados da data em que foram praticados, salvo comprovada má-fé."
       ],
       "a": 0,
       "x": [
         "Correta: Lei 9.784/1999, art. 54 — “decai em cinco anos, contados da data em que foram praticados, salvo comprovada má-fé”.",
-        "Errada: o prazo é de cinco anos, contados da prática do ato.",
+        "Errada: o prazo decadencial é de cinco anos.",
         "Errada: havendo má-fé comprovada, não corre o prazo decadencial de cinco anos.",
-        "Errada: o prazo é de cinco anos, contados da prática do ato.",
-        "Errada: o prazo é de cinco anos, e a má-fé afasta a decadência."
+        "Errada: a regra do caput conta da prática do ato, não da descoberta do vício.",
+        "Errada: o prazo é de cinco anos."
       ],
       "err": [
         "",
         "dez anos",
         "ainda que comprovada má-fé",
-        "três anos",
+        "data em que o vício foi descoberto",
         "dois anos"
       ],
       "r": "Lei 9.784/1999, art. 54 — “decai em cinco anos, contados da data em que foram praticados, salvo comprovada má-fé”.\nFundamento: Lei 9.784/1999, art. 54, caput e § 1º.",
@@ -1492,9 +1729,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1510,6 +1747,19 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Recorte expresso da regra geral, sem confusão com efeitos patrimoniais contínuos. Alternativa B: o prazo decadencial é de cinco anos. Alternativa D: a regra do caput conta da prática do ato, não da descoberta do vício. Alternativa E: o prazo é de cinco anos."
         }
       ]
     },
@@ -1526,7 +1776,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "grupo": "especificas",
       "e": "Segundo a Lei nº 9.784/1999, os atos que apresentarem defeitos sanáveis poderão ser convalidados pela própria Administração em decisão na qual se evidencie",
       "o": [
-        "a prévia autorização judicial e a anuência expressa do interessado.",
+        "a prévia autorização judicial para corrigir os defeitos do ato.",
         "não acarretarem lesão ao interesse público nem prejuízo a terceiros.",
         "o decurso do prazo decadencial de cinco anos desde a prática do ato.",
         "a conveniência da medida, ainda que haja prejuízo a terceiros.",
@@ -1534,7 +1784,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       ],
       "a": 1,
       "x": [
-        "Errada: a convalidação é feita pela própria Administração, sem autorização judicial.",
+        "Errada: a convalidação pode ser realizada pela própria Administração, sem autorização judicial prévia.",
         "Correta: Lei 9.784/1999, art. 55 — convalidação quando “não acarretarem lesão ao interesse público nem prejuízo a terceiros”.",
         "Errada: o decurso de cinco anos gera decadência do direito de anular (art. 54), não é requisito da convalidação.",
         "Errada: havendo prejuízo a terceiros, não cabe convalidação.",
@@ -1557,9 +1807,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1575,6 +1825,17 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa A: a convalidação pode ser realizada pela própria Administração, sem autorização judicial prévia."
         }
       ]
     },
@@ -1622,9 +1883,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1640,6 +1901,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -1654,9 +1924,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Direito Administrativo",
       "t": "Serviços públicos — serviço adequado",
       "grupo": "especificas",
-      "e": "Nos termos da Lei nº 8.987/1995, a atualidade, uma das condições do serviço adequado, compreende",
+      "e": "Nos termos da Lei nº 8.987/1995, a atualidade, uma das condições do serviço adequado, compreende, entre outros elementos,",
       "o": [
-        "a prestação ininterrupta do serviço, vedada a suspensão por inadimplemento do usuário.",
+        "a prestação regular do serviço, observadas as hipóteses legais de interrupção.",
         "a cobrança de tarifas compatíveis com a capacidade de pagamento dos usuários.",
         "o atendimento indistinto a todos os usuários, sem discriminação entre eles.",
         "a revisão periódica do contrato para manter o equilíbrio econômico-financeiro.",
@@ -1664,21 +1934,21 @@ window.BU_PREDITIVO_DPE_2027_02={
       ],
       "a": 4,
       "x": [
-        "Errada: isso descreve a continuidade, e a lei admite interrupção por inadimplemento com aviso prévio (art. 6º, § 3º, II).",
+        "Errada: essa alternativa diz respeito à continuidade e regularidade, não à definição de atualidade.",
         "Errada: isso é a modicidade das tarifas.",
         "Errada: isso é a generalidade.",
         "Errada: equilíbrio econômico-financeiro não é a definição legal de atualidade.",
         "Correta: Lei 8.987/1995, art. 6º, § 2º — “A atualidade compreende a modernidade das técnicas, do equipamento e das instalações e a sua conservação, bem como a melhoria e expansão do serviço”."
       ],
       "err": [
-        "vedada a suspensão por inadimplemento",
+        "prestação regular do serviço",
         "tarifas compatíveis com a capacidade de pagamento",
         "atendimento indistinto a todos os usuários",
         "equilíbrio econômico-financeiro",
         ""
       ],
       "r": "Lei 8.987/1995, art. 6º, § 2º — “A atualidade compreende a modernidade das técnicas, do equipamento e das instalações e a sua conservação, bem como a melhoria e expansão do serviço”.\nFundamento: Lei 8.987/1995, art. 6º, §§ 1º e 2º.",
-      "s": "<p>Serviço adequado (art. 6º, § 1º): <b>RE-CO-E-SE-A-GE-CO-MO</b> — regularidade, continuidade, eficiência, segurança, <b>atualidade</b>, generalidade, cortesia, modicidade. Atualidade = <b>moderno e conservado</b>.</p><p><b>Fundamento:</b> Lei 8.987/1995, art. 6º, §§ 1º e 2º.</p>",
+      "s": "<p>Serviço adequado (art. 6º, § 1º): <b>RE-CO-E-SE-A-GE-CO-MO</b> — regularidade, continuidade, eficiência, segurança, <b>atualidade</b>, generalidade, cortesia, modicidade. Atualidade = <b>moderno, conservado, melhorado e expandido</b>.</p><p><b>Fundamento:</b> Lei 8.987/1995, art. 6º, §§ 1º e 2º.</p>",
       "fundamentacao_legal": "Lei 8.987/1995, art. 6º, §§ 1º e 2º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm"
@@ -1687,9 +1957,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1705,6 +1975,20 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa correta explicita parte, não totalidade, da definição. Alternativa A: essa alternativa diz respeito à continuidade e regularidade, não à definição de atualidade. Macete inclui melhoria e expansão."
         }
       ]
     },
@@ -1719,7 +2003,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Direito Administrativo",
       "t": "Parcerias público-privadas",
       "grupo": "especificas",
-      "e": "Considere as seguintes hipóteses de contrato de parceria público-privada:\nI. Contrato cujo valor seja inferior a R$ 10.000.000,00.\nII. Contrato cujo período de prestação do serviço seja inferior a dez anos.\nIII. Contrato que tenha como objeto único o fornecimento de mão de obra.\nÉ vedada a celebração de PPP, nos termos da Lei nº 11.079/2004, nas hipóteses indicadas APENAS em",
+      "e": "Considere as seguintes hipóteses de contrato de parceria público-privada:\nI. Contrato cujo valor seja inferior a R$ 10.000.000,00.\nII. Contrato cujo período de prestação do serviço seja igual a dez anos.\nIII. Contrato que tenha como objeto único o fornecimento de mão de obra.\nÉ vedada a celebração de PPP, nos termos da Lei nº 11.079/2004, nas hipóteses indicadas APENAS em",
       "o": [
         "I.",
         "II.",
@@ -1730,7 +2014,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "a": 3,
       "x": [
         "Errada: o item III também é vedação legal.",
-        "Errada: o item II é falso — o prazo mínimo é de cinco anos, não dez.",
+        "Errada: o item II é falso — dez anos não é período vedado; o prazo mínimo é de cinco anos.",
         "Errada: inclui o II, que é falso.",
         "Correta: Lei 11.079/2004, art. 2º, § 4º — vedada PPP de valor inferior a R$ 10 milhões (I), com período inferior a 5 anos (II do § 4º) ou com objeto único de fornecimento de mão de obra, de equipamentos ou de obra pública (III). Logo, I e III.",
         "Errada: inclui o II, que é falso, e exclui o I."
@@ -1752,9 +2036,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1770,6 +2054,17 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "x",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Evita que o conjunto de períodos inferiores a dez abranja os inferiores a cinco. Justificativa do item II ajustada."
         }
       ]
     },
@@ -1817,9 +2112,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1835,6 +2130,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -1852,7 +2156,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "e": "Segundo a Lei nº 14.133/2021, a licitação será conduzida por agente de contratação, pessoa designada pela autoridade competente",
       "o": [
         "entre servidores efetivos ou empregados públicos dos quadros permanentes da Administração Pública.",
-        "entre ocupantes de cargos em comissão de livre nomeação e exoneração da autoridade competente.",
+        "entre os ocupantes exclusivamente de cargos em comissão dos quadros da Administração Pública contratante.",
         "entre servidores efetivos, empregados públicos ou ocupantes exclusivos de cargo em comissão.",
         "entre empresas especializadas contratadas por licitação para conduzir o certame.",
         "entre os membros do órgão de controle interno da Administração contratante."
@@ -1860,14 +2164,14 @@ window.BU_PREDITIVO_DPE_2027_02={
       "a": 0,
       "x": [
         "Correta: Lei 14.133/2021, art. 8º, caput — agente de contratação designado “entre servidores efetivos ou empregados públicos dos quadros permanentes da Administração Pública”.",
-        "Errada: a lei exige vínculo permanente (efetivo ou empregado público), não cargo em comissão.",
+        "Errada: o art. 8º exige servidor efetivo ou empregado público do quadro permanente, não mero vínculo comissionado.",
         "Errada: ocupante exclusivo de cargo em comissão não está no rol do art. 8º.",
         "Errada: o agente é pessoa designada dos quadros da Administração, não empresa contratada.",
         "Errada: a lei não restringe a designação ao controle interno; e o controle deve atuar de forma segregada."
       ],
       "err": [
         "",
-        "cargos em comissão de livre nomeação",
+        "ocupantes exclusivamente de cargos em comissão",
         "ocupantes exclusivos de cargo em comissão",
         "empresas especializadas contratadas",
         "membros do órgão de controle interno"
@@ -1882,9 +2186,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1900,6 +2204,18 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Equilíbrio de extensão mantendo a troca de vínculo."
         }
       ]
     },
@@ -1947,9 +2263,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -1965,6 +2281,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -1979,28 +2304,28 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Direito Administrativo",
       "t": "Contratos — prazo de vigência",
       "grupo": "especificas",
-      "e": "Nos termos da Lei nº 14.133/2021, os contratos de serviços e fornecimentos contínuos poderão ser celebrados com prazo de até",
+      "e": "Nos termos dos arts. 106 e 107 da Lei nº 14.133/2021, observadas as condições legais, o prazo inicial máximo e a vigência máxima após prorrogações dos contratos de serviços e fornecimentos contínuos são, respectivamente, de",
       "o": [
-        "dois anos, admitida uma única prorrogação por igual período.",
-        "cinco anos, vedada a prorrogação, ainda que os preços permaneçam vantajosos.",
-        "dez anos, admitida prorrogação até o limite de quinze anos.",
-        "cinco anos e prorrogados sucessivamente, respeitada a vigência máxima decenal.",
-        "um ano, admitidas prorrogações sucessivas até o limite de sessenta meses."
+        "dois anos e dez anos.",
+        "cinco anos e oito anos.",
+        "cinco anos e quinze anos.",
+        "cinco anos e dez anos.",
+        "três anos e dez anos."
       ],
       "a": 3,
       "x": [
-        "Errada: o prazo inicial é de até cinco anos.",
-        "Errada: o art. 107 admite prorrogações sucessivas, se houver previsão no edital e vantajosidade.",
-        "Errada: o prazo inicial é de cinco anos, e a vigência máxima é decenal (dez anos).",
+        "Errada: prazo inicial máximo é de cinco anos.",
+        "Errada: a vigência máxima ordinária é de dez anos.",
+        "Errada: o limite da vigência é decenal.",
         "Correta: Lei 14.133/2021, art. 106 (até 5 anos) e art. 107 (prorrogações sucessivas, respeitada a vigência máxima decenal, com previsão no edital e preços vantajosos).",
-        "Errada: a regra de um ano prorrogável até sessenta meses era da Lei 8.666/1993, revogada."
+        "Errada: o prazo inicial máximo é de cinco anos."
       ],
       "err": [
         "dois anos",
-        "vedada a prorrogação",
-        "dez anos",
+        "oito anos",
+        "quinze anos",
         "",
-        "um ano"
+        "três anos"
       ],
       "r": "Lei 14.133/2021, art. 106 (até 5 anos) e art. 107 (prorrogações sucessivas, respeitada a vigência máxima decenal, com previsão no edital e preços vantajosos).\nFundamento: Lei 14.133/2021, arts. 106 e 107.",
       "s": "<p>Serviço contínuo na Lei 14.133: <b>contrata por até 5 anos, prorroga até completar 10</b>. Os 60 meses eram da lei velha (8.666).</p><p><b>Fundamento:</b> Lei 14.133/2021, arts. 106 e 107.</p>",
@@ -2012,9 +2337,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2030,6 +2355,19 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Enunciado distingue prazo inicial e vigência total e ressalva condições legais. Alternativa A: prazo inicial máximo é de cinco anos. Alternativa B: a vigência máxima ordinária é de dez anos. Alternativa C: o limite da vigência é decenal. Alternativa D: Lei 14.133/2021, art. 106 (até 5 anos) e art. 107 (prorrogações sucessivas, respeitada a vigência máxima decenal, com previsão no edital e preços vantajosos). Alternativa E: o prazo inicial máximo é de cinco anos."
         }
       ]
     },
@@ -2077,9 +2415,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2095,6 +2433,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2142,9 +2489,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2160,6 +2507,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2207,9 +2563,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2225,6 +2581,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2272,9 +2637,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2290,6 +2655,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2306,7 +2680,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "grupo": "especificas",
       "e": "Pedro, eleitor regularmente alistado, pretende anular ato lesivo ao meio ambiente praticado por autoridade estadual. Segundo a Constituição Federal, Pedro pode ajuizar",
       "o": [
-        "ação civil pública, da qual o cidadão eleitor é legitimado exclusivo.",
+        "ação civil pública, da qual o cidadão eleitor é legitimado nos termos da lei.",
         "mandado de segurança coletivo, por se tratar de interesse difuso.",
         "ação popular, ficando isento de custas e do ônus da sucumbência, salvo comprovada má-fé.",
         "ação popular, devendo arcar com custas e honorários se o pedido for julgado improcedente.",
@@ -2314,21 +2688,21 @@ window.BU_PREDITIVO_DPE_2027_02={
       ],
       "a": 2,
       "x": [
-        "Errada: o cidadão não é legitimado para a ação civil pública (Ministério Público, Defensoria e outros são).",
+        "Errada: o cidadão, individualmente, não integra o rol de legitimados da ação civil pública.",
         "Errada: mandado de segurança coletivo é impetrado por partido, sindicato, entidade de classe ou associação (art. 5º, LXX).",
         "Correta: CF, art. 5º, LXXIII — qualquer cidadão pode propor ação popular para anular ato lesivo ao meio ambiente, “ficando o autor, salvo comprovada má-fé, isento de custas judiciais e do ônus da sucumbência”.",
         "Errada: sem má-fé, o autor fica isento mesmo que perca.",
         "Errada: não há falta de norma regulamentadora; há ato lesivo concreto."
       ],
       "err": [
-        "legitimado exclusivo",
+        "cidadão eleitor é legitimado",
         "mandado de segurança coletivo",
         "",
         "devendo arcar com custas e honorários",
         "mandado de injunção"
       ],
       "r": "CF, art. 5º, LXXIII — qualquer cidadão pode propor ação popular para anular ato lesivo ao meio ambiente, “ficando o autor, salvo comprovada má-fé, isento de custas judiciais e do ônus da sucumbência”.\nFundamento: CF, art. 5º, LXX e LXXIII.",
-      "s": "<p>Ação popular: <b>cidadão (eleitor) · anula ato lesivo</b> ao patrimônio público, à moralidade, ao meio ambiente ou ao patrimônio histórico · <b>não paga nada, salvo má-fé</b>.</p><p><b>Fundamento:</b> CF, art. 5º, LXX e LXXIII.</p>",
+      "s": "<p>Ação popular: <b>cidadão (eleitor) · anula ato lesivo</b> ao patrimônio público, à moralidade, ao meio ambiente ou ao patrimônio histórico · <b>isento de custas judiciais e ônus da sucumbência, salvo má-fé</b>.</p><p><b>Fundamento:</b> CF, art. 5º, LXX e LXXIII.</p>",
       "fundamentacao_legal": "CF, art. 5º, LXX e LXXIII.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
@@ -2337,9 +2711,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2355,6 +2729,19 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa A: o cidadão, individualmente, não integra o rol de legitimados da ação civil pública. Ressalva a extensão exata da isenção."
         }
       ]
     },
@@ -2402,9 +2789,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2420,6 +2807,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2467,9 +2863,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2485,6 +2881,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2532,9 +2937,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2550,6 +2955,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2567,15 +2981,15 @@ window.BU_PREDITIVO_DPE_2027_02={
       "e": "É competência comum da União, dos Estados, do Distrito Federal e dos Municípios",
       "o": [
         "proteger o meio ambiente e combater a poluição em qualquer de suas formas.",
-        "emitir moeda e fiscalizar as operações de natureza financeira.",
-        "legislar sobre direito civil, comercial, penal e do trabalho.",
-        "legislar sobre desapropriação e requisições civis e militares.",
+        "emitir moeda e fiscalizar operações de crédito, câmbio e capitalização.",
+        "legislar sobre direito civil, comercial, penal, processual e do trabalho.",
+        "legislar sobre desapropriação e requisições civis e militares em tempo de guerra.",
         "manter o serviço postal e o correio aéreo nacional."
       ],
       "a": 0,
       "x": [
         "Correta: CF, art. 23, VI — competência comum (administrativa) de todos os entes.",
-        "Errada: competências exclusivas da União (art. 21, VII e VIII).",
+        "Errada: competências da União, conforme art. 21, VII e VIII.",
         "Errada: competência legislativa privativa da União (art. 22, I).",
         "Errada: competência legislativa privativa da União (art. 22, II e III).",
         "Errada: competência exclusiva da União (art. 21, X)."
@@ -2587,9 +3001,9 @@ window.BU_PREDITIVO_DPE_2027_02={
         "legislar sobre desapropriação",
         "manter o serviço postal"
       ],
-      "r": "CF, art. 23, VI — competência comum (administrativa) de todos os entes.\nFundamento: CF, arts. 21, VII e X, 22, I e II, e 23, VI.",
-      "s": "<p><b>Art. 21</b> (exclusiva, fazer) · <b>Art. 22</b> (privativa, LEGISLAR) — só a União · <b>Art. 23</b> (comum, cuidar) — todos: meio ambiente, saúde, patrimônio histórico · <b>Art. 24</b> (concorrente, legislar junto) — sem Município.</p><p><b>Fundamento:</b> CF, arts. 21, VII e X, 22, I e II, e 23, VI.</p>",
-      "fundamentacao_legal": "CF, arts. 21, VII e X, 22, I e II, e 23, VI.",
+      "r": "CF, art. 23, VI — competência comum (administrativa) de todos os entes.\nFundamento: CF, arts. 21, VII, VIII e X; 22, I, II e III; 23, VI.",
+      "s": "<p><b>Art. 21</b> (exclusiva, fazer) · <b>Art. 22</b> (privativa, LEGISLAR) — só a União · <b>Art. 23</b> (comum, cuidar) — todos: meio ambiente, saúde, patrimônio histórico · <b>Art. 24</b> (concorrente, legislar junto) — sem Município.</p><p><b>Fundamento:</b> CF, arts. 21, VII, VIII e X; 22, I, II e III; 23, VI.</p>",
+      "fundamentacao_legal": "CF, arts. 21, VII, VIII e X; 22, I, II e III; 23, VI.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
@@ -2597,9 +3011,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2615,6 +3029,20 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa B: competências da União, conforme art. 21, VII e VIII. Alternativa C: competência legislativa privativa da União (art. 22, I). Alternativa D: competência legislativa privativa da União (art. 22, II e III). Acrescentados incisos VIII e III, citados nas justificativas."
         }
       ]
     },
@@ -2633,24 +3061,24 @@ window.BU_PREDITIVO_DPE_2027_02={
       "o": [
         "até dois anos, prorrogável uma vez, por igual período.",
         "até quatro anos, prorrogável uma vez, por igual período.",
-        "dois anos, improrrogável, contados da homologação.",
+        "até dois anos, improrrogável.",
         "até dois anos, prorrogável sucessivamente a critério da Administração.",
-        "até um ano, prorrogável duas vezes, por igual período."
+        "até dois anos, prorrogável duas vezes, por igual período."
       ],
       "a": 0,
       "x": [
         "Correta: CF, art. 37, III — “até dois anos, prorrogável uma vez, por igual período”.",
         "Errada: o limite é de até dois anos.",
-        "Errada: é “até” dois anos, e a prorrogação é admitida uma vez.",
+        "Errada: a Constituição admite uma prorrogação por igual período.",
         "Errada: a prorrogação é uma única vez.",
-        "Errada: o prazo é de até dois anos, prorrogável uma vez."
+        "Errada: a prorrogação só pode ocorrer uma vez."
       ],
       "err": [
         "",
         "até quatro anos",
         "improrrogável",
         "prorrogável sucessivamente",
-        "até um ano"
+        "duas vezes"
       ],
       "r": "CF, art. 37, III — “até dois anos, prorrogável uma vez, por igual período”.\nFundamento: CF, art. 37, III.",
       "s": "<p>Concurso: <b>ATÉ 2 anos + 1 prorrogação de igual período</b>. Se o edital fixou 1 ano, prorroga por mais 1 (igual período).</p><p><b>Fundamento:</b> CF, art. 37, III.</p>",
@@ -2662,9 +3090,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2680,6 +3108,18 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa C: a Constituição admite uma prorrogação por igual período. Alternativa E: a prorrogação só pode ocorrer uma vez."
         }
       ]
     },
@@ -2727,9 +3167,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2745,6 +3185,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2765,7 +3214,7 @@ window.BU_PREDITIVO_DPE_2027_02={
         "estado de defesa, de estado de sítio ou de período eleitoral.",
         "intervenção estadual em Município, de estado de defesa ou de estado de sítio.",
         "intervenção federal, de estado de defesa ou de estado de sítio.",
-        "estado de sítio, apenas, quando decretado por mais de trinta dias."
+        "intervenção federal, de estado de defesa ou de calamidade pública."
       ],
       "a": 3,
       "x": [
@@ -2773,14 +3222,14 @@ window.BU_PREDITIVO_DPE_2027_02={
         "Errada: período eleitoral não impede emenda.",
         "Errada: a limitação é a intervenção federal, não a estadual.",
         "Correta: CF, art. 60, § 1º — limitação circunstancial: intervenção federal, estado de defesa ou estado de sítio.",
-        "Errada: também há a intervenção federal e o estado de defesa, sem prazo mínimo."
+        "Errada: a terceira hipótese é estado de sítio, não calamidade pública."
       ],
       "err": [
         "estado de calamidade pública",
         "período eleitoral",
         "intervenção estadual em Município",
         "",
-        "apenas"
+        "calamidade pública"
       ],
       "r": "CF, art. 60, § 1º — limitação circunstancial: intervenção federal, estado de defesa ou estado de sítio.\nFundamento: CF, art. 60, § 1º.",
       "s": "<p>Limites circunstanciais (art. 60, § 1º): <b>I-D-S</b> → <b>I</b>ntervenção federal, estado de <b>D</b>efesa, estado de <b>S</b>ítio. Calamidade não entra.</p><p><b>Fundamento:</b> CF, art. 60, § 1º.</p>",
@@ -2792,9 +3241,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2810,6 +3259,18 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa E: a terceira hipótese é estado de sítio, não calamidade pública."
         }
       ]
     },
@@ -2826,25 +3287,25 @@ window.BU_PREDITIVO_DPE_2027_02={
       "grupo": "especificas",
       "e": "Segundo a Constituição Federal, a iniciativa popular pode ser exercida pela apresentação à Câmara dos Deputados de projeto de lei subscrito por, no mínimo,",
       "o": [
-        "cinco por cento do eleitorado nacional, distribuído por pelo menos três Estados, com não menos de um décimo por cento dos eleitores de cada um deles.",
-        "um por cento do eleitorado nacional, distribuído por pelo menos três Estados, com não menos de cinco décimos por cento dos eleitores de cada um deles.",
+        "cinco por cento do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de três décimos por cento dos eleitores de cada um deles.",
+        "um por cento do eleitorado nacional, distribuído por pelo menos três Estados, com não menos de três décimos por cento dos eleitores de cada um deles.",
         "um por cento do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de três décimos por cento dos eleitores de cada um deles.",
-        "três por cento do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de um por cento dos eleitores de cada um deles.",
+        "um por cento do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de cinco décimos por cento dos eleitores de cada um deles.",
         "um por cento do eleitorado nacional, distribuído por pelo menos nove Estados, com não menos de três décimos por cento dos eleitores de cada um deles."
       ],
       "a": 2,
       "x": [
-        "Errada: são 1% do eleitorado, 5 Estados e 0,3% em cada.",
-        "Errada: são 5 Estados e 0,3% em cada.",
+        "Errada: o percentual nacional mínimo é de um por cento.",
+        "Errada: o mínimo é de cinco Estados.",
         "Correta: CF, art. 61, § 2º — 1% do eleitorado nacional, distribuído pelo menos por 5 Estados, com não menos de 0,3% dos eleitores de cada um deles.",
-        "Errada: são 1% do eleitorado e 0,3% em cada Estado.",
+        "Errada: o percentual mínimo por Estado é de três décimos por cento.",
         "Errada: são pelo menos 5 Estados."
       ],
       "err": [
         "cinco por cento",
         "três Estados",
         "",
-        "três por cento",
+        "cinco décimos",
         "nove Estados"
       ],
       "r": "CF, art. 61, § 2º — 1% do eleitorado nacional, distribuído pelo menos por 5 Estados, com não menos de 0,3% dos eleitores de cada um deles.\nFundamento: CF, art. 61, § 2º.",
@@ -2857,9 +3318,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2875,6 +3336,18 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa A: o percentual nacional mínimo é de um por cento. Alternativa B: o mínimo é de cinco Estados. Alternativa D: o percentual mínimo por Estado é de três décimos por cento."
         }
       ]
     },
@@ -2922,9 +3395,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -2940,6 +3413,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -2956,26 +3438,26 @@ window.BU_PREDITIVO_DPE_2027_02={
       "grupo": "especificas",
       "e": "Segundo a Constituição Federal, a vitaliciedade dos juízes, no primeiro grau, só será adquirida após",
       "o": [
-        "três anos de exercício, dependendo a perda do cargo, nesse período, de sentença transitada em julgado.",
+        "três anos de exercício, dependendo a perda do cargo, nesse período, de deliberação do tribunal.",
         "dois anos de exercício, dependendo a perda do cargo, nesse período, de deliberação do tribunal.",
         "dois anos de exercício, dependendo a perda do cargo, nesse período, de sentença transitada em julgado.",
-        "três anos de exercício e aprovação em avaliação especial de desempenho por comissão.",
-        "cinco anos de exercício, dependendo a perda do cargo, nesse período, de decisão do CNJ."
+        "dois anos de exercício, dependendo a perda do cargo, nesse período, de avaliação especial de desempenho por comissão.",
+        "dois anos de exercício, dependendo a perda do cargo, nesse período, de decisão do Conselho Nacional de Justiça."
       ],
       "a": 1,
       "x": [
-        "Errada: são dois anos, e nesse período a perda depende de deliberação do tribunal.",
+        "Errada: a vitaliciedade ocorre após dois anos no primeiro grau.",
         "Correta: CF, art. 95, I — vitaliciedade após dois anos no primeiro grau; antes disso, a perda do cargo depende de deliberação do tribunal a que o juiz estiver vinculado.",
         "Errada: no período de dois anos basta deliberação do tribunal; sentença transitada em julgado é exigida depois de vitalício.",
-        "Errada: três anos e avaliação especial são da estabilidade do servidor (art. 41).",
-        "Errada: são dois anos, e a perda depende do tribunal."
+        "Errada: nesse período, a perda do cargo depende de deliberação do tribunal; a avaliação especial é requisito para estabilidade dos servidores.",
+        "Errada: o texto do art. 95, I, refere-se à deliberação do tribunal ao qual o juiz está vinculado."
       ],
       "err": [
         "três anos",
         "",
         "de sentença transitada em julgado",
-        "avaliação especial de desempenho",
-        "cinco anos"
+        "avaliação especial de desempenho por comissão",
+        "decisão do Conselho Nacional de Justiça"
       ],
       "r": "CF, art. 95, I — vitaliciedade após dois anos no primeiro grau; antes disso, a perda do cargo depende de deliberação do tribunal a que o juiz estiver vinculado.\nFundamento: CF, art. 95, I.",
       "s": "<p>Juiz: <b>vitalício após 2 anos</b> (antes: tribunal decide a perda; depois: só sentença transitada em julgado). Servidor: <b>estável após 3 anos</b> + avaliação.</p><p><b>Fundamento:</b> CF, art. 95, I.</p>",
@@ -2987,9 +3469,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3005,6 +3487,18 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa A: a vitaliciedade ocorre após dois anos no primeiro grau. Alternativa D: nesse período, a perda do cargo depende de deliberação do tribunal; a avaliação especial é requisito para estabilidade dos servidores. Alternativa E: o texto do art. 95, I, refere-se à deliberação do tribunal ao qual o juiz está vinculado."
         }
       ]
     },
@@ -3052,9 +3546,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3070,6 +3564,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -3084,7 +3587,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Direito Constitucional",
       "t": "Sistema Tributário Nacional — imunidades",
       "grupo": "especificas",
-      "e": "Segundo a Constituição Federal, é vedado à União, aos Estados, ao Distrito Federal e aos Municípios instituir",
+      "e": "Segundo o art. 150, VI, da Constituição Federal, é vedado à União, aos Estados, ao Distrito Federal e aos Municípios instituir",
       "o": [
         "taxas sobre templos de qualquer culto e suas organizações assistenciais.",
         "taxas sobre livros, jornais, periódicos e o papel destinado a sua impressão.",
@@ -3108,7 +3611,7 @@ window.BU_PREDITIVO_DPE_2027_02={
         ""
       ],
       "r": "CF, art. 150, VI, “d” — vedado instituir impostos sobre livros, jornais, periódicos e o papel destinado a sua impressão.\nFundamento: CF, art. 150, VI.",
-      "s": "<p>Imunidades do art. 150, VI são de <b>IMPOSTOS</b>. Taxa e contribuição continuam podendo. Livro, jornal, periódico e o <b>papel</b> deles: sem imposto.</p><p><b>Fundamento:</b> CF, art. 150, VI.</p>",
+      "s": "<p>Imunidades do art. 150, VI são de <b>IMPOSTOS</b>. O inciso VI não concede imunidade de taxas ou contribuições (outras disposições constitucionais podem prever imunidades próprias). Livro, jornal, periódico e o <b>papel</b> deles: sem imposto.</p><p><b>Fundamento:</b> CF, art. 150, VI.</p>",
       "fundamentacao_legal": "CF, art. 150, VI.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
@@ -3117,9 +3620,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3135,6 +3638,17 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Delimita a imunidade tributária do inciso VI. Evita generalização para todas as contribuições e taxas."
         }
       ]
     },
@@ -3149,31 +3663,31 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Direito Constitucional",
       "t": "Finanças públicas — lei orçamentária anual",
       "grupo": "especificas",
-      "e": "Nos termos da Constituição Federal, a lei orçamentária anual compreenderá",
+      "e": "Nos termos da Constituição Federal, a lei orçamentária anual federal compreenderá",
       "o": [
         "as metas e prioridades da administração pública e as alterações na legislação tributária.",
         "as diretrizes, os objetivos e as metas para as despesas de capital, de forma regionalizada.",
-        "o orçamento fiscal, o orçamento monetário do Banco Central e o orçamento da seguridade social.",
-        "o orçamento fiscal, o orçamento de investimento das empresas estatais e o orçamento da seguridade social.",
-        "o orçamento fiscal, o plano plurianual de investimentos das estatais e o orçamento da seguridade social."
+        "o orçamento fiscal, o orçamento monetário das instituições financeiras federais e o orçamento da seguridade social.",
+        "o orçamento fiscal, o orçamento de investimento das empresas controladas pela União e o orçamento da seguridade social.",
+        "o orçamento fiscal, o plano plurianual de investimentos das empresas estatais federais e o orçamento da seguridade social."
       ],
       "a": 3,
       "x": [
         "Errada: esse conteúdo é da lei de diretrizes orçamentárias (art. 165, § 2º).",
         "Errada: esse conteúdo é do plano plurianual (art. 165, § 1º).",
-        "Errada: não existe “orçamento monetário” na LOA.",
+        "Errada: orçamento monetário não integra a LOA (art. 165, § 5º).",
         "Correta: CF, art. 165, § 5º — orçamento fiscal, orçamento de investimento das empresas em que a União, direta ou indiretamente, detenha a maioria do capital social com direito a voto, e orçamento da seguridade social.",
-        "Errada: o plano plurianual é lei própria, não parte da LOA."
+        "Errada: o PPA é lei própria, não um dos três orçamentos da LOA."
       ],
       "err": [
         "as metas e prioridades",
         "de forma regionalizada",
-        "orçamento monetário do Banco Central",
+        "orçamento monetário",
         "",
-        "plano plurianual de investimentos"
+        "plano plurianual"
       ],
       "r": "CF, art. 165, § 5º — orçamento fiscal, orçamento de investimento das empresas em que a União, direta ou indiretamente, detenha a maioria do capital social com direito a voto, e orçamento da seguridade social.\nFundamento: CF, art. 165, §§ 1º, 2º e 5º.",
-      "s": "<p><table><tr><th>Lei</th><th>Conteúdo</th></tr><tr><td>PPA</td><td>diretrizes, objetivos e metas, <b>regionalizado</b></td></tr><tr><td>LDO</td><td>metas e prioridades, orienta a LOA, legislação tributária</td></tr><tr><td>LOA</td><td><b>fiscal + investimento das estatais + seguridade social</b></td></tr></table>Macete da LOA: <b>F-I-S</b>.</p><p><b>Fundamento:</b> CF, art. 165, §§ 1º, 2º e 5º.</p>",
+      "s": "<p><table><tr><th>Lei</th><th>Conteúdo</th></tr><tr><td>PPA</td><td>diretrizes, objetivos e metas, <b>regionalizado</b></td></tr><tr><td>LDO</td><td>metas e prioridades, orienta a LOA, legislação tributária</td></tr><tr><td>LOA</td><td><b>fiscal + investimento das empresas controladas pela União (maioria do capital votante) + seguridade social</b></td></tr></table>Macete da LOA: <b>F-I-S</b>.</p><p><b>Fundamento:</b> CF, art. 165, §§ 1º, 2º e 5º.</p>",
       "fundamentacao_legal": "CF, art. 165, §§ 1º, 2º e 5º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
@@ -3182,9 +3696,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3200,6 +3714,20 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Precisão do alcance federal. Alternativa D: CF, art. 165, § 5º — orçamento fiscal, orçamento de investimento das empresas em que a União, direta ou indiretamente, detenha a maioria do capital social com direito a voto, e orçamento da seguridade social. Restringe às empresas em que a União detém maioria do capital votante. Alternativa C: orçamento monetário não integra a LOA (art. 165, § 5º). Alternativa E: o PPA é lei própria, não um dos três orçamentos da LOA."
         }
       ]
     },
@@ -3247,9 +3775,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3265,6 +3793,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -3310,9 +3847,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3328,6 +3865,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -3373,9 +3919,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3391,6 +3937,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -3431,14 +3986,16 @@ window.BU_PREDITIVO_DPE_2027_02={
       "r": "na avaliação 360 graus, todos que interagem com o avaliado o avaliam, inclusive ele mesmo.\nFundamento: Doutrina (métodos de avaliação de desempenho).",
       "s": "<p><b>360°</b> = avaliado no centro de um círculo: chefe, colegas, subordinados, usuários e ele mesmo. Incidente crítico = só os casos “extremos”.</p><p><b>Fundamento:</b> Doutrina (métodos de avaliação de desempenho).</p>",
       "fundamentacao_legal": "Doutrina (métodos de avaliação de desempenho).",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://www.sad.ms.gov.br/artigo-como-dar-feedback-e-avaliar-servidores-no-setor-publico/"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3454,6 +4011,16 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Fonte complementar de gestão pública."
         }
       ]
     },
@@ -3468,7 +4035,7 @@ window.BU_PREDITIVO_DPE_2027_02={
       "m": "Administração",
       "t": "Modelos de administração pública",
       "grupo": "especificas",
-      "e": "A substituição do controle a priori dos procedimentos pelo controle a posteriori dos resultados, com foco no cidadão, caracteriza o modelo de administração pública",
+      "e": "O deslocamento da ênfase do controle a priori dos procedimentos para o controle a posteriori dos resultados, com foco no cidadão, caracteriza o modelo de administração pública",
       "o": [
         "gerencial.",
         "burocrático.",
@@ -3494,14 +4061,16 @@ window.BU_PREDITIVO_DPE_2027_02={
       "r": "o modelo gerencial desloca o controle dos procedimentos (a priori) para os resultados (a posteriori), com foco no cidadão.\nFundamento: Doutrina; Plano Diretor da Reforma do Aparelho do Estado (1995).",
       "s": "<p><table><tr><th>Modelo</th><th>Controle</th></tr><tr><td>Patrimonialista</td><td>nenhum (público = privado)</td></tr><tr><td>Burocrático</td><td><b>a priori</b>, dos processos</td></tr><tr><td>Gerencial</td><td><b>a posteriori</b>, dos resultados</td></tr></table></p><p><b>Fundamento:</b> Doutrina; Plano Diretor da Reforma do Aparelho do Estado (1995).</p>",
       "fundamentacao_legal": "Doutrina; Plano Diretor da Reforma do Aparelho do Estado (1995).",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://www.biblioteca.presidencia.gov.br/publicacoes-oficiais/catalogo/fhc/plano-diretor-da-reforma-do-aparelho-do-estado-1995.pdf/view"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3517,6 +4086,17 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; O gerencialismo enfatiza resultados, sem abolir todo controle prévio. Fonte oficial do PDRAE."
         }
       ]
     },
@@ -3562,9 +4142,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3580,6 +4160,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -3600,7 +4189,7 @@ window.BU_PREDITIVO_DPE_2027_02={
         "de segurança.",
         "de autorrealização.",
         "sociais.",
-        "de sobrevivência."
+        "de poder."
       ],
       "a": 3,
       "x": [
@@ -3608,14 +4197,14 @@ window.BU_PREDITIVO_DPE_2027_02={
         "Errada: segurança fica abaixo das sociais.",
         "Errada: autorrealização fica ACIMA da estima (topo).",
         "Correta: ordem de baixo para cima: fisiológicas, segurança, sociais, estima e autorrealização — logo, a estima vem logo acima das sociais.",
-        "Errada: sobrevivência corresponde às fisiológicas, na base."
+        "Errada: poder é necessidade da teoria de McClelland, não categoria autônoma da pirâmide clássica de Maslow."
       ],
       "err": [
         "fisiológicas",
         "de segurança",
         "de autorrealização",
         "",
-        "de sobrevivência"
+        "de poder"
       ],
       "r": "ordem de baixo para cima: fisiológicas, segurança, sociais, estima e autorrealização — logo, a estima vem logo acima das sociais.\nFundamento: Doutrina (Maslow — hierarquia das necessidades).",
       "s": "<p>Pirâmide de baixo para cima: <b>Fome → Segurança → Amigos → Estima → Autorrealização</b>. Macete: <b>FISEAEA</b> (Fisiológicas, SEgurança, Afeto/sociais, Estima, Autorrealização).</p><p><b>Fundamento:</b> Doutrina (Maslow — hierarquia das necessidades).</p>",
@@ -3625,9 +4214,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3643,6 +4232,18 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa E: poder é necessidade da teoria de McClelland, não categoria autônoma da pirâmide clássica de Maslow."
         }
       ]
     },
@@ -3684,15 +4285,15 @@ window.BU_PREDITIVO_DPE_2027_02={
       "s": "<p>TCU: <b>Funções</b> da governança = <b>ADM</b> (Avaliar, Direcionar, Monitorar). <b>Mecanismos</b> = <b>LEC</b> (Liderança, Estratégia, Controle). Gestão = Planejar, Executar, Controlar.</p><p><b>Fundamento:</b> TCU, Referencial Básico de Governança Organizacional.</p>",
       "fundamentacao_legal": "TCU, Referencial Básico de Governança Organizacional.",
       "fontes_de_revisao": [
-        "https://portal.tcu.gov.br/governanca/governanca-no-tcu"
+        "https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf"
       ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3708,6 +4309,16 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Link oficial específico para a fonte."
         }
       ]
     },
@@ -3727,7 +4338,7 @@ window.BU_PREDITIVO_DPE_2027_02={
         "lei orçamentária anual.",
         "lei de diretrizes orçamentárias.",
         "lei do plano plurianual.",
-        "lei de responsabilidade fiscal.",
+        "lei complementar de responsabilidade fiscal.",
         "lei de créditos adicionais."
       ],
       "a": 1,
@@ -3735,7 +4346,7 @@ window.BU_PREDITIVO_DPE_2027_02={
         "Errada: a LOA é a que a LDO orienta; ela contém os orçamentos fiscal, de investimento e da seguridade.",
         "Correta: CF, art. 165, § 2º (red. EC 109/2021) — conteúdo da lei de diretrizes orçamentárias.",
         "Errada: o PPA traz diretrizes, objetivos e metas regionalizados (art. 165, § 1º).",
-        "Errada: a LRF (LC 101/2000) é lei complementar de finanças públicas, não um dos instrumentos do art. 165.",
+        "Errada: a LRF (LC 101/2000) disciplina finanças públicas, não é o instrumento de planejamento definido pelo art. 165, § 2º.",
         "Errada: créditos adicionais alteram a LOA durante a execução."
       ],
       "err": [
@@ -3755,9 +4366,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3773,6 +4384,17 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Distrator de mesmo domínio, com extensão comparável."
         }
       ]
     },
@@ -3820,9 +4442,9 @@ window.BU_PREDITIVO_DPE_2027_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3838,6 +4460,15 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Resolução cega e revisão cruzada de todas as alternativas: gabarito confirmado e sem correção material necessária."
         }
       ]
     },
@@ -3856,36 +4487,38 @@ window.BU_PREDITIVO_DPE_2027_02={
       "o": [
         "grande quantidade de itens que representa pequena parcela do valor total.",
         "pequena quantidade de itens que representa a maior parcela do valor total.",
-        "itens de valor intermediário, que dispensam controle periódico.",
+        "itens que representam parcela intermediária do valor total do consumo.",
         "materiais classificados pela sua importância operacional, e não pelo valor.",
-        "itens de baixo custo unitário, adquiridos em grandes lotes."
+        "itens classificados pelo volume físico armazenado, independentemente de seu valor."
       ],
       "a": 1,
       "x": [
         "Errada: essa é a característica da classe C.",
-        "Correta: classe A = poucos itens (cerca de 20%) que concentram a maior parte do valor (cerca de 80%); exigem controle mais rigoroso.",
-        "Errada: valor intermediário é a classe B, e o controle não é dispensado.",
-        "Errada: a curva ABC classifica pelo valor (consumo × custo); importância operacional é a classificação XYZ.",
-        "Errada: baixo custo e grandes lotes descrevem itens da classe C."
+        "Correta: a classe A concentra a maior parcela do valor de consumo em uma pequena quantidade de itens e exige controle mais rigoroso. Os percentuais de Pareto são aproximados, não limites universais.",
+        "Errada: essa é a característica da classe B; o controle continua necessário.",
+        "Errada: a curva ABC utiliza a participação no valor de consumo; a criticidade operacional é uma dimensão distinta de classificação.",
+        "Errada: a curva ABC prioriza a participação acumulada no valor de consumo, não apenas o volume físico."
       ],
       "err": [
         "grande quantidade de itens",
         "",
-        "dispensam controle periódico",
+        "parcela intermediária",
         "importância operacional",
-        "baixo custo unitário"
+        "volume físico armazenado"
       ],
-      "r": "classe A = poucos itens (cerca de 20%) que concentram a maior parte do valor (cerca de 80%); exigem controle mais rigoroso.\nFundamento: Doutrina (administração de materiais — curva ABC).",
-      "s": "<p>Curva ABC (Pareto): <b>A = poucos e caros</b> (controle rigoroso) · B = meio-termo · <b>C = muitos e baratos</b>. Importância (imprescindível/vital) = XYZ.</p><p><b>Fundamento:</b> Doutrina (administração de materiais — curva ABC).</p>",
+      "r": "a classe A concentra a maior parcela do valor de consumo em uma pequena quantidade de itens e exige controle mais rigoroso. Os percentuais de Pareto são aproximados, não limites universais.\nFundamento: Doutrina (administração de materiais — curva ABC).",
+      "s": "<p>Curva ABC (Pareto): <b>A = poucos itens, maior parcela do valor de consumo</b> (controle rigoroso) · B = parcela intermediária · <b>C = muitos itens, menor parcela do valor</b>. Valor de consumo = quantidade consumida × custo unitário. Não confunda custo unitário alto com participação alta no total. A criticidade operacional é uma classificação separada (XYZ, conforme a convenção adotada).</p><p><b>Fundamento:</b> Doutrina (administração de materiais — curva ABC).</p>",
       "fundamentacao_legal": "Doutrina (administração de materiais — curva ABC).",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/bitstream/1/2449/1/Apostila%20-%20Gest%C3%A3o%20de%20Materiais%202016%20%283%29.pdf"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-20",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "parecer": "auditoria/simulados/dpe-am-2027-02/PARECER-CHATGPT.md#parecer-por-questão"
       },
       "historico_revisoes": [
         {
@@ -3901,6 +4534,21 @@ window.BU_PREDITIVO_DPE_2027_02={
             "s"
           ],
           "resumo": "Elaboração autoral com conferência do texto legal em dados/fontes e dados/lei-seca.json; revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Revisão cruzada; Alternativa C: essa é a característica da classe B; o controle continua necessário. Alternativa E: a curva ABC prioriza a participação acumulada no valor de consumo, não apenas o volume físico. Corrige a generalização equivocada sobre preço unitário e curva ABC. Apostila ENAP: valor de consumo e classes de valor acumulado."
         }
       ]
     }

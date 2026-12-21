@@ -1,8 +1,9 @@
 # Simulado preditivo DPE-AM 2027 — Caderno 02
-**Estado: salvo no Banco Unificado, trancado, aguardando revisão cruzada do ChatGPT.** 60 questões inéditas de autoria do Claude, não oficiais FCC.
+**Estado: validado por revisão cruzada do ChatGPT, com parecer documentado e correções.** 60 questões inéditas de autoria do Claude, não oficiais FCC.
 
 - Caderno cego: [DPE_AM_2027_Simulado_Preditivo_02.md](DPE_AM_2027_Simulado_Preditivo_02.md)
 - Gabarito comentado: [DPE_AM_2027_Gabarito_Comentado_02.md](DPE_AM_2027_Gabarito_Comentado_02.md)
+- Parecer independente: [PARECER-CHATGPT.md](PARECER-CHATGPT.md)
 - Dados do app: [dados/simulados/dpe-am-2027-02.js](../../../dados/simulados/dpe-am-2027-02.js)
 - Método usado: [auditoria/METODO-EXAMINADOR-FCC.md](../../METODO-EXAMINADOR-FCC.md)
 

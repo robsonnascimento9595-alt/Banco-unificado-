@@ -7,7 +7,7 @@ Escrito pelo Claude em 20/12/2026 para orientar qualquer IA que elabore questõe
 | Traço | DPE-AM 2023 | DPE-AM ago/2022 | Consequência para quem elabora |
 |---|---:|---:|---|
 | Enunciado que termina sem ponto (a alternativa completa a frase) | 46 de 60 | 47 de 60 | A frase de comando é **incompleta**: "…denomina-se", "…compete ao", "…é vedado instituir". |
-| Questões "considere I, II, III" | 0 | 3 | Usar **pouco** (2 a 4 por caderno) e sempre com **3 itens**, não 4. |
+| Questões "considere I, II, III" | 0 | 3 | Usar **pouco** (0 a 3 por caderno) e sempre com **3 itens**, não 4. |
 | Caso concreto com nome ou "Suponha que" | 1 | 6 | Usar alguns (Mauro, Carina, "Suponha que…"), mas a maioria é conceito ou lei seca. |
 | "NÃO / EXCETO / VEDADA" em maiúsculas | 1 | 2 | Raro. Quando usar, sempre em MAIÚSCULAS. |
 | Tamanho mediano da alternativa | 26 caracteres | 29 caracteres | Alternativas **curtas**: muitas vezes uma palavra ou um nome ("da presunção de inocência.", "à Corregedoria Geral."). |
@@ -45,7 +45,7 @@ Cada alternativa errada precisa ter **um erro só**, plausível para quem estudo
 3. **Escreva o comando incompleto** com a fonte: "Nos termos da Lei nº …, …" / "Segundo a Constituição Federal, …".
 4. **Escreva a correta** com as palavras da lei (paráfrase mínima).
 5. **Faça 4 erradas**, cada uma com uma técnica da tabela 3, mantendo o mesmo tamanho e a mesma estrutura da correta.
-6. **Teste de tamanho:** a correta não pode ser visivelmente maior (≥ 8%) que a segunda maior.
+6. **Teste de tamanho:** a correta não pode ser visivelmente maior (≥ 8%) que a segunda maior; no lote, no máximo 20% das corretas podem ser as mais longas, inclusive empates.
 7. **Teste de dupla resposta:** leia cada errada e pergunte "existe algum dispositivo que a torna certa?" (ex.: "renda básica" é direito no art. 6º, p.u. — não serve como distrator de direitos sociais).
 8. **Preencha os campos:** `x` (5 comentários: correta com artigo; erradas dizendo onde está o erro), `err` (trecho exato da alternativa), `s` (macete curto, tabela em Português), `fundamentacao_legal`, `fontes_de_revisao`, `status_legislativo`, `historico_revisoes`.
 9. **Equilibre o gabarito** trocando a correta de lugar, salvo em questões com ordem lógica (I–III, números).
@@ -61,7 +61,7 @@ Cada alternativa errada precisa ter **um erro só**, plausível para quem estudo
 > Segundo a LC 80/1994, é prerrogativa dos membros da Defensoria Pública do Estado receber… intimação pessoal…, contando-se-lhes
 > (A) em triplo todos os prazos. — técnica 1 (número)
 > (B) em dobro apenas os prazos recursais. — técnica 5 (restringe a regra)
-> (C) em quádruplo os prazos para contestar. — técnica 1
+> (C) em quádruplo todos os prazos. — técnica 1
 > (D) **em dobro todos os prazos.** — texto do art. 128, I
 > (E) em dobro somente os prazos criminais. — técnica 5
 

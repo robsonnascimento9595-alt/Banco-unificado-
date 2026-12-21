@@ -4,7 +4,7 @@
 
 **60 questões autorais inéditas (Claude) | 3 horas | padrão FCC calibrado pelas provas DPE-AM 2022 e 2023 | 5 alternativas**
 
-Edição de 20/12/2026. Corte normativo: 30/10/2026 (Edital nº 01/2026). Distribuição das específicas: 13 Administrativo, 17 Constitucional, 10 Administração (cenário histórico de 2023 — estimativa, não oficial).
+Edição de 20/12/2026, com revisão cruzada ChatGPT de 20/12/2026. Corte normativo: 30/10/2026 (Edital nº 01/2026). Distribuição das específicas: 13 Administrativo, 17 Constitucional, 10 Administração (cenário histórico de 2023 — estimativa, não oficial).
 
 Material de treino, não oficial. Sem acesso à prova futura.
 
@@ -161,9 +161,9 @@ Há quem imagine que a digitalização resolveria, sozinha, todos os problemas. 
 
 (C) mas não os dispensa
 
-(D) mas não dispensa-lhes
+(D) mas não as dispensa
 
-(E) mas não dispensa eles
+(E) mas não o dispensa
 
 **12.** No 2º parágrafo do Texto II, o autor
 
@@ -186,7 +186,7 @@ Há quem imagine que a digitalização resolveria, sozinha, todos os problemas. 
 
 (B) em dobro apenas os prazos recursais.
 
-(C) em quádruplo os prazos para contestar.
+(C) em quádruplo todos os prazos.
 
 (D) em dobro todos os prazos.
 
@@ -196,13 +196,13 @@ Há quem imagine que a digitalização resolveria, sozinha, todos os problemas. 
 
 (A) Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de dois anos, permitida uma recondução.
 
-(B) Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de quatro anos, vedada a recondução.
+(B) Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de quatro anos, permitida uma recondução.
 
-(C) Colégio de Defensores, e nomeado pelo Defensor Público-Geral para mandato de dois anos, vedada a recondução.
+(C) Colégio de Defensores, e nomeado pelo Defensor Público-Geral para mandato de dois anos, permitida uma recondução.
 
 (D) Conselho Superior, e nomeado pelo Governador do Estado para mandato de dois anos, permitida uma recondução.
 
-(E) Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de três anos, permitidas duas reconduções.
+(E) Conselho Superior, e nomeado pelo Defensor Público-Geral para mandato de dois anos, permitidas duas reconduções.
 
 **15.** De acordo com a Lei estadual nº 4.077/2014, a evolução do servidor para o Padrão seguinte, mantida a Classe, mediante classificação no processo de Avaliação Periódica de Desempenho ou por aprovação em estágio probatório, denomina-se
 
@@ -214,17 +214,17 @@ Há quem imagine que a digitalização resolveria, sozinha, todos os problemas. 
 
 (D) processo de promoção.
 
-(E) enquadramento funcional.
+(E) enquadramento na carreira.
 
 **16.** Conforme a Lei estadual nº 1.762/1986, que dispõe sobre o Estatuto dos Funcionários Públicos Civis do Estado do Amazonas, a posse ocorrerá no prazo de
 
-(A) quinze dias, contados da nomeação, prorrogável uma única vez, por igual período.
+(A) quinze dias, contados da publicação do ato de provimento, prorrogável por igual período.
 
 (B) trinta dias, contados da entrada em exercício do servidor, prorrogável por igual período.
 
 (C) trinta dias, contados da publicação do ato de provimento, vedada a prorrogação.
 
-(D) sessenta dias, contados da nomeação, prorrogável a critério exclusivo do nomeado.
+(D) trinta dias, contados da publicação do ato de provimento, prorrogável por até quinze dias.
 
 (E) trinta dias, contados da publicação do ato de provimento, prorrogável por igual período.
 
@@ -233,24 +233,20 @@ Há quem imagine que a digitalização resolveria, sozinha, todos os problemas. 
 
 **17.** Nos termos da Constituição do Estado do Amazonas, é vedado aos membros da Defensoria Pública Estadual o exercício da advocacia privada, assegurando-se-lhes, dentre outras previstas em lei, as garantias de
 
-(A) independência funcional, vitaliciedade, irredutibilidade dos subsídios e inamovibilidade.
+(A) independência funcional, inamovibilidade, irredutibilidade dos subsídios e vitaliciedade.
 
 (B) independência funcional, inamovibilidade, irredutibilidade dos subsídios e estabilidade.
 
-(C) autonomia financeira, inamovibilidade, irredutibilidade dos subsídios e estabilidade.
+(C) autonomia funcional, inamovibilidade, irredutibilidade dos subsídios e estabilidade.
 
-(D) independência funcional, vitaliciedade, foro por prerrogativa e estabilidade.
+(D) independência funcional, foro por prerrogativa de função, irredutibilidade dos subsídios e estabilidade.
 
-(E) unidade, indivisibilidade, inamovibilidade e irredutibilidade dos subsídios.
+(E) independência funcional, inamovibilidade, irredutibilidade dos subsídios e indivisibilidade.
 
 **18.** Sobre os objetivos da Defensoria Pública, considere:
-
 I. A primazia da dignidade da pessoa humana e a redução das desigualdades sociais.
-
 II. A garantia dos princípios constitucionais da ampla defesa e do contraditório.
-
 III. A defesa exclusiva de pessoas naturais, vedada a atuação em favor de pessoas jurídicas.
-
 De acordo com a Lei Complementar Federal nº 80/1994, está correto o que se afirma em
 
 (A) I, apenas.
@@ -263,29 +259,29 @@ De acordo com a Lei Complementar Federal nº 80/1994, está correto o que se afi
 
 (E) I, II e III.
 
-**19.** De acordo com a Constituição Federal, a prática do racismo constitui crime
+**19.** De acordo com o art. 5º, XLII, da Constituição Federal, a prática do racismo constitui crime
 
 (A) inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei.
 
-(B) afiançável e imprescritível, sujeito à pena de detenção, nos termos da lei.
+(B) afiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei.
 
-(C) inafiançável e insuscetível de graça ou anistia, sujeito à pena de detenção.
+(C) inafiançável e imprescritível, sujeito à pena de detenção, nos termos da lei.
 
 (D) inafiançável e prescritível, sujeito à pena de reclusão, nos termos da lei.
 
-(E) imprescritível e insuscetível de anistia, sujeito à pena de detenção.
+(E) inafiançável e insuscetível de graça ou anistia, sujeito à pena de reclusão, nos termos da lei.
 
-**20.** Um edital exige de todos os candidatos altura mínima sem relação com as atribuições do cargo. O critério é aparentemente neutro, mas, na prática, exclui de modo desproporcional mulheres e pessoas de determinados grupos étnicos. No direito antidiscriminatório, a situação caracteriza
+**20.** Um edital exige de todos os candidatos altura mínima sem relação com as atribuições do cargo. O critério é aparentemente neutro, mas, na prática, exclui de modo desproporcional pessoas de determinado grupo étnico. No direito antidiscriminatório, a situação caracteriza
 
 (A) discriminação direta, pois o critério se refere expressamente ao grupo prejudicado.
 
-(B) ação afirmativa, pois o critério diferencia os candidatos por características físicas.
+(B) ação afirmativa, pois o critério busca favorecer um grupo historicamente desfavorecido.
 
 (C) igualdade formal legítima, pois a exigência se aplica igualmente a todos os candidatos.
 
 (D) discriminação indireta, pois um critério aparentemente neutro gera desvantagem a um grupo.
 
-(E) discriminação positiva, pois o critério busca compensar desigualdades históricas.
+(E) restrição proporcional, pois o requisito corresponde a uma necessidade inerente ao cargo.
 
 ---
 ## CONHECIMENTOS ESPECÍFICOS — Noções de Direito Administrativo
@@ -314,21 +310,21 @@ De acordo com a Lei Complementar Federal nº 80/1994, está correto o que se afi
 
 (E) motivação.
 
-**23.** Nos termos da Lei nº 9.784/1999, o direito da Administração de anular os atos administrativos de que decorram efeitos favoráveis para os destinatários decai em
+**23.** Nos termos do caput do art. 54 da Lei nº 9.784/1999, o direito da Administração de anular os atos administrativos de que decorram efeitos favoráveis para os destinatários decai em
 
 (A) cinco anos, contados da data em que foram praticados, salvo comprovada má-fé.
 
-(B) dez anos, contados da ciência do vício pela autoridade, salvo comprovada má-fé.
+(B) dez anos, contados da data em que foram praticados, salvo comprovada má-fé.
 
 (C) cinco anos, contados da data em que foram praticados, ainda que comprovada má-fé.
 
-(D) três anos, contados da publicação do ato, salvo comprovada má-fé.
+(D) cinco anos, contados da data em que o vício foi descoberto, salvo comprovada má-fé.
 
-(E) dois anos, contados da data em que foram praticados, ainda que comprovada má-fé.
+(E) dois anos, contados da data em que foram praticados, salvo comprovada má-fé.
 
 **24.** Segundo a Lei nº 9.784/1999, os atos que apresentarem defeitos sanáveis poderão ser convalidados pela própria Administração em decisão na qual se evidencie
 
-(A) a prévia autorização judicial e a anuência expressa do interessado.
+(A) a prévia autorização judicial para corrigir os defeitos do ato.
 
 (B) não acarretarem lesão ao interesse público nem prejuízo a terceiros.
 
@@ -350,9 +346,9 @@ De acordo com a Lei Complementar Federal nº 80/1994, está correto o que se afi
 
 (E) consórcio público.
 
-**26.** Nos termos da Lei nº 8.987/1995, a atualidade, uma das condições do serviço adequado, compreende
+**26.** Nos termos da Lei nº 8.987/1995, a atualidade, uma das condições do serviço adequado, compreende, entre outros elementos,
 
-(A) a prestação ininterrupta do serviço, vedada a suspensão por inadimplemento do usuário.
+(A) a prestação regular do serviço, observadas as hipóteses legais de interrupção.
 
 (B) a cobrança de tarifas compatíveis com a capacidade de pagamento dos usuários.
 
@@ -363,13 +359,9 @@ De acordo com a Lei Complementar Federal nº 80/1994, está correto o que se afi
 (E) a modernidade das técnicas, do equipamento e das instalações, e a sua conservação.
 
 **27.** Considere as seguintes hipóteses de contrato de parceria público-privada:
-
 I. Contrato cujo valor seja inferior a R$ 10.000.000,00.
-
-II. Contrato cujo período de prestação do serviço seja inferior a dez anos.
-
+II. Contrato cujo período de prestação do serviço seja igual a dez anos.
 III. Contrato que tenha como objeto único o fornecimento de mão de obra.
-
 É vedada a celebração de PPP, nos termos da Lei nº 11.079/2004, nas hipóteses indicadas APENAS em
 
 (A) I.
@@ -398,7 +390,7 @@ III. Contrato que tenha como objeto único o fornecimento de mão de obra.
 
 (A) entre servidores efetivos ou empregados públicos dos quadros permanentes da Administração Pública.
 
-(B) entre ocupantes de cargos em comissão de livre nomeação e exoneração da autoridade competente.
+(B) entre os ocupantes exclusivamente de cargos em comissão dos quadros da Administração Pública contratante.
 
 (C) entre servidores efetivos, empregados públicos ou ocupantes exclusivos de cargo em comissão.
 
@@ -418,17 +410,17 @@ III. Contrato que tenha como objeto único o fornecimento de mão de obra.
 
 (E) licitação obrigatória, na modalidade pregão, pelo critério de menor preço.
 
-**31.** Nos termos da Lei nº 14.133/2021, os contratos de serviços e fornecimentos contínuos poderão ser celebrados com prazo de até
+**31.** Nos termos dos arts. 106 e 107 da Lei nº 14.133/2021, observadas as condições legais, o prazo inicial máximo e a vigência máxima após prorrogações dos contratos de serviços e fornecimentos contínuos são, respectivamente, de
 
-(A) dois anos, admitida uma única prorrogação por igual período.
+(A) dois anos e dez anos.
 
-(B) cinco anos, vedada a prorrogação, ainda que os preços permaneçam vantajosos.
+(B) cinco anos e oito anos.
 
-(C) dez anos, admitida prorrogação até o limite de quinze anos.
+(C) cinco anos e quinze anos.
 
-(D) cinco anos e prorrogados sucessivamente, respeitada a vigência máxima decenal.
+(D) cinco anos e dez anos.
 
-(E) um ano, admitidas prorrogações sucessivas até o limite de sessenta meses.
+(E) três anos e dez anos.
 
 **32.** Segundo a Lei nº 9.784/1999, salvo disposição legal específica, é de dez dias o prazo para interposição de recurso administrativo, e o recurso tramitará, salvo disposição legal diversa, no máximo por
 
@@ -483,7 +475,7 @@ III. Contrato que tenha como objeto único o fornecimento de mão de obra.
 
 **36.** Pedro, eleitor regularmente alistado, pretende anular ato lesivo ao meio ambiente praticado por autoridade estadual. Segundo a Constituição Federal, Pedro pode ajuizar
 
-(A) ação civil pública, da qual o cidadão eleitor é legitimado exclusivo.
+(A) ação civil pública, da qual o cidadão eleitor é legitimado nos termos da lei.
 
 (B) mandado de segurança coletivo, por se tratar de interesse difuso.
 
@@ -533,11 +525,11 @@ III. Contrato que tenha como objeto único o fornecimento de mão de obra.
 
 (A) proteger o meio ambiente e combater a poluição em qualquer de suas formas.
 
-(B) emitir moeda e fiscalizar as operações de natureza financeira.
+(B) emitir moeda e fiscalizar operações de crédito, câmbio e capitalização.
 
-(C) legislar sobre direito civil, comercial, penal e do trabalho.
+(C) legislar sobre direito civil, comercial, penal, processual e do trabalho.
 
-(D) legislar sobre desapropriação e requisições civis e militares.
+(D) legislar sobre desapropriação e requisições civis e militares em tempo de guerra.
 
 (E) manter o serviço postal e o correio aéreo nacional.
 
@@ -547,20 +539,16 @@ III. Contrato que tenha como objeto único o fornecimento de mão de obra.
 
 (B) até quatro anos, prorrogável uma vez, por igual período.
 
-(C) dois anos, improrrogável, contados da homologação.
+(C) até dois anos, improrrogável.
 
 (D) até dois anos, prorrogável sucessivamente a critério da Administração.
 
-(E) até um ano, prorrogável duas vezes, por igual período.
+(E) até dois anos, prorrogável duas vezes, por igual período.
 
 **42.** Considere as seguintes hipóteses de perda do cargo por servidor público estável:
-
 I. Sentença judicial transitada em julgado.
-
 II. Processo administrativo em que lhe seja assegurada ampla defesa.
-
 III. Decisão do superior hierárquico, independentemente de processo, por insuficiência de desempenho.
-
 De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 (A) I.
@@ -583,17 +571,17 @@ De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 (D) intervenção federal, de estado de defesa ou de estado de sítio.
 
-(E) estado de sítio, apenas, quando decretado por mais de trinta dias.
+(E) intervenção federal, de estado de defesa ou de calamidade pública.
 
 **44.** Segundo a Constituição Federal, a iniciativa popular pode ser exercida pela apresentação à Câmara dos Deputados de projeto de lei subscrito por, no mínimo,
 
-(A) cinco por cento do eleitorado nacional, distribuído por pelo menos três Estados, com não menos de um décimo por cento dos eleitores de cada um deles.
+(A) cinco por cento do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de três décimos por cento dos eleitores de cada um deles.
 
-(B) um por cento do eleitorado nacional, distribuído por pelo menos três Estados, com não menos de cinco décimos por cento dos eleitores de cada um deles.
+(B) um por cento do eleitorado nacional, distribuído por pelo menos três Estados, com não menos de três décimos por cento dos eleitores de cada um deles.
 
 (C) um por cento do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de três décimos por cento dos eleitores de cada um deles.
 
-(D) três por cento do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de um por cento dos eleitores de cada um deles.
+(D) um por cento do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de cinco décimos por cento dos eleitores de cada um deles.
 
 (E) um por cento do eleitorado nacional, distribuído por pelo menos nove Estados, com não menos de três décimos por cento dos eleitores de cada um deles.
 
@@ -611,15 +599,15 @@ De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 **46.** Segundo a Constituição Federal, a vitaliciedade dos juízes, no primeiro grau, só será adquirida após
 
-(A) três anos de exercício, dependendo a perda do cargo, nesse período, de sentença transitada em julgado.
+(A) três anos de exercício, dependendo a perda do cargo, nesse período, de deliberação do tribunal.
 
 (B) dois anos de exercício, dependendo a perda do cargo, nesse período, de deliberação do tribunal.
 
 (C) dois anos de exercício, dependendo a perda do cargo, nesse período, de sentença transitada em julgado.
 
-(D) três anos de exercício e aprovação em avaliação especial de desempenho por comissão.
+(D) dois anos de exercício, dependendo a perda do cargo, nesse período, de avaliação especial de desempenho por comissão.
 
-(E) cinco anos de exercício, dependendo a perda do cargo, nesse período, de decisão do CNJ.
+(E) dois anos de exercício, dependendo a perda do cargo, nesse período, de decisão do Conselho Nacional de Justiça.
 
 **47.** São princípios institucionais da Defensoria Pública, segundo a Constituição Federal,
 
@@ -633,7 +621,7 @@ De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 (E) a unidade, a indivisibilidade e a independência funcional.
 
-**48.** Segundo a Constituição Federal, é vedado à União, aos Estados, ao Distrito Federal e aos Municípios instituir
+**48.** Segundo o art. 150, VI, da Constituição Federal, é vedado à União, aos Estados, ao Distrito Federal e aos Municípios instituir
 
 (A) taxas sobre templos de qualquer culto e suas organizações assistenciais.
 
@@ -645,17 +633,17 @@ De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 (E) impostos sobre livros, jornais, periódicos e o papel destinado a sua impressão.
 
-**49.** Nos termos da Constituição Federal, a lei orçamentária anual compreenderá
+**49.** Nos termos da Constituição Federal, a lei orçamentária anual federal compreenderá
 
 (A) as metas e prioridades da administração pública e as alterações na legislação tributária.
 
 (B) as diretrizes, os objetivos e as metas para as despesas de capital, de forma regionalizada.
 
-(C) o orçamento fiscal, o orçamento monetário do Banco Central e o orçamento da seguridade social.
+(C) o orçamento fiscal, o orçamento monetário das instituições financeiras federais e o orçamento da seguridade social.
 
-(D) o orçamento fiscal, o orçamento de investimento das empresas estatais e o orçamento da seguridade social.
+(D) o orçamento fiscal, o orçamento de investimento das empresas controladas pela União e o orçamento da seguridade social.
 
-(E) o orçamento fiscal, o plano plurianual de investimentos das estatais e o orçamento da seguridade social.
+(E) o orçamento fiscal, o plano plurianual de investimentos das empresas estatais federais e o orçamento da seguridade social.
 
 **50.** De acordo com a Constituição Federal, é assegurado a todos o livre exercício de qualquer atividade econômica,
 
@@ -708,7 +696,7 @@ De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 (E) avaliação 360 graus.
 
-**54.** A substituição do controle a priori dos procedimentos pelo controle a posteriori dos resultados, com foco no cidadão, caracteriza o modelo de administração pública
+**54.** O deslocamento da ênfase do controle a priori dos procedimentos para o controle a posteriori dos resultados, com foco no cidadão, caracteriza o modelo de administração pública
 
 (A) gerencial.
 
@@ -742,7 +730,7 @@ De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 (D) sociais.
 
-(E) de sobrevivência.
+(E) de poder.
 
 **57.** Segundo o Referencial Básico de Governança do Tribunal de Contas da União, para que as funções de governança — avaliar, direcionar e monitorar — sejam executadas de forma satisfatória, devem ser adotados os mecanismos de
 
@@ -764,7 +752,7 @@ De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 (C) lei do plano plurianual.
 
-(D) lei de responsabilidade fiscal.
+(D) lei complementar de responsabilidade fiscal.
 
 (E) lei de créditos adicionais.
 
@@ -786,8 +774,8 @@ De acordo com a Constituição Federal, está correto o que se afirma APENAS em
 
 (B) pequena quantidade de itens que representa a maior parcela do valor total.
 
-(C) itens de valor intermediário, que dispensam controle periódico.
+(C) itens que representam parcela intermediária do valor total do consumo.
 
 (D) materiais classificados pela sua importância operacional, e não pelo valor.
 
-(E) itens de baixo custo unitário, adquiridos em grandes lotes.
+(E) itens classificados pelo volume físico armazenado, independentemente de seu valor.
