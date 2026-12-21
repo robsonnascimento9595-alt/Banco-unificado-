@@ -75,6 +75,8 @@
      if(l.primeiraPassagem||r.primeiraPassagem)v[id].primeiraPassagem=true;
      // Preserve independently completed articles and theory; an explicit newer reset is honored by three-way merge when only one side changed.
      v[id].lido=!!(l.lido||r.lido);
+     // A posição temática é atômica e tem relógio próprio; outras anotações não a sobrescrevem.
+     const lp=l.aulaTematicaV2,rp=r.aulaTematicaV2;if(obj(lp)||obj(rp)){const selected=!obj(lp)?rp:!obj(rp)?lp:Number(lp.updatedAt||0)>Number(rp.updatedAt||0)?lp:rp;v[id].aulaTematicaV2=selected;if(id==='cf18')v[id].aulaTematicaEtapa=selected.next;}
     }
    }else if(k==='bu3-lei-seca-v1'&&obj(lv)&&obj(rv)&&typeof window.leiMesclar==='function'){
     try{v=window.leiMesclar(JSON.parse(l),JSON.parse(r));}catch(_){v=merge(lv,rv,av,k,known);}

@@ -73,7 +73,8 @@ Cada questão tem os campos:
 
 - Robson aprovou usar como referência a metodologia didática de Herbert Almeida (perguntas introdutórias, exemplos concretos, comparações, sínteses, macetes), com a voz feminina e explicações próprias do Banco Unificado, sem copiar falas.
 - Piloto no bloco **Organização do Estado (CF, arts. 18–33)**: uma aula única por grandes temas, sem leitura artigo por artigo. Priorizar diferenças entre competências, regras e exceções cobradas em concursos FCC, com base no texto de prova e nos dados reais do acervo. Nunca garantir o que cairá nem inventar incidência.
-- Manter leitura literal como consulta opcional, lousa, dúvidas, pausa, retomada temática e progresso anterior; a prática usa a bateria do bloco já existente, preservando as questões e o fluxo de diagnóstico/fixação quando ativo. Após validar este piloto com Robson, aplicar a mesma estratégia aos demais blocos somente se ele aprovar.
+- Manter leitura literal como consulta opcional, lousa, dúvidas, pausa, retomada temática e progresso anterior; a prática usa a bateria do bloco já existente, preservando as questões e o fluxo de diagnóstico/fixação quando ativo. Robson aprovou a extensão para todos os blocos em 21/12/2026. Use o motor único e os módulos independentes de aula temática em dados/aulas-tematicas/; carregue apenas o bloco escolhido.
+- Para adicionar ou revisar blocos, atualize ferramentas/roteiros-tematicos.txt e execute node ferramentas/gerar-aulas-tematicas.cjs; a geração valida cobertura dos dispositivos no acervo de prova. Execute também os testes de aula temática e interface. Não confunda roteiro de apoio com parecer jurídico independente.
 - Ao concluir teoria, fazer síntese breve e encaminhar às questões; aprofundar a partir dos erros, sem afirmar domínio só por ouvir a aula.
 
 ## Vídeos do YouTube (`dados/videos.json`)
