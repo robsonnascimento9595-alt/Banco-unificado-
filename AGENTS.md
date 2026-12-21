@@ -7,10 +7,18 @@ Este repositório é o **Banco Unificado FCC**, o app de estudos do Robson para 
 1. **Visual preservado:** laranja suave (#e8935c, cabeçalho #eda06e→#c66f3b), papel creme (#f6efe4) e verde só para acerto, com o mascote original (`mascote.webp` e `avatar.webp`). Não troque o mascote por emoji, outro personagem ou outra imagem. (O Robson trocou o verde-oliva/dourado pelo laranja em 12/12/2026.)
 1b. **Letra de leitura:** enunciados, alternativas, textos de apoio, explicações e Lei Seca usam Literata (serifa para tela), com entrelinha solta; menus e botões continuam em Nunito Sans.
 2. **Nenhum recurso existente pode ser removido, alterado ou substituído sem autorização expressa do Robson.** Se o pedido dele exigir isso, faça só o que ele pediu e diga o que mudou.
-3. **Só questões de provas reais de bancas.** É proibido criar questões por IA. Não invente enunciado, alternativa, gabarito ou jurisprudência.
+3. **Banco oficial: só questões de provas reais de bancas.** É proibido inserir questões inventadas em `dados/banco.json` ou atribuí-las à FCC. A elaboração de simulados autorais é permitida exclusivamente em coleções separadas, conforme o protocolo de revisão cruzada; não invente jurisprudência nem fontes.
 4. **Lei atualizada:** questões com legislação desatualizada ficam bloqueadas (`status_legislativo` = `desatualizada` ou `alterada_por_lei`). As que estão `pendente_revisao` ficam fora dos simulados até alguém validar.
 5. **Não apresente como funcionando um recurso que não funciona.**
 6. **O progresso do aluno fica no aparelho** (localStorage, prefixo `bu3-`). Não mude as chaves nem apague esses dados.
+
+## Simulados — armazenamento obrigatório (determinação do dono em 20/12/2026)
+
+- Todo simulado elaborado para o projeto, por ChatGPT, Claude ou outra IA, deve ser salvo no repositório e integrado à seção **Simulados** do Banco Unificado, não apenas entregue por chat, PDF ou arquivo avulso. Vale para simulados completos, parciais, preditivos e de revisão.
+- Para inéditas, manter caderno, gabarito fundamentado e parecer em pasta própria sob `auditoria/simulados/`, com dados em `dados/simulados/` e IDs estáveis; usar o motor de resolução existente (selecionar e confirmar, excluir alternativas, anotações, explicações, professora onde disponível e retomada do progresso). Seguir o exemplo do Caderno 01 e o `PROTOCOLO-QUESTOES-DPE-AM-2027.md`.
+- Publicar desde a elaboração com indicação de auditoria pendente, sem permitir resolução das inéditas ainda não validadas. Liberar somente após revisão cruzada real e documentada, correção das divergências e verificação dos requisitos do app. Não alegar auditoria do Claude sem parecer efetivamente recebido.
+- Separar créditos, IDs e métricas de questões oficiais e autorais, ocultar gabarito até a confirmação e preservar os simulados anteriores e o histórico de respostas. Usar questões oficiais elegíveis quando o simulado for composto por questões reais, sem duplicá-las no banco.
+- Concluir a tarefa verificando a integração e publicação, informando o caminho no app, o estado da revisão e eventuais limitações. Se não houver acesso ao repositório, indicar claramente que a integração está pendente e não dizer que foi salva.
 
 ## Estrutura
 
