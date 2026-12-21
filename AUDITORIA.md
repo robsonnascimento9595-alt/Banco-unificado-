@@ -1,6 +1,6 @@
-# 🤖 Auditoria diária — 2026-12-20
+# 🤖 Auditoria diária — 2026-12-21
 
-🔴 0 erros · 🟡 17 alertas · ⚪ 0 avisos
+🔴 0 erros · 🟡 17 alertas · ⚪ 4 avisos
 
 > Feito por robô, sem IA: confere fatos (lei oficial mudou? trecho riscado existe? gabarito bate? recurso sumiu?). Ele NÃO julga se uma explicação está juridicamente certa — isso continua sendo leitura humana/IA.
 
@@ -23,6 +23,13 @@
 - **OCR** · `fcc-acervo-gran-2022-pdf-0392-adapt-v1` — enunciado: espaço duplo → ""
 - **OCR** · `fcc-acervo-csv-2017-csv-constitucional-0265-adapt-v1` — enunciado: espaço duplo → ""
 - **OCR** · `fcc-acervo-gran-2022-pdf-0347-adapt-v1` — enunciado: espaço duplo → ""
+
+## ⚪ Avisos (4)
+
+- **Leis** · `LC Estadual 01/1990 (fonte da Lei Seca)` — Mudança só de formatação da página (nenhum artigo afetado).
+- **Leis** · `Lei AM 4.077/2014 (fonte da Lei Seca)` — Mudança só de formatação da página (nenhum artigo afetado).
+- **Leis** · `Lei AM 1.762/1986 (fonte da Lei Seca)` — Mudança só de formatação da página (nenhum artigo afetado).
+- **Leis** · `Constituição do Amazonas (fonte da Lei Seca)` — Mudança só de formatação da página (nenhum artigo afetado).
 
 ## 📋 Comando para as IAs (Claude e ChatGPT)
 

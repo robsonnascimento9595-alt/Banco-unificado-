@@ -56,7 +56,7 @@ Diversos
 Normas Relacionadas
 Anexos Norma Jurídica
 OpenAPI
-Desenvolvido pelo Interlegis em software livre e aberto. Release: 3.1.165-RC5
+Desenvolvido pelo Interlegis em software livre e aberto. Release: 3.1.165
 Conteúdo e dados sob licença Creative Commons 4.0
 Atribuir Fonte - Compartilhar Igual
 Assembleia Legislativa do Estado do Amazonas
