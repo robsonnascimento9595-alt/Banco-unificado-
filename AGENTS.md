@@ -126,3 +126,7 @@ O app também está publicado no Claude. Lá ele usa `window.claude.use(...)` pa
 - Resultado: `AUDITORIA.md`, `dados/auditoria.json` (aparece na página Avisos) e uma issue no GitHub quando há erro.
 - **Antes de mexer no banco, leia `AUDITORIA.md` e corrija os 🔴.** Para ler lei, use `dados/fontes/<id>.txt` (texto oficial do dia), não a memória.
 - Ao criar recurso novo que deve ser protegido, acrescente um texto único dele em `recursos` no `fontes.json`.
+
+
+## Checagem pré-entrega de simulados (20/12/2026)
+Siga a seção **Checagem obrigatória de qualidade pré-entrega** em `PROTOCOLO-QUESTOES-DPE-AM-2027.md` para todo simulado, quiz ou questão inédita. Exigir comentários A–E, destaques exatos, fontes e corte, cobertura, distratores equilibrados, teste de comprimento ≤20% e parecer cruzado real. Nunca marcar aprovação final sem validação independente da versão final.

@@ -4,7 +4,7 @@
 
 **60 questões autorais inéditas | 3 horas | estilo FCC | 5 alternativas por questão**
 
-Edição de 20/12/2026. Base: Edital nº 01/2026 de 30/10/2026, retificado pelo Edital nº 02/2026 de 03/12/2026. Corte normativo: 30/10/2026.
+Edição de 20/12/2026 — conciliação ChatGPT após parecer Claude; aguardando conferência final. Base: Edital nº 01/2026 de 30/10/2026, retificado pelo Edital nº 02/2026 de 03/12/2026. Corte normativo: 30/10/2026.
 
 **Instruções**
 - Faça sem consultar materiais e só abra o gabarito após a conclusão.
@@ -32,15 +32,15 @@ Uma boa administração não precisa escolher entre números e pessoas. Precisa,
 
 **01.** No Texto I, o narrador contrapõe a fila visível à fila invisível para sustentar, principalmente, a ideia de que
 
-(A) a espera pelo atendimento pode ser eliminada por meio da adoção de serviços digitais.
+(A) a espera pelo atendimento pode ser eliminada com a adoção de serviços digitais em todas as unidades.
 
-(B) os atrasos no atendimento presencial resultam necessariamente da falta de servidores suficientes.
+(B) os atrasos no atendimento presencial decorrem sobretudo da insuficiência de servidores nas unidades.
 
-(C) a eficiência do atendimento deve considerar também os obstáculos que antecedem a chegada do cidadão ao serviço.
+(C) a eficiência do atendimento inclui obstáculos anteriores à chegada do cidadão ao serviço.
 
-(D) o uso de indicadores de desempenho é incompatível com a atenção às particularidades dos usuários.
+(D) os indicadores de desempenho devem ser substituídos pela análise qualitativa da experiência dos usuários.
 
-(E) a simplificação dos procedimentos dispensaria a organização física das filas.
+(E) a simplificação dos procedimentos torna secundária a organização física das filas de atendimento.
 
 **02.** No segundo parágrafo do Texto I, a expressão “Esse tempo” retoma
 
@@ -86,7 +86,7 @@ Uma boa administração não precisa escolher entre números e pessoas. Precisa,
 
 (C) O relatório fez referência à entraves que não se limitavam à espera pelo atendimento.
 
-(D) A equipe deu atenção às dificuldades relatadas e encaminhou as informações à coordenação responsável.
+(D) A equipe deu atenção às reclamações e encaminhou os dados à coordenação.
 
 (E) Os indicadores foram apresentados à gestores de diferentes unidades e a diretora do setor.
 
@@ -94,13 +94,14 @@ Uma boa administração não precisa escolher entre números e pessoas. Precisa,
 
 (A) haviam sido identificadas.
 
-(B) seriam identificadas.
+(B) teriam sido identificadas.
 
-(C) haviam identificado.
+(C) haviam sido identificados.
 
-(D) foram identificadas.
+(D) teriam identificado.
 
 (E) havia sido identificada.
+
 ### Texto II — Pontes de palavras
 *Texto original elaborado para este simulado.*
 
@@ -114,27 +115,27 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 **07.** No Texto II, a frase “A palavra certa não substitui o direito; pode, entretanto, impedir que ele permaneça escondido” indica que
 
-(A) a clareza da comunicação favorece o exercício de direitos, mas não resolve, por si só, a sua garantia efetiva.
+(A) a clareza favorece o exercício de direitos, sem garantir por si só sua efetivação.
 
-(B) o uso de termos especializados é a única causa da exclusão de cidadãos do atendimento público.
+(B) o uso de termos especializados é o principal obstáculo à comunicação no atendimento público.
 
-(C) o esforço de adaptar a linguagem é dispensável quando o destinatário já possui um direito.
+(C) o esforço de adaptar a linguagem perde importância quando o destinatário já possui um direito.
 
-(D) a precisão jurídica deve ceder lugar à linguagem coloquial sempre que houver conflito entre ambas.
+(D) a precisão jurídica deve ceder lugar à linguagem coloquial diante das dificuldades de compreensão.
 
-(E) o reconhecimento de um direito depende, necessariamente, da adoção de vocabulário técnico.
+(E) o reconhecimento de um direito depende, em grande medida, da adoção de vocabulário técnico.
 
 **08.** Em “uma ponte de madeira não é menos ponte por dispensar ornamentos”, a imagem mobilizada pelo autor serve para
 
-(A) atribuir à aparência das palavras a responsabilidade exclusiva pela incompreensão do texto.
+(A) atribuir à extensão e à aparência das palavras a responsabilidade pela incompreensão de um documento.
 
-(B) descrever literalmente a precariedade da infraestrutura nos locais mais afastados.
+(B) descrever literalmente a situação precária da infraestrutura de atendimento nos locais mais afastados.
 
-(C) defender o abandono de toda e qualquer expressão técnica em documentos públicos.
+(C) defender a substituição das expressões técnicas por termos de uso cotidiano em documentos públicos.
 
-(D) demonstrar que diferentes materiais empregados na construção civil possuem igual resistência.
+(D) demonstrar que diferentes materiais empregados na construção civil possuem a mesma resistência.
 
-(E) associar a linguagem clara a uma comunicação capaz de cumprir sua finalidade sem enfeites desnecessários.
+(E) associar a linguagem clara à comunicação que cumpre seu propósito sem ornamentos.
 
 **09.** A pontuação está empregada em conformidade com a norma-padrão em:
 
@@ -172,20 +173,19 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) Não foi-lhes explicado a razão da exigência.
 
-**12.** Considere o trecho “Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessárias ao balcão”. Uma alteração que mantém a hipótese e é gramaticalmente correta é
+**12.** Em uma revisão de documentos como os mencionados no Texto II, considerando a ortografia oficial e as regras de acentuação, estão corretamente grafadas as duas palavras em
 
-(A) Caso o leitor compreendesse o que dele se esperava, haveria menos retornos desnecessários ao balcão.
+(A) benefício e juízo.
 
-(B) Se o leitor compreendesse o que dele se esperava, houveram menos retornos desnecessários ao balcão.
+(B) exceção e rúbrica.
 
-(C) Como o leitor compreendia o que dele se esperava, haveria menos retornos desnecessários ao balcão.
+(C) privilégio e gratuíto.
 
-(D) Ainda que o leitor compreendesse o que dele se esperava, haveria menos retornos desnecessários ao balcão.
+(D) empecilho e beneficiente.
 
-(E) Caso o leitor compreender o que dele se esperava, haveria menos retornos desnecessários ao balcão.
+(E) reivindicação e paralização.
 
----
-## Legislação da Defensoria
+## CONHECIMENTOS GERAIS — Legislação da Defensoria
 
 **13.** O Governador de determinado Estado sustenta que a Defensoria Pública estadual não pode formular sua própria proposta orçamentária, por integrar a Administração Pública. A tese não procede, pois, nos termos do art. 134, § 2º, da Constituição Federal, às Defensorias Públicas Estaduais são asseguradas
 
@@ -211,17 +211,17 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) independência funcional.
 
-**15.** Nos termos do caput do art. 4º da Lei Complementar estadual nº 01/1990 (Lei Orgânica da Defensoria Pública do Amazonas), considera-se necessitado aquele cuja insuficiência de recursos não lhe permita pagar
+**15.** Uma funcionária pública civil do Estado do Amazonas, sujeita ao Estatuto da Lei nº 1.762/1986, recebeu diagnóstico de fibromialgia. Nos termos do art. 37-A, acrescentado pela Lei nº 8.197/2026, o diagnóstico assegura à pessoa com fibromialgia
 
-(A) as custas processuais e os honorários advocatícios, sem prejuízo do sustento próprio e de sua família.
+(A) prioridade na readaptação permanente, conforme previsão estatutária.
 
-(B) as custas processuais e os honorários advocatícios, desde que perceba até três salários mínimos mensais.
+(B) prioridade na remoção definitiva, conforme previsão estatutária.
 
-(C) os honorários advocatícios, apenas, sem prejuízo do sustento próprio e de sua família.
+(C) prioridade na reversão ao serviço ativo, conforme previsão estatutária.
 
-(D) as custas processuais e os honorários periciais, sem prejuízo do sustento próprio e de sua família.
+(D) prioridade no aproveitamento de servidor em disponibilidade, conforme previsão estatutária.
 
-(E) as custas processuais e os honorários advocatícios, sem prejuízo do próprio sustento, apenas.
+(E) prioridade na promoção por antiguidade, conforme previsão estatutária.
 
 **16.** A Lei estadual nº 8.345/2026 alterou o adicional de desempenho (ADE) previsto na Lei nº 4.077/2014. Com fundamento na nova redação do art. 31, considere: I. O ADE é vantagem de natureza indenizatória, vinculada à avaliação periódica e ao alcance de metas setoriais aprovadas pelo Conselho Superior. II. A lei prevê três níveis de desempenho, correspondendo cada um a 5% dos vencimentos. III. Os valores habituais do ADE incorporam-se automaticamente aos vencimentos. Está correto o que se afirma APENAS em
 
@@ -235,8 +235,7 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) I e II.
 
----
-## Conhecimentos Jurídicos e Institucionais
+## CONHECIMENTOS GERAIS — Conhecimentos Jurídicos e Institucionais
 
 **17.** Um grupo de moradores hipossuficientes sofre interrupções recorrentes em serviço essencial. A Defensoria convida a prestadora e os órgãos responsáveis para mediação, sem descartar ação coletiva. Segundo a Lei Complementar nº 80/1994, essa atuação
 
@@ -286,7 +285,6 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) encaminhar o caso à autoridade policial antes de qualquer providência interna, por se tratar de crime.
 
----
 ## CONHECIMENTOS ESPECÍFICOS — Noções de Direito Administrativo
 
 **21.** O Estado cria, por lei específica, uma pessoa jurídica de direito público, com patrimônio próprio, para exercer atividades administrativas. Posteriormente, essa entidade distribui suas atribuições entre departamentos sem personalidade jurídica. As duas operações configuram, respectivamente,
@@ -315,15 +313,15 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 **23.** A autoridade competente removeu, de ofício, um servidor, motivando expressamente o ato na suposta extinção do setor em que ele trabalhava. Posteriormente, comprovou-se que o setor continuava em pleno funcionamento e que esse foi o único motivo declarado. Nessa hipótese,
 
-(A) o ato permanece válido, uma vez que atos discricionários são insuscetíveis de controle de legalidade.
+(A) o ato permanece válido, pois a apreciação dos motivos de atos discricionários é matéria reservada ao mérito administrativo.
 
-(B) a anulação é juridicamente impossível sempre que houver competência legal para praticar o ato.
+(B) a competência legal da autoridade é suficiente para conservar o ato, mesmo se o motivo declarado se revelar inexistente.
 
-(C) o motivo declarado, por ser elemento externo ao ato, não vincula a autoridade que o praticou.
+(C) o motivo declarado pode ser substituído pela Administração por outro, mantendo a validade independentemente dos fatos originais.
 
-(D) a falsidade do motivo declarado pode comprometer a validade do ato, ainda que se trate de competência discricionária.
+(D) a falsidade do motivo declarado compromete a validade do ato, inclusive se discricionário.
 
-(E) o defeito deve ser corrigido necessariamente por revogação, com efeitos exclusivamente retroativos.
+(E) o defeito dos motivos declarados determina a revogação do ato por razões de conveniência e oportunidade administrativa.
 
 **24.** Uma licença foi expedida de acordo com a lei, enquanto uma autorização precária, também válida, deixou de atender ao interesse público por fatos supervenientes. Em relação à segunda situação, respeitados os limites legais e os direitos eventualmente constituídos, a Administração poderá
 
@@ -339,51 +337,51 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 **25.** Uma concessionária de serviço público interrompeu a prestação ao usuário inadimplente, mediante aviso prévio e observância das exigências legais, sem desconsiderar o interesse da coletividade. A Lei nº 8.987/1995 prevê que
 
-(A) a continuidade dos serviços públicos veda, em qualquer circunstância, interrupções por inadimplemento de usuários.
+(A) a interrupção por inadimplemento é descontinuidade mesmo quando precedida de aviso e observados os requisitos legais.
 
-(B) a inadimplência autoriza suspensão imediata, dispensado aviso prévio, por se tratar de concessão.
+(B) a inadimplência autoriza suspensão após comunicação ao poder concedente, dispensado aviso ao usuário.
 
-(C) o princípio da continuidade exige que somente situações de emergência permitam qualquer interrupção.
+(C) a interrupção por inadimplemento exige situação emergencial e aviso prévio ao usuário.
 
-(D) a interrupção nessas condições não caracteriza, por si só, descontinuidade do serviço público.
+(D) a interrupção nessas condições não caracteriza descontinuidade do serviço público.
 
-(E) a interrupção deve ser autorizada previamente pelo Poder Judiciário em toda hipótese.
+(E) a interrupção por inadimplemento depende de autorização judicial prévia, mesmo após aviso ao usuário.
 
 **26.** Um Estado pretende contratar serviço público cuja remuneração do parceiro privado decorrerá de tarifas cobradas dos usuários e de contraprestação pecuniária do próprio Estado. Nos termos da Lei nº 11.079/2004, a modelagem descrita corresponde, em princípio, à
 
 (A) autorização de serviço público.
 
-(B) permissão precária, independentemente de contrato.
+(B) permissão de serviço público.
 
-(C) concessão comum, qualquer que seja a contraprestação estatal.
+(C) concessão comum de serviço público.
 
 (D) concessão patrocinada.
 
-(E) concessão administrativa, necessariamente.
+(E) concessão administrativa.
 
 **27.** No âmbito federal, durante fiscalização de contrato, o Tribunal de Contas da União identifica ilegalidade e fixa prazo para adoção de providências necessárias ao exato cumprimento da lei. Se não atendido, tratando-se de contrato, a sustação cabe inicialmente
 
-(A) ao Congresso Nacional, que solicitará de imediato ao Poder Executivo as medidas cabíveis.
+(A) ao Congresso Nacional, que solicitará ao Executivo as medidas cabíveis.
 
-(B) ao próprio TCU, sem qualquer etapa constitucional adicional.
+(B) ao próprio Tribunal de Contas da União, que comunicará posteriormente sua decisão ao Congresso Nacional.
 
-(C) ao contratado, mediante manifestação de renúncia ao contrato.
+(C) ao Poder Executivo, por recomendação do Tribunal de Contas encaminhada ao órgão contratante.
 
-(D) à Controladoria-Geral da União, que independe de deliberação de outro órgão.
+(D) à Controladoria-Geral da União, que solicitará ao Congresso Nacional a ratificação da medida adotada.
 
-(E) ao Supremo Tribunal Federal, por decisão de seu Presidente.
+(E) ao Supremo Tribunal Federal, provocado pelo Tribunal de Contas para controlar a legalidade do contrato.
 
 **28.** A Administração pretende adquirir computadores com padrões de desempenho e qualidade objetivamente definíveis por especificações usuais de mercado. Não se trata de bem especial. De acordo com a Lei nº 14.133/2021, deve adotar
 
-(A) diálogo competitivo, porque o valor do equipamento depende do mercado.
+(A) diálogo competitivo, com critérios definidos após a etapa de diálogo.
 
 (B) concurso, pelo critério de melhor técnica ou conteúdo artístico.
 
-(C) leilão, pelo critério de maior lance.
+(C) leilão, com julgamento pelo critério de maior lance.
 
-(D) pregão, para julgamento por menor preço ou maior desconto.
+(D) pregão, por menor preço ou maior desconto.
 
-(E) concorrência, obrigatoriamente, pelo critério de técnica e preço.
+(E) concorrência, pelo critério de técnica e preço.
 
 **29.** Na instrução de aquisição de equipamento exclusivo, o agente constatou, por documentação idônea, que o objeto somente poderia ser fornecido por empresa exclusiva, sem possibilidade de competição e sem mera preferência por marca. Nesse caso, a contratação direta pode fundamentar-se em
 
@@ -399,27 +397,27 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 **30.** Em licitação regida pela Lei nº 14.133/2021, a autoridade avalia antecipar a fase de habilitação em relação à apresentação de propostas e julgamento. A alteração da ordem ordinária das fases
 
-(A) é obrigatória quando o critério adotado for menor preço.
+(A) é admissível mediante ato motivado, com explicitação dos benefícios, dispensada a previsão no edital.
 
-(B) é obrigatória em toda concorrência, independentemente do objeto.
+(B) é admissível mediante previsão expressa no edital, dispensada a explicitação dos benefícios decorrentes.
 
-(C) é admissível mediante ato motivado com explicitação dos benefícios e previsão expressa no edital.
+(C) é admissível por ato motivado, com benefícios explicitados e previsão no edital.
 
-(D) é vedada, ainda que a inversão represente benefício demonstrado.
+(D) é obrigatória na concorrência com critério de menor preço, se prevista a inversão no edital.
 
-(E) é admissível mediante decisão verbal durante a sessão, ainda que ausente do edital.
+(E) é admissível por decisão motivada após o julgamento, ainda que ausente previsão expressa no edital.
 
 **31.** Após regular processo, um licitante é responsabilizado por deixar de apresentar documentação exigida no certame, sem justificativa. Considerando exclusivamente a distinção legal entre impedimento de licitar e contratar e declaração de inidoneidade, o impedimento
 
-(A) restringe-se ao órgão específico que instaurou o processo, mesmo quando o ente possua outras entidades.
+(A) alcança a Administração direta e indireta de todos os entes federativos, por prazo máximo de três anos.
 
-(B) alcança a Administração direta e indireta do ente federativo que tiver aplicado a sanção, pelo prazo máximo de três anos.
+(B) alcança a Administração direta e indireta do ente sancionador, por até três anos.
 
-(C) produz efeitos perante todas as esferas federativas, por prazo mínimo de três e máximo de seis anos.
+(C) alcança a Administração direta e indireta do ente que aplicou a sanção, por prazo de três a seis anos.
 
-(D) tem caráter perpétuo, salvo revisão judicial.
+(D) alcança apenas o órgão ou a entidade que aplicou a sanção, pelo prazo máximo de três anos.
 
-(E) é aplicável apenas pelo prazo de seis meses, ainda que a infração seja grave.
+(E) alcança a Administração direta e indireta de todos os entes, por prazo de três a seis anos.
 
 **32.** Em contrato administrativo para reforma de edifício público, a Administração determina acréscimo quantitativo unilateral, necessário à adequação do objeto, que não o transfigura. Considerado o limite legal específico para acréscimos em reforma, o contratado deve aceitar, nas mesmas condições contratuais, acréscimos de até
 
@@ -445,8 +443,7 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) implica compromisso de fornecimento, mas não obriga a Administração a contratar.
 
----
-## Noções de Direito Constitucional
+## CONHECIMENTOS ESPECÍFICOS — Noções de Direito Constitucional
 
 **34.** Considere três enunciados sobre a República Federativa do Brasil: I. A cidadania e o pluralismo político são fundamentos da República. II. A erradicação da pobreza e da marginalização é objetivo fundamental da República. III. A prevalência dos direitos humanos e a não intervenção regem suas relações internacionais. De acordo com a CF, está correto o que se afirma em
 
@@ -462,15 +459,15 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 **35.** Uma associação regularmente constituída há seis meses pretende realizar reunião pacífica, sem armas, em praça aberta ao público, sem frustrar outra reunião anteriormente convocada para o mesmo local. Segundo a CF, a reunião
 
-(A) independe de autorização, sendo exigido prévio aviso à autoridade competente.
+(A) independe de autorização, mas exige aviso prévio à autoridade competente.
 
-(B) depende de autorização administrativa discricionária, ainda que atendidos os requisitos constitucionais.
+(B) depende de autorização da autoridade administrativa, precedida de aviso.
 
-(C) depende de prévia autorização judicial, porque a associação tem menos de um ano.
+(C) depende de autorização judicial, por a associação ter menos de um ano.
 
-(D) somente pode ser realizada se os participantes forem brasileiros natos.
+(D) independe de autorização, desde que os participantes sejam brasileiros natos.
 
-(E) pode ser realizada sem aviso prévio, desde que promovida por associação registrada.
+(E) independe de aviso prévio, desde que promovida por associação registrada.
 
 **36.** Luísa solicitou a órgão público acesso a dados pessoais a seu respeito constantes de cadastro de caráter público. O pedido foi expressamente indeferido. Não pretende obter dados de terceiros nem impugnar restrição à liberdade de locomoção. O instrumento constitucional especificamente adequado é o
 
@@ -480,19 +477,11 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (C) ação popular.
 
-(D) mandado de segurança coletivo, obrigatoriamente.
+(D) mandado de segurança coletivo.
 
 (E) mandado de injunção.
 
-**37.** Sobre os direitos dos trabalhadores urbanos e rurais, considere a redação da Constituição Federal vigente em 30/10/2026:
-
-I. A remuneração do serviço extraordinário deve superar a normal em, no mínimo, cinquenta por cento.
-
-II. A duração do trabalho normal não pode ser superior a oito horas diárias e quarenta horas semanais, facultada a compensação de horários mediante acordo ou convenção coletiva.
-
-III. É assegurado repouso semanal remunerado de um dia, preferencialmente aos domingos.
-
-Está correto o que se afirma APENAS em
+**37.** Sobre os direitos dos trabalhadores urbanos e rurais, considere o texto constitucional e as disposições da EC nº 141/2026, publicadas em 16/10/2026, observado o corte legislativo do edital (30/10/2026): I. A remuneração do serviço extraordinário deve superar a normal em, no mínimo, cinquenta por cento. II. A nova redação do inciso XIII do art. 7º prevê duração normal de até oito horas diárias e quarenta horas semanais, sujeita à implementação progressiva. III. A alteração do inciso XV quanto aos dois dias de repouso semanal remunerado entrou em vigor na data de publicação da emenda. Está correto o que se afirma APENAS em
 
 (A) II.
 
@@ -530,63 +519,63 @@ Está correto o que se afirma APENAS em
 
 **40.** Uma professora titular de cargo efetivo estadual é aprovada em concurso para cargo administrativo sem exigência de formação técnica ou científica na Administração Pública estadual e há comprovada compatibilidade de horários. À luz da redação constitucional vigente em 30/10/2026, observados os demais requisitos constitucionais, a acumulação
 
-(A) é admitida, pois a Constituição permite um cargo de professor com outro de qualquer natureza, quando houver compatibilidade de horários.
+(A) é admitida entre professor e cargo de outra natureza, com horários compatíveis.
 
-(B) é proibida, pois somente dois cargos de professor podem ser acumulados.
+(B) é proibida, pois a exceção constitucional contempla dois cargos de professor ou dois cargos de saúde.
 
-(C) é admitida sem necessidade de compatibilidade de horários, desde que haja autorização da chefia.
+(C) é admitida entre professor e cargo administrativo, mesmo se incompatíveis os horários de trabalho.
 
-(D) é admitida somente se o segundo cargo for de natureza técnica ou científica.
+(D) é admitida apenas se o segundo cargo tiver natureza técnica ou científica e os horários forem compatíveis.
 
-(E) é proibida quando ambos os cargos pertencem ao mesmo ente federativo.
+(E) é admitida se os cargos forem de entes federativos distintos, com horários de trabalho compatíveis.
 
 **41.** Uma servidora nomeada para cargo de provimento efetivo em virtude de concurso completou três anos de efetivo exercício. Considerando a CF, a aquisição da estabilidade
 
-(A) ocorre automaticamente na data da posse, desde que tenha sido aprovada no concurso.
+(A) ocorre na data da posse, depois de aprovação no concurso e publicação do ato de nomeação.
 
-(B) depende de aprovação em novo concurso público após os três anos.
+(B) depende de aprovação em novo concurso público, após os três anos de exercício no cargo efetivo.
 
-(C) exige cinco anos de efetivo exercício e avaliação pela autoridade judicial.
+(C) exige cinco anos de exercício e avaliação especial de desempenho realizada pela comissão competente.
 
-(D) ocorre ao completar dois anos de exercício, sem necessidade de avaliação.
+(D) ocorre após dois anos de exercício, condicionada à avaliação especial de desempenho por comissão.
 
-(E) depende também de avaliação especial de desempenho por comissão instituída para essa finalidade.
+(E) depende também de avaliação especial de desempenho por comissão própria.
 
 **42.** Um Município pretende editar norma de interesse predominantemente local que complemente, no que couber, disciplina federal e estadual. O Estado sustenta que o Município não dispõe de competência legislativa suplementar em nenhuma hipótese. A afirmação estadual
 
-(A) é incorreta, pois o Município dispõe de competência residual idêntica à dos Estados e pode revogar normas federais.
+(A) é incorreta, pois o Município dispõe de competência residual em matéria local, equivalente à atribuída aos Estados.
 
-(B) é incorreta, pois compete ao Município legislar sobre assuntos de interesse local e suplementar legislação federal e estadual no que couber.
+(B) é incorreta, pois o Município legisla sobre interesse local e suplementa a lei federal e estadual.
 
-(C) é correta, porque somente União e Estados possuem competência para legislar.
+(C) é correta, pois a competência legislativa municipal se restringe à execução das leis federais e estaduais.
 
-(D) é incorreta, porque o Município pode legislar privativamente sobre direito civil sempre que haja interesse local.
+(D) é incorreta, pois o Município pode regulamentar direito civil de modo privativo, desde que haja interesse local.
 
-(E) é correta, salvo delegação por decreto do Governador, que cria competência municipal.
+(E) é correta, salvo se houver lei estadual delegando ao Município competência para legislar sobre interesse local.
 
 **43.** Um Estado deixa de aplicar o mínimo constitucionalmente exigido da receita de impostos estaduais, compreendida a proveniente de transferências, na manutenção e desenvolvimento do ensino. Para fins de intervenção federal, o caso corresponde a
 
-(A) hipótese de intervenção federal independente de observância do procedimento constitucional aplicável.
+(A) hipótese de intervenção federal por grave comprometimento da ordem pública.
 
-(B) hipótese constitucional relacionada à observância de princípio constitucional sensível.
+(B) hipótese de violação de princípio constitucional sensível.
 
-(C) hipótese em que a União está constitucionalmente impedida de intervir.
+(C) hipótese de intervenção estadual para assegurar a autonomia municipal.
 
-(D) competência exclusiva de intervenção do Município no Estado.
+(D) hipótese de intervenção federal por suspensão do pagamento da dívida fundada.
 
-(E) causa que autoriza intervenção somente por decisão da Câmara dos Deputados, sem participação dos demais órgãos competentes.
+(E) hipótese de intervenção federal para garantir o livre exercício de um dos Poderes.
 
 **44.** O Presidente da República pretende, mediante decreto autônomo, reorganizar a Administração federal, sem aumento de despesa e sem criar ou extinguir órgãos públicos, e extinguir cargos públicos federais que se encontram vagos. À luz da CF,
 
-(A) ambas dependem necessariamente de emenda constitucional.
+(A) ambas exigem lei de iniciativa privativa do Presidente da República.
 
-(B) as duas medidas podem ser realizadas por decreto mesmo se implicarem criação de novos órgãos e aumento de despesa.
+(B) ambas são possíveis por decreto, inclusive se houver criação de órgãos públicos.
 
-(C) ambas as medidas se compreendem nas atribuições presidenciais exercitáveis por decreto.
+(C) ambas são possíveis por decreto autônomo, nas condições descritas.
 
-(D) somente a extinção de cargos vagos é possível, pois toda organização administrativa exige lei.
+(D) a extinção dos cargos vagos exige decreto, e a reorganização demanda lei.
 
-(E) somente a reorganização é possível, pois cargo vago não pode ser extinto por decreto.
+(E) a reorganização admite decreto, e a extinção dos cargos vagos demanda lei.
 
 **45.** Uma comissão parlamentar de inquérito é criada pela Câmara dos Deputados mediante requerimento de um terço de seus membros, para apuração de fato determinado e por prazo certo. Conforme a CF, a CPI
 
@@ -602,15 +591,15 @@ Está correto o que se afirma APENAS em
 
 **46.** Proposta de emenda constitucional recebe, em cada Casa do Congresso Nacional, aprovação de três quintos dos respectivos membros, em dois turnos. Seu texto não afronta limites materiais ou circunstanciais à reforma. A proposta aprovada deverá ser
 
-(A) encaminhada ao Presidente da República para sanção ou veto, antes de promulgação.
+(A) encaminhada ao Presidente da República para sanção ou veto antes da promulgação.
 
-(B) aprovada em terceiro turno, em sessão conjunta das duas Casas, antes da sanção.
+(B) aprovada em terceiro turno, em sessão conjunta do Congresso Nacional.
 
-(C) promulgada pelas Mesas da Câmara dos Deputados e do Senado Federal, com o respectivo número de ordem.
+(C) promulgada pelas Mesas da Câmara dos Deputados e do Senado Federal.
 
-(D) promulgada pelo Supremo Tribunal Federal, após controle preventivo obrigatório de constitucionalidade.
+(D) promulgada pelo Supremo Tribunal Federal após controle preventivo.
 
-(E) submetida, necessariamente, a plebiscito nacional para produzir efeitos.
+(E) submetida a referendo popular antes de ser promulgada pelo Congresso Nacional.
 
 **47.** Sobre o Conselho Nacional de Justiça, considere: I. Integra o Poder Judiciário. II. Exerce o controle da atuação administrativa e financeira do Judiciário e do cumprimento dos deveres funcionais dos juízes. III. Atua como instância recursal ordinária para modificar o mérito de sentenças e acórdãos judiciais. Está correto o que se afirma APENAS em
 
@@ -626,30 +615,29 @@ Está correto o que se afirma APENAS em
 
 **48.** A União pretende iniciar investimento cuja execução ultrapassará um exercício financeiro, sem prévia inclusão no plano plurianual nem lei que autorize essa inclusão. De acordo com a CF,
 
-(A) o investimento pode ser iniciado mediante simples registro contábil, ainda que não conste do planejamento legal.
+(A) autorizado mediante previsão na LOA, dispensada a inclusão no plano plurianual.
 
-(B) a vedação pode ser afastada por portaria administrativa, independentemente de lei.
+(B) autorizado por portaria da autoridade competente, se houver previsão de despesa.
 
-(C) o início é vedado, sob pena de crime de responsabilidade, na ausência da inclusão ou da lei autorizativa.
+(C) vedado sem inclusão no PPA ou lei que a autorize, sob pena de crime de responsabilidade.
 
-(D) a inclusão no PPA somente é exigida para obras que ultrapassem quatro exercícios financeiros.
+(D) vedado apenas se a execução superar quatro exercícios financeiros consecutivos.
 
-(E) o investimento pode ser iniciado se houver mera autorização verbal do ordenador de despesas.
+(E) autorizado por indicação genérica de prioridades na LDO, sem lei autorizativa de inclusão no PPA.
 
-**49.** A elaboração de política pública de desenvolvimento considera a valorização do trabalho humano e a livre iniciativa, buscando assegurar existência digna, conforme os ditames da justiça social. De acordo com o art. 170 da CF, constitui princípio da ordem econômica a
+**49.** À luz da Constituição Federal, a redução das desigualdades regionais e sociais é expressamente prevista como princípio específico da
 
-(A) pluralismo político.
+(A) organização das relações internacionais da República.
 
-(B) independência nacional.
+(B) administração pública direta e indireta dos Poderes.
 
-(C) prevalência dos direitos humanos.
+(C) definição dos fundamentos da República Federativa do Brasil.
 
-(D) autodeterminação dos povos.
+(D) organização da nacionalidade e dos direitos políticos.
 
-(E) redução das desigualdades regionais e sociais.
+(E) ordem econômica fundada na livre iniciativa.
 
----
-## Noções de Administração
+## CONHECIMENTOS ESPECÍFICOS — Noções de Administração
 
 **50.** A direção da DPE define como objetivo institucional reduzir barreiras de acesso à justiça nos próximos quatro anos. A coordenação regional desdobra esse objetivo em metas de expansão de canais e equipes para o próximo ano, enquanto cada unidade estabelece a escala semanal e a rotina de atendimento. Esses níveis de planejamento são, respectivamente,
 
@@ -703,25 +691,25 @@ Está correto o que se afirma APENAS em
 
 (A) higiênicos e motivacionais.
 
-(B) de equidade externa e de equidade interna.
+(B) de equidade externa e interna.
 
 (C) de expectativa e de valência.
 
-(D) de autorrealização e exclusivamente fisiológicos.
+(D) de autorrealização e segurança.
 
 (E) motivacionais e higiênicos.
 
 **55.** Um gestor ajusta suas práticas de liderança à capacidade e à disposição dos integrantes da equipe para executar uma tarefa: orienta mais intensamente quem ainda não domina o trabalho e delega a quem apresenta experiência e autonomia. Tal conduta está associada à abordagem
 
-(A) dos traços, que explica a liderança exclusivamente por características inatas.
+(A) dos traços, centrada nas características pessoais do líder.
 
-(B) situacional de liderança.
+(B) situacional, centrada na adaptação ao contexto e à equipe.
 
-(C) burocrática, que condiciona todo comportamento do líder a um único procedimento imutável.
+(C) burocrática, centrada na observância das normas e procedimentos.
 
-(D) de liderança laissez-faire, caracterizada pela ausência invariável de orientação.
+(D) liberal, centrada na autonomia concedida às equipes de trabalho.
 
-(E) autocrática, segundo a qual toda decisão deve permanecer centralizada independentemente da maturidade da equipe.
+(E) autocrática, centrada na tomada de decisão pelo próprio líder.
 
 **56.** Uma equipe diagnosticou a demora na triagem, definiu uma meta e um método de redução de filas, aplicou-o em projeto-piloto, comparou os resultados com a meta e, tendo constatado melhora consistente, padronizou o novo procedimento. Na sequência do ciclo PDCA, a comparação e a padronização situam-se em
 
@@ -783,38 +771,3 @@ Está correto o que se afirma APENAS em
 
 (E) 300 resmas.
 
----
-## Folha de respostas (rascunho)
-
-| Questão | A | B | C | D | E | Questão | A | B | C | D | E |
-|---:|:---:|:---:|:---:|:---:|:---:|---:|:---:|:---:|:---:|:---:|:---:|
-| 01 | ○ | ○ | ○ | ○ | ○ | 31 | ○ | ○ | ○ | ○ | ○ |
-| 02 | ○ | ○ | ○ | ○ | ○ | 32 | ○ | ○ | ○ | ○ | ○ |
-| 03 | ○ | ○ | ○ | ○ | ○ | 33 | ○ | ○ | ○ | ○ | ○ |
-| 04 | ○ | ○ | ○ | ○ | ○ | 34 | ○ | ○ | ○ | ○ | ○ |
-| 05 | ○ | ○ | ○ | ○ | ○ | 35 | ○ | ○ | ○ | ○ | ○ |
-| 06 | ○ | ○ | ○ | ○ | ○ | 36 | ○ | ○ | ○ | ○ | ○ |
-| 07 | ○ | ○ | ○ | ○ | ○ | 37 | ○ | ○ | ○ | ○ | ○ |
-| 08 | ○ | ○ | ○ | ○ | ○ | 38 | ○ | ○ | ○ | ○ | ○ |
-| 09 | ○ | ○ | ○ | ○ | ○ | 39 | ○ | ○ | ○ | ○ | ○ |
-| 10 | ○ | ○ | ○ | ○ | ○ | 40 | ○ | ○ | ○ | ○ | ○ |
-| 11 | ○ | ○ | ○ | ○ | ○ | 41 | ○ | ○ | ○ | ○ | ○ |
-| 12 | ○ | ○ | ○ | ○ | ○ | 42 | ○ | ○ | ○ | ○ | ○ |
-| 13 | ○ | ○ | ○ | ○ | ○ | 43 | ○ | ○ | ○ | ○ | ○ |
-| 14 | ○ | ○ | ○ | ○ | ○ | 44 | ○ | ○ | ○ | ○ | ○ |
-| 15 | ○ | ○ | ○ | ○ | ○ | 45 | ○ | ○ | ○ | ○ | ○ |
-| 16 | ○ | ○ | ○ | ○ | ○ | 46 | ○ | ○ | ○ | ○ | ○ |
-| 17 | ○ | ○ | ○ | ○ | ○ | 47 | ○ | ○ | ○ | ○ | ○ |
-| 18 | ○ | ○ | ○ | ○ | ○ | 48 | ○ | ○ | ○ | ○ | ○ |
-| 19 | ○ | ○ | ○ | ○ | ○ | 49 | ○ | ○ | ○ | ○ | ○ |
-| 20 | ○ | ○ | ○ | ○ | ○ | 50 | ○ | ○ | ○ | ○ | ○ |
-| 21 | ○ | ○ | ○ | ○ | ○ | 51 | ○ | ○ | ○ | ○ | ○ |
-| 22 | ○ | ○ | ○ | ○ | ○ | 52 | ○ | ○ | ○ | ○ | ○ |
-| 23 | ○ | ○ | ○ | ○ | ○ | 53 | ○ | ○ | ○ | ○ | ○ |
-| 24 | ○ | ○ | ○ | ○ | ○ | 54 | ○ | ○ | ○ | ○ | ○ |
-| 25 | ○ | ○ | ○ | ○ | ○ | 55 | ○ | ○ | ○ | ○ | ○ |
-| 26 | ○ | ○ | ○ | ○ | ○ | 56 | ○ | ○ | ○ | ○ | ○ |
-| 27 | ○ | ○ | ○ | ○ | ○ | 57 | ○ | ○ | ○ | ○ | ○ |
-| 28 | ○ | ○ | ○ | ○ | ○ | 58 | ○ | ○ | ○ | ○ | ○ |
-| 29 | ○ | ○ | ○ | ○ | ○ | 59 | ○ | ○ | ○ | ○ | ○ |
-| 30 | ○ | ○ | ○ | ○ | ○ | 60 | ○ | ○ | ○ | ○ | ○ |
