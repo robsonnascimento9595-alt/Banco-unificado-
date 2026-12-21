@@ -1402,6 +1402,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 
 <script src="dados/cf-autoral.js?v=9"></script>
 <script src="dados/simulados/dpe-am-2027-01.js?v=1"></script>
+<script src="dados/simulados/dpe-am-2027-02.js?v=1"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
 <script src="professor-lei.js?v=145-aula-tematica"></script>
 <script src="sync-privado.js?v=merge12-fast"></script>
@@ -3790,15 +3791,22 @@ function buAutoralRegister(){
   QB[q.id]={...q,origem:'autoral',prova:'',m:b.disciplina||'Direito Constitucional',t:b.name,grupo:/^(pt|inst|j)/.test(b.id)?'basicas':'especificas',autoralBlock:b.id,topic:b.name,r:q.x||'',x:[],status_legislativo:'autoral_revisao_pendente'};
  }
 }
-/* Caderno preditivo isolado: pendências nunca entram nas questões oficiais nem são resolvíveis. */
-const BU_PREDITIVO_ID='preditivo-dpe-am-2027-01';
-function buPreditivoDados(){return window.BU_PREDITIVO_DPE_2027_01;}
-function buPreditivoValidado(d=buPreditivoDados()){
- if(!d||d.id!==BU_PREDITIVO_ID||d.status!=='validado'||d.auditoria?.revisor!=='Claude'||!d.auditoria?.parecer||!d.auditoria?.data||d.dur!==10800||!Array.isArray(d.questoes)||d.questoes.length!==60)return false;
- const ids=new Set(),mat={},esperadas={'Língua Portuguesa':12,'Legislação da Defensoria':4,'Conhecimentos Jurídicos e Institucionais':4,'Direito Administrativo':13,'Direito Constitucional':16,'Administração':11};
+/* Cadernos preditivos isolados: pendências nunca entram nas questões oficiais nem são resolvíveis. */
+const BU_PREDITIVOS=[
+ {id:'preditivo-dpe-am-2027-01',dado:'BU_PREDITIVO_DPE_2027_01',rotulo:'DPE-AM 2027 · Caderno 01',autoria:'ChatGPT',revisor:'Claude',esperadas:{'Língua Portuguesa':12,'Legislação da Defensoria':4,'Conhecimentos Jurídicos e Institucionais':4,'Direito Administrativo':13,'Direito Constitucional':16,'Administração':11}},
+ {id:'preditivo-dpe-am-2027-02',dado:'BU_PREDITIVO_DPE_2027_02',rotulo:'DPE-AM 2027 · Caderno 02',autoria:'Claude',revisor:'ChatGPT',esperadas:{'Língua Portuguesa':12,'Legislação da Defensoria':4,'Conhecimentos Jurídicos e Institucionais':4,'Direito Administrativo':13,'Direito Constitucional':17,'Administração':10}}
+];
+const BU_PREDITIVO_ID=BU_PREDITIVOS[0].id;
+function buPredCfg(id){return BU_PREDITIVOS.find(c=>c.id===id)||null;}
+function buPredDe(r){const m=/^(preditivo-[a-z0-9-]+?)(-erros)?$/.exec(r||'');return m&&buPredCfg(m[1])?m[1]:null;}
+function buPreditivoDados(cfg=BU_PREDITIVOS[0]){return window[cfg.dado];}
+function buPreditivoValidado(d,cfg=BU_PREDITIVOS[0]){
+ if(d===undefined)d=buPreditivoDados(cfg);
+ if(!d||d.id!==cfg.id||d.status!=='validado'||d.auditoria?.revisor!==cfg.revisor||!d.auditoria?.parecer||!d.auditoria?.data||d.dur!==10800||!Array.isArray(d.questoes)||d.questoes.length!==60)return false;
+ const ids=new Set(),mat={},esperadas=cfg.esperadas;
  for(const [i,q] of d.questoes.entries()){
-  if(!q?.id||ids.has(q.id)||q.num!==i+1||q.origem!=='autoral'||q.autoria!=='ChatGPT'||q.prova_alvo!=='DPE-AM 2027'||q.grupo!==(i<20?'basicas':'especificas')||!Object.hasOwn(esperadas,q.m)||!q.e?.trim()||!Array.isArray(q.o)||q.o.length!==5||q.o.some(o=>typeof o!=='string'||!o.trim())||new Set(q.o).size!==5||!Number.isInteger(q.a)||q.a<0||q.a>4)return false;
-  if(!['atualizada','nao_se_aplica'].includes(q.status_legislativo)||q.revisao_cruzada?.status!=='aprovada'||q.revisao_cruzada?.revisor!=='Claude'||!q.revisao_cruzada?.parecer||!Array.isArray(q.x)||q.x.length!==5||q.x.some(x=>typeof x!=='string'||!x.trim())||!q.fundamentacao_legal)return false;
+  if(!q?.id||ids.has(q.id)||q.num!==i+1||q.origem!=='autoral'||q.autoria!==cfg.autoria||q.prova_alvo!=='DPE-AM 2027'||q.grupo!==(i<20?'basicas':'especificas')||!Object.hasOwn(esperadas,q.m)||!q.e?.trim()||!Array.isArray(q.o)||q.o.length!==5||q.o.some(o=>typeof o!=='string'||!o.trim())||new Set(q.o).size!==5||!Number.isInteger(q.a)||q.a<0||q.a>4)return false;
+  if(!['atualizada','nao_se_aplica'].includes(q.status_legislativo)||q.revisao_cruzada?.status!=='aprovada'||q.revisao_cruzada?.revisor!==cfg.revisor||!q.revisao_cruzada?.parecer||!Array.isArray(q.x)||q.x.length!==5||q.x.some(x=>typeof x!=='string'||!x.trim())||!q.fundamentacao_legal)return false;
   if(!Array.isArray(q.err)||q.err.length!==5||q.err[q.a]!==''||q.err.some((v,k)=>k!==q.a&&(typeof v!=='string'||!v.trim()||(v!=='*'&&!q.o[k].includes(v)))))return false;
   if(q.txt&&!d.textos?.[q.txt]?.t)return false;
   ids.add(q.id);mat[q.m]=(mat[q.m]||0)+1;
@@ -3806,23 +3814,28 @@ function buPreditivoValidado(d=buPreditivoDados()){
  return Object.entries(esperadas).every(([m,n])=>mat[m]===n);
 }
 function buPreditivoRegistrar(){
- const d=buPreditivoDados();if(!buPreditivoValidado(d))return;
- Object.assign(TEXTOS,d.textos||{});
- for(const q of d.questoes)if(!QB[q.id])QB[q.id]={...q,prova:'',origem:'autoral',preditivo:BU_PREDITIVO_ID};
+ for(const cfg of BU_PREDITIVOS){
+  const d=buPreditivoDados(cfg);if(!buPreditivoValidado(d,cfg))continue;
+  Object.assign(TEXTOS,d.textos||{});
+  for(const q of d.questoes)if(!QB[q.id])QB[q.id]={...q,prova:'',origem:'autoral',preditivo:cfg.id};
+ }
 }
 function buPreditivoSet(r){
- const d=buPreditivoDados();if(!buPreditivoValidado(d))return null;
- let qs=d.questoes.map(q=>q.id).filter(id=>QB[id]?.preditivo===BU_PREDITIVO_ID);
+ const id=buPredDe(r),cfg=buPredCfg(id);if(!cfg)return null;
+ const d=buPreditivoDados(cfg);if(!buPreditivoValidado(d,cfg))return null;
+ let qs=d.questoes.map(q=>q.id).filter(id2=>QB[id2]?.preditivo===cfg.id);
  if(qs.length!==60)return null;
- const erros=r===BU_PREDITIVO_ID+'-erros';
- if(erros){const hist=buAutoralHistory();qs=qs.filter(id=>hist[id]?.ok===false)}
- return {title:d.titulo+(erros?' · Reforço dos erros':''),kind:'autoral',preditivo:true,dur:erros?Math.max(600,qs.length*180):d.dur,qs};
+ const erros=r===cfg.id+'-erros';
+ if(erros){const hist=buAutoralHistory();qs=qs.filter(id2=>hist[id2]?.ok===false)}
+ return {title:d.titulo+(erros?' · Reforço dos erros':''),kind:'autoral',preditivo:true,predId:cfg.id,dur:erros?Math.max(600,qs.length*180):d.dur,qs};
 }
 function buPreditivoCard(){
- const d=buPreditivoDados(),set=buPreditivoSet(BU_PREDITIVO_ID);
- return '<section class="card" id="bu-preditivo-card"><div class="sh" style="margin-top:0">'+ic('sim')+'Simulados preditivos</div>'+
- (set?srow(BU_PREDITIVO_ID,set,'<small class="mut">Autoral · Não oficial FCC · revisão cruzada documentada</small>'):
- '<b>DPE-AM 2027 · Caderno 01</b><p class="mut">'+(d?.questoes?.length===60?'60 questões inéditas · 20 básicas + 40 específicas · 3h':'Caderno temporariamente indisponível')+'</p><p><b>🔒 Aguardando auditoria do Claude</b></p><p class="mut">Caderno salvo, com gabarito e referências. Será liberado após revisão independente documentada das 60 questões. Não entra no acervo FCC.</p>')+'</section>';
+ return '<section class="card" id="bu-preditivo-card"><div class="sh" style="margin-top:0">'+ic('sim')+'Simulados preditivos</div>'+BU_PREDITIVOS.map(cfg=>{
+  const d=buPreditivoDados(cfg),set=buPreditivoSet(cfg.id);
+  if(!d)return '';
+  return set?srow(cfg.id,set,'<small class="mut">Autoral · '+esc(cfg.autoria)+' · Não oficial FCC · revisão cruzada documentada</small>'):
+  '<div class="bu-pred-lock"><b>'+esc(cfg.rotulo)+'</b><p class="mut">'+(d.questoes?.length===60?'60 questões inéditas · 20 básicas + 40 específicas · 3h · autoria '+esc(cfg.autoria):'Caderno temporariamente indisponível')+'</p><p><b>🔒 Aguardando '+(cfg.revisor==='Claude'?'auditoria do Claude':'revisão cruzada do '+esc(cfg.revisor))+'</b></p><p class="mut">Caderno salvo, com gabarito e referências. Será liberado após revisão independente documentada das 60 questões. Não entra no acervo FCC.</p></div>';
+ }).join('')+'</section>';
 }
 const BU_GRUPOS_DPE={basicas:{nome:'Básicas',descricao:'Português · Legislação da Defensoria · Conhecimentos Jurídicos e Institucionais'},especificas:{nome:'Específicas',descricao:'Direito Constitucional · Direito Administrativo · Noções de Administração'}};
 function buGrupoDpe(q){
@@ -3833,7 +3846,7 @@ function buGrupoDpe(q){
  return 'especificas';
 }
 function buEscolhaBase(r){
- return r===BU_PREDITIVO_ID||/^(?:todas-fcc|autoral-q-(?:all|advanced|errors|mixed)|prova-[a-z0-9_-]+)$/i.test(r);
+ return !!buPredCfg(r)||/^(?:todas-fcc|autoral-q-(?:all|advanced|errors|mixed)|prova-[a-z0-9_-]+)$/i.test(r);
 }
 function buGrupoRota(r){
  const m=/^(.+)\/(basicas|especificas)$/.exec(r);
@@ -3986,7 +3999,7 @@ function getSet(r,semRotulo=false){
     const qs=s.qs.filter(id=>buGrupoDpe(QB[id])===split.grupo);
     return buRotularRecorte({...s,title:s.title+' · '+BU_GRUPOS_DPE[split.grupo].nome,grupo:split.grupo,base:split.base,key:s.key?s.key+'-'+split.grupo:undefined,dur:s.kind==='prova'?Math.max(600,Math.round(s.dur*qs.length/Math.max(1,getSet(split.base).qs.length))):Math.max(600,qs.length*180),qs});
   }
-  if(r===BU_PREDITIVO_ID||r===BU_PREDITIVO_ID+'-erros')return buPreditivoSet(r);
+  if(buPredDe(r))return buPreditivoSet(r);
   if(r.startsWith('autoral-q-'))return buAutoralSet(r);
   if(r==='todas-fcc'){
     const qs=treinoPool().filter(q=>simOk(q)&&canCorrect(q)).map(q=>q.id);
@@ -4215,7 +4228,7 @@ const fonteLonga=q=>{if(q.origem==='autoral')return fonte(q);const p=PROVAS[q.pr
 
 // Selo visível em toda questão real da FCC: banca, ano e órgão da prova de origem.
 function buOrigemHTML(q){
-  if(q?.origem==='autoral')return '<div class="bu-origem"><b>Autoral · '+esc(q.autoria||'Autoria não identificada')+'</b><span>Treino DPE-AM · Não oficial FCC · '+(q.preditivo===BU_PREDITIVO_ID&&q.revisao_cruzada?.status==='aprovada'?'revisão cruzada documentada':'revisão cruzada pendente')+'</span></div>';
+  if(q?.origem==='autoral')return '<div class="bu-origem"><b>Autoral · '+esc(q.autoria||'Autoria não identificada')+'</b><span>Treino DPE-AM · Não oficial FCC · '+(q.preditivo&&buPredCfg(q.preditivo)&&q.revisao_cruzada?.status==='aprovada'?'revisão cruzada documentada':'revisão cruzada pendente')+'</span></div>';
   const p=PROVAS[q?.prova];if(!p||p.banca!=='FCC'||q.origem==='autoral'||q.autoria)return '';
   if(p.curadoria_acervo&&q.acervo_curado)return `<div class="bu-origem"><b>${esc(p.ano+' · '+(buFccAdaptada(q)?'FCC — corrigida para a legislação (adaptação não oficial)':'FCC conforme acervo fornecido · revisão individual'))}</b><span>${esc(q.fonte_oficial?.prova||p.orgao)} · Gabarito definitivo não confirmado</span></div>`;
   const org=p.orgao||p.concurso,nome=p.concurso&&p.concurso!==org?p.concurso:'';
@@ -8152,7 +8165,7 @@ function srow(r,s,extra){const sc=score(r,s),started=sc.done||Object.keys(sc.st.
 function buEscolherGrupoPage(base){
  const set=buEscolhaBase(base)?getSet(base):null;
  if(!set){questoesPage();return;}
- const st=Object.assign(blank(),estadoConjunto(base)),full=score(base,set,st),back=base.startsWith('prova-')||base===BU_PREDITIVO_ID?'simulados':'questoes';
+ const st=Object.assign(blank(),estadoConjunto(base)),full=score(base,set,st),back=base.startsWith('prova-')||buPredCfg(base)?'simulados':'questoes';
  const groups=Object.entries(BU_GRUPOS_DPE).map(([g,meta])=>{
   const r=base+'/'+g,s=getSet(r),qs=s?.qs||[],st=estadoConjunto(r);
   const done=qs.filter(id=>st.sent?.[id]!==undefined).length,has=!!(done||Object.keys(st.ans||{}).length||st.cur||st.used),label=st.fin?'Ver resultado':has?'Continuar':'Começar';
@@ -9334,7 +9347,7 @@ function resultado(m){const sc=score(route,SET,S),n=SET.qs.length,blankN=SET.qs.
   ${(()=>{const f=buGuideFind(/^trilha-q-(cf\d+)(?:-r\d+)?$/.exec(route)?.[1]);return f?buCfFontesHTML(f.b,SET):''})()}
   <div class="card"><table class="pv"><tr><th>Disciplina</th><th class="n">Acertos</th><th>Situação</th></tr>${Object.entries(byM).map(([k,b])=>{const p=Math.round(b.ok*100/b.n);return`<tr><td>${esc(k)}</td><td class="n">${b.ok}/${b.n} · ${p}%</td><td>${p>=80?'<span class="tag ok">Concluído</span>':'<span class="tag bad">Refazer em 48h</span>'}</td></tr>`}).join('')}</table></div>
   <div class="card"><b>Questões erradas</b>${wrong.length?wrong.map(([qi,i])=>`<button class="lnk" data-act="goq" data-i="${i}"><span style="flex:1">Q${i+1} · ${esc(QB[qi].m)} · ${esc(QB[qi].t||'')}</span>›</button>`).join(''):'<p class="mut">Nenhuma. 👏</p>'}</div>
-  <div class="actions">${SET.grupo&&buEscolhaBase(SET.base)?'<button class="btn" data-go="escolher/'+esc(SET.base)+'">Escolher outro bloco</button>':''}${wrong.length?'<button class="btn gold" data-go="'+(SET.preditivo?BU_PREDITIVO_ID+'-erros':SET.kind==='autoral'?'escolher/autoral-q-errors':'rev-erros')+'">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
+  <div class="actions">${SET.grupo&&buEscolhaBase(SET.base)?'<button class="btn" data-go="escolher/'+esc(SET.base)+'">Escolher outro bloco</button>':''}${wrong.length?'<button class="btn gold" data-go="'+(SET.preditivo?(SET.predId||BU_PREDITIVO_ID)+'-erros':SET.kind==='autoral'?'escolher/autoral-q-errors':'rev-erros')+'">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
 
 /* ---------- cronômetros e tempo de estudo ---------- */
 let tick=0;setInterval(()=>{if(document.visibilityState!=='visible')return;

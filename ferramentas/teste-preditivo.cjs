@@ -4,10 +4,10 @@ const root=path.join(__dirname,'..'),h=readFileSync(path.join(root,'index.html')
 for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  if(!/\bsrc=|type=["']application\/json/.test(m[1])&&m[2].trim())new vm.Script(m[2]);
 }
-const w={window:{},QB:{},TEXTOS:{},ic:()=>'',srow:(_r,s)=>s.qs.length+' questões',buAutoralHistory:()=>({}),buRotularRecorte:s=>s};
+const w={window:{},QB:{},TEXTOS:{},ic:()=>'',srow:(_r,s)=>s.qs.length+' questões',buAutoralHistory:()=>({}),buRotularRecorte:s=>s,esc:s=>String(s)};
 vm.createContext(w);vm.runInContext(readFileSync(path.join(root,'dados/simulados/dpe-am-2027-01.js'),'utf8'),w);
 const source=(start,end)=>h.slice(h.indexOf(start),h.indexOf(end,h.indexOf(start)));
-vm.runInContext(source("const BU_PREDITIVO_ID=","function buAutoralSet(")+source("function getSet(r,semRotulo","function getSetOriginal(")+source("function retomaTipo(","function save()"),w);
+vm.runInContext(source("const BU_PREDITIVOS=","function buAutoralSet(")+source("function getSet(r,semRotulo","function getSetOriginal(")+source("function retomaTipo(","function save()"),w);
 const run=s=>vm.runInContext(s,w);
 const d=w.window.BU_PREDITIVO_DPE_2027_01;
 assert.equal(d.questoes.length,60);assert.equal(new Set(d.questoes.map(q=>q.id)).size,60);
