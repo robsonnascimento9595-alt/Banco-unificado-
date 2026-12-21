@@ -1,0 +1,23 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),path=require('node:path');
+const root=path.join(__dirname,'..'),index=fs.readFileSync(path.join(root,'index.html'),'utf8'),voice=fs.readFileSync(path.join(root,'teste-voz-professor.html'),'utf8'),prof=fs.readFileSync(path.join(root,'professor-lei.js'),'utf8');
+const d=JSON.parse(fs.readFileSync(path.join(root,'dados/lei-seca.json'))),cf=d.normas.find(n=>n.id==='cf'),calls=[],events=[],statuses=[];
+const ctx=vm.createContext({law:null,location:{origin:'local'},window:{parent:{postMessage:e=>events.push(e)}},studentHasFloor:()=>false,sendLesson:(s,p)=>calls.push(p),status:t=>statuses.push(t),console});
+vm.runInContext(index.slice(index.indexOf('const BU_CF18_TEMAS='),index.indexOf('function buCf18LessonHTML')),ctx);
+const temas=vm.runInContext('BU_CF18_TEMAS',ctx);
+assert.deepEqual(Array.from(temas.flatMap(t=>Array.from({length:t.fim-t.inicio+1},(_,i)=>t.inicio+i))),Array.from({length:16},(_,i)=>18+i));
+const themes=Array.from(temas,t=>({title:t.titulo,focus:t.foco,evidence:'Dados do acervo',text:cf.prova.filter(a=>{const num=Number(/^art-(\d+)/.exec(a.id)?.[1]);return num>=t.inicio&&num<=t.fim;}).map(a=>a.texto.join('\n')).join('\n')}));
+assert(themes.every(x=>x.text.length>500));
+vm.runInContext(voice.slice(voice.indexOf('function normalizeFlow'),voice.indexOf('function normalizeFlow')+voice.slice(voice.indexOf('function normalizeFlow')).indexOf('\n')),ctx);
+vm.runInContext(voice.slice(voice.indexOf('function blockThemePrompt'),voice.indexOf('window.professorResponderFCC')),ctx);
+ctx.law={kind:'aula',key:'aula:cf18-tematica',lessonRun:17,blockThemes:themes,blockStart:0,texto:'Edição de prova'};
+ctx.s={nodes:new Set(),ready:true};
+const stage=()=>vm.runInContext('boardLessonStage(s)',ctx);
+const drain=(text,heardAudio=true)=>{Object.assign(stage(),{closed:true,text,heardAudio});vm.runInContext('boardStageDrained(s)',ctx);};
+drain('Concluí este tema.',false);assert.equal(events.length,0);
+for(let i=0;i<5;i++){drain('Resumo do tema. Concluí este tema.');assert.equal(events.at(-1).next,i+1);assert.equal(events.at(-1).lessonRun,17);}
+assert.equal(stage().phase,'done');assert.equal(events.length,5);
+assert(!calls.some(p=>p.includes('Não há questão oficial')));
+ctx.law.blockStart=3;ctx.s={nodes:new Set(),ready:true};assert.equal(stage().blockIndex,3);drain('Concluí este tema.');assert.equal(events.at(-1).next,4);
+ctx.s={nodes:new Set([1]),ready:true};const last=events.length;drain('Concluí este tema.');assert.equal(events.length,last);
+assert(index.includes("if(b[0]==='cf18')return {r:base"));assert(index.includes("buGuideQuizEntry=x.r;buGuideOpen({r:x.r,block:'cf18'})"));assert(prof.includes('bu-block-lesson-progress'));
+console.log('OK: cobertura dos arts. 18–33, avanço apenas após áudio concluído, retomada por tema, bateria existente e ausência de prática fictícia.');

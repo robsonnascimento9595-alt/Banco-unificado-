@@ -63,6 +63,13 @@ Cada questão tem os campos:
 - **Exceção ou novidade de outra norma:** diga a norma e o dispositivo exatos e o que muda na resposta.
 - **Improbidade:** Lei 8.429/1992 vigente e STF atualizado (ADIs 7.156 e 7.236, de 2026).
 
+## Metodologia da professora — aula temática (20/12/2026)
+
+- Robson aprovou usar como referência a metodologia didática de Herbert Almeida (perguntas introdutórias, exemplos concretos, comparações, sínteses, macetes), com a voz feminina e explicações próprias do Banco Unificado, sem copiar falas.
+- Piloto no bloco **Organização do Estado (CF, arts. 18–33)**: uma aula única por grandes temas, sem leitura artigo por artigo. Priorizar diferenças entre competências, regras e exceções cobradas em concursos FCC, com base no texto de prova e nos dados reais do acervo. Nunca garantir o que cairá nem inventar incidência.
+- Manter leitura literal como consulta opcional, lousa, dúvidas, pausa, retomada temática e progresso anterior; a prática usa a bateria do bloco já existente, preservando as questões e o fluxo de diagnóstico/fixação quando ativo. Após validar este piloto com Robson, aplicar a mesma estratégia aos demais blocos somente se ele aprovar.
+- Ao concluir teoria, fazer síntese breve e encaminhar às questões; aprofundar a partir dos erros, sem afirmar domínio só por ouvir a aula.
+
 ## Vídeos do YouTube (`dados/videos.json`)
 
 A página **Vídeos** (cartão na tela inicial) lê `dados/videos.json`. Para incluir um vídeo, acrescente um item na lista `videos`:

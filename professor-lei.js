@@ -2718,7 +2718,7 @@
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=retomada143',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=aula-tematica145',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
     document.body.append(panel);fitPanel();if(preload||ctx.key?.endsWith(':whole-question:chat'))showPanel(false);
   }
@@ -2727,9 +2727,13 @@
     mount({key:'lei:'+l.n.id+'/'+l.a.id+'/'+l.v,norma:String(l.n.nome||''),artigo:String(l.a.rotulo||''),texto:l.a.texto.join('\n'),versao:l.v==='prova'?'Versão de prova':'Consulta atual',fonte:String(l.a.fonte||l.n.fonte||''),situacao:String(l.a.status||''),kind:'lei'});
   }
   function lesson(context,meta={},start=false){
-    const board=boardSubject(meta.subject),qid=String(meta.id||'').slice(0,220);
+    const blockThemes=Array.isArray(meta.blockThemes)&&meta.blockThemes.length===5?meta.blockThemes:null;
+    const board=blockThemes?'Direito Constitucional':boardSubject(meta.subject),qid=String(meta.id||'').slice(0,220);
     if(!board||!qid||typeof context!=='string'||!context.trim())return;
-    const ctx={key:'aula:'+qid,norma:board,artigo:String(meta.topic||'Aula'),texto:context,leitura:'',versao:'Aula por assunto',fonte:'',situacao:'',kind:'aula',phase:'aula',board,qid,topic:String(meta.topic||'').slice(0,200),fccExamples:Array.isArray(meta.examples)?meta.examples.slice(0,2):[],practice:meta.practice?.real===true&&meta.practice.officialSource&&meta.practice.officialAnswer?meta.practice:null,nextRoute:typeof meta.nextRoute==='string'&&/^aulas-basicas\/[a-z0-9-]+\/[a-z0-9-]+$/.test(meta.nextRoute)?meta.nextRoute:'',prevRoute:typeof meta.prevRoute==='string'&&/^aulas-basicas\/[a-z0-9-]+\/[a-z0-9-]+$/.test(meta.prevRoute)?meta.prevRoute:''};
+    const ctx={key:'aula:'+qid,norma:board,artigo:String(meta.topic||'Aula'),texto:context,leitura:'',versao:'Aula por assunto',fonte:'',situacao:'',kind:'aula',phase:'aula',board,qid,topic:String(meta.topic||'').slice(0,200),blockThemes,blockStart:blockThemes?Math.min(4,Math.max(0,Number(meta.blockStart)||0)):0,fccExamples:Array.isArray(meta.examples)?meta.examples.slice(0,2):[],practice:meta.practice?.real===true&&meta.practice.officialSource&&meta.practice.officialAnswer?meta.practice:null,nextRoute:typeof meta.nextRoute==='string'&&/^aulas-basicas\/[a-z0-9-]+\/[a-z0-9-]+$/.test(meta.nextRoute)?meta.nextRoute:'',prevRoute:typeof meta.prevRoute==='string'&&/^aulas-basicas\/[a-z0-9-]+\/[a-z0-9-]+$/.test(meta.prevRoute)?meta.prevRoute:''};
+    if(blockThemes&&start&&panel&&article?.key===ctx.key&&!boardFinished&&!['error','ended','idle'].includes(floating?.dataset.state)){showPanel(true);return;}
+    if(blockThemes&&start&&panel)close();
+    if(blockThemes&&start)boardFinished=false;
     mount(ctx);if(boardNavTarget&&location.hash==='#'+boardNavTarget){boardNavTarget='';boardShow(ctx,false);}if(start&&floating){boardShow(ctx,false);if(boardAwaiting()){boardFlash('Responda à questão para continuar.');return;}if(boardConfirmed){boardCorrection();return;}if(boardRows.length===0)boardAppend({type:'titulo',text:ctx.topic});open(ctx,floating,true);}
   }
   function question(qi,context,phase='treino',leitura='',meta={}){
@@ -2811,6 +2815,11 @@
     }
     if(d.type==='bu-professor-follow'){try{alternativeSpeech(d);}catch(_){}diagramSpeech(d);followSpeech(d);try{mnemonicListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-board'){try{boardListen(d);}catch(_){}return;}
+    if(d.type==='bu-professor-block-progress'){
+      if(article?.blockThemes&&boardContext?.key===article.key&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.next)&&d.next>=1&&d.next<=article.blockThemes.length){
+        boardNaturalFlush(d);document.getElementById('bu-basic-board-slot')?.dispatchEvent(new CustomEvent('bu-block-lesson-progress',{detail:{id:boardContext.qid,next:d.next}}));if(d.next===article.blockThemes.length){boardFinished=true;boardControls();if(boardStatus)boardStatus.textContent='Aula concluída · resolva as questões do bloco';}
+      }return;
+    }
     if(d.type==='bu-professor-board-practice'){if(d.key===boardContext?.key&&boardContext.kind==='aula'){boardNaturalFlush(d);boardPracticeAt=boardRows.length;boardPracticeDone=false;boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardEliminated.clear();boardSaveAttempt();boardPaint();boardControls();if(boardBody)boardBody.scrollTop=boardContext.practice?0:boardBody.scrollHeight;if(boardStatus)boardStatus.textContent=boardContext.practice?'Sua vez · escolha uma alternativa':'Sem questão oficial disponível';}return;}
     if(d.type==='bu-professor-board-end'){try{boardNaturalFlush(d);if(d.key===boardContext?.key&&d.complete&&boardPracticeAt>=0&&!boardAwaiting()){boardPracticeDone=true;boardSaveAttempt();boardPaint();}if(d.key===boardContext?.key&&d.complete&&!boardAwaiting()){boardFinished=true;boardControls();if(boardContext.kind==='aula')document.getElementById('bu-basic-board-slot')?.dispatchEvent(new CustomEvent('bu-basic-complete',{detail:{id:boardContext.qid}}));if(boardStatus)boardStatus.textContent='Assunto concluído · seta para avançar';}}catch(_){}return;}
     if(d.type==='bu-professor-playback-pause'){if(d.key===article?.key){lawPlaybackPaused=d.paused===true;if(diagramState?.ctx.key===d.key)dynPlaybackUI(diagramState,lawPlaybackPaused);if(boardContext?.key===d.key){boardPaused=d.paused===true;boardControls();}if(d.paused)state('paused');}return;}
