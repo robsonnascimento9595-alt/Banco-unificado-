@@ -13,7 +13,13 @@ ctx.law={kind:'aula',key:'aula:cf18-tematica',lessonRun:17,blockThemes:themes,bl
 ctx.s={nodes:new Set(),ready:true};
 const stage=()=>vm.runInContext('boardLessonStage(s)',ctx);
 const drain=(text,heardAudio=true)=>{Object.assign(stage(),{closed:true,text,heardAudio});vm.runInContext('boardStageDrained(s)',ctx);};
+assert.match(vm.runInContext('blockThemePrompt(law,0)',ctx),/pergunta intuitiva/);
+assert.match(vm.runInContext('blockThemePrompt(law,0)',ctx),/regra de ouro/);
+assert.match(vm.runInContext('blockThemePrompt(law,4)',ctx),/bateria existente/);
 drain('Concluí este tema.',false);assert.equal(events.length,0);
+drain('Concluí este tema. Ainda falta explicar uma exceção.');assert.equal(events.length,0);
+drain('Concluí este tema.',false);assert.equal(events.length,0);
+ctx.s={nodes:new Set(),ready:true};
 for(let i=0;i<5;i++){drain('Resumo do tema. Concluí este tema.');assert.equal(events.at(-1).next,i+1);assert.equal(events.at(-1).lessonRun,17);}
 assert.equal(stage().phase,'done');assert.equal(events.length,5);
 assert(!calls.some(p=>p.includes('Não há questão oficial')));

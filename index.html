@@ -6,7 +6,7 @@
 <script>(function(){let v='deus';try{const s=localStorage.getItem('bu-edition-v3');if(['pro','max','deus'].includes(s))v=s}catch(e){}document.documentElement.dataset.edition=v;document.documentElement.dataset.theme=v==='max'?'dark':'light'})();</script>
 <title>Banco Unificado</title>
 <link rel="preload" as="script" href="dados/cf-autoral.js?v=9">
-<link rel="preload" as="script" href="professor-lei.js?v=145-aula-tematica">
+<link rel="preload" as="script" href="professor-lei.js?v=146-aula-didatica">
 <link rel="preload" as="script" href="sync-privado.js?v=merge12-fast">
 <script>
 // Begin the question download while the browser parses the interface. No remote
@@ -1404,7 +1404,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="dados/simulados/dpe-am-2027-01.js?v=1"></script>
 <script src="dados/simulados/dpe-am-2027-02.js?v=1"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
-<script src="professor-lei.js?v=145-aula-tematica"></script>
+<script src="professor-lei.js?v=146-aula-didatica"></script>
 <script src="sync-privado.js?v=merge12-fast"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -4720,15 +4720,15 @@ function buPilotProceed(){
 
 /* Aula temática piloto: a leitura literal continua disponível para consulta. */
 const BU_CF18_TEMAS=[
- {inicio:18,fim:20,titulo:'Federação, autonomia e bens',foco:'Autonomia não é soberania; criação de Estados, Municípios e Territórios; vedações federativas; contraste entre bens da União e dos Estados (art. 26).'},
- {inicio:21,fim:22,titulo:'União: executar × legislar',foco:'Competência material da União (art. 21) e legislativa privativa (art. 22); delegação de questões específicas aos Estados por lei complementar; exemplos e exceções de maior utilidade para questões.'},
- {inicio:23,fim:24,titulo:'Competência comum × concorrente',foco:'Todos os entes na competência comum; União, Estados e DF na concorrente; normas gerais, suplementação, competência plena e suspensão de eficácia; Município e interesse local (art. 30). Faça um quadro comparativo com arts. 21–24.'},
- {inicio:25,fim:30,titulo:'Estados e Municípios',foco:'Competência residual estadual, regiões metropolitanas, bens estaduais, organização dos Estados, Lei Orgânica municipal, vereadores e interesse local; priorize competências do art. 30 e sintetize os demais pontos.'},
- {inicio:31,fim:33,titulo:'Fiscalização, DF e Territórios',foco:'Controle municipal, parecer prévio e dois terços, vedações de extinção, criação ou instalação dos órgãos de contas existentes nos termos do § 1º (EC 139/2026), e criação de órgãos municipais no § 4º; DF não se divide em Municípios, competências estaduais e municipais; Territórios. Faça a síntese geral.'}
+ {inicio:18,fim:20,titulo:'Federação, autonomia e bens',foco:'Abra com uma situação sobre o Amazonas e Manaus: quem é autônomo e quem é soberano? Compare criação de Estados, Municípios e Territórios, vedações federativas e bens da União; antecipe apenas a ideia do contraste com o art. 26.'},
+ {inicio:21,fim:22,titulo:'União: executar × legislar',foco:'Compare, com um exemplo de serviço e outro de norma, a competência material da União (art. 21) e a legislativa privativa (art. 22). Enfatize o verbo que muda a resposta e a delegação de questões específicas aos Estados por lei complementar. Selecione exemplos e exceções a partir do texto.'},
+ {inicio:23,fim:24,titulo:'Competência comum × concorrente',foco:'Use a mesma situação concreta para distinguir competência comum de concorrente: todos os entes na comum; União, Estados e DF na concorrente; contraste normas gerais, suplementação, competência plena e suspensão de eficácia. Mencione de passagem Município e interesse local (art. 30), a ser aprofundado a seguir. Faça um quadro comparativo dos arts. 21–24.'},
+ {inicio:25,fim:30,titulo:'Estados e Municípios',foco:'Mostre como o Estado do Amazonas e o Município de Manaus se distinguem: competência residual estadual, regiões metropolitanas, bens estaduais, organização dos Estados (arts. 25–28), Lei Orgânica municipal e vereadores (art. 29), interesse local e competências municipais (art. 30). Priorize o contraste de competências, sintetize os demais pontos com os requisitos decisivos e não leia tabelas extensas.'},
+ {inicio:31,fim:33,titulo:'Fiscalização, DF e Territórios',foco:'Use uma situação sobre fiscalização das contas de um Município: quem fiscaliza, quem auxilia, parecer prévio e dois terços; vedações de extinção, criação ou instalação dos órgãos de contas existentes nos termos do § 1º (EC 139/2026), e criação de órgãos municipais no § 4º. Compare DF (não se divide em Municípios; competências estaduais e municipais) e Territórios. Feche conectando as quatro categorias de competência e encaminhe à prática.'}
 ];
 function buCf18LessonHTML(){
  const x=buTrilhaStatus(buGuideFind('cf18').b),next=Math.min(BU_CF18_TEMAS.length,Math.max(0,Number(x.v.aulaTematicaEtapa)||0));
- return '<section class="card" id="bu-cf18-aula"><h3>Aula única · Organização do Estado</h3><p class="mut">CF, arts. 18–33 · teoria essencial, comparações e foco FCC · cerca de 6–8 min, conforme o ritmo e as dúvidas.</p><ol>'+BU_CF18_TEMAS.map((t,i)=>'<li data-cf18-tema="'+i+'">'+esc(t.titulo)+' <small class="mut">· arts. '+t.inicio+'–'+t.fim+'</small>'+(i<next?' ✓':'')+'</li>').join('')+'</ol><p id="bu-cf18-status" class="mut" role="status">'+(x.v.lido?'Teoria registrada.':next?'Retomada: '+next+'/'+BU_CF18_TEMAS.length+' temas concluídos.':'Pronta para iniciar.')+'</p><button id="bu-cf18-start" class="btn gold">'+(next>0&&next<BU_CF18_TEMAS.length?'▶ Continuar aula temática':x.v.lido?'▶ Revisar aula temática':'▶ Iniciar aula temática')+'</button><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div><button id="bu-cf18-pratica" class="btn '+(x.v.lido?'':'ghost')+'">'+(x.v.lido?'Resolver questões do bloco':'Ir às questões após a aula')+'</button><p class="mut">A prioridade é uma estimativa pedagógica, não uma promessa de cobrança. O texto integral permanece disponível em Ler lei seca. O domínio será avaliado nas questões.</p></section>';
+ return '<section class="card" id="bu-cf18-aula"><h3>Aula única · Organização do Estado</h3><p class="mut">CF, arts. 18–33 · explicação por situações práticas, comparações e pegadinhas FCC · cerca de 6–8 min, conforme o ritmo e as dúvidas.</p><ol>'+BU_CF18_TEMAS.map((t,i)=>'<li data-cf18-tema="'+i+'">'+esc(t.titulo)+' <small class="mut">· arts. '+t.inicio+'–'+t.fim+'</small>'+(i<next?' ✓':'')+'</li>').join('')+'</ol><p id="bu-cf18-status" class="mut" role="status">'+(x.v.lido?'Teoria registrada.':next?'Retomada: '+next+'/'+BU_CF18_TEMAS.length+' temas concluídos.':'Pronta para iniciar.')+'</p><button id="bu-cf18-start" class="btn gold">'+(next>0&&next<BU_CF18_TEMAS.length?'▶ Continuar aula temática':x.v.lido?'▶ Revisar aula temática':'▶ Iniciar aula temática')+'</button><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div><button id="bu-cf18-pratica" class="btn '+(x.v.lido?'':'ghost')+'">'+(x.v.lido?'Resolver questões do bloco':'Ir às questões após a aula')+'</button><p class="mut">A prioridade é uma estimativa pedagógica, não uma promessa de cobrança. O texto integral permanece disponível em Ler lei seca. O domínio será avaliado nas questões.</p></section>';
 }
 function buCf18LessonBind(){
  const root=document.getElementById('bu-cf18-aula');if(!root)return;
