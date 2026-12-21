@@ -1401,6 +1401,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
 <script src="dados/cf-autoral.js?v=9"></script>
+<script src="dados/simulados/dpe-am-2027-01.js?v=1"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
 <script src="professor-lei.js?v=144-piloto-reverso"></script>
 <script src="sync-privado.js?v=merge12-fast"></script>
@@ -3789,6 +3790,40 @@ function buAutoralRegister(){
   QB[q.id]={...q,origem:'autoral',prova:'',m:b.disciplina||'Direito Constitucional',t:b.name,grupo:/^(pt|inst|j)/.test(b.id)?'basicas':'especificas',autoralBlock:b.id,topic:b.name,r:q.x||'',x:[],status_legislativo:'autoral_revisao_pendente'};
  }
 }
+/* Caderno preditivo isolado: pendências nunca entram nas questões oficiais nem são resolvíveis. */
+const BU_PREDITIVO_ID='preditivo-dpe-am-2027-01';
+function buPreditivoDados(){return window.BU_PREDITIVO_DPE_2027_01;}
+function buPreditivoValidado(d=buPreditivoDados()){
+ if(!d||d.id!==BU_PREDITIVO_ID||d.status!=='validado'||d.auditoria?.revisor!=='Claude'||!d.auditoria?.parecer||!d.auditoria?.data||d.dur!==10800||!Array.isArray(d.questoes)||d.questoes.length!==60)return false;
+ const ids=new Set(),mat={},esperadas={'Língua Portuguesa':12,'Legislação da Defensoria':4,'Conhecimentos Jurídicos e Institucionais':4,'Direito Administrativo':13,'Direito Constitucional':16,'Administração':11};
+ for(const [i,q] of d.questoes.entries()){
+  if(!q?.id||ids.has(q.id)||q.num!==i+1||q.origem!=='autoral'||q.autoria!=='ChatGPT'||q.prova_alvo!=='DPE-AM 2027'||q.grupo!==(i<20?'basicas':'especificas')||!Object.hasOwn(esperadas,q.m)||!q.e?.trim()||!Array.isArray(q.o)||q.o.length!==5||q.o.some(o=>typeof o!=='string'||!o.trim())||new Set(q.o).size!==5||!Number.isInteger(q.a)||q.a<0||q.a>4)return false;
+  if(!['atualizada','nao_se_aplica'].includes(q.status_legislativo)||q.revisao_cruzada?.status!=='aprovada'||q.revisao_cruzada?.revisor!=='Claude'||!q.revisao_cruzada?.parecer||!Array.isArray(q.x)||q.x.length!==5||q.x.some(x=>typeof x!=='string'||!x.trim())||!q.fundamentacao_legal)return false;
+  if(!Array.isArray(q.err)||q.err.length!==5||q.err[q.a]!==''||q.err.some((v,k)=>k!==q.a&&(typeof v!=='string'||!v.trim()||(v!=='*'&&!q.o[k].includes(v)))))return false;
+  if(q.txt&&!d.textos?.[q.txt]?.t)return false;
+  ids.add(q.id);mat[q.m]=(mat[q.m]||0)+1;
+ }
+ return Object.entries(esperadas).every(([m,n])=>mat[m]===n);
+}
+function buPreditivoRegistrar(){
+ const d=buPreditivoDados();if(!buPreditivoValidado(d))return;
+ Object.assign(TEXTOS,d.textos||{});
+ for(const q of d.questoes)if(!QB[q.id])QB[q.id]={...q,prova:'',origem:'autoral',preditivo:BU_PREDITIVO_ID};
+}
+function buPreditivoSet(r){
+ const d=buPreditivoDados();if(!buPreditivoValidado(d))return null;
+ let qs=d.questoes.map(q=>q.id).filter(id=>QB[id]?.preditivo===BU_PREDITIVO_ID);
+ if(qs.length!==60)return null;
+ const erros=r===BU_PREDITIVO_ID+'-erros';
+ if(erros){const hist=buAutoralHistory();qs=qs.filter(id=>hist[id]?.ok===false)}
+ return {title:d.titulo+(erros?' · Reforço dos erros':''),kind:'autoral',preditivo:true,dur:erros?Math.max(600,qs.length*180):d.dur,qs};
+}
+function buPreditivoCard(){
+ const d=buPreditivoDados(),set=buPreditivoSet(BU_PREDITIVO_ID);
+ return '<section class="card" id="bu-preditivo-card"><div class="sh" style="margin-top:0">'+ic('sim')+'Simulados preditivos</div>'+
+ (set?srow(BU_PREDITIVO_ID,set,'<small class="mut">Autoral · Não oficial FCC · revisão cruzada documentada</small>'):
+ '<b>DPE-AM 2027 · Caderno 01</b><p class="mut">'+(d?.questoes?.length===60?'60 questões inéditas · 20 básicas + 40 específicas · 3h':'Caderno temporariamente indisponível')+'</p><p><b>🔒 Aguardando auditoria do Claude</b></p><p class="mut">Caderno salvo, com gabarito e referências. Será liberado após revisão independente documentada das 60 questões. Não entra no acervo FCC.</p>')+'</section>';
+}
 const BU_GRUPOS_DPE={basicas:{nome:'Básicas',descricao:'Português · Legislação da Defensoria · Conhecimentos Jurídicos e Institucionais'},especificas:{nome:'Específicas',descricao:'Direito Constitucional · Direito Administrativo · Noções de Administração'}};
 function buGrupoDpe(q){
  if(!q)return '';
@@ -3798,7 +3833,7 @@ function buGrupoDpe(q){
  return 'especificas';
 }
 function buEscolhaBase(r){
- return /^(?:todas-fcc|autoral-q-(?:all|advanced|errors|mixed)|prova-[a-z0-9_-]+)$/i.test(r);
+ return r===BU_PREDITIVO_ID||/^(?:todas-fcc|autoral-q-(?:all|advanced|errors|mixed)|prova-[a-z0-9_-]+)$/i.test(r);
 }
 function buGrupoRota(r){
  const m=/^(.+)\/(basicas|especificas)$/.exec(r);
@@ -3843,7 +3878,7 @@ function buildBank(){const bq={},bp={};BANK.questoes.concat(IMP.questoes||[]).fo
   }
   cleanUpd(QUPD,bq,'qupd');cleanUpd(PUPD,bp,'pupd');
   const tb=Object.assign({},BANK.textos||{},IMP.textos||{});Object.keys(TUPD).forEach(k=>{if(same(TUPD[k],tb[k]))delete TUPD[k]});
-  Object.assign(TEXTOS,tb,TUPD);BANK.provas.concat(IMP.provas||[]).forEach(p=>{if(p&&PUPD[p.id])p=Object.assign({},p,PUPD[p.id]);if(isReal(p)&&!PROVAS[p.id])PROVAS[p.id]=p});BANK.questoes.map(planoComentarioOficial).concat(IMP.questoes||[]).map(q=>q&&QUPD[q.id]?Object.assign({},q,QUPD[q.id]):q).forEach(addQ);buAutoralRegister()}
+  Object.assign(TEXTOS,tb,TUPD);BANK.provas.concat(IMP.provas||[]).forEach(p=>{if(p&&PUPD[p.id])p=Object.assign({},p,PUPD[p.id]);if(isReal(p)&&!PROVAS[p.id])PROVAS[p.id]=p});BANK.questoes.map(planoComentarioOficial).concat(IMP.questoes||[]).map(q=>q&&QUPD[q.id]?Object.assign({},q,QUPD[q.id]):q).forEach(addQ);buAutoralRegister();buPreditivoRegistrar()}
 /* HTML vindo de arquivo externo: só tags de texto, sem scripts nem atributos */
 const OKTAG=new Set(['B','STRONG','I','EM','U','BR','P','DIV','SPAN','SMALL','MARK','SUB','SUP','UL','OL','LI','TABLE','THEAD','TBODY','TR','TD','TH','H4','H5','HR','CODE']);
 function safeHTML(h){try{const d=new DOMParser().parseFromString('<div>'+String(h||'')+'</div>','text/html'),root=d.body.firstChild;
@@ -3951,6 +3986,7 @@ function getSet(r,semRotulo=false){
     const qs=s.qs.filter(id=>buGrupoDpe(QB[id])===split.grupo);
     return buRotularRecorte({...s,title:s.title+' · '+BU_GRUPOS_DPE[split.grupo].nome,grupo:split.grupo,base:split.base,key:s.key?s.key+'-'+split.grupo:undefined,dur:s.kind==='prova'?Math.max(600,Math.round(s.dur*qs.length/Math.max(1,getSet(split.base).qs.length))):Math.max(600,qs.length*180),qs});
   }
+  if(r===BU_PREDITIVO_ID||r===BU_PREDITIVO_ID+'-erros')return buPreditivoSet(r);
   if(r.startsWith('autoral-q-'))return buAutoralSet(r);
   if(r==='todas-fcc'){
     const qs=treinoPool().filter(q=>simOk(q)&&canCorrect(q)).map(q=>q.id);
@@ -4023,7 +4059,7 @@ function retomaOrdem(st,ids){
   const valid=new Set(ids),old=st.qs.filter(id=>valid.has(id)),known=new Set(old);
   return old.concat(ids.filter(id=>!known.has(id)));
 }
-function retomaTipo(r){return /^(prova-|cust-|opgab-|adapt-|dpe-sab-|rr-)/.test(r)?'simulado':'questoes';}
+function retomaTipo(r){return /^(prova-|cust-|opgab-|adapt-|dpe-sab-|rr-|preditivo-)/.test(r)?'simulado':'questoes';}
 function save(){
   if(!S||!route||!SET)return;
   S.qs=SET.qs.slice();S.questaoAtual=SET.qs[S.cur];S.atualizado=Date.now();
@@ -4179,7 +4215,7 @@ const fonteLonga=q=>{if(q.origem==='autoral')return fonte(q);const p=PROVAS[q.pr
 
 // Selo visível em toda questão real da FCC: banca, ano e órgão da prova de origem.
 function buOrigemHTML(q){
-  if(q?.origem==='autoral')return '<div class="bu-origem"><b>Autoral · '+esc(q.autoria||'Autoria não identificada')+'</b><span>Treino DPE-AM · Não oficial FCC · revisão cruzada pendente</span></div>';
+  if(q?.origem==='autoral')return '<div class="bu-origem"><b>Autoral · '+esc(q.autoria||'Autoria não identificada')+'</b><span>Treino DPE-AM · Não oficial FCC · '+(q.preditivo===BU_PREDITIVO_ID&&q.revisao_cruzada?.status==='aprovada'?'revisão cruzada documentada':'revisão cruzada pendente')+'</span></div>';
   const p=PROVAS[q?.prova];if(!p||p.banca!=='FCC'||q.origem==='autoral'||q.autoria)return '';
   if(p.curadoria_acervo&&q.acervo_curado)return `<div class="bu-origem"><b>${esc(p.ano+' · '+(buFccAdaptada(q)?'FCC — corrigida para a legislação (adaptação não oficial)':'FCC conforme acervo fornecido · revisão individual'))}</b><span>${esc(q.fonte_oficial?.prova||p.orgao)} · Gabarito definitivo não confirmado</span></div>`;
   const org=p.orgao||p.concurso,nome=p.concurso&&p.concurso!==org?p.concurso:'';
@@ -8075,7 +8111,7 @@ function srow(r,s,extra){const sc=score(r,s),started=sc.done||Object.keys(sc.st.
 function buEscolherGrupoPage(base){
  const set=buEscolhaBase(base)?getSet(base):null;
  if(!set){questoesPage();return;}
- const st=Object.assign(blank(),estadoConjunto(base)),full=score(base,set,st),back=base.startsWith('prova-')?'simulados':'questoes';
+ const st=Object.assign(blank(),estadoConjunto(base)),full=score(base,set,st),back=base.startsWith('prova-')||base===BU_PREDITIVO_ID?'simulados':'questoes';
  const groups=Object.entries(BU_GRUPOS_DPE).map(([g,meta])=>{
   const r=base+'/'+g,s=getSet(r),qs=s?.qs||[],st=estadoConjunto(r);
   const done=qs.filter(id=>st.sent?.[id]!==undefined).length,has=!!(done||Object.keys(st.ans||{}).length||st.cur||st.used),label=st.fin?'Ver resultado':has?'Continuar':'Começar';
@@ -8254,7 +8290,7 @@ function simPage(){const td=today().replace(/-/g,''),st=stats(),og=getSet('opgab
   const rank=Object.entries(rk).map(([m,b])=>[m,b,Math.round(b.ok*100/b.n)]).sort((a,b)=>b[2]-a[2]||b[1].n-a[1].n);
   const cs=Object.entries(LS.get(P+'cust',{})).filter(([k])=>getSet('cust-'+k)?.qs.length).sort((a,b)=>b[0]-a[0]);
   const pp=proximaProva();
-  pageWrap('simulados','Simulados',seletorEstudo()+retomaHTML('simulado')+`<div class="pre3"><button ${pp?`data-go="escolher/prova-${pp.id}"`:'data-go="montar"'}>${ic('sim')}<b>Prova por recorte</b><small>${pp?esc(pp.concurso+' '+pp.ano):'escolher prova'}</small></button><button data-act="quick" data-k="rand" data-n="20">${ic('clock')}<b>20 rápidas</b><small>sorteio · 1h</small></button><button data-go="rev-erros">${ic('cap')}<b>Só meus erros</b><small>${pendingErr().length} pendente(s)</small></button></div>${modoEstudo()==='dpe'?dpeSabadoCard():''}${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Meus simulados</div><button class="btn ghost" data-go="montar">⚙ Personalizar (matéria, assunto, quantidade)</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
+  pageWrap('simulados','Simulados',seletorEstudo()+retomaHTML('simulado')+buPreditivoCard()+`<div class="pre3"><button ${pp?`data-go="escolher/prova-${pp.id}"`:'data-go="montar"'}>${ic('sim')}<b>Prova por recorte</b><small>${pp?esc(pp.concurso+' '+pp.ano):'escolher prova'}</small></button><button data-act="quick" data-k="rand" data-n="20">${ic('clock')}<b>20 rápidas</b><small>sorteio · 1h</small></button><button data-go="rev-erros">${ic('cap')}<b>Só meus erros</b><small>${pendingErr().length} pendente(s)</small></button></div>${modoEstudo()==='dpe'?dpeSabadoCard():''}${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Meus simulados</div><button class="btn ghost" data-go="montar">⚙ Personalizar (matéria, assunto, quantidade)</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('rocket')}Operação Gabarito</div><p class="mut">Até 60 questões sorteadas do modo selecionado, conforme a cobertura do banco. O “domínio” na tela inicial é o seu % de acerto nela.</p>${og&&og.qs.length?srow('opgab-'+td,og):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('target')}Simulado adaptativo</div><p class="mut">Até 20 questões, puxando primeiro as matérias em que você mais erra e as questões que já errou.</p>${ad&&ad.qs.length?srow('adapt-'+td,ad):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Simulados por concurso</div>${PL().some(p=>pool().some(q=>q.prova===p.id))?PL().filter(p=>pool().some(q=>q.prova===p.id)).map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
@@ -9257,7 +9293,7 @@ function resultado(m){const sc=score(route,SET,S),n=SET.qs.length,blankN=SET.qs.
   ${(()=>{const f=buGuideFind(/^trilha-q-(cf\d+)(?:-r\d+)?$/.exec(route)?.[1]);return f?buCfFontesHTML(f.b,SET):''})()}
   <div class="card"><table class="pv"><tr><th>Disciplina</th><th class="n">Acertos</th><th>Situação</th></tr>${Object.entries(byM).map(([k,b])=>{const p=Math.round(b.ok*100/b.n);return`<tr><td>${esc(k)}</td><td class="n">${b.ok}/${b.n} · ${p}%</td><td>${p>=80?'<span class="tag ok">Concluído</span>':'<span class="tag bad">Refazer em 48h</span>'}</td></tr>`}).join('')}</table></div>
   <div class="card"><b>Questões erradas</b>${wrong.length?wrong.map(([qi,i])=>`<button class="lnk" data-act="goq" data-i="${i}"><span style="flex:1">Q${i+1} · ${esc(QB[qi].m)} · ${esc(QB[qi].t||'')}</span>›</button>`).join(''):'<p class="mut">Nenhuma. 👏</p>'}</div>
-  <div class="actions">${SET.grupo&&buEscolhaBase(SET.base)?'<button class="btn" data-go="escolher/'+esc(SET.base)+'">Escolher outro bloco</button>':''}${wrong.length?'<button class="btn gold" data-go="'+(SET.kind==='autoral'?'escolher/autoral-q-errors':'rev-erros')+'">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
+  <div class="actions">${SET.grupo&&buEscolhaBase(SET.base)?'<button class="btn" data-go="escolher/'+esc(SET.base)+'">Escolher outro bloco</button>':''}${wrong.length?'<button class="btn gold" data-go="'+(SET.preditivo?BU_PREDITIVO_ID+'-erros':SET.kind==='autoral'?'escolher/autoral-q-errors':'rev-erros')+'">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
 
 /* ---------- cronômetros e tempo de estudo ---------- */
 let tick=0;setInterval(()=>{if(document.visibilityState!=='visible')return;
