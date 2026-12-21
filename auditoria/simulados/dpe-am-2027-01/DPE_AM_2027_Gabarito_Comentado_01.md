@@ -1,6 +1,6 @@
 # GABARITO COMENTADO — Simulado Preditivo DPE-AM 2027, Caderno 01
 
-**Atenção:** consulte somente após resolver o caderno. Gabarito autoral elaborado por ChatGPT e submetido a revisão interna, ainda sem auditoria independente do Claude.
+**Atenção:** consulte somente após resolver o caderno. Gabarito autoral elaborado por ChatGPT. Auditoria independente do Claude em 20/12/2026 (PARECER-CLAUDE.md): 14 questões corrigidas, gabarito mantido; falta conferência final do ChatGPT.
 
 ## Matriz de composição e prioridade
 
@@ -18,7 +18,7 @@ A divisão das específicas reserva 13 questões para Administrativo, 16 para Co
 
 **Principais prioridades:** interpretação e gramática aplicada; LC 80/1994 e normas locais; direito antidiscriminatório, igualdade material e atuação extrajudicial; Lei 14.133/2021; organização e atos administrativos; direitos fundamentais, competências, servidores e poderes; planejamento, avaliação de desempenho, modelos, gestão e orçamento.
 
-**Atenção às mudanças:** a EC 138/2025 alterou o art. 37, XVI, b, da CF (professor + cargo de qualquer natureza, observados os requisitos); a Lei-AM 8.345/2026 alterou a Lei 4.077/2014. Ambos os pontos são anteriores ao edital de 30/10/2026.
+**Atenção às mudanças:** a EC 138/2025 alterou o art. 37, XVI, b, da CF (professor + cargo de qualquer natureza, observados os requisitos); a Lei-AM 8.345/2026 alterou a Lei 4.077/2014; a EC 141/2026 (16/10/2026) passou o art. 7º, XIII, para 8 h diárias e 40 h semanais e o XV para 2 dias de repouso. Ambos os pontos são anteriores ao edital de 30/10/2026.
 
 ## Gabarito objetivo
 | 01–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–60 |
@@ -52,9 +52,17 @@ Fundamento: Texto I, §§ 1–4.
 
 **02. B — Português — coesão**
 
-O demonstrativo recupera o conjunto de obstáculos anteriores ao atendimento narrados no mesmo parágrafo.
+“Esse tempo” retoma o tempo que o usuário perde antes de chegar ao balcão (atravessar a cidade, descobrir documentos, voltar para casa).
 
-Fundamento: Texto I, § 2.
+- (A) Errada: a espera na sala é a fila visível, que é medida; o 2º parágrafo trata do que vem antes dela.
+- (B) Correta: “Esse tempo” recupera tudo o que foi listado antes — atravessar a cidade, descobrir documentos, pedir ajuda, voltar para casa —, que acontece antes do atendimento.
+- (C) Errada: o tempo registrado na planilha é justamente o que aparece no relatório; “Esse tempo” é o que “raramente chegava ao relatório”.
+- (D) Errada: o texto não fala do tempo de trabalho da equipe com gráficos.
+- (E) Errada: o texto fala de tempo gasto, não economizado, e não menciona telefone.
+
+Fundamento: Texto I, 2º parágrafo (coesão referencial).
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **03. A — Português — conectivos**
 
@@ -118,21 +126,45 @@ Fundamento: Texto II, § 3.
 
 **13. E — Legislação da Defensoria — CF/EC 45 e 80**
 
-A autonomia institucional da DPE e a iniciativa de proposta orçamentária têm limites constitucionais; não há subordinação ao Judiciário nem soberania orçamentária.
+Macete do art. 134, § 2º: funcional + administrativa + proposta própria, limite = LDO. Pegadinhas: “financeira”, “LOA”, “Executivo”, “Tribunal de Justiça”.
 
-Fundamento: CF, art. 134, § 2º; EC 45/2004 e EC 80/2014.
+- (A) Errada: a iniciativa da proposta é da própria Defensoria, não do Executivo (CF, art. 134, § 2º).
+- (B) Errada: a proposta fica “dentro dos limites estabelecidos na lei de diretrizes orçamentárias”; não é livre da LDO.
+- (C) Errada: não há aprovação pelo Tribunal de Justiça; a DPE não integra o Judiciário.
+- (D) Errada: o limite é a LDO (lei de diretrizes orçamentárias), não a LOA; e omite a autonomia administrativa.
+- (E) Correta: CF, art. 134, § 2º — “Às Defensorias Públicas Estaduais são asseguradas autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária dentro dos limites estabelecidos na lei de diretrizes orçamentárias e subordinação ao disposto no art. 99, § 2º.”
+
+Fundamento: CF, art. 134, § 2º (EC 45/2004).
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **14. D — Legislação da Defensoria — LC 80/1994**
 
-Indivisibilidade permite substituição regular de membros, sem ruptura institucional; independência funcional diz respeito à atuação funcional sem subordinação quanto ao convencimento jurídico.
+Trocou o defensor e o caso continua? É a indivisibilidade: quem atende é a Defensoria, não a pessoa.
 
-Fundamento: LC 80/1994, art. 3º; CF, art. 134, § 4º.
+- (A) Errada: inafastabilidade (CF, art. 5º, XXXV) é garantia de acesso ao Judiciário, não princípio institucional da Defensoria.
+- (B) Errada: publicidade é princípio da Administração (CF, art. 37), não explica a substituição de membros.
+- (C) Errada: vitaliciedade não é garantia do defensor público; membros da DPE têm inamovibilidade e estabilidade.
+- (D) Correta: indivisibilidade — os membros podem substituir-se sem quebra da atuação, pois quem atua é a instituição (LC 80/1994, art. 3º; CF, art. 134, § 4º; na DPE-AM, a substituição entre membros está na LC-AM 01/1990, art. 40).
+- (E) Errada: independência funcional garante liberdade de convencimento do defensor, não a continuidade do atendimento após a troca.
+
+Fundamento: LC 80/1994, art. 3º; CF, art. 134, § 4º; LC-AM 01/1990, art. 40.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **15. A — Legislação da Defensoria — LC estadual 01/1990**
 
-O caput do art. 4º considera a incapacidade econômica sem prejuízo do sustento; estar desempregado ou inscrito em cadastro não é condição necessária no referido dispositivo.
+Caput: custas + honorários advocatícios, sem prejuízo do sustento próprio e da família. Os 3 salários mínimos estão no § 1º, como “ainda”.
 
-Fundamento: LC-AM 01/1990, art. 4º, caput.
+- (A) Correta: é a redação literal do caput do art. 4º da LC-AM 01/1990.
+- (B) Errada: “até três salários mínimos” está no § 1º, como hipótese adicional (“considera-se necessitado, ainda”), e não é condição do caput.
+- (C) Errada: o caput fala em custas processuais E honorários advocatícios, não só honorários.
+- (D) Errada: o caput fala em honorários advocatícios, não periciais.
+- (E) Errada: o caput protege o sustento próprio E da família.
+
+Fundamento: LC-AM 01/1990, art. 4º, caput e § 1º.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **16. E — Legislação da Defensoria — Lei 4.077/2014 (atualização de 2026)**
 
@@ -142,15 +174,31 @@ Fundamento: Lei-AM 4.077/2014, art. 31, §§ 2º e 12, redação da Lei 8.345/20
 
 **17. E — Jurídicos e Institucionais — atuação extrajudicial**
 
-A LC 80 prevê prioridade da solução extrajudicial e tutela coletiva quando cabível; não exclui o Judiciário nem restringe ações coletivas ao MP.
+Defensoria prioriza o acordo (mediação, conciliação), mas pode entrar com ação coletiva se não der certo. Não precisa esgotar o acordo primeiro.
 
-Fundamento: LC 80/1994, art. 4º, II, VII e VIII.
+- (A) Errada: a LC 80 não exige esgotar a via extrajudicial para propor ação coletiva (art. 4º, VII).
+- (B) Errada: promover a solução extrajudicial é função da própria Defensoria (art. 4º, II).
+- (C) Errada: na tutela coletiva a Defensoria não depende de procuração de cada morador.
+- (D) Errada: a LC 80 prevê atuação coletiva, inclusive ação civil pública (art. 4º, VII e X).
+- (E) Correta: LC 80/1994, art. 4º, II — “promover, prioritariamente, a solução extrajudicial dos litígios… por meio de mediação, conciliação…”; e VII — ação civil pública.
+
+Fundamento: LC 80/1994, art. 4º, II e VII.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **18. B — Jurídicos e Institucionais — direito antidiscriminatório**
 
-Igualdade material exige atenção às barreiras reais e permite medidas proporcionais para promover participação e acessibilidade.
+Igualdade material = tratar diferente quem é diferente, para chegar ao mesmo resultado. Mais canais para quem não tem internet não é privilégio.
 
-Fundamento: CF, arts. 3º, III e IV, e 5º, caput; conteúdo institucional do edital.
+- (A) Errada: igualdade material admite tratar de modo diferente quem está em situação diferente; não exige procedimento idêntico.
+- (B) Correta: oferecer vários canais e recursos acessíveis remove barreiras reais; diferenciar por necessidade concreta não é discriminação (CF, art. 5º, caput; Lei 13.146/2015, art. 4º, § 1º).
+- (C) Errada: os canais continuam abertos a todos; não há favorecimento pessoal nem canal exclusivo.
+- (D) Errada: política pública continua sujeita a avaliação de resultados.
+- (E) Errada: o atendimento digital pode continuar; a medida soma canais, não elimina.
+
+Fundamento: CF, art. 5º, caput; Lei 13.146/2015, art. 4º, § 1º.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **19. C — Jurídicos e Institucionais — ações afirmativas**
 
@@ -160,9 +208,17 @@ Fundamento: CF, arts. 3º e 5º; direito antidiscriminatório do edital.
 
 **20. C — Jurídicos e Institucionais — ética e inclusão**
 
-A impessoalidade, a dignidade e o respeito à privacidade orientam o atendimento; publicidade administrativa não significa exposição irrestrita de dados pessoais.
+Dado sensível: passa só o necessário, para quem precisa, e registra o pedido de sigilo.
 
-Fundamento: CF, arts. 1º, III, 3º, IV, 5º, X, e 37, caput; ética institucional.
+- (A) Errada: o dever de sigilo alcança o servidor; repassar a todos os setores viola a necessidade (Lei 13.709/2018, art. 6º, III).
+- (B) Errada: o registro interno é necessário para o atendimento; o que se protege é a divulgação desnecessária.
+- (C) Correta: orientação sexual é dado pessoal sensível (Lei 13.709/2018, art. 5º, II); o tratamento se limita ao necessário (art. 6º, III), preservando a intimidade (CF, art. 5º, X).
+- (D) Errada: se a orientação sexual é a causa da violência, a informação é necessária ao atendimento; omiti-la prejudica o caso.
+- (E) Errada: o atendimento institucional não depende de prévio encaminhamento policial, que fica a critério da vítima e da orientação jurídica.
+
+Fundamento: CF, art. 5º, X; Lei 13.709/2018, arts. 5º, II, e 6º, III.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **21. D — Direito Administrativo — organização administrativa**
 
@@ -214,9 +270,17 @@ Fundamento: Lei 14.133/2021, arts. 6º, XLI, e 29.
 
 **29. B — Direito Administrativo — contratação direta**
 
-O art. 74, I e § 1º, admite inexigibilidade por fornecedor exclusivo mediante demonstração idônea, vedada preferência por marca específica.
+Só um pode fornecer = não dá para competir = INEXIGIBILIDADE. Dispensa é quando daria para licitar, mas a lei deixa não licitar.
 
-Fundamento: Lei 14.133/2021, arts. 72 e 74, I e § 1º.
+- (A) Errada: valor elevado não é hipótese de dispensa; ao contrário, a dispensa por valor é para valores baixos (art. 75, I e II).
+- (B) Correta: Lei 14.133/2021, art. 74, I — inexigível a licitação para aquisição de bens que só possam ser fornecidos por produtor, empresa ou representante comercial exclusivos.
+- (C) Errada: o enunciado não descreve emergência; e a dispensa emergencial exige demonstrá-la (art. 75, VIII).
+- (D) Errada: fornecedor exclusivo gera INexigibilidade (competição inviável), não dispensa.
+- (E) Errada: o art. 74, § 1º, veda a preferência por marca específica.
+
+Fundamento: Lei 14.133/2021, art. 74, I e § 1º.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **30. C — Direito Administrativo — fases da licitação**
 
@@ -238,9 +302,17 @@ Fundamento: Lei 14.133/2021, arts. 125 e 126.
 
 **33. E — Direito Administrativo — registro de preços**
 
-O registro compromete o fornecedor, mas não obriga a Administração a realizar a contratação; eventual licitação específica deve ser motivada.
+Ata de registro de preços: o fornecedor fica preso, a Administração não.
+
+- (A) Errada: a ata não obriga a Administração a contratar (art. 83).
+- (B) Errada: não existe percentual mínimo obrigatório de compra na Lei 14.133.
+- (C) Errada: o art. 83 faculta licitação específica, desde que motivada.
+- (D) Errada: o fornecedor fica comprometido a fornecer nas condições registradas.
+- (E) Correta: Lei 14.133/2021, art. 83 — “implicará compromisso de fornecimento nas condições estabelecidas, mas não obrigará a Administração a contratar”.
 
 Fundamento: Lei 14.133/2021, art. 83.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **34. E — Direito Constitucional — princípios fundamentais**
 
@@ -262,15 +334,33 @@ Fundamento: CF, art. 5º, LXXII; Lei 9.507/1997.
 
 **37. E — Direito Constitucional — direitos sociais**
 
-A jornada ordinária constitucional não excede oito horas diárias e quarenta e quatro semanais; seis horas é regra própria de turnos ininterruptos de revezamento, salvo negociação coletiva.
+EC 141/2026 (16/10/2026): 8 h por dia, 40 h por semana e 2 dias de repouso. Antes eram 44 h e 1 dia.
 
-Fundamento: CF, art. 7º, IX, XIII, XIV e XVI.
+💭 Curiosidade: a EC 141/2026 tem transição (art. 6º): até 42 h semanais a partir de 16/12/2026 e até 40 h a partir de 16/12/2027. O inciso XV (2 dias de repouso) só passou a vigorar 2 meses após a publicação (art. 10, I). Se a questão pedir o texto da CF, vale 40 h e 2 dias; se pedir a regra de transição, vale 42 h.
+
+- (A) Errada: o item I também é correto (CF, art. 7º, XVI).
+- (B) Errada: o item III é falso — a EC 141/2026 passou o repouso semanal remunerado para 2 dias.
+- (C) Errada: inclui o III, que é falso.
+- (D) Errada: inclui o III, que é falso, e deixa de fora o I, que é correto.
+- (E) Correta: I — art. 7º, XVI; II — art. 7º, XIII, com a redação da EC 141/2026 (“8 (oito) horas diárias e 40 (quarenta) horas semanais”). III é falso: art. 7º, XV, com a redação da EC 141/2026 — “repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos”.
+
+Fundamento: CF, art. 7º, XIII, XV e XVI (redação da EC 141/2026); EC 141/2026, arts. 6º e 10.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **38. C — Direito Constitucional — nacionalidade**
 
-Registro em repartição brasileira competente satisfaz uma das hipóteses de nacionalidade originária de filho de pai brasileiro ou mãe brasileira nascido no exterior.
+Filho de brasileiro(a) nascido fora: registrou no consulado = nato. Não registrou = vem morar no Brasil e opta depois dos 18.
 
-Fundamento: CF, art. 12, I, c; com EC 131/2023.
+- (A) Errada: após a EC 131/2023, o art. 12, § 4º, só prevê perda por cancelamento da naturalização ou por pedido expresso; obter outra nacionalidade não faz perder automaticamente.
+- (B) Errada: basta pai OU mãe brasileira (art. 12, I, c).
+- (C) Correta: CF, art. 12, I, c — nascido no estrangeiro de pai brasileiro ou de mãe brasileira, desde que registrado em repartição brasileira competente, é brasileiro nato.
+- (D) Errada: não é naturalização; é nacionalidade originária (nato).
+- (E) Errada: a opção depois da maioridade é a 2ª hipótese da alínea c, para quem NÃO foi registrado e vem residir no Brasil.
+
+Fundamento: CF, art. 12, I, c, e § 4º (redação da EC 131/2023).
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **39. B — Direito Constitucional — direitos políticos**
 
@@ -310,9 +400,17 @@ Fundamento: CF, art. 84, VI, a e b.
 
 **45. E — Direito Constitucional — Poder Legislativo**
 
-A CPI investiga, nos limites constitucionais, e encaminha conclusões quando cabível; não julga penalmente e não exerce atos sujeitos à reserva de jurisdição.
+CPI investiga e manda para o MP. Não condena, não grampeia telefone, não decreta prisão preventiva.
 
-Fundamento: CF, art. 58, § 3º; reserva de jurisdição.
+- (A) Errada: interceptação telefônica depende de ordem judicial (CF, art. 5º, XII); é cláusula de reserva de jurisdição, fora do alcance da CPI.
+- (B) Errada: prisão preventiva também é reservada ao juiz; a CPI só pode prender em flagrante, como qualquer pessoa.
+- (C) Errada: a CPI exige fato determinado E prazo certo (art. 58, § 3º).
+- (D) Errada: a CPI não processa nem condena; quem promove a responsabilidade é o Ministério Público.
+- (E) Correta: CF, art. 58, § 3º — as conclusões, se for o caso, são encaminhadas ao Ministério Público, para que promova a responsabilidade civil ou criminal dos infratores.
+
+Fundamento: CF, art. 58, § 3º; art. 5º, XII.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **46. C — Direito Constitucional — processo legislativo**
 
@@ -382,15 +480,31 @@ Fundamento: Ciclo PDCA.
 
 **57. D — Administração — governança e accountability**
 
-Governança direciona e monitora; gestão realiza as atividades; accountability abrange prestação de contas, justificativa e responsabilização.
+Governança dirige (ADM: Avaliar, Direcionar, Monitorar). Gestão faz (PEC: Planejar, Executar, Controlar).
 
-Fundamento: Referencial Básico de Governança Organizacional do TCU.
+- (A) Errada: inverte — avaliar, direcionar e monitorar é governança.
+- (B) Errada: accountability é prestação de contas e responsabilização, não o trio avaliar-direcionar-monitorar.
+- (C) Errada: planejar, executar e controlar é gestão, não controle interno.
+- (D) Correta: no Referencial do TCU, governança = avaliar, direcionar e monitorar; gestão = planejar, executar e controlar.
+- (E) Errada: inverte a governança e troca a gestão por controle interno.
+
+Fundamento: TCU, Referencial Básico de Governança Organizacional, 3ª ed.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **58. A — Administração — orçamento público**
 
-A LOA não pode conter matéria estranha à previsão da receita e fixação da despesa, ressalvadas as exceções constitucionais expressas.
+Exclusividade: LOA só fala de receita e despesa. Exceções: créditos suplementares e operações de crédito (até ARO).
+
+- (A) Correta: CF, art. 165, § 8º — a LOA não conterá dispositivo estranho à previsão da receita e à fixação da despesa, salvo autorização para créditos suplementares e operações de crédito, ainda que por ARO.
+- (B) Errada: orçamento bruto exige receitas e despesas pelo valor total, sem deduções; nada a ver com matéria estranha.
+- (C) Errada: o princípio violado é a exclusividade, não “apenas” a anualidade.
+- (D) Errada: universalidade = todas as receitas e despesas na LOA, não toda matéria administrativa.
+- (E) Errada: “uma lei por ente” é o princípio da unidade, não da exclusividade.
 
 Fundamento: CF, art. 165, § 8º.
+
+*Revisada pelo Claude em 20/12/2026 (ver PARECER-CLAUDE.md).*
 
 **59. A — Administração — fluxo de processos**
 

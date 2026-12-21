@@ -99,37 +99,37 @@ window.BU_PREDITIVO_DPE_2027_01={
       "grupo": "basicas",
       "e": "No segundo parágrafo do Texto I, a expressão “Esse tempo” retoma",
       "o": [
-        "a duração prevista na jornada de trabalho de cada servidor.",
-        "o tempo consumido pelo usuário para superar dificuldades antes de efetivamente receber atendimento.",
-        "o intervalo entre a retirada da senha e a chamada ao balcão, exclusivamente.",
-        "o tempo que o cidadão economiza quando utiliza a internet.",
-        "o período reservado à elaboração dos indicadores pelos servidores."
+        "o tempo de espera entre a retirada da senha e a chamada ao balcão.",
+        "o tempo gasto pelo usuário com obstáculos anteriores à chegada ao atendimento.",
+        "o tempo de atendimento registrado na planilha a cada senha chamada.",
+        "o tempo que a equipe gasta para elaborar os gráficos semanais.",
+        "o tempo que o usuário economiza ao buscar informações por telefone."
       ],
       "a": 1,
       "x": [
-        "",
-        "O demonstrativo recupera o conjunto de obstáculos anteriores ao atendimento narrados no mesmo parágrafo.",
-        "",
-        "",
-        ""
+        "Errada: a espera na sala é a fila visível, que é medida; o 2º parágrafo trata do que vem antes dela.",
+        "Correta: “Esse tempo” recupera tudo o que foi listado antes — atravessar a cidade, descobrir documentos, pedir ajuda, voltar para casa —, que acontece antes do atendimento.",
+        "Errada: o tempo registrado na planilha é justamente o que aparece no relatório; “Esse tempo” é o que “raramente chegava ao relatório”.",
+        "Errada: o texto não fala do tempo de trabalho da equipe com gráficos.",
+        "Errada: o texto fala de tempo gasto, não economizado, e não menciona telefone."
       ],
       "err": [
+        "entre a retirada da senha e a chamada ao balcão",
         "",
-        "",
-        "",
-        "",
-        ""
+        "registrado na planilha",
+        "a equipe gasta para elaborar os gráficos",
+        "economiza"
       ],
-      "r": "O demonstrativo recupera o conjunto de obstáculos anteriores ao atendimento narrados no mesmo parágrafo.\nFundamento: Texto I, § 2.",
-      "s": "<p>O demonstrativo recupera o conjunto de obstáculos anteriores ao atendimento narrados no mesmo parágrafo.</p><p><b>Fundamento:</b> Texto I, § 2.</p>",
-      "fundamentacao_legal": "Texto I, § 2.",
+      "r": "“Esse tempo” recupera tudo o que foi listado antes — atravessar a cidade, descobrir documentos, pedir ajuda, voltar para casa —, que acontece antes do atendimento.\nFundamento: Texto I, 2º parágrafo (coesão referencial).",
+      "s": "<p>“Esse tempo” retoma o tempo que o usuário perde antes de chegar ao balcão (atravessar a cidade, descobrir documentos, voltar para casa).</p><p><b>Fundamento:</b> Texto I, 2º parágrafo (coesão referencial).</p>",
+      "fundamentacao_legal": "Texto I, 2º parágrafo (coesão referencial).",
       "fontes_de_revisao": [],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -142,9 +142,24 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em B."
         }
       ],
-      "txt": "dpe27-preditivo01-t1"
+      "txt": "dpe27-preditivo01-t1",
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-003",
@@ -757,41 +772,41 @@ window.BU_PREDITIVO_DPE_2027_01={
       "m": "Legislação da Defensoria",
       "t": "CF/EC 45 e 80",
       "grupo": "basicas",
-      "e": "O Governador de determinado Estado sustenta que a Defensoria Pública estadual não pode formular sua própria proposta orçamentária, por integrar a Administração Pública. À luz da Constituição Federal, essa tese",
+      "e": "O Governador de determinado Estado sustenta que a Defensoria Pública estadual não pode formular sua própria proposta orçamentária, por integrar a Administração Pública. A tese não procede, pois, nos termos do art. 134, § 2º, da Constituição Federal, às Defensorias Públicas Estaduais são asseguradas",
       "o": [
-        "não procede, pois apenas a inclusão da Defensoria no Poder Judiciário autoriza elaborar proposta orçamentária.",
-        "procede, salvo se houver autorização expressa do Tribunal de Justiça para elaborar proposta própria.",
-        "procede, pois a autonomia funcional assegurada aos defensores não alcança a instituição.",
-        "não procede, porque a Defensoria possui soberania orçamentária e pode fixar dotações independentemente da LDO.",
-        "não procede, pois à Defensoria estadual se asseguram autonomia funcional e administrativa e iniciativa de sua proposta orçamentária, nos limites da LDO e observada a disciplina constitucional pertinente."
+        "autonomia funcional e administrativa, cabendo ao Poder Executivo a iniciativa de sua proposta orçamentária.",
+        "autonomia funcional, administrativa e financeira, com proposta orçamentária livre dos limites da LDO.",
+        "autonomia administrativa e a iniciativa de sua proposta orçamentária, sujeita à aprovação do Tribunal de Justiça.",
+        "autonomia funcional e a iniciativa de sua proposta orçamentária, dentro dos limites da lei orçamentária anual.",
+        "autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária, dentro dos limites da LDO."
       ],
       "a": 4,
       "x": [
-        "",
-        "",
-        "",
-        "",
-        "A autonomia institucional da DPE e a iniciativa de proposta orçamentária têm limites constitucionais; não há subordinação ao Judiciário nem soberania orçamentária."
+        "Errada: a iniciativa da proposta é da própria Defensoria, não do Executivo (CF, art. 134, § 2º).",
+        "Errada: a proposta fica “dentro dos limites estabelecidos na lei de diretrizes orçamentárias”; não é livre da LDO.",
+        "Errada: não há aprovação pelo Tribunal de Justiça; a DPE não integra o Judiciário.",
+        "Errada: o limite é a LDO (lei de diretrizes orçamentárias), não a LOA; e omite a autonomia administrativa.",
+        "Correta: CF, art. 134, § 2º — “Às Defensorias Públicas Estaduais são asseguradas autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária dentro dos limites estabelecidos na lei de diretrizes orçamentárias e subordinação ao disposto no art. 99, § 2º.”"
       ],
       "err": [
-        "",
-        "",
-        "",
-        "",
+        "cabendo ao Poder Executivo",
+        "livre dos limites da LDO",
+        "sujeita à aprovação do Tribunal de Justiça",
+        "lei orçamentária anual",
         ""
       ],
-      "r": "A autonomia institucional da DPE e a iniciativa de proposta orçamentária têm limites constitucionais; não há subordinação ao Judiciário nem soberania orçamentária.\nFundamento: CF, art. 134, § 2º; EC 45/2004 e EC 80/2014.",
-      "s": "<p>A autonomia institucional da DPE e a iniciativa de proposta orçamentária têm limites constitucionais; não há subordinação ao Judiciário nem soberania orçamentária.</p><p><b>Fundamento:</b> CF, art. 134, § 2º; EC 45/2004 e EC 80/2014.</p>",
-      "fundamentacao_legal": "CF, art. 134, § 2º; EC 45/2004 e EC 80/2014.",
+      "r": "CF, art. 134, § 2º — “Às Defensorias Públicas Estaduais são asseguradas autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária dentro dos limites estabelecidos na lei de diretrizes orçamentárias e subordinação ao disposto no art. 99, § 2º.”\nFundamento: CF, art. 134, § 2º (EC 45/2004).",
+      "s": "<p>Macete do art. 134, § 2º: <b>funcional + administrativa + proposta própria, limite = LDO</b>. Pegadinhas: “financeira”, “LOA”, “Executivo”, “Tribunal de Justiça”.</p><p><b>Fundamento:</b> CF, art. 134, § 2º (EC 45/2004).</p>",
+      "fundamentacao_legal": "CF, art. 134, § 2º (EC 45/2004).",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -804,8 +819,24 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em E."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-014",
@@ -828,32 +859,32 @@ window.BU_PREDITIVO_DPE_2027_01={
       ],
       "a": 3,
       "x": [
-        "",
-        "",
-        "",
-        "Indivisibilidade permite substituição regular de membros, sem ruptura institucional; independência funcional diz respeito à atuação funcional sem subordinação quanto ao convencimento jurídico.",
-        ""
+        "Errada: inafastabilidade (CF, art. 5º, XXXV) é garantia de acesso ao Judiciário, não princípio institucional da Defensoria.",
+        "Errada: publicidade é princípio da Administração (CF, art. 37), não explica a substituição de membros.",
+        "Errada: vitaliciedade não é garantia do defensor público; membros da DPE têm inamovibilidade e estabilidade.",
+        "Correta: indivisibilidade — os membros podem substituir-se sem quebra da atuação, pois quem atua é a instituição (LC 80/1994, art. 3º; CF, art. 134, § 4º; na DPE-AM, a substituição entre membros está na LC-AM 01/1990, art. 40).",
+        "Errada: independência funcional garante liberdade de convencimento do defensor, não a continuidade do atendimento após a troca."
       ],
       "err": [
+        "inafastabilidade da jurisdição",
+        "publicidade",
+        "vitaliciedade",
         "",
-        "",
-        "",
-        "",
-        ""
+        "independência funcional"
       ],
-      "r": "Indivisibilidade permite substituição regular de membros, sem ruptura institucional; independência funcional diz respeito à atuação funcional sem subordinação quanto ao convencimento jurídico.\nFundamento: LC 80/1994, art. 3º; CF, art. 134, § 4º.",
-      "s": "<p>Indivisibilidade permite substituição regular de membros, sem ruptura institucional; independência funcional diz respeito à atuação funcional sem subordinação quanto ao convencimento jurídico.</p><p><b>Fundamento:</b> LC 80/1994, art. 3º; CF, art. 134, § 4º.</p>",
-      "fundamentacao_legal": "LC 80/1994, art. 3º; CF, art. 134, § 4º.",
+      "r": "indivisibilidade — os membros podem substituir-se sem quebra da atuação, pois quem atua é a instituição (LC 80/1994, art. 3º; CF, art. 134, § 4º; na DPE-AM, a substituição entre membros está na LC-AM 01/1990, art. 40).\nFundamento: LC 80/1994, art. 3º; CF, art. 134, § 4º; LC-AM 01/1990, art. 40.",
+      "s": "<p>Trocou o defensor e o caso continua? É a <b>indivisibilidade</b>: quem atende é a Defensoria, não a pessoa.</p><p><b>Fundamento:</b> LC 80/1994, art. 3º; CF, art. 134, § 4º; LC-AM 01/1990, art. 40.</p>",
+      "fundamentacao_legal": "LC 80/1994, art. 3º; CF, art. 134, § 4º; LC-AM 01/1990, art. 40.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
         "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -866,8 +897,22 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em D."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-015",
@@ -880,41 +925,41 @@ window.BU_PREDITIVO_DPE_2027_01={
       "m": "Legislação da Defensoria",
       "t": "LC estadual 01/1990",
       "grupo": "basicas",
-      "e": "Nos termos do caput do art. 4º da Lei Orgânica da Defensoria Pública do Amazonas, o critério para caracterização do necessitado relaciona-se",
+      "e": "Nos termos do caput do art. 4º da Lei Complementar estadual nº 01/1990 (Lei Orgânica da Defensoria Pública do Amazonas), considera-se necessitado aquele cuja insuficiência de recursos não lhe permita pagar",
       "o": [
-        "à insuficiência de recursos para suportar custas e honorários advocatícios sem comprometer o sustento próprio e familiar.",
-        "à existência de condenação judicial anterior e à impossibilidade de constituir advogado por esse motivo.",
-        "à inscrição obrigatória em cadastro municipal de benefícios sociais.",
-        "à residência em comarca do interior do Estado, independentemente da situação econômica.",
-        "ao desemprego, ainda que a pessoa disponha de patrimônio suficiente para custear sua defesa."
+        "as custas processuais e os honorários advocatícios, sem prejuízo do sustento próprio e de sua família.",
+        "as custas processuais e os honorários advocatícios, desde que perceba até três salários mínimos mensais.",
+        "os honorários advocatícios, apenas, sem prejuízo do sustento próprio e de sua família.",
+        "as custas processuais e os honorários periciais, sem prejuízo do sustento próprio e de sua família.",
+        "as custas processuais e os honorários advocatícios, sem prejuízo do próprio sustento, apenas."
       ],
       "a": 0,
       "x": [
-        "O caput do art. 4º considera a incapacidade econômica sem prejuízo do sustento; estar desempregado ou inscrito em cadastro não é condição necessária no referido dispositivo.",
-        "",
-        "",
-        "",
-        ""
+        "Correta: é a redação literal do caput do art. 4º da LC-AM 01/1990.",
+        "Errada: “até três salários mínimos” está no § 1º, como hipótese adicional (“considera-se necessitado, ainda”), e não é condição do caput.",
+        "Errada: o caput fala em custas processuais E honorários advocatícios, não só honorários.",
+        "Errada: o caput fala em honorários advocatícios, não periciais.",
+        "Errada: o caput protege o sustento próprio E da família."
       ],
       "err": [
         "",
-        "",
-        "",
-        "",
-        ""
+        "desde que perceba até três salários mínimos mensais",
+        "apenas",
+        "honorários periciais",
+        "apenas"
       ],
-      "r": "O caput do art. 4º considera a incapacidade econômica sem prejuízo do sustento; estar desempregado ou inscrito em cadastro não é condição necessária no referido dispositivo.\nFundamento: LC-AM 01/1990, art. 4º, caput.",
-      "s": "<p>O caput do art. 4º considera a incapacidade econômica sem prejuízo do sustento; estar desempregado ou inscrito em cadastro não é condição necessária no referido dispositivo.</p><p><b>Fundamento:</b> LC-AM 01/1990, art. 4º, caput.</p>",
-      "fundamentacao_legal": "LC-AM 01/1990, art. 4º, caput.",
+      "r": "é a redação literal do caput do art. 4º da LC-AM 01/1990.\nFundamento: LC-AM 01/1990, art. 4º, caput e § 1º.",
+      "s": "<p>Caput: <b>custas + honorários advocatícios, sem prejuízo do sustento próprio e da família</b>. Os 3 salários mínimos estão no § 1º, como “ainda”.</p><p><b>Fundamento:</b> LC-AM 01/1990, art. 4º, caput e § 1º.</p>",
+      "fundamentacao_legal": "LC-AM 01/1990, art. 4º, caput e § 1º.",
       "fontes_de_revisao": [
         "https://legisla.imprensaoficial.am.gov.br/diario_am/10/1990/3/2056"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -927,8 +972,24 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em A."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-016",
@@ -1002,41 +1063,41 @@ window.BU_PREDITIVO_DPE_2027_01={
       "m": "Conhecimentos Jurídicos e Institucionais",
       "t": "atuação extrajudicial",
       "grupo": "basicas",
-      "e": "Um grupo de moradores hipossuficientes sofre interrupções recorrentes em serviço essencial. A Defensoria avalia convidar a prestadora e os órgãos responsáveis para mediação, sem afastar eventual tutela judicial coletiva. Essa atuação é",
+      "e": "Um grupo de moradores hipossuficientes sofre interrupções recorrentes em serviço essencial. A Defensoria convida a prestadora e os órgãos responsáveis para mediação, sem descartar ação coletiva. Segundo a Lei Complementar nº 80/1994, essa atuação",
       "o": [
-        "obrigatória em substituição à via judicial, mesmo quando a tentativa de composição não produza solução adequada.",
-        "vedada, porque a atuação coletiva se reserva exclusivamente ao Ministério Público.",
-        "incompatível com suas atribuições, pois somente pode atuar após o ajuizamento de ação individual.",
-        "legítima apenas se todos os moradores constituírem a mesma relação processual individual.",
-        "compatível com sua função de privilegiar a composição extrajudicial e promover a defesa coletiva de direitos, se presentes os requisitos legais."
+        "é admitida, mas a ação coletiva só pode ser proposta após o esgotamento da via extrajudicial.",
+        "é vedada, pois a solução extrajudicial de conflitos coletivos cabe apenas ao Ministério Público.",
+        "é admitida, desde que todos os moradores outorguem procuração individual à Defensoria Pública.",
+        "é vedada, pois a Defensoria Pública só atua extrajudicialmente em conflitos individuais.",
+        "é admitida, pois é função institucional promover, prioritariamente, a solução extrajudicial dos litígios."
       ],
       "a": 4,
       "x": [
-        "",
-        "",
-        "",
-        "",
-        "A LC 80 prevê prioridade da solução extrajudicial e tutela coletiva quando cabível; não exclui o Judiciário nem restringe ações coletivas ao MP."
+        "Errada: a LC 80 não exige esgotar a via extrajudicial para propor ação coletiva (art. 4º, VII).",
+        "Errada: promover a solução extrajudicial é função da própria Defensoria (art. 4º, II).",
+        "Errada: na tutela coletiva a Defensoria não depende de procuração de cada morador.",
+        "Errada: a LC 80 prevê atuação coletiva, inclusive ação civil pública (art. 4º, VII e X).",
+        "Correta: LC 80/1994, art. 4º, II — “promover, prioritariamente, a solução extrajudicial dos litígios… por meio de mediação, conciliação…”; e VII — ação civil pública."
       ],
       "err": [
-        "",
-        "",
-        "",
-        "",
+        "só pode ser proposta após o esgotamento",
+        "cabe apenas ao Ministério Público",
+        "outorguem procuração individual",
+        "só atua extrajudicialmente em conflitos individuais",
         ""
       ],
-      "r": "A LC 80 prevê prioridade da solução extrajudicial e tutela coletiva quando cabível; não exclui o Judiciário nem restringe ações coletivas ao MP.\nFundamento: LC 80/1994, art. 4º, II, VII e VIII.",
-      "s": "<p>A LC 80 prevê prioridade da solução extrajudicial e tutela coletiva quando cabível; não exclui o Judiciário nem restringe ações coletivas ao MP.</p><p><b>Fundamento:</b> LC 80/1994, art. 4º, II, VII e VIII.</p>",
-      "fundamentacao_legal": "LC 80/1994, art. 4º, II, VII e VIII.",
+      "r": "LC 80/1994, art. 4º, II — “promover, prioritariamente, a solução extrajudicial dos litígios… por meio de mediação, conciliação…”; e VII — ação civil pública.\nFundamento: LC 80/1994, art. 4º, II e VII.",
+      "s": "<p>Defensoria <b>prioriza o acordo</b> (mediação, conciliação), mas pode entrar com ação coletiva se não der certo. Não precisa esgotar o acordo primeiro.</p><p><b>Fundamento:</b> LC 80/1994, art. 4º, II e VII.</p>",
+      "fundamentacao_legal": "LC 80/1994, art. 4º, II e VII.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -1049,8 +1110,24 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em E."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-018",
@@ -1065,39 +1142,39 @@ window.BU_PREDITIVO_DPE_2027_01={
       "grupo": "basicas",
       "e": "A DPE verifica que atendimentos exclusivamente digitais, embora oferecidos a todos no mesmo formato, vêm excluindo parte da população sem conectividade e pessoas com deficiência. Decide manter diversos canais e oferecer recursos acessíveis. Sob a perspectiva da igualdade material, a medida",
       "o": [
-        "viola a igualdade formal, segundo a qual qualquer diferenciação de procedimento administrativo é proibida.",
-        "procura remover barreiras concretas ao acesso, sem que o reconhecimento de necessidades distintas implique, por si só, discriminação ilícita.",
-        "constitui privilégio pessoal incompatível com o princípio da impessoalidade, ainda que baseada em critérios objetivos.",
-        "torna desnecessária a avaliação de resultados, pois o oferecimento de novos canais assegura automaticamente a igualdade material.",
-        "só será legítima se eliminar definitivamente todos os atendimentos digitais para toda a população."
+        "viola a igualdade formal, pois a Administração deve adotar procedimento idêntico para todos os usuários.",
+        "busca remover barreiras concretas de acesso, e o tratamento diferenciado não configura, por si só, discriminação.",
+        "viola a impessoalidade, pois favorece grupos determinados de usuários com canais de uso exclusivo.",
+        "é compatível com a igualdade material, dispensando, porém, a avaliação posterior dos resultados.",
+        "só é legítima se acompanhada da extinção do atendimento digital, apontado como causa da exclusão."
       ],
       "a": 1,
       "x": [
-        "",
-        "Igualdade material exige atenção às barreiras reais e permite medidas proporcionais para promover participação e acessibilidade.",
-        "",
-        "",
-        ""
+        "Errada: igualdade material admite tratar de modo diferente quem está em situação diferente; não exige procedimento idêntico.",
+        "Correta: oferecer vários canais e recursos acessíveis remove barreiras reais; diferenciar por necessidade concreta não é discriminação (CF, art. 5º, caput; Lei 13.146/2015, art. 4º, § 1º).",
+        "Errada: os canais continuam abertos a todos; não há favorecimento pessoal nem canal exclusivo.",
+        "Errada: política pública continua sujeita a avaliação de resultados.",
+        "Errada: o atendimento digital pode continuar; a medida soma canais, não elimina."
       ],
       "err": [
+        "deve adotar procedimento idêntico para todos",
         "",
-        "",
-        "",
-        "",
-        ""
+        "viola a impessoalidade",
+        "dispensando, porém, a avaliação posterior dos resultados",
+        "acompanhada da extinção do atendimento digital"
       ],
-      "r": "Igualdade material exige atenção às barreiras reais e permite medidas proporcionais para promover participação e acessibilidade.\nFundamento: CF, arts. 3º, III e IV, e 5º, caput; conteúdo institucional do edital.",
-      "s": "<p>Igualdade material exige atenção às barreiras reais e permite medidas proporcionais para promover participação e acessibilidade.</p><p><b>Fundamento:</b> CF, arts. 3º, III e IV, e 5º, caput; conteúdo institucional do edital.</p>",
-      "fundamentacao_legal": "CF, arts. 3º, III e IV, e 5º, caput; conteúdo institucional do edital.",
+      "r": "oferecer vários canais e recursos acessíveis remove barreiras reais; diferenciar por necessidade concreta não é discriminação (CF, art. 5º, caput; Lei 13.146/2015, art. 4º, § 1º).\nFundamento: CF, art. 5º, caput; Lei 13.146/2015, art. 4º, § 1º.",
+      "s": "<p>Igualdade material = <b>tratar diferente quem é diferente, para chegar ao mesmo resultado</b>. Mais canais para quem não tem internet não é privilégio.</p><p><b>Fundamento:</b> CF, art. 5º, caput; Lei 13.146/2015, art. 4º, § 1º.</p>",
+      "fundamentacao_legal": "CF, art. 5º, caput; Lei 13.146/2015, art. 4º, § 1º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -1110,8 +1187,23 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em B."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-019",
@@ -1185,41 +1277,41 @@ window.BU_PREDITIVO_DPE_2027_01={
       "m": "Conhecimentos Jurídicos e Institucionais",
       "t": "ética e inclusão",
       "grupo": "basicas",
-      "e": "Uma pessoa atendida pela Defensoria relata violência motivada por sua orientação sexual e pede que suas informações não sejam divulgadas desnecessariamente. Em sua atuação administrativa, o servidor deve",
+      "e": "Uma pessoa atendida pela Defensoria relata violência motivada por sua orientação sexual e pede que suas informações não sejam divulgadas desnecessariamente. O servidor precisa encaminhar o caso ao núcleo competente. Em sua atuação administrativa, deve",
       "o": [
-        "adotar como regra o compartilhamento integral do relato com qualquer interessado que mencione finalidade pública.",
-        "exigir a divulgação pública do relato como condição de atendimento, em razão do princípio da publicidade.",
-        "acolhê-la sem discriminação, preservar a privacidade das informações e direcionar o atendimento pelos canais institucionais competentes.",
-        "recusar atendimento administrativo enquanto não houver condenação do possível agressor.",
-        "encaminhar o caso exclusivamente com base em suas próprias opiniões acerca da orientação sexual da pessoa."
+        "repassar o relato integral ao núcleo e aos demais setores, pois o sigilo vincula apenas o defensor.",
+        "aguardar autorização escrita da pessoa para fazer qualquer registro interno do atendimento.",
+        "repassar ao núcleo apenas as informações necessárias ao atendimento, registrando o pedido de sigilo.",
+        "repassar o caso sem registrar a orientação sexual, ainda que ela seja a causa da violência relatada.",
+        "encaminhar o caso à autoridade policial antes de qualquer providência interna, por se tratar de crime."
       ],
       "a": 2,
       "x": [
-        "",
-        "",
-        "A impessoalidade, a dignidade e o respeito à privacidade orientam o atendimento; publicidade administrativa não significa exposição irrestrita de dados pessoais.",
-        "",
-        ""
+        "Errada: o dever de sigilo alcança o servidor; repassar a todos os setores viola a necessidade (Lei 13.709/2018, art. 6º, III).",
+        "Errada: o registro interno é necessário para o atendimento; o que se protege é a divulgação desnecessária.",
+        "Correta: orientação sexual é dado pessoal sensível (Lei 13.709/2018, art. 5º, II); o tratamento se limita ao necessário (art. 6º, III), preservando a intimidade (CF, art. 5º, X).",
+        "Errada: se a orientação sexual é a causa da violência, a informação é necessária ao atendimento; omiti-la prejudica o caso.",
+        "Errada: o atendimento institucional não depende de prévio encaminhamento policial, que fica a critério da vítima e da orientação jurídica."
       ],
       "err": [
+        "pois o sigilo vincula apenas o defensor",
+        "para fazer qualquer registro interno",
         "",
-        "",
-        "",
-        "",
-        ""
+        "sem registrar a orientação sexual",
+        "antes de qualquer providência interna"
       ],
-      "r": "A impessoalidade, a dignidade e o respeito à privacidade orientam o atendimento; publicidade administrativa não significa exposição irrestrita de dados pessoais.\nFundamento: CF, arts. 1º, III, 3º, IV, 5º, X, e 37, caput; ética institucional.",
-      "s": "<p>A impessoalidade, a dignidade e o respeito à privacidade orientam o atendimento; publicidade administrativa não significa exposição irrestrita de dados pessoais.</p><p><b>Fundamento:</b> CF, arts. 1º, III, 3º, IV, 5º, X, e 37, caput; ética institucional.</p>",
-      "fundamentacao_legal": "CF, arts. 1º, III, 3º, IV, 5º, X, e 37, caput; ética institucional.",
+      "r": "orientação sexual é dado pessoal sensível (Lei 13.709/2018, art. 5º, II); o tratamento se limita ao necessário (art. 6º, III), preservando a intimidade (CF, art. 5º, X).\nFundamento: CF, art. 5º, X; Lei 13.709/2018, arts. 5º, II, e 6º, III.",
+      "s": "<p>Dado sensível: <b>passa só o necessário, para quem precisa</b>, e registra o pedido de sigilo.</p><p><b>Fundamento:</b> CF, art. 5º, X; Lei 13.709/2018, arts. 5º, II, e 6º, III.</p>",
+      "fundamentacao_legal": "CF, art. 5º, X; Lei 13.709/2018, arts. 5º, II, e 6º, III.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -1232,8 +1324,24 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em C."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-021",
@@ -1733,39 +1841,39 @@ window.BU_PREDITIVO_DPE_2027_01={
       "grupo": "especificas",
       "e": "Na instrução de aquisição de equipamento exclusivo, o agente constatou, por documentação idônea, que o objeto somente poderia ser fornecido por empresa exclusiva, sem possibilidade de competição e sem mera preferência por marca. Nesse caso, a contratação direta pode fundamentar-se em",
       "o": [
-        "licitação dispensada por alienação de bem móvel.",
-        "inexigibilidade, em razão da inviabilidade de competição, observadas as exigências de instrução.",
-        "dispensa por emergência, independentemente da demonstração da situação emergencial.",
-        "dispensa, obrigatoriamente, por pequeno valor, ainda que o preço exceda o limite legal.",
-        "inexigibilidade fundada exclusivamente na conveniência administrativa, mesmo se houver concorrentes."
+        "dispensa de licitação, por se tratar de aquisição de equipamento de valor elevado.",
+        "inexigibilidade de licitação, por inviabilidade de competição, comprovada a exclusividade.",
+        "dispensa de licitação, por emergência, diante da urgência no atendimento da demanda.",
+        "dispensa de licitação, por se tratar de equipamento com fornecedor exclusivo.",
+        "inexigibilidade de licitação, por preferência de marca devidamente justificada."
       ],
       "a": 1,
       "x": [
-        "",
-        "O art. 74, I e § 1º, admite inexigibilidade por fornecedor exclusivo mediante demonstração idônea, vedada preferência por marca específica.",
-        "",
-        "",
-        ""
+        "Errada: valor elevado não é hipótese de dispensa; ao contrário, a dispensa por valor é para valores baixos (art. 75, I e II).",
+        "Correta: Lei 14.133/2021, art. 74, I — inexigível a licitação para aquisição de bens que só possam ser fornecidos por produtor, empresa ou representante comercial exclusivos.",
+        "Errada: o enunciado não descreve emergência; e a dispensa emergencial exige demonstrá-la (art. 75, VIII).",
+        "Errada: fornecedor exclusivo gera INexigibilidade (competição inviável), não dispensa.",
+        "Errada: o art. 74, § 1º, veda a preferência por marca específica."
       ],
       "err": [
+        "por se tratar de aquisição de equipamento de valor elevado",
         "",
-        "",
-        "",
-        "",
-        ""
+        "por emergência",
+        "dispensa de licitação",
+        "por preferência de marca"
       ],
-      "r": "O art. 74, I e § 1º, admite inexigibilidade por fornecedor exclusivo mediante demonstração idônea, vedada preferência por marca específica.\nFundamento: Lei 14.133/2021, arts. 72 e 74, I e § 1º.",
-      "s": "<p>O art. 74, I e § 1º, admite inexigibilidade por fornecedor exclusivo mediante demonstração idônea, vedada preferência por marca específica.</p><p><b>Fundamento:</b> Lei 14.133/2021, arts. 72 e 74, I e § 1º.</p>",
-      "fundamentacao_legal": "Lei 14.133/2021, arts. 72 e 74, I e § 1º.",
+      "r": "Lei 14.133/2021, art. 74, I — inexigível a licitação para aquisição de bens que só possam ser fornecidos por produtor, empresa ou representante comercial exclusivos.\nFundamento: Lei 14.133/2021, art. 74, I e § 1º.",
+      "s": "<p><b>Só um pode fornecer = não dá para competir = INEXIGIBILIDADE.</b> Dispensa é quando daria para licitar, mas a lei deixa não licitar.</p><p><b>Fundamento:</b> Lei 14.133/2021, art. 74, I e § 1º.</p>",
+      "fundamentacao_legal": "Lei 14.133/2021, art. 74, I e § 1º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -1778,8 +1886,23 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em B."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-030",
@@ -1975,41 +2098,41 @@ window.BU_PREDITIVO_DPE_2027_01={
       "m": "Direito Administrativo",
       "t": "registro de preços",
       "grupo": "especificas",
-      "e": "Uma unidade promove procedimento para registro de preços e futura contratação de materiais de expediente. Uma empresa com preço registrado exige que a Administração adquira imediatamente toda a quantidade estimada. À luz da Lei nº 14.133/2021, a exigência",
+      "e": "Uma unidade promove procedimento para registro de preços e futura contratação de materiais de expediente. Uma empresa com preço registrado exige que a Administração adquira imediatamente toda a quantidade estimada. Nos termos da Lei nº 14.133/2021, a existência de preços registrados",
       "o": [
-        "não procede porque o fornecedor também fica livre para descumprir as condições registradas a qualquer momento.",
-        "procede, pois a ata equivale necessariamente a contrato de aquisição integral e imediata do objeto.",
-        "procede se a unidade tiver realizado pesquisa de preços, ainda que não haja demanda efetiva.",
-        "procede, salvo decisão judicial que desconstitua a ata.",
-        "não procede, pois a existência de preços registrados implica compromisso de fornecimento nas condições estabelecidas, mas não obriga a Administração a contratar."
+        "obriga a Administração a contratar, mas lhe permite escolher o momento da aquisição.",
+        "obriga a Administração a contratar, ao menos, metade da quantidade estimada na ata.",
+        "implica compromisso de fornecimento e veda licitação específica para o mesmo objeto.",
+        "não implica compromisso de fornecimento, nem obriga a Administração a contratar.",
+        "implica compromisso de fornecimento, mas não obriga a Administração a contratar."
       ],
       "a": 4,
       "x": [
-        "",
-        "",
-        "",
-        "",
-        "O registro compromete o fornecedor, mas não obriga a Administração a realizar a contratação; eventual licitação específica deve ser motivada."
+        "Errada: a ata não obriga a Administração a contratar (art. 83).",
+        "Errada: não existe percentual mínimo obrigatório de compra na Lei 14.133.",
+        "Errada: o art. 83 faculta licitação específica, desde que motivada.",
+        "Errada: o fornecedor fica comprometido a fornecer nas condições registradas.",
+        "Correta: Lei 14.133/2021, art. 83 — “implicará compromisso de fornecimento nas condições estabelecidas, mas não obrigará a Administração a contratar”."
       ],
       "err": [
-        "",
-        "",
-        "",
-        "",
+        "obriga a Administração a contratar",
+        "ao menos, metade da quantidade estimada",
+        "veda licitação específica",
+        "não implica compromisso de fornecimento",
         ""
       ],
-      "r": "O registro compromete o fornecedor, mas não obriga a Administração a realizar a contratação; eventual licitação específica deve ser motivada.\nFundamento: Lei 14.133/2021, art. 83.",
-      "s": "<p>O registro compromete o fornecedor, mas não obriga a Administração a realizar a contratação; eventual licitação específica deve ser motivada.</p><p><b>Fundamento:</b> Lei 14.133/2021, art. 83.</p>",
+      "r": "Lei 14.133/2021, art. 83 — “implicará compromisso de fornecimento nas condições estabelecidas, mas não obrigará a Administração a contratar”.\nFundamento: Lei 14.133/2021, art. 83.",
+      "s": "<p>Ata de registro de preços: <b>o fornecedor fica preso, a Administração não</b>.</p><p><b>Fundamento:</b> Lei 14.133/2021, art. 83.</p>",
       "fundamentacao_legal": "Lei 14.133/2021, art. 83.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -2022,8 +2145,24 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em E."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-034",
@@ -2219,7 +2358,7 @@ window.BU_PREDITIVO_DPE_2027_01={
       "m": "Direito Constitucional",
       "t": "direitos sociais",
       "grupo": "especificas",
-      "e": "A respeito dos direitos dos trabalhadores urbanos e rurais previstos na CF, considere: I. A remuneração do serviço extraordinário deve superar a normal em, no mínimo, cinquenta por cento. II. É assegurada remuneração do trabalho noturno superior à do diurno. III. A CF determina jornada normal não superior a seis horas diárias e trinta e seis semanais para todos os trabalhadores. Está correto o que se afirma APENAS em",
+      "e": "Sobre os direitos dos trabalhadores urbanos e rurais, considere a redação da Constituição Federal vigente em 30/10/2026: I. A remuneração do serviço extraordinário deve superar a normal em, no mínimo, cinquenta por cento. II. A duração do trabalho normal não pode ser superior a oito horas diárias e quarenta horas semanais, facultada a compensação de horários mediante acordo ou convenção coletiva. III. É assegurado repouso semanal remunerado de um dia, preferencialmente aos domingos. Está correto o que se afirma APENAS em",
       "o": [
         "II.",
         "III.",
@@ -2229,31 +2368,32 @@ window.BU_PREDITIVO_DPE_2027_01={
       ],
       "a": 4,
       "x": [
-        "",
-        "",
-        "",
-        "",
-        "A jornada ordinária constitucional não excede oito horas diárias e quarenta e quatro semanais; seis horas é regra própria de turnos ininterruptos de revezamento, salvo negociação coletiva."
+        "Errada: o item I também é correto (CF, art. 7º, XVI).",
+        "Errada: o item III é falso — a EC 141/2026 passou o repouso semanal remunerado para 2 dias.",
+        "Errada: inclui o III, que é falso.",
+        "Errada: inclui o III, que é falso, e deixa de fora o I, que é correto.",
+        "Correta: I — art. 7º, XVI; II — art. 7º, XIII, com a redação da EC 141/2026 (“8 (oito) horas diárias e 40 (quarenta) horas semanais”). III é falso: art. 7º, XV, com a redação da EC 141/2026 — “repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos”."
       ],
       "err": [
-        "",
-        "",
-        "",
-        "",
+        "II",
+        "III",
+        "I e III",
+        "II e III",
         ""
       ],
-      "r": "A jornada ordinária constitucional não excede oito horas diárias e quarenta e quatro semanais; seis horas é regra própria de turnos ininterruptos de revezamento, salvo negociação coletiva.\nFundamento: CF, art. 7º, IX, XIII, XIV e XVI.",
-      "s": "<p>A jornada ordinária constitucional não excede oito horas diárias e quarenta e quatro semanais; seis horas é regra própria de turnos ininterruptos de revezamento, salvo negociação coletiva.</p><p><b>Fundamento:</b> CF, art. 7º, IX, XIII, XIV e XVI.</p>",
-      "fundamentacao_legal": "CF, art. 7º, IX, XIII, XIV e XVI.",
+      "r": "I — art. 7º, XVI; II — art. 7º, XIII, com a redação da EC 141/2026 (“8 (oito) horas diárias e 40 (quarenta) horas semanais”). III é falso: art. 7º, XV, com a redação da EC 141/2026 — “repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos”.\nFundamento: CF, art. 7º, XIII, XV e XVI (redação da EC 141/2026); EC 141/2026, arts. 6º e 10.",
+      "s": "<p>EC 141/2026 (16/10/2026): <b>8 h por dia, 40 h por semana e 2 dias de repouso</b>. Antes eram 44 h e 1 dia.</p><p>💭 Curiosidade: a EC 141/2026 tem transição (art. 6º): até 42 h semanais a partir de 16/12/2026 e até 40 h a partir de 16/12/2027. O inciso XV (2 dias de repouso) só passou a vigorar 2 meses após a publicação (art. 10, I). Se a questão pedir o texto da CF, vale 40 h e 2 dias; se pedir a regra de transição, vale 42 h.</p><p><b>Fundamento:</b> CF, art. 7º, XIII, XV e XVI (redação da EC 141/2026); EC 141/2026, arts. 6º e 10.</p>",
+      "fundamentacao_legal": "CF, art. 7º, XIII, XV e XVI (redação da EC 141/2026); EC 141/2026, arts. 6º e 10.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+        "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -2266,8 +2406,24 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em E."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-038",
@@ -2290,31 +2446,31 @@ window.BU_PREDITIVO_DPE_2027_01={
       ],
       "a": 2,
       "x": [
-        "",
-        "",
-        "Registro em repartição brasileira competente satisfaz uma das hipóteses de nacionalidade originária de filho de pai brasileiro ou mãe brasileira nascido no exterior.",
-        "",
-        ""
+        "Errada: após a EC 131/2023, o art. 12, § 4º, só prevê perda por cancelamento da naturalização ou por pedido expresso; obter outra nacionalidade não faz perder automaticamente.",
+        "Errada: basta pai OU mãe brasileira (art. 12, I, c).",
+        "Correta: CF, art. 12, I, c — nascido no estrangeiro de pai brasileiro ou de mãe brasileira, desde que registrado em repartição brasileira competente, é brasileiro nato.",
+        "Errada: não é naturalização; é nacionalidade originária (nato).",
+        "Errada: a opção depois da maioridade é a 2ª hipótese da alínea c, para quem NÃO foi registrado e vem residir no Brasil."
       ],
       "err": [
+        "perde automaticamente",
+        "ambos os seus pais",
         "",
-        "",
-        "",
-        "",
-        ""
+        "brasileiro naturalizado",
+        "optar por ela depois da maioridade"
       ],
-      "r": "Registro em repartição brasileira competente satisfaz uma das hipóteses de nacionalidade originária de filho de pai brasileiro ou mãe brasileira nascido no exterior.\nFundamento: CF, art. 12, I, c; com EC 131/2023.",
-      "s": "<p>Registro em repartição brasileira competente satisfaz uma das hipóteses de nacionalidade originária de filho de pai brasileiro ou mãe brasileira nascido no exterior.</p><p><b>Fundamento:</b> CF, art. 12, I, c; com EC 131/2023.</p>",
-      "fundamentacao_legal": "CF, art. 12, I, c; com EC 131/2023.",
+      "r": "CF, art. 12, I, c — nascido no estrangeiro de pai brasileiro ou de mãe brasileira, desde que registrado em repartição brasileira competente, é brasileiro nato.\nFundamento: CF, art. 12, I, c, e § 4º (redação da EC 131/2023).",
+      "s": "<p>Filho de brasileiro(a) nascido fora: <b>registrou no consulado = nato</b>. Não registrou = vem morar no Brasil e opta depois dos 18.</p><p><b>Fundamento:</b> CF, art. 12, I, c, e § 4º (redação da EC 131/2023).</p>",
+      "fundamentacao_legal": "CF, art. 12, I, c, e § 4º (redação da EC 131/2023).",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -2327,8 +2483,22 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em C."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-039",
@@ -2710,39 +2880,39 @@ window.BU_PREDITIVO_DPE_2027_01={
       "grupo": "especificas",
       "e": "Uma comissão parlamentar de inquérito é criada pela Câmara dos Deputados mediante requerimento de um terço de seus membros, para apuração de fato determinado e por prazo certo. Conforme a CF, a CPI",
       "o": [
-        "possui competência privativa para decretar interceptação telefônica, independentemente de autorização judicial.",
-        "depende de autorização prévia do Presidente da República para iniciar investigações.",
-        "pode ser criada para apurar fatos genéricos por prazo indeterminado se requerida por um terço dos membros.",
-        "pode impor condenação penal definitiva aos investigados por voto de maioria absoluta.",
-        "tem poderes investigatórios próprios das autoridades judiciais, sem que isso lhe confira competência para proferir condenação criminal."
+        "pode determinar interceptação telefônica, por possuir poderes próprios das autoridades judiciais.",
+        "pode decretar a prisão preventiva de investigados, por possuir poderes de investigação judicial.",
+        "pode ser criada para apurar fato determinado, por prazo indeterminado, se requerida por um terço.",
+        "promove ela própria a responsabilidade civil ou criminal dos infratores, ao fim dos trabalhos.",
+        "encaminha suas conclusões, se for o caso, ao Ministério Público, para que promova a responsabilidade dos infratores."
       ],
       "a": 4,
       "x": [
-        "",
-        "",
-        "",
-        "",
-        "A CPI investiga, nos limites constitucionais, e encaminha conclusões quando cabível; não julga penalmente e não exerce atos sujeitos à reserva de jurisdição."
+        "Errada: interceptação telefônica depende de ordem judicial (CF, art. 5º, XII); é cláusula de reserva de jurisdição, fora do alcance da CPI.",
+        "Errada: prisão preventiva também é reservada ao juiz; a CPI só pode prender em flagrante, como qualquer pessoa.",
+        "Errada: a CPI exige fato determinado E prazo certo (art. 58, § 3º).",
+        "Errada: a CPI não processa nem condena; quem promove a responsabilidade é o Ministério Público.",
+        "Correta: CF, art. 58, § 3º — as conclusões, se for o caso, são encaminhadas ao Ministério Público, para que promova a responsabilidade civil ou criminal dos infratores."
       ],
       "err": [
-        "",
-        "",
-        "",
-        "",
+        "pode determinar interceptação telefônica",
+        "pode decretar a prisão preventiva",
+        "por prazo indeterminado",
+        "promove ela própria",
         ""
       ],
-      "r": "A CPI investiga, nos limites constitucionais, e encaminha conclusões quando cabível; não julga penalmente e não exerce atos sujeitos à reserva de jurisdição.\nFundamento: CF, art. 58, § 3º; reserva de jurisdição.",
-      "s": "<p>A CPI investiga, nos limites constitucionais, e encaminha conclusões quando cabível; não julga penalmente e não exerce atos sujeitos à reserva de jurisdição.</p><p><b>Fundamento:</b> CF, art. 58, § 3º; reserva de jurisdição.</p>",
-      "fundamentacao_legal": "CF, art. 58, § 3º; reserva de jurisdição.",
+      "r": "CF, art. 58, § 3º — as conclusões, se for o caso, são encaminhadas ao Ministério Público, para que promova a responsabilidade civil ou criminal dos infratores.\nFundamento: CF, art. 58, § 3º; art. 5º, XII.",
+      "s": "<p>CPI <b>investiga e manda para o MP</b>. Não condena, não grampeia telefone, não decreta prisão preventiva.</p><p><b>Fundamento:</b> CF, art. 58, § 3º; art. 5º, XII.</p>",
+      "fundamentacao_legal": "CF, art. 58, § 3º; art. 5º, XII.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -2755,8 +2925,23 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em E."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-046",
@@ -3426,41 +3611,41 @@ window.BU_PREDITIVO_DPE_2027_01={
       "m": "Administração",
       "t": "governança e accountability",
       "grupo": "especificas",
-      "e": "A alta administração de uma organização pública define mecanismos de direção, avaliação e monitoramento. Os gestores, por sua vez, implementam ações, acompanham indicadores e prestam contas dos resultados, submetendo-se à responsabilização cabível. A descrição distingue",
+      "e": "Segundo o Referencial Básico de Governança Organizacional do Tribunal de Contas da União, as funções de avaliar, direcionar e monitorar e as funções de planejar, executar e controlar correspondem, respectivamente,",
       "o": [
-        "governança de gestão porque a primeira executa rotinas e a segunda exclusivamente define a direção institucional.",
-        "accountability de transparência porque a primeira dispensa a possibilidade de responsabilização e envolve somente comunicação informal.",
-        "gestão pública de governança porque a segunda se limita ao cumprimento de formalidades contábeis.",
-        "governança, relacionada a avaliar, direcionar e monitorar, de gestão, relacionada a planejar, executar e controlar; a prestação de contas é elemento da accountability.",
-        "governança pública de controle porque a primeira elimina a necessidade de monitorar a execução das políticas."
+        "à gestão e à governança.",
+        "à accountability e à gestão.",
+        "à governança e ao controle interno.",
+        "à governança e à gestão.",
+        "à gestão e ao controle interno."
       ],
       "a": 3,
       "x": [
-        "",
-        "",
-        "",
-        "Governança direciona e monitora; gestão realiza as atividades; accountability abrange prestação de contas, justificativa e responsabilização.",
-        ""
+        "Errada: inverte — avaliar, direcionar e monitorar é governança.",
+        "Errada: accountability é prestação de contas e responsabilização, não o trio avaliar-direcionar-monitorar.",
+        "Errada: planejar, executar e controlar é gestão, não controle interno.",
+        "Correta: no Referencial do TCU, governança = avaliar, direcionar e monitorar; gestão = planejar, executar e controlar.",
+        "Errada: inverte a governança e troca a gestão por controle interno."
       ],
       "err": [
+        "à gestão e à governança",
+        "à accountability",
+        "ao controle interno",
         "",
-        "",
-        "",
-        "",
-        ""
+        "à gestão e ao controle interno"
       ],
-      "r": "Governança direciona e monitora; gestão realiza as atividades; accountability abrange prestação de contas, justificativa e responsabilização.\nFundamento: Referencial Básico de Governança Organizacional do TCU.",
-      "s": "<p>Governança direciona e monitora; gestão realiza as atividades; accountability abrange prestação de contas, justificativa e responsabilização.</p><p><b>Fundamento:</b> Referencial Básico de Governança Organizacional do TCU.</p>",
-      "fundamentacao_legal": "Referencial Básico de Governança Organizacional do TCU.",
+      "r": "no Referencial do TCU, governança = avaliar, direcionar e monitorar; gestão = planejar, executar e controlar.\nFundamento: TCU, Referencial Básico de Governança Organizacional, 3ª ed.",
+      "s": "<p><b>Governança dirige (ADM: Avaliar, Direcionar, Monitorar). Gestão faz (PEC: Planejar, Executar, Controlar).</b></p><p><b>Fundamento:</b> TCU, Referencial Básico de Governança Organizacional, 3ª ed.</p>",
+      "fundamentacao_legal": "TCU, Referencial Básico de Governança Organizacional, 3ª ed.",
       "fontes_de_revisao": [
         "https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -3473,8 +3658,24 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em D."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-058",
@@ -3489,39 +3690,39 @@ window.BU_PREDITIVO_DPE_2027_01={
       "grupo": "especificas",
       "e": "Na elaboração da LOA, propõe-se incluir dispositivo relativo à alteração de norma de pessoal sem relação com previsão da receita ou fixação da despesa. A proposta, em regra,",
       "o": [
-        "contraria o princípio da exclusividade, que admite exceções constitucionais referentes à autorização de créditos suplementares e contratação de operações de crédito, inclusive por ARO.",
-        "está de acordo com o princípio do orçamento bruto, que permite incluir qualquer disposição legislativa na peça orçamentária.",
-        "viola exclusivamente o princípio da anualidade, pois a norma de pessoal teria efeitos permanentes.",
-        "é admitida pelo princípio da universalidade, que exige incluir na LOA toda matéria administrativa.",
-        "está de acordo com a exclusividade, pois essa regra apenas exige uma lei orçamentária por ente."
+        "contraria o princípio da exclusividade, que admite autorização de créditos suplementares e de operações de crédito.",
+        "atende ao princípio do orçamento bruto, que admite a inclusão de matéria estranha à receita e à despesa.",
+        "contraria apenas o princípio da anualidade, porque a norma de pessoal produziria efeitos permanentes.",
+        "atende ao princípio da universalidade, que exige incluir na LOA toda matéria administrativa do ente.",
+        "atende ao princípio da exclusividade, que exige apenas uma lei orçamentária para cada ente."
       ],
       "a": 0,
       "x": [
-        "A LOA não pode conter matéria estranha à previsão da receita e fixação da despesa, ressalvadas as exceções constitucionais expressas.",
-        "",
-        "",
-        "",
-        ""
+        "Correta: CF, art. 165, § 8º — a LOA não conterá dispositivo estranho à previsão da receita e à fixação da despesa, salvo autorização para créditos suplementares e operações de crédito, ainda que por ARO.",
+        "Errada: orçamento bruto exige receitas e despesas pelo valor total, sem deduções; nada a ver com matéria estranha.",
+        "Errada: o princípio violado é a exclusividade, não “apenas” a anualidade.",
+        "Errada: universalidade = todas as receitas e despesas na LOA, não toda matéria administrativa.",
+        "Errada: “uma lei por ente” é o princípio da unidade, não da exclusividade."
       ],
       "err": [
         "",
-        "",
-        "",
-        "",
-        ""
+        "que admite a inclusão de matéria estranha à receita e à despesa",
+        "apenas o princípio da anualidade",
+        "toda matéria administrativa do ente",
+        "exige apenas uma lei orçamentária"
       ],
-      "r": "A LOA não pode conter matéria estranha à previsão da receita e fixação da despesa, ressalvadas as exceções constitucionais expressas.\nFundamento: CF, art. 165, § 8º.",
-      "s": "<p>A LOA não pode conter matéria estranha à previsão da receita e fixação da despesa, ressalvadas as exceções constitucionais expressas.</p><p><b>Fundamento:</b> CF, art. 165, § 8º.</p>",
+      "r": "CF, art. 165, § 8º — a LOA não conterá dispositivo estranho à previsão da receita e à fixação da despesa, salvo autorização para créditos suplementares e operações de crédito, ainda que por ARO.\nFundamento: CF, art. 165, § 8º.",
+      "s": "<p><b>Exclusividade: LOA só fala de receita e despesa.</b> Exceções: créditos suplementares e operações de crédito (até ARO).</p><p><b>Fundamento:</b> CF, art. 165, § 8º.</p>",
       "fundamentacao_legal": "CF, art. 165, § 8º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null
+        "status": "corrigida",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/dpe-am-2027-01/PARECER-CLAUDE.md — corrigida pelo Claude; falta conferência do ChatGPT (não liberar até 'aprovada')"
       },
       "historico_revisoes": [
         {
@@ -3534,8 +3735,23 @@ window.BU_PREDITIVO_DPE_2027_01={
             "r"
           ],
           "resumo": "Elaboração autoral e revisão interna; revisão independente e comentários A–E pendentes."
+        },
+        {
+          "data": "2026-12-20",
+          "autor": "Claude",
+          "campos": [
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "status_legislativo"
+          ],
+          "resumo": "Correção do parecer Claude (estilo FCC/fundamento/lei atualizada); gabarito mantido em A."
         }
-      ]
+      ],
+      "data_ultima_revisao": "2026-12-20"
     },
     {
       "id": "dpe27-preditivo01-059",

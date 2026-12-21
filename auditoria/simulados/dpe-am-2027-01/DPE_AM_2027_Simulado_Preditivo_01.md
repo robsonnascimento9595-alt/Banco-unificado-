@@ -44,15 +44,15 @@ Uma boa administração não precisa escolher entre números e pessoas. Precisa,
 
 **02.** No segundo parágrafo do Texto I, a expressão “Esse tempo” retoma
 
-(A) a duração prevista na jornada de trabalho de cada servidor.
+(A) o tempo de espera entre a retirada da senha e a chamada ao balcão.
 
-(B) o tempo consumido pelo usuário para superar dificuldades antes de efetivamente receber atendimento.
+(B) o tempo gasto pelo usuário com obstáculos anteriores à chegada ao atendimento.
 
-(C) o intervalo entre a retirada da senha e a chamada ao balcão, exclusivamente.
+(C) o tempo de atendimento registrado na planilha a cada senha chamada.
 
-(D) o tempo que o cidadão economiza quando utiliza a internet.
+(D) o tempo que a equipe gasta para elaborar os gráficos semanais.
 
-(E) o período reservado à elaboração dos indicadores pelos servidores.
+(E) o tempo que o usuário economiza ao buscar informações por telefone.
 
 **03.** No trecho “Embora a planilha registrasse um atendimento rápido, a experiência de quem chegara até ali não poderia ser chamada de breve”, preservam-se a correlação verbal e a relação lógica em:
 
@@ -187,17 +187,17 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 ---
 ## Legislação da Defensoria
 
-**13.** O Governador de determinado Estado sustenta que a Defensoria Pública estadual não pode formular sua própria proposta orçamentária, por integrar a Administração Pública. À luz da Constituição Federal, essa tese
+**13.** O Governador de determinado Estado sustenta que a Defensoria Pública estadual não pode formular sua própria proposta orçamentária, por integrar a Administração Pública. A tese não procede, pois, nos termos do art. 134, § 2º, da Constituição Federal, às Defensorias Públicas Estaduais são asseguradas
 
-(A) não procede, pois apenas a inclusão da Defensoria no Poder Judiciário autoriza elaborar proposta orçamentária.
+(A) autonomia funcional e administrativa, cabendo ao Poder Executivo a iniciativa de sua proposta orçamentária.
 
-(B) procede, salvo se houver autorização expressa do Tribunal de Justiça para elaborar proposta própria.
+(B) autonomia funcional, administrativa e financeira, com proposta orçamentária livre dos limites da LDO.
 
-(C) procede, pois a autonomia funcional assegurada aos defensores não alcança a instituição.
+(C) autonomia administrativa e a iniciativa de sua proposta orçamentária, sujeita à aprovação do Tribunal de Justiça.
 
-(D) não procede, porque a Defensoria possui soberania orçamentária e pode fixar dotações independentemente da LDO.
+(D) autonomia funcional e a iniciativa de sua proposta orçamentária, dentro dos limites da lei orçamentária anual.
 
-(E) não procede, pois à Defensoria estadual se asseguram autonomia funcional e administrativa e iniciativa de sua proposta orçamentária, nos limites da LDO e observada a disciplina constitucional pertinente.
+(E) autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária, dentro dos limites da LDO.
 
 **14.** Em uma unidade, o defensor responsável pelo caso foi regularmente substituído por outro membro da instituição. O assistido foi informado de que o atendimento continuaria, sem depender da identidade da pessoa física do defensor, observadas as regras de atribuição. O princípio institucional que mais diretamente explica essa continuidade é a
 
@@ -211,17 +211,17 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) independência funcional.
 
-**15.** Nos termos do caput do art. 4º da Lei Orgânica da Defensoria Pública do Amazonas, o critério para caracterização do necessitado relaciona-se
+**15.** Nos termos do caput do art. 4º da Lei Complementar estadual nº 01/1990 (Lei Orgânica da Defensoria Pública do Amazonas), considera-se necessitado aquele cuja insuficiência de recursos não lhe permita pagar
 
-(A) à insuficiência de recursos para suportar custas e honorários advocatícios sem comprometer o sustento próprio e familiar.
+(A) as custas processuais e os honorários advocatícios, sem prejuízo do sustento próprio e de sua família.
 
-(B) à existência de condenação judicial anterior e à impossibilidade de constituir advogado por esse motivo.
+(B) as custas processuais e os honorários advocatícios, desde que perceba até três salários mínimos mensais.
 
-(C) à inscrição obrigatória em cadastro municipal de benefícios sociais.
+(C) os honorários advocatícios, apenas, sem prejuízo do sustento próprio e de sua família.
 
-(D) à residência em comarca do interior do Estado, independentemente da situação econômica.
+(D) as custas processuais e os honorários periciais, sem prejuízo do sustento próprio e de sua família.
 
-(E) ao desemprego, ainda que a pessoa disponha de patrimônio suficiente para custear sua defesa.
+(E) as custas processuais e os honorários advocatícios, sem prejuízo do próprio sustento, apenas.
 
 **16.** A Lei estadual nº 8.345/2026 alterou o adicional de desempenho (ADE) previsto na Lei nº 4.077/2014. Com fundamento na nova redação do art. 31, considere: I. O ADE é vantagem de natureza indenizatória, vinculada à avaliação periódica e ao alcance de metas setoriais aprovadas pelo Conselho Superior. II. A lei prevê três níveis de desempenho, correspondendo cada um a 5% dos vencimentos. III. Os valores habituais do ADE incorporam-se automaticamente aos vencimentos. Está correto o que se afirma APENAS em
 
@@ -238,29 +238,29 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 ---
 ## Conhecimentos Jurídicos e Institucionais
 
-**17.** Um grupo de moradores hipossuficientes sofre interrupções recorrentes em serviço essencial. A Defensoria avalia convidar a prestadora e os órgãos responsáveis para mediação, sem afastar eventual tutela judicial coletiva. Essa atuação é
+**17.** Um grupo de moradores hipossuficientes sofre interrupções recorrentes em serviço essencial. A Defensoria convida a prestadora e os órgãos responsáveis para mediação, sem descartar ação coletiva. Segundo a Lei Complementar nº 80/1994, essa atuação
 
-(A) obrigatória em substituição à via judicial, mesmo quando a tentativa de composição não produza solução adequada.
+(A) é admitida, mas a ação coletiva só pode ser proposta após o esgotamento da via extrajudicial.
 
-(B) vedada, porque a atuação coletiva se reserva exclusivamente ao Ministério Público.
+(B) é vedada, pois a solução extrajudicial de conflitos coletivos cabe apenas ao Ministério Público.
 
-(C) incompatível com suas atribuições, pois somente pode atuar após o ajuizamento de ação individual.
+(C) é admitida, desde que todos os moradores outorguem procuração individual à Defensoria Pública.
 
-(D) legítima apenas se todos os moradores constituírem a mesma relação processual individual.
+(D) é vedada, pois a Defensoria Pública só atua extrajudicialmente em conflitos individuais.
 
-(E) compatível com sua função de privilegiar a composição extrajudicial e promover a defesa coletiva de direitos, se presentes os requisitos legais.
+(E) é admitida, pois é função institucional promover, prioritariamente, a solução extrajudicial dos litígios.
 
 **18.** A DPE verifica que atendimentos exclusivamente digitais, embora oferecidos a todos no mesmo formato, vêm excluindo parte da população sem conectividade e pessoas com deficiência. Decide manter diversos canais e oferecer recursos acessíveis. Sob a perspectiva da igualdade material, a medida
 
-(A) viola a igualdade formal, segundo a qual qualquer diferenciação de procedimento administrativo é proibida.
+(A) viola a igualdade formal, pois a Administração deve adotar procedimento idêntico para todos os usuários.
 
-(B) procura remover barreiras concretas ao acesso, sem que o reconhecimento de necessidades distintas implique, por si só, discriminação ilícita.
+(B) busca remover barreiras concretas de acesso, e o tratamento diferenciado não configura, por si só, discriminação.
 
-(C) constitui privilégio pessoal incompatível com o princípio da impessoalidade, ainda que baseada em critérios objetivos.
+(C) viola a impessoalidade, pois favorece grupos determinados de usuários com canais de uso exclusivo.
 
-(D) torna desnecessária a avaliação de resultados, pois o oferecimento de novos canais assegura automaticamente a igualdade material.
+(D) é compatível com a igualdade material, dispensando, porém, a avaliação posterior dos resultados.
 
-(E) só será legítima se eliminar definitivamente todos os atendimentos digitais para toda a população.
+(E) só é legítima se acompanhada da extinção do atendimento digital, apontado como causa da exclusão.
 
 **19.** Em reunião sobre políticas de inclusão, são formuladas três proposições: I. Medidas de ação afirmativa podem contribuir para corrigir desigualdades históricas. II. Políticas de equidade devem considerar obstáculos específicos de diferentes grupos, inclusive de raça e gênero. III. A proibição de discriminação exige que toda política pública ignore características de grupos, ainda quando necessárias à superação de desigualdades comprovadas. Está correto o que se afirma APENAS em
 
@@ -274,17 +274,17 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) II e III.
 
-**20.** Uma pessoa atendida pela Defensoria relata violência motivada por sua orientação sexual e pede que suas informações não sejam divulgadas desnecessariamente. Em sua atuação administrativa, o servidor deve
+**20.** Uma pessoa atendida pela Defensoria relata violência motivada por sua orientação sexual e pede que suas informações não sejam divulgadas desnecessariamente. O servidor precisa encaminhar o caso ao núcleo competente. Em sua atuação administrativa, deve
 
-(A) adotar como regra o compartilhamento integral do relato com qualquer interessado que mencione finalidade pública.
+(A) repassar o relato integral ao núcleo e aos demais setores, pois o sigilo vincula apenas o defensor.
 
-(B) exigir a divulgação pública do relato como condição de atendimento, em razão do princípio da publicidade.
+(B) aguardar autorização escrita da pessoa para fazer qualquer registro interno do atendimento.
 
-(C) acolhê-la sem discriminação, preservar a privacidade das informações e direcionar o atendimento pelos canais institucionais competentes.
+(C) repassar ao núcleo apenas as informações necessárias ao atendimento, registrando o pedido de sigilo.
 
-(D) recusar atendimento administrativo enquanto não houver condenação do possível agressor.
+(D) repassar o caso sem registrar a orientação sexual, ainda que ela seja a causa da violência relatada.
 
-(E) encaminhar o caso exclusivamente com base em suas próprias opiniões acerca da orientação sexual da pessoa.
+(E) encaminhar o caso à autoridade policial antes de qualquer providência interna, por se tratar de crime.
 
 ---
 ## CONHECIMENTOS ESPECÍFICOS — Noções de Direito Administrativo
@@ -387,15 +387,15 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 **29.** Na instrução de aquisição de equipamento exclusivo, o agente constatou, por documentação idônea, que o objeto somente poderia ser fornecido por empresa exclusiva, sem possibilidade de competição e sem mera preferência por marca. Nesse caso, a contratação direta pode fundamentar-se em
 
-(A) licitação dispensada por alienação de bem móvel.
+(A) dispensa de licitação, por se tratar de aquisição de equipamento de valor elevado.
 
-(B) inexigibilidade, em razão da inviabilidade de competição, observadas as exigências de instrução.
+(B) inexigibilidade de licitação, por inviabilidade de competição, comprovada a exclusividade.
 
-(C) dispensa por emergência, independentemente da demonstração da situação emergencial.
+(C) dispensa de licitação, por emergência, diante da urgência no atendimento da demanda.
 
-(D) dispensa, obrigatoriamente, por pequeno valor, ainda que o preço exceda o limite legal.
+(D) dispensa de licitação, por se tratar de equipamento com fornecedor exclusivo.
 
-(E) inexigibilidade fundada exclusivamente na conveniência administrativa, mesmo se houver concorrentes.
+(E) inexigibilidade de licitação, por preferência de marca devidamente justificada.
 
 **30.** Em licitação regida pela Lei nº 14.133/2021, a autoridade avalia antecipar a fase de habilitação em relação à apresentação de propostas e julgamento. A alteração da ordem ordinária das fases
 
@@ -433,17 +433,17 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) 75% do valor atualizado, desde que a obra tenha sido objeto de concorrência.
 
-**33.** Uma unidade promove procedimento para registro de preços e futura contratação de materiais de expediente. Uma empresa com preço registrado exige que a Administração adquira imediatamente toda a quantidade estimada. À luz da Lei nº 14.133/2021, a exigência
+**33.** Uma unidade promove procedimento para registro de preços e futura contratação de materiais de expediente. Uma empresa com preço registrado exige que a Administração adquira imediatamente toda a quantidade estimada. Nos termos da Lei nº 14.133/2021, a existência de preços registrados
 
-(A) não procede porque o fornecedor também fica livre para descumprir as condições registradas a qualquer momento.
+(A) obriga a Administração a contratar, mas lhe permite escolher o momento da aquisição.
 
-(B) procede, pois a ata equivale necessariamente a contrato de aquisição integral e imediata do objeto.
+(B) obriga a Administração a contratar, ao menos, metade da quantidade estimada na ata.
 
-(C) procede se a unidade tiver realizado pesquisa de preços, ainda que não haja demanda efetiva.
+(C) implica compromisso de fornecimento e veda licitação específica para o mesmo objeto.
 
-(D) procede, salvo decisão judicial que desconstitua a ata.
+(D) não implica compromisso de fornecimento, nem obriga a Administração a contratar.
 
-(E) não procede, pois a existência de preços registrados implica compromisso de fornecimento nas condições estabelecidas, mas não obriga a Administração a contratar.
+(E) implica compromisso de fornecimento, mas não obriga a Administração a contratar.
 
 ---
 ## Noções de Direito Constitucional
@@ -484,7 +484,15 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) mandado de injunção.
 
-**37.** A respeito dos direitos dos trabalhadores urbanos e rurais previstos na CF, considere: I. A remuneração do serviço extraordinário deve superar a normal em, no mínimo, cinquenta por cento. II. É assegurada remuneração do trabalho noturno superior à do diurno. III. A CF determina jornada normal não superior a seis horas diárias e trinta e seis semanais para todos os trabalhadores. Está correto o que se afirma APENAS em
+**37.** Sobre os direitos dos trabalhadores urbanos e rurais, considere a redação da Constituição Federal vigente em 30/10/2026:
+
+I. A remuneração do serviço extraordinário deve superar a normal em, no mínimo, cinquenta por cento.
+
+II. A duração do trabalho normal não pode ser superior a oito horas diárias e quarenta horas semanais, facultada a compensação de horários mediante acordo ou convenção coletiva.
+
+III. É assegurado repouso semanal remunerado de um dia, preferencialmente aos domingos.
+
+Está correto o que se afirma APENAS em
 
 (A) II.
 
@@ -582,15 +590,15 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 **45.** Uma comissão parlamentar de inquérito é criada pela Câmara dos Deputados mediante requerimento de um terço de seus membros, para apuração de fato determinado e por prazo certo. Conforme a CF, a CPI
 
-(A) possui competência privativa para decretar interceptação telefônica, independentemente de autorização judicial.
+(A) pode determinar interceptação telefônica, por possuir poderes próprios das autoridades judiciais.
 
-(B) depende de autorização prévia do Presidente da República para iniciar investigações.
+(B) pode decretar a prisão preventiva de investigados, por possuir poderes de investigação judicial.
 
-(C) pode ser criada para apurar fatos genéricos por prazo indeterminado se requerida por um terço dos membros.
+(C) pode ser criada para apurar fato determinado, por prazo indeterminado, se requerida por um terço.
 
-(D) pode impor condenação penal definitiva aos investigados por voto de maioria absoluta.
+(D) promove ela própria a responsabilidade civil ou criminal dos infratores, ao fim dos trabalhos.
 
-(E) tem poderes investigatórios próprios das autoridades judiciais, sem que isso lhe confira competência para proferir condenação criminal.
+(E) encaminha suas conclusões, se for o caso, ao Ministério Público, para que promova a responsabilidade dos infratores.
 
 **46.** Proposta de emenda constitucional recebe, em cada Casa do Congresso Nacional, aprovação de três quintos dos respectivos membros, em dois turnos. Seu texto não afronta limites materiais ou circunstanciais à reforma. A proposta aprovada deverá ser
 
@@ -727,29 +735,29 @@ Se o leitor compreendesse o que dele se esperava, haveria menos idas desnecessá
 
 (E) Do e Act, respectivamente.
 
-**57.** A alta administração de uma organização pública define mecanismos de direção, avaliação e monitoramento. Os gestores, por sua vez, implementam ações, acompanham indicadores e prestam contas dos resultados, submetendo-se à responsabilização cabível. A descrição distingue
+**57.** Segundo o Referencial Básico de Governança Organizacional do Tribunal de Contas da União, as funções de avaliar, direcionar e monitorar e as funções de planejar, executar e controlar correspondem, respectivamente,
 
-(A) governança de gestão porque a primeira executa rotinas e a segunda exclusivamente define a direção institucional.
+(A) à gestão e à governança.
 
-(B) accountability de transparência porque a primeira dispensa a possibilidade de responsabilização e envolve somente comunicação informal.
+(B) à accountability e à gestão.
 
-(C) gestão pública de governança porque a segunda se limita ao cumprimento de formalidades contábeis.
+(C) à governança e ao controle interno.
 
-(D) governança, relacionada a avaliar, direcionar e monitorar, de gestão, relacionada a planejar, executar e controlar; a prestação de contas é elemento da accountability.
+(D) à governança e à gestão.
 
-(E) governança pública de controle porque a primeira elimina a necessidade de monitorar a execução das políticas.
+(E) à gestão e ao controle interno.
 
 **58.** Na elaboração da LOA, propõe-se incluir dispositivo relativo à alteração de norma de pessoal sem relação com previsão da receita ou fixação da despesa. A proposta, em regra,
 
-(A) contraria o princípio da exclusividade, que admite exceções constitucionais referentes à autorização de créditos suplementares e contratação de operações de crédito, inclusive por ARO.
+(A) contraria o princípio da exclusividade, que admite autorização de créditos suplementares e de operações de crédito.
 
-(B) está de acordo com o princípio do orçamento bruto, que permite incluir qualquer disposição legislativa na peça orçamentária.
+(B) atende ao princípio do orçamento bruto, que admite a inclusão de matéria estranha à receita e à despesa.
 
-(C) viola exclusivamente o princípio da anualidade, pois a norma de pessoal teria efeitos permanentes.
+(C) contraria apenas o princípio da anualidade, porque a norma de pessoal produziria efeitos permanentes.
 
-(D) é admitida pelo princípio da universalidade, que exige incluir na LOA toda matéria administrativa.
+(D) atende ao princípio da universalidade, que exige incluir na LOA toda matéria administrativa do ente.
 
-(E) está de acordo com a exclusividade, pois essa regra apenas exige uma lei orçamentária por ente.
+(E) atende ao princípio da exclusividade, que exige apenas uma lei orçamentária para cada ente.
 
 **59.** Para reduzir retrabalho, uma unidade representa graficamente o fluxo de atendimento, da recepção até o encaminhamento final, identificando responsáveis, decisões, retornos e gargalos. Pretende, então, comparar o fluxo atual com o fluxo redesenhado. A ferramenta mais diretamente adequada é
 

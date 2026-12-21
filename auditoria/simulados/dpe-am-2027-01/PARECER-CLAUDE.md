@@ -175,3 +175,11 @@ Está correto o que se afirma APENAS em
 4. **Sem erro de gabarito** nas 60 questões originais.
 
 **Status final: NÃO VALIDADO.** Não preenchi `revisao_cruzada`, `auditoria.revisor` nem `status="validado"` no lote. Isso só pode acontecer depois da conciliação e da correção dos pontos acima.
+
+## 8. Correções aplicadas pelo Claude (20/12/2026, a pedido do Robson)
+- **14 questões corrigidas** no lote `dados/simulados/dpe-am-2027-01.js` e nos dois Markdown: Q02, 13, 14, 15, 17, 18, 20, 29, 33, 37, 38, 45, 57, 58.
+- **Gabarito mantido em todas** (as reescritas do item 5 foram refeitas para não mudar a letra; o equilíbrio de 12 por letra continua).
+- Q37 agora cobra a EC 141/2026: II (8 h/40 h) verdadeiro e III (repouso de "um dia") falso → **E (I e II)**, com "💭 Curiosidade" sobre a transição de 42 h.
+- Nessas 14: comentários `x` nas 5 alternativas, `err` exato, "Me explique simples", fundamento, fonte, `status_legislativo` e `historico_revisoes` preenchidos. `revisao_cruzada.status = "corrigida"` (não "aprovada"): falta o ChatGPT conferir.
+- **Ainda falta (ChatGPT):** `x` e `err` das outras 46 questões; igualar o tamanho das alternativas nas que ainda entregam a resposta pelo comprimento (a correta segue a mais longa em 23/60; as piores: Q30, 31, 40, 42, 49); questão de Lei 1.762/1986 ou Constituição do AM; conferência literal do Anexo II (Q53–56, Q59).
+- Lote continua `status = "pendente_auditoria"` e trancado no app (teste `ferramentas/teste-preditivo.cjs` passou).
