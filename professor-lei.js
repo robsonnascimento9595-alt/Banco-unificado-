@@ -1347,9 +1347,11 @@
     ,'#bu-board .bu-board-word{display:inline-block;max-width:100%;overflow-wrap:anywhere}@keyframes bu-board-arrow-trace{from{stroke-dasharray:var(--arrow-length);stroke-dashoffset:var(--arrow-length)}to{stroke-dasharray:var(--arrow-length);stroke-dashoffset:0}}#bu-board[data-paused="true"] .bu-board-connectors path{animation-play-state:paused!important}#bu-board .bu-board-writing-hand{position:absolute;width:47px;height:55px;z-index:7;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px #0006)}#bu-board .bu-board-practice-option{display:block;width:100%;text-align:left;font:inherit;font-weight:500;color:#f8f2df;background:#1d4539;white-space:normal}#bu-board .bu-board-practice-option:disabled{opacity:1;cursor:default}#bu-board .bu-board-practice-option.is-selected{border:2px solid #a5dfff;box-shadow:0 0 0 1px #a5dfff}#bu-board .bu-board-practice-option.is-wrong{background:#793c44;color:#ffe1de;border-color:#ffb6b6}#bu-board .bu-board-practice-option.is-answer{background:#a4e6b8;color:#123c28;border-color:#a4e6b8}#bu-board .bu-board-practice-option.is-eliminated{color:#ffb6b6;border-color:#bd777e;text-decoration:line-through;text-decoration-thickness:2px}#bu-board .bu-board-practice-option.is-eliminated:after{content:"  ✕";font-weight:900;color:#ffb6b6}#bu-board button.bu-board-confirm{background:#e7c46f;color:#21332a;font-weight:800}#bu-board button.bu-board-confirm:disabled{opacity:.45}#bu-board .bu-board-color-key{display:flex;gap:5px 10px;flex-wrap:wrap;justify-content:center;font:10px/1.3 system-ui;padding:5px;color:#c9dfcf;border-bottom:1px solid #6a918355}#bu-board .bu-board-color-key span{white-space:nowrap}'
     ,'@media(max-width:680px){#bu-board .bu-board-head{flex-wrap:wrap}#bu-board .bu-board-actions{gap:4px;padding:5px}#bu-board .bu-board-actions button{font-size:11px;padding:4px 8px;min-height:30px}#bu-board .bu-board-color-key{font-size:9px}}@media(max-height:520px) and (orientation:landscape){#bu-board .bu-board-lines{padding-top:6px;padding-bottom:6px}#bu-board .bu-board-head{padding:4px 7px}#bu-board .bu-board-foot{padding:3px 6px}#bu-board .bu-board-color-key{display:none}}'
     ,'#bu-board .bu-board-example-phrase .bu-board-word.bu-board-focus{background-color:#a6dfff;color:#123e69!important;border-radius:7px;text-shadow:none!important;opacity:1;box-shadow:none}#bu-board .bu-board-example-phrase .bu-board-word.bu-board-focus *{color:#123e69!important;text-shadow:none!important}'
+
+    ,'#bu-board.bu-board-theme .bu-board-color-key{display:none}#bu-board.bu-board-theme .bu-board-lines{font:clamp(15px,2.1vw,21px)/1.42 system-ui,sans-serif;letter-spacing:0;padding:12px clamp(36px,5vw,58px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;min-width:0}#bu-board.bu-board-theme .bu-theme-heading{margin:0 0 12px;min-width:0}#bu-board.bu-board-theme .bu-theme-heading small{display:block;color:#c4dacf;font-size:12px;line-height:1.3}#bu-board.bu-board-theme .bu-theme-heading h3{font:750 clamp(20px,2.8vw,29px)/1.22 system-ui,sans-serif;margin:4px 0 8px;color:#fff5dc;overflow-wrap:anywhere}#bu-board.bu-board-theme .bu-theme-progress{display:flex;gap:4px;max-width:240px}#bu-board.bu-board-theme .bu-theme-progress span{height:4px;flex:1;background:#496857;border-radius:3px}#bu-board.bu-board-theme .bu-theme-progress span.previous{background:#9ab6a6}#bu-board.bu-board-theme .bu-theme-progress span.current{background:#f5ba83}#bu-board.bu-board-theme .bu-theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px;align-items:stretch}#bu-board.bu-board-theme .bu-theme-card{min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid #648878;border-radius:10px;background:#193f34;overflow-wrap:anywhere;transition:border-color .18s,background .18s}#bu-board.bu-board-theme .bu-theme-card.is-speaking{background:#285447;border-color:#a0ddf5;box-shadow:inset 0 0 0 2px #a0ddf5}#bu-board.bu-board-theme .bu-theme-card small{display:block;color:#c2dcce;font:600 12px/1.3 system-ui,sans-serif}#bu-board.bu-board-theme .bu-theme-card h4{font:750 1.06em/1.26 system-ui,sans-serif;color:#f5d59f;margin:4px 0 6px}#bu-board.bu-board-theme .bu-theme-card-text p{margin:0;color:#f4f7f0;line-height:1.4}#bu-board.bu-board-theme .bu-theme-card-text p+p{margin-top:5px}#bu-board.bu-board-theme .bu-theme-trap{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:baseline;margin-top:10px;padding:9px 12px;border:1px solid #d5a06e;border-radius:8px;background:#4d3e29;color:#ffe3bc;font-size:.88em}#bu-board.bu-board-theme .bu-theme-trap b{color:#ffd7a2}#bu-board.bu-board-theme .bu-theme-trap span{flex:1 1 170px;overflow-wrap:anywhere}#bu-board.bu-board-theme .bu-theme-note-title{font-size:14px;color:#f5d59f}#bu-board.bu-board-theme .bu-board-line{font:inherit!important;line-height:1.4}#bu-board.bu-board-theme .bu-board-line[data-type="titulo"]{font-size:1.2em!important;text-align:left;text-decoration:none}#bu-board.bu-board-theme .bu-board-foot{justify-content:flex-start;gap:5px}#bu-board.bu-board-theme .bu-board-foot span{flex:1 1 160px}#bu-board.bu-board-theme .bu-board-next{width:30px;height:41px}#bu-board.bu-board-theme .bu-board-foot button{font-size:11px} @media(max-height:560px) and (orientation:landscape){#bu-board.bu-board-theme .bu-board-lines{font-size:15px;padding-top:7px;padding-bottom:7px}#bu-board.bu-board-theme .bu-theme-heading h3{font-size:20px;margin:2px 0 4px}#bu-board.bu-board-theme .bu-theme-heading{margin-bottom:7px}#bu-board.bu-board-theme .bu-theme-card{padding:7px 9px}#bu-board.bu-board-theme .bu-theme-grid{gap:6px}#bu-board.bu-board-theme .bu-theme-trap{padding:6px 9px;margin-top:6px}}@media(prefers-reduced-motion:reduce){#bu-board.bu-board-theme .bu-theme-card{transition:none}}'
   ].join('');
   (document.head||document.documentElement).append(boardStyle);
-  function boardClose(){boardArrowSeen.clear();boardWritingReset();boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardEliminated.clear();boardSketchStop();clearTimeout(boardFlashTimer);boardPaused=false;boardFinished=false;boardPracticeAt=-1;boardPracticeDone=false;cancelAnimationFrame(boardDrawFrame);boardObserver?.disconnect();boardObserver=null;boardVisibleFrom=0;board?.remove();board=null;boardBody=null;boardStatus=null;boardLauncher?.remove();boardLauncher=null;boardContext=null;boardBuffer='';boardOpened=false;boardRows=[];boardFocus='';boardLastSpeech='';}
+  function boardClose(){boardThemeReset(null);boardArrowSeen.clear();boardWritingReset();boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardEliminated.clear();boardSketchStop();clearTimeout(boardFlashTimer);boardPaused=false;boardFinished=false;boardPracticeAt=-1;boardPracticeDone=false;cancelAnimationFrame(boardDrawFrame);boardObserver?.disconnect();boardObserver=null;boardVisibleFrom=0;board?.remove();board=null;boardBody=null;boardStatus=null;boardLauncher?.remove();boardLauncher=null;boardContext=null;boardBuffer='';boardOpened=false;boardRows=[];boardFocus='';boardLastSpeech='';}
   function boardUpdateLabel(){if(boardLauncher){const b=boardLauncher.querySelector('button');b.textContent='▤ Lousa da aula'+(boardRows.length?' ('+boardRows.length+')':'');}}
   const boardNorm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   function boardDecorate(el,text){
@@ -1501,7 +1503,7 @@
     const active=['speaking','listening','ready'].includes(floating?.dataset.state);
     const mic=board.querySelector('[data-board-mic]');if(mic){mic.disabled=!active||boardAwaiting();mic.textContent=floating?.dataset.state==='listening'&&frame?.contentWindow?.professorFalandoAluno?.()===true?'Concluir pergunta':'🎙 Perguntar';}
     if(quickSimple)quickSimple.disabled=boardAwaiting()||floating?.dataset.state==='muted';
-    for(const b of board.querySelectorAll('[data-board-teach]'))b.disabled=boardAwaiting();const speedOut=board.querySelector('[data-board-speed]');if(speedOut)speedOut.textContent=speed.toFixed(2).replace('.',',')+'×';const pause=board.querySelector('[data-board-pause]');if(pause){pause.textContent=boardPaused?'▶ Continuar':'⏸ Pausar';pause.disabled=boardAwaiting();}const next=board.querySelector('[data-board-next]');if(next){next.title=boardContext?.kind==='aula'?'Próxima aula':'Avançar explicação';next.setAttribute('aria-label',next.title);if(boardContext?.kind==='aula')next.disabled=!boardContext.nextRoute;}const prev=board.querySelector('[data-board-prev]');if(prev)prev.disabled=!boardContext?.prevRoute;const vol=board.querySelector('[data-board-volume]');if(vol)vol.textContent=volume+'%';
+    for(const b of board.querySelectorAll('[data-board-teach]'))b.disabled=boardAwaiting();const speedOut=board.querySelector('[data-board-speed]');if(speedOut)speedOut.textContent=speed.toFixed(2).replace('.',',')+'×';const pause=board.querySelector('[data-board-pause]');if(pause){pause.textContent=boardPaused?'▶ Continuar':'⏸ Pausar';pause.disabled=boardAwaiting();}const next=board.querySelector('[data-board-next]');if(next){next.title=boardContext?.kind==='aula'?'Próxima aula':'Avançar explicação';next.setAttribute('aria-label',next.title);if(boardContext?.kind==='aula')next.disabled=!boardContext.nextRoute;}const prev=board.querySelector('[data-board-prev]');if(prev)prev.disabled=!boardContext?.prevRoute;if(boardIsTheme()){if(next){next.disabled=boardThemeView>=boardThemesCF18.length-1;next.title='Rever próximo tema';next.setAttribute('aria-label',next.title);}if(prev){prev.disabled=boardThemeView===0;prev.title='Rever tema anterior';prev.setAttribute('aria-label',prev.title);}}const vol=board.querySelector('[data-board-volume]');if(vol)vol.textContent=volume+'%';
   }
 
 
@@ -1996,12 +1998,102 @@
     if(jobs.length&&!boardWriteRAF){boardWriteTime=0;boardWriteRAF=requestAnimationFrame(boardWritingTick);}
   }
 
-  function boardPaint(animate=false){if(!boardBody)return;const previous=[...boardBody.querySelectorAll('.bu-board-visual')];boardBody.replaceChildren();const rows=boardRows.slice(boardVisibleFrom);if(boardAwaiting()){boardPracticeCard();boardSketchStop();boardWritingReset();return;}if(!rows.length){const empty=document.createElement('p');empty.textContent='A professora escreverá aqui as regras, fórmulas e exemplos importantes enquanto explica.';empty.style.color='#d0d9c8';boardBody.append(empty);}else if(boardPracticeAt<0)boardRenderGroups(rows);else {const split=Math.max(0,boardPracticeAt-boardVisibleFrom);boardRenderGroups(rows.slice(0,split));boardPracticeCard();boardRenderGroups(rows.slice(split),false);}if(!rows.length&&boardPracticeAt>=0)boardPracticeCard();boardSketchRestore(previous,animate);boardWritingSync(animate);boardHighlight(boardFocus);boardRedraw();}
+
+  // Piloto CF 18–33: quadro temático estável, não uma transcrição da voz.
+  const boardThemesCF18=[
+    {title:'Federação, autonomia e bens',ref:'Arts. 18–20',cards:[
+      ['Art. 18','Soberania × autonomia','República Federativa do Brasil: soberania.\nUnião, Estados, DF e Municípios: autonomia.','soberania|autonomia|federacao'],
+      ['Art. 18','Criação de entes','Estados: plebiscito + lei complementar federal.\nMunicípios: lei estadual + período de LC federal + estudo de viabilidade + plebiscito.','plebiscito|criacao de estados|criacao de municipios'],
+      ['Art. 19','Vedações federativas','Estado laico; fé nos documentos públicos; sem distinções entre brasileiros.','vedacoes|cultos religiosos|fe aos documentos|distincoes'],
+      ['Art. 20','Bens da União','Ex.: rios interestaduais, mar territorial e recursos minerais. Compare com o art. 26.','bens da uniao|terras devolutas|recursos minerais']
+    ],trap:'Autonomia ≠ soberania. Territórios integram a União.'},
+    {title:'União: executar × legislar',ref:'Arts. 21–22',cards:[
+      ['Art. 21 · Material','EXECUTAR','União organiza, mantém ou explora serviços.\nEx.: serviços de telecomunicações.','executar|explorar|material|administrativa|telecomunicacoes|servicos'],
+      ['Art. 22 · Legislativa privativa','LEGISLAR','União cria normas sobre as matérias enumeradas.\nEx.: direito civil, penal e do trabalho.','legislar|legislativa|direito civil|direito penal|privativa'],
+      ['Art. 22, parágrafo único','EXCEÇÃO','Lei complementar federal pode autorizar Estados a legislar sobre questões específicas.','lei complementar|questoes especificas|autorizar|delegacao']
+    ],trap:'Privativa não é indelegável em qualquer hipótese: lembre-se do parágrafo único.'},
+    {title:'Competência comum × concorrente',ref:'Arts. 23–24',cards:[
+      ['Art. 23 · Material','COMUM','União + Estados + DF + Municípios\nAtuação administrativa em comum.','comum|atuacao administrativa|material'],
+      ['Art. 24 · Legislativa','CONCORRENTE','União + Estados + DF\nUnião: normas gerais; Estados e DF: suplementação.','concorrente|normas gerais|suplementar|suplementacao'],
+      ['Art. 24, §§ 3º–4º','Sem norma geral federal','Estados: competência legislativa plena.\nLei federal superveniente suspende a eficácia do que for contrário.','competencia plena|superveniente|suspende|eficacia'],
+      ['Art. 30, I–II','E os Municípios?','Interesse local e suplementação da legislação federal e estadual, no que couber.','interesse local|municipio suplementa|legislacao federal e estadual']
+    ],trap:'Comum = agir. Concorrente = legislar. Suspender a eficácia não é revogar a lei.'},
+    {title:'Estados e Municípios',ref:'Arts. 25–30',cards:[
+      ['Art. 25','ESTADOS','Competência residual (reservada).\nRegiões metropolitanas: lei complementar estadual.','residual|reservada|metropolitana|lei complementar estadual'],
+      ['Art. 26','Bens estaduais','Ex.: terras devolutas que não sejam da União; águas nas condições do art. 26, I.','bens estaduais|bens do estado|artigo vinte e seis'],
+      ['Art. 29','Organização municipal','Lei Orgânica: aprovada em dois turnos, com intervalo mínimo de dez dias e voto de 2/3 dos membros da Câmara.','lei organica|dois turnos|dez dias|dois tercos|vereadores'],
+      ['Art. 30','MUNICÍPIOS','Legislar sobre interesse local; suplementar normas; organizar e prestar serviços de interesse local.','interesse local|suplementar|transporte coletivo']
+    ],trap:'Não confunda competência residual estadual com interesse local municipal.'},
+    {title:'Fiscalização, DF e Territórios',ref:'Arts. 31–33',cards:[
+      ['Art. 31','Contas municipais','Câmara Municipal → controle externo com auxílio do órgão de contas competente.\nParecer prévio: afastamento por 2/3 dos vereadores.','controle externo|parecer previo|dois tercos|camara municipal'],
+      ['Art. 31, §§ 1º e 4º','Órgãos de contas','Vedadas extinção, criação ou instalação dos órgãos indicados no § 1º (EC 139/2026).\nProibido criar órgãos de contas municipais (§ 4º).','orgaos de contas|tribunal de contas|vedacoes'],
+      ['Art. 32','DISTRITO FEDERAL','Não se divide em Municípios.\nCompetências legislativas reservadas a Estados e Municípios.','distrito federal|nao pode ser dividido|nao se divide'],
+      ['Art. 33','TERRITÓRIOS','Integram a União; podem dividir-se em Municípios.\nOrganização administrativa e judiciária por lei.','territorio|territorios|organizacao administrativa']
+    ],trap:'DF não se divide em Municípios; Território não é ente federativo autônomo.'}
+  ];
+  let boardThemeLive=0,boardThemeView=0,boardThemeMode='live',boardThemeFocus=-1,boardThemeComplete=false;
+  function boardIsTheme(ctx=boardContext){return ctx?.qid==='cf18-tematica'&&Array.isArray(ctx.blockThemes)&&ctx.blockThemes.length===boardThemesCF18.length;}
+  function boardThemeReset(ctx){
+    boardThemeLive=boardThemeView=boardIsTheme(ctx)?Math.max(0,Math.min(boardThemesCF18.length-1,Number(ctx.blockStart)||0)):0;
+    boardThemeMode='live';boardThemeFocus=-1;boardThemeComplete=false;
+  }
+  function boardThemePaint(){
+    if(!boardBody||!boardIsTheme())return;
+    boardBody.replaceChildren();
+    const theme=boardThemesCF18[boardThemeView];
+    if(boardThemeMode==='clear'){const el=document.createElement('p');el.textContent='Tela limpa. O quadro volta com a fala ou ao tocar em Acompanhar aula.';boardBody.append(el);return;}
+    if(boardThemeMode==='notes'){
+      const notes=document.createElement('p');notes.className='bu-theme-note-title';notes.textContent='Anotações salvas da fala da professora';boardBody.append(notes);
+      const rows=boardRows.slice(boardVisibleFrom);if(!rows.length){const el=document.createElement('p');el.textContent='Nenhuma anotação salva ainda.';boardBody.append(el);}
+      else for(const row of rows)boardLine(row,false);
+      return;
+    }
+    const header=document.createElement('div');header.className='bu-theme-heading';
+    const kicker=document.createElement('small');kicker.textContent=(boardThemeMode==='review'?'Revisão · ':boardThemeComplete?'Aula concluída · ':'')+'Tema '+(boardThemeView+1)+' de '+boardThemesCF18.length+' · '+theme.ref;
+    const h=document.createElement('h3');h.textContent=theme.title;
+    const progress=document.createElement('div');progress.className='bu-theme-progress';progress.setAttribute('aria-label','Tema '+(boardThemeView+1)+' de 5');
+    for(let k=0;k<boardThemesCF18.length;k++){const seg=document.createElement('span');seg.className=k===boardThemeView?'current':k<boardThemeView?'previous':'';progress.append(seg);}
+    header.append(kicker,h,progress);boardBody.append(header);
+    const grid=document.createElement('div');grid.className='bu-theme-grid';
+    for(const [n,[ref,title,body]] of theme.cards.entries()){
+      const card=document.createElement('section');card.className='bu-theme-card';card.dataset.themeCard=String(n);
+      if(boardThemeMode==='live'&&n===boardThemeFocus)card.classList.add('is-speaking');
+      const label=document.createElement('small');label.textContent=ref;const head=document.createElement('h4');head.textContent=title;
+      const content=document.createElement('div');content.className='bu-theme-card-text';for(const line of body.split('\n')){const item=document.createElement('p');item.textContent=line;content.append(item);}
+      card.append(label,head,content);grid.append(card);
+    }
+    const trap=document.createElement('div');trap.className='bu-theme-trap';const label=document.createElement('b');label.textContent='Atenção para a FCC';const description=document.createElement('span');description.textContent=theme.trap;trap.append(label,description);
+    boardBody.append(grid,trap);boardBody.scrollTop=0;
+  }
+  function boardThemeSpeech(d){
+    if(!boardIsTheme()||boardThemeComplete)return;
+    if(boardThemeMode==='clear'){boardThemeMode='live';boardThemePaint();boardControls();}
+    const speech=boardNorm((d.chunk||'')+' '+(d.recent||'').slice(-150));
+    const scores=boardThemesCF18[boardThemeLive].cards.map(card=>card[3].split('|').reduce((score,word)=>speech.includes(word)?score+word.split(' ').length:score,0));
+    const max=Math.max(...scores);if(max<1||scores.filter(s=>s===max).length!==1)return;
+    boardThemeFocus=scores.indexOf(max);
+    if(boardThemeMode==='live')for(const card of boardBody?.querySelectorAll('[data-theme-card]')||[])card.classList.toggle('is-speaking',Number(card.dataset.themeCard)===boardThemeFocus);
+  }
+  function boardThemeFollow(){
+    boardThemeMode='live';boardThemeView=boardThemeLive;boardVisibleFrom=0;boardThemePaint();boardControls();
+    if(boardStatus)boardStatus.textContent=boardThemeComplete?'Aula concluída · resolva as questões do bloco':'Acompanhando o tema da professora';
+  }
+  function boardThemeNavigate(direction){
+    boardThemeView=Math.max(0,Math.min(boardThemesCF18.length-1,boardThemeView+direction));boardThemeMode='review';boardThemePaint();boardControls();
+    if(boardStatus)boardStatus.textContent='Revisão visual · não altera o progresso da aula';
+  }
+  function boardThemeProgress(next){
+    if(!boardIsTheme()||next<=boardThemeLive)return;
+    boardThemeLive=Math.min(next,boardThemesCF18.length-1);boardThemeComplete=next===boardThemesCF18.length;boardThemeFocus=-1;
+    if(boardThemeMode==='live'||boardThemeMode==='clear'){boardThemeView=boardThemeLive;boardThemeMode='live';boardThemePaint();}
+    boardControls();
+  }
+    function boardPaint(animate=false){if(!boardBody)return;if(boardIsTheme()){boardSketchStop();boardWritingReset();boardThemePaint();return;}const previous=[...boardBody.querySelectorAll('.bu-board-visual')];boardBody.replaceChildren();const rows=boardRows.slice(boardVisibleFrom);if(boardAwaiting()){boardPracticeCard();boardSketchStop();boardWritingReset();return;}if(!rows.length){const empty=document.createElement('p');empty.textContent='A professora escreverá aqui as regras, fórmulas e exemplos importantes enquanto explica.';empty.style.color='#d0d9c8';boardBody.append(empty);}else if(boardPracticeAt<0)boardRenderGroups(rows);else {const split=Math.max(0,boardPracticeAt-boardVisibleFrom);boardRenderGroups(rows.slice(0,split));boardPracticeCard();boardRenderGroups(rows.slice(split),false);}if(!rows.length&&boardPracticeAt>=0)boardPracticeCard();boardSketchRestore(previous,animate);boardWritingSync(animate);boardHighlight(boardFocus);boardRedraw();}
   function boardShow(ctx,automatic=false){
     if(!boardId(ctx)||boardId(ctx)!==boardId(boardContext))return;
     if(automatic&&boardOpened)return;boardOpened=true;
     if(board){board.hidden=false;boardRedraw();boardControls();return;}
-    board=document.createElement('aside');board.id='bu-board';board.setAttribute('aria-label','Lousa da professora');
+    board=document.createElement('aside');board.id='bu-board';if(boardIsTheme(ctx))board.classList.add('bu-board-theme');board.setAttribute('aria-label','Lousa da professora');
     const head=document.createElement('div');head.className='bu-board-head';
     const avatar=document.createElement('img');avatar.src='professora-idle.svg';avatar.alt='';
     const title=document.createElement('div');title.className='bu-board-caption';
@@ -2015,15 +2107,15 @@
     const tempo=document.createElement('div');tempo.className='bu-board-volume bu-board-tempo';const speedOut=document.createElement('output');speedOut.dataset.boardSpeed='1';speedOut.textContent=speed.toFixed(2).replace('.',',')+'×';tempo.append(mk('−','Diminuir velocidade',()=>updateSpeed(speed-.25)),speedOut,mk('+','Aumentar velocidade',()=>updateSpeed(speed+.25)));head.insertBefore(tempo,mini);
     boardBody=document.createElement('div');boardBody.className='bu-board-lines';content.append(boardBody);
     let tap=null;boardBody.addEventListener('pointerdown',e=>{if(e.isPrimary)tap={x:e.clientX,y:e.clientY,t:performance.now()};});boardBody.addEventListener('pointercancel',()=>tap=null);boardBody.addEventListener('pointerup',e=>{const a=tap;tap=null;if(!a||e.target.closest?.('button,summary,details,a')||e.pointerType==='pen'||performance.now()-a.t>500||Math.hypot(e.clientX-a.x,e.clientY-a.y)>12||window.getSelection()?.toString())return;const r=boardBody.getBoundingClientRect();if(Math.abs(e.clientX-(r.left+r.width/2))<=r.width*.22&&Math.abs(e.clientY-(r.top+r.height/2))<=Math.max(60,r.height*.25))boardTogglePause();});
-    const next=mk('›',ctx.kind==='aula'?'Próxima aula':'Avançar explicação',()=>boardAdvance(1));next.className='bu-board-next';next.dataset.boardNext='1';content.append(next);if(ctx.kind==='aula'){const prev=mk('‹','Aula anterior',()=>boardAdvance(-1));prev.className='bu-board-next bu-board-prev';prev.dataset.boardPrev='1';content.append(prev);}
+    const next=mk('›',boardIsTheme(ctx)?'Rever próximo tema':ctx.kind==='aula'?'Próxima aula':'Avançar explicação',()=>boardIsTheme()?boardThemeNavigate(1):boardAdvance(1));next.className='bu-board-next';next.dataset.boardNext='1';content.append(next);if(ctx.kind==='aula'){const prev=mk('‹',boardIsTheme(ctx)?'Rever tema anterior':'Aula anterior',()=>boardIsTheme()?boardThemeNavigate(-1):boardAdvance(-1));prev.className='bu-board-next bu-board-prev';prev.dataset.boardPrev='1';content.append(prev);}
     const actions=document.createElement('div');actions.className='bu-board-actions';const ex=mk('↻ Outro exemplo','Pedir outro exemplo à professora',()=>boardAsk('example'));const simple=mk('✧ Explique mais simples','Pedir explicação mais simples',()=>boardAsk('simple'));const mic=mk('🎙 Perguntar','Fazer uma pergunta por voz',()=>{try{const on=frame?.contentWindow?.professorAlternarEscuta?.();if(typeof on==='boolean')state(on?'listening':'ready');}catch(_){}});mic.dataset.boardMic='1';ex.dataset.boardTeach='1';simple.dataset.boardTeach='1';const repeat=mk('↶ Repetir trecho','Pedir repetição do último trecho',()=>boardAsk('repeat'));repeat.dataset.boardTeach='1';const pause=mk('⏸ Pausar','Pausar ou continuar a explicação',boardTogglePause);pause.dataset.boardPause='1';actions.append(pause,repeat,ex,simple,mic);content.append(actions);
     const foot=document.createElement('div');foot.className='bu-board-foot';boardStatus=document.createElement('span');boardStatus.textContent=boardRows.length?'Anotações salvas no aparelho':'Acompanhamento da aula';
-    foot.append(boardStatus,mk('Limpar tela','Limpar visualmente sem apagar as notas salvas',()=>{boardVisibleFrom=boardRows.length;boardPaint();boardStatus.textContent='Tela limpa · anotações preservadas';}),mk('Rever','Rever todas as anotações salvas',()=>{boardVisibleFrom=0;boardPaint();boardStatus.textContent='Anotações da aula';}));content.append(foot);
+    foot.append(boardStatus,mk('Limpar tela','Limpar visualmente sem apagar as notas salvas',()=>{if(boardIsTheme()){boardThemeMode='clear';boardThemePaint();boardControls();}else{boardVisibleFrom=boardRows.length;boardPaint();}boardStatus.textContent='Tela limpa · anotações preservadas';}),mk(boardIsTheme(ctx)?'Anotações':'Rever','Rever todas as anotações salvas',()=>{boardVisibleFrom=0;if(boardIsTheme())boardThemeMode='notes';boardPaint();boardControls();boardStatus.textContent='Anotações da aula';}));if(boardIsTheme(ctx))foot.append(mk('Acompanhar aula','Voltar ao quadro do tema em andamento',boardThemeFollow));content.append(foot);
     const legend=document.createElement('div');legend.className='bu-board-color-key';for(const [label,color] of [['Regra','#b8efc6'],['Pegadinha','#ffb6b6'],['Exceção','#ffd1a2'],['Conceito','#b5e4ff'],['Macete','#e6c4ff'],['Números','#ffe499']]){const item=document.createElement('span');item.textContent='● '+label;item.style.color=color;legend.append(item);}board.append(head,legend,content);const slot=ctx.kind==='aula'?document.getElementById('bu-basic-board-slot'):null;if(slot){board.classList.add('bu-board-inline');slot.append(board);boardFit();}else document.body.append(board);boardPaint();boardControls();if(typeof ResizeObserver==='function'){boardObserver?.disconnect();boardObserver=new ResizeObserver(boardRedraw);boardObserver.observe(boardBody);}
   }
   function boardMount(ctx){
     if(!boardId(ctx)){boardClose();return;}
-    if(boardId(boardContext)!==boardId(ctx)){boardClose();boardContext=ctx;boardRows=boardRead(ctx);boardLoadAttempt();}
+    if(boardId(boardContext)!==boardId(ctx)){boardClose();boardContext=ctx;boardThemeReset(ctx);boardRows=boardRead(ctx);boardLoadAttempt();}
     else boardContext=ctx;
     const host=document.getElementById(ctx.kind==='aula'?'bu-basic-board-host':'qm');if(!host)return;
     if(!boardLauncher?.isConnected){boardLauncher=document.createElement('div');boardLauncher.className='bu-board-launcher';const b=document.createElement('button');b.type='button';b.onclick=()=>{boardShow(boardContext);if(board?.classList.contains('bu-board-inline'))board.scrollIntoView({block:'nearest',behavior:'smooth'});};const hint=document.createElement('small');hint.textContent=ctx.kind==='aula'?'Anotações salvas por assunto.':'Acompanha a professora e guarda as notas por questão.';boardLauncher.append(b,hint);host.prepend(boardLauncher);}
@@ -2105,7 +2197,7 @@
   }
 
   function boardPreview(row){
-    if(!boardBody)return;
+    if(!boardBody||boardIsTheme())return;
     boardBody.querySelector('[data-board-preview]')?.remove();
     if(!row)return;
     if(!boardRows.length&&boardBody.firstChild?.tagName==='P')boardBody.replaceChildren();
@@ -2117,16 +2209,18 @@
     if(boardRows.some(x=>x.type+':'+x.text.toLocaleLowerCase('pt-BR').replace(/[.!?]+$/,'').trim()===key))return;
     const wasEmpty=!boardRows.length;boardRows.push(row);if(boardRows.length>60){boardRows.shift();boardVisibleFrom=Math.max(0,boardVisibleFrom-1);if(boardPracticeAt>=0){boardPracticeAt=Math.max(0,boardPracticeAt-1);boardSaveAttempt();}}
     let saved=false;try{localStorage.setItem(boardId(boardContext),JSON.stringify(boardRows));saved=true;}catch(_){}
-    boardUpdateLabel();if(boardBody){boardPaint(true);if(!boardWriteJobs.length&&!boardSketches.size)boardBody.scrollTop=boardBody.scrollHeight;}
-    if(boardStatus)boardStatus.textContent=saved?'Anotação salva automaticamente':'Sem espaço para salvar';
+    boardUpdateLabel();if(boardBody&&!boardIsTheme()){boardPaint(true);if(!boardWriteJobs.length&&!boardSketches.size)boardBody.scrollTop=boardBody.scrollHeight;}
+    if(boardStatus&&!boardIsTheme())boardStatus.textContent=saved?'Anotação salva automaticamente':'Sem espaço para salvar';
     if(boardIsSets(boardContext)&&['regra','relacao','comparacao','passo'].includes(row.type)){for(const k of boardSetKind(row.text)){const tip=boardSetInfo[k].tip;if(!boardRows.some(x=>x.type==='macete'&&x.text===tip))boardAppend({type:'macete',text:tip});}}
   }
   function boardListen(d){
     if(boardAwaiting()||!article?.board||d.key!==article.key||boardId(article)!==boardId(boardContext)||typeof d.chunk!=='string'||d.chunk.length>2500)return;
     boardShow(boardContext,true);
+    if(boardIsTheme()){if(d.lessonRun!==article.lessonRun)return;boardThemeSpeech(d);}
     boardBuffer=(boardBuffer+d.chunk).slice(-2200);if(boardConfirmed)boardMarkDistractors((boardLastSpeech+' '+boardBuffer+' '+(d.recent||'')).slice(-800));
     const parsed=boardNaturalParse(boardBuffer,false,boardLastSpeech);boardBuffer=parsed.rest;boardLastSpeech=parsed.last;
     boardPreview(null);for(const row of parsed.rows)boardAppend(row);if(!parsed.rows.length&&parsed.pending&&!boardWriteJobs.length&&!boardSketches.size&&!boardAwaiting())boardPreview(parsed.pending);
+    if(boardIsTheme())return;
     const subject=boardContext.board;const examples=boardRows.filter(r=>subject==='Português'?r.type==='exemplo':['exemplo','formula','passo','comparacao','relacao','regra'].includes(r.type)).slice(-8).map(r=>r.text);const focus=boardIdentifyFocus(d.chunk,examples,subject)||boardIdentifyFocus(d.recent||d.chunk,examples,subject)||boardIdentifyFocus((boardLastSpeech+' '+boardBuffer).slice(-250),examples,subject);if(focus)boardHighlight(focus);else if(boardFocus)boardHighlight(boardFocus);
   }
 
@@ -2734,7 +2828,7 @@
     if(blockThemes&&start&&panel&&article?.key===ctx.key&&!boardFinished&&!['error','ended','idle'].includes(floating?.dataset.state)){showPanel(true);return;}
     if(blockThemes&&start&&panel)close();
     if(blockThemes&&start)boardFinished=false;
-    mount(ctx);if(boardNavTarget&&location.hash==='#'+boardNavTarget){boardNavTarget='';boardShow(ctx,false);}if(start&&floating){boardShow(ctx,false);if(boardAwaiting()){boardFlash('Responda à questão para continuar.');return;}if(boardConfirmed){boardCorrection();return;}if(boardRows.length===0)boardAppend({type:'titulo',text:ctx.topic});open(ctx,floating,true);}
+    mount(ctx);if(boardIsTheme(ctx)&&start){boardThemeReset(ctx);if(boardBody){boardPaint();boardControls();}}if(boardNavTarget&&location.hash==='#'+boardNavTarget){boardNavTarget='';boardShow(ctx,false);}if(start&&floating){boardShow(ctx,false);if(boardAwaiting()){boardFlash('Responda à questão para continuar.');return;}if(boardConfirmed){boardCorrection();return;}if(boardRows.length===0)boardAppend({type:'titulo',text:ctx.topic});open(ctx,floating,true);}
   }
   function question(qi,context,phase='treino',leitura='',meta={}){
     if(typeof context!=='string'||!context.trim()){detach();return;}
@@ -2817,7 +2911,7 @@
     if(d.type==='bu-professor-board'){try{boardListen(d);}catch(_){}return;}
     if(d.type==='bu-professor-block-progress'){
       if(article?.blockThemes&&boardContext?.key===article.key&&d.key===article.key&&d.lessonRun===article.lessonRun&&Number.isInteger(d.next)&&d.next>=1&&d.next<=article.blockThemes.length){
-        boardNaturalFlush(d);document.getElementById('bu-basic-board-slot')?.dispatchEvent(new CustomEvent('bu-block-lesson-progress',{detail:{id:boardContext.qid,next:d.next}}));if(d.next===article.blockThemes.length){boardFinished=true;boardControls();if(boardStatus)boardStatus.textContent='Aula concluída · resolva as questões do bloco';}
+        boardNaturalFlush(d);boardThemeProgress(d.next);document.getElementById('bu-basic-board-slot')?.dispatchEvent(new CustomEvent('bu-block-lesson-progress',{detail:{id:boardContext.qid,next:d.next}}));if(d.next===article.blockThemes.length){boardFinished=true;boardControls();if(boardStatus)boardStatus.textContent='Aula concluída · resolva as questões do bloco';}
       }return;
     }
     if(d.type==='bu-professor-board-practice'){if(d.key===boardContext?.key&&boardContext.kind==='aula'){boardNaturalFlush(d);boardPracticeAt=boardRows.length;boardPracticeDone=false;boardChoice='';boardConfirmed='';boardCorrectionSent=false;boardEliminated.clear();boardSaveAttempt();boardPaint();boardControls();if(boardBody)boardBody.scrollTop=boardContext.practice?0:boardBody.scrollHeight;if(boardStatus)boardStatus.textContent=boardContext.practice?'Sua vez · escolha uma alternativa':'Sem questão oficial disponível';}return;}
