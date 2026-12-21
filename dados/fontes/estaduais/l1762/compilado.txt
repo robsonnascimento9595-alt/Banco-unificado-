@@ -1,4 +1,4 @@
-Informações foram atualizadas em 14/12/2026
+Informações foram atualizadas em 21/12/2026
 Início
 Institucional
 Mesa Diretora
@@ -19,7 +19,7 @@ Normas Jurídicas
 Pesquisar Normas Jurídicas
 Assembleia Legislativa do Estado do Amazonas
 Sistema de Apoio ao Processo Legislativo
-Desenvolvido pelo Interlegis em software livre e aberto. Release: 3.1.165-RC5
+Desenvolvido pelo Interlegis em software livre e aberto. Release: 3.1.165
 Conteúdo e dados sob licença Creative Commons 4.0
 Atribuir Fonte - Compartilhar Igual
 Assembleia Legislativa do Estado do Amazonas

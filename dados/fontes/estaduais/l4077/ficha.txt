@@ -64,7 +64,7 @@ Alterado(a) pelo(a) Lei Ordinária nº 7.233, de 11 de dezembro de 2024
 Alterado(a) pelo(a) Lei Ordinária nº 8.345, de 02 de junho de 2026
 Anexos Norma Jurídica
 OpenAPI
-Desenvolvido pelo Interlegis em software livre e aberto. Release: 3.1.165-RC5
+Desenvolvido pelo Interlegis em software livre e aberto. Release: 3.1.165
 Conteúdo e dados sob licença Creative Commons 4.0
 Atribuir Fonte - Compartilhar Igual
 Assembleia Legislativa do Estado do Amazonas
