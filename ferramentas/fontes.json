@@ -116,6 +116,8 @@
     "bu-preditivo-card",
     "buTemaHTML",
     "dados/aulas-tematicas/",
-    "BU_PREDITIVOS"
+    "BU_PREDITIVOS",
+    "pos-simulado.js",
+    "BUPosSim?.card()"
   ]
 }

@@ -1405,6 +1405,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="dados/simulados/dpe-am-2027-02.js?v=1"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
 <script src="professor-lei.js?v=148-tematica-todos"></script>
+<script src="pos-simulado.js?v=1"></script>
 <script src="sync-privado.js?v=merge13-tematica"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -3993,6 +3994,7 @@ function buRotularRecorte(s){
   return {...s,title:s.title+' · Recorte atualizado para a DPE-AM'};
 }
 function getSet(r,semRotulo=false){
+  if(r.startsWith("pos-q-"))return window.BUPosSim?.practiceSet(r)||null;
   const split=buGrupoRota(r);
   if(split){
     const s=split.base.startsWith('autoral-q-')?buAutoralSet(split.base,split.grupo):getSet(split.base,true);if(!s)return null;
@@ -5126,7 +5128,7 @@ function buTrilhaPage(){
 const PAGES={home,'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
   // Não deixe uma sessão temática antiga continuar ao reabrir ou sair da tela.
-  buTemaDispose();
+  buTemaDispose();window.BUPosSim?.dispose();
   BU_QFOCUS=false;document.body.classList.remove('bu-qfocus','bu-qfocus-corrected');
   document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
@@ -5140,7 +5142,7 @@ function render(){
     LS.set(P+'last',r);
     if(SET.kind==='rr'){const l=LS.get(P+'rrlist',[]);if(!l.includes(r)){l.unshift(r);LS.set(P+'rrlist',l.slice(0,60))}}
     if(!dpeAtualizaTempo()){save();quiz()}}
-  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='trilha'||r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else if(r.startsWith('escolher/'))buEscolherGrupoPage(r.slice(9));else (PAGES[r]||home)();
+  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='trilha'||r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else if(r==='pos-simulado'||r.startsWith('pos-simulado/'))window.BUPosSim?.page(r);else if(r.startsWith('escolher/'))buEscolherGrupoPage(r.slice(9));else (PAGES[r]||home)();
     if(empty)toast(r==='rev-erros'?'Nenhum erro pendente para revisar 👏':r==='rev-esp'?'Nada vencido na revisão espaçada hoje 👏':'Ainda não há questões importadas aqui')}
   window.scrollTo(0,0);
   if(buGuideFinalize===r){buGuideFinalize='';if(S&&SET){if(!S.fin&&SET.qs.every(id=>S.sent[id]!==undefined))finalize();if(S.fin){buGuideFinishQuiz(r);return;}}}
@@ -8394,7 +8396,7 @@ function simPage(){const td=today().replace(/-/g,''),st=stats(),og=getSet('opgab
   const rank=Object.entries(rk).map(([m,b])=>[m,b,Math.round(b.ok*100/b.n)]).sort((a,b)=>b[2]-a[2]||b[1].n-a[1].n);
   const cs=Object.entries(LS.get(P+'cust',{})).filter(([k])=>getSet('cust-'+k)?.qs.length).sort((a,b)=>b[0]-a[0]);
   const pp=proximaProva();
-  pageWrap('simulados','Simulados',seletorEstudo()+retomaHTML('simulado')+buPreditivoCard()+`<div class="pre3"><button ${pp?`data-go="escolher/prova-${pp.id}"`:'data-go="montar"'}>${ic('sim')}<b>Prova por recorte</b><small>${pp?esc(pp.concurso+' '+pp.ano):'escolher prova'}</small></button><button data-act="quick" data-k="rand" data-n="20">${ic('clock')}<b>20 rápidas</b><small>sorteio · 1h</small></button><button data-go="rev-erros">${ic('cap')}<b>Só meus erros</b><small>${pendingErr().length} pendente(s)</small></button></div>${modoEstudo()==='dpe'?dpeSabadoCard():''}${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Meus simulados</div><button class="btn ghost" data-go="montar">⚙ Personalizar (matéria, assunto, quantidade)</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
+  pageWrap('simulados','Simulados',seletorEstudo()+retomaHTML('simulado')+buPreditivoCard()+(window.BUPosSim?.card()||'')+`<div class="pre3"><button ${pp?`data-go="escolher/prova-${pp.id}"`:'data-go="montar"'}>${ic('sim')}<b>Prova por recorte</b><small>${pp?esc(pp.concurso+' '+pp.ano):'escolher prova'}</small></button><button data-act="quick" data-k="rand" data-n="20">${ic('clock')}<b>20 rápidas</b><small>sorteio · 1h</small></button><button data-go="rev-erros">${ic('cap')}<b>Só meus erros</b><small>${pendingErr().length} pendente(s)</small></button></div>${modoEstudo()==='dpe'?dpeSabadoCard():''}${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Meus simulados</div><button class="btn ghost" data-go="montar">⚙ Personalizar (matéria, assunto, quantidade)</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('rocket')}Operação Gabarito</div><p class="mut">Até 60 questões sorteadas do modo selecionado, conforme a cobertura do banco. O “domínio” na tela inicial é o seu % de acerto nela.</p>${og&&og.qs.length?srow('opgab-'+td,og):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('target')}Simulado adaptativo</div><p class="mut">Até 20 questões, puxando primeiro as matérias em que você mais erra e as questões que já errou.</p>${ad&&ad.qs.length?srow('adapt-'+td,ad):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Simulados por concurso</div>${PL().some(p=>pool().some(q=>q.prova===p.id))?PL().filter(p=>pool().some(q=>q.prova===p.id)).map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
@@ -9392,12 +9394,13 @@ function resultado(m){const sc=score(route,SET,S),n=SET.qs.length,blankN=SET.qs.
   m.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="big">${sc.ok}/${nc}</div><div class="mut">acertos</div></div><div><div class="big">${nc?Math.round(sc.ok*100/nc):0}%</div><div class="mut">de acerto</div></div><div><div class="big" style="font-size:28px">${fmt(S.used)}</div><div class="mut">tempo usado</div></div></div>${blankN?`<p class="mut">${blankN} em branco contam como erro.</p>`:''}${nc<n?`<p class="mut">${n-nc} questão(ões) com correção pendente ficaram fora da nota.</p>`:''}</div>
   ${buPilotQuizHTML()}
   ${buTrilhaFimHTML()}
+  ${route==="preditivo-dpe-am-2027-02"?(window.BUPosSim?.card()||""):""}
   ${SET.kind==='dpe-sab'?dpeNotaSabado():''}
   ${/^trilha-q-cf1(?:-r\d+)?$/.test(route)?buCf1Complementos():''}
   ${(()=>{const f=buGuideFind(/^trilha-q-(cf\d+)(?:-r\d+)?$/.exec(route)?.[1]);return f?buCfFontesHTML(f.b,SET):''})()}
   <div class="card"><table class="pv"><tr><th>Disciplina</th><th class="n">Acertos</th><th>Situação</th></tr>${Object.entries(byM).map(([k,b])=>{const p=Math.round(b.ok*100/b.n);return`<tr><td>${esc(k)}</td><td class="n">${b.ok}/${b.n} · ${p}%</td><td>${p>=80?'<span class="tag ok">Concluído</span>':'<span class="tag bad">Refazer em 48h</span>'}</td></tr>`}).join('')}</table></div>
   <div class="card"><b>Questões erradas</b>${wrong.length?wrong.map(([qi,i])=>`<button class="lnk" data-act="goq" data-i="${i}"><span style="flex:1">Q${i+1} · ${esc(QB[qi].m)} · ${esc(QB[qi].t||'')}</span>›</button>`).join(''):'<p class="mut">Nenhuma. 👏</p>'}</div>
-  <div class="actions">${SET.grupo&&buEscolhaBase(SET.base)?'<button class="btn" data-go="escolher/'+esc(SET.base)+'">Escolher outro bloco</button>':''}${wrong.length?'<button class="btn gold" data-go="'+(SET.preditivo?(SET.predId||BU_PREDITIVO_ID)+'-erros':SET.kind==='autoral'?'escolher/autoral-q-errors':'rev-erros')+'">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
+  <div class="actions">${route.startsWith("pos-q-")?'<button class="btn ghost" data-go="pos-simulado/'+esc(route.slice(6))+'">Voltar à minha aula</button>':''}${SET.grupo&&buEscolhaBase(SET.base)?'<button class="btn" data-go="escolher/'+esc(SET.base)+'">Escolher outro bloco</button>':''}${wrong.length?'<button class="btn gold" data-go="'+(SET.preditivo?(SET.predId||BU_PREDITIVO_ID)+'-erros':SET.kind==='autoral'?'escolher/autoral-q-errors':'rev-erros')+'">Refazer meus erros</button>':''}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div>`}
 
 /* ---------- cronômetros e tempo de estudo ---------- */
 let tick=0;setInterval(()=>{if(document.visibilityState!=='visible')return;
