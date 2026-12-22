@@ -15800,7 +15800,7 @@
    ],
    "pg": "CPU-PE_2026",
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "pendente_revisao",
    "fundamentacao_legal": "Lei 13.709/2018, art. 14, § 1º.",
    "fonte_oficial": {
     "prova": "FCC · Concurso Público Unificado de Pernambuco (CPU-PE) 2026 · Assistente em Gestão Ambiental – Assistente Administrativo · caderno 48, tipo 004 · questão 27 · arquivo: CPU-PE/2026/Prova_Tipo_004.pdf",
@@ -15821,6 +15821,11 @@
       "fonte_oficial.legislacao"
      ],
      "resumo": "Revisão legislativa (atualizada). Lei 13.709/2018, art. 14, § 1º."
+    },
+    {
+     "data": "2026-12-22",
+     "por": "robô de auditoria",
+     "motivo": "O texto oficial da Lei 13.709/2018 (LGPD) mudou; conferir se o gabarito continua certo."
     }
    ]
   },
@@ -15902,7 +15907,7 @@
    ],
    "pg": "CPU-PE_2026",
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "pendente_revisao",
    "fundamentacao_legal": "Lei 13.709/2018.",
    "fonte_oficial": {
     "prova": "FCC · Concurso Público Unificado de Pernambuco (CPU-PE) 2026 · Assistente em Gestão Ambiental – Assistente Administrativo · caderno 48, tipo 004 · questão 29 · arquivo: CPU-PE/2026/Prova_Tipo_004.pdf",
@@ -15923,6 +15928,11 @@
       "fonte_oficial.legislacao"
      ],
      "resumo": "Revisão legislativa (atualizada). Lei 13.709/2018."
+    },
+    {
+     "data": "2026-12-22",
+     "por": "robô de auditoria",
+     "motivo": "O texto oficial da Lei 13.709/2018 (LGPD) mudou; conferir se o gabarito continua certo."
     }
    ]
   },
@@ -15953,7 +15963,7 @@
    ],
    "pg": "CPU-PE_2026",
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "pendente_revisao",
    "fundamentacao_legal": "Lei 13.709/2018, arts. 5º, XII, e 8º.",
    "fonte_oficial": {
     "prova": "FCC · Concurso Público Unificado de Pernambuco (CPU-PE) 2026 · Assistente em Gestão Ambiental – Assistente Administrativo · caderno 48, tipo 004 · questão 30 · arquivo: CPU-PE/2026/Prova_Tipo_004.pdf",
@@ -15974,6 +15984,11 @@
       "fonte_oficial.legislacao"
      ],
      "resumo": "Revisão legislativa (atualizada). Lei 13.709/2018, arts. 5º, XII, e 8º."
+    },
+    {
+     "data": "2026-12-22",
+     "por": "robô de auditoria",
+     "motivo": "O texto oficial da Lei 13.709/2018 (LGPD) mudou; conferir se o gabarito continua certo."
     }
    ]
   },
@@ -20332,7 +20347,7 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "atualizada",
+   "status_legislativo": "pendente_revisao",
    "fundamentacao_legal": "Lei 13.709/2018, art. 55-D — Conselho Diretor com 5 diretores escolhidos pelo Presidente da República, após aprovação do Senado.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 49 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
@@ -20353,6 +20368,11 @@
       "fonte_oficial.legislacao"
      ],
      "resumo": "Revisão legislativa (atualizada). Lei 13.709/2018, art. 55-D — Conselho Diretor com 5 diretores escolhidos pelo Presidente da República, após aprovação do Senado."
+    },
+    {
+     "data": "2026-12-22",
+     "por": "robô de auditoria",
+     "motivo": "O texto oficial da Lei 13.709/2018 (LGPD) mudou; conferir se o gabarito continua certo."
     }
    ]
   },

@@ -1,8 +1,23 @@
-# 🤖 Auditoria diária — 2026-12-21
+# 🤖 Auditoria diária — 2026-12-22
 
-🔴 0 erros · 🟡 17 alertas · ⚪ 4 avisos
+🔴 3 erros · 🟡 17 alertas · ⚪ 0 avisos
 
 > Feito por robô, sem IA: confere fatos (lei oficial mudou? trecho riscado existe? gabarito bate? recurso sumiu?). Ele NÃO julga se uma explicação está juridicamente certa — isso continua sendo leitura humana/IA.
+
+## ⚖️ Mudou: Lei 13.709/2018 (LGPD)
+Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+
+**Linhas novas:**
++ Art. 55-A. Fica criada a Agência Nacional de Proteção de Dados (ANPD), autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, dotada de autonomia funcional, técnica, decisória, administrativa e financeira, com patrimônio próprio e com sede e foro no Distrito Federal, nos termos da Lei nº 13.848, de 25 de junho de 2019. (Redação dada pela Lei nº 15.352, de 2026)
+
+**Linhas que saíram:**
+− Art. 55-A. Fica criada a Agência Nacional de Proteção de Dados (ANPD), autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, dotada de autonomia funcional, técnica, decisória, administrativa e financeira, com patrimônio próprio e com sede e foro no Distrito Federal, nos termos da Lei nº 13.848, de 25 de junho de 2019. (Redação dada pela Lei nº 15.452, de 2026)
+
+## 🔴 Erros (3)
+
+- **Leis** · `Lei 13.709/2018 (LGPD)` — O texto oficial MUDOU (1 linhas novas, 1 saíram). Conferir questões e Lei Seca. Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+- **Leis** · `Lei 13.709/2018 (LGPD)` — 4 questão(ões) que citam essa lei foram marcadas como "pendente de revisão" e saíram dos simulados até a conferência.
+- **Recursos** · `Videoaulas dos seus assuntos` — Recurso protegido sumiu do app (regra: nada é removido sem autorização do Robson).
 
 ## 🟡 Alertas (17)
 
@@ -23,13 +38,6 @@
 - **OCR** · `fcc-acervo-gran-2022-pdf-0392-adapt-v1` — enunciado: espaço duplo → ""
 - **OCR** · `fcc-acervo-csv-2017-csv-constitucional-0265-adapt-v1` — enunciado: espaço duplo → ""
 - **OCR** · `fcc-acervo-gran-2022-pdf-0347-adapt-v1` — enunciado: espaço duplo → ""
-
-## ⚪ Avisos (4)
-
-- **Leis** · `LC Estadual 01/1990 (fonte da Lei Seca)` — Mudança só de formatação da página (nenhum artigo afetado).
-- **Leis** · `Lei AM 4.077/2014 (fonte da Lei Seca)` — Mudança só de formatação da página (nenhum artigo afetado).
-- **Leis** · `Lei AM 1.762/1986 (fonte da Lei Seca)` — Mudança só de formatação da página (nenhum artigo afetado).
-- **Leis** · `Constituição do Amazonas (fonte da Lei Seca)` — Mudança só de formatação da página (nenhum artigo afetado).
 
 ## 📋 Comando para as IAs (Claude e ChatGPT)
 

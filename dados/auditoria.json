@@ -1,33 +1,33 @@
 {
- "data": "2026-12-21",
- "erro": 0,
+ "data": "2026-12-22",
+ "erro": 3,
  "alerta": 17,
- "info": 4,
- "mudancas": [],
+ "info": 0,
+ "mudancas": [
+  {
+   "id": "l13709",
+   "nome": "Lei 13.709/2018 (LGPD)",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "entrou": [
+    "Art. 55-A. Fica criada a Agência Nacional de Proteção de Dados (ANPD), autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, dotada de autonomia funcional, técnica, decisória, administrativa e financeira, com patrimônio próprio e com sede e foro no Distrito Federal, nos termos da Lei nº 13.848, de 25 de junho de 2019. (Redação dada pela Lei nº 15.352, de 2026)"
+   ],
+   "saiu": [
+    "Art. 55-A. Fica criada a Agência Nacional de Proteção de Dados (ANPD), autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, dotada de autonomia funcional, técnica, decisória, administrativa e financeira, com patrimônio próprio e com sede e foro no Distrito Federal, nos termos da Lei nº 13.848, de 25 de junho de 2019. (Redação dada pela Lei nº 15.452, de 2026)"
+   ]
+  }
+ ],
  "achados": [
   {
-   "nivel": "info",
+   "nivel": "erro",
    "area": "Leis",
-   "onde": "LC Estadual 01/1990 (fonte da Lei Seca)",
-   "msg": "Mudança só de formatação da página (nenhum artigo afetado)."
+   "onde": "Lei 13.709/2018 (LGPD)",
+   "msg": "O texto oficial MUDOU (1 linhas novas, 1 saíram). Conferir questões e Lei Seca. Fonte: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
   },
   {
-   "nivel": "info",
+   "nivel": "erro",
    "area": "Leis",
-   "onde": "Lei AM 4.077/2014 (fonte da Lei Seca)",
-   "msg": "Mudança só de formatação da página (nenhum artigo afetado)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Lei AM 1.762/1986 (fonte da Lei Seca)",
-   "msg": "Mudança só de formatação da página (nenhum artigo afetado)."
-  },
-  {
-   "nivel": "info",
-   "area": "Leis",
-   "onde": "Constituição do Amazonas (fonte da Lei Seca)",
-   "msg": "Mudança só de formatação da página (nenhum artigo afetado)."
+   "onde": "Lei 13.709/2018 (LGPD)",
+   "msg": "4 questão(ões) que citam essa lei foram marcadas como \"pendente de revisão\" e saíram dos simulados até a conferência."
   },
   {
    "nivel": "alerta",
@@ -130,6 +130,12 @@
    "area": "OCR",
    "onde": "fcc-acervo-gran-2022-pdf-0347-adapt-v1",
    "msg": "enunciado: espaço duplo → \"\""
+  },
+  {
+   "nivel": "erro",
+   "area": "Recursos",
+   "onde": "Videoaulas dos seus assuntos",
+   "msg": "Recurso protegido sumiu do app (regra: nada é removido sem autorização do Robson)."
   }
  ]
 }
