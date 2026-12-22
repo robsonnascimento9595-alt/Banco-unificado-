@@ -1405,7 +1405,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="dados/simulados/dpe-am-2027-02.js?v=1"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
 <script src="professor-lei.js?v=148-tematica-todos"></script>
-<script src="pos-simulado.js?v=2"></script>
+<script src="pos-simulado.js?v=3"></script>
 <script src="sync-privado.js?v=merge13-tematica"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -4252,7 +4252,7 @@ function avisos(){const a=[],d=srsDue().length,p=pendingErr().length,ms=LS.get(P
 
 /* ---------- vídeos (YouTube) ---------- */
 let VIDS=null;
-async function loadVids(){if(VIDS)return VIDS;try{const r=await fetch('dados/videos.json',{cache:'no-cache'});VIDS=r.ok?await r.json():{videos:[]}}catch(e){VIDS={videos:[]}}VIDS.videos=(VIDS.videos||[]).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id||''));return VIDS}
+async function loadVids(){if(VIDS)return VIDS;try{const r=await fetch('dados/videos.json?conferencia=videos2',{cache:'no-cache'});VIDS=r.ok?await r.json():{videos:[]}}catch(e){VIDS={videos:[]}}VIDS.videos=(VIDS.videos||[]).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id||''));return VIDS}
 function videosPage(){pageWrap('','Vídeos','<p class="mut">Carregando…</p>');loadVids().then(()=>{if(location.hash==='#videos')vidRender()}).catch(e=>{console.error('videos',e);pageWrap('','Vídeos','<p class="mut">Não consegui carregar os vídeos agora.</p>')})}
 function vidRender(){const vs=VIDS.videos,seen=LS.get(P+'vseen',{}),f=LS.get(P+'vfil','');
   const ms=[...new Set(vs.map(v=>v.materia||'Outros'))].sort(),l=vs.filter(v=>!f||(v.materia||'Outros')===f);
@@ -4260,7 +4260,7 @@ function vidRender(){const vs=VIDS.videos,seen=LS.get(P+'vseen',{}),f=LS.get(P+'
   :`<div class="card"><label class="lb" for="vf">Matéria</label><select class="inp" id="vf"><option value="">Todas (${vs.length})</option>${ms.map(m=>`<option ${m===f?'selected':''}>${esc(m)}</option>`).join('')}</select>
    <p class="mut" style="margin-top:8px">${l.filter(v=>seen[v.id]).length} de ${l.length} assistidos</p></div>
    ${l.map(v=>`<div class="card vcard" data-vid="${esc(v.id)}"><div class="vth" data-act="vplay" data-v="${esc(v.id)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><span class="vpl">${ic('playf')}</span>${v.duracao?`<span class="vdu">${esc(v.duracao)}</span>`:''}</div>
-   <div class="vin"><b>${esc(v.titulo||'Vídeo')}</b><small>${esc([v.materia,v.assunto].filter(Boolean).join(' · '))}${v.canal?' · '+esc(v.canal):''}</small>${v.obs?`<p class="mut">${esc(v.obs)}</p>`:''}
+   <div class="vin"><b>${esc(v.titulo||'Vídeo')}</b><small>${esc([v.materia,v.assunto].filter(Boolean).join(' · '))}${v.canal?' · '+esc(v.canal):''}</small>${v.revisao_legislativa==='pendente'?'<p class="mut"><b>⚠ Conferência legislativa pendente.</b></p>':''}${v.obs?`<p class="mut">${esc(v.obs)}</p>`:''}${v.validacao?`<p class="mut">${esc(v.validacao)}</p>`:''}
    <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-act="vseen" data-v="${esc(v.id)}" ${seen[v.id]?'checked':''} style="width:20px;height:20px"> Já assisti</label></div></div>`).join('')}`;
   pageWrap('','Vídeos',body);const vf=$('vf');if(vf)vf.addEventListener('change',()=>{LS.set(P+'vfil',vf.value);vidRender()})}
 function vidPlay(id){if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;const box=document.querySelector(`.vcard[data-vid="${id}"] .vth`);if(!box)return;

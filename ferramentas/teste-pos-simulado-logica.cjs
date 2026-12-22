@@ -16,7 +16,16 @@ vm.runInContext(fs.readFileSync(path.join(dir,'pos-simulado.js'),'utf8'),ctx);co
  api.page('pos-simulado');assert.match(html,/6 erros · 1 acertos por chute · 1 com dúvida · 1 sem confiança/);
  for(const key of ['gest','inst','jur','adm','cf','port']){
   api.dispose();ctx.location.hash='#pos-simulado/'+key;const n=requests.length;api.page('pos-simulado/'+key);assert.equal(requests.length,n);
-  assert(html.includes('Aula dinâmica'));await nodes['bu-pos-board'].onclick();
+  assert(html.includes('Aula dinâmica'));assert(html.includes('Videoaulas dos seus assuntos'));assert(!html.includes('youtube.com/watch'));
+  await nodes['bu-pos-video-load'].onclick();
+  const videoHTML=nodes['bu-pos-video-list'].innerHTML;
+  assert.match(videoHTML,/youtube\.com\/watch\?v=/);assert.match(videoHTML,/títulos e descrições conferidos/);
+  const expected={gest:'F-LxP4u5xe4',inst:'c-Q_b0VPWmo',jur:'pbZyWVIurIE',adm:'pdAEuiH0Rt4',cf:'fsPThkVglu8',port:'y7U0pH9p4OY'}[key];
+  assert(videoHTML.includes(expected),key+' não mostrou tema correspondente');
+  if(key==='gest')assert(!videoHTML.includes('SVLgpfVGkJQ'),'Tema sem dificuldade não deve aparecer');
+  if(key==='inst')assert(videoHTML.includes('Conferência legislativa pendente'));
+  assert.equal(requests.filter(x=>x.startsWith('dados/videos.json')).length,1);
+  await nodes['bu-pos-board'].onclick();
   assert.equal(launches.at(-1).start,false);
   assert(launches.at(-1).meta.blockThemes.length>=1);
   assert(launches.at(-1).meta.blockThemes.every(t=>t.cards.some(c=>c[0]==='Exemplo prático')));
@@ -26,5 +35,11 @@ vm.runInContext(fs.readFileSync(path.join(dir,'pos-simulado.js'),'utf8'),ctx);co
  nodes['bu-basic-board-slot'].events['bu-block-lesson-progress']({detail:{id:l.meta.id,next:1}});assert.equal(saved['bu3-pos-simulado-aula-v1'].gest.next,1);
  await nodes['bu-pos-restart'].onclick();assert.equal(saved['bu3-pos-simulado-aula-v1'].gest.next,0);
  assert.equal(JSON.stringify(saved['bu3-st-preditivo-dpe-am-2027-02']),original);
+ const missing=structuredClone(state);for(const x of q){missing.sent[x.id]=x.a;missing.confSent[x.id]='certeza';}
+ const q15=q.find(x=>x.num===15);missing.confSent[q15.id]='chute';saved['bu3-st-preditivo-dpe-am-2027-02']=missing;
+ api.dispose();ctx.location.hash='#pos-simulado/inst';api.page('pos-simulado/inst');await nodes['bu-pos-video-load'].onclick();
+ assert.match(nodes['bu-pos-video-list'].innerHTML,/Sem videoaula específica localizada:.*Q15/);
+ assert(!nodes['bu-pos-video-list'].innerHTML.includes('youtube.com/watch'));
+ saved['bu3-st-preditivo-dpe-am-2027-02']=state;assert.equal(JSON.stringify(state),original);
  console.log('OK: seis matérias, classificação, conteúdo sob demanda, seleção FCC, lousa, reinício e progresso; respostas intactas.');
 })().catch(e=>{console.error(e);process.exitCode=1});

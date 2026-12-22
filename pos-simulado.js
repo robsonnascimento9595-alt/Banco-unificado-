@@ -129,6 +129,35 @@ function practiceSet(r){
 let session=null;
 function dispose(){if(session){session.controller?.abort();session=null;window.BUProfessor?.close();}}
 function flagText(flag){return {erro:'Erro',chute:'Acerto por chute',duvida:'Acerto com dúvida',branco:'Em branco',seguro:'Acerto com certeza',verificar:'Acerto sem confiança registrada'}[flag];}
+// Catálogo único em dados/videos.json. Só baixa os metadados ao abrir a seleção.
+let videoCatalog=null;
+async function getVideoCatalog(signal){
+ if(videoCatalog)return videoCatalog;
+ const response=await fetch('dados/videos.json?conferencia=videos2',{cache:'no-cache',signal});
+ if(!response.ok)throw Error('Catálogo indisponível');
+ const d=await response.json();
+ if(d.versao<2||!Array.isArray(d.videos))throw Error('Catálogo ainda não atualizado');
+ videoCatalog=d.videos.filter(v=>/^[A-Za-z0-9_-]{11}$/.test(v.id||'')&&Array.isArray(v.pos_caderno02));
+ return videoCatalog;
+}
+function videoMatches(videos,groups,rows,eligible){
+ const targets=groups.flatMap(g=>rows.filter(x=>g[0].includes(x.q.num)&&(eligible.length?flags.has(x.flag):x.flag==='verificar'))).map(x=>x.q);
+ const matched=[];for(const v of videos){
+  const hits=targets.filter(q=>v.pos_caderno02.includes(q.num));
+  if(hits.length)matched.push({v,hits,rank:targets.indexOf(hits[0])});
+ }
+ return {matched:matched.sort((a,b)=>Number(!!a.v.revisao_geral)-Number(!!b.v.revisao_geral)||a.rank-b.rank),targets};
+}
+function videosHTML(videos,groups,rows,eligible){
+ const {matched,targets}=videoMatches(videos,groups,rows,eligible);
+ const missing=targets.filter(q=>!matched.some(x=>!x.v.revisao_geral&&x.hits.includes(q)));
+ const cards=matched.map(({v,hits})=>{
+   const time=Number.isInteger(v.inicio_segundos)&&v.inicio_segundos>0?'&amp;t='+v.inicio_segundos+'s':'';
+   const label=v.revisao_geral?'Revisão geral da matéria':'Assunto relacionado: '+hits.map(q=>'Q'+q.num+' · '+q.t).join(' / ');
+   return '<div class="bu-pos-video" style="padding:12px 0;border-top:1px solid var(--line, #d9c8b5)"><b>'+esc(v.titulo)+'</b><p class="mut" style="margin:4px 0">'+esc(v.canal)+' · '+esc(label)+'</p>'+(v.revisao_legislativa==='pendente'?'<p class="mut"><b>⚠ Conferência legislativa pendente.</b></p>':'')+(v.obs?'<p>'+esc(v.obs)+'</p>':'')+'<a class="btn ghost" style="display:inline-block;text-decoration:none" href="https://www.youtube.com/watch?v='+esc(v.id)+time+'" target="_blank" rel="noopener noreferrer">▶ Assistir no YouTube</a></div>';
+ }).join('');
+ return '<p class="mut">Links selecionados pelo tema; títulos e descrições conferidos, não o vídeo integral. Nenhum vídeo é iniciado automaticamente.</p>'+cards+(missing.length?'<p class="mut"><b>Sem videoaula específica localizada:</b> '+missing.map(q=>'Q'+q.num+' · '+esc(q.t)).join(' / ')+'. Use a aula da professora e a fonte legal do caderno.</p>':'')+(!matched.length&&!missing.length?'<p class="mut">Sem assunto prioritário nesta aula.</p>':'');
+}
 function page(r){
  if(!ready()){pageWrap('simulados','Minha aula pós-simulado','<div class="card"><p>Conclua o Caderno 02 para que suas próprias respostas definam a aula.</p><button class="btn" data-go="simulados">Voltar aos simulados</button></div>');return;}
  const key=r.split('/')[1],st=state(),all=MATS.flatMap(m=>subjectRows(m[0],st));
@@ -144,11 +173,17 @@ function page(r){
  const eligible=rows.filter(x=>flags.has(x.flag)),verify=rows.filter(x=>x.flag==='verificar');
  const thanks=eligible.length?'Respostas prioritárias':'Verificação dos acertos sem confiança';
  const practice=practiceSet(TRAIN+key);
- pageWrap('simulados',m[2],'<button class="btn ghost" data-go="'+PREFIX+'">‹ Minhas aulas</button><section class="card" id="bu-pos-lesson"><h3>Aula dinâmica · '+esc(m[2])+'</h3><p>'+esc(thanks)+' · '+groups.length+' temas agrupados</p><p class="mut" id="bu-pos-status" role="status">'+(groups.length?progress()+'/'+groups.length+' temas concluídos':'Nenhum tema prioritário neste caderno.')+'</p><div class="row"><button id="bu-pos-start" class="btn gold" '+(!groups.length?'disabled':'')+'>'+(progress()&&progress()<groups.length?'▶ Continuar aula':'▶ Iniciar aula')+'</button><button id="bu-pos-restart" class="btn ghost" '+(!groups.length?'disabled':'')+'>⏮ Início</button></div><div class="row"><button id="bu-pos-board" class="sm" '+(!groups.length?'disabled':'')+'>▤ Lousa da aula</button><button id="bu-pos-notes" class="sm" '+(!groups.length?'disabled':'')+'>Anotações</button></div><div id="bu-pos-outline"></div><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div><p class="mut">Conclua a aula e teste o que aprendeu em questões diferentes do acervo FCC. A cobertura depende das questões liberadas; pode faltar um tema.</p><button class="btn ghost" '+(practice?.qs.length?'data-go="'+TRAIN+key+'"':'disabled')+'>'+(practice?.qs.length?'Resolver '+practice.qs.length+' questões de fixação':'Sem questões FCC correspondentes liberadas')+'</button></section><section class="card"><h3>Seu diagnóstico por assunto</h3>'+[...eligible,...verify].map(x=>'<p><b>Q'+x.q.num+' · '+esc(x.q.t)+'</b><br><span class="mut">'+esc(flagText(x.flag))+(x.why?' · '+esc(x.why):'')+'</span></p>').join('')+(eligible.length+verify.length?'':'<p>Nenhuma dificuldade sinalizada.</p>')+'<p class="mut">O caderno é autoral, não uma prova FCC oficial. A confiança não informada não equivale a domínio.</p></section>');
+ pageWrap('simulados',m[2],'<button class="btn ghost" data-go="'+PREFIX+'">‹ Minhas aulas</button><section class="card" id="bu-pos-lesson"><h3>Aula dinâmica · '+esc(m[2])+'</h3><p>'+esc(thanks)+' · '+groups.length+' temas agrupados</p><p class="mut" id="bu-pos-status" role="status">'+(groups.length?progress()+'/'+groups.length+' temas concluídos':'Nenhum tema prioritário neste caderno.')+'</p><div class="row"><button id="bu-pos-start" class="btn gold" '+(!groups.length?'disabled':'')+'>'+(progress()&&progress()<groups.length?'▶ Continuar aula':'▶ Iniciar aula')+'</button><button id="bu-pos-restart" class="btn ghost" '+(!groups.length?'disabled':'')+'>⏮ Início</button></div><div class="row"><button id="bu-pos-board" class="sm" '+(!groups.length?'disabled':'')+'>▤ Lousa da aula</button><button id="bu-pos-notes" class="sm" '+(!groups.length?'disabled':'')+'>Anotações</button></div><div id="bu-pos-outline"></div><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div><p class="mut">Conclua a aula e teste o que aprendeu em questões diferentes do acervo FCC. A cobertura depende das questões liberadas; pode faltar um tema.</p><button class="btn ghost" '+(practice?.qs.length?'data-go="'+TRAIN+key+'"':'disabled')+'>'+(practice?.qs.length?'Resolver '+practice.qs.length+' questões de fixação':'Sem questões FCC correspondentes liberadas')+'</button></section>'+ (groups.length?'<section class="card" id="bu-pos-videos"><h3>Videoaulas dos seus assuntos</h3><p class="mut">Complementos gratuitos no YouTube selecionados pelas suas dificuldades.</p><button class="btn ghost" id="bu-pos-video-load">▶ Ver videoaulas</button><div id="bu-pos-video-list" aria-live="polite"></div></section>':'')+'<section class="card"><h3>Seu diagnóstico por assunto</h3>'+[...eligible,...verify].map(x=>'<p><b>Q'+x.q.num+' · '+esc(x.q.t)+'</b><br><span class="mut">'+esc(flagText(x.flag))+(x.why?' · '+esc(x.why):'')+'</span></p>').join('')+(eligible.length+verify.length?'':'<p>Nenhuma dificuldade sinalizada.</p>')+'<p class="mut">O caderno é autoral, não uma prova FCC oficial. A confiança não informada não equivale a domínio.</p></section>');
  if(!groups.length)return;
  const root=document.getElementById('bu-pos-lesson'),start=document.getElementById('bu-pos-start'),restart=document.getElementById('bu-pos-restart'),board=document.getElementById('bu-pos-board'),notes=document.getElementById('bu-pos-notes'),slot=document.getElementById('bu-basic-board-slot'),status=document.getElementById('bu-pos-status'),outline=document.getElementById('bu-pos-outline');
  const sess={root,controller:new AbortController(),active:false,loading:false,next:progress(),themes:null};session=sess;
  const alive=()=>session===sess&&root.isConnected&&location.hash==='#'+PREFIX+'/'+key;
+ const videoButton=document.getElementById('bu-pos-video-load'),videoList=document.getElementById('bu-pos-video-list');
+ if(videoButton&&videoList)videoButton.onclick=async()=>{
+   videoButton.disabled=true;videoList.textContent='Buscando videoaulas…';
+   try{const videos=await getVideoCatalog(sess.controller.signal);if(!alive())return;videoList.innerHTML=videosHTML(videos,groups,rows,eligible);videoButton.hidden=true;}
+   catch(e){if(alive()){videoList.textContent='Não foi possível carregar os links. Confira a conexão e tente novamente.';videoButton.disabled=false;}}
+ };
  const controls=[start,restart,board,notes];
  const show=(next,active=false)=>{status.textContent=next===groups.length?'Aula concluída. Agora teste a aprendizagem.':active?'Tema '+(next+1)+' de '+groups.length+' · '+sess.themes[next].title:next+'/'+groups.length+' temas concluídos';start.textContent=next===groups.length?'▶ Revisar aula':next?'▶ Continuar aula':'▶ Iniciar aula';};
  const load=async()=>{

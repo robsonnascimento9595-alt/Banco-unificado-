@@ -1,4 +1,497 @@
 {
-  "versao": 1,
-  "videos": []
+  "versao": 2,
+  "videos": [
+    {
+      "id": "F-LxP4u5xe4",
+      "titulo": "Funções administrativas — processo organizacional",
+      "materia": "Administração",
+      "assunto": "Planejamento, organização, direção e controle",
+      "canal": "Canal não confirmado",
+      "pos_caderno02": [
+        51,
+        52
+      ],
+      "obs": "Introdução ao PODC; compare as funções e os níveis de planejamento.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "DvKSDs9whbc",
+      "titulo": "Modelos de administração pública",
+      "materia": "Administração",
+      "assunto": "Patrimonialista, burocrático e gerencial",
+      "canal": "AlfaCon · Luiz Rezende",
+      "pos_caderno02": [
+        54
+      ],
+      "obs": "Aula conceitual; a descrição indica comparação entre os três modelos.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "piH85Us7wQ0",
+      "titulo": "Motivação e liderança",
+      "materia": "Administração",
+      "assunto": "Maslow, Herzberg e liderança",
+      "canal": "AlfaCon · Heron Lemos",
+      "pos_caderno02": [
+        55,
+        56
+      ],
+      "obs": "Comece em 1h07min10s (Maslow e Herzberg); liderança a partir de 1h22min30s.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "inicio_segundos": 4030
+    },
+    {
+      "id": "6j1TH7Dwa5g",
+      "titulo": "Avaliação de desempenho 360°",
+      "materia": "Administração",
+      "assunto": "Avaliação de desempenho",
+      "canal": "João Zimmermann Mentor",
+      "pos_caderno02": [
+        53
+      ],
+      "obs": "Complemento conceitual sobre 360°; não é aula específica da FCC.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "GiGYrbVqjVY",
+      "titulo": "Governança na gestão pública",
+      "materia": "Administração",
+      "assunto": "Governança, liderança, estratégia e controle",
+      "canal": "Carranza Cursos",
+      "pos_caderno02": [
+        57
+      ],
+      "obs": "Aula para BACEN; conceitos úteis ao edital DPE-AM.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "hli82qz0RcI",
+      "titulo": "Planejamento e orçamento público",
+      "materia": "Administração",
+      "assunto": "PPA, LDO e LOA",
+      "canal": "Astra Educa Concursos",
+      "pos_caderno02": [
+        58,
+        49
+      ],
+      "obs": "Conceitos úteis também em Finanças Públicas. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "SVLgpfVGkJQ",
+      "titulo": "Gestão de materiais — análise ABC",
+      "materia": "Administração",
+      "assunto": "Curva ABC",
+      "canal": "Rico Domingues Concursos · Silmar Neckel",
+      "pos_caderno02": [
+        60
+      ],
+      "obs": "Aula conceitual sobre classificação ABC.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "14Lhx-fdazI",
+      "titulo": "Administração Geral e Pública — questões comentadas FCC",
+      "materia": "Administração",
+      "assunto": "Revisão mista FCC",
+      "canal": "7Fontes Concursos",
+      "pos_caderno02": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "obs": "Revisão geral da banca FCC, originalmente para SEFAZ-SP; cobertura individual não confirmada.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_geral": true
+    },
+    {
+      "id": "c-Q_b0VPWmo",
+      "titulo": "Defensoria Pública — LC 80/1994",
+      "materia": "Legislação da Defensoria",
+      "assunto": "Prerrogativas e garantias",
+      "canal": "Direito Novo",
+      "pos_caderno02": [
+        13,
+        18
+      ],
+      "obs": "A descrição inclui prerrogativas e organização da instituição. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "2eqAAa_pd8U",
+      "titulo": "LC 01/1990 — Aula 03 (DPE-AM)",
+      "materia": "Legislação da Defensoria",
+      "assunto": "Lei orgânica estadual",
+      "canal": "Doutor da Lei",
+      "pos_caderno02": [
+        14
+      ],
+      "obs": "Série específica DPE-AM, publicada em dezembro de 2026; não foi confirmado se aborda a Corregedoria no art. 19. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "VIoT7NZWrBc",
+      "titulo": "LC 01/1990 — Aula 04 (DPE-AM)",
+      "materia": "Legislação da Defensoria",
+      "assunto": "Lei orgânica estadual",
+      "canal": "Doutor da Lei",
+      "pos_caderno02": [
+        14
+      ],
+      "obs": "Série específica DPE-AM, publicada em dezembro de 2026; não foi confirmado se aborda a Corregedoria no art. 19. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "u5i5D7XVFnU",
+      "titulo": "Lei 1.762/1986 — Estatuto dos servidores do Amazonas (parte 1)",
+      "materia": "Legislação da Defensoria",
+      "assunto": "Estatuto estadual",
+      "canal": "Estudando com Diego DBDS",
+      "pos_caderno02": [
+        16
+      ],
+      "obs": "Material antigo; a cobertura específica do artigo de posse não foi confirmada. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "gJWwf4JZ5Bk",
+      "titulo": "LC 80/1994 — artigos 1º a 3º-A",
+      "materia": "Conhecimentos Jurídicos e Institucionais",
+      "assunto": "Princípios e objetivos da Defensoria",
+      "canal": "Cursos Bruno Oliveira",
+      "pos_caderno02": [
+        18
+      ],
+      "obs": "Aula antiga para DPE-RJ; use somente como apoio introdutório à norma federal. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "SMLvnTBwP5o",
+      "titulo": "LC 80/1994 — disposições gerais, arts. 1º a 4º-A",
+      "materia": "Conhecimentos Jurídicos e Institucionais",
+      "assunto": "Objetivos e funções da Defensoria",
+      "canal": "Leis Brasileiras em Áudio",
+      "pos_caderno02": [
+        18
+      ],
+      "obs": "Leitura complementar da norma publicada em 2026; não é aula dinâmica. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "bbDhSmnu8mk",
+      "titulo": "DPE-AM — princípios institucionais",
+      "materia": "Conhecimentos Jurídicos e Institucionais",
+      "assunto": "Princípios da Defensoria Pública",
+      "canal": "Estratégia Carreira Jurídica · Maria Eduarda Lago Serejo",
+      "pos_caderno02": [
+        17,
+        47
+      ],
+      "obs": "Aula para o cargo de defensor, não confirma cobertura da Constituição estadual ou de todas as garantias. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "pbZyWVIurIE",
+      "titulo": "Igualdade e não discriminação",
+      "materia": "Conhecimentos Jurídicos e Institucionais",
+      "assunto": "Discriminação direta e indireta; ações afirmativas",
+      "canal": "Me Julga · Cíntia Brunelli",
+      "pos_caderno02": [
+        19,
+        20
+      ],
+      "obs": "Descrição inclui discriminação direta, indireta e igualdade material. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "WQMwGFje3NE",
+      "titulo": "Poderes e atos administrativos — resumo completo",
+      "materia": "Direito Administrativo",
+      "assunto": "Poderes e atos administrativos",
+      "canal": "Estratégia Concursos · Herbert Almeida",
+      "pos_caderno02": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "obs": "Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "pdAEuiH0Rt4",
+      "titulo": "Organização administrativa em uma aula",
+      "materia": "Direito Administrativo",
+      "assunto": "Administração direta e indireta",
+      "canal": "Estratégia Concursos · Herbert Almeida",
+      "pos_caderno02": [
+        25
+      ],
+      "obs": "Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "hUp8O0vJ0lQ",
+      "titulo": "DPE-AM — Serviços Públicos",
+      "materia": "Direito Administrativo",
+      "assunto": "Serviço público adequado",
+      "canal": "Carranza Cursos · Clovis Feitosa",
+      "pos_caderno02": [
+        26
+      ],
+      "obs": "Aula direcionada ao concurso DPE-AM. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "qi5TF2eaBwg",
+      "titulo": "Parceria público-privada — resumo",
+      "materia": "Direito Administrativo",
+      "assunto": "Lei 11.079/2004 e requisitos de PPP",
+      "canal": "ConcurSeja",
+      "pos_caderno02": [
+        27
+      ],
+      "obs": "Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "qXe73cK0lkU",
+      "titulo": "Resumo de Licitações — Lei 14.133/2021",
+      "materia": "Direito Administrativo",
+      "assunto": "Licitações e planejamento da contratação",
+      "canal": "Herbert Almeida",
+      "pos_caderno02": [
+        28,
+        29,
+        30,
+        59
+      ],
+      "obs": "A aula de Herbert que serviu de referência didática; resumo geral. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "Pecf9lc-UGo",
+      "titulo": "Lei 14.133/2021 esquematizada — licitações e contratos",
+      "materia": "Direito Administrativo",
+      "assunto": "Contratos administrativos",
+      "canal": "Estratégia Concursos · Herbert Almeida",
+      "pos_caderno02": [
+        31
+      ],
+      "obs": "Complemento geral; a descrição não confirma o recorte específico de vigência e prorrogação. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "JvyuHXnHWZM",
+      "titulo": "Lei 9.784/1999 — processo administrativo federal",
+      "materia": "Direito Administrativo",
+      "assunto": "Processo administrativo e recursos",
+      "canal": "Estratégia Concursos · Herbert Almeida",
+      "pos_caderno02": [
+        32
+      ],
+      "obs": "Publicada em 2020: confira a redação do dispositivo de recurso. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "G8mAniK6YAE",
+      "titulo": "Direito da nacionalidade — EC 131/2023",
+      "materia": "Direito Constitucional",
+      "assunto": "Brasileiros natos e naturalizados",
+      "canal": "Adriane Fauth",
+      "pos_caderno02": [
+        38
+      ],
+      "obs": "Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "-T4-B_ng6E4",
+      "titulo": "Organização do Estado — foco em questões",
+      "materia": "Direito Constitucional",
+      "assunto": "Organização do Estado e competências",
+      "canal": "Gran Jurídico · Samuel Marques",
+      "pos_caderno02": [
+        40
+      ],
+      "obs": "Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "fsPThkVglu8",
+      "titulo": "Poder Legislativo na CF/88 — revisão",
+      "materia": "Direito Constitucional",
+      "assunto": "Processo legislativo",
+      "canal": "Clube das 6h (série de aulas)",
+      "pos_caderno02": [
+        43,
+        44
+      ],
+      "obs": "Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "PwDWkcFlcrE",
+      "titulo": "Poder Executivo — atribuições do presidente da República",
+      "materia": "Direito Constitucional",
+      "assunto": "Art. 84 e atribuições delegáveis",
+      "canal": "Adriane Fauth",
+      "pos_caderno02": [
+        45
+      ],
+      "obs": "Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "7S760vovtbQ",
+      "titulo": "Sistema tributário nacional e orçamento",
+      "materia": "Direito Constitucional",
+      "assunto": "Imunidades tributárias e orçamento público",
+      "canal": "Delta Concurso",
+      "pos_caderno02": [
+        48,
+        49
+      ],
+      "obs": "Aula de revisão abrangente; confirme a redação no corte do edital. Complemento: confira a redação aplicável ao edital antes de memorizar regras, prazos e exceções.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "qssKke8NjxM",
+      "titulo": "Figuras de linguagem na FCC",
+      "materia": "Língua Portuguesa",
+      "assunto": "Semântica e figuras",
+      "canal": "Aprovação Certa",
+      "pos_caderno02": [
+        2
+      ],
+      "obs": "Identificação e comparação de figuras de linguagem.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "O2ZdIQGdgZI",
+      "titulo": "Colocação pronominal",
+      "materia": "Língua Portuguesa",
+      "assunto": "Pronomes e colocação",
+      "canal": "Décio Terror",
+      "pos_caderno02": [
+        3,
+        9,
+        11
+      ],
+      "obs": "Questões de Cesgranrio; use para a base gramatical, não como treino exclusivo FCC.",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "y7U0pH9p4OY",
+      "titulo": "Como a FCC cobra conjunções e pontuação",
+      "materia": "Língua Portuguesa",
+      "assunto": "Pontuação e conectivos",
+      "canal": "Décio Terror",
+      "pos_caderno02": [
+        4,
+        7
+      ],
+      "obs": "",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "ByaNL4_geK4",
+      "titulo": "Verbos — FCC",
+      "materia": "Língua Portuguesa",
+      "assunto": "Verbos e vozes verbais",
+      "canal": "Décio Terror",
+      "pos_caderno02": [
+        5,
+        6
+      ],
+      "obs": "",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "I3nOpx07nm8",
+      "titulo": "Questões comentadas FCC — concordância verbal",
+      "materia": "Língua Portuguesa",
+      "assunto": "Concordância verbal",
+      "canal": "Professora Eliane Vieira",
+      "pos_caderno02": [
+        8
+      ],
+      "obs": "",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "8rGKdVvETwI",
+      "titulo": "Crase para FCC",
+      "materia": "Língua Portuguesa",
+      "assunto": "Crase e pegadinhas",
+      "canal": "Décio Terror",
+      "pos_caderno02": [
+        10
+      ],
+      "obs": "",
+      "conferencia": "2026-12-21",
+      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    }
+  ]
 }
