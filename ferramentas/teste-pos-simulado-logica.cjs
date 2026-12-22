@@ -10,7 +10,7 @@ const saved={'bu3-st-preditivo-dpe-am-2027-02':state},original=JSON.stringify(st
 const node=()=>({innerHTML:'',textContent:'',isConnected:true,disabled:false,onclick:null,events:{},addEventListener(k,f){this.events[k]=f;}});
 let nodes={},html='';
 const ctx=vm.createContext({window:{BU_PREDITIVO_DPE_2027_02:{questoes:q},BUProfessor:{close(){},lesson:(ctx,meta,start)=>launches.push({ctx,meta,start}),showLessonBoard(){}}},P:'bu3-',LS:{get:(k,d)=>structuredClone(saved[k]??d),set(k,v){saved[k]=structuredClone(v);return true;}},QL:bank.questoes,PROVAS:proof,SK:r=>'bu3-st-'+r,simOk:q=>['atualizada','nao_se_aplica'].includes(q.status_legislativo),canCorrect:q=>Number.isInteger(q.a),noEscopo:()=>true,buPreditivoSet:()=>({qs:q.map(x=>x.id)}),esc:String,pageWrap:(tab,title,h)=>{html=h;nodes={};},document:{getElementById:k=>nodes[k]??=node()},location:{hash:'#pos-simulado',protocol:'https:',hostname:'robsonnascimento9595-alt.github.io'},navigator:{onLine:true},fetch:async url=>{requests.push(url);return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(dir,url.split('?')[0]),'utf8'))}},AbortController,Response,console});
-vm.runInContext(fs.readFileSync(path.join(dir,'pos-simulado.js'),'utf8'),ctx);const api=ctx.window.BUPosSim;
+vm.runInContext(fs.readFileSync(path.join(dir,'pos-simulado.js'),'utf8'),ctx);const api=ctx.window.BUPosSimInit(ctx);
 (async()=>{
  assert(api.ready());assert(api.card().includes('Minha aula pós-simulado'));
  api.page('pos-simulado');assert.match(html,/6 erros · 1 acertos por chute · 1 com dúvida · 1 sem confiança/);

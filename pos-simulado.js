@@ -1,6 +1,6 @@
 /* Aulas pós-simulado: o plano é calculado no aparelho, nunca a partir de um histórico publicado. */
-(() => {
 'use strict';
+window.BUPosSimInit = ({LS,P,QL,PROVAS,SK,simOk,canCorrect,escopoQuestao,noEscopo,buPreditivoSet,esc,pageWrap}) => {
 const ID='preditivo-dpe-am-2027-02', PREFIX='pos-simulado', TRAIN='pos-q-', PROGRESS='bu3-pos-simulado-aula-v1';
 // O roteiro editorial vale para qualquer aluno que resolva este caderno. As respostas são locais.
 const MATS=[
@@ -186,5 +186,5 @@ function page(r){
  slot.addEventListener('bu-block-lesson-closed',()=>{sess.active=false;});
  start.onclick=()=>launch('start');restart.onclick=()=>launch('restart');board.onclick=()=>launch('board');notes.onclick=()=>launch('notes');
 }
-window.BUPosSim={card,page,practiceSet,dispose,ready};
-})();
+return {card,page,practiceSet,dispose,ready};
+};
