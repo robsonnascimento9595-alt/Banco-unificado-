@@ -1,5 +1,5 @@
 {
-  "versao": 2,
+  "versao": 3,
   "videos": [
     {
       "id": "F-LxP4u5xe4",
@@ -493,5 +493,793 @@
       "conferencia": "2026-12-21",
       "validacao": "Título e descrição localizados; conteúdo integral não conferido."
     }
-  ]
+  ],
+  "trilhas": {
+    "principal": {
+      "titulo": "Trilha principal DPE-AM",
+      "grupos": [
+        {
+          "title": "Administração Pública e Geral",
+          "reason": "Comece pelo que requer mais reforço. Faça teoria curta e teste os conceitos antes de avançar.",
+          "items": [
+            {
+              "id": "modelos",
+              "title": "Modelos de Administração Pública",
+              "description": "Patrimonialista, burocrático e gerencial. Compare finalidade, características e limitações.",
+              "page": 43,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=I2e3kQql9Hg",
+              "label": "Modelos de administração pública",
+              "extra": [
+                [
+                  "Administração esquematizada — Giovanna Carranza",
+                  "https://www.youtube.com/watch?v=v2zrX-KbXio"
+                ],
+                [
+                  "Revisão Geral e Pública — Stefan Fantini",
+                  "https://www.youtube.com/watch?v=QKEr3Pcn6p0"
+                ]
+              ]
+            },
+            {
+              "id": "governanca",
+              "title": "Governança e accountability",
+              "description": "Diferencie governança, governabilidade, transparência e responsabilização.",
+              "page": 45,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=8DWhpmq6hzI",
+              "label": "Governança e accountability"
+            },
+            {
+              "id": "desempenho",
+              "title": "Avaliação de desempenho",
+              "description": "Métodos, vieses e diferenças entre avaliação de pessoas e resultados.",
+              "page": 40,
+              "block": 3,
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=0Vvbl0RUQy8",
+              "label": "Métodos de avaliação de desempenho"
+            },
+            {
+              "id": "planejamento",
+              "title": "Funções administrativas e planejamento",
+              "description": "PODC; níveis estratégico, tático e operacional; objetivos e metas.",
+              "page": 38,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=qjq8kMW5FLs",
+              "label": "Planejamento — DPE-AM",
+              "extra": [
+                [
+                  "Função direção — DPE-AM",
+                  "https://www.youtube.com/watch?v=xjFFAeDjxzI"
+                ],
+                [
+                  "SWOT",
+                  "https://www.youtube.com/watch?v=xA62BDrA5uo"
+                ]
+              ]
+            },
+            {
+              "id": "cultura",
+              "title": "Cultura organizacional",
+              "description": "Valores, pressupostos, clima e cultura. Faça a leitura da apostila após a aula.",
+              "page": 46,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=hU2_-XbTmKk",
+              "label": "Cultura organizacional — DPE-AM (trecho temático)"
+            },
+            {
+              "id": "lideranca",
+              "title": "Motivação, liderança e direção",
+              "description": "Compare teorias da motivação e estilos de liderança.",
+              "page": 41,
+              "block": 3,
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=MfcJHktkisY",
+              "label": "Motivação e liderança",
+              "extra": [
+                [
+                  "Comportamento, motivação e cultura",
+                  "https://www.youtube.com/watch?v=-GA_zTHwfIU"
+                ]
+              ]
+            },
+            {
+              "id": "qualidade",
+              "title": "Qualidade e excelência no serviço público",
+              "description": "Ferramentas da qualidade e gestão orientada a resultados.",
+              "page": 45,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=Mzf4DyNfI5M",
+              "label": "Gestão da qualidade"
+            },
+            {
+              "id": "orcamento",
+              "title": "Orçamento público",
+              "description": "PPA, LDO, LOA e princípios orçamentários. Faça também a revisão constitucional.",
+              "page": 44,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=hli82qz0RcI",
+              "label": "Planejamento e orçamento",
+              "extra": [
+                [
+                  "PPA, LDO e LOA — outra abordagem",
+                  "https://www.youtube.com/watch?v=4r8e_bg_whU"
+                ]
+              ]
+            },
+            {
+              "id": "principios-orc",
+              "title": "Princípios orçamentários — questões FCC",
+              "description": "Reforce os princípios e suas exceções; use a teoria com o corte legislativo.",
+              "page": 44,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=JM7dKyXKCaM",
+              "label": "Maratona FCC — princípios orçamentários"
+            }
+          ]
+        },
+        {
+          "title": "Legislação da Defensoria e conhecimentos institucionais",
+          "reason": "Conteúdo próprio da DPE-AM: não misture as leis estaduais da Paraíba com as do Amazonas.",
+          "items": [
+            {
+              "id": "lc80",
+              "title": "LC 80/1994 e fundamentos constitucionais",
+              "description": "Princípios, objetivos, funções e autonomia da Defensoria; CF arts. 5º, 37 e 134; EC 45 e 80.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=c-Q_b0VPWmo",
+              "label": "Introdução à LC 80/1994",
+              "extra": [
+                [
+                  "Funções institucionais — art. 4º",
+                  "https://www.youtube.com/watch?v=EM_9zBTq5aA"
+                ],
+                [
+                  "Princípios — DPE-AM",
+                  "https://www.youtube.com/watch?v=bbDhSmnu8mk"
+                ],
+                [
+                  "Lei 80 — disposições gerais",
+                  "https://www.youtube.com/watch?v=SMLvnTBwP5o"
+                ]
+              ]
+            },
+            {
+              "id": "lc01",
+              "title": "LC estadual 01/1990",
+              "description": "Organização da DPE-AM. A playlist contém 4 aulas; confira alterações com a lei no corte.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/playlist?list=PLdZP4BVBHevM",
+              "label": "Doutor da Lei — 4 aulas"
+            },
+            {
+              "id": "estatuto",
+              "title": "Lei estadual 1.762/1986",
+              "description": "Estatuto dos servidores do Amazonas. A aula é de 2019: não memorize disposições sem consultar alterações até 30/10/2026.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=5hw0QlVl0sQ",
+              "label": "LexPlay — início da série (antiga)",
+              "extra": [
+                [
+                  "Consultar normas e alterações na ALEAM",
+                  "https://sapl.al.am.leg.br/norma/6213"
+                ]
+              ]
+            },
+            {
+              "id": "carreiras",
+              "title": "Lei estadual 4.077/2014",
+              "description": "Quadro de servidores auxiliares, cargos, carreira e remuneração. Estude a lei e as alterações no corte; ainda sem uma aula gratuita validada.",
+              "page": null,
+              "block": "",
+              "kind": "r",
+              "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/2014/9/7481",
+              "label": "Texto original oficial"
+            },
+            {
+              "id": "const-am",
+              "title": "Constituição do Estado do Amazonas",
+              "description": "Reforce as disposições pertinentes à Defensoria; consulte também as emendas até o corte. Ainda sem aula gratuita validada.",
+              "page": null,
+              "block": "",
+              "kind": "r",
+              "url": "https://sapl.al.am.leg.br/norma/10048",
+              "label": "ALEAM — Constituição estadual"
+            },
+            {
+              "id": "igualdade",
+              "title": "Direito antidiscriminatório e inclusão",
+              "description": "Igualdade formal e material, ações afirmativas, equidade, diversidade e inclusão. Complementar com a lista do edital.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=pbZyWVIurIE",
+              "label": "Igualdade e não discriminação"
+            }
+          ]
+        },
+        {
+          "title": "Direito Constitucional",
+          "reason": "Você já tem boa base. Reforce primeiro as dúvidas de nacionalidade, direitos políticos, organização do Estado e os pontos novos do edital.",
+          "items": [
+            {
+              "id": "nacionalidade",
+              "title": "Nacionalidade",
+              "description": "Brasileiros natos e naturalizados, perda e reaquisição; treine a FCC.",
+              "page": 10,
+              "block": 1,
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=G8mAniK6YAE",
+              "label": "Adriane Fauth — nacionalidade"
+            },
+            {
+              "id": "politicos",
+              "title": "Direitos políticos",
+              "description": "Alistamento, voto, elegibilidade, inelegibilidades e perda/suspensão.",
+              "page": 11,
+              "block": 1,
+              "kind": "v",
+              "url": "https://www.youtube.com/playlist?list=PLBkozukn4cGVWrkm01s-tl0G_zb8bgpvi",
+              "label": "Playlist de direitos políticos"
+            },
+            {
+              "id": "estado",
+              "title": "Organização do Estado e intervenção",
+              "description": "Artigos 18–36: competências, Estados, Municípios, DF e intervenção.",
+              "page": 12,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/playlist?list=PLBkozukn4cGXKk9YvmUNu1Pyhw2QMbfqB",
+              "label": "Organização político-administrativa"
+            },
+            {
+              "id": "poderes",
+              "title": "Organização dos Poderes e processo legislativo",
+              "description": "Revisar Legislativo, Executivo, Judiciário e espécies normativas; usar aulas adicionais abaixo.",
+              "page": 17,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=cQuwVZyHBlw",
+              "label": "Poder Legislativo — Adriane Fauth",
+              "extra": [
+                [
+                  "Poder Executivo",
+                  "https://www.youtube.com/playlist?list=PLBkozukn4cGXIrBVEm3NTGGLdjb_I0yw9"
+                ],
+                [
+                  "Poder Judiciário",
+                  "https://www.youtube.com/watch?v=OtjTCQtSrR0"
+                ],
+                [
+                  "Curso de Constitucional — playlist",
+                  "https://www.youtube.com/playlist?list=PLBkozukn4cGUv5KpSOOmIK2ocE64em7N3"
+                ]
+              ]
+            },
+            {
+              "id": "servidores",
+              "title": "Administração Pública e servidores",
+              "description": "CF arts. 37–41: disposições gerais, ingresso, acumulação, estabilidade e regime constitucional. Conferir corte de 30/10/2026.",
+              "page": 15,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=1zWiQ4YqKw0",
+              "label": "Administração Pública — arts. 37 a 41"
+            },
+            {
+              "id": "tributos",
+              "title": "Tributação, finanças públicas e ordem econômica",
+              "description": "Revise sistema tributário, reforma, finanças e princípios da atividade econômica; corte em 30/10/2026.",
+              "page": 20,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=7S760vovtbQ",
+              "label": "Sistema tributário, orçamento e ordem econômica"
+            },
+            {
+              "id": "fundamentais",
+              "title": "Direitos e garantias fundamentais",
+              "description": "Princípios, liberdades, garantias e direitos sociais; revisão de manutenção.",
+              "page": 5,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=YisTSPFe-kg",
+              "label": "Direitos e garantias fundamentais",
+              "extra": [
+                [
+                  "Questões FCC — princípios fundamentais",
+                  "https://www.youtube.com/watch?v=8YodnfV1bx8"
+                ],
+                [
+                  "Curso Constitucional FCC",
+                  "https://www.youtube.com/playlist?list=PLBkozukn4cGVqW8lZC3o_BQr_SMgXiKZM"
+                ],
+                [
+                  "Direitos sociais — arts. 6º a 11",
+                  "https://www.youtube.com/watch?v=20n7uzjkPsA"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Direito Administrativo",
+          "reason": "Você já conhece boa parte das licitações. Priorize atos, serviços, controle e organização; volte à Lei 14.133 pelos erros e dúvidas.",
+          "items": [
+            {
+              "id": "atos",
+              "title": "Atos administrativos",
+              "description": "Elementos, atributos, mérito, invalidação, revogação e motivos determinantes.",
+              "page": 26,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=WQMwGFje3NE",
+              "label": "Herbert — atos administrativos (priorize esse trecho)"
+            },
+            {
+              "id": "organizacao",
+              "title": "Organização administrativa",
+              "description": "Direta/indireta; centralização, desconcentração, entidades e terceiro setor.",
+              "page": 24,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=pdAEuiH0Rt4",
+              "label": "Herbert — organização administrativa",
+              "extra": [
+                [
+                  "Curso completo de Administrativo — Herbert",
+                  "https://www.youtube.com/watch?v=z7e5sLoJ-zE"
+                ]
+              ]
+            },
+            {
+              "id": "servicos",
+              "title": "Serviços públicos",
+              "description": "Conceito, classificação, concessão, permissão e autorização.",
+              "page": 34,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=hUp8O0vJ0lQ",
+              "label": "Serviços públicos — DPE-AM",
+              "extra": [
+                [
+                  "Herbert — concessão, permissão e autorização",
+                  "https://www.youtube.com/watch?v=P_AUYPbM9uY"
+                ]
+              ]
+            },
+            {
+              "id": "controle",
+              "title": "Controle da Administração",
+              "description": "Interno e externo, parlamentar, tribunais de contas, jurisdicional, prévio e posterior.",
+              "page": 36,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=jv3-5QuBhh8",
+              "label": "Controle interno e externo"
+            },
+            {
+              "id": "ppp",
+              "title": "Parcerias público-privadas",
+              "description": "Concessões patrocinadas e administrativas. Aula antiga: conferir a lei e atualizações na apostila.",
+              "page": 35,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=DHyr-nJGfHM",
+              "label": "PPP — Lei 11.079/2004 (antiga)"
+            },
+            {
+              "id": "licitacoes",
+              "title": "Lei 14.133/2021 — Licitações",
+              "description": "Revisão curta: modalidades, fases, contratação direta e critérios de julgamento.",
+              "page": 28,
+              "block": 2,
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=qXe73cK0lkU",
+              "label": "Resumo de licitações — Herbert",
+              "extra": [
+                [
+                  "Playlist da Lei 14.133 — Herbert",
+                  "https://www.youtube.com/playlist?list=PLjy4a2nOjAEbCt3ta2oWgTMYuySt1Y--B"
+                ]
+              ]
+            },
+            {
+              "id": "contratos",
+              "title": "Lei 14.133/2021 — Contratos",
+              "description": "Prerrogativas, duração, alterações, execução, equilíbrio e extinção.",
+              "page": 31,
+              "block": 2,
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=Pecf9lc-UGo",
+              "label": "Herbert — licitações e contratos esquematizados"
+            }
+          ]
+        },
+        {
+          "title": "Português — prática diária",
+          "reason": "Não espere o fim da trilha. Reserve uma sessão curta de Português FCC todos os dias, em paralelo.",
+          "items": [
+            {
+              "id": "portugues",
+              "title": "Interpretação e gramática FCC",
+              "description": "Resolva questões antes de ver a correção: interpretação, crase, concordância, regência, pontuação e conectivos.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=PLbbx_w0mR0",
+              "label": "Sabadão de Português FCC"
+            },
+            {
+              "id": "portugues2",
+              "title": "Resolução de prova FCC",
+              "description": "Identifique padrões de erro, reescrita, semântica e inferência. Treine no Banco Unificado.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=Fd36jPMIgWc",
+              "label": "Desvendando a FCC"
+            }
+          ]
+        }
+      ]
+    },
+    "paraiba": {
+      "titulo": "Playlist DPE-PB",
+      "url": "https://www.youtube.com/playlist?list=PLG6huOMcFiNg",
+      "canal": "Revisando com a Mare",
+      "grupos": [
+        {
+          "title": "Primeira passada — comece aqui",
+          "reason": "Nove aulas em ordem de estudo; o vídeo 16 é parcial.",
+          "items": [
+            {
+              "n": 16,
+              "title": "Administração Pública — governança e orçamento",
+              "url": "https://www.youtube.com/watch?v=L4L032c8Tdc",
+              "duration": "17:42",
+              "note": "Assista somente governança, accountability e orçamento; LAI e LGPD não aparecem como tópicos autônomos no nosso edital.",
+              "page": 45
+            },
+            {
+              "n": 5,
+              "title": "LC 80/1994 — funções do defensor público (art. 4º)",
+              "url": "https://www.youtube.com/watch?v=EM_9zBTq5aA",
+              "duration": "35:05",
+              "note": "Foque as funções institucionais nacionais e o acesso à justiça.",
+              "page": null
+            },
+            {
+              "n": 7,
+              "title": "LC 132/2009 — mudanças na LC 80/1994",
+              "url": "https://www.youtube.com/watch?v=Qf2w3zBn0kk",
+              "duration": "7:01",
+              "note": "Estude as alterações incorporadas à LC 80, considerando o corte do edital.",
+              "page": null
+            },
+            {
+              "n": 12,
+              "title": "Independência funcional x autonomia",
+              "url": "https://www.youtube.com/watch?v=87BP3X8mB0c",
+              "duration": "8:54",
+              "note": "Distinções essenciais para questões de princípios institucionais.",
+              "page": null
+            },
+            {
+              "n": 14,
+              "title": "Soberania, autonomia, intervenção e Poderes",
+              "url": "https://www.youtube.com/watch?v=gd4LiHqM-no",
+              "duration": "10:25",
+              "note": "Reveja organização do Estado, autonomia e separação dos Poderes.",
+              "page": 12
+            },
+            {
+              "n": 1,
+              "title": "Público x privado, estabilidade e pegadinhas FCC",
+              "url": "https://www.youtube.com/watch?v=Jdj3Y6iXVPs",
+              "duration": "8:04",
+              "note": "Reforce a distinção entre regimes e a estabilidade constitucional.",
+              "page": 16
+            },
+            {
+              "n": 20,
+              "title": "Regime jurídico, princípios e administração direta/indireta",
+              "url": "https://www.youtube.com/watch?v=sfoH3lLzEiA",
+              "duration": "9:11",
+              "note": "Princípios, administração direta e indireta; revise autarquias e entidades.",
+              "page": 24
+            },
+            {
+              "n": 24,
+              "title": "Licitações e atos administrativos — Lei 14.133",
+              "url": "https://www.youtube.com/watch?v=FMGKK5TlvT0",
+              "duration": "9:04",
+              "note": "Modalidades, extinção de convite e tomada de preços; revisão de pegadinhas.",
+              "page": 28
+            },
+            {
+              "n": 25,
+              "title": "Contratos e serviços públicos — Lei 14.133/2021",
+              "url": "https://www.youtube.com/watch?v=Kqsi1O7JEm8",
+              "duration": "8:07",
+              "note": "Priorize contratos, concessão e permissão; pule aprofundamento em bens públicos.",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "title": "Aprofundamento opcional",
+          "reason": "Podcasts e revisões dos mesmos conteúdos, somente se ainda estiver com dúvidas.",
+          "items": [
+            {
+              "n": 13,
+              "title": "Podcast — independência funcional x autonomia",
+              "url": "https://www.youtube.com/watch?v=6EvtfBcZ82Y",
+              "duration": "14:53",
+              "note": "Reforço da aula 12, apenas caso persistam dúvidas.",
+              "page": null
+            },
+            {
+              "n": 15,
+              "title": "Podcast — CF arts. 18–36 e separação dos Poderes",
+              "url": "https://www.youtube.com/watch?v=7wxZfJttQdg",
+              "duration": "16:32",
+              "note": "Reforço do vídeo 14, com competências e intervenção.",
+              "page": 12
+            },
+            {
+              "n": 26,
+              "title": "Podcast — regime jurídico e organização administrativa",
+              "url": "https://www.youtube.com/watch?v=VQji9NEU3Gk",
+              "duration": "23:16",
+              "note": "Reforce o vídeo 20 somente se precisar de mais exemplos.",
+              "page": 24
+            },
+            {
+              "n": 23,
+              "title": "Podcast — Lei 14.133/2021 e atos administrativos",
+              "url": "https://www.youtube.com/watch?v=6hi3TsNXI6k",
+              "duration": "35:54",
+              "note": "Use se persistirem dúvidas sobre licitações e atos administrativos.",
+              "page": 28
+            },
+            {
+              "n": 27,
+              "title": "Podcast — contratos administrativos e serviços públicos",
+              "url": "https://www.youtube.com/watch?v=xrqBaBaizGU",
+              "duration": "29:12",
+              "note": "Aprofunde contratos e serviços; bens públicos não são tópico autônomo.",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "title": "Aproveitamento parcial",
+          "reason": "Use apenas os trechos relevantes à DPE-AM, nunca a legislação estadual da Paraíba.",
+          "items": [
+            {
+              "n": 6,
+              "title": "Guia DPE-PB — estrutura, LC 80 e ética",
+              "url": "https://www.youtube.com/watch?v=LeJwoNr8LTw",
+              "duration": "8:19",
+              "note": "Aproveite a LC 80 e a ética institucional; pule a estrutura local da PB.",
+              "page": null
+            },
+            {
+              "n": 9,
+              "title": "LC 80/1994 — garantias e remoção",
+              "url": "https://www.youtube.com/watch?v=ih2qa-mngC8",
+              "duration": "6:06",
+              "note": "Concentre-se nas normas gerais nacionais; não aplique regras da PB ao Amazonas.",
+              "page": null
+            },
+            {
+              "n": 10,
+              "title": "LC 80/1994 — Administração Superior",
+              "url": "https://www.youtube.com/watch?v=qrhCXEdK7q8",
+              "duration": "8:05",
+              "note": "Compare as estruturas previstas na LC 80, sem confundir DPU/DPE e leis locais.",
+              "page": null
+            },
+            {
+              "n": 11,
+              "title": "LC 80/1994 — Título II e estrutura da Defensoria",
+              "url": "https://www.youtube.com/watch?v=l6V-d-ekOSI",
+              "duration": "25:41",
+              "note": "Título II trata da DPU. Use como comparação, não como descrição da DPE-AM.",
+              "page": null
+            },
+            {
+              "n": 29,
+              "title": "Agentes públicos — estabilidade e acumulação",
+              "url": "https://www.youtube.com/watch?v=_wXPfM-t8Bs",
+              "duration": "8:02",
+              "note": "Veja estabilidade e acumulação; use o restante somente como contexto constitucional.",
+              "page": 16
+            },
+            {
+              "n": 28,
+              "title": "Podcast — agentes públicos, responsabilidade e improbidade",
+              "url": "https://www.youtube.com/watch?v=7gQwQXoppao",
+              "duration": "24:41",
+              "note": "Aproveite servidores e responsabilidade prevista na CF art. 37; não aprofunde improbidade fora do programa expresso.",
+              "page": 15
+            },
+            {
+              "n": 37,
+              "title": "Direitos da pessoa com deficiência",
+              "url": "https://www.youtube.com/watch?v=jhaJYrQOGwY",
+              "duration": "8:13",
+              "note": "Aproveite os conceitos de inclusão e não discriminação.",
+              "page": null
+            },
+            {
+              "n": 36,
+              "title": "Podcast — direitos da pessoa com deficiência",
+              "url": "https://www.youtube.com/watch?v=w0jED24mUNE",
+              "duration": "19:42",
+              "note": "Priorize inclusão, acessibilidade e equidade; não memorize diplomas inteiros fora do edital.",
+              "page": null
+            },
+            {
+              "n": 8,
+              "title": "Decifrando a FCC — padrões e estratégia",
+              "url": "https://www.youtube.com/watch?v=CezL_ksNNdg",
+              "duration": "22:43",
+              "note": "Opcional: aproveite apenas o método de resolução FCC, não previsões exclusivas da PB.",
+              "page": null
+            }
+          ]
+        },
+        {
+          "title": "Pode pular",
+          "reason": "Conteúdos sem previsão autônoma no nosso edital ou restritos à Paraíba.",
+          "items": [
+            {
+              "n": 2,
+              "title": "Defensoria Pública da Paraíba — art. 140",
+              "url": "https://www.youtube.com/watch?v=uDOXxQEhaoc",
+              "duration": "11:07",
+              "note": "Constituição estadual da Paraíba: não é a do Amazonas.",
+              "page": null
+            },
+            {
+              "n": 3,
+              "title": "Organização e princípios da DPE-PB",
+              "url": "https://www.youtube.com/watch?v=72XvWtGrErU",
+              "duration": "20:40",
+              "note": "A organização estadual da Paraíba não substitui a LC 01/1990 do Amazonas.",
+              "page": null
+            },
+            {
+              "n": 4,
+              "title": "LC 205/2024 — analista e técnico da DPE-PB",
+              "url": "https://www.youtube.com/watch?v=SVdJ_0iX5Xc",
+              "duration": "7:46",
+              "note": "Lei estadual diferente da Lei 4.077/2014 do Amazonas.",
+              "page": null
+            },
+            {
+              "n": 17,
+              "title": "LAI e LGPD — pegadinhas",
+              "url": "https://www.youtube.com/watch?v=o4raeeSpY04",
+              "duration": "9:41",
+              "note": "LAI/LGPD não são tópicos expressos do programa do cargo A.",
+              "page": null
+            },
+            {
+              "n": 18,
+              "title": "Podcast — Estatuto dos servidores da Paraíba",
+              "url": "https://www.youtube.com/watch?v=c_MmzBF2m3Q",
+              "duration": "19:09",
+              "note": "LC 58/2003 da Paraíba, não Lei 1.762/1986 do Amazonas.",
+              "page": null
+            },
+            {
+              "n": 19,
+              "title": "LC 58/2003 — Estatuto dos servidores da Paraíba",
+              "url": "https://www.youtube.com/watch?v=oYeU8XoNQQY",
+              "duration": "8:05",
+              "note": "Lei estadual da Paraíba, fora do nosso conteúdo local.",
+              "page": null
+            },
+            {
+              "n": 21,
+              "title": "Podcast — Código de Defesa do Consumidor",
+              "url": "https://www.youtube.com/watch?v=3TwDId6qyiM",
+              "duration": "26:11",
+              "note": "CDC não é assunto autônomo no programa do cargo A.",
+              "page": null
+            },
+            {
+              "n": 22,
+              "title": "CDC — pegadinhas FCC",
+              "url": "https://www.youtube.com/watch?v=C4mLrUHEY2Y",
+              "duration": "9:09",
+              "note": "CDC não é assunto autônomo no programa do cargo A.",
+              "page": null
+            },
+            {
+              "n": 30,
+              "title": "Podcast — história e tratados de direitos humanos",
+              "url": "https://www.youtube.com/watch?v=ui6r1KQ3o3s",
+              "duration": "17:27",
+              "note": "Não confundir o tópico editalício de direito antidiscriminatório com um curso inteiro de tratados.",
+              "page": null
+            },
+            {
+              "n": 31,
+              "title": "Corte Interamericana — pegadinhas de direitos humanos",
+              "url": "https://www.youtube.com/watch?v=rFFu8SFp1_4",
+              "duration": "8:12",
+              "note": "Sistema interamericano não aparece como tópico autônomo.",
+              "page": null
+            },
+            {
+              "n": 32,
+              "title": "Podcast — ECA e SINASE",
+              "url": "https://www.youtube.com/watch?v=wMfgfkIO3p4",
+              "duration": "20:24",
+              "note": "Não é tópico autônomo do cargo A.",
+              "page": null
+            },
+            {
+              "n": 33,
+              "title": "ECA — adoção e proteção integral",
+              "url": "https://www.youtube.com/watch?v=Qww9Nago6W0",
+              "duration": "7:42",
+              "note": "Não é tópico autônomo do cargo A.",
+              "page": null
+            },
+            {
+              "n": 34,
+              "title": "Podcast — Estatuto da Pessoa Idosa",
+              "url": "https://www.youtube.com/watch?v=EDLpzj24QOM",
+              "duration": "22:26",
+              "note": "Não é tópico autônomo do cargo A.",
+              "page": null
+            },
+            {
+              "n": 35,
+              "title": "Estatuto da Pessoa Idosa",
+              "url": "https://www.youtube.com/watch?v=XOikoQ0j9Ig",
+              "duration": "8:21",
+              "note": "Não é tópico autônomo do cargo A.",
+              "page": null
+            },
+            {
+              "n": 38,
+              "title": "Podcast — Lei Maria da Penha e Lei 12.845/2013",
+              "url": "https://www.youtube.com/watch?v=lABswYRjKGw",
+              "duration": "19:49",
+              "note": "Essas leis não são tópicos autônomos; estudar equidade e discriminação pelo nosso edital.",
+              "page": null
+            },
+            {
+              "n": 39,
+              "title": "Lei Maria da Penha e Lei 12.845/2013",
+              "url": "https://www.youtube.com/watch?v=PzREVpVE1PY",
+              "duration": "8:47",
+              "note": "Essas leis não são tópicos autônomos do cargo A.",
+              "page": null
+            }
+          ]
+        }
+      ]
+    }
+  }
 }
