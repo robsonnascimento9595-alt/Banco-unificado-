@@ -1,6 +1,6 @@
 {
- "versao": 24,
- "gerado": "2026-12-19",
+ "versao": 25,
+ "gerado": "2026-12-22",
  "provas": [
   {
    "id": "fcc-mpe-ap-2026-a01-t003",
@@ -15800,14 +15800,14 @@
    ],
    "pg": "CPU-PE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "Lei 13.709/2018, art. 14, § 1º.",
    "fonte_oficial": {
     "prova": "FCC · Concurso Público Unificado de Pernambuco (CPU-PE) 2026 · Assistente em Gestão Ambiental – Assistente Administrativo · caderno 48, tipo 004 · questão 27 · arquivo: CPU-PE/2026/Prova_Tipo_004.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 004.",
     "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-22",
    "gabarito_original": "D",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -15826,6 +15826,15 @@
      "data": "2026-12-22",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Lei 13.709/2018 (LGPD) mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-22",
+     "autor": "Claude",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Conferida após o alerta do robô: a única mudança na LGPD foi a nota do art. 55-A (Lei nº 15.452 → 15.352, de 2026), sem alterar o texto dos dispositivos cobrados (arts. 4º, 5º, 6º, 7º, 8º, 14, 55-A e 55-D). Gabarito e explicações continuam certos; volta para \"atualizada\"."
     }
    ]
   },
@@ -15907,14 +15916,14 @@
    ],
    "pg": "CPU-PE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "Lei 13.709/2018.",
    "fonte_oficial": {
     "prova": "FCC · Concurso Público Unificado de Pernambuco (CPU-PE) 2026 · Assistente em Gestão Ambiental – Assistente Administrativo · caderno 48, tipo 004 · questão 29 · arquivo: CPU-PE/2026/Prova_Tipo_004.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 004.",
     "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-22",
    "gabarito_original": "E",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -15933,6 +15942,15 @@
      "data": "2026-12-22",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Lei 13.709/2018 (LGPD) mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-22",
+     "autor": "Claude",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Conferida após o alerta do robô: a única mudança na LGPD foi a nota do art. 55-A (Lei nº 15.452 → 15.352, de 2026), sem alterar o texto dos dispositivos cobrados (arts. 4º, 5º, 6º, 7º, 8º, 14, 55-A e 55-D). Gabarito e explicações continuam certos; volta para \"atualizada\"."
     }
    ]
   },
@@ -15963,14 +15981,14 @@
    ],
    "pg": "CPU-PE_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "Lei 13.709/2018, arts. 5º, XII, e 8º.",
    "fonte_oficial": {
     "prova": "FCC · Concurso Público Unificado de Pernambuco (CPU-PE) 2026 · Assistente em Gestão Ambiental – Assistente Administrativo · caderno 48, tipo 004 · questão 30 · arquivo: CPU-PE/2026/Prova_Tipo_004.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 004.",
     "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-22",
    "gabarito_original": "A",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -15989,6 +16007,15 @@
      "data": "2026-12-22",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Lei 13.709/2018 (LGPD) mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-22",
+     "autor": "Claude",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Conferida após o alerta do robô: a única mudança na LGPD foi a nota do art. 55-A (Lei nº 15.452 → 15.352, de 2026), sem alterar o texto dos dispositivos cobrados (arts. 4º, 5º, 6º, 7º, 8º, 14, 55-A e 55-D). Gabarito e explicações continuam certos; volta para \"atualizada\"."
     }
    ]
   },
@@ -20347,14 +20374,14 @@
    ],
    "pg": "MPE-AL_2026",
    "ocr": true,
-   "status_legislativo": "pendente_revisao",
+   "status_legislativo": "atualizada",
    "fundamentacao_legal": "Lei 13.709/2018, art. 55-D — Conselho Diretor com 5 diretores escolhidos pelo Presidente da República, após aprovação do Senado.",
    "fonte_oficial": {
     "prova": "FCC · Ministério Público do Estado de Alagoas (MPE-AL) 2026 · Técnico do Ministério Público · caderno 14, tipo 004 · questão 49 · arquivo: MPE-AL/2026/Prova_Tipo_004.pdf",
     "gabarito": "FCC · gabarito preliminar · Gabarito preliminar, tipo 004.",
     "legislacao": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
    },
-   "data_ultima_revisao": "2026-12-11",
+   "data_ultima_revisao": "2026-12-22",
    "gabarito_original": "E",
    "gabarito_original_tipo": "preliminar",
    "historico_revisoes": [
@@ -20373,6 +20400,15 @@
      "data": "2026-12-22",
      "por": "robô de auditoria",
      "motivo": "O texto oficial da Lei 13.709/2018 (LGPD) mudou; conferir se o gabarito continua certo."
+    },
+    {
+     "data": "2026-12-22",
+     "autor": "Claude",
+     "campos": [
+      "status_legislativo",
+      "data_ultima_revisao"
+     ],
+     "resumo": "Conferida após o alerta do robô: a única mudança na LGPD foi a nota do art. 55-A (Lei nº 15.452 → 15.352, de 2026), sem alterar o texto dos dispositivos cobrados (arts. 4º, 5º, 6º, 7º, 8º, 14, 55-A e 55-D). Gabarito e explicações continuam certos; volta para \"atualizada\"."
     }
    ]
   },

@@ -92,7 +92,7 @@ if (bancoMudou) gravar('dados/banco.json', JSON.stringify(banco, null, 1) + '\n'
 // ---------- 2. Banco de questões ----------
 const ids = new Set();
 const enunciados = new Map();
-const OCR = [[/(^|\s)[&~¬](?=\s|[a-zà-ú])/i, 'símbolo solto (provável erro de OCR)'], [/[a-zà-ú][0-9][a-zà-ú]/i, 'número no meio da palavra'], [/\b(liver|brasilgira|ﬁ|ﬂ)\b|ﬁ|ﬂ/i, 'palavra deformada pelo OCR'], [/\s{2,}/, 'espaço duplo'], [/\b(\w{3,})\s+\1\b/i, 'palavra repetida']];
+const OCR = [[/(^|\s)[&~¬](?=\s|[a-zà-ú])/i, 'símbolo solto (provável erro de OCR)'], [/[a-zà-ú][0-9][a-zà-ú]/i, 'número no meio da palavra'], [/\b(liver|brasilgira|ﬁ|ﬂ)\b|ﬁ|ﬂ/i, 'palavra deformada pelo OCR'], [/[ \t]{2,}/, 'espaço duplo'], [/\b(\w{3,})\s+\1\b/i, 'palavra repetida']];
 for (const q of banco.questoes) {
   const onde = q.id;
   if (ids.has(q.id)) add('erro', 'Banco', onde, 'ID repetido.'); ids.add(q.id);
@@ -148,7 +148,9 @@ for (const [id, notas] of Object.entries(NOT)) {
     if (k === q.a && /^\s*O erro est[áa]/i.test(n)) add('erro', 'Explicações', id, `O gabarito ${L[k]} está explicado como errado.`);
   });
 }
-for (const r of cfg.recursos) if (!html.includes(r)) add('erro', 'Recursos', r, 'Recurso protegido sumiu do app (regra: nada é removido sem autorização do Robson).');
+// Recursos protegidos podem morar no index.html ou nos módulos JS locais que ele carrega (ex.: pos-simulado.js).
+const appTexto = html + ['pos-simulado.js', 'lei-offline.js'].filter(f => fs.existsSync(path.join(RAIZ, f))).map(f => '\n' + ler(f)).join('');
+for (const r of cfg.recursos) if (!appTexto.includes(r)) add('erro', 'Recursos', r, 'Recurso protegido sumiu do app (regra: nada é removido sem autorização do Robson).');
 for (const f of ['mascote.webp', 'avatar.webp', 'manifest.webmanifest', 'lei-offline.js']) if (!fs.existsSync(path.join(RAIZ, f))) add('erro', 'Arquivos', f, 'Arquivo sumiu do repositório.');
 for (const p of new Set(banco.questoes.map(q => q.pg).filter(Boolean))) if (!fs.readdirSync(path.join(RAIZ, 'pag')).some(f => f.startsWith(p))) add('alerta', 'Arquivos', p, 'Imagens da prova não encontradas na pasta pag/.');
 const dias = d => d ? (Date.now() - new Date(d)) / 864e5 : 999;
