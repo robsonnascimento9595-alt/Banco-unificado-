@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),dir=p
 const cat=JSON.parse(fs.readFileSync(dir+'/catalogo.json','utf8')),banco=JSON.parse(fs.readFileSync(root+'/dados/banco.json','utf8')),videos=JSON.parse(fs.readFileSync(root+'/dados/videos.json','utf8'));
 const q=new Map(banco.questoes.map(x=>[x.id,x])),prova=new Map((Array.isArray(banco.provas)?banco.provas:Object.values(banco.provas)).map(p=>[p.id,p])),itens=new Set(videos.trilhas.principal.grupos.flatMap(g=>g.items.map(i=>i.id)));
 const erros=[],seen=new Set();let soma=0;
-const aulas=cat.aulas.sort((a,b)=>a.etapa-b.etapa).map(a=>{
+const aulas=cat.aulas.sort((a,b)=>a.ordem-b.ordem||a.etapa-b.etapa).map(a=>{
  const md=fs.readFileSync(dir+'/'+a.id+'.md','utf8'),secs=md.split(/^## /m).slice(1),e=m=>erros.push(a.id+': '+m);
  if(!itens.has(a.id))e('não existe na trilha de videos.json');
  if(!/^# /.test(md))e('falta o título #');

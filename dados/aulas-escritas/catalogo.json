@@ -53,7 +53,10 @@
     "CHIAVENATO, Idalberto. **Introdução à teoria geral da administração**. Obra de referência em concursos (livro comercial, sem link gratuito).",
     "ROBBINS, Stephen P.; JUDGE, Timothy A.; SOBRAL, Filipe. **Comportamento organizacional**. Obra de referência (livro comercial, sem link gratuito).",
     "BRASIL. Lei 9.784/1999, art. 13 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm))."
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "planejamento",
@@ -94,7 +97,10 @@
    "refs": [
     "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
     "KAPLAN, Robert; NORTON, David. **A estratégia em ação: balanced scorecard**. Obra de referência (livro comercial, sem link gratuito)."
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "modelos",
@@ -132,7 +138,10 @@
     "BRASIL. Presidência da República. **Plano Diretor da Reforma do Aparelho do Estado**. Brasília, 1995.",
     "BRESSER-PEREIRA, Luiz Carlos. A reforma gerencial do Estado de 1995. **Revista de Administração Pública**.",
     "CAVALCANTE, Pedro. O PDRAE à luz da literatura brasileira. In: **Reformas do Estado no Brasil**. Ipea, 2020."
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "desempenho",
@@ -172,7 +181,10 @@
     "LOPES, Mariana. **Avaliando o desempenho do servidor público**. Brasília: Enap/UnB, 2023.",
     "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
     "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm))."
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "cultura",
@@ -203,7 +215,10 @@
     "SCHEIN, Edgar. **Cultura organizacional e liderança**. Obra de referência (livro comercial, sem link gratuito).",
     "VIANNA, Vania A. **Gestão de pessoas: módulo 5**. Brasília: Enap, 2014.",
     "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito)."
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "governanca",
@@ -236,7 +251,10 @@
     "BRASIL. Decreto 9.203/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9203.htm)).",
     "BRASIL. Lei 12.527/2011 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm)).",
     "O'DONNELL, Guillermo. Accountability horizontal e novas poliarquias. **Lua Nova**, 1998."
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "qualidade",
@@ -269,7 +287,10 @@
     "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
     "BRASIL. Decreto 9.094/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9094.htm)).",
     "BRASIL. Lei 13.460/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm))."
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "orcamento",
@@ -315,7 +336,10 @@
      "CF · arts. 165 a 169",
      "lei-seca/ler/cf/art-165/prova/consulta"
     ]
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "principios-orc",
@@ -354,7 +378,10 @@
      "CF · arts. 165 a 169",
      "lei-seca/ler/cf/art-165/prova/consulta"
     ]
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "fluxo-processos",
@@ -400,7 +427,10 @@
      "CF · art. 37 (inciso 19)",
      "lei-seca/ler/cf/art-37/prova/consulta"
     ]
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
   },
   {
    "id": "materiais-patrimonio",
@@ -425,8 +455,158 @@
     "BRASIL. Lei 4.320/1964 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l4320.htm)).",
     "BRASIL. Decreto 12.785/2025 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12785.htm)).",
     "SECRETARIA DO TESOURO NACIONAL. Portaria STN 448/2002."
-   ]
+   ],
+   "disc": "Administração Pública e Geral",
+   "ordem": 1,
+   "de": 11
+  },
+  {
+   "id": "atos",
+   "bloco": "adatos",
+   "etapa": 1,
+   "titulo": "Atos administrativos",
+   "edital": "Noções de Direito Administrativo: conceito, requisitos, mérito, atributos, classificação, teoria dos motivos determinantes, anulação, revogação e discricionariedade.",
+   "questoes": [
+    "dpe-am-2023-b-t001-q22",
+    "dpe-am-2023-b-t001-q23",
+    "dpe-am-2023-b-t001-q24",
+    "dpe-am-2023-b-t001-q32",
+    "dpe-am-2022-ago-b-t004-q26",
+    "trt-1-2025-r18-t001-q37",
+    "trt-6-2025-f06-t005-q41",
+    "al-ms-2026-25-t002-q41",
+    "al-ms-2026-25-t002-q45",
+    "al-ms-2026-25-t002-q60",
+    "mpe-pi-2025-10-t002-q46",
+    "mpe-pi-2025-10-t002-q48"
+   ],
+   "materiais": [
+    {
+     "t": "Direito Administrativo (livro em PDF)",
+     "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
+     "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
+     "o": "Edição antiga: use para a teoria; prefira a lei atual"
+    }
+   ],
+   "refs": [
+    "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+    "BRASIL. Lei 9.784/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm)).",
+    "SUPREMO TRIBUNAL FEDERAL. Súmulas 346 e 473."
+   ],
+   "disc": "Direito Administrativo",
+   "ordem": 4,
+   "de": 8
+  },
+  {
+   "id": "organizacao",
+   "bloco": "adorg",
+   "etapa": 2,
+   "titulo": "Organização administrativa",
+   "edital": "Noções de Direito Administrativo: princípios; centralização, descentralização, concentração e desconcentração; administração direta e indireta; autarquias, fundações, empresas públicas, sociedades de economia mista, agências reguladoras, entidades paraestatais e organizações sociais.",
+   "questoes": [
+    "dpe-am-2023-b-t001-q21",
+    "dpe-am-2023-b-t001-q27",
+    "dpe-am-2022-ago-b-t004-q22",
+    "dpe-am-2022-ago-b-t004-q27",
+    "dpe-am-2022-ago-b-t004-q32",
+    "dpe-am-2022-ago-b-t004-q33",
+    "dpe-am-2022-ago-b-t004-q53",
+    "mpe-ap-2026-a01-t003-q12",
+    "al-ms-2026-25-t002-q43",
+    "al-ms-2026-25-t002-q48",
+    "mpe-pi-2025-10-t002-q44",
+    "mpe-pi-2025-10-t002-q47"
+   ],
+   "materiais": [
+    {
+     "t": "Direito Administrativo (livro em PDF)",
+     "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
+     "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
+     "o": "Edição antiga: use para a teoria; prefira a lei atual"
+    }
+   ],
+   "refs": [
+    "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
+    "BRASIL. Lei 13.303/2016 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm)).",
+    "BRASIL. Lei 11.107/2005 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11107.htm)).",
+    "BRASIL. Lei 9.637/1998 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9637.htm)).",
+    "BRASIL. Lei 9.790/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9790.htm))."
+   ],
+   "disc": "Direito Administrativo",
+   "ordem": 4,
+   "de": 8
+  },
+  {
+   "id": "servicos",
+   "bloco": "adserv",
+   "etapa": 3,
+   "titulo": "Serviços públicos",
+   "edital": "Noções de Direito Administrativo: conceito, classificação, regulamentação e controle; permissão, concessão e autorização; parcerias público-privadas.",
+   "questoes": [
+    "dpe-am-2022-ago-b-t004-q24",
+    "dpe-am-2022-ago-b-t004-q25-l8987-v1",
+    "al-ms-2026-25-t002-q57"
+   ],
+   "materiais": [
+    {
+     "t": "Lei 8.987/1995 – concessões e permissões",
+     "f": "Planalto",
+     "u": "https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm",
+     "o": "Arts. 2º, 6º e 35 a 40"
+    },
+    {
+     "t": "Lei 11.079/2004 – PPP",
+     "f": "Planalto",
+     "u": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm",
+     "o": "Arts. 2º e 5º"
+    }
+   ],
+   "refs": [
+    "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
+    "BRASIL. Lei 8.987/1995 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm)).",
+    "BRASIL. Lei 11.079/2004 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm))."
+   ],
+   "disc": "Direito Administrativo",
+   "ordem": 4,
+   "de": 8
+  },
+  {
+   "id": "controle",
+   "bloco": "adctrl",
+   "etapa": 4,
+   "titulo": "Controle da Administração",
+   "edital": "Noções de Direito Administrativo: conceito, tipos e formas; controle interno e externo; prévio, concomitante e posterior; parlamentar, pelos tribunais de contas e jurisdicional; meios de controle jurisdicional.",
+   "questoes": [
+    "dpe-am-2023-b-t001-q31",
+    "dpe-am-2022-ago-b-t004-q31",
+    "trt-1-2025-r18-t001-q42",
+    "mpe-ap-2026-a01-t003-q30",
+    "mpe-ap-2026-a01-t003-q31",
+    "mpe-ap-2026-a01-t003-q34",
+    "al-ms-2026-25-t002-q51",
+    "al-ms-2026-25-t002-q52"
+   ],
+   "materiais": [
+    {
+     "t": "Direito Administrativo (livro em PDF)",
+     "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
+     "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
+     "o": "Edição antiga: use para a teoria; prefira a lei atual"
+    }
+   ],
+   "refs": [
+    "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
+    "BRASIL. Lei 9.784/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm)).",
+    "BRASIL. Lei 12.016/2009 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm)).",
+    "BRASIL. Lei 7.347/1985 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l7347orig.htm))."
+   ],
+   "disc": "Direito Administrativo",
+   "ordem": 4,
+   "de": 8
   }
  ],
- "versao": 2
+ "versao": 3
 }

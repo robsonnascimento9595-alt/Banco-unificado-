@@ -114,7 +114,7 @@ async function hub(id){
  const tag=d?(d==='leitura'?'Concluído pela leitura':'Concluído pela videoaula'):s.pct?'Leitura em '+s.pct+'%':'Não iniciado';
  const card=(act,ic,t,sub,cls='')=>'<button type="button" class="ae-op '+cls+'" '+act+'><span class="ae-ic" aria-hidden="true">'+ic+'</span><span><b>'+t+'</b><small>'+sub+'</small></span></button>';
  const off=q.n?q.n-(ids(a).filter(i=>H.adaptada(H.QB[i])).length):0,adp=q.n-off;
- pageWrap('videos',esc(a.titulo),'<p class="ae-sub">Etapa '+a.etapa+' de 11 · Administração Pública e Geral <span class="ae-st'+(d?' ok':'')+'">'+(d?'✓ ':'')+esc(tag)+'</span></p>'+
+ pageWrap('videos',esc(a.titulo),'<p class="ae-sub">Etapa '+a.etapa+' de '+a.de+' · '+esc(a.disc)+' <span class="ae-st'+(d?' ok':'')+'">'+(d?'✓ ':'')+esc(tag)+'</span></p>'+
  (s.pct&&!d?'<button type="button" class="btn ae-resume" data-go="teoria/'+id+'/ler">Onde parei · continuar em '+s.pct+'%'+(s.sec?' · '+esc(s.sec):'')+'</button>':'')+
  '<section class="ae-ops" aria-label="Como estudar">'+
  card('data-go="teoria/'+id+'/ler"','≡','Estudar pela teoria','Leitura completa · cerca de '+min(a.min),'ae-main')+
