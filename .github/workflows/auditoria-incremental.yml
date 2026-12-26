@@ -1,0 +1,93 @@
+name: Auditoria incremental de questões
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dados/banco.json'
+      - 'dados/simulados/**'
+      - 'dados/fontes/**'
+      - 'dados/lei-seca.json'
+      - 'auditoria/simulados/**'
+      - 'index.html'
+      - 'lei-offline.js'
+      - 'ferramentas/auditoria-incremental.cjs'
+      - 'ferramentas/teste-auditoria-incremental.cjs'
+      - 'ferramentas/teste-preditiv*'
+      - 'ferramentas/teste-diversificacao-preditivos.cjs'
+      - 'ferramentas/teste-qualidade-preditivo.cjs'
+      - 'ferramentas/fontes.json'
+      - '.github/workflows/auditoria-incremental.yml'
+  pull_request:
+    paths:
+      - 'dados/banco.json'
+      - 'dados/simulados/**'
+      - 'dados/fontes/**'
+      - 'dados/lei-seca.json'
+      - 'auditoria/simulados/**'
+      - 'index.html'
+      - 'lei-offline.js'
+      - 'ferramentas/**'
+      - '.github/workflows/auditoria-incremental.yml'
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'SHA do último commit validado (não a versão candidata)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Testar verificador incremental
+        run: node ferramentas/teste-auditoria-incremental.cjs
+      - name: Comparar e gerar pacote de revisão
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || inputs.base }}
+        run: |
+          set -euo pipefail
+          [[ -n "$BASE" && "$BASE" != 0000000000000000000000000000000000000000 ]] || { echo "Base inválida; rode manualmente informando commit validado."; exit 1; }
+          BASE=$(git rev-parse --verify --end-of-options "$BASE^{commit}")
+          git diff --name-only "$BASE" HEAD > "$RUNNER_TEMP/bu-alterados.txt"
+          node ferramentas/auditoria-incremental.cjs --base "$BASE" --head HEAD --saida "$RUNNER_TEMP/bu-revisao"
+      - name: Testes dos módulos afetados
+        run: |
+          set -euo pipefail
+          F="$RUNNER_TEMP/bu-alterados.txt"
+          if grep -Eq '^(index\.html|lei-offline\.js)$' "$F"; then
+            for T in teste-preditivo teste-preditivo-02 teste-qualidade-preditivo teste-preditivos-pendentes teste-diversificacao-preditivos; do node "ferramentas/$T.cjs"; done
+            node --check lei-offline.js
+          else
+            if grep -Eq '(dados/simulados/dpe-am-2027-01\.js|auditoria/simulados/dpe-am-2027-01/|ferramentas/teste-preditivo\.cjs|ferramentas/teste-qualidade-preditivo\.cjs)' "$F"; then
+              node ferramentas/teste-preditivo.cjs
+              node ferramentas/teste-qualidade-preditivo.cjs
+            fi
+            if grep -Eq '(dados/simulados/dpe-am-2027-02\.js|auditoria/simulados/dpe-am-2027-02/|ferramentas/teste-preditivo-02\.cjs)' "$F"; then node ferramentas/teste-preditivo-02.cjs; fi
+            if grep -Eq '(dados/simulados/dpe-am-2027-0[3-8]\.js|auditoria/simulados/dpe-am-2027-0[3-8]/|ferramentas/teste-preditivos-pendentes\.cjs|ferramentas/teste-diversificacao-preditivos\.cjs)' "$F"; then
+              node ferramentas/teste-preditivos-pendentes.cjs
+              node ferramentas/teste-diversificacao-preditivos.cjs
+            fi
+          fi
+          if grep -Eq '^(dados/banco\.json|dados/lei-seca\.json|dados/fontes/|ferramentas/fontes\.json|index\.html)' "$F"; then
+            # O robô sem rede escreve somente nesta cópia descartável do CI.
+            node ferramentas/auditoria.mjs --sem-rede
+            node -e "if(require('./dados/auditoria.json').erro>0)process.exit(1)"
+          fi
+      - name: Disponibilizar caderno cego e relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revisao-incremental
+          path: ${{ runner.temp }}/bu-revisao/
+          if-no-files-found: ignore
+          retention-days: 7

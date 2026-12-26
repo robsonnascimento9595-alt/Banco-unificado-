@@ -12,6 +12,10 @@ Este repositório é o **Banco Unificado FCC**, o app de estudos do Robson para 
 5. **Não apresente como funcionando um recurso que não funciona.**
 6. **O progresso do aluno fica no aparelho** (localStorage, prefixo `bu3-`). Não mude as chaves nem apague esses dados.
 
+## Protocolo permanente de trabalho ágil (26/12/2026)
+
+Por determinação do Robson, seguir [PROTOCOLO-AGIL-AUDITORIA.md](PROTOCOLO-AGIL-AUDITORIA.md) em toda manutenção de questões/simulados. Começar pelo diff com a última versão validada. Executar `node ferramentas/auditoria-incremental.cjs --base <SHA-validado> --head WORKTREE --saida /tmp/bu-revisao` para gerar o caderno cego incremental e o relatório técnico. Enviar **só o caderno cego** antes da resolução; revisar comentários isoladamente quando só eles mudarem. Revisão cruzada, unicidade, rastreio do hash e corte legislativo continuam obrigatórios. Não reabrir itens inalterados, salvo impacto de lei/texto de apoio ou evidência nova. Dividir lotes independentes entre Claude e ChatGPT, sem editar os mesmos IDs ao mesmo tempo. Rodar apenas os testes afetados, registrar parecer por ID e publicar cada rodada num commit único depois de confirmar a ponta do repositório. A automação sinaliza problemas, mas não valida conteúdo nem libera por conta própria.
+
 ## Simulados — armazenamento obrigatório (determinação do dono em 20/12/2026)
 
 - Todo simulado elaborado para o projeto, por ChatGPT, Claude ou outra IA, deve ser salvo no repositório e integrado à seção **Simulados** do Banco Unificado, não apenas entregue por chat, PDF ou arquivo avulso. Vale para simulados completos, parciais, preditivos e de revisão.
