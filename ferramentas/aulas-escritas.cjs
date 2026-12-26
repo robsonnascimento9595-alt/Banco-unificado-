@@ -10,7 +10,7 @@ const aulas=cat.aulas.sort((a,b)=>a.ordem-b.ordem||a.etapa-b.etapa).map(a=>{
  for(const t of ['Introdução','Resumo para revisão rápida','Conclusão'])if(!secs.some(s=>s.startsWith(t)))e('falta a seção '+t);
  for(const s of secs){const t=s.split('\n')[0];if(!/^!s /m.test(s)||!/^!l /m.test(s))e('sem explicação simples/leigo em '+t);
   const L=s.split('\n');L.forEach((l,i)=>{if(l[0]==='|'&&(L[i-1]||'')[0]==='|'&&l.split('|').length!==L[i-1].split('|').length)e('tabela torta em '+t+': '+l.slice(0,60));if((l.match(/\*\*/g)||[]).length%2)e('negrito aberto: '+l.slice(0,60));if(/^>(?!(ex|fcc|peg|mnem|comp|lei|dout|nc) )/.test(l))e('caixa desconhecida: '+l.slice(0,40))})}
- for(const k of ['>ex ','>peg ','>fcc ','>mnem '])if(!md.includes(k))e('falta caixa '+k);
+ for(const k of ['>ex ','>peg ','>mnem ',...(a.questoes.length?['>fcc ']:['>nc '])])if(!md.includes(k))e('falta caixa '+k);
  const questoes=a.questoes.map(x=>x.startsWith('fcc-')?x:'fcc-'+x);
  for(const id of questoes){const x=q.get(id);if(!x)e('questão inexistente '+id);else{if(x.anulada)e('questão anulada '+id);if(prova.get(x.prova)?.banca!=='FCC')e('não é FCC '+id);if(x.origem==='autoral')e('autoral '+id)}if(seen.has(id))e('questão repetida em outra aula '+id);seen.add(id)}
  for(const m of a.materiais)if(!/^https:\/\//.test(m.u))e('link inválido '+m.u);

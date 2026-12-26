@@ -1,686 +1,872 @@
 {
- "_leia": "Catálogo das aulas escritas. Depois de editar este arquivo ou um .md, rode: node ferramentas/aulas-escritas.cjs",
- "aulas": [
-  {
-   "id": "lideranca",
-   "bloco": "gpess",
-   "etapa": 3,
-   "titulo": "Motivação, liderança e direção",
-   "edital": "Noções de Administração: planejamento, organização, direção e controle; motivação; liderança. O edital não lista autores. As teorias entram porque são a forma usual de cobrar esses temas.",
-   "questoes": [
-    "trt-1-2025-r18-t001-q45",
-    "trt-1-2025-r18-t001-q46",
-    "trt-6-2025-f06-t005-q46",
-    "trt-6-2025-f06-t005-q47",
-    "trt-6-2025-f06-t005-q48",
-    "mpe-ap-2026-a01-t003-q23",
-    "mpe-al-2026-14-t004-q52",
-    "mpe-al-2026-14-t004-q53",
-    "mpe-pi-2025-10-t002-q51",
-    "mpe-pi-2025-10-t002-q55",
-    "mpe-se-2026-11-t001-q42",
-    "mpe-se-2026-11-t001-q45",
-    "mpe-se-2026-11-t001-q49",
-    "cpu-pe-2026-48-t004-q51",
-    "trt-15-2025-25-t005-q47",
-    "dpe-am-2023-b-t001-q54",
-    "dpe-am-2022-ago-b-t004-q57"
-   ],
-   "materiais": [
+  "_leia": "Catálogo das aulas escritas. Depois de editar este arquivo ou um .md, rode: node ferramentas/aulas-escritas.cjs",
+  "aulas": [
     {
-     "t": "Liderança e Gestão de Equipes (3 módulos em PDF)",
-     "f": "Enap, 2020 · Anderson Costa",
-     "u": "https://repositorio.enap.gov.br/handle/1/8001",
-     "o": "Liderança, equipes e clima"
+      "id": "lideranca",
+      "bloco": "gpess",
+      "etapa": 3,
+      "titulo": "Motivação, liderança e direção",
+      "edital": "Noções de Administração: planejamento, organização, direção e controle; motivação; liderança. O edital não lista autores. As teorias entram porque são a forma usual de cobrar esses temas.",
+      "questoes": [
+        "trt-1-2025-r18-t001-q45",
+        "trt-1-2025-r18-t001-q46",
+        "trt-6-2025-f06-t005-q46",
+        "trt-6-2025-f06-t005-q47",
+        "trt-6-2025-f06-t005-q48",
+        "mpe-ap-2026-a01-t003-q23",
+        "mpe-al-2026-14-t004-q52",
+        "mpe-al-2026-14-t004-q53",
+        "mpe-pi-2025-10-t002-q51",
+        "mpe-pi-2025-10-t002-q55",
+        "mpe-se-2026-11-t001-q42",
+        "mpe-se-2026-11-t001-q45",
+        "mpe-se-2026-11-t001-q49",
+        "cpu-pe-2026-48-t004-q51",
+        "trt-15-2025-25-t005-q47",
+        "dpe-am-2023-b-t001-q54",
+        "dpe-am-2022-ago-b-t004-q57"
+      ],
+      "materiais": [
+        {
+          "t": "Liderança e Gestão de Equipes (3 módulos em PDF)",
+          "f": "Enap, 2020 · Anderson Costa",
+          "u": "https://repositorio.enap.gov.br/handle/1/8001",
+          "o": "Liderança, equipes e clima"
+        },
+        {
+          "t": "Módulo V: Gestão de pessoas (apostila e slides em PDF)",
+          "f": "Enap, 2014 · Vania Alves Vianna",
+          "u": "https://repositorio.enap.gov.br/handle/1/2263",
+          "o": "Liderança, comunicação, equipes e conflitos"
+        },
+        {
+          "t": "Comportamento Organizacional (livro em PDF)",
+          "f": "UFSC/PNAP/CAPES, 2010 · Sandro Trescastro Bergue",
+          "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Comportamento%20Organizacional%20Sandro%20Bergue%202010.pdf?dl=0",
+          "o": "Motivação (Maslow, Herzberg, expectativa e equidade) e liderança no setor público"
+        }
+      ],
+      "refs": [
+        "BERGUE, Sandro T. **Comportamento organizacional**. Florianópolis: UFSC; Brasília: CAPES/UAB, 2010.",
+        "COSTA, Anderson. **Liderança e gestão de equipes**. Brasília: Enap, 2020.",
+        "VIANNA, Vania A. **Gestão de pessoas: módulo 5**. Brasília: Enap, 2014.",
+        "CHIAVENATO, Idalberto. **Introdução à teoria geral da administração**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "ROBBINS, Stephen P.; JUDGE, Timothy A.; SOBRAL, Filipe. **Comportamento organizacional**. Obra de referência (livro comercial, sem link gratuito).",
+        "BRASIL. Lei 9.784/1999, art. 13 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm))."
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Módulo V: Gestão de pessoas (apostila e slides em PDF)",
-     "f": "Enap, 2014 · Vania Alves Vianna",
-     "u": "https://repositorio.enap.gov.br/handle/1/2263",
-     "o": "Liderança, comunicação, equipes e conflitos"
+      "id": "planejamento",
+      "bloco": "gpodc",
+      "etapa": 1,
+      "titulo": "Funções administrativas e planejamento",
+      "edital": "Noções de Administração: planejamento, organização, direção e controle; planejamento estratégico, tático e operacional.",
+      "questoes": [
+        "trt-15-2025-25-t005-q39",
+        "cpu-pe-2026-48-t004-q39",
+        "cpu-pe-2026-48-t004-q46",
+        "cpu-pe-2026-48-t004-q36",
+        "mpe-al-2026-14-t004-q56",
+        "mpe-pi-2025-10-t002-q49",
+        "mpe-pi-2025-10-t002-q60",
+        "mpe-pi-2025-10-t002-q58",
+        "mpe-se-2026-11-t001-q47",
+        "mpe-se-2026-11-t001-q48",
+        "al-ms-2026-25-t002-q75",
+        "al-ms-2026-25-t002-q80",
+        "dpe-am-2023-b-t001-q51",
+        "dpe-am-2022-ago-b-t004-q51"
+      ],
+      "materiais": [
+        {
+          "t": "Módulo V: Gestão de pessoas (apostila e slides em PDF)",
+          "f": "Enap, 2014 · Vania Alves Vianna",
+          "u": "https://repositorio.enap.gov.br/handle/1/2263",
+          "o": "Funções do gerente e conceito de gerenciamento"
+        },
+        {
+          "t": "Análise e melhoria de processos (apostila, exercícios e slides em PDF)",
+          "f": "Enap · André Ribeiro Ferreira",
+          "u": "https://repositorio.enap.gov.br/handle/1/2443",
+          "o": "Planejamento da melhoria e indicadores"
+        }
+      ],
+      "refs": [
+        "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "KAPLAN, Robert; NORTON, David. **A estratégia em ação: balanced scorecard**. Obra de referência (livro comercial, sem link gratuito)."
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Comportamento Organizacional (livro em PDF)",
-     "f": "UFSC/PNAP/CAPES, 2010 · Sandro Trescastro Bergue",
-     "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Comportamento%20Organizacional%20Sandro%20Bergue%202010.pdf?dl=0",
-     "o": "Motivação (Maslow, Herzberg, expectativa e equidade) e liderança no setor público"
-    }
-   ],
-   "refs": [
-    "BERGUE, Sandro T. **Comportamento organizacional**. Florianópolis: UFSC; Brasília: CAPES/UAB, 2010.",
-    "COSTA, Anderson. **Liderança e gestão de equipes**. Brasília: Enap, 2020.",
-    "VIANNA, Vania A. **Gestão de pessoas: módulo 5**. Brasília: Enap, 2014.",
-    "CHIAVENATO, Idalberto. **Introdução à teoria geral da administração**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "ROBBINS, Stephen P.; JUDGE, Timothy A.; SOBRAL, Filipe. **Comportamento organizacional**. Obra de referência (livro comercial, sem link gratuito).",
-    "BRASIL. Lei 9.784/1999, art. 13 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm))."
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "planejamento",
-   "bloco": "gpodc",
-   "etapa": 1,
-   "titulo": "Funções administrativas e planejamento",
-   "edital": "Noções de Administração: planejamento, organização, direção e controle; planejamento estratégico, tático e operacional.",
-   "questoes": [
-    "trt-15-2025-25-t005-q39",
-    "cpu-pe-2026-48-t004-q39",
-    "cpu-pe-2026-48-t004-q46",
-    "cpu-pe-2026-48-t004-q36",
-    "mpe-al-2026-14-t004-q56",
-    "mpe-pi-2025-10-t002-q49",
-    "mpe-pi-2025-10-t002-q60",
-    "mpe-pi-2025-10-t002-q58",
-    "mpe-se-2026-11-t001-q47",
-    "mpe-se-2026-11-t001-q48",
-    "al-ms-2026-25-t002-q75",
-    "al-ms-2026-25-t002-q80",
-    "dpe-am-2023-b-t001-q51",
-    "dpe-am-2022-ago-b-t004-q51"
-   ],
-   "materiais": [
-    {
-     "t": "Módulo V: Gestão de pessoas (apostila e slides em PDF)",
-     "f": "Enap, 2014 · Vania Alves Vianna",
-     "u": "https://repositorio.enap.gov.br/handle/1/2263",
-     "o": "Funções do gerente e conceito de gerenciamento"
+      "id": "modelos",
+      "bloco": "gmod",
+      "etapa": 2,
+      "titulo": "Modelos de Administração Pública",
+      "edital": "Noções de Administração: modelos teóricos de Administração Pública: patrimonialista, burocrático e gerencial.",
+      "questoes": [
+        "al-ms-2026-25-t002-q66",
+        "al-ms-2026-25-t002-q69",
+        "cpu-pe-2026-48-t004-q37",
+        "mpe-al-2026-14-t004-q57",
+        "mpe-pi-2025-10-t002-q52",
+        "dpe-am-2023-b-t001-q53"
+      ],
+      "materiais": [
+        {
+          "t": "O PDRAE à luz da literatura brasileira (capítulo em PDF)",
+          "f": "Ipea, 2020 · Pedro Cavalcante",
+          "u": "https://repositorio.ipea.gov.br/bitstream/11058/10548/1/O_PDRAE_%c3%a0_luz_da_literatura_brasileira_cap1.pdf"
+        },
+        {
+          "t": "Plano Diretor da Reforma do Aparelho do Estado, 1995",
+          "f": "Presidência da República · cópia no acervo do CLAD",
+          "u": "https://cladista.clad.org//handle/123456789/58",
+          "o": "Texto original da reforma gerencial"
+        },
+        {
+          "t": "A reforma gerencial do Estado de 1995 (artigo em PDF)",
+          "f": "Revista de Administração Pública/FGV · Luiz Carlos Bresser-Pereira",
+          "u": "https://periodicos.fgv.br/rap/article/download/6289/4880/12081"
+        }
+      ],
+      "refs": [
+        "BRASIL. Presidência da República. **Plano Diretor da Reforma do Aparelho do Estado**. Brasília, 1995.",
+        "BRESSER-PEREIRA, Luiz Carlos. A reforma gerencial do Estado de 1995. **Revista de Administração Pública**.",
+        "CAVALCANTE, Pedro. O PDRAE à luz da literatura brasileira. In: **Reformas do Estado no Brasil**. Ipea, 2020."
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Análise e melhoria de processos (apostila, exercícios e slides em PDF)",
-     "f": "Enap · André Ribeiro Ferreira",
-     "u": "https://repositorio.enap.gov.br/handle/1/2443",
-     "o": "Planejamento da melhoria e indicadores"
-    }
-   ],
-   "refs": [
-    "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "KAPLAN, Robert; NORTON, David. **A estratégia em ação: balanced scorecard**. Obra de referência (livro comercial, sem link gratuito)."
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "modelos",
-   "bloco": "gmod",
-   "etapa": 2,
-   "titulo": "Modelos de Administração Pública",
-   "edital": "Noções de Administração: modelos teóricos de Administração Pública: patrimonialista, burocrático e gerencial.",
-   "questoes": [
-    "al-ms-2026-25-t002-q66",
-    "al-ms-2026-25-t002-q69",
-    "cpu-pe-2026-48-t004-q37",
-    "mpe-al-2026-14-t004-q57",
-    "mpe-pi-2025-10-t002-q52",
-    "dpe-am-2023-b-t001-q53"
-   ],
-   "materiais": [
-    {
-     "t": "O PDRAE à luz da literatura brasileira (capítulo em PDF)",
-     "f": "Ipea, 2020 · Pedro Cavalcante",
-     "u": "https://repositorio.ipea.gov.br/bitstream/11058/10548/1/O_PDRAE_%c3%a0_luz_da_literatura_brasileira_cap1.pdf"
+      "id": "desempenho",
+      "bloco": "gpess",
+      "etapa": 4,
+      "titulo": "Avaliação de desempenho",
+      "edital": "Noções de Administração: avaliação de desempenho.",
+      "questoes": [
+        "trt-15-2025-25-t005-q44",
+        "trt-1-2025-r18-t001-q44",
+        "trt-6-2025-f06-t005-q43",
+        "mpe-ap-2026-a01-t003-q22",
+        "mpe-al-2026-14-t004-q54",
+        "mpe-pi-2025-10-t002-q50",
+        "mpe-se-2026-11-t001-q43",
+        "mpe-se-2026-11-t001-q44",
+        "al-ms-2026-25-t002-q64",
+        "al-ms-2026-25-t002-q74",
+        "cpu-pe-2026-48-t004-q48",
+        "cpu-pe-2026-48-t004-q57",
+        "dpe-am-2023-b-t001-q52"
+      ],
+      "materiais": [
+        {
+          "t": "Avaliando o desempenho do servidor público (PDF)",
+          "f": "Enap/UnB, Evidência Express, 2023 · Mariana Lopes",
+          "u": "https://repositorio.enap.gov.br/bitstream/1/7886/1/2023.09.30%20-%20Avaliando%20o%20desempenho%20do%20servidor%20p%c3%bablico_EXTERNO.pdf",
+          "o": "Métodos e vieses do avaliador"
+        },
+        {
+          "t": "Módulo V: Gestão de pessoas (apostila e slides em PDF)",
+          "f": "Enap, 2014 · Vania Alves Vianna",
+          "u": "https://repositorio.enap.gov.br/handle/1/2263"
+        }
+      ],
+      "refs": [
+        "LOPES, Mariana. **Avaliando o desempenho do servidor público**. Brasília: Enap/UnB, 2023.",
+        "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm))."
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Plano Diretor da Reforma do Aparelho do Estado, 1995",
-     "f": "Presidência da República · cópia no acervo do CLAD",
-     "u": "https://cladista.clad.org//handle/123456789/58",
-     "o": "Texto original da reforma gerencial"
+      "id": "cultura",
+      "bloco": "gpess",
+      "etapa": 5,
+      "titulo": "Cultura organizacional",
+      "edital": "Noções de Administração: cultura organizacional.",
+      "questoes": [
+        "trt-15-2025-25-t005-q46",
+        "cpu-pe-2026-48-t004-q50",
+        "cpu-pe-2026-48-t004-q41"
+      ],
+      "materiais": [
+        {
+          "t": "Módulo V: Gestão de pessoas (apostila e slides em PDF)",
+          "f": "Enap, 2014 · Vania Alves Vianna",
+          "u": "https://repositorio.enap.gov.br/handle/1/2263",
+          "o": "Clima organizacional e gestão da mudança"
+        },
+        {
+          "t": "Liderança e Gestão de Equipes (3 módulos em PDF)",
+          "f": "Enap, 2020 · Anderson Costa",
+          "u": "https://repositorio.enap.gov.br/handle/1/8001",
+          "o": "Módulo 3: clima organizacional"
+        }
+      ],
+      "refs": [
+        "SCHEIN, Edgar. **Cultura organizacional e liderança**. Obra de referência (livro comercial, sem link gratuito).",
+        "VIANNA, Vania A. **Gestão de pessoas: módulo 5**. Brasília: Enap, 2014.",
+        "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito)."
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "A reforma gerencial do Estado de 1995 (artigo em PDF)",
-     "f": "Revista de Administração Pública/FGV · Luiz Carlos Bresser-Pereira",
-     "u": "https://periodicos.fgv.br/rap/article/download/6289/4880/12081"
-    }
-   ],
-   "refs": [
-    "BRASIL. Presidência da República. **Plano Diretor da Reforma do Aparelho do Estado**. Brasília, 1995.",
-    "BRESSER-PEREIRA, Luiz Carlos. A reforma gerencial do Estado de 1995. **Revista de Administração Pública**.",
-    "CAVALCANTE, Pedro. O PDRAE à luz da literatura brasileira. In: **Reformas do Estado no Brasil**. Ipea, 2020."
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "desempenho",
-   "bloco": "gpess",
-   "etapa": 4,
-   "titulo": "Avaliação de desempenho",
-   "edital": "Noções de Administração: avaliação de desempenho.",
-   "questoes": [
-    "trt-15-2025-25-t005-q44",
-    "trt-1-2025-r18-t001-q44",
-    "trt-6-2025-f06-t005-q43",
-    "mpe-ap-2026-a01-t003-q22",
-    "mpe-al-2026-14-t004-q54",
-    "mpe-pi-2025-10-t002-q50",
-    "mpe-se-2026-11-t001-q43",
-    "mpe-se-2026-11-t001-q44",
-    "al-ms-2026-25-t002-q64",
-    "al-ms-2026-25-t002-q74",
-    "cpu-pe-2026-48-t004-q48",
-    "cpu-pe-2026-48-t004-q57",
-    "dpe-am-2023-b-t001-q52"
-   ],
-   "materiais": [
-    {
-     "t": "Avaliando o desempenho do servidor público (PDF)",
-     "f": "Enap/UnB, Evidência Express, 2023 · Mariana Lopes",
-     "u": "https://repositorio.enap.gov.br/bitstream/1/7886/1/2023.09.30%20-%20Avaliando%20o%20desempenho%20do%20servidor%20p%c3%bablico_EXTERNO.pdf",
-     "o": "Métodos e vieses do avaliador"
+      "id": "governanca",
+      "bloco": "gqual",
+      "etapa": 6,
+      "titulo": "Governança e accountability",
+      "edital": "Noções de Administração: governança e accountability.",
+      "questoes": [
+        "mpe-ap-2026-a01-t003-q21",
+        "al-ms-2026-25-t002-q67",
+        "al-ms-2026-25-t002-q70",
+        "al-ms-2026-25-t002-q71",
+        "al-ms-2026-25-t002-q73",
+        "al-ms-2026-25-t002-q79",
+        "mpe-al-2026-14-t004-q59",
+        "cpu-pe-2026-48-t004-q59",
+        "dpe-am-2023-b-t001-q55",
+        "dpe-am-2023-b-t001-q56",
+        "dpe-am-2022-ago-b-t004-q52"
+      ],
+      "materiais": [
+        {
+          "t": "Referencial Básico de Governança Organizacional, 3ª edição (PDF)",
+          "f": "Tribunal de Contas da União, 2020",
+          "u": "https://portal.tcu.gov.br/referencial-basico-de-governanca-organizacional.htm"
+        }
+      ],
+      "refs": [
+        "TRIBUNAL DE CONTAS DA UNIÃO. **Referencial básico de governança organizacional**. 3. ed. Brasília: TCU, 2020.",
+        "BRASIL. Decreto 9.203/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9203.htm)).",
+        "BRASIL. Lei 12.527/2011 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm)).",
+        "O'DONNELL, Guillermo. Accountability horizontal e novas poliarquias. **Lua Nova**, 1998."
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Módulo V: Gestão de pessoas (apostila e slides em PDF)",
-     "f": "Enap, 2014 · Vania Alves Vianna",
-     "u": "https://repositorio.enap.gov.br/handle/1/2263"
-    }
-   ],
-   "refs": [
-    "LOPES, Mariana. **Avaliando o desempenho do servidor público**. Brasília: Enap/UnB, 2023.",
-    "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm))."
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "cultura",
-   "bloco": "gpess",
-   "etapa": 5,
-   "titulo": "Cultura organizacional",
-   "edital": "Noções de Administração: cultura organizacional.",
-   "questoes": [
-    "trt-15-2025-25-t005-q46",
-    "cpu-pe-2026-48-t004-q50",
-    "cpu-pe-2026-48-t004-q41"
-   ],
-   "materiais": [
-    {
-     "t": "Módulo V: Gestão de pessoas (apostila e slides em PDF)",
-     "f": "Enap, 2014 · Vania Alves Vianna",
-     "u": "https://repositorio.enap.gov.br/handle/1/2263",
-     "o": "Clima organizacional e gestão da mudança"
+      "id": "qualidade",
+      "bloco": "gqual",
+      "etapa": 7,
+      "titulo": "Qualidade e excelência no serviço público",
+      "edital": "Noções de Administração: qualidade na Administração Pública.",
+      "questoes": [
+        "al-ms-2026-25-t002-q62",
+        "al-ms-2026-25-t002-q76",
+        "al-ms-2026-25-t002-q78",
+        "mpe-al-2026-14-t004-q55",
+        "cpu-pe-2026-48-t004-q40",
+        "cpu-pe-2026-48-t004-q42",
+        "cpu-pe-2026-48-t004-q38",
+        "mpe-pi-2025-10-t002-q56",
+        "mpe-pi-2025-10-t002-q59",
+        "mpe-se-2026-11-t001-q50"
+      ],
+      "materiais": [
+        {
+          "t": "Análise e melhoria de processos (apostila, exercícios e slides em PDF)",
+          "f": "Enap · André Ribeiro Ferreira",
+          "u": "https://repositorio.enap.gov.br/handle/1/2443",
+          "o": "PDCA, trilogia de Juran e ferramentas de melhoria"
+        }
+      ],
+      "refs": [
+        "FERREIRA, André R. **Análise e melhoria de processos**. Brasília: Enap, 2016.",
+        "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "BRASIL. Decreto 9.094/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9094.htm)).",
+        "BRASIL. Lei 13.460/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm))."
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Liderança e Gestão de Equipes (3 módulos em PDF)",
-     "f": "Enap, 2020 · Anderson Costa",
-     "u": "https://repositorio.enap.gov.br/handle/1/8001",
-     "o": "Módulo 3: clima organizacional"
-    }
-   ],
-   "refs": [
-    "SCHEIN, Edgar. **Cultura organizacional e liderança**. Obra de referência (livro comercial, sem link gratuito).",
-    "VIANNA, Vania A. **Gestão de pessoas: módulo 5**. Brasília: Enap, 2014.",
-    "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito)."
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "governanca",
-   "bloco": "gqual",
-   "etapa": 6,
-   "titulo": "Governança e accountability",
-   "edital": "Noções de Administração: governança e accountability.",
-   "questoes": [
-    "mpe-ap-2026-a01-t003-q21",
-    "al-ms-2026-25-t002-q67",
-    "al-ms-2026-25-t002-q70",
-    "al-ms-2026-25-t002-q71",
-    "al-ms-2026-25-t002-q73",
-    "al-ms-2026-25-t002-q79",
-    "mpe-al-2026-14-t004-q59",
-    "cpu-pe-2026-48-t004-q59",
-    "dpe-am-2023-b-t001-q55",
-    "dpe-am-2023-b-t001-q56",
-    "dpe-am-2022-ago-b-t004-q52"
-   ],
-   "materiais": [
-    {
-     "t": "Referencial Básico de Governança Organizacional, 3ª edição (PDF)",
-     "f": "Tribunal de Contas da União, 2020",
-     "u": "https://portal.tcu.gov.br/referencial-basico-de-governanca-organizacional.htm"
-    }
-   ],
-   "refs": [
-    "TRIBUNAL DE CONTAS DA UNIÃO. **Referencial básico de governança organizacional**. 3. ed. Brasília: TCU, 2020.",
-    "BRASIL. Decreto 9.203/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9203.htm)).",
-    "BRASIL. Lei 12.527/2011 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm)).",
-    "O'DONNELL, Guillermo. Accountability horizontal e novas poliarquias. **Lua Nova**, 1998."
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "qualidade",
-   "bloco": "gqual",
-   "etapa": 7,
-   "titulo": "Qualidade e excelência no serviço público",
-   "edital": "Noções de Administração: qualidade na Administração Pública.",
-   "questoes": [
-    "al-ms-2026-25-t002-q62",
-    "al-ms-2026-25-t002-q76",
-    "al-ms-2026-25-t002-q78",
-    "mpe-al-2026-14-t004-q55",
-    "cpu-pe-2026-48-t004-q40",
-    "cpu-pe-2026-48-t004-q42",
-    "cpu-pe-2026-48-t004-q38",
-    "mpe-pi-2025-10-t002-q56",
-    "mpe-pi-2025-10-t002-q59",
-    "mpe-se-2026-11-t001-q50"
-   ],
-   "materiais": [
-    {
-     "t": "Análise e melhoria de processos (apostila, exercícios e slides em PDF)",
-     "f": "Enap · André Ribeiro Ferreira",
-     "u": "https://repositorio.enap.gov.br/handle/1/2443",
-     "o": "PDCA, trilogia de Juran e ferramentas de melhoria"
-    }
-   ],
-   "refs": [
-    "FERREIRA, André R. **Análise e melhoria de processos**. Brasília: Enap, 2016.",
-    "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "BRASIL. Decreto 9.094/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9094.htm)).",
-    "BRASIL. Lei 13.460/2017 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm))."
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "orcamento",
-   "bloco": "gorc",
-   "etapa": 8,
-   "titulo": "Orçamento público",
-   "edital": "Noções de Administração: orçamento público: conceitos, PPA, LDO e LOA na Constituição.",
-   "questoes": [
-    "mpe-ap-2026-a01-t003-q24",
-    "mpe-al-2026-14-t004-q60",
-    "trt-15-2025-25-t005-q43",
-    "cpu-pe-2026-48-t004-q58",
-    "dpe-am-2023-b-t001-q46",
-    "dpe-am-2022-ago-b-t004-q55",
-    "acervo-gran-2022-pdf-0742",
-    "acervo-gran-2022-pdf-0052",
-    "acervo-gran-2022-pdf-0567",
-    "acervo-gran-2022-pdf-0631",
-    "acervo-gran-2023-pdf-0563"
-   ],
-   "materiais": [
-    {
-     "t": "Manual Técnico de Orçamento – MTO 2027 (PDF)",
-     "f": "Secretaria de Orçamento Federal",
-     "u": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/repositorio-de-arquivos-legislacao-eleitoral/mto2027.pdf/@@display-file/file",
-     "o": "2ª versão, maio de 2026"
+      "id": "orcamento",
+      "bloco": "gorc",
+      "etapa": 8,
+      "titulo": "Orçamento público",
+      "edital": "Noções de Administração: orçamento público: conceitos, PPA, LDO e LOA na Constituição.",
+      "questoes": [
+        "mpe-ap-2026-a01-t003-q24",
+        "mpe-al-2026-14-t004-q60",
+        "trt-15-2025-25-t005-q43",
+        "cpu-pe-2026-48-t004-q58",
+        "dpe-am-2023-b-t001-q46",
+        "dpe-am-2022-ago-b-t004-q55",
+        "acervo-gran-2022-pdf-0742",
+        "acervo-gran-2022-pdf-0052",
+        "acervo-gran-2022-pdf-0567",
+        "acervo-gran-2022-pdf-0631",
+        "acervo-gran-2023-pdf-0563"
+      ],
+      "materiais": [
+        {
+          "t": "Manual Técnico de Orçamento – MTO 2027 (PDF)",
+          "f": "Secretaria de Orçamento Federal",
+          "u": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/repositorio-de-arquivos-legislacao-eleitoral/mto2027.pdf/@@display-file/file",
+          "o": "2ª versão, maio de 2026"
+        },
+        {
+          "t": "Gestão do orçamento público (apostila e slides em PDF)",
+          "f": "Enap, 2014 · Welles Matias de Abreu e Daniela Rode Guimarães",
+          "u": "https://repositorio.enap.gov.br/handle/1/2207",
+          "o": "Anterior às ECs 109/2021 e 126/2022; use para conceitos"
+        }
+      ],
+      "refs": [
+        "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
+        "BRASIL. Lei 4.320/1964 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l4320.htm)).",
+        "SECRETARIA DE ORÇAMENTO FEDERAL. **Manual Técnico de Orçamento 2027**. 2ª versão, 2026.",
+        "ABREU, Welles; GUIMARÃES, Daniela. **Gestão do orçamento público**. Brasília: Enap, 2014."
+      ],
+      "lei": [
+        [
+          "CF · arts. 165 a 169",
+          "lei-seca/ler/cf/art-165/prova/consulta"
+        ]
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Gestão do orçamento público (apostila e slides em PDF)",
-     "f": "Enap, 2014 · Welles Matias de Abreu e Daniela Rode Guimarães",
-     "u": "https://repositorio.enap.gov.br/handle/1/2207",
-     "o": "Anterior às ECs 109/2021 e 126/2022; use para conceitos"
-    }
-   ],
-   "refs": [
-    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
-    "BRASIL. Lei 4.320/1964 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l4320.htm)).",
-    "SECRETARIA DE ORÇAMENTO FEDERAL. **Manual Técnico de Orçamento 2027**. 2ª versão, 2026.",
-    "ABREU, Welles; GUIMARÃES, Daniela. **Gestão do orçamento público**. Brasília: Enap, 2014."
-   ],
-   "lei": [
-    [
-     "CF · arts. 165 a 169",
-     "lei-seca/ler/cf/art-165/prova/consulta"
-    ]
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "principios-orc",
-   "bloco": "gorc",
-   "etapa": 9,
-   "titulo": "Princípios orçamentários",
-   "edital": "Noções de Administração: orçamento público: princípios.",
-   "questoes": [
-    "dpe-am-2023-b-t001-q57",
-    "dpe-am-2022-ago-b-t004-q56",
-    "acervo-gran-2022-pdf-0639",
-    "acervo-gran-2022-pdf-0692"
-   ],
-   "materiais": [
-    {
-     "t": "Manual Técnico de Orçamento – MTO 2027 (PDF)",
-     "f": "Secretaria de Orçamento Federal",
-     "u": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/repositorio-de-arquivos-legislacao-eleitoral/mto2027.pdf/@@display-file/file",
-     "o": "2ª versão, maio de 2026"
+      "id": "principios-orc",
+      "bloco": "gorc",
+      "etapa": 9,
+      "titulo": "Princípios orçamentários",
+      "edital": "Noções de Administração: orçamento público: princípios.",
+      "questoes": [
+        "dpe-am-2023-b-t001-q57",
+        "dpe-am-2022-ago-b-t004-q56",
+        "acervo-gran-2022-pdf-0639",
+        "acervo-gran-2022-pdf-0692"
+      ],
+      "materiais": [
+        {
+          "t": "Manual Técnico de Orçamento – MTO 2027 (PDF)",
+          "f": "Secretaria de Orçamento Federal",
+          "u": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/repositorio-de-arquivos-legislacao-eleitoral/mto2027.pdf/@@display-file/file",
+          "o": "2ª versão, maio de 2026"
+        },
+        {
+          "t": "Gestão do orçamento público (apostila e slides em PDF)",
+          "f": "Enap, 2014 · Welles Matias de Abreu e Daniela Rode Guimarães",
+          "u": "https://repositorio.enap.gov.br/handle/1/2207",
+          "o": "Anterior às ECs 109/2021 e 126/2022; use para conceitos"
+        }
+      ],
+      "refs": [
+        "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
+        "BRASIL. Lei 4.320/1964 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l4320.htm)).",
+        "BRASIL. Lei Complementar 101/2000 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm)).",
+        "SECRETARIA DE ORÇAMENTO FEDERAL. **Manual Técnico de Orçamento 2027**. 2ª versão, 2026."
+      ],
+      "lei": [
+        [
+          "CF · arts. 165 a 169",
+          "lei-seca/ler/cf/art-165/prova/consulta"
+        ]
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Gestão do orçamento público (apostila e slides em PDF)",
-     "f": "Enap, 2014 · Welles Matias de Abreu e Daniela Rode Guimarães",
-     "u": "https://repositorio.enap.gov.br/handle/1/2207",
-     "o": "Anterior às ECs 109/2021 e 126/2022; use para conceitos"
-    }
-   ],
-   "refs": [
-    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
-    "BRASIL. Lei 4.320/1964 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l4320.htm)).",
-    "BRASIL. Lei Complementar 101/2000 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm)).",
-    "SECRETARIA DE ORÇAMENTO FEDERAL. **Manual Técnico de Orçamento 2027**. 2ª versão, 2026."
-   ],
-   "lei": [
-    [
-     "CF · arts. 165 a 169",
-     "lei-seca/ler/cf/art-165/prova/consulta"
-    ]
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "fluxo-processos",
-   "bloco": "gproc",
-   "etapa": 10,
-   "titulo": "Administração e fluxo de processos",
-   "edital": "Noções de Administração: administração e fluxo de processos; administração direta, indireta e fundacional. Atos administrativos ficam na trilha de Direito Administrativo.",
-   "questoes": [
-    "mpe-ap-2026-a01-t003-q26",
-    "mpe-ap-2026-a01-t003-q28",
-    "trt-15-2025-25-t005-q41",
-    "trt-1-2025-r18-t001-q43",
-    "trt-6-2025-f06-t005-q44",
-    "al-ms-2026-25-t002-q61",
-    "al-ms-2026-25-t002-q63",
-    "al-ms-2026-25-t002-q68",
-    "al-ms-2026-25-t002-q72",
-    "cpu-pe-2026-48-t004-q43",
-    "cpu-pe-2026-48-t004-q44",
-    "cpu-pe-2026-48-t004-q45",
-    "cpu-pe-2026-48-t004-q47",
-    "mpe-al-2026-14-t004-q58",
-    "mpe-pi-2025-10-t002-q54",
-    "mpe-pi-2025-10-t002-q57",
-    "mpe-se-2026-11-t001-q41",
-    "dpe-am-2022-ago-b-t004-q58",
-    "dpe-am-2022-ago-b-t004-q59"
-   ],
-   "materiais": [
-    {
-     "t": "Análise e melhoria de processos (apostila, exercícios e slides em PDF)",
-     "f": "Enap · André Ribeiro Ferreira",
-     "u": "https://repositorio.enap.gov.br/handle/1/2443"
-    }
-   ],
-   "refs": [
-    "FERREIRA, André R. **Análise e melhoria de processos**. Brasília: Enap, 2016.",
-    "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm))."
-   ],
-   "lei": [
-    [
-     "CF · art. 37 (inciso 19)",
-     "lei-seca/ler/cf/art-37/prova/consulta"
-    ]
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "materiais-patrimonio",
-   "bloco": "gmat",
-   "etapa": 11,
-   "titulo": "Materiais, patrimônio e estoques",
-   "edital": "Noções de Administração: administração de materiais: materiais e patrimônio, dimensionamento e controle de estoques, classificação e localização de materiais.",
-   "questoes": [
-    "dpe-am-2023-b-t001-q59",
-    "dpe-am-2023-b-t001-q60",
-    "al-ms-2026-25-t002-q65"
-   ],
-   "materiais": [
-    {
-     "t": "Gestão de Materiais (apostila e slides em PDF)",
-     "f": "Enap, 2016 · Renato Ribeiro Fenili",
-     "u": "https://repositorio.enap.gov.br/handle/1/2449"
-    }
-   ],
-   "refs": [
-    "FENILI, Renato R. **Gestão de materiais**. Brasília: Enap, 2016.",
-    "BRASIL. Lei 4.320/1964 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l4320.htm)).",
-    "BRASIL. Decreto 12.785/2025 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12785.htm)).",
-    "SECRETARIA DO TESOURO NACIONAL. Portaria STN 448/2002."
-   ],
-   "disc": "Administração Pública e Geral",
-   "ordem": 1,
-   "de": 11
-  },
-  {
-   "id": "atos",
-   "bloco": "adatos",
-   "etapa": 1,
-   "titulo": "Atos administrativos",
-   "edital": "Noções de Direito Administrativo: conceito, requisitos, mérito, atributos, classificação, teoria dos motivos determinantes, anulação, revogação e discricionariedade.",
-   "questoes": [
-    "dpe-am-2023-b-t001-q22",
-    "dpe-am-2023-b-t001-q23",
-    "dpe-am-2023-b-t001-q24",
-    "dpe-am-2023-b-t001-q32",
-    "dpe-am-2022-ago-b-t004-q26",
-    "trt-1-2025-r18-t001-q37",
-    "trt-6-2025-f06-t005-q41",
-    "al-ms-2026-25-t002-q41",
-    "al-ms-2026-25-t002-q45",
-    "al-ms-2026-25-t002-q60",
-    "mpe-pi-2025-10-t002-q46",
-    "mpe-pi-2025-10-t002-q48"
-   ],
-   "materiais": [
-    {
-     "t": "Direito Administrativo (livro em PDF)",
-     "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
-     "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
-     "o": "Edição antiga: use para a teoria; prefira a lei atual"
-    }
-   ],
-   "refs": [
-    "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "BRASIL. Lei 9.784/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm)).",
-    "SUPREMO TRIBUNAL FEDERAL. Súmulas 346 e 473."
-   ],
-   "disc": "Direito Administrativo",
-   "ordem": 4,
-   "de": 8
-  },
-  {
-   "id": "organizacao",
-   "bloco": "adorg",
-   "etapa": 2,
-   "titulo": "Organização administrativa",
-   "edital": "Noções de Direito Administrativo: princípios; centralização, descentralização, concentração e desconcentração; administração direta e indireta; autarquias, fundações, empresas públicas, sociedades de economia mista, agências reguladoras, entidades paraestatais e organizações sociais.",
-   "questoes": [
-    "dpe-am-2023-b-t001-q21",
-    "dpe-am-2023-b-t001-q27",
-    "dpe-am-2022-ago-b-t004-q22",
-    "dpe-am-2022-ago-b-t004-q27",
-    "dpe-am-2022-ago-b-t004-q32",
-    "dpe-am-2022-ago-b-t004-q33",
-    "dpe-am-2022-ago-b-t004-q53",
-    "mpe-ap-2026-a01-t003-q12",
-    "al-ms-2026-25-t002-q43",
-    "al-ms-2026-25-t002-q48",
-    "mpe-pi-2025-10-t002-q44",
-    "mpe-pi-2025-10-t002-q47"
-   ],
-   "materiais": [
-    {
-     "t": "Direito Administrativo (livro em PDF)",
-     "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
-     "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
-     "o": "Edição antiga: use para a teoria; prefira a lei atual"
-    }
-   ],
-   "refs": [
-    "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
-    "BRASIL. Lei 13.303/2016 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm)).",
-    "BRASIL. Lei 11.107/2005 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11107.htm)).",
-    "BRASIL. Lei 9.637/1998 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9637.htm)).",
-    "BRASIL. Lei 9.790/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9790.htm))."
-   ],
-   "disc": "Direito Administrativo",
-   "ordem": 4,
-   "de": 8
-  },
-  {
-   "id": "servicos",
-   "bloco": "adserv",
-   "etapa": 3,
-   "titulo": "Serviços públicos",
-   "edital": "Noções de Direito Administrativo: conceito, classificação, regulamentação e controle; permissão, concessão e autorização; parcerias público-privadas.",
-   "questoes": [
-    "dpe-am-2022-ago-b-t004-q24",
-    "dpe-am-2022-ago-b-t004-q25-l8987-v1",
-    "al-ms-2026-25-t002-q57"
-   ],
-   "materiais": [
-    {
-     "t": "Lei 8.987/1995 – concessões e permissões",
-     "f": "Planalto",
-     "u": "https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm",
-     "o": "Arts. 2º, 6º e 35 a 40"
+      "id": "fluxo-processos",
+      "bloco": "gproc",
+      "etapa": 10,
+      "titulo": "Administração e fluxo de processos",
+      "edital": "Noções de Administração: administração e fluxo de processos; administração direta, indireta e fundacional. Atos administrativos ficam na trilha de Direito Administrativo.",
+      "questoes": [
+        "mpe-ap-2026-a01-t003-q26",
+        "mpe-ap-2026-a01-t003-q28",
+        "trt-15-2025-25-t005-q41",
+        "trt-1-2025-r18-t001-q43",
+        "trt-6-2025-f06-t005-q44",
+        "al-ms-2026-25-t002-q61",
+        "al-ms-2026-25-t002-q63",
+        "al-ms-2026-25-t002-q68",
+        "al-ms-2026-25-t002-q72",
+        "cpu-pe-2026-48-t004-q43",
+        "cpu-pe-2026-48-t004-q44",
+        "cpu-pe-2026-48-t004-q45",
+        "cpu-pe-2026-48-t004-q47",
+        "mpe-al-2026-14-t004-q58",
+        "mpe-pi-2025-10-t002-q54",
+        "mpe-pi-2025-10-t002-q57",
+        "mpe-se-2026-11-t001-q41",
+        "dpe-am-2022-ago-b-t004-q58",
+        "dpe-am-2022-ago-b-t004-q59"
+      ],
+      "materiais": [
+        {
+          "t": "Análise e melhoria de processos (apostila, exercícios e slides em PDF)",
+          "f": "Enap · André Ribeiro Ferreira",
+          "u": "https://repositorio.enap.gov.br/handle/1/2443"
+        }
+      ],
+      "refs": [
+        "FERREIRA, André R. **Análise e melhoria de processos**. Brasília: Enap, 2016.",
+        "CHIAVENATO, Idalberto. **Administração geral e pública**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm))."
+      ],
+      "lei": [
+        [
+          "CF · art. 37 (inciso 19)",
+          "lei-seca/ler/cf/art-37/prova/consulta"
+        ]
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
     },
     {
-     "t": "Lei 11.079/2004 – PPP",
-     "f": "Planalto",
-     "u": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm",
-     "o": "Arts. 2º e 5º"
-    }
-   ],
-   "refs": [
-    "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
-    "BRASIL. Lei 8.987/1995 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm)).",
-    "BRASIL. Lei 11.079/2004 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm))."
-   ],
-   "disc": "Direito Administrativo",
-   "ordem": 4,
-   "de": 8
-  },
-  {
-   "id": "controle",
-   "bloco": "adctrl",
-   "etapa": 4,
-   "titulo": "Controle da Administração",
-   "edital": "Noções de Direito Administrativo: conceito, tipos e formas; controle interno e externo; prévio, concomitante e posterior; parlamentar, pelos tribunais de contas e jurisdicional; meios de controle jurisdicional.",
-   "questoes": [
-    "dpe-am-2023-b-t001-q31",
-    "dpe-am-2022-ago-b-t004-q31",
-    "trt-1-2025-r18-t001-q42",
-    "mpe-ap-2026-a01-t003-q30",
-    "mpe-ap-2026-a01-t003-q31",
-    "mpe-ap-2026-a01-t003-q34",
-    "al-ms-2026-25-t002-q51",
-    "al-ms-2026-25-t002-q52"
-   ],
-   "materiais": [
+      "id": "materiais-patrimonio",
+      "bloco": "gmat",
+      "etapa": 11,
+      "titulo": "Materiais, patrimônio e estoques",
+      "edital": "Noções de Administração: administração de materiais: materiais e patrimônio, dimensionamento e controle de estoques, classificação e localização de materiais.",
+      "questoes": [
+        "dpe-am-2023-b-t001-q59",
+        "dpe-am-2023-b-t001-q60",
+        "al-ms-2026-25-t002-q65"
+      ],
+      "materiais": [
+        {
+          "t": "Gestão de Materiais (apostila e slides em PDF)",
+          "f": "Enap, 2016 · Renato Ribeiro Fenili",
+          "u": "https://repositorio.enap.gov.br/handle/1/2449"
+        }
+      ],
+      "refs": [
+        "FENILI, Renato R. **Gestão de materiais**. Brasília: Enap, 2016.",
+        "BRASIL. Lei 4.320/1964 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l4320.htm)).",
+        "BRASIL. Decreto 12.785/2025 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12785.htm)).",
+        "SECRETARIA DO TESOURO NACIONAL. Portaria STN 448/2002."
+      ],
+      "disc": "Administração Pública e Geral",
+      "ordem": 1,
+      "de": 11
+    },
     {
-     "t": "Direito Administrativo (livro em PDF)",
-     "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
-     "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
-     "o": "Edição antiga: use para a teoria; prefira a lei atual"
+      "id": "atos",
+      "bloco": "adatos",
+      "etapa": 1,
+      "titulo": "Atos administrativos",
+      "edital": "Noções de Direito Administrativo: conceito, requisitos, mérito, atributos, classificação, teoria dos motivos determinantes, anulação, revogação e discricionariedade.",
+      "questoes": [
+        "dpe-am-2023-b-t001-q22",
+        "dpe-am-2023-b-t001-q23",
+        "dpe-am-2023-b-t001-q24",
+        "dpe-am-2023-b-t001-q32",
+        "dpe-am-2022-ago-b-t004-q26",
+        "trt-1-2025-r18-t001-q37",
+        "trt-6-2025-f06-t005-q41",
+        "al-ms-2026-25-t002-q41",
+        "al-ms-2026-25-t002-q45",
+        "al-ms-2026-25-t002-q60",
+        "mpe-pi-2025-10-t002-q46",
+        "mpe-pi-2025-10-t002-q48"
+      ],
+      "materiais": [
+        {
+          "t": "Direito Administrativo (livro em PDF)",
+          "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
+          "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
+          "o": "Edição antiga: use para a teoria; prefira a lei atual"
+        }
+      ],
+      "refs": [
+        "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "BRASIL. Lei 9.784/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm)).",
+        "SUPREMO TRIBUNAL FEDERAL. Súmulas 346 e 473."
+      ],
+      "disc": "Direito Administrativo",
+      "ordem": 4,
+      "de": 8
+    },
+    {
+      "id": "organizacao",
+      "bloco": "adorg",
+      "etapa": 2,
+      "titulo": "Organização administrativa",
+      "edital": "Noções de Direito Administrativo: princípios; centralização, descentralização, concentração e desconcentração; administração direta e indireta; autarquias, fundações, empresas públicas, sociedades de economia mista, agências reguladoras, entidades paraestatais e organizações sociais.",
+      "questoes": [
+        "dpe-am-2023-b-t001-q21",
+        "dpe-am-2023-b-t001-q27",
+        "dpe-am-2022-ago-b-t004-q22",
+        "dpe-am-2022-ago-b-t004-q27",
+        "dpe-am-2022-ago-b-t004-q32",
+        "dpe-am-2022-ago-b-t004-q33",
+        "dpe-am-2022-ago-b-t004-q53",
+        "mpe-ap-2026-a01-t003-q12",
+        "al-ms-2026-25-t002-q43",
+        "al-ms-2026-25-t002-q48",
+        "mpe-pi-2025-10-t002-q44",
+        "mpe-pi-2025-10-t002-q47"
+      ],
+      "materiais": [
+        {
+          "t": "Direito Administrativo (livro em PDF)",
+          "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
+          "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
+          "o": "Edição antiga: use para a teoria; prefira a lei atual"
+        }
+      ],
+      "refs": [
+        "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
+        "BRASIL. Lei 13.303/2016 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm)).",
+        "BRASIL. Lei 11.107/2005 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11107.htm)).",
+        "BRASIL. Lei 9.637/1998 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9637.htm)).",
+        "BRASIL. Lei 9.790/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9790.htm))."
+      ],
+      "disc": "Direito Administrativo",
+      "ordem": 4,
+      "de": 8
+    },
+    {
+      "id": "servicos",
+      "bloco": "adserv",
+      "etapa": 3,
+      "titulo": "Serviços públicos",
+      "edital": "Noções de Direito Administrativo: conceito, classificação, regulamentação e controle; permissão, concessão e autorização; parcerias público-privadas.",
+      "questoes": [
+        "dpe-am-2022-ago-b-t004-q24",
+        "dpe-am-2022-ago-b-t004-q25-l8987-v1",
+        "al-ms-2026-25-t002-q57"
+      ],
+      "materiais": [
+        {
+          "t": "Lei 8.987/1995 – concessões e permissões",
+          "f": "Planalto",
+          "u": "https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm",
+          "o": "Arts. 2º, 6º e 35 a 40"
+        },
+        {
+          "t": "Lei 11.079/2004 – PPP",
+          "f": "Planalto",
+          "u": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm",
+          "o": "Arts. 2º e 5º"
+        }
+      ],
+      "refs": [
+        "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
+        "BRASIL. Lei 8.987/1995 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm)).",
+        "BRASIL. Lei 11.079/2004 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm))."
+      ],
+      "disc": "Direito Administrativo",
+      "ordem": 4,
+      "de": 8
+    },
+    {
+      "id": "controle",
+      "bloco": "adctrl",
+      "etapa": 4,
+      "titulo": "Controle da Administração",
+      "edital": "Noções de Direito Administrativo: conceito, tipos e formas; controle interno e externo; prévio, concomitante e posterior; parlamentar, pelos tribunais de contas e jurisdicional; meios de controle jurisdicional.",
+      "questoes": [
+        "dpe-am-2023-b-t001-q31",
+        "dpe-am-2022-ago-b-t004-q31",
+        "trt-1-2025-r18-t001-q42",
+        "mpe-ap-2026-a01-t003-q30",
+        "mpe-ap-2026-a01-t003-q31",
+        "mpe-ap-2026-a01-t003-q34",
+        "al-ms-2026-25-t002-q51",
+        "al-ms-2026-25-t002-q52"
+      ],
+      "materiais": [
+        {
+          "t": "Direito Administrativo (livro em PDF)",
+          "f": "UFSC, 2007 · Luis Carlos Cancellier de Olivo · acervo da UFV",
+          "u": "https://acervo.cead.ufv.br/conteudo/pdf/Apostila%20-%20Direito%20Administrativo%20Luis%20Carlos%20Cancellier%20de%20Olivo%202007.pdf",
+          "o": "Edição antiga: use para a teoria; prefira a lei atual"
+        }
+      ],
+      "refs": [
+        "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
+        "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
+        "BRASIL. Lei 9.784/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm)).",
+        "BRASIL. Lei 12.016/2009 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm)).",
+        "BRASIL. Lei 7.347/1985 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l7347orig.htm))."
+      ],
+      "disc": "Direito Administrativo",
+      "ordem": 4,
+      "de": 8
+    },
+    {
+      "id": "portugues",
+      "bloco": "ptint",
+      "etapa": 1,
+      "titulo": "Interpretação, contexto e sentido",
+      "edital": "Língua Portuguesa: interpretação de texto; texto e contexto histórico; intertextualidade; denotação e conotação; sinonímia e antonímia; figuras de linguagem; tipos de discurso.",
+      "questoes": [
+        "fcc-mpe-ap-2026-a01-t003-q02",
+        "fcc-mpe-ap-2026-a01-t003-q03",
+        "fcc-mpe-ap-2026-a01-t003-q04",
+        "fcc-mpe-ap-2026-a01-t003-q06",
+        "fcc-mpe-ap-2026-a01-t003-q07",
+        "fcc-trt-15-2025-25-t005-q03",
+        "fcc-trt-15-2025-25-t005-q05",
+        "fcc-trt-15-2025-25-t005-q06",
+        "fcc-trt-15-2025-25-t005-q07",
+        "fcc-trt-15-2025-25-t005-q08",
+        "fcc-trt-15-2025-25-t005-q09",
+        "fcc-trt-15-2025-25-t005-q10",
+        "fcc-trt-15-2025-25-t005-q11",
+        "fcc-trt-1-2025-r18-t001-q01",
+        "fcc-trt-1-2025-r18-t001-q02",
+        "fcc-trt-1-2025-r18-t001-q03",
+        "fcc-trt-1-2025-r18-t001-q06",
+        "fcc-trt-1-2025-r18-t001-q07",
+        "fcc-trt-1-2025-r18-t001-q08",
+        "fcc-trt-1-2025-r18-t001-q09",
+        "fcc-al-ms-2026-25-t002-q02",
+        "fcc-al-ms-2026-25-t002-q04",
+        "fcc-al-ms-2026-25-t002-q05",
+        "fcc-al-ms-2026-25-t002-q08",
+        "fcc-cpu-pe-2026-48-t004-q01",
+        "fcc-cpu-pe-2026-48-t004-q02",
+        "fcc-cpu-pe-2026-48-t004-q03",
+        "fcc-cpu-pe-2026-48-t004-q05",
+        "fcc-cpu-pe-2026-48-t004-q06",
+        "fcc-cpu-pe-2026-48-t004-q08",
+        "fcc-mpe-al-2026-14-t004-q01",
+        "fcc-mpe-al-2026-14-t004-q02",
+        "fcc-mpe-al-2026-14-t004-q10",
+        "fcc-mpe-al-2026-14-t004-q12",
+        "fcc-mpe-al-2026-14-t004-q13",
+        "fcc-mpe-al-2026-14-t004-q15",
+        "fcc-mpe-pi-2025-10-t002-q01",
+        "fcc-mpe-pi-2025-10-t002-q02",
+        "fcc-mpe-pi-2025-10-t002-q06",
+        "fcc-mpe-pi-2025-10-t002-q07",
+        "fcc-mpe-pi-2025-10-t002-q08",
+        "fcc-mpe-se-2026-11-t001-q01",
+        "fcc-mpe-se-2026-11-t001-q02",
+        "fcc-mpe-se-2026-11-t001-q04",
+        "fcc-trt-6-2025-f06-t005-q03",
+        "fcc-trt-6-2025-f06-t005-q04",
+        "fcc-trt-6-2025-f06-t005-q05",
+        "fcc-trt-6-2025-f06-t005-q07",
+        "fcc-trt-6-2025-f06-t005-q08",
+        "fcc-trt-6-2025-f06-t005-q09",
+        "fcc-dpe-am-2023-b-t001-q01",
+        "fcc-dpe-am-2023-b-t001-q12",
+        "fcc-dpe-am-2022-ago-b-t004-q01",
+        "fcc-dpe-am-2022-ago-b-t004-q02",
+        "fcc-dpe-am-2022-ago-b-t004-q06",
+        "fcc-dpe-am-2022-ago-b-t004-q08",
+        "fcc-al-ms-2026-25-t002-q01",
+        "fcc-mpe-se-2026-11-t001-q05"
+      ],
+      "materiais": [],
+      "refs": [
+        "BECHARA, Evanildo. **Moderna gramática portuguesa**. Obra de referência (livro comercial, sem link gratuito).",
+        "CUNHA, Celso; CINTRA, Lindley. **Nova gramática do português contemporâneo**. Obra de referência (livro comercial, sem link gratuito).",
+        "Provas FCC de 2022 a 2026 do acervo do Banco Unificado."
+      ],
+      "disc": "Língua Portuguesa",
+      "ordem": 5,
+      "de": 6
+    },
+    {
+      "id": "igualdade",
+      "bloco": "jigual",
+      "etapa": 8,
+      "de": 9,
+      "titulo": "Direito antidiscriminatório: igualdade e ações afirmativas",
+      "edital": "Igualdade formal e substantiva, não discriminação, diferença, distribuição, reconhecimento, ações afirmativas, justiça, solidariedade e sustentabilidade.",
+      "disc": "Conhecimentos Jurídicos e Institucionais",
+      "ordem": 2,
+      "questoes": [],
+      "materiais": [],
+      "refs": [
+        "Edital DPE-AM nº 01/2026, Anexo II, Diário Oficial de 30/10/2026.",
+        "Constituição Federal, arts. 1º, 3º e 5º (lei seca no ciclo).",
+        "FRASER, Nancy. Da redistribuição ao reconhecimento? Dilemas da justiça numa era pós-socialista. Cadernos de Campo, 2006."
+      ]
+    },
+    {
+      "id": "politicas-inclusao",
+      "bloco": "jinc",
+      "etapa": 9,
+      "de": 9,
+      "titulo": "Inclusão, participação e políticas públicas",
+      "edital": "Justiça social, inclusão, participação, equidade racial e de gênero, diversidade sexual e de gênero, deficiência e sustentabilidade.",
+      "disc": "Conhecimentos Jurídicos e Institucionais",
+      "ordem": 2,
+      "questoes": [
+        "fcc-trt-1-2025-r18-t001-q22"
+      ],
+      "materiais": [],
+      "refs": [
+        "Edital DPE-AM nº 01/2026, Anexo II, Diário Oficial de 30/10/2026.",
+        "Convenção sobre os Direitos das Pessoas com Deficiência (Decreto 6.949/2009), como referência conceitual de acessibilidade.",
+        "Prova FCC TRT-1 2025, questão correlata de acessibilidade."
+      ]
+    },
+    {
+      "id": "morfossintaxe",
+      "bloco": "ptsint",
+      "etapa": 2,
+      "de": 6,
+      "titulo": "Morfossintaxe, formação de palavras e concordância",
+      "edital": "Classes, estrutura e formação de palavras, flexões, análise sintática, pronomes, concordância nominal e verbal.",
+      "disc": "Língua Portuguesa",
+      "ordem": 5,
+      "questoes": [
+        "fcc-mpe-ap-2026-a01-t003-q01",
+        "fcc-trt-15-2025-25-t005-q04",
+        "fcc-trt-1-2025-r18-t001-q04",
+        "fcc-al-ms-2026-25-t002-q06",
+        "fcc-al-ms-2026-25-t002-q09",
+        "fcc-al-ms-2026-25-t002-q10",
+        "fcc-cpu-pe-2026-48-t004-q12",
+        "fcc-mpe-al-2026-14-t004-q04",
+        "fcc-mpe-al-2026-14-t004-q07",
+        "fcc-mpe-al-2026-14-t004-q09",
+        "fcc-mpe-al-2026-14-t004-q19",
+        "fcc-mpe-al-2026-14-t004-q20",
+        "fcc-mpe-pi-2025-10-t002-q04",
+        "fcc-mpe-se-2026-11-t001-q08",
+        "fcc-mpe-se-2026-11-t001-q10",
+        "fcc-trt-6-2025-f06-t005-q01",
+        "fcc-dpe-am-2023-b-t001-q10",
+        "fcc-dpe-am-2022-ago-b-t004-q04",
+        "fcc-dpe-am-2022-ago-b-t004-q07",
+        "fcc-dpe-am-2022-ago-b-t004-q09"
+      ],
+      "materiais": [],
+      "refs": [
+        "BECHARA, Evanildo. Moderna gramática portuguesa. Obra de referência.",
+        "CUNHA, Celso; CINTRA, Lindley. Nova gramática do português contemporâneo. Obra de referência.",
+        "Provas FCC do acervo do Banco Unificado, especialmente DPE-AM (2022 e 2023)."
+      ],
+      "somenteLeitura": true
+    },
+    {
+      "id": "verbos-discurso",
+      "bloco": "ptver",
+      "etapa": 3,
+      "de": 6,
+      "titulo": "Verbos, vozes verbais e discurso",
+      "edital": "Flexão verbal, modos e tempos, vozes, correlação, discurso direto, indireto e indireto livre.",
+      "disc": "Língua Portuguesa",
+      "ordem": 5,
+      "questoes": [
+        "fcc-mpe-ap-2026-a01-t003-q05",
+        "fcc-trt-1-2025-r18-t001-q05",
+        "fcc-trt-1-2025-r18-t001-q10",
+        "fcc-al-ms-2026-25-t002-q03",
+        "fcc-cpu-pe-2026-48-t004-q04",
+        "fcc-cpu-pe-2026-48-t004-q11",
+        "fcc-cpu-pe-2026-48-t004-q13",
+        "fcc-mpe-al-2026-14-t004-q06",
+        "fcc-mpe-al-2026-14-t004-q17",
+        "fcc-mpe-pi-2025-10-t002-q05",
+        "fcc-mpe-pi-2025-10-t002-q09",
+        "fcc-mpe-se-2026-11-t001-q07",
+        "fcc-trt-6-2025-f06-t005-q06",
+        "fcc-dpe-am-2023-b-t001-q04",
+        "fcc-dpe-am-2023-b-t001-q06",
+        "fcc-dpe-am-2023-b-t001-q08",
+        "fcc-dpe-am-2022-ago-b-t004-q05",
+        "fcc-dpe-am-2022-ago-b-t004-q11",
+        "fcc-dpe-am-2022-ago-b-t004-q12"
+      ],
+      "materiais": [],
+      "refs": [
+        "BECHARA, Evanildo. Moderna gramática portuguesa. Obra de referência.",
+        "CUNHA, Celso; CINTRA, Lindley. Nova gramática do português contemporâneo. Obra de referência.",
+        "Provas FCC do acervo do Banco Unificado, especialmente DPE-AM (2022 e 2023)."
+      ],
+      "somenteLeitura": true
+    },
+    {
+      "id": "coesao-reescrita",
+      "bloco": "ptcoes",
+      "etapa": 4,
+      "de": 6,
+      "titulo": "Coesão, conectivos e reescrita",
+      "edital": "Coordenação e subordinação, referenciação, equivalência de estruturas e redação preservando correção e sentido.",
+      "disc": "Língua Portuguesa",
+      "ordem": 5,
+      "questoes": [
+        "fcc-trt-15-2025-25-t005-q02",
+        "fcc-trt-15-2025-25-t005-q12",
+        "fcc-cpu-pe-2026-48-t004-q07",
+        "fcc-cpu-pe-2026-48-t004-q09",
+        "fcc-cpu-pe-2026-48-t004-q14",
+        "fcc-cpu-pe-2026-48-t004-q15",
+        "fcc-mpe-al-2026-14-t004-q03",
+        "fcc-mpe-al-2026-14-t004-q08",
+        "fcc-mpe-al-2026-14-t004-q11",
+        "fcc-mpe-al-2026-14-t004-q14",
+        "fcc-mpe-al-2026-14-t004-q16",
+        "fcc-mpe-pi-2025-10-t002-q03",
+        "fcc-mpe-pi-2025-10-t002-q10",
+        "fcc-mpe-se-2026-11-t001-q03",
+        "fcc-mpe-se-2026-11-t001-q06",
+        "fcc-trt-6-2025-f06-t005-q10",
+        "fcc-dpe-am-2023-b-t001-q02",
+        "fcc-dpe-am-2023-b-t001-q05",
+        "fcc-dpe-am-2023-b-t001-q07",
+        "fcc-dpe-am-2023-b-t001-q09",
+        "fcc-dpe-am-2023-b-t001-q11",
+        "fcc-dpe-am-2023-b-t001-q14",
+        "fcc-dpe-am-2022-ago-b-t004-q03",
+        "fcc-dpe-am-2022-ago-b-t004-q10",
+        "fcc-dpe-am-2022-ago-b-t004-q14"
+      ],
+      "materiais": [],
+      "refs": [
+        "BECHARA, Evanildo. Moderna gramática portuguesa. Obra de referência.",
+        "CUNHA, Celso; CINTRA, Lindley. Nova gramática do português contemporâneo. Obra de referência.",
+        "Provas FCC do acervo do Banco Unificado, especialmente DPE-AM (2022 e 2023)."
+      ]
+    },
+    {
+      "id": "regencia-ortografia",
+      "bloco": "ptpont",
+      "etapa": 5,
+      "de": 6,
+      "titulo": "Regência, crase, pontuação e ortografia",
+      "edital": "Regência nominal/verbal, crase, pontuação, ortografia e acentuação.",
+      "disc": "Língua Portuguesa",
+      "ordem": 5,
+      "questoes": [
+        "fcc-trt-15-2025-25-t005-q01",
+        "fcc-al-ms-2026-25-t002-q07",
+        "fcc-cpu-pe-2026-48-t004-q10",
+        "fcc-mpe-al-2026-14-t004-q05",
+        "fcc-mpe-al-2026-14-t004-q18",
+        "fcc-mpe-se-2026-11-t001-q09",
+        "fcc-trt-6-2025-f06-t005-q02",
+        "fcc-dpe-am-2023-b-t001-q03",
+        "fcc-dpe-am-2023-b-t001-q13",
+        "fcc-dpe-am-2022-ago-b-t004-q13"
+      ],
+      "materiais": [],
+      "refs": [
+        "BECHARA, Evanildo. Moderna gramática portuguesa. Obra de referência.",
+        "CUNHA, Celso; CINTRA, Lindley. Nova gramática do português contemporâneo. Obra de referência.",
+        "Provas FCC do acervo do Banco Unificado, especialmente DPE-AM (2022 e 2023)."
+      ]
     }
-   ],
-   "refs": [
-    "DI PIETRO, Maria Sylvia Zanella. **Direito administrativo**. Obra de referência em concursos (livro comercial, sem link gratuito).",
-    "BRASIL. Constituição Federal ([Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)).",
-    "BRASIL. Lei 9.784/1999 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm)).",
-    "BRASIL. Lei 12.016/2009 ([Planalto](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm)).",
-    "BRASIL. Lei 7.347/1985 ([Planalto](https://www.planalto.gov.br/ccivil_03/leis/l7347orig.htm))."
-   ],
-   "disc": "Direito Administrativo",
-   "ordem": 4,
-   "de": 8
-  },
-  {
-   "id": "portugues",
-   "bloco": "ptint",
-   "etapa": 1,
-   "titulo": "Interpretação, contexto e sentido",
-   "edital": "Língua Portuguesa: interpretação de texto; texto e contexto histórico; intertextualidade; denotação e conotação; sinonímia e antonímia; figuras de linguagem; tipos de discurso.",
-   "questoes": [
-    "fcc-mpe-ap-2026-a01-t003-q02",
-    "fcc-mpe-ap-2026-a01-t003-q03",
-    "fcc-mpe-ap-2026-a01-t003-q04",
-    "fcc-mpe-ap-2026-a01-t003-q06",
-    "fcc-mpe-ap-2026-a01-t003-q07",
-    "fcc-trt-15-2025-25-t005-q03",
-    "fcc-trt-15-2025-25-t005-q05",
-    "fcc-trt-15-2025-25-t005-q06",
-    "fcc-trt-15-2025-25-t005-q07",
-    "fcc-trt-15-2025-25-t005-q08",
-    "fcc-trt-15-2025-25-t005-q09",
-    "fcc-trt-15-2025-25-t005-q10",
-    "fcc-trt-15-2025-25-t005-q11",
-    "fcc-trt-1-2025-r18-t001-q01",
-    "fcc-trt-1-2025-r18-t001-q02",
-    "fcc-trt-1-2025-r18-t001-q03",
-    "fcc-trt-1-2025-r18-t001-q06",
-    "fcc-trt-1-2025-r18-t001-q07",
-    "fcc-trt-1-2025-r18-t001-q08",
-    "fcc-trt-1-2025-r18-t001-q09",
-    "fcc-al-ms-2026-25-t002-q02",
-    "fcc-al-ms-2026-25-t002-q04",
-    "fcc-al-ms-2026-25-t002-q05",
-    "fcc-al-ms-2026-25-t002-q08",
-    "fcc-cpu-pe-2026-48-t004-q01",
-    "fcc-cpu-pe-2026-48-t004-q02",
-    "fcc-cpu-pe-2026-48-t004-q03",
-    "fcc-cpu-pe-2026-48-t004-q05",
-    "fcc-cpu-pe-2026-48-t004-q06",
-    "fcc-cpu-pe-2026-48-t004-q08",
-    "fcc-mpe-al-2026-14-t004-q01",
-    "fcc-mpe-al-2026-14-t004-q02",
-    "fcc-mpe-al-2026-14-t004-q10",
-    "fcc-mpe-al-2026-14-t004-q12",
-    "fcc-mpe-al-2026-14-t004-q13",
-    "fcc-mpe-al-2026-14-t004-q15",
-    "fcc-mpe-pi-2025-10-t002-q01",
-    "fcc-mpe-pi-2025-10-t002-q02",
-    "fcc-mpe-pi-2025-10-t002-q06",
-    "fcc-mpe-pi-2025-10-t002-q07",
-    "fcc-mpe-pi-2025-10-t002-q08",
-    "fcc-mpe-se-2026-11-t001-q01",
-    "fcc-mpe-se-2026-11-t001-q02",
-    "fcc-mpe-se-2026-11-t001-q04",
-    "fcc-trt-6-2025-f06-t005-q03",
-    "fcc-trt-6-2025-f06-t005-q04",
-    "fcc-trt-6-2025-f06-t005-q05",
-    "fcc-trt-6-2025-f06-t005-q07",
-    "fcc-trt-6-2025-f06-t005-q08",
-    "fcc-trt-6-2025-f06-t005-q09",
-    "fcc-dpe-am-2023-b-t001-q01",
-    "fcc-dpe-am-2023-b-t001-q12",
-    "fcc-dpe-am-2022-ago-b-t004-q01",
-    "fcc-dpe-am-2022-ago-b-t004-q02",
-    "fcc-dpe-am-2022-ago-b-t004-q06",
-    "fcc-dpe-am-2022-ago-b-t004-q08"
-   ],
-   "materiais": [],
-   "refs": [
-    "BECHARA, Evanildo. **Moderna gramática portuguesa**. Obra de referência (livro comercial, sem link gratuito).",
-    "CUNHA, Celso; CINTRA, Lindley. **Nova gramática do português contemporâneo**. Obra de referência (livro comercial, sem link gratuito).",
-    "Provas FCC de 2022 a 2026 do acervo do Banco Unificado."
-   ],
-   "disc": "Língua Portuguesa",
-   "ordem": 5,
-   "de": 4
-  }
- ],
- "versao": 4
+  ],
+  "versao": 5
 }

@@ -50,9 +50,9 @@ function desfazer(id){
 }
 function pedirConclusao(id){
  const a=get(id),s=st(id),lida=(s.pct||0)>=85;
- H.dialog('Concluir '+a.titulo+'?','<p class="mut">Leitura e videoaula valem igual para a trilha.'+(lida?'':' Sua leitura está em '+(s.pct||0)+'%.')+'</p>',[
+ H.dialog('Concluir '+a.titulo+'?','<p class="mut">'+(a.somenteLeitura?'Esta etapa é de leitura.':'Leitura e videoaula valem igual para a trilha.')+(lida?'':' Sua leitura está em '+(s.pct||0)+'%.')+'</p>',[
   {label:'Concluí pela leitura',run:()=>{if(concluir(id,'leitura')){toast('Assunto concluído pela leitura ✓',1);depois(id)}}},
-  {label:'Concluí pela videoaula',run:()=>{if(concluir(id,'video')){toast('Assunto concluído pela videoaula ✓',1);depois(id)}}},
+  ...(!a.somenteLeitura?[{label:'Concluí pela videoaula',run:()=>{if(concluir(id,'video')){toast('Assunto concluído pela videoaula ✓',1);depois(id)}}}]:[]),
   {label:'Ainda não',run:()=>{}}]);
 }
 function depois(id){if(location.hash==='#teoria/'+id+'/opcoes')hub(id);else go('teoria/'+id+'/opcoes')}
@@ -140,22 +140,23 @@ async function ler(id,alvo){
  pageWrap('videos',esc(a.titulo),'<p class="mut" role="status">Carregando a aula…</p>');
  let md;try{md=await baixar(a)}catch(e){if(location.hash===rota)pageWrap('videos',esc(a.titulo),'<div class="card"><p>'+esc(e.message)+'</p><button class="btn" data-ae="recarregar">Tentar de novo</button></div>');return}
  if(location.hash!==rota)return;
- const secs=parse(md),o=ordem(a),pf=pref(),voz='speechSynthesis' in window;
+ const resumo=alvo==='resumo',todas=parse(md),secs=resumo?todas.filter(s=>/^Resumo para revisão rápida/.test(s.t)):todas,o=ordem(a),pf=pref(),voz='speechSynthesis' in window;
+ if(!resumo)H.lembrar('teoria/'+id,a.titulo);
  pageWrap('videos',esc(a.titulo),
- '<div class="row"><button class="sm" data-go="teoria">‹ Todas as aulas</button><button class="sm" data-go="teoria/'+id+'/opcoes">Opções · vídeo e questões</button><button class="sm" data-go="teoria/'+id+'/resumo">Revisão rápida</button></div><div class="ae-bar" role="toolbar" aria-label="Ferramentas de leitura"><span class="ae-prog" aria-hidden="true"><i></i></span><div class="ae-tools">'+
+ '<div class="row"><button class="sm" data-go="teoria">‹ Todas as aulas</button><button class="sm" data-go="teoria/'+id+'/opcoes">Opções · vídeo e questões</button>'+(resumo?'<button class="sm" data-go="teoria/'+id+'/ler">Teoria completa</button>':'<button class="sm" data-go="teoria/'+id+'/resumo">Revisão rápida</button>')+'</div><div class="ae-bar" role="toolbar" aria-label="Ferramentas de leitura"><span class="ae-prog" aria-hidden="true"><i></i></span><div class="ae-tools">'+
  '<button data-ae="indice" aria-expanded="false">☰ Índice</button>'+
  '<button data-ae="menos" aria-label="Diminuir letra">A−</button><button data-ae="mais" aria-label="Aumentar letra">A+</button>'+
  '<button data-ae="pen" aria-pressed="false">✏ Caneta</button><button data-ae="rub" aria-pressed="false">⌫ Borracha</button>'+
  '<button data-ae="tema" aria-label="Alternar modo claro e escuro">◐ Tema</button>'+
  (voz?'<button data-ae="voz" aria-pressed="false">🔊 Ouvir</button>':'')+
- '<button data-ae="marcador">🔖 Marcar aqui</button><button data-ae="parei">Onde parei</button></div>'+
+ (resumo?'':'<button data-ae="marcador">🔖 Marcar aqui</button><button data-ae="parei">Onde parei</button>')+'</div>'+
  '<nav class="ae-idx" hidden aria-label="Índice da aula">'+secs.map((s,i)=>'<button data-ae="sec" data-i="'+i+'">'+(i+1)+'. '+esc(s.t)+'</button>').join('')+'</nav></div>'+
  '<article class="ae-art" style="--aefs:'+pf.fs+'px">'+secs.map((s,i)=>'<section class="ae-sec" id="ae-s'+i+'"><h3>'+esc(s.t)+'</h3>'+
   (s.s||s.l?'<div class="ae-exb">'+(s.s?'<button class="sm" data-ae="ex" data-k="s" aria-expanded="false">Explicar simples</button>':'')+(s.l?'<button class="sm" data-ae="ex" data-k="l" aria-expanded="false">Explicar para leigo</button>':'')+'<button class="sm" data-ae="nota" aria-expanded="false">Anotar</button></div>':'')+
   (s.s?'<div class="ae-expl" data-x="s" hidden><b>Simples:</b> '+inline(s.s)+'</div>':'')+(s.l?'<div class="ae-expl" data-x="l" hidden><b>Para leigo:</b> '+inline(s.l)+'</div>':'')+
   '<div class="ae-nota" hidden><textarea aria-label="Anotação desta parte" placeholder="Sua anotação sobre esta parte"></textarea></div>'+s.html+'</section>').join('')+
- '<details class="ae-sec ae-ref"><summary><b>Referências e materiais opcionais</b></summary><ul>'+(a.refs||[]).map(r=>'<li>'+inline(r)+'</li>').join('')+(a.materiais||[]).map(m=>'<li><a href="'+esc(m.u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.t)+' ↗</a> '+esc(m.f)+'</li>').join('')+'</ul><p class="mut">Texto autoral do Banco Unificado, escrito por IA (Claude) a partir da doutrina e das fontes acima. Exemplos e macetes são próprios. Corte legislativo: 30/10/2026.</p></details></article>'+
- '<div class="ae-fim">'+(ids(a).length?'<button class="btn" data-go="teoria-q-'+id+'">Resolver '+plural(ids(a).length,'questão','questões')+' deste assunto</button>':'')+'<button class="btn '+(ids(a).length?'ghost':'')+'" data-ae="concluir" data-id="'+id+'">✓ Concluir assunto</button><div class="row">'+(o.prev?'<button class="sm" data-go="teoria/'+o.prev.id+'">‹ '+esc(o.prev.titulo)+'</button>':'')+(o.next?'<button class="sm" data-go="teoria/'+o.next.id+'">'+esc(o.next.titulo)+' ›</button>':'')+'</div></div>'+
+ '<details class="ae-sec ae-ref"><summary><b>Referências e materiais opcionais</b></summary><ul>'+(a.refs||[]).map(r=>'<li>'+inline(r)+'</li>').join('')+(a.materiais||[]).map(m=>'<li><a href="'+esc(m.u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.t)+' ↗</a> '+esc(m.f)+'</li>').join('')+'</ul><p class="mut">Texto autoral do Banco Unificado, elaborado por IA a partir da doutrina e das fontes indicadas. Exemplos e macetes são próprios. Corte legislativo: 30/10/2026.</p></details></article>'+
+ '<div class="ae-fim">'+(ids(a).length?'<button class="btn" data-go="teoria-q-'+id+'">Resolver '+plural(ids(a).length,'questão','questões')+' deste assunto</button>':'')+(resumo?'<button class="btn ghost" data-go="teoria/'+id+'/ler">Voltar à teoria completa</button>':'<button class="btn '+(ids(a).length?'ghost':'')+'" data-ae="concluir" data-id="'+id+'">✓ Concluir assunto</button>')+'<div class="row">'+(o.prev?'<button class="sm" data-go="teoria/'+o.prev.id+'">‹ '+esc(o.prev.titulo)+'</button>':'')+(o.next?'<button class="sm" data-go="teoria/'+o.next.id+'">'+esc(o.next.titulo)+' ›</button>':'')+'</div></div>'+
  '<div class="ae-sel" hidden role="toolbar" aria-label="Marca-texto">'+Object.entries(CORES).map(([k,n])=>'<button class="c-'+k+'" data-cor="'+k+'" aria-label="'+n+'"></button>').join('')+'<button data-cor="0">Apagar</button></div>');
  live={id,rota,secs,modo:'',orig:{},falando:false};
  document.querySelectorAll('.ae-b').forEach(b=>live.orig[b.dataset.b]=b.innerHTML);
@@ -163,7 +164,7 @@ async function ler(id,alvo){
  pintarTudo();notas();ligarCaneta();
  const s=st(id);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!vivo())return;
-  if(alvo==='resumo'){const i=secs.findIndex(x=>/^Resumo/.test(x.t));const x=$('ae-s'+i);if(x)window.scrollTo(0,x.getBoundingClientRect().top+scrollY-topo())}
+  if(resumo)window.scrollTo(0,0)
   else if(s.b)irPara(s.b,s.dy||0);
   live.pronto=true;progresso()}));
 }
@@ -311,7 +312,7 @@ document.addEventListener('click',e=>{
 function blocoHTML(bid){
  const l=CAT().filter(a=>a.bloco===bid);if(!l.length)return '';
  return '<section class="card ae-bloco"><h3>Vídeo ou leitura: você escolhe</h3><p class="mut">Os dois valem igual para concluir a etapa.</p>'+l.map(a=>{const d=feita(a.id),s=st(a.id),q=stats(a);
-  return '<div class="ae-li"><div><b>'+(d?'✓ ':'')+esc(a.titulo)+'</b><small>'+(d?(d==='leitura'?'Concluído pela leitura':'Concluído pela videoaula'):s.pct?'Leitura em '+s.pct+'%':'Leitura de cerca de '+min(a.min))+(q.n?' · '+plural(q.n,'questão','questões'):'')+'</small></div><button type="button" class="btn" data-go="teoria/'+a.id+(s.pct&&!d?'/ler':'')+'">'+(s.pct&&!d?'Continuar leitura':'Estudar pela teoria')+'</button><button type="button" class="btn ghost" data-ae="video" data-id="'+a.id+'">Assistir à aula</button></div>'}).join('')+'</section>';
+  return '<div class="ae-li"><div><b>'+(d?'✓ ':'')+esc(a.titulo)+'</b><small>'+(d?(d==='leitura'?'Concluído pela leitura':'Concluído pela videoaula'):s.pct?'Leitura em '+s.pct+'%':'Leitura de cerca de '+min(a.min))+(q.n?' · '+plural(q.n,'questão','questões'):'')+'</small></div><button type="button" class="btn" data-go="teoria/'+a.id+(s.pct&&!d?'/ler':'')+'">'+(s.pct&&!d?'Continuar leitura':'Estudar pela teoria')+'</button>' +(!a.somenteLeitura?'<button type="button" class="btn ghost" data-ae="video" data-id="'+a.id+'">Assistir à aula</button>':'')+'</div>'}).join('')+'</section>';
 }
 /* Aba "Teoria escrita": todas as aulas, por disciplina. */
 function lista(){

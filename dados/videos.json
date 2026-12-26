@@ -1,5 +1,5 @@
 {
-  "versao": 5,
+  "versao": 6,
   "videos": [
     {
       "id": "F-LxP4u5xe4",
@@ -1453,6 +1453,38 @@
                 [
                   "Interpretação, contexto e sentido",
                   "trilha/port/ptint"
+                ]
+              ]
+            },
+            {
+              "id": "morfossintaxe",
+              "title": "Morfossintaxe, formação de palavras e concordância",
+              "description": "Teoria escrita completa dentro do Banco Unificado; não é necessário assistir a uma videoaula.",
+              "page": null,
+              "block": "",
+              "kind": "t",
+              "url": null,
+              "label": "Teoria escrita",
+              "apoios": [
+                [
+                  "Morfossintaxe, formação de palavras e concordância",
+                  "trilha/port/ptsint"
+                ]
+              ]
+            },
+            {
+              "id": "verbos-discurso",
+              "title": "Verbos, vozes verbais e discurso",
+              "description": "Teoria escrita completa dentro do Banco Unificado; não é necessário assistir a uma videoaula.",
+              "page": null,
+              "block": "",
+              "kind": "t",
+              "url": null,
+              "label": "Teoria escrita",
+              "apoios": [
+                [
+                  "Verbos, vozes verbais e discurso",
+                  "trilha/port/ptver"
                 ]
               ]
             },
