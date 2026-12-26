@@ -48,7 +48,7 @@ Fundamento: Texto, § 1 — texto autoral deste caderno.
 - (B) Errada: Haver existencial é impessoal: havia.
 - (C) Errada: Fazer indicando tempo decorrido: faz três meses.
 - (D) Errada: Existir é pessoal: devem existir diversos pontos.
-- (E) Correta: Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal.
+- (E) Correta: “Haver” no sentido de existir é impessoal e fica no singular: “havia vias interditadas”.
 
 Fundamento: Norma-padrão da língua portuguesa — concordância.
 
@@ -58,13 +58,13 @@ Fundamento: Norma-padrão da língua portuguesa — concordância.
 - (B) Errada: Pé é masculino: a pé.
 - (C) Errada: Sem artigo definido plural: a dificuldades; com ele seria às dificuldades.
 - (D) Errada: Todos não admite artigo feminino: a todos.
-- (E) Correta: Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido.
+- (E) Correta: Retornar a + a unidade = à unidade: o verbo pede a preposição “a” e “unidade” admite o artigo “a”.
 
 Fundamento: Norma-padrão da língua portuguesa — crase.
 
 **07. A — regência** · `dpe27-preditivo03-007`
 
-- (A) Correta: Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.
+- (A) Correta: Quem se refere, refere-se a algo: “a medida a que a equipe se referiu”. O “a” antes de “que” é a preposição pedida pelo verbo.
 - (B) Errada: Contar com: os meios com que contavam.
 - (C) Errada: Aludir a: as condições a que aludiu.
 - (D) Errada: Esquecer-se de: o endereço de que se esqueceu.
@@ -132,7 +132,6 @@ Fundamento: Norma-padrão da língua portuguesa — transposição de discurso.
 
 Fundamento: LC federal 80/1994, art. 98.
 Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **14. E — Constituição do Amazonas** · `dpe27-preditivo03-014`
 
@@ -144,7 +143,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição do Amazonas, art. 102,§5º.
 Referências de consulta: https://sapl.al.am.leg.br/norma/10048
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **15. A — Defensor Público-Geral** · `dpe27-preditivo03-015`
 
@@ -156,7 +154,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: LC federal 80/1994, art. 100.
 Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **16. A — Jornada** · `dpe27-preditivo03-016`
 
@@ -168,7 +165,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Lei-AM 4.077/2014, art. 6.
 Referências de consulta: https://sapl.al.am.leg.br/norma/8531
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **17. E — Igualdade material** · `dpe27-preditivo03-017`
 
@@ -180,7 +176,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 3º, III, e art. 5º, caput.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **18. A — Igualdade formal** · `dpe27-preditivo03-018`
 
@@ -192,7 +187,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 5º, caput.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **19. B — objetivos fundamentais** · `dpe27-preditivo03-019`
 
@@ -204,7 +198,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 3º, III; arts. 1º, 4º, 14 e 37.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **20. A — Reconhecimento** · `dpe27-preditivo03-020`
 
@@ -216,7 +209,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 1º, III, e art. 3º, IV; programa: políticas de distribuição e reconhecimento.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **21. B — Organização administrativa** · `dpe27-preditivo03-021`
 
@@ -239,7 +231,6 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 Fundamento: DL 200/1967, art. 5º, II; CF, art. 37, XIX.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/decreto-lei/del0200.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **23. A — Elementos do ato administrativo** · `dpe27-preditivo03-023`
 
@@ -283,8 +274,7 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 - (E) Errada: A concessão patrocinada envolve, além da tarifa, contraprestação pública.
 
 Fundamento: Lei 8.987/1995, art. 2º, II e IV, e art. 40; Lei 11.079/2004, art. 2º, § 3º.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm, https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm, https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm, https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm, https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079compilado.htm
 
 **27. C — Controle administrativo** · `dpe27-preditivo03-027`
 
@@ -307,7 +297,6 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 Fundamento: Lei 14.133/2021, art. 6,XXXIX; Lei 14.133/2021, art. 30.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **29. A — sanções e inidoneidade** · `dpe27-preditivo03-029`
 
@@ -319,7 +308,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Lei 14.133/2021, arts. 155, IX, e 156, § 5º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **30. B — Teoria dos motivos determinantes** · `dpe27-preditivo03-030`
 
@@ -340,9 +328,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 - (D) Errada: O art. 2º, § 4º, lista objetos exclusivos vedados.
 - (E) Errada: A ausência de obra não sana a vedação ao objeto exclusivo.
 
-Fundamento: Lei 11.079/2004, art. 2,§4º.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Fundamento: Lei 11.079/2004, art. 2º, § 4º, III.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm, https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079compilado.htm
 
 **32. B — Contratação direta** · `dpe27-preditivo03-032`
 
@@ -354,7 +341,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Lei 14.133/2021, art. 72.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **33. A — Controle externo** · `dpe27-preditivo03-033`
 
@@ -366,7 +352,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 70; Constituição Federal, art. 71.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **34. E — Princípios fundamentais** · `dpe27-preditivo03-034`
 
@@ -378,19 +363,17 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 1.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **35. A — Relações internacionais** · `dpe27-preditivo03-035`
 
-- (A) Correta: O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.
-- (B) Errada: Autodeterminação dos povos consta do art. 4º, III.
-- (C) Errada: A solução pacífica dos conflitos é princípio do art. 4º.
-- (D) Errada: Independência nacional é princípio das relações internacionais.
-- (E) Errada: A prevalência dos direitos humanos é princípio internacional expresso.
+- (A) Correta: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).
+- (B) Errada: Autodeterminação: cada povo decide seu destino político (art. 4º, III).
+- (C) Errada: Solução pacífica: resolver controvérsias sem uso da força (art. 4º, VII).
+- (D) Errada: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).
+- (E) Errada: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
 
 Fundamento: Constituição Federal, art. 4.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **36. D — Direitos e garantias** · `dpe27-preditivo03-036`
 
@@ -402,7 +385,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 5,XXXIV,a.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **37. E — Garantias processuais** · `dpe27-preditivo03-037`
 
@@ -414,7 +396,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 5º, LVII.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **38. C — Direitos sociais** · `dpe27-preditivo03-038`
 
@@ -426,7 +407,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 7º, XVIII.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **39. C — Nacionalidade e direitos políticos** · `dpe27-preditivo03-039`
 
@@ -438,7 +418,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 14, §§ 1º e 2º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **40. D — Competências federativas** · `dpe27-preditivo03-040`
 
@@ -450,7 +429,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 30, I.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **41. D — Administração pública** · `dpe27-preditivo03-041`
 
@@ -462,7 +440,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 37, caput.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **42. E — Servidores públicos** · `dpe27-preditivo03-042`
 
@@ -474,7 +451,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 37,V.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **43. A — Poder Legislativo** · `dpe27-preditivo03-043`
 
@@ -486,7 +462,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 49, V.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **44. E — Poder Executivo e Judiciário** · `dpe27-preditivo03-044`
 
@@ -498,7 +473,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 103-B, § 4º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **45. C — Processo Legislativo** · `dpe27-preditivo03-045`
 
@@ -510,7 +484,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 68, § 2º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **46. B — Finanças Públicas e Ordem Econômica** · `dpe27-preditivo03-046`
 
@@ -522,7 +495,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 165,§1º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **47. C — Nacionalidade** · `dpe27-preditivo03-047`
 
@@ -534,7 +506,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 12,§3º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **48. B — Competências** · `dpe27-preditivo03-048`
 
@@ -546,7 +517,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 24,§§1–4.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **49. B — Poder Judiciário** · `dpe27-preditivo03-049`
 
@@ -558,7 +528,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 95,I.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **50. E — Funções administrativas** · `dpe27-preditivo03-050`
 
@@ -595,7 +564,7 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 
 **53. C — Ferramentas de qualidade e processos** · `dpe27-preditivo03-053`
 
-- (A) Errada: PDCA significa Plan, Do, Check, Act.
+- (A) Errada: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
 - (B) Errada: Ishikawa organiza causas potenciais de um efeito.
 - (C) Correta: Fluxograma representa etapas, conexões e decisões de um fluxo.
 - (D) Errada: 5W2H estrutura ações mediante sete perguntas.

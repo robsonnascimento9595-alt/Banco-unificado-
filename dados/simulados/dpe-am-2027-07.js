@@ -11,9 +11,9 @@ window.BU_PREDITIVO_DPE_2027_07={
     "Língua Portuguesa": 12,
     "Legislação da Defensoria": 4,
     "Conhecimentos Jurídicos e Institucionais": 4,
-    "Direito Administrativo": 13,
+    "Direito Administrativo": 14,
     "Direito Constitucional": 16,
-    "Administração": 11
+    "Administração": 10
   },
   "auditoria": {
     "revisor": null,
@@ -22,7 +22,9 @@ window.BU_PREDITIVO_DPE_2027_07={
     "pendencias": "auditoria/simulados/dpe-am-2027-07/PENDENCIAS.md",
     "revisor_previsto": "Claude",
     "parecer_preliminar": "auditoria/simulados/PARECER-RECONSOLIDACAO-03-08.md",
-    "versao_final_pendente": true
+    "versao_final_pendente": true,
+    "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+    "base_parecer": "9866cc5"
   },
   "textos": {
     "dpe27-preditivo07-t1": {
@@ -77,7 +79,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -156,7 +161,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -235,7 +243,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -314,7 +325,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -370,7 +384,7 @@ window.BU_PREDITIVO_DPE_2027_07={
       ],
       "a": 0,
       "x": [
-        "Correta: Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.",
+        "Correta: Dar atenção a + as famílias = às famílias.",
         "Errada: Qualquer não admite artigo feminino: a qualquer.",
         "Errada: Verificar é infinitivo: a verificar.",
         "Errada: Partir é infinitivo: a partir.",
@@ -383,8 +397,8 @@ window.BU_PREDITIVO_DPE_2027_07={
         "Os ajustes foram realizados à partir de outubro.",
         "reforma buscava atender à necessidades diversas."
       ],
-      "r": "Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.\nFundamento: Norma-padrão da língua portuguesa — crase.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>crase</td><td>Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.</td></tr></table>",
+      "r": "Dar atenção a + as famílias = às famílias.\nFundamento: Norma-padrão da língua portuguesa — crase.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>crase</td><td>Dar atenção a + as famílias = às famílias.</td></tr></table>",
       "fundamentacao_legal": "Norma-padrão da língua portuguesa — crase.",
       "fontes_de_revisao": [],
       "status_legislativo": "nao_se_aplica",
@@ -393,7 +407,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -423,6 +440,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
         }
       ]
     },
@@ -452,7 +479,7 @@ window.BU_PREDITIVO_DPE_2027_07={
         "Errada: Intervenções é sujeito plural: foram concluídas.",
         "Errada: Bancos é sujeito plural: faltavam.",
         "Errada: Haver impessoal mantém auxiliar no singular: deve haver.",
-        "Correta: Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas."
+        "Correta: “Lugares adequados” é o sujeito, no plural; por isso, “faltavam”."
       ],
       "err": [
         "Houveram, no início da semana, novas sugestões.",
@@ -461,8 +488,8 @@ window.BU_PREDITIVO_DPE_2027_07={
         "Deve haverem formas de melhorar a iluminação.",
         ""
       ],
-      "r": "Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.\nFundamento: Norma-padrão da língua portuguesa — concordância.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>concordância</td><td>Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.</td></tr></table>",
+      "r": "“Lugares adequados” é o sujeito, no plural; por isso, “faltavam”.\nFundamento: Norma-padrão da língua portuguesa — concordância.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>concordância</td><td>“Lugares adequados” é o sujeito, no plural; por isso, “faltavam”.</td></tr></table>",
       "fundamentacao_legal": "Norma-padrão da língua portuguesa — concordância.",
       "fontes_de_revisao": [],
       "status_legislativo": "nao_se_aplica",
@@ -471,7 +498,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -501,6 +531,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
         }
       ]
     },
@@ -530,7 +570,7 @@ window.BU_PREDITIVO_DPE_2027_07={
         "Errada: Discordar de: de que todos discordavam.",
         "Errada: Dirigir-se a: a que se dirigiam.",
         "Errada: Necessitar de: de que necessitavam.",
-        "Correta: Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de."
+        "Correta: Quem se refere, refere-se a alguém: “as famílias a que a servidora se referiu”."
       ],
       "err": [
         "A situação que se aludiu estava prevista no relatório.",
@@ -539,8 +579,8 @@ window.BU_PREDITIVO_DPE_2027_07={
         "melhorias que as mães necessitavam foram avaliadas.",
         ""
       ],
-      "r": "Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.\nFundamento: Norma-padrão da língua portuguesa — regência.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>regência</td><td>Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.</td></tr></table>",
+      "r": "Quem se refere, refere-se a alguém: “as famílias a que a servidora se referiu”.\nFundamento: Norma-padrão da língua portuguesa — regência.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>regência</td><td>Quem se refere, refere-se a alguém: “as famílias a que a servidora se referiu”.</td></tr></table>",
       "fundamentacao_legal": "Norma-padrão da língua portuguesa — regência.",
       "fontes_de_revisao": [],
       "status_legislativo": "nao_se_aplica",
@@ -549,7 +589,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -579,6 +622,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
         }
       ]
     },
@@ -627,7 +680,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -705,7 +761,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -784,7 +843,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -863,7 +925,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -941,7 +1006,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1022,7 +1090,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1102,7 +1173,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1182,7 +1256,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1262,7 +1339,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1342,7 +1422,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1433,7 +1516,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1524,7 +1610,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1615,7 +1704,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1676,23 +1768,23 @@ window.BU_PREDITIVO_DPE_2027_07={
         "descentralização por outorga",
         "centralização administrativa",
         "concentração administrativa",
-        "descentralização por delegação",
-        "desconcentração administrativa"
+        "delegação de competência entre autoridades",
+        "vinculação administrativa de entidade"
       ],
       "a": 2,
       "x": [
         "Errada: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.",
         "Errada: Centralização é execução pela própria pessoa política.",
         "Correta: Concentração reúne atribuições em órgão único dentro da mesma pessoa.",
-        "Errada: Delegação transfere execução sem tirar a titularidade do poder concedente.",
-        "Errada: Desconcentração distribui competências dentro da mesma pessoa jurídica."
+        "Errada: Apenas desloca o exercício de atribuição, não a titularidade de serviço nem cria entidade. Em contraste: Concentração reúne atribuições em órgão único dentro da mesma pessoa.",
+        "Errada: Relação de supervisão da administração indireta, e não distribuição ou transferência descrita. Em contraste: Concentração reúne atribuições em órgão único dentro da mesma pessoa."
       ],
       "err": [
         "descentralização por outorga",
         "centralização administrativa",
         "",
-        "descentralização por delegação",
-        "desconcentração administrativa"
+        "delegação de competência entre autoridades",
+        "vinculação administrativa de entidade"
       ],
       "r": "Concentração reúne atribuições em órgão único dentro da mesma pessoa.\nFundamento: Doutrina administrativa — Organização administrativa.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Organização administrativa</td><td>Concentração reúne atribuições em órgão único dentro da mesma pessoa.</td></tr></table>",
@@ -1706,7 +1798,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -1736,6 +1831,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -1755,24 +1860,24 @@ window.BU_PREDITIVO_DPE_2027_07={
       "o": [
         "competência",
         "forma",
-        "motivo",
+        "imperatividade",
         "objeto do ato administrativo",
-        "finalidade"
+        "tipicidade"
       ],
       "a": 0,
       "x": [
         "Correta: Competência é a atribuição legal do agente ou órgão para praticar o ato.",
         "Errada: Forma é o modo de exteriorização legalmente exigido para a manifestação.",
-        "Errada: Motivo é o pressuposto de fato e de direito que justifica o ato.",
+        "Errada: Atributo ligado à imposição unilateral de obrigações; não é requisito de validade. Em contraste: Competência é a atribuição legal do agente ou órgão para praticar o ato.",
         "Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.",
-        "Errada: Finalidade é o fim público legal; desvio implica uso para propósito alheio."
+        "Errada: Atributo que vincula o ato à figura prevista no ordenamento, e não o elemento indicado no caso. Em contraste: Competência é a atribuição legal do agente ou órgão para praticar o ato."
       ],
       "err": [
         "",
         "forma",
-        "motivo",
+        "imperatividade",
         "objeto do ato administrativo",
-        "finalidade"
+        "tipicidade"
       ],
       "r": "Competência é a atribuição legal do agente ou órgão para praticar o ato.\nFundamento: Doutrina administrativa — Elementos do ato administrativo.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Elementos do ato administrativo</td><td>Competência é a atribuição legal do agente ou órgão para praticar o ato.</td></tr></table>",
@@ -1786,7 +1891,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -1816,6 +1924,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -1833,24 +1951,24 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "Uma ordem administrativa válida cria obrigação ao destinatário independentemente de sua concordância. O atributo evidenciado é:",
       "o": [
-        "presunção de veracidade",
+        "motivação do ato",
         "tipicidade dos atos administrativos",
-        "presunção de legitimidade",
+        "publicidade administrativa",
         "autoexecutoriedade",
         "imperatividade"
       ],
       "a": 4,
       "x": [
-        "Errada: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.",
+        "Errada: É a exposição dos fundamentos da decisão, e não o atributo em questão. Em contraste: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.",
         "Errada: Tipicidade exige correspondência a figuras previstas no direito.",
-        "Errada: Presunção relativa de conformidade com o direito.",
+        "Errada: Refere-se à divulgação dos atos, não à característica indicada. Em contraste: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.",
         "Errada: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes.",
         "Correta: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato."
       ],
       "err": [
-        "presunção de veracidade",
+        "motivação do ato",
         "tipicidade dos atos administrativos",
-        "presunção de legitimidade",
+        "publicidade administrativa",
         "autoexecutoriedade",
         ""
       ],
@@ -1866,7 +1984,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -1896,6 +2017,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -1914,23 +2045,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "Vício sanável de competência não exclusiva é corrigido pela autoridade competente, sem lesão ao interesse público nem prejuízo a terceiros. A medida é:",
       "o": [
         "convalidação",
-        "anulação",
-        "caducidade do ato administrativo",
+        "renúncia voluntária do beneficiário",
+        "contraposição por novo ato",
         "revogação",
         "cassação"
       ],
       "a": 0,
       "x": [
         "Correta: Convalidação sana vício corrigível, em condições legais, com preservação do ato.",
-        "Errada: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais.",
-        "Errada: Caducidade do ato advém de norma superveniente incompatível.",
+        "Errada: Pressupõe manifestação do beneficiário, distinta do fato determinante apresentado. Em contraste: Convalidação sana vício corrigível, em condições legais, com preservação do ato.",
+        "Errada: Decorre de ato posterior com efeitos incompatíveis, não da causa identificada. Em contraste: Convalidação sana vício corrigível, em condições legais, com preservação do ato.",
         "Errada: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade.",
         "Errada: Cassação decorre do descumprimento superveniente das condições pelo beneficiário."
       ],
       "err": [
         "",
-        "anulação",
-        "caducidade do ato administrativo",
+        "renúncia voluntária do beneficiário",
+        "contraposição por novo ato",
         "revogação",
         "cassação"
       ],
@@ -1946,7 +2077,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -1976,6 +2110,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -1993,24 +2137,24 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "A formação de um único ato depende da conjugação de manifestações autônomas de vontade de dois órgãos, sem que uma seja mero ato acessório. A classificação é:",
       "o": [
-        "ato discricionário",
+        "ato normativo geral",
         "ato complexo",
-        "ato composto",
+        "ato administrativo negocial",
         "ato simples",
         "ato vinculado"
       ],
       "a": 1,
       "x": [
-        "Errada: Discricionariedade é margem de escolha legalmente admitida, não arbitrariedade.",
+        "Errada: Classificação pelo conteúdo de comando geral, não pelo critério perguntado. Em contraste: Ato complexo resulta da reunião de vontades para formar um ato único.",
         "Correta: Ato complexo resulta da reunião de vontades para formar um ato único.",
-        "Errada: Ato composto possui vontade principal e ato acessório de aprovação ou verificação.",
+        "Errada: Categoria associada a pretensão do particular; não identifica a formação da vontade ou a margem decisória. Em contraste: Ato complexo resulta da reunião de vontades para formar um ato único.",
         "Errada: Ato simples resulta de uma só vontade de órgão, ainda que colegiado.",
         "Errada: Ato vinculado não admite escolha quanto à prática se preenchidas condições legais."
       ],
       "err": [
-        "discricionário",
+        "ato normativo geral",
         "",
-        "composto",
+        "ato administrativo negocial",
         "simples",
         "vinculado"
       ],
@@ -2026,7 +2170,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -2056,6 +2203,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -2082,7 +2239,7 @@ window.BU_PREDITIVO_DPE_2027_07={
       "a": 1,
       "x": [
         "Errada: A concessão é o regime contratual previsto para prestação em regime público.",
-        "Correta: Na Lei 9.472/1997, art. 131, § 1º, a autorização é ato administrativo vinculado que faculta a exploração no regime privado quando preenchidos os requisitos.",
+        "Correta: Quando exigida no regime privado, autorização é ato vinculado da Anatel, conforme art. 131, § 1º. O § 2º permite à Agência definir casos que independem de autorização.",
         "Errada: Não há entidade qualificada como organização social.",
         "Errada: A permissão não é o ato vinculado definido no art. 131 da Lei 9.472.",
         "Errada: Não se cria nova pessoa jurídica de direito público."
@@ -2094,20 +2251,23 @@ window.BU_PREDITIVO_DPE_2027_07={
         "permissão de serviço público.",
         "descentralização por criação de autarquia."
       ],
-      "r": "Na Lei 9.472/1997, art. 131, § 1º, a autorização é ato administrativo vinculado que faculta a exploração no regime privado quando preenchidos os requisitos.\nFundamento: CF, art. 21, XI; Lei 9.472/1997, art. 131, § 1º.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>autorização de serviço público</td><td>Na Lei 9.472/1997, art. 131, § 1º, a autorização é ato administrativo vinculado que faculta a exploração no regime privado quando preenchidos os requisitos.</td></tr></table>",
-      "fundamentacao_legal": "CF, art. 21, XI; Lei 9.472/1997, art. 131, § 1º.",
+      "r": "Quando exigida no regime privado, autorização é ato vinculado da Anatel, conforme art. 131, § 1º. O § 2º permite à Agência definir casos que independem de autorização.\nFundamento: CF, art. 21, XI; Lei 9.472/1997, art. 131, caput e §§ 1º e 2º.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>autorização de serviço público</td><td>Quando exigida no regime privado, autorização é ato vinculado da Anatel, conforme art. 131, § 1º. O § 2º permite à Agência definir casos que independem de autorização.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 21, XI; Lei 9.472/1997, art. 131, caput e §§ 1º e 2º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://www.planalto.gov.br/ccivil_03/leis/l9472.htm"
       ],
-      "status_legislativo": "nao_se_aplica",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2137,6 +2297,28 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Nova redação para cobertura e dificuldade FCC; requer resolução externa da versão final. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "fundamentacao_legal",
+            "fontes_de_revisao",
+            "r",
+            "s",
+            "status_legislativo"
+          ],
+          "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Explicitada a ressalva do art. 131, § 2º, da Lei 9.472/1997."
         }
       ]
     },
@@ -2155,23 +2337,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "A Administração pretende adquirir bens comuns, com padrões de desempenho e qualidade objetivamente definidos por especificações usuais de mercado. A modalidade obrigatória, em regra, é:",
       "o": [
         "pregão",
-        "concurso",
-        "leilão",
+        "pré-qualificação de licitantes",
+        "procedimento de manifestação de interesse",
         "concorrência",
         "diálogo competitivo"
       ],
       "a": 0,
       "x": [
         "Correta: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.",
-        "Errada: Concurso destina-se à escolha de trabalho técnico, científico ou artístico.",
-        "Errada: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.",
+        "Errada: Procedimento auxiliar (art. 78), não modalidade que se escolhe para licitar o objeto. Em contraste: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.",
+        "Errada: Procedimento auxiliar para estudos e projetos (art. 78), não modalidade de licitação. Em contraste: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.",
         "Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.",
         "Errada: Diálogo competitivo desenvolve alternativas em diálogos e solicita propostas finais após seu encerramento."
       ],
       "err": [
         "",
-        "concurso",
-        "leilão",
+        "pré-qualificação de licitantes",
+        "procedimento de manifestação de interesse",
         "concorrência",
         "diálogo competitivo"
       ],
@@ -2187,7 +2369,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -2217,6 +2402,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -2234,23 +2429,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "A sanção administrativa calculada na forma prevista em edital ou contrato, observados limites legais de 0,5% a 30% do valor contratual, é:",
       "o": [
-        "declaração de inidoneidade",
-        "reabilitação do licitante sancionado",
+        "suspensão cautelar da contratação",
+        "revogação do procedimento licitatório",
         "impedimento de licitar e contratar",
         "multa",
         "advertência"
       ],
       "a": 3,
       "x": [
-        "Errada: Declaração de inidoneidade possui abrangência nacional e prazo mínimo de três e máximo de seis anos.",
-        "Errada: Reabilitação exige requisitos cumulativos do art. 163.",
+        "Errada: Medida de cautela, não uma das sanções do art. 156. Em contraste: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.",
+        "Errada: Encerramento por conveniência e oportunidade nos termos legais (art. 71), não penalidade do art. 156. Em contraste: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.",
         "Errada: Impedimento alcança o ente sancionador e dura no máximo três anos.",
         "Correta: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.",
         "Errada: Advertência aplica-se exclusivamente à infração do art. 155, I, quando não couber sanção mais grave."
       ],
       "err": [
-        "declaração de inidoneidade",
-        "reabilitação do licitante sancionado",
+        "suspensão cautelar da contratação",
+        "revogação do procedimento licitatório",
         "impedimento de licitar e contratar",
         "",
         "advertência"
@@ -2267,7 +2462,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -2297,6 +2495,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -2335,19 +2543,22 @@ window.BU_PREDITIVO_DPE_2027_07={
         "converte-se em sociedade de economia mista com controle acionário estatal.",
         "passa a integrar a estrutura hierárquica ordinária do Poder Executivo."
       ],
-      "r": "Qualificação de OS não transforma entidade privada em integrante da indireta.\nFundamento: Lei 9.637/1998, art. 1; Lei 9.637/1998, art. 5.",
+      "r": "Qualificação de OS não transforma entidade privada em integrante da indireta.\nFundamento: Lei 9.637/1998, arts. 1º e 5º.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Entidades paraestatais</td><td>Qualificação de OS não transforma entidade privada em integrante da indireta.</td></tr></table>",
-      "fundamentacao_legal": "Lei 9.637/1998, art. 1; Lei 9.637/1998, art. 5.",
+      "fundamentacao_legal": "Lei 9.637/1998, arts. 1º e 5º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l9637.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2377,6 +2588,18 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "fundamentacao_legal",
+            "fontes_de_revisao",
+            "r",
+            "s",
+            "status_legislativo"
+          ],
+          "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
         }
       ]
     },
@@ -2419,15 +2642,19 @@ window.BU_PREDITIVO_DPE_2027_07={
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Concessão</td><td>A encampação do art. 37 exige lei autorizativa específica e prévia indenização.</td></tr></table>",
       "fundamentacao_legal": "Lei 8.987/1995, art. 37.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm"
+        "https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm",
+        "https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2457,6 +2684,18 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "fundamentacao_legal",
+            "fontes_de_revisao",
+            "r",
+            "s",
+            "status_legislativo"
+          ],
+          "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
         }
       ]
     },
@@ -2507,7 +2746,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2587,7 +2829,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2667,7 +2912,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2714,32 +2962,33 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "A orientação de não sujeitar as decisões externas brasileiras aos comandos políticos de outra nação relaciona-se diretamente ao princípio da:",
       "o": [
-        "solução pacífica dos conflitos",
-        "autodeterminação dos povos",
+        "igualdade entre os Estados",
+        "concessão de asilo político",
         "independência nacional",
         "prevalência dos direitos humanos",
         "cooperação entre os povos para o progresso da humanidade"
       ],
       "a": 2,
       "x": [
-        "Errada: Solução pacífica: resolver controvérsias sem uso da força (art. 4º, VII).",
-        "Errada: Autodeterminação: cada povo decide seu destino político (art. 4º, III).",
-        "Correta: Independência nacional é princípio das relações internacionais.",
+        "Errada: CF, art. 4º, V: igualdade jurídica dos Estados, não o princípio descrito. Em contraste: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).",
+        "Errada: CF, art. 4º, X: proteção a perseguidos políticos, não o princípio solicitado. Em contraste: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).",
+        "Correta: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).",
         "Errada: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).",
-        "Errada: Cooperação: atuação conjunta entre países (art. 4º, IX)."
+        "Errada: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX)."
       ],
       "err": [
-        "solução pacífica dos conflitos",
-        "autodeterminação dos povos",
+        "igualdade entre os Estados",
+        "concessão de asilo político",
         "",
         "prevalência dos direitos humanos",
         "cooperação entre os povos para o progresso da humanidade"
       ],
-      "r": "Independência nacional é princípio das relações internacionais.\nFundamento: CF, art. 4º, I.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Relações internacionais</td><td>Independência nacional é princípio das relações internacionais.</td></tr></table>",
+      "r": "Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).\nFundamento: CF, art. 4º, I.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Relações internacionais</td><td>Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).</td></tr></table>",
       "fundamentacao_legal": "CF, art. 4º, I.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -2747,7 +2996,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -2788,6 +3040,26 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -2805,24 +3077,24 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "Uma pessoa teve negado o conhecimento de dados pessoais constantes de banco de dados governamental e pretende unicamente acessá-los. O remédio constitucional adequado, em tese, é:",
       "o": [
-        "mandado de segurança individual",
+        "ação civil pública",
         "habeas data",
-        "mandado de injunção individual",
+        "mandado de segurança coletivo",
         "habeas corpus",
         "ação popular"
       ],
       "a": 1,
       "x": [
-        "Errada: MS protege direito líquido e certo não amparado por HC ou HD.",
+        "Errada: Tutela interesses transindividuais por legitimados legais; não é remédio individual específico da hipótese. Em contraste: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.",
         "Correta: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.",
-        "Errada: MI enfrenta falta de norma regulamentadora que inviabiliza direitos e prerrogativas constitucionais.",
+        "Errada: CF, art. 5º, LXX: legitimados coletivos; não corresponde à iniciativa individual do caso. Em contraste: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.",
         "Errada: HC protege liberdade de locomoção contra ilegalidade ou abuso de poder.",
         "Errada: A ação popular permite ao cidadão pleitear anulação dos atos lesivos previstos no inciso LXXIII."
       ],
       "err": [
-        "mandado de segurança individual",
+        "ação civil pública",
         "",
-        "mandado de injunção individual",
+        "mandado de segurança coletivo",
         "corpus",
         "ação popular"
       ],
@@ -2830,7 +3102,8 @@ window.BU_PREDITIVO_DPE_2027_07={
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Remédios constitucionais</td><td>HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 5,LXXII.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -2838,7 +3111,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -2868,6 +3144,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -2886,31 +3172,32 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "Um grupo realiza manifestação pacífica, sem armas, em local aberto ao público, com prévio aviso e sem frustrar evento anterior no mesmo local. Exerce:",
       "o": [
         "liberdade de reunião",
-        "liberdade de associação",
+        "liberdade de expressão do pensamento",
         "liberdade de consciência e de crença",
         "direito de petição",
-        "direito de obtenção de certidões"
+        "liberdade de exercício profissional"
       ],
       "a": 0,
       "x": [
         "Correta: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.",
-        "Errada: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.",
+        "Errada: CF, art. 5º, IV: manifestação de pensamento, que não é a garantia específica da situação. Em contraste: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.",
         "Errada: É inviolável a liberdade de consciência e crença, assegurado o exercício dos cultos.",
         "Errada: A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.",
-        "Errada: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal."
+        "Errada: CF, art. 5º, XIII: exercício de profissão observadas qualificações legais. Em contraste: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI."
       ],
       "err": [
         "",
-        "associação",
+        "liberdade de expressão do pensamento",
         "consciência e de crença",
         "direito de petição",
-        "direito de obtenção de certidões"
+        "liberdade de exercício profissional"
       ],
       "r": "Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.\nFundamento: Constituição Federal, art. 5,XVI.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Direitos e garantias</td><td>Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 5,XVI.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -2918,7 +3205,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -2948,6 +3238,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -2965,23 +3265,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "Uma lei tenta impedir que ameaça a direito seja submetida à apreciação judicial. A garantia diretamente violada é:",
       "o": [
-        "razoável duração do processo",
-        "princípio do juiz natural",
+        "princípio da legalidade penal",
+        "garantia da não retroatividade penal prejudicial",
         "presunção de inocência",
         "inafastabilidade da jurisdição",
         "contraditório e ampla defesa"
       ],
       "a": 3,
       "x": [
-        "Errada: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.",
-        "Errada: O juiz natural impede tribunais de exceção e exige autoridade competente.",
+        "Errada: CF, art. 5º, XXXIX: anterioridade da lei penal, não a garantia descrita. Em contraste: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.",
+        "Errada: CF, art. 5º, XL: a lei penal não retroage, salvo para beneficiar o réu. Em contraste: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.",
         "Errada: A regra do inciso LVII estabelece a presunção de não culpabilidade.",
         "Correta: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.",
         "Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos."
       ],
       "err": [
-        "razoável duração do processo",
-        "princípio do juiz natural",
+        "princípio da legalidade penal",
+        "garantia da não retroatividade penal prejudicial",
         "presunção de inocência",
         "",
         "contraditório e ampla defesa"
@@ -2990,7 +3290,8 @@ window.BU_PREDITIVO_DPE_2027_07={
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Garantias processuais</td><td>A lei não excluirá da apreciação judicial lesão ou ameaça a direito.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 5,XXXV.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -2998,7 +3299,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -3028,6 +3332,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -3045,23 +3359,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "O direito remuneratório anual calculado com base na remuneração integral ou no valor da aposentadoria é:",
       "o": [
-        "licença à gestante",
-        "adicional de férias",
+        "adicional por trabalho noturno",
+        "salário-família do trabalhador",
         "repouso semanal remunerado",
         "décimo terceiro salário",
         "seguro-desemprego"
       ],
       "a": 3,
       "x": [
-        "Errada: O inciso XVIII prevê licença à gestante por 120 dias.",
-        "Errada: O inciso XVII estabelece férias anuais remuneradas acrescidas de pelo menos um terço.",
+        "Errada: CF, art. 7º, IX: remuneração superior do trabalho noturno, não o direito anual perguntado. Em contraste: O inciso VIII disciplina o décimo terceiro salário.",
+        "Errada: CF, art. 7º, XII: benefício em razão de dependente, não a verba anual solicitada. Em contraste: O inciso VIII disciplina o décimo terceiro salário.",
         "Errada: O inciso XV assegura repouso semanal remunerado.",
         "Correta: O inciso VIII disciplina o décimo terceiro salário.",
         "Errada: O art. 7º, II, prevê seguro-desemprego em caso de desemprego involuntário."
       ],
       "err": [
-        "licença à gestante",
-        "adicional de férias",
+        "adicional por trabalho noturno",
+        "salário-família do trabalhador",
         "repouso semanal remunerado",
         "",
         "seguro-desemprego"
@@ -3070,7 +3384,8 @@ window.BU_PREDITIVO_DPE_2027_07={
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Direitos sociais</td><td>O inciso VIII disciplina o décimo terceiro salário.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 7,VIII.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -3078,7 +3393,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -3108,6 +3426,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -3126,23 +3454,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "Explorar serviços e instalações nucleares e exercer monopólio estatal previsto sobre pesquisa, lavra e outras atividades nucleares, nos termos constitucionais, enquadra-se na:",
       "o": [
         "competência material exclusiva da União",
-        "competência legislativa concorrente",
-        "competência administrativa comum",
+        "competência legislativa residual dos Estados",
+        "competência suplementar dos Municípios",
         "competência legislativa privativa da União",
         "competência legislativa municipal de interesse local"
       ],
       "a": 0,
       "x": [
         "Correta: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.",
-        "Errada: Direito financeiro é tema de competência legislativa concorrente do art. 24, I.",
-        "Errada: O art. 23, VI, atribui a todos os entes competência comum.",
-        "Errada: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.",
-        "Errada: O art. 30, I, confere aos Municípios competência para legislar sobre interesse local."
+        "Errada: CF, art. 25, § 1º: competências não vedadas aos Estados, diferente da atribuição expressa descrita. Em contraste: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.",
+        "Errada: CF, art. 30, II: suplementar legislação federal e estadual no que couber, não a competência específica do caso. Em contraste: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.",
+        "Errada: Privativa é competência para legislar (art. 22); explorar serviço é competência material.",
+        "Errada: O art. 30, I, trata de fazer lei de interesse local, não de explorar serviço nuclear."
       ],
       "err": [
         "",
-        "legislativa concorrente",
-        "administrativa comum",
+        "competência legislativa residual dos Estados",
+        "competência suplementar dos Municípios",
         "legislativa privativa da União",
         "legislativa municipal de interesse local"
       ],
@@ -3150,7 +3478,8 @@ window.BU_PREDITIVO_DPE_2027_07={
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Competências federativas</td><td>O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 21,XXIII.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -3158,7 +3487,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -3188,6 +3520,24 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -3206,31 +3556,32 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "O ente responsável por decretar intervenção em Município situado em seu território, fora da hipótese de Município de Território Federal, é:",
       "o": [
         "Estado-membro",
-        "Distrito Federal",
+        "consórcio público interfederativo",
         "Município",
-        "União",
+        "autarquia territorial",
         "Território Federal"
       ],
       "a": 0,
       "x": [
         "Correta: O art. 35 regula intervenção dos Estados nos Municípios.",
-        "Errada: O art. 32 veda divisão do DF em Municípios e lhe confere competências legislativas estaduais e municipais.",
-        "Errada: O art. 29 disciplina a lei orgânica municipal.",
-        "Errada: O art. 34 estabelece as hipóteses de intervenção da União nos Estados ou DF.",
-        "Errada: Os Territórios Federais integram a União; não são entes autônomos como os Estados."
+        "Errada: Instrumento de cooperação entre entes, não unidade político-administrativa ou ente com a atribuição descrita. Em contraste: O art. 35 regula intervenção dos Estados nos Municípios.",
+        "Errada: Município não intervém em outro Município.",
+        "Errada: Entidade administrativa com personalidade própria, não unidade territorial federal ou ente federativo solicitado. Em contraste: O art. 35 regula intervenção dos Estados nos Municípios.",
+        "Errada: Território não decreta intervenção; no Município situado nele, quem intervém é a União (art. 35)."
       ],
       "err": [
         "",
-        "Distrito Federal",
+        "consórcio público interfederativo",
         "Município",
-        "União",
+        "autarquia territorial",
         "Território Federal"
       ],
       "r": "O art. 35 regula intervenção dos Estados nos Municípios.\nFundamento: Constituição Federal, art. 35.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Intervenção e organização estatal</td><td>O art. 35 regula intervenção dos Estados nos Municípios.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 35.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -3238,7 +3589,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -3268,6 +3622,24 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -3288,29 +3660,30 @@ window.BU_PREDITIVO_DPE_2027_07={
         "eficiência",
         "moralidade",
         "impessoalidade",
-        "legalidade",
-        "publicidade"
+        "continuidade do serviço público",
+        "especialidade das entidades administrativas"
       ],
       "a": 1,
       "x": [
         "Errada: Eficiência orienta o melhor uso dos recursos e resultados do serviço.",
         "Correta: Moralidade exige atuação proba, ética e leal, além da mera forma.",
-        "Errada: Publicidade institucional não pode caracterizar promoção pessoal de autoridades.",
-        "Errada: A Administração está vinculada à ordem jurídica.",
-        "Errada: Publicidade promove transparência e conhecimento dos atos."
+        "Errada: Impessoalidade: tratar sem favorecer nem perseguir e sem promoção pessoal.",
+        "Errada: Relaciona-se à adequada continuidade do serviço, não ao princípio específico do art. 37 em exame. Em contraste: Moralidade exige atuação proba, ética e leal, além da mera forma.",
+        "Errada: Vincula a atuação da entidade aos fins para os quais foi instituída; não é o princípio diretamente evidenciado. Em contraste: Moralidade exige atuação proba, ética e leal, além da mera forma."
       ],
       "err": [
         "eficiência",
         "",
         "impessoalidade",
-        "legalidade",
-        "publicidade"
+        "continuidade do serviço público",
+        "especialidade das entidades administrativas"
       ],
       "r": "Moralidade exige atuação proba, ética e leal, além da mera forma.\nFundamento: Constituição Federal, art. 37.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Administração pública</td><td>Moralidade exige atuação proba, ética e leal, além da mera forma.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 37.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -3318,7 +3691,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -3348,6 +3724,24 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -3398,7 +3792,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3489,7 +3886,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3580,7 +3980,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3640,30 +4043,31 @@ window.BU_PREDITIVO_DPE_2027_07={
       "o": [
         "imposto",
         "taxa pelo exercício do poder de polícia",
-        "empréstimo compulsório",
+        "contribuição de intervenção no domínio econômico",
         "taxa de serviço público específico e divisível",
-        "contribuição de melhoria"
+        "contribuição de interesse de categoria econômica"
       ],
       "a": 1,
       "x": [
         "Errada: Imposto é tributo não vinculado a atividade estatal específica.",
         "Correta: Taxa pode decorrer do exercício regular do poder de polícia.",
-        "Errada: O empréstimo compulsório está previsto no art. 148 e é de competência da União.",
+        "Errada: CF, art. 149: contribuição federal de finalidade interventiva, distinta da espécie específica do caso. Em contraste: Taxa pode decorrer do exercício regular do poder de polícia.",
         "Errada: Art. 145, II, autoriza taxa de serviço específico e divisível.",
-        "Errada: A contribuição de melhoria decorre de obra pública com valorização imobiliária."
+        "Errada: CF, art. 149: contribuição de finalidade ligada a categorias, não a espécie tributária solicitada. Em contraste: Taxa pode decorrer do exercício regular do poder de polícia."
       ],
       "err": [
         "imposto",
         "",
-        "empréstimo compulsório",
+        "contribuição de intervenção no domínio econômico",
         "de serviço público específico e divisível",
-        "contribuição de melhoria"
+        "contribuição de interesse de categoria econômica"
       ],
       "r": "Taxa pode decorrer do exercício regular do poder de polícia.\nFundamento: Constituição Federal, art. 145,II.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Tributação</td><td>Taxa pode decorrer do exercício regular do poder de polícia.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 145,II.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -3671,7 +4075,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -3701,6 +4108,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -3718,23 +4135,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "O instrumento que compreende orçamento fiscal, de investimento das empresas em que a União detenha a maioria do capital votante, e da seguridade social é:",
       "o": [
-        "programação financeira de desembolso",
-        "plano plurianual",
+        "relatório resumido da execução orçamentária",
+        "relatório de gestão fiscal",
         "lei de diretrizes orçamentárias",
         "lei orçamentária anual",
         "crédito adicional especial"
       ],
       "a": 3,
       "x": [
-        "Errada: Programação financeira organiza execução e fluxo de desembolsos.",
-        "Errada: PPA estabelece diretrizes, objetivos e metas regionalizados.",
+        "Errada: Demonstra execução do orçamento (CF, art. 165, § 3º); não é uma das três leis orçamentárias. Em contraste: A LOA compreende os três orçamentos referidos no § 5º.",
+        "Errada: Instrumento de acompanhamento fiscal, não uma das leis de planejamento previstas no art. 165. Em contraste: A LOA compreende os três orçamentos referidos no § 5º.",
         "Errada: LDO orienta a elaboração da LOA.",
         "Correta: A LOA compreende os três orçamentos referidos no § 5º.",
         "Errada: Crédito especial destina-se a despesa sem dotação orçamentária específica."
       ],
       "err": [
-        "programação financeira de desembolso",
-        "plano plurianual",
+        "relatório resumido da execução orçamentária",
+        "relatório de gestão fiscal",
         "de diretrizes orçamentárias",
         "",
         "crédito adicional especial"
@@ -3743,7 +4160,8 @@ window.BU_PREDITIVO_DPE_2027_07={
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Finanças Públicas e Ordem Econômica</td><td>A LOA compreende os três orçamentos referidos no § 5º.</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 165,§5º.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
       "status_legislativo": "pendente_revisao",
       "corte_legislativo": "2026-10-30",
@@ -3751,7 +4169,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -3781,6 +4202,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -3831,7 +4262,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3911,7 +4345,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3991,7 +4428,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4039,23 +4479,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "O coordenador orienta os servidores, comunica as prioridades e mobiliza a equipe para executar o trabalho. Exerce predominantemente:",
       "o": [
         "coordenação entre unidades",
-        "controle",
-        "planejamento",
+        "diagnóstico organizacional",
+        "padronização de procedimentos",
         "direção",
         "organização"
       ],
       "a": 3,
       "x": [
         "Errada: Coordenação integra esforços de unidades para que atuem de maneira articulada.",
-        "Errada: Controle mede resultados, compara padrões e corrige desvios.",
-        "Errada: Planejar é definir objetivos e caminhos antes da execução.",
+        "Errada: Investiga situação e problemas, sem equivaler à função administrativa perguntada. Em contraste: Direção envolve liderança, comunicação e motivação para execução.",
+        "Errada: Estabelece padrões para execução; não define, por si, a função solicitada. Em contraste: Direção envolve liderança, comunicação e motivação para execução.",
         "Correta: Direção envolve liderança, comunicação e motivação para execução.",
         "Errada: Organizar é estruturar recursos, tarefas e responsabilidades."
       ],
       "err": [
         "coordenação entre unidades",
-        "controle",
-        "planejamento",
+        "diagnóstico organizacional",
+        "padronização de procedimentos",
         "",
         "organização"
       ],
@@ -4071,7 +4511,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -4101,6 +4544,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -4119,23 +4572,23 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "Para superar o favoritismo, a administração adota seleção por mérito, competência formal, hierarquia e procedimentos impessoais. Predomina:",
       "o": [
         "gestão pública operacional",
-        "modelo gerencial",
-        "governança pública",
+        "administração por objetivos",
+        "gestão de processos organizacionais",
         "modelo burocrático",
         "modelo patrimonialista"
       ],
       "a": 3,
       "x": [
         "Errada: Gestão implementa e controla atividades e recursos para cumprir objetivos.",
-        "Errada: Gerencialismo orienta a atuação a resultados e qualidade do serviço.",
-        "Errada: Governança envolve avaliar, direcionar e monitorar a gestão.",
+        "Errada: Técnica gerencial de fixação e acompanhamento de objetivos, distinta do modelo ou função dirigente solicitada. Em contraste: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.",
+        "Errada: Melhora fluxos de trabalho; não corresponde ao modelo histórico ou governança descritos. Em contraste: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.",
         "Correta: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.",
         "Errada: Patrimonialismo confunde patrimônio e interesses públicos e privados."
       ],
       "err": [
         "gestão pública operacional",
-        "gerencial",
-        "governança pública",
+        "administração por objetivos",
+        "gestão de processos organizacionais",
         "",
         "patrimonialista"
       ],
@@ -4151,7 +4604,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -4181,6 +4637,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -4199,24 +4665,24 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "Na aquisição de material, o gestor busca obter insumos de qualidade adequada com menor custo, consideradas as condições de mercado. O foco é:",
       "o": [
         "eficiência",
-        "eficácia",
+        "confiabilidade do indicador de desempenho",
         "economicidade",
-        "conformidade dos procedimentos",
+        "aderência ao planejamento formal",
         "efetividade"
       ],
       "a": 2,
       "x": [
         "Errada: Eficiência relaciona recursos utilizados e resultados entregues.",
-        "Errada: Eficácia é o alcance dos objetivos ou metas.",
+        "Errada: Diz respeito à consistência da medida, não à dimensão que se quer medir. Em contraste: Economicidade considera custo dos recursos preservada a qualidade necessária.",
         "Correta: Economicidade considera custo dos recursos preservada a qualidade necessária.",
-        "Errada: Conformidade mede aderência a requisitos, não necessariamente alcance de metas ou impactos.",
+        "Errada: Compara a execução do procedimento com o plano; não designa a dimensão de desempenho específica em exame. Em contraste: Economicidade considera custo dos recursos preservada a qualidade necessária.",
         "Errada: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade."
       ],
       "err": [
         "eficiência",
-        "eficácia",
+        "confiabilidade do indicador de desempenho",
         "",
-        "conformidade dos procedimentos",
+        "aderência ao planejamento formal",
         "efetividade"
       ],
       "r": "Economicidade considera custo dos recursos preservada a qualidade necessária.\nFundamento: Doutrina administrativa — Qualidade e desempenho.",
@@ -4232,7 +4698,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -4262,6 +4731,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -4279,24 +4758,24 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "Segundo os níveis de cultura de Schein, o mobiliário, as cerimônias e os símbolos facilmente observados são denominados:",
       "o": [
-        "clima organizacional percebido",
+        "recompensas individuais pelo desempenho",
         "socialização organizacional",
-        "valores compartilhados declarados",
+        "percepção da identidade institucional",
         "pressupostos básicos subjacentes",
         "artefatos visíveis"
       ],
       "a": 4,
       "x": [
-        "Errada: Clima corresponde a percepções compartilhadas sobre o ambiente de trabalho.",
+        "Errada: Instrumentos de incentivo; não constituem o nível cultural ou fenômeno descrito. Em contraste: Artefatos são manifestações perceptíveis da cultura organizacional.",
         "Errada: Socialização é a aprendizagem e integração às práticas e valores organizacionais.",
-        "Errada: Valores declarados são estratégias, objetivos e princípios explicitados.",
+        "Errada: Refere-se ao modo como membros compreendem a instituição; não é a categoria específica solicitada. Em contraste: Artefatos são manifestações perceptíveis da cultura organizacional.",
         "Errada: Pressupostos básicos são crenças profundas e naturalizadas.",
         "Correta: Artefatos são manifestações perceptíveis da cultura organizacional."
       ],
       "err": [
-        "clima organizacional percebido",
+        "recompensas individuais pelo desempenho",
         "socialização organizacional",
-        "valores compartilhados declarados",
+        "percepção da identidade institucional",
         "pressupostos básicos subjacentes",
         ""
       ],
@@ -4313,7 +4792,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -4354,6 +4836,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -4404,7 +4896,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4464,24 +4959,24 @@ window.BU_PREDITIVO_DPE_2027_07={
       "o": [
         "leniência na avaliação",
         "viés de recência",
-        "avaliação por múltiplas fontes (360 graus)",
+        "severidade sistemática do avaliador",
         "tendência central de avaliação",
-        "efeito halo"
+        "avaliação por escalas gráficas"
       ],
       "a": 1,
       "x": [
         "Errada: Leniência é a tendência de avaliar de forma excessivamente benevolente.",
         "Correta: Recência supervaloriza acontecimentos mais recentes.",
-        "Errada: Avaliação 360 graus agrega informações de múltiplas perspectivas.",
+        "Errada: Tendência a atribuir notas excessivamente baixas, não o método ou viés descrito. Em contraste: Recência supervaloriza acontecimentos mais recentes.",
         "Errada: Tendência central concentra notas no meio e reduz capacidade discriminatória.",
-        "Errada: Efeito halo generaliza impressão sobre uma dimensão para as demais."
+        "Errada: Instrumento que atribui notas em escalas por fatores, não designa o erro ou a coleta multilateral descritos. Em contraste: Recência supervaloriza acontecimentos mais recentes."
       ],
       "err": [
         "leniência na avaliação",
         "",
-        "avaliação por múltiplas fontes (360 graus)",
+        "severidade sistemática do avaliador",
         "tendência central de avaliação",
-        "efeito halo"
+        "avaliação por escalas gráficas"
       ],
       "r": "Recência supervaloriza acontecimentos mais recentes.\nFundamento: Doutrina administrativa — Avaliação de desempenho.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Avaliação de desempenho</td><td>Recência supervaloriza acontecimentos mais recentes.</td></tr></table>",
@@ -4496,7 +4991,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -4526,6 +5024,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -4543,24 +5051,24 @@ window.BU_PREDITIVO_DPE_2027_07={
       "dificuldade": "intermediaria (estimada)",
       "e": "Uma equipe conta os materiais existentes e compara quantidades observadas com os registros do sistema para identificar diferenças. A atividade é:",
       "o": [
-        "ponto de pedido",
+        "curva de consumo histórico",
         "inventário físico",
-        "estoque de segurança",
+        "controle de validade de materiais",
         "tombamento de bem permanente",
         "classificação ABC"
       ],
       "a": 1,
       "x": [
-        "Errada: Ponto de pedido indica quando iniciar nova aquisição.",
+        "Errada: Registra evolução do consumo ao longo do tempo, diferente do conceito solicitado. Em contraste: Inventário físico confere existência e quantidades reais com registros.",
         "Correta: Inventário físico confere existência e quantidades reais com registros.",
-        "Errada: Estoque de segurança protege contra incerteza de consumo ou suprimento.",
+        "Errada: Acompanha prazo de utilização dos itens; não corresponde diretamente à técnica narrada. Em contraste: Inventário físico confere existência e quantidades reais com registros.",
         "Errada: Tombamento identifica e registra bem permanente no controle patrimonial.",
         "Errada: ABC classifica itens segundo relevância econômica acumulada."
       ],
       "err": [
-        "ponto de pedido",
+        "curva de consumo histórico",
         "",
-        "estoque de segurança",
+        "controle de validade de materiais",
         "tombamento de bem permanente",
         "classificação ABC"
       ],
@@ -4576,7 +5084,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -4606,6 +5117,16 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
         }
       ]
     },
@@ -4624,40 +5145,44 @@ window.BU_PREDITIVO_DPE_2027_07={
       "e": "O orçamento estima receitas e fixa despesas para vigorar em período determinado, coincidente com o exercício financeiro. O princípio é:",
       "o": [
         "princípio da exclusividade",
-        "princípio da universalidade",
+        "princípio da unidade orçamentária",
         "princípio da anualidade",
         "princípio da não vinculação de receitas de impostos",
-        "princípio do orçamento bruto"
+        "princípio da publicidade orçamentária"
       ],
       "a": 2,
       "x": [
         "Errada: Exclusividade veda matéria estranha, exceto autorização para créditos suplementares e operações de crédito.",
-        "Errada: Universalidade exige inclusão das receitas e despesas orçamentárias.",
+        "Errada: Lei 4.320/1964, art. 2º: organização unitária do orçamento, distinta da regra descrita. Em contraste: Anualidade delimita vigência ao exercício financeiro.",
         "Correta: Anualidade delimita vigência ao exercício financeiro.",
         "Errada: Não vinculação: receita de imposto não se prende a órgão, fundo ou despesa.",
-        "Errada: Orçamento bruto exige registro por valores totais, sem deduções."
+        "Errada: Refere-se à divulgação do orçamento e sua execução; não é a regra específica do enunciado. Em contraste: Anualidade delimita vigência ao exercício financeiro."
       ],
       "err": [
         "princípio da exclusividade",
-        "princípio da universalidade",
+        "princípio da unidade orçamentária",
         "",
         "princípio da não vinculação de receitas de impostos",
-        "princípio do orçamento bruto"
+        "princípio da publicidade orçamentária"
       ],
       "r": "Anualidade delimita vigência ao exercício financeiro.\nFundamento: Lei 4.320/1964, art. 2º; CF, art. 165, III.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Orçamento público</td><td>Anualidade delimita vigência ao exercício financeiro.</td></tr></table>",
       "fundamentacao_legal": "Lei 4.320/1964, art. 2º; CF, art. 165, III.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-        "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
+        "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm",
+        "https://planalto.gov.br/ccivil_03/leis/l4320compilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": true
       },
       "historico_revisoes": [
         {
@@ -4698,6 +5223,28 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "fundamentacao_legal",
+            "fontes_de_revisao",
+            "r",
+            "s",
+            "status_legislativo"
+          ],
+          "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
         }
       ]
     },
@@ -4748,7 +5295,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4828,7 +5378,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4880,7 +5433,7 @@ window.BU_PREDITIVO_DPE_2027_07={
       "autoria": "ChatGPT",
       "ano": 2026,
       "prova_alvo": "DPE-AM 2027",
-      "m": "Administração",
+      "m": "Direito Administrativo",
       "t": "Atos administrativos",
       "grupo": "especificas",
       "dificuldade": "basica a intermediaria (estimada)",
@@ -4919,7 +5472,10 @@ window.BU_PREDITIVO_DPE_2027_07={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4949,6 +5505,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "m"
+          ],
+          "resumo": "Reclassificada conforme o conteúdo jurídico-administrativo indicado no parecer Claude."
         }
       ]
     }

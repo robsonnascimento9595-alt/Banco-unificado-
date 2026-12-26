@@ -22,7 +22,9 @@ window.BU_PREDITIVO_DPE_2027_03={
     "pendencias": "auditoria/simulados/dpe-am-2027-03/PENDENCIAS.md",
     "revisor_previsto": "Claude",
     "parecer_preliminar": "auditoria/simulados/PARECER-RECONSOLIDACAO-03-08.md",
-    "versao_final_pendente": true
+    "versao_final_pendente": true,
+    "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+    "base_parecer": "9866cc5"
   },
   "textos": {
     "dpe27-preditivo03-t1": {
@@ -77,7 +79,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -156,7 +161,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -235,7 +243,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -314,7 +325,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -374,7 +388,7 @@ window.BU_PREDITIVO_DPE_2027_03={
         "Errada: Haver existencial é impessoal: havia.",
         "Errada: Fazer indicando tempo decorrido: faz três meses.",
         "Errada: Existir é pessoal: devem existir diversos pontos.",
-        "Correta: Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal."
+        "Correta: “Haver” no sentido de existir é impessoal e fica no singular: “havia vias interditadas”."
       ],
       "err": [
         "Restou aos moradores alternativas pouco convenientes.",
@@ -383,8 +397,8 @@ window.BU_PREDITIVO_DPE_2027_03={
         "Deve existir, na cidade, diversos pontos de apoio.",
         ""
       ],
-      "r": "Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal.\nFundamento: Norma-padrão da língua portuguesa — concordância.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>concordância</td><td>Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal.</td></tr></table>",
+      "r": "“Haver” no sentido de existir é impessoal e fica no singular: “havia vias interditadas”.\nFundamento: Norma-padrão da língua portuguesa — concordância.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>concordância</td><td>“Haver” no sentido de existir é impessoal e fica no singular: “havia vias interditadas”.</td></tr></table>",
       "fundamentacao_legal": "Norma-padrão da língua portuguesa — concordância.",
       "fontes_de_revisao": [],
       "status_legislativo": "nao_se_aplica",
@@ -393,7 +407,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -423,6 +440,16 @@ window.BU_PREDITIVO_DPE_2027_03={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
         }
       ]
     },
@@ -452,7 +479,7 @@ window.BU_PREDITIVO_DPE_2027_03={
         "Errada: Pé é masculino: a pé.",
         "Errada: Sem artigo definido plural: a dificuldades; com ele seria às dificuldades.",
         "Errada: Todos não admite artigo feminino: a todos.",
-        "Correta: Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido."
+        "Correta: Retornar a + a unidade = à unidade: o verbo pede a preposição “a” e “unidade” admite o artigo “a”."
       ],
       "err": [
         "O novo trajeto foi percorrido à partir das oito horas.",
@@ -461,8 +488,8 @@ window.BU_PREDITIVO_DPE_2027_03={
         "Os dados permaneceram acessíveis à todos os técnicos.",
         ""
       ],
-      "r": "Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido.\nFundamento: Norma-padrão da língua portuguesa — crase.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>crase</td><td>Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido.</td></tr></table>",
+      "r": "Retornar a + a unidade = à unidade: o verbo pede a preposição “a” e “unidade” admite o artigo “a”.\nFundamento: Norma-padrão da língua portuguesa — crase.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>crase</td><td>Retornar a + a unidade = à unidade: o verbo pede a preposição “a” e “unidade” admite o artigo “a”.</td></tr></table>",
       "fundamentacao_legal": "Norma-padrão da língua portuguesa — crase.",
       "fontes_de_revisao": [],
       "status_legislativo": "nao_se_aplica",
@@ -471,7 +498,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -501,6 +531,16 @@ window.BU_PREDITIVO_DPE_2027_03={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
         }
       ]
     },
@@ -526,7 +566,7 @@ window.BU_PREDITIVO_DPE_2027_03={
       ],
       "a": 0,
       "x": [
-        "Correta: Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.",
+        "Correta: Quem se refere, refere-se a algo: “a medida a que a equipe se referiu”. O “a” antes de “que” é a preposição pedida pelo verbo.",
         "Errada: Contar com: os meios com que contavam.",
         "Errada: Aludir a: as condições a que aludiu.",
         "Errada: Esquecer-se de: o endereço de que se esqueceu.",
@@ -539,8 +579,8 @@ window.BU_PREDITIVO_DPE_2027_03={
         "O endereço que o morador se esqueceu foi atualizado.",
         "via que aludiu foi fechada."
       ],
-      "r": "Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.\nFundamento: Norma-padrão da língua portuguesa — regência.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>regência</td><td>Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.</td></tr></table>",
+      "r": "Quem se refere, refere-se a algo: “a medida a que a equipe se referiu”. O “a” antes de “que” é a preposição pedida pelo verbo.\nFundamento: Norma-padrão da língua portuguesa — regência.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>regência</td><td>Quem se refere, refere-se a algo: “a medida a que a equipe se referiu”. O “a” antes de “que” é a preposição pedida pelo verbo.</td></tr></table>",
       "fundamentacao_legal": "Norma-padrão da língua portuguesa — regência.",
       "fontes_de_revisao": [],
       "status_legislativo": "nao_se_aplica",
@@ -549,7 +589,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -579,6 +622,16 @@ window.BU_PREDITIVO_DPE_2027_03={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
         }
       ]
     },
@@ -627,7 +680,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -706,7 +762,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -784,7 +843,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -862,7 +924,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -941,7 +1006,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1022,7 +1090,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1102,7 +1173,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1182,7 +1256,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1262,7 +1339,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1342,7 +1422,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1433,7 +1516,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1524,7 +1610,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1615,7 +1704,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1706,7 +1798,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1787,7 +1882,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1878,7 +1976,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -1958,7 +2059,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2049,7 +2153,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2123,15 +2230,20 @@ window.BU_PREDITIVO_DPE_2027_03={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm",
-        "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm"
+        "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm",
+        "https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm",
+        "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079compilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2172,6 +2284,18 @@ window.BU_PREDITIVO_DPE_2027_03={
             "fontes_de_revisao"
           ],
           "resumo": "Aprimoramento de precisão e dificuldade, aguardando revisão independente da redação final. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "fundamentacao_legal",
+            "fontes_de_revisao",
+            "r",
+            "s",
+            "status_legislativo"
+          ],
+          "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
         }
       ]
     },
@@ -2222,7 +2346,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2302,7 +2429,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2382,7 +2512,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2462,7 +2595,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2530,19 +2666,23 @@ window.BU_PREDITIVO_DPE_2027_03={
         "admitida para qualquer objeto.",
         "permitida desde que o contrato não inclua execução de obra"
       ],
-      "r": "O inciso III veda PPP de objeto único fornecimento de mão de obra, equipamentos ou execução de obra.\nFundamento: Lei 11.079/2004, art. 2,§4º.",
+      "r": "O inciso III veda PPP de objeto único fornecimento de mão de obra, equipamentos ou execução de obra.\nFundamento: Lei 11.079/2004, art. 2º, § 4º, III.",
       "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>PPP</td><td>O inciso III veda PPP de objeto único fornecimento de mão de obra, equipamentos ou execução de obra.</td></tr></table>",
-      "fundamentacao_legal": "Lei 11.079/2004, art. 2,§4º.",
+      "fundamentacao_legal": "Lei 11.079/2004, art. 2º, § 4º, III.",
       "fontes_de_revisao": [
-        "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm"
+        "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm",
+        "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079compilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2572,6 +2712,18 @@ window.BU_PREDITIVO_DPE_2027_03={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "fundamentacao_legal",
+            "fontes_de_revisao",
+            "r",
+            "s",
+            "status_legislativo"
+          ],
+          "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
         }
       ]
     },
@@ -2622,7 +2774,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2702,7 +2857,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2782,7 +2940,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2837,11 +2998,11 @@ window.BU_PREDITIVO_DPE_2027_03={
       ],
       "a": 0,
       "x": [
-        "Correta: O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.",
-        "Errada: Autodeterminação dos povos consta do art. 4º, III.",
-        "Errada: A solução pacífica dos conflitos é princípio do art. 4º.",
-        "Errada: Independência nacional é princípio das relações internacionais.",
-        "Errada: A prevalência dos direitos humanos é princípio internacional expresso."
+        "Correta: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).",
+        "Errada: Autodeterminação: cada povo decide seu destino político (art. 4º, III).",
+        "Errada: Solução pacífica: resolver controvérsias sem uso da força (art. 4º, VII).",
+        "Errada: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).",
+        "Errada: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II)."
       ],
       "err": [
         "",
@@ -2850,8 +3011,8 @@ window.BU_PREDITIVO_DPE_2027_03={
         "independência nacional",
         "prevalência dos direitos humanos"
       ],
-      "r": "O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.\nFundamento: Constituição Federal, art. 4.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Relações internacionais</td><td>O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.</td></tr></table>",
+      "r": "Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).\nFundamento: Constituição Federal, art. 4.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Relações internacionais</td><td>Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).</td></tr></table>",
       "fundamentacao_legal": "Constituição Federal, art. 4.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -2862,7 +3023,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -2892,6 +3056,16 @@ window.BU_PREDITIVO_DPE_2027_03={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
         }
       ]
     },
@@ -2942,7 +3116,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3022,7 +3199,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3113,7 +3293,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3204,7 +3387,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3295,7 +3481,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3386,7 +3575,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3477,7 +3669,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3557,7 +3752,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3648,7 +3846,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3739,7 +3940,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3830,7 +4034,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3910,7 +4117,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -3990,7 +4200,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4070,7 +4283,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4150,7 +4366,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4230,7 +4449,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4311,7 +4533,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4366,7 +4591,7 @@ window.BU_PREDITIVO_DPE_2027_03={
       ],
       "a": 2,
       "x": [
-        "Errada: PDCA significa Plan, Do, Check, Act.",
+        "Errada: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.",
         "Errada: Ishikawa organiza causas potenciais de um efeito.",
         "Correta: Fluxograma representa etapas, conexões e decisões de um fluxo.",
         "Errada: 5W2H estrutura ações mediante sete perguntas.",
@@ -4392,7 +4617,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4422,6 +4650,14 @@ window.BU_PREDITIVO_DPE_2027_03={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
         }
       ]
     },
@@ -4472,7 +4708,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4563,7 +4802,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4643,7 +4885,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4723,7 +4968,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4803,7 +5051,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4884,7 +5135,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {
@@ -4964,7 +5218,10 @@ window.BU_PREDITIVO_DPE_2027_03={
       "revisao_cruzada": {
         "status": "pendente",
         "revisor": null,
-        "parecer": null
+        "parecer": null,
+        "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
+        "versao_anterior": "9866cc5",
+        "redacao_alterada": false
       },
       "historico_revisoes": [
         {

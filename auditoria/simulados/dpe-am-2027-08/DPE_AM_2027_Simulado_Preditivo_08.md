@@ -202,16 +202,16 @@ ID: `dpe27-preditivo08-020`
 **21.** Lei específica cria entidade com personalidade de direito público, patrimônio próprio e atribuições administrativas típicas do Estado. Trata-se de:
 
 (A) autarquia
-(B) sociedade de economia mista
-(C) organização social
+(B) serviço social autônomo
+(C) concessionária privada de serviço público
 (D) empresa pública
 (E) fundação pública de direito privado
 ID: `dpe27-preditivo08-021`
 
 **22.** Uma remoção formalmente motivada por interesse público visa, de fato, punir servidor por divergência pessoal. O desvio incide sobre:
 
-(A) competência
-(B) objeto
+(A) autoexecutoriedade
+(B) presunção de legitimidade
 (C) motivo
 (D) finalidade
 (E) forma
@@ -219,44 +219,44 @@ ID: `dpe27-preditivo08-022`
 
 **23.** Diante de situação urgente legalmente autorizadora, a Administração executa medida material imediata sem prévia ordem judicial. O atributo é:
 
-(A) tipicidade dos atos administrativos
+(A) discricionariedade administrativa
 (B) presunção de veracidade
 (C) autoexecutoriedade
 (D) imperatividade
-(E) presunção de legitimidade
+(E) vinculação à competência legal
 ID: `dpe27-preditivo08-023`
 
 **24.** Um beneficiário deixa de cumprir condição cuja manutenção era necessária à licença válida, e a Administração retira o ato por esse descumprimento. Trata-se de:
 
 (A) anulação
-(B) convalidação
+(B) extinção pelo cumprimento do objeto
 (C) caducidade do ato administrativo
 (D) cassação
-(E) revogação
+(E) extinção pelo advento do termo final
 ID: `dpe27-preditivo08-024`
 
 **25.** Órgão colegiado, por deliberação de seus integrantes, manifesta uma única vontade institucional, suficiente à formação do ato. Na classificação pela formação da vontade, trata-se de:
 
 (A) ato composto
 (B) ato vinculado
-(C) ato discricionário
-(D) ato complexo
+(C) ato administrativo punitivo
+(D) ato administrativo enunciativo
 (E) ato simples
 ID: `dpe27-preditivo08-025`
 
 **26.** Antes da celebração do contrato, o órgão de assessoramento examina a conformidade jurídica da minuta. Quanto ao momento de exercício, ocorre:
 
-(A) controle posterior
+(A) controle de tutela administrativa
 (B) controle concomitante
-(C) controle parlamentar
+(C) controle externo por tribunal de contas
 (D) controle jurisdicional
 (E) controle prévio
 ID: `dpe27-preditivo08-026`
 
 **27.** Para contratar obra de engenharia que não admite pregão, escolhida licitação ordinária adequada ao objeto, emprega-se a modalidade:
 
-(A) leilão
-(B) concurso
+(A) credenciamento de interessados
+(B) sistema de registro de preços
 (C) concorrência
 (D) diálogo competitivo
 (E) pregão
@@ -266,8 +266,8 @@ ID: `dpe27-preditivo08-027`
 
 (A) reabilitação do licitante sancionado
 (B) impedimento de licitar e contratar
-(C) multa
-(D) advertência
+(C) suspensão cautelar da contratação
+(D) revogação do procedimento licitatório
 (E) declaração de inidoneidade
 ID: `dpe27-preditivo08-028`
 
@@ -321,16 +321,16 @@ ID: `dpe27-preditivo08-033`
 **34.** A vedação de tratar o usuário de serviço público como mero instrumento dos interesses da Administração decorre especialmente do fundamento:
 
 (A) dignidade da pessoa humana
-(B) soberania
+(B) garantia do desenvolvimento nacional
 (C) pluralismo político
-(D) cidadania
+(D) autodeterminação dos povos
 (E) valores sociais do trabalho e da livre iniciativa
 ID: `dpe27-preditivo08-034`
 
 **35.** A preferência por negociação entre Estados para superar controvérsias sem confronto armado corresponde ao princípio da:
 
-(A) autodeterminação dos povos
-(B) independência nacional
+(A) não intervenção em outros Estados
+(B) concessão de asilo político
 (C) solução pacífica dos conflitos
 (D) prevalência dos direitos humanos
 (E) cooperação entre os povos para o progresso da humanidade
@@ -338,19 +338,19 @@ ID: `dpe27-preditivo08-035`
 
 **36.** Um cidadão em gozo dos direitos políticos pretende anular ato lesivo ao patrimônio histórico e cultural do Estado. O instrumento constitucional especificamente destinado à iniciativa do cidadão é:
 
-(A) mandado de segurança individual
+(A) ação direta de inconstitucionalidade
 (B) habeas corpus
-(C) habeas data
+(C) reclamação constitucional
 (D) ação popular
 (E) mandado de injunção individual
 ID: `dpe27-preditivo08-036`
 
 **37.** Em processo administrativo sancionador, o interessado deve conhecer os elementos que lhe são imputados e poder contestá-los com os recursos cabíveis. A garantia é:
 
-(A) princípio do juiz natural
+(A) vedação da prova ilícita
 (B) razoável duração do processo
 (C) contraditório e ampla defesa
-(D) inafastabilidade da jurisdição
+(D) publicidade dos atos processuais
 (E) presunção de inocência
 ID: `dpe27-preditivo08-037`
 
@@ -374,19 +374,19 @@ ID: `dpe27-preditivo08-039`
 
 **40.** A produção de normas de direito financeiro pela União, Estados e Distrito Federal, observadas as regras de normas gerais e suplementação, é hipótese de:
 
-(A) competência legislativa privativa da União
+(A) competência legislativa delegada aos Estados
 (B) competência legislativa concorrente
 (C) competência administrativa comum
-(D) competência material exclusiva da União
+(D) competência legislativa plena estadual por ausência de norma geral
 (E) competência legislativa municipal de interesse local
 ID: `dpe27-preditivo08-040`
 
 **41.** A unidade político-administrativa que integra a União e cuja criação, transformação em Estado ou reintegração ao Estado de origem serão reguladas por lei complementar é:
 
-(A) Município
+(A) região metropolitana
 (B) Território Federal
 (C) Estado-membro da Federação
-(D) Distrito Federal
+(D) autarquia territorial
 (E) União
 ID: `dpe27-preditivo08-041`
 
@@ -401,17 +401,17 @@ ID: `dpe27-preditivo08-042`
 
 **43.** Processar e julgar o Presidente da República nos crimes de responsabilidade, observadas as normas constitucionais, é competência privativa
 
-(A) do Tribunal de Contas da União.
+(A) do Supremo Tribunal Federal.
 (B) do Senado Federal.
-(C) de comissão parlamentar de inquérito.
+(C) do Conselho da República.
 (D) do Congresso Nacional.
 (E) da Câmara dos Deputados.
 ID: `dpe27-preditivo08-043`
 
 **44.** A homologação de sentenças estrangeiras e a concessão de exequatur às cartas rogatórias são atribuições originárias
 
-(A) do Presidente da República.
-(B) do Supremo Tribunal Federal.
+(A) do Tribunal Superior do Trabalho.
+(B) da Advocacia-Geral da União.
 (C) do Conselho Nacional de Justiça.
 (D) do Tribunal de Contas da União.
 (E) do Superior Tribunal de Justiça.
@@ -420,19 +420,19 @@ ID: `dpe27-preditivo08-044`
 **45.** Em caso de relevância e urgência, o Presidente da República pode adotar, nos limites constitucionais, ato com força de lei, submetendo-o de imediato ao Congresso, denominado:
 
 (A) medida provisória
-(B) lei delegada
+(B) decreto regulamentar do Executivo
 (C) emenda constitucional
-(D) lei ordinária
+(D) regimento interno de Casa legislativa
 (E) lei complementar
 ID: `dpe27-preditivo08-045`
 
 **46.** O tributo instituído pela União mediante lei complementar para despesas extraordinárias decorrentes de calamidade pública ou guerra externa, nas condições constitucionais, é:
 
 (A) taxa de serviço público específico e divisível
-(B) contribuição de melhoria
+(B) contribuição social de seguridade social
 (C) imposto
 (D) empréstimo compulsório
-(E) taxa pelo exercício do poder de polícia
+(E) contribuição de iluminação pública
 ID: `dpe27-preditivo08-046`
 
 **47.** À noite, agentes públicos possuem mandado judicial de busca domiciliar, mas não há consentimento do morador, flagrante, desastre ou necessidade de socorro. À luz da Constituição, a entrada
@@ -476,17 +476,17 @@ ID: `dpe27-preditivo08-050`
 **51.** Uma diretoria desdobra a diretriz institucional em programa de metas e recursos para sua área, articulando setores sob sua responsabilidade. O nível é:
 
 (A) planejamento tático
-(B) planejamento estratégico
-(C) controle estratégico
+(B) programação orçamentária de desembolso
+(C) formulação de políticas públicas setoriais
 (D) planejamento operacional
 (E) análise do ambiente externo
 ID: `dpe27-preditivo08-051`
 
 **52.** Dois setores entregam a mesma quantidade de serviços com qualidade equivalente; um utiliza menos horas de trabalho. A vantagem evidenciada é:
 
-(A) eficácia
+(A) produtividade individual
 (B) conformidade dos procedimentos
-(C) efetividade
+(C) qualidade percebida pelo usuário
 (D) economicidade
 (E) eficiência
 ID: `dpe27-preditivo08-052`
@@ -494,25 +494,25 @@ ID: `dpe27-preditivo08-052`
 **53.** A equipe ordena os tipos de reclamações por frequência e prioriza os poucos motivos responsáveis pela maior parte das ocorrências. A ferramenta é:
 
 (A) gráfico de Pareto
-(B) fluxograma de processos
+(B) análise SWOT da organização
 (C) diagrama de causa e efeito
 (D) ciclo PDCA
-(E) plano de ação 5W2H
+(E) histograma de distribuição
 ID: `dpe27-preditivo08-053`
 
 **54.** Condições físicas de trabalho e política salarial inadequadas podem provocar insatisfação, mas sua melhoria não garante motivação duradoura. Na teoria dos dois fatores, esses elementos são classificados como
 
 (A) fatores higiênicos.
-(B) necessidades sociais.
-(C) fatores de expectativa.
+(B) necessidades de realização.
+(C) expectativas de recompensa.
 (D) fatores motivacionais.
 (E) recompensas instrumentais.
 ID: `dpe27-preditivo08-054`
 
 **55.** O gestor pactua metas e recompensas condicionadas ao cumprimento, realizando correções quando os padrões são descumpridos. Predomina:
 
-(A) liderança democrática ou participativa
-(B) liderança liberal ou laissez-faire
+(A) liderança liberal sem supervisão
+(B) liderança baseada na autoridade formal
 (C) liderança transformacional
 (D) liderança autocrática
 (E) liderança transacional
@@ -521,28 +521,28 @@ ID: `dpe27-preditivo08-055`
 **56.** O almoxarifado identifica itens responsáveis pela maior parcela do valor de consumo anual e concentra neles o controle mais rigoroso. Utiliza:
 
 (A) inventário físico
-(B) tombamento de bem permanente
+(B) lote econômico de compras
 (C) classificação ABC
-(D) estoque de segurança
+(D) giro de estoque
 (E) ponto de pedido
 ID: `dpe27-preditivo08-056`
 
 **57.** O órgão publica espontaneamente informações de interesse coletivo em portal acessível, sem necessidade de pedido individual. Trata-se de:
 
-(A) accountability horizontal
+(A) auditoria operacional de programas
 (B) gestão de riscos institucionais
 (C) transparência passiva
 (D) transparência ativa
-(E) accountability vertical
+(E) controle preventivo de conformidade
 ID: `dpe27-preditivo08-057`
 
 **58.** Receitas e despesas devem constar pelos seus totais, vedadas deduções que impeçam visualizar os valores efetivos. O princípio é:
 
-(A) princípio da exclusividade
+(A) princípio da especificação orçamentária
 (B) princípio da universalidade
 (C) princípio do orçamento bruto
 (D) princípio da anualidade
-(E) princípio da não vinculação de receitas de impostos
+(E) princípio da legalidade orçamentária
 ID: `dpe27-preditivo08-058`
 
 **59.** Ao mapear o fluxo de atendimento, verifica-se que a etapa de conferência tem menor capacidade que as demais e provoca fila crescente antes dela. A etapa constitui
@@ -553,6 +553,8 @@ ID: `dpe27-preditivo08-058`
 (D) controle estratégico da cadeia de valor pública.
 (E) atividade necessariamente dispensável do fluxo.
 ID: `dpe27-preditivo08-059`
+
+## Direito Administrativo — classificação da questão 60 (posição original mantida)
 
 **60.** Um setor sugere criar modalidade híbrida reunindo regras de pregão e leilão em uma única modalidade nova. Pela Lei 14.133/2021,
 

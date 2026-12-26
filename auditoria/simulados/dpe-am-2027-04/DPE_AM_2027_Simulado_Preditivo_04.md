@@ -201,8 +201,8 @@ ID: `dpe27-preditivo04-020`
 
 **21.** Lei cria autarquia para exercer atividade administrativa própria, transferindo-lhe titularidade e execução do serviço. A técnica caracteriza:
 
-(A) desconcentração administrativa
-(B) descentralização por delegação
+(A) avocação temporária de atribuições
+(B) coordenação interadministrativa
 (C) centralização administrativa
 (D) concentração de competências administrativas
 (E) descentralização por outorga
@@ -210,27 +210,27 @@ ID: `dpe27-preditivo04-021`
 
 **22.** Uma entidade da Administração indireta de direito privado, sob forma de sociedade anônima, tem maioria das ações com voto pertencente ao poder público e participação privada. Configura:
 
-(A) organização social
+(A) órgão público desconcentrado
 (B) autarquia
 (C) sociedade de economia mista
-(D) fundação pública de direito privado
+(D) serviço social autônomo
 (E) empresa pública
 ID: `dpe27-preditivo04-022`
 
 **23.** A autoridade interdita estabelecimento com base em risco sanitário que comprovadamente não existia. O vício incide diretamente sobre:
 
 (A) motivo
-(B) competência
-(C) forma
+(B) imperatividade
+(C) tipicidade
 (D) objeto
 (E) finalidade
 ID: `dpe27-preditivo04-023`
 
 **24.** As informações de fato declaradas em auto de fiscalização são consideradas verdadeiras até demonstração em contrário. O atributo é:
 
-(A) autoexecutoriedade
+(A) vinculação à competência legal
 (B) tipicidade dos atos administrativos
-(C) imperatividade
+(C) publicidade administrativa
 (D) presunção de legitimidade
 (E) presunção de veracidade
 ID: `dpe27-preditivo04-024`
@@ -246,8 +246,8 @@ ID: `dpe27-preditivo04-025`
 
 **26.** O poder concedente delega prestação do serviço, a título precário, mediante licitação, a pessoa física ou jurídica, formalizada mediante contrato de adesão. Configura:
 
-(A) prestação centralizada de serviço público
-(B) concessão comum de serviço público
+(A) autorização de uso de bem público
+(B) convênio de cooperação administrativa
 (C) concessão administrativa
 (D) concessão patrocinada
 (E) permissão de serviço público
@@ -255,8 +255,8 @@ ID: `dpe27-preditivo04-026`
 
 **27.** Encerrado o exercício, a auditoria analisa contas e resultados de despesas já realizadas. Quanto ao momento, ocorre:
 
-(A) controle jurisdicional
-(B) controle parlamentar
+(A) controle social da Administração
+(B) controle hierárquico interno
 (C) controle concomitante
 (D) controle posterior
 (E) controle prévio
@@ -264,9 +264,9 @@ ID: `dpe27-preditivo04-027`
 
 **28.** Para alienar imóvel público, cumpridos requisitos legais e inexistente exceção pertinente, a modalidade de licitação é:
 
-(A) pregão
+(A) credenciamento de interessados
 (B) leilão
-(C) diálogo competitivo
+(C) sistema de registro de preços
 (D) concorrência
 (E) concurso
 ID: `dpe27-preditivo04-028`
@@ -320,8 +320,8 @@ ID: `dpe27-preditivo04-033`
 
 **34.** A capacidade do Estado brasileiro de organizar seu poder sem subordinação jurídica a outro Estado expressa o fundamento constitucional:
 
-(A) valores sociais do trabalho e da livre iniciativa
-(B) pluralismo político
+(A) garantia do desenvolvimento nacional
+(B) autodeterminação dos povos
 (C) cidadania
 (D) dignidade da pessoa humana
 (E) soberania
@@ -330,9 +330,9 @@ ID: `dpe27-preditivo04-034`
 **35.** Ao orientar a política externa para a defesa prioritária da proteção universal da pessoa, o Brasil concretiza:
 
 (A) cooperação entre os povos para o progresso da humanidade
-(B) autodeterminação dos povos
+(B) não intervenção em outros Estados
 (C) prevalência dos direitos humanos
-(D) solução pacífica dos conflitos
+(D) repúdio ao terrorismo e ao racismo
 (E) independência nacional
 ID: `dpe27-preditivo04-035`
 
@@ -348,16 +348,16 @@ ID: `dpe27-preditivo04-036`
 **37.** Cidadãos decidem constituir entidade de fins lícitos, sem caráter paramilitar e sem autorização estatal. A garantia constitucional em foco é:
 
 (A) liberdade de associação
-(B) liberdade de consciência e de crença
-(C) liberdade de reunião
+(B) liberdade de expressão do pensamento
+(C) liberdade de exercício profissional
 (D) direito de petição
 (E) direito de obtenção de certidões
 ID: `dpe27-preditivo04-037`
 
 **38.** A garantia conferida a todos, nos âmbitos judicial e administrativo, de tramitação sem demora indevida e de meios de celeridade é:
 
-(A) inafastabilidade da jurisdição
-(B) presunção de inocência
+(A) princípio da legalidade penal
+(B) vedação da prova ilícita
 (C) princípio do juiz natural
 (D) razoável duração do processo
 (E) contraditório e ampla defesa
@@ -374,10 +374,10 @@ ID: `dpe27-preditivo04-039`
 
 **40.** A edição de normas de direito civil, ressalvada autorização específica aos Estados por lei complementar, é matéria de:
 
-(A) competência material exclusiva da União
+(A) competência legislativa residual dos Estados
 (B) competência legislativa municipal de interesse local
 (C) competência legislativa privativa da União
-(D) competência administrativa comum
+(D) competência legislativa delegada aos Estados
 (E) competência legislativa concorrente
 ID: `dpe27-preditivo04-040`
 
@@ -393,18 +393,18 @@ ID: `dpe27-preditivo04-041`
 **42.** A divulgação dos atos administrativos de interesse geral, ressalvadas hipóteses constitucionais e legais de sigilo, concretiza o princípio da:
 
 (A) publicidade
-(B) legalidade
-(C) impessoalidade
+(B) proporcionalidade
+(C) autotutela administrativa
 (D) moralidade administrativa
 (E) eficiência
 ID: `dpe27-preditivo04-042`
 
 **43.** A garantia adquirida após três anos de efetivo exercício pelo servidor nomeado para cargo efetivo em virtude de concurso, com avaliação especial de desempenho, é:
 
-(A) cargo em comissão
+(A) emprego público permanente celetista
 (B) estabilidade do servidor público efetivo
 (C) contratação temporária por excepcional interesse público
-(D) concurso público
+(D) mandato eletivo do agente político
 (E) função de confiança
 ID: `dpe27-preditivo04-043`
 
@@ -476,8 +476,8 @@ ID: `dpe27-preditivo04-050`
 **51.** O gestor compara resultados do mês com metas previamente fixadas e determina medidas corretivas em razão dos desvios. A função é:
 
 (A) controle
-(B) coordenação entre unidades
-(C) organização
+(B) diagnóstico organizacional
+(C) padronização de procedimentos
 (D) planejamento
 (E) direção
 ID: `dpe27-preditivo04-051`
@@ -493,8 +493,8 @@ ID: `dpe27-preditivo04-052`
 
 **53.** A equipe estrutura a melhoria com etapas de planejar, executar, verificar resultados e agir corretivamente, repetindo a sequência. A ferramenta é:
 
-(A) fluxograma de processos
-(B) gráfico de Pareto
+(A) matriz de priorização GUT
+(B) histograma de distribuição
 (C) diagrama de causa e efeito
 (D) ciclo PDCA
 (E) plano de ação 5W2H
@@ -511,10 +511,10 @@ ID: `dpe27-preditivo04-054`
 
 **55.** O chefe centraliza decisões sobre o trabalho e estabelece unilateralmente métodos e prioridades, com pouca participação dos subordinados. O estilo é:
 
-(A) liderança transformacional
+(A) liderança liberal sem supervisão
 (B) liderança democrática ou participativa
 (C) liderança autocrática
-(D) liderança transacional
+(D) liderança situacional adaptativa
 (E) liderança liberal ou laissez-faire
 ID: `dpe27-preditivo04-055`
 
@@ -530,8 +530,8 @@ ID: `dpe27-preditivo04-056`
 **57.** Cidadãos, mediante eleições e mecanismos sociais de controle, responsabilizam governantes por decisões e resultados. O conceito é:
 
 (A) gestão de riscos institucionais
-(B) transparência passiva
-(C) transparência ativa
+(B) auditoria operacional de programas
+(C) controle preventivo de conformidade
 (D) accountability vertical
 (E) accountability horizontal
 ID: `dpe27-preditivo04-057`

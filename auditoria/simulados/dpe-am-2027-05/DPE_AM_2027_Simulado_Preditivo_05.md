@@ -190,9 +190,9 @@ ID: `dpe27-preditivo05-019`
 
 **20.** A compreensão da Defensoria estadual como instituição integrada, apesar da existência de núcleos em diferentes localidades, corresponde ao princípio da
 
-(A) independência funcional.
+(A) autonomia administrativa.
 (B) unidade.
-(C) inamovibilidade.
+(C) garantia do devido processo legal.
 (D) impessoalidade.
 (E) estabilidade.
 ID: `dpe27-preditivo05-020`
@@ -202,9 +202,9 @@ ID: `dpe27-preditivo05-020`
 **21.** A execução de serviço público é atribuída, por contrato de concessão, a sociedade privada, mantendo o poder público a titularidade. A técnica caracteriza:
 
 (A) concentração de competências administrativas
-(B) descentralização por outorga
+(B) delegação de competência entre autoridades
 (C) descentralização por delegação
-(D) centralização administrativa
+(D) vinculação administrativa de entidade
 (E) desconcentração administrativa
 ID: `dpe27-preditivo05-021`
 
@@ -212,15 +212,15 @@ ID: `dpe27-preditivo05-021`
 
 (A) fundação pública de direito privado
 (B) autarquia de direito público de regime comum
-(C) empresa pública
-(D) sociedade de economia mista
+(C) consórcio público de direito público
+(D) concessionária privada de serviço público
 (E) organização social
 ID: `dpe27-preditivo05-022`
 
 **23.** Uma autorização administrativa impõe prestação juridicamente proibida, embora expedida por autoridade competente. O vício recai sobre o elemento:
 
-(A) motivo
-(B) finalidade
+(A) autoexecutoriedade
+(B) presunção de legitimidade
 (C) forma
 (D) objeto
 (E) competência
@@ -228,8 +228,8 @@ ID: `dpe27-preditivo05-023`
 
 **24.** A autoridade competente retira ato por ilegalidade existente desde sua edição. A medida denomina-se:
 
-(A) revogação
-(B) convalidação
+(A) renúncia voluntária do beneficiário
+(B) contraposição por novo ato
 (C) caducidade do ato administrativo
 (D) cassação
 (E) anulação
@@ -237,17 +237,17 @@ ID: `dpe27-preditivo05-024`
 
 **25.** Dentro dos limites legais, a autoridade escolhe entre soluções igualmente lícitas, fundamentando a conveniência e a oportunidade. Quanto à margem de liberdade de decisão, trata-se de:
 
-(A) ato composto
+(A) ato administrativo punitivo
 (B) ato discricionário
-(C) ato simples
+(C) ato normativo geral
 (D) ato complexo
 (E) ato administrativo vinculado
 ID: `dpe27-preditivo05-025`
 
 **26.** Um contrato de PPP prevê pagamento de tarifa pelos usuários mais contraprestação pecuniária do parceiro público ao concessionário. A modalidade é:
 
-(A) concessão administrativa
-(B) permissão de serviço público
+(A) contrato de gestão com organização social
+(B) contrato administrativo de fornecimento
 (C) concessão patrocinada
 (D) concessão comum de serviço público
 (E) prestação centralizada de serviço público
@@ -255,8 +255,8 @@ ID: `dpe27-preditivo05-026`
 
 **27.** O Poder Judiciário examina, mediante provocação, a legalidade de penalidade administrativa imposta ao particular. Quanto ao órgão que o exerce, trata-se de:
 
-(A) controle prévio
-(B) controle concomitante
+(A) controle de tutela administrativa
+(B) controle externo por tribunal de contas
 (C) controle posterior
 (D) controle jurisdicional
 (E) controle parlamentar
@@ -329,8 +329,8 @@ ID: `dpe27-preditivo05-034`
 
 **35.** Uma pessoa sofre ameaça concreta e ilegal de restrição de sua liberdade de locomoção. O remédio constitucional especificamente destinado à sua proteção é:
 
-(A) ação popular
-(B) habeas data
+(A) ação civil pública
+(B) reclamação constitucional
 (C) mandado de injunção individual
 (D) habeas corpus
 (E) mandado de segurança individual
@@ -340,15 +340,15 @@ ID: `dpe27-preditivo05-035`
 
 (A) direito de obtenção de certidões
 (B) liberdade de consciência e de crença
-(C) direito de petição
-(D) liberdade de associação
+(C) direito de acesso geral à informação
+(D) direito à inviolabilidade do domicílio
 (E) liberdade de reunião
 ID: `dpe27-preditivo05-036`
 
 **37.** A vedação de instituir tribunal de exceção para apreciar determinado caso e a exigência de autoridade competente traduzem:
 
-(A) razoável duração do processo
-(B) contraditório e ampla defesa
+(A) individualização da pena
+(B) publicidade dos atos processuais
 (C) presunção de inocência
 (D) inafastabilidade da jurisdição
 (E) princípio do juiz natural
@@ -384,17 +384,17 @@ ID: `dpe27-preditivo05-040`
 **41.** Uma autoridade retira seu nome e imagem de campanha institucional para evitar promoção pessoal. Incide diretamente o princípio da:
 
 (A) moralidade administrativa
-(B) publicidade
+(B) continuidade do serviço público
 (C) impessoalidade
 (D) legalidade
-(E) eficiência
+(E) especialidade das entidades administrativas
 ID: `dpe27-preditivo05-041`
 
 **42.** O posto declarado em lei de livre nomeação e exoneração, destinado às atribuições de direção, chefia e assessoramento, é:
 
 (A) concurso público
-(B) estabilidade do servidor público efetivo
-(C) função de confiança
+(B) estágio probatório
+(C) designação temporária por necessidade administrativa
 (D) cargo em comissão
 (E) contratação temporária por excepcional interesse público
 ID: `dpe27-preditivo05-042`
@@ -410,8 +410,8 @@ ID: `dpe27-preditivo05-043`
 
 **44.** Julgar contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos federais, ressalvado o regime das contas do Presidente, compete
 
-(A) ao Supremo Tribunal Federal.
-(B) ao Superior Tribunal de Justiça.
+(A) ao Tribunal Superior Eleitoral.
+(B) à Advocacia-Geral da União.
 (C) ao Presidente da República.
 (D) ao Tribunal de Contas da União.
 (E) ao Conselho Nacional de Justiça.
@@ -428,8 +428,8 @@ ID: `dpe27-preditivo05-045`
 
 **46.** O instrumento que orienta a elaboração da LOA e dispõe sobre alterações na legislação tributária é:
 
-(A) crédito adicional especial
-(B) lei orçamentária anual
+(A) crédito adicional suplementar
+(B) crédito adicional extraordinário
 (C) plano plurianual
 (D) programação financeira de desembolso
 (E) lei de diretrizes orçamentárias
@@ -466,17 +466,17 @@ ID: `dpe27-preditivo05-049`
 
 **50.** O gestor distribui atribuições, estrutura equipes e aloca recursos para executar um plano já definido. Predomina a função:
 
-(A) controle
+(A) avaliação de desempenho individual
 (B) organização
-(C) direção
+(C) gestão de riscos institucionais
 (D) coordenação entre unidades
 (E) planejamento
 ID: `dpe27-preditivo05-050`
 
 **51.** A autoridade trata recursos do Estado como se fossem seus e seleciona auxiliares com base em relações familiares. A situação caracteriza:
 
-(A) modelo burocrático
-(B) gestão pública operacional
+(A) administração por objetivos
+(B) gestão de processos organizacionais
 (C) modelo gerencial
 (D) governança pública
 (E) modelo patrimonialista
@@ -484,8 +484,8 @@ ID: `dpe27-preditivo05-051`
 
 **52.** A avaliação examina se a ampliação do atendimento reduziu, na prática, as barreiras de acesso enfrentadas pela população. Mede sobretudo:
 
-(A) economicidade
-(B) eficiência
+(A) produtividade individual
+(B) qualidade percebida pelo usuário
 (C) eficácia
 (D) conformidade dos procedimentos
 (E) efetividade
@@ -494,34 +494,34 @@ ID: `dpe27-preditivo05-052`
 **53.** Para executar uma melhoria, a equipe especifica o que, por que, onde, quando, quem, como e quanto custará. A ferramenta é:
 
 (A) ciclo PDCA
-(B) diagrama de causa e efeito
+(B) análise SWOT da organização
 (C) plano de ação 5W2H
-(D) gráfico de Pareto
+(D) carta de controle de processos
 (E) fluxograma de processos
 ID: `dpe27-preditivo05-053`
 
 **54.** Na teoria das necessidades adquiridas, o servidor que valoriza metas desafiadoras, responsabilidade pessoal e retorno sobre o próprio desempenho revela predomínio da necessidade de
 
-(A) necessidade de segurança material.
-(B) necessidade de poder.
-(C) necessidade de estima pessoal.
-(D) necessidade de afiliação.
-(E) necessidade de realização.
+(A) segurança material.
+(B) poder.
+(C) estima pessoal.
+(D) afiliação.
+(E) realização.
 ID: `dpe27-preditivo05-054`
 
 **55.** O avaliador atribui notas elevadas em todos os critérios porque ficou impressionado com uma única característica positiva do servidor. Este erro é:
 
 (A) avaliação por múltiplas fontes (360 graus)
-(B) viés de recência
-(C) leniência na avaliação
+(B) viés de contraste entre avaliados
+(C) avaliação por escalas gráficas
 (D) efeito halo
 (E) tendência central de avaliação
 ID: `dpe27-preditivo05-055`
 
 **56.** O sistema emite solicitação de reposição quando o saldo atinge nível suficiente para atender ao consumo durante o prazo de reposição mais a reserva. Esse nível é:
 
-(A) classificação ABC
-(B) inventário físico
+(A) lote econômico de compras
+(B) giro de estoque
 (C) ponto de pedido
 (D) estoque de segurança
 (E) tombamento de bem permanente
@@ -529,8 +529,8 @@ ID: `dpe27-preditivo05-056`
 
 **57.** A peça orçamentária reúne todas as receitas e despesas dos orçamentos abrangidos, segundo a exigência de integralidade. O princípio é:
 
-(A) princípio da exclusividade
-(B) princípio da anualidade
+(A) princípio da unidade orçamentária
+(B) princípio da legalidade orçamentária
 (C) princípio do orçamento bruto
 (D) princípio da universalidade
 (E) princípio da não vinculação de receitas de impostos
@@ -553,6 +553,8 @@ ID: `dpe27-preditivo05-058`
 (D) à execução direta de mudança definitiva sem avaliação dos seus resultados.
 (E) à lógica de melhoria contínua e padronização após verificação.
 ID: `dpe27-preditivo05-059`
+
+## Direito Administrativo — classificação da questão 60 (posição original mantida)
 
 **60.** Ao transferir atividade típica de Estado para autarquia criada por lei, a Administração promove
 

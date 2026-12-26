@@ -57,7 +57,7 @@ Fundamento: Norma-padrão: crase.
 - (A) Errada: Orientações é sujeito plural: faltavam.
 - (B) Errada: Os dados são sujeito plural: faziam parte.
 - (C) Errada: Haver existencial fica no singular: houve.
-- (D) Correta: Informações é sujeito de faltavam; pedidos não torna haver existencial pessoal.
+- (D) Correta: “Informações” é o sujeito, no plural; por isso, “faltavam”.
 - (E) Errada: Sujeito composto: permaneceram.
 
 Fundamento: Norma-padrão da língua portuguesa — concordância.
@@ -132,7 +132,6 @@ Fundamento: Norma-padrão: tempos verbais; texto, § 2º.
 
 Fundamento: LC-AM 01/1990, art. 2.
 Referências de consulta: https://sapl.al.am.leg.br/norma/796
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **14. C — Estatuto** · `dpe27-preditivo04-014`
 
@@ -144,7 +143,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Lei-AM 1.762/1986, art. 8.
 Referências de consulta: https://sapl.al.am.leg.br/norma/6213
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **15. C — EC 45/2004** · `dpe27-preditivo04-015`
 
@@ -156,7 +154,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: EC 45/2004, art. 1; Constituição Federal, art. 134,§2º.
 Referências de consulta: https://legis.senado.leg.br/norma/540648/publicacao/15713656, https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **16. B — Concurso estadual** · `dpe27-preditivo04-016`
 
@@ -168,7 +165,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Lei-AM 1.762/1986, art. 10.
 Referências de consulta: https://sapl.al.am.leg.br/norma/6213
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **17. D — Solução extrajudicial** · `dpe27-preditivo04-017`
 
@@ -180,7 +176,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: LC federal 80/1994, art. 4.
 Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **18. C — Participação** · `dpe27-preditivo04-018`
 
@@ -192,7 +187,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: LC federal 80/1994, art. 98; LC federal 80/1994, art. 102.
 Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **19. C — Discriminação indireta** · `dpe27-preditivo04-019`
 
@@ -204,7 +198,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **20. A — Participação e inclusão** · `dpe27-preditivo04-020`
 
@@ -216,37 +209,34 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 1º, II e parágrafo único, e art. 3º, III e IV; programa: inclusão e participação.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **21. E — Organização administrativa** · `dpe27-preditivo04-021`
 
-- (A) Errada: Desconcentração distribui competências dentro da mesma pessoa jurídica.
-- (B) Errada: Delegação transfere execução sem tirar a titularidade do poder concedente.
+- (A) Errada: Chamada excepcional de atribuição de subordinado por superior, não mudança estrutural. Em contraste: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.
+- (B) Errada: Articulação entre estruturas sem definir a forma de distribuição das competências. Em contraste: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.
 - (C) Errada: Centralização é execução pela própria pessoa política.
 - (D) Errada: Concentração reúne atribuições em órgão único dentro da mesma pessoa.
 - (E) Correta: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.
 
 Fundamento: Doutrina administrativa — Organização administrativa; Constituição Federal, art. 37,XIX.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **22. C — Administração indireta e entidades paraestatais** · `dpe27-preditivo04-022`
 
-- (A) Errada: OS é entidade privada qualificada, vinculada por contrato de gestão, não integrante da Administração indireta.
+- (A) Errada: O órgão não possui personalidade jurídica própria. Em contraste: Sociedade de economia mista deve ser S.A. com maioria pública de votos.
 - (B) Errada: Autarquia é criada diretamente por lei e tem personalidade de direito público.
 - (C) Correta: Sociedade de economia mista deve ser S.A. com maioria pública de votos.
-- (D) Errada: Fundação pública de direito privado é autorizada por lei e adquire personalidade com registro.
+- (D) Errada: Entidade privada paraestatal de cooperação; não se caracteriza pela forma societária, patrimônio ou qualificação específica apresentados. Em contraste: Sociedade de economia mista deve ser S.A. com maioria pública de votos.
 - (E) Errada: Empresa pública tem capital integralmente público e pode assumir formas societárias admitidas.
 
 Fundamento: Constituição Federal, art. 37,XIX; Decreto-Lei 200/1967, art. 5.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/decreto-lei/del0200.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **23. A — Elementos do ato administrativo** · `dpe27-preditivo04-023`
 
 - (A) Correta: Motivo é o pressuposto de fato e de direito que justifica o ato.
-- (B) Errada: Competência é a atribuição legal do agente ou órgão para praticar o ato.
-- (C) Errada: Forma é o modo de exteriorização legalmente exigido para a manifestação.
+- (B) Errada: Atributo ligado à imposição unilateral de obrigações; não é requisito de validade. Em contraste: Motivo é o pressuposto de fato e de direito que justifica o ato.
+- (C) Errada: Atributo que vincula o ato à figura prevista no ordenamento, e não o elemento indicado no caso. Em contraste: Motivo é o pressuposto de fato e de direito que justifica o ato.
 - (D) Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.
 - (E) Errada: Finalidade é o fim público legal; desvio implica uso para propósito alheio.
 
@@ -255,9 +245,9 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **24. E — Atributos dos atos** · `dpe27-preditivo04-024`
 
-- (A) Errada: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes.
+- (A) Errada: Refere-se ao dever de atuar dentro da atribuição dada ao agente, não à característica perguntada. Em contraste: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.
 - (B) Errada: Tipicidade exige correspondência a figuras previstas no direito.
-- (C) Errada: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.
+- (C) Errada: Refere-se à divulgação dos atos, não à característica indicada. Em contraste: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.
 - (D) Errada: Presunção relativa de conformidade com o direito.
 - (E) Correta: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.
 
@@ -277,20 +267,19 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **26. E — Serviços públicos e delegação** · `dpe27-preditivo04-026`
 
-- (A) Errada: Prestação centralizada ocorre pela própria pessoa política e seus órgãos.
-- (B) Errada: Concessão comum tem delegação contratual nos termos da Lei 8.987.
+- (A) Errada: Permite uso privativo de bem, não constitui modalidade do contrato de serviço descrito. Em contraste: Permissão é delegação precária formalizada por contrato de adesão.
+- (B) Errada: Pressupõe cooperação de interesses comuns; não é modalidade de concessão ou permissão. Em contraste: Permissão é delegação precária formalizada por contrato de adesão.
 - (C) Errada: Concessão administrativa é contrato de prestação de serviços a Administração usuária direta ou indireta.
 - (D) Errada: Concessão patrocinada combina tarifa e contraprestação pública.
 - (E) Correta: Permissão é delegação precária formalizada por contrato de adesão.
 
-Fundamento: Constituição Federal, art. 175; Lei 8.987/1995, art. 2; Lei 8.987/1995, art. 40.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Fundamento: CF, art. 175; Lei 8.987/1995, art. 2º, IV, e art. 40.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm, https://www.planalto.gov.br/ccivil_03/leis/l8987compilada.htm
 
 **27. D — Controle administrativo** · `dpe27-preditivo04-027`
 
-- (A) Errada: Controle jurisdicional é exercido pelo Judiciário, mediante provocação.
-- (B) Errada: Controle parlamentar é exercido pelo Poder Legislativo, diretamente ou com auxílio do Tribunal de Contas.
+- (A) Errada: Exercido pelos cidadãos e sociedade; não corresponde ao critério específico do momento ou órgão descrito. Em contraste: Controle posterior examina atos consumados.
+- (B) Errada: Decorre de relação de subordinação dentro da mesma estrutura, e não da classificação solicitada. Em contraste: Controle posterior examina atos consumados.
 - (C) Errada: Controle concomitante acompanha a execução do ato ou atividade.
 - (D) Correta: Controle posterior examina atos consumados.
 - (E) Errada: Controle prévio antecede o ato controlado.
@@ -300,15 +289,14 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **28. B — Licitações e contratos** · `dpe27-preditivo04-028`
 
-- (A) Errada: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.
+- (A) Errada: Procedimento auxiliar, não modalidade de licitação (Lei 14.133/2021, art. 78). Em contraste: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.
 - (B) Correta: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.
-- (C) Errada: Diálogo competitivo desenvolve alternativas em diálogos e solicita propostas finais após seu encerramento.
+- (C) Errada: Procedimento auxiliar destinado ao registro de preços, não modalidade licitatória (art. 78). Em contraste: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.
 - (D) Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.
 - (E) Errada: Concurso destina-se à escolha de trabalho técnico, científico ou artístico.
 
 Fundamento: Lei 14.133/2021, art. 6,XL; Lei 14.133/2021, art. 31.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **29. E — Sanções e procedimentos da Lei 14.133** · `dpe27-preditivo04-029`
 
@@ -320,7 +308,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Lei 14.133/2021, art. 163.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **30. E — Controle jurisdicional** · `dpe27-preditivo04-030`
 
@@ -332,7 +319,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 5,XXXV; Doutrina administrativa — Controle jurisdicional.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **31. D — Licitações** · `dpe27-preditivo04-031`
 
@@ -344,7 +330,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Lei 14.133/2021, art. 17.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **32. B — Licitações** · `dpe27-preditivo04-032`
 
@@ -356,7 +341,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Lei 14.133/2021, art. 71.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **33. A — Controle interno** · `dpe27-preditivo04-033`
 
@@ -368,31 +352,28 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 74.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **34. E — Princípios fundamentais** · `dpe27-preditivo04-034`
 
-- (A) Errada: O art. 1º, IV, reúne os valores sociais do trabalho e da livre iniciativa.
-- (B) Errada: O pluralismo político protege a diversidade de ideias e projetos políticos.
+- (A) Errada: Objetivo fundamental da República (CF, art. 3º, II), não fundamento do art. 1º. Em contraste: A soberania diz respeito à autoridade própria do Estado.
+- (B) Errada: Princípio das relações internacionais (CF, art. 4º, III). Em contraste: A soberania diz respeito à autoridade própria do Estado.
 - (C) Errada: A cidadania relaciona-se à participação na vida política e à condição de titular de direitos.
 - (D) Errada: A dignidade reconhece o valor inerente de cada pessoa.
 - (E) Correta: A soberania diz respeito à autoridade própria do Estado.
 
 Fundamento: Constituição Federal, art. 1.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **35. C — Relações internacionais** · `dpe27-preditivo04-035`
 
-- (A) Errada: O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.
-- (B) Errada: Autodeterminação dos povos consta do art. 4º, III.
-- (C) Correta: A prevalência dos direitos humanos é princípio internacional expresso.
-- (D) Errada: A solução pacífica dos conflitos é princípio do art. 4º.
-- (E) Errada: Independência nacional é princípio das relações internacionais.
+- (A) Errada: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).
+- (B) Errada: CF, art. 4º, IV: abstenção de ingerência externa, distinta da atuação indicada. Em contraste: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
+- (C) Correta: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
+- (D) Errada: CF, art. 4º, VIII: rejeição dessas práticas, não a diretriz narrada. Em contraste: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
+- (E) Errada: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).
 
 Fundamento: Constituição Federal, art. 4.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **36. B — Remédios constitucionais** · `dpe27-preditivo04-036`
 
@@ -404,31 +385,28 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 5,LXIX.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **37. A — Direitos e garantias** · `dpe27-preditivo04-037`
 
 - (A) Correta: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.
-- (B) Errada: É inviolável a liberdade de consciência e crença, assegurado o exercício dos cultos.
-- (C) Errada: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.
+- (B) Errada: CF, art. 5º, IV: manifestação de pensamento, que não é a garantia específica da situação. Em contraste: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.
+- (C) Errada: CF, art. 5º, XIII: exercício de profissão observadas qualificações legais. Em contraste: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.
 - (D) Errada: A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.
 - (E) Errada: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal.
 
 Fundamento: Constituição Federal, art. 5,XVII–XX.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **38. D — Garantias processuais** · `dpe27-preditivo04-038`
 
-- (A) Errada: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.
-- (B) Errada: A regra do inciso LVII estabelece a presunção de não culpabilidade.
+- (A) Errada: CF, art. 5º, XXXIX: anterioridade da lei penal, não a garantia descrita. Em contraste: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.
+- (B) Errada: CF, art. 5º, LVI: inadmissibilidade de prova obtida ilicitamente. Em contraste: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.
 - (C) Errada: O juiz natural impede tribunais de exceção e exige autoridade competente.
 - (D) Correta: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.
 - (E) Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos.
 
 Fundamento: Constituição Federal, art. 5,LXXVIII.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **39. B — Nacionalidade e direitos políticos** · `dpe27-preditivo04-039`
 
@@ -440,19 +418,17 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 12, I, a.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **40. C — Competências federativas** · `dpe27-preditivo04-040`
 
-- (A) Errada: Exclusiva: atuação material só da União (art. 21).
+- (A) Errada: CF, art. 25, § 1º: competências não vedadas aos Estados, diferente da atribuição expressa descrita. Em contraste: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.
 - (B) Errada: Municípios legislam sobre assuntos de interesse local (art. 30, I).
 - (C) Correta: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.
-- (D) Errada: Comum: atuação material de todos os entes (art. 23).
+- (D) Errada: CF, art. 22, parágrafo único: depende de lei complementar sobre questões específicas; não é competência originária descrita. Em contraste: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.
 - (E) Errada: Concorrente: União, Estados e DF legislam, cabendo à União as normas gerais (art. 24).
 
 Fundamento: CF, art. 22, I.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **41. B — Intervenção e organização estatal** · `dpe27-preditivo04-041`
 
@@ -464,31 +440,28 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 18, § 4º, e art. 29, caput (comparar com o art. 32, caput).
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **42. A — Administração pública** · `dpe27-preditivo04-042`
 
 - (A) Correta: Publicidade promove transparência e conhecimento dos atos.
-- (B) Errada: Legalidade: a Administração só age com base no ordenamento.
-- (C) Errada: Impessoalidade: tratar sem favorecer nem perseguir e sem promoção pessoal.
+- (B) Errada: Exige adequação e necessidade da medida; não identifica diretamente a conduta indicada. Em contraste: Publicidade promove transparência e conhecimento dos atos.
+- (C) Errada: Permite controle dos próprios atos pela Administração; não é o princípio diretamente apontado. Em contraste: Publicidade promove transparência e conhecimento dos atos.
 - (D) Errada: Moralidade: agir com probidade, lealdade e boa-fé.
 - (E) Errada: Eficiência: melhor resultado com o uso adequado dos recursos.
 
 Fundamento: CF, art. 37, caput.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **43. B — Servidores públicos** · `dpe27-preditivo04-043`
 
-- (A) Errada: Cargo em comissão é de livre nomeação e exoneração, conforme requisitos constitucionais, com percentual de carreira nos casos previstos em lei.
+- (A) Errada: Sujeita-se ao regime trabalhista; não se confunde com vínculo efetivo estatutário nem atribuição de chefia. Em contraste: O art. 41 prevê estabilidade após três anos e avaliação especial.
 - (B) Correta: O art. 41 prevê estabilidade após três anos e avaliação especial.
 - (C) Errada: O inciso IX autoriza contratação temporária na hipótese legal.
-- (D) Errada: Investidura exige concurso de provas ou provas e títulos, exceto cargo em comissão de livre nomeação e exoneração.
+- (D) Errada: Decorre de eleição; não corresponde a provimento, atribuição ou garantia do servidor descrito. Em contraste: O art. 41 prevê estabilidade após três anos e avaliação especial.
 - (E) Errada: Funções de confiança são exclusivas de ocupantes de cargo efetivo.
 
 Fundamento: Constituição Federal, art. 41.
-Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **44. E — Poder Executivo e Judiciário** · `dpe27-preditivo04-044`
 
@@ -500,7 +473,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 84, IV.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **45. E — Processo Legislativo** · `dpe27-preditivo04-045`
 
@@ -512,7 +484,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 69.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **46. A — Tributação** · `dpe27-preditivo04-046`
 
@@ -524,7 +495,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 145, II; Súmula Vinculante 19 do STF.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **47. B — Finanças Públicas e Ordem Econômica** · `dpe27-preditivo04-047`
 
@@ -536,7 +506,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: CF, art. 170, IV.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **48. B — Direitos sociais** · `dpe27-preditivo04-048`
 
@@ -548,7 +517,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 7,XXXIII.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **49. A — Poder Legislativo** · `dpe27-preditivo04-049`
 
@@ -560,7 +528,6 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 53.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **50. D — Tributação** · `dpe27-preditivo04-050`
 
@@ -572,13 +539,12 @@ Vigência exigível: 30/10/2026; confirmação final pendente.
 
 Fundamento: Constituição Federal, art. 150,VI,a.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **51. A — Funções administrativas** · `dpe27-preditivo04-051`
 
 - (A) Correta: Controle mede resultados, compara padrões e corrige desvios.
-- (B) Errada: Coordenação integra esforços de unidades para que atuem de maneira articulada.
-- (C) Errada: Organizar é estruturar recursos, tarefas e responsabilidades.
+- (B) Errada: Investiga situação e problemas, sem equivaler à função administrativa perguntada. Em contraste: Controle mede resultados, compara padrões e corrige desvios.
+- (C) Errada: Estabelece padrões para execução; não define, por si, a função solicitada. Em contraste: Controle mede resultados, compara padrões e corrige desvios.
 - (D) Errada: Planejar é definir objetivos e caminhos antes da execução.
 - (E) Errada: Direção envolve liderança, comunicação e motivação para execução.
 
@@ -598,10 +564,10 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 
 **53. D — Ferramentas de qualidade e processos** · `dpe27-preditivo04-053`
 
-- (A) Errada: Fluxograma representa etapas, conexões e decisões de um fluxo.
-- (B) Errada: Pareto ordena categorias, permitindo priorização das causas mais relevantes.
+- (A) Errada: Ordena problemas por gravidade, urgência e tendência; não executa a análise descrita. Em contraste: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
+- (B) Errada: Mostra distribuição de frequências em classes, distinto do instrumento descrito. Em contraste: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
 - (C) Errada: Ishikawa organiza causas potenciais de um efeito.
-- (D) Correta: PDCA significa Plan, Do, Check, Act.
+- (D) Correta: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
 - (E) Errada: 5W2H estrutura ações mediante sete perguntas.
 
 Fundamento: Doutrina: Ferramentas de qualidade e processos.
@@ -620,10 +586,10 @@ Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf,
 
 **55. C — Liderança** · `dpe27-preditivo04-055`
 
-- (A) Errada: Transformacional inspira, estimula e considera individualmente seguidores.
+- (A) Errada: Caracteriza ampla liberdade decisória da equipe, distinta da conduta indicada. Em contraste: Autocrática concentra decisões no líder.
 - (B) Errada: Democrática envolve participação e diálogo com a equipe.
 - (C) Correta: Autocrática concentra decisões no líder.
-- (D) Errada: Transacional baseia-se em trocas, recompensas contingentes e gestão por exceção.
+- (D) Errada: Ajusta estilo conforme contexto e maturidade da equipe; não é o estilo específico do caso. Em contraste: Autocrática concentra decisões no líder.
 - (E) Errada: Liberal atribui elevada liberdade de decisão à equipe e mínima intervenção.
 
 Fundamento: Doutrina administrativa — Liderança.
@@ -643,8 +609,8 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 **57. D — Governança e accountability** · `dpe27-preditivo04-057`
 
 - (A) Errada: Gestão de riscos trata incertezas que afetam objetivos.
-- (B) Errada: Transparência passiva ocorre mediante resposta a pedido de informação.
-- (C) Errada: Transparência ativa corresponde à divulgação proativa de informações.
+- (B) Errada: Avalia processos e resultados de programas; não denomina a relação de responsabilização ou divulgação indicada. Em contraste: Vertical descreve responsabilização dos governantes pelos cidadãos.
+- (C) Errada: Examina aderência às normas antes do ato, não equivale à responsabilização ou à transparência descrita. Em contraste: Vertical descreve responsabilização dos governantes pelos cidadãos.
 - (D) Correta: Vertical descreve responsabilização dos governantes pelos cidadãos.
 - (E) Errada: Horizontal é controle e responsabilização entre instituições estatais.
 
@@ -661,7 +627,6 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 
 Fundamento: Constituição Federal, art. 165,§8º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **59. E — planejamento, metas e indicadores** · `dpe27-preditivo04-059`
 
@@ -684,5 +649,4 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 Fundamento: CF, art. 165, § 3º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-Vigência exigível: 30/10/2026; confirmação final pendente.
 

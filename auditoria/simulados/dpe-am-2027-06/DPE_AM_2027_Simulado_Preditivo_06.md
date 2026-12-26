@@ -202,17 +202,17 @@ ID: `dpe27-preditivo06-020`
 **21.** Uma secretaria cria divisões internas, sem personalidade jurídica própria, com distribuição de competências na mesma pessoa jurídica. A técnica é:
 
 (A) desconcentração administrativa
-(B) centralização administrativa
-(C) concentração de competências administrativas
+(B) avocação temporária de atribuições
+(C) coordenação interadministrativa
 (D) descentralização por outorga
 (E) descentralização por delegação
 ID: `dpe27-preditivo06-021`
 
 **22.** Uma associação privada sem fins lucrativos recebe qualificação pelo poder público, após requisitos legais, para atuar em área social mediante contrato de gestão. Trata-se de:
 
-(A) autarquia
+(A) órgão público desconcentrado
 (B) fundação pública de direito privado
-(C) empresa pública
+(C) serviço social autônomo
 (D) sociedade de economia mista
 (E) organização social
 ID: `dpe27-preditivo06-022`
@@ -220,34 +220,34 @@ ID: `dpe27-preditivo06-022`
 **23.** Até prova em contrário, considera-se que o ato administrativo foi editado em conformidade com o ordenamento jurídico. O atributo descrito é:
 
 (A) tipicidade dos atos administrativos
-(B) presunção de veracidade
+(B) discricionariedade administrativa
 (C) presunção de legitimidade
-(D) autoexecutoriedade
+(D) motivação do ato
 (E) imperatividade
 ID: `dpe27-preditivo06-023`
 
 **24.** A Administração retira ato válido e discricionário que se tornou inconveniente ao interesse público, preservados direitos adquiridos. A medida é:
 
-(A) cassação
+(A) extinção pelo cumprimento do objeto
 (B) revogação
-(C) anulação
+(C) extinção pelo advento do termo final
 (D) convalidação
 (E) caducidade do ato administrativo
 ID: `dpe27-preditivo06-024`
 
 **25.** A manifestação de vontade de um órgão constitui o ato principal, mas sua exequibilidade depende de aprovação acessória de outro órgão. A classificação é:
 
-(A) ato vinculado
+(A) ato administrativo enunciativo
 (B) ato simples
-(C) ato complexo
+(C) ato administrativo negocial
 (D) ato discricionário
 (E) ato composto
 ID: `dpe27-preditivo06-025`
 
 **26.** Em PPP, a Administração Pública é usuária direta ou indireta do serviço objeto do contrato, ainda que haja obra ou fornecimento de bens. A modalidade é:
 
-(A) permissão de serviço público
-(B) concessão patrocinada
+(A) autorização de uso de bem público
+(B) convênio de cooperação administrativa
 (C) concessão administrativa
 (D) prestação centralizada de serviço público
 (E) concessão comum de serviço público
@@ -256,16 +256,16 @@ ID: `dpe27-preditivo06-026`
 **27.** O Legislativo fiscaliza atividades do Executivo mediante instrumentos previstos na Constituição, no exercício de sua função fiscalizadora. Quanto ao órgão que o exerce, trata-se de:
 
 (A) controle parlamentar
-(B) controle concomitante
+(B) controle social da Administração
 (C) controle jurisdicional
-(D) controle posterior
+(D) controle hierárquico interno
 (E) controle prévio
 ID: `dpe27-preditivo06-027`
 
 **28.** Segundo a Lei 14.133/2021, qual das sanções tem hipótese de incidência restrita à infração de dar causa à inexecução parcial do contrato, quando não se justificar penalidade mais grave?
 
-(A) impedimento de licitar e contratar
-(B) multa
+(A) desclassificação da proposta
+(B) inabilitação do licitante
 (C) reabilitação do licitante sancionado
 (D) advertência
 (E) declaração de inidoneidade
@@ -323,25 +323,25 @@ ID: `dpe27-preditivo06-033`
 (A) pluralismo político
 (B) cidadania
 (C) valores sociais do trabalho e da livre iniciativa
-(D) dignidade da pessoa humana
-(E) soberania
+(D) erradicação da marginalização social
+(E) solução pacífica dos conflitos
 ID: `dpe27-preditivo06-034`
 
 **35.** O reconhecimento do direito de uma coletividade escolher livremente seu próprio destino político traduz:
 
 (A) autodeterminação dos povos
-(B) prevalência dos direitos humanos
+(B) igualdade entre os Estados
 (C) solução pacífica dos conflitos
 (D) cooperação entre os povos para o progresso da humanidade
-(E) independência nacional
+(E) concessão de asilo político
 ID: `dpe27-preditivo06-035`
 
 **36.** A falta de norma regulamentadora torna inviável a uma pessoa o exercício de prerrogativa inerente à cidadania. O instrumento previsto especificamente para essa omissão é:
 
-(A) ação popular
+(A) ação direta de inconstitucionalidade
 (B) habeas data
 (C) mandado de injunção individual
-(D) habeas corpus
+(D) mandado de segurança coletivo
 (E) mandado de segurança individual
 ID: `dpe27-preditivo06-036`
 
@@ -374,8 +374,8 @@ ID: `dpe27-preditivo06-039`
 
 **40.** Proteger o meio ambiente e combater a poluição em qualquer de suas formas, como atuação material dos entes federativos, constitui:
 
-(A) competência legislativa concorrente
-(B) competência legislativa privativa da União
+(A) competência suplementar dos Municípios
+(B) competência legislativa plena estadual por ausência de norma geral
 (C) competência material exclusiva da União
 (D) competência administrativa comum
 (E) competência legislativa municipal de interesse local
@@ -383,9 +383,9 @@ ID: `dpe27-preditivo06-040`
 
 **41.** O ente constitucionalmente vedado de se dividir em Municípios e ao qual se atribuem competências legislativas reservadas aos Estados e Municípios é:
 
-(A) Território Federal
+(A) região metropolitana
 (B) Distrito Federal
-(C) Município
+(C) região administrativa
 (D) União
 (E) Estado-membro
 ID: `dpe27-preditivo06-041`
@@ -395,14 +395,14 @@ ID: `dpe27-preditivo06-041`
 (A) eficiência
 (B) legalidade
 (C) impessoalidade
-(D) moralidade administrativa
-(E) publicidade
+(D) proporcionalidade
+(E) autotutela administrativa
 ID: `dpe27-preditivo06-042`
 
 **43.** A autorização, por dois terços dos seus membros, para instaurar processo contra o Presidente da República por crime de responsabilidade compete privativamente
 
-(A) ao Congresso Nacional.
-(B) ao Tribunal de Contas da União.
+(A) à Procuradoria-Geral da República.
+(B) ao Conselho da República.
 (C) à Câmara dos Deputados.
 (D) a comissão parlamentar de inquérito.
 (E) ao Senado Federal.
@@ -410,17 +410,17 @@ ID: `dpe27-preditivo06-043`
 
 **44.** A guarda precípua da Constituição Federal é atribuída
 
-(A) ao Presidente da República.
+(A) ao Conselho Nacional do Ministério Público.
 (B) ao Conselho Nacional de Justiça.
-(C) ao Tribunal de Contas da União.
+(C) à Câmara dos Deputados.
 (D) ao Supremo Tribunal Federal.
 (E) ao Superior Tribunal de Justiça.
 ID: `dpe27-preditivo06-044`
 
 **45.** Em matéria não reservada a lei complementar, a espécie legislativa aprovada por maioria de votos, presente a maioria absoluta dos membros da Casa, em regra, é:
 
-(A) emenda constitucional
-(B) medida provisória
+(A) decreto legislativo
+(B) resolução do Congresso Nacional
 (C) lei delegada
 (D) lei complementar
 (E) lei ordinária
@@ -428,8 +428,8 @@ ID: `dpe27-preditivo06-045`
 
 **46.** O tributo associado à valorização imobiliária decorrente de obra pública, observados os limites legais, é:
 
-(A) taxa de serviço público específico e divisível
-(B) imposto
+(A) contribuição social de seguridade social
+(B) contribuição de iluminação pública
 (C) empréstimo compulsório
 (D) contribuição de melhoria
 (E) taxa pelo exercício do poder de polícia
@@ -438,9 +438,9 @@ ID: `dpe27-preditivo06-046`
 **47.** Ao exigir que o titular de um bem o utilize de modo compatível também com os interesses da coletividade, a Constituição concretiza, entre os princípios gerais da atividade econômica, a
 
 (A) redução das desigualdades regionais e sociais.
-(B) defesa do consumidor.
+(B) defesa do meio ambiente.
 (C) função social da propriedade.
-(D) livre concorrência.
+(D) propriedade privada.
 (E) busca do pleno emprego.
 ID: `dpe27-preditivo06-047`
 
@@ -475,8 +475,8 @@ ID: `dpe27-preditivo06-050`
 
 **51.** A alta administração estabelece missão, prioridades plurianuais e diretrizes para toda a instituição, considerando o ambiente externo. O nível de planejamento é:
 
-(A) planejamento operacional
-(B) análise do ambiente externo
+(A) análise de indicadores de desempenho
+(B) mapeamento de processos internos
 (C) controle estratégico
 (D) planejamento estratégico
 (E) planejamento tático
@@ -487,23 +487,23 @@ ID: `dpe27-preditivo06-051`
 (A) modelo burocrático
 (B) gestão pública operacional
 (C) governança pública
-(D) modelo gerencial
-(E) modelo patrimonialista
+(D) planejamento estratégico governamental
+(E) controle administrativo de legalidade
 ID: `dpe27-preditivo06-052`
 
 **53.** Para explicar atrasos, servidores organizam possíveis causas em categorias como método, mão de obra, material e equipamentos, ligando-as ao problema central. A ferramenta é:
 
-(A) fluxograma de processos
+(A) matriz de priorização GUT
 (B) ciclo PDCA
-(C) plano de ação 5W2H
+(C) folha de verificação de ocorrências
 (D) gráfico de Pareto
 (E) diagrama de Ishikawa
 ID: `dpe27-preditivo06-053`
 
 **54.** Uma pesquisa investiga como os servidores avaliam relações de trabalho, comunicação e reconhecimento no momento atual. O objeto é:
 
-(A) socialização organizacional
-(B) pressupostos básicos subjacentes
+(A) estrutura organizacional formal
+(B) normas administrativas formalizadas
 (C) artefatos visíveis
 (D) clima organizacional
 (E) valores compartilhados declarados
@@ -511,17 +511,17 @@ ID: `dpe27-preditivo06-054`
 
 **55.** O líder estimula a discussão de alternativas e decide em conjunto com o grupo, sem renunciar à sua responsabilidade. Quanto ao grau de participação dos liderados nas decisões, predomina o estilo de:
 
-(A) liderança autocrática
+(A) liderança orientada exclusivamente à tarefa
 (B) liderança democrática
-(C) liderança transformacional
+(C) liderança baseada na autoridade formal
 (D) liderança liberal ou laissez-faire
 (E) liderança transacional
 ID: `dpe27-preditivo06-055`
 
 **56.** Um ciclo coleta percepções do superior, pares, subordinados e do próprio avaliado, de acordo com instrumento e finalidade definidos. O método é:
 
-(A) tendência central de avaliação
-(B) viés de recência
+(A) severidade sistemática do avaliador
+(B) viés de similaridade com o avaliador
 (C) efeito halo
 (D) leniência na avaliação
 (E) avaliação em 360 graus
@@ -529,17 +529,17 @@ ID: `dpe27-preditivo06-056`
 
 **57.** Órgãos estatais dotados de competência de fiscalização controlam e responsabilizam outras instituições estatais, conforme a lei. O conceito é:
 
-(A) transparência passiva
+(A) planejamento estratégico institucional
 (B) accountability horizontal
 (C) transparência ativa
 (D) gestão de riscos institucionais
-(E) accountability vertical
+(E) participação consultiva em audiências
 ID: `dpe27-preditivo06-057`
 
 **58.** Em regra, receita de imposto não pode ser vinculada a órgão, fundo ou despesa, ressalvadas as exceções constitucionais. O princípio é:
 
-(A) princípio da universalidade
-(B) princípio da anualidade
+(A) princípio da especificação orçamentária
+(B) princípio da publicidade orçamentária
 (C) princípio da não afetação
 (D) princípio da exclusividade
 (E) princípio do orçamento bruto
@@ -553,6 +553,8 @@ ID: `dpe27-preditivo06-058`
 (D) combinar critérios relacionados ao trabalho, evidências e devolutiva com ações de melhoria.
 (E) limitar a avaliação a um registro sigiloso ao qual o servidor jamais tenha acesso.
 ID: `dpe27-preditivo06-059`
+
+## Direito Administrativo — classificação da questão 60 (posição original mantida)
 
 **60.** Uma ata de registro de preços se aproxima do fim da vigência inicial de um ano. Nos termos da Lei 14.133/2021, é possível prorrogá-la
 

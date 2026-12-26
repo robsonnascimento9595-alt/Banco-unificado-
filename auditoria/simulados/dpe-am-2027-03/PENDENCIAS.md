@@ -1,10 +1,9 @@
-# Caderno 03 — pendências de auditoria
+# Caderno 03 — versão após diversificação de alternativas
 
-Correções do parecer Claude incorporadas; revisão editorial e comentários reconsolidados pelo ChatGPT em 2026-12-26. IDs e gabarito preservados.
+Aplicado o parecer Claude de 26/12/2026 (versão anterior 9866cc5), revisados os distratores repetitivos e corrigida a classificação quando aplicável. IDs, enunciados, letras do gabarito e ordem preservados. O parecer anterior **não aprova a nova redação**.
 
-- [ ] Resolver o caderno final às cegas, sem consultar JS, gabarito nem parecer.
-- [ ] Conferir fundamento, cada alternativa, corte 30/10/2026, ambiguidades, pistas cruzadas e estilo FCC.
-- [ ] Registrar parecer independente da versão final por ID.
-- [ ] Só após aprovação real, atualizar auditoria e liberar no Banco Unificado.
+- [ ] Claude: resolver às cegas o caderno atualizado, registrar as respostas e só então abrir o gabarito.
+- [ ] Conferir cada novo distrator, inclusive ambiguidades, dificuldade e vigência em 30/10/2026.
+- [ ] Registrar parecer independente da versão final por ID e liberar apenas após validação real.
 
-Relatório geral: [Parecer de reconsolidação](../PARECER-RECONSOLIDACAO-03-08.md).
+[Parecer recebido](../PARECER-CLAUDE-FINAL-03-08.md) · [Relatório desta revisão](../REVISAO-CHATGPT-FINAL-03-08.md).
