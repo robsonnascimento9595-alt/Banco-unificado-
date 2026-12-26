@@ -55,7 +55,7 @@ function pedirConclusao(id){
   {label:'Concluí pela videoaula',run:()=>{if(concluir(id,'video')){toast('Assunto concluído pela videoaula ✓',1);depois(id)}}},
   {label:'Ainda não',run:()=>{}}]);
 }
-function depois(id){if(location.hash==='#teoria/'+id)hub(id);else go('teoria/'+id)}
+function depois(id){if(location.hash==='#teoria/'+id+'/opcoes')hub(id);else go('teoria/'+id+'/opcoes')}
 
 /* ---------- texto ---------- */
 function inline(t){
@@ -108,7 +108,7 @@ function ordem(a){const l=CAT(),i=l.indexOf(a);return {i,prev:l[i-1],next:l[i+1]
 function abrirVideo(id){H.abrirVideo(id)}
 async function hub(id){
  const a=get(id);if(!a){pageWrap('','Aula não encontrada','<div class="card"><p>Este assunto ainda não tem teoria escrita.</p><button class="btn" data-go="trilha">Ir para a trilha</button></div>');return}
- await H.loadVids();if(location.hash!=='#teoria/'+id)return;
+ await H.loadVids();if(location.hash!=='#teoria/'+id+'/opcoes'&&location.hash!=='#teoria/'+id)return;
  const s=st(id),q=stats(a),d=feita(id),v=video(a),o=ordem(a),leis=lei(a),f=H.buGuideFind(a.bloco),aut=H.autoral(a.bloco);
  H.lembrar('teoria/'+id,(f?f.g.nome+' · ':'')+a.titulo);
  const tag=d?(d==='leitura'?'Concluído pela leitura':'Concluído pela videoaula'):s.pct?'Leitura em '+s.pct+'%':'Não iniciado';
@@ -125,7 +125,7 @@ async function hub(id){
  (leis.length?leis.map(l=>card(/^https:/.test(l[1])?'data-ae="link" data-u="'+esc(l[1])+'"':'data-go="'+esc(l[1])+'"','§','Lei seca',esc(l[0]))).join(''):'')+
  '</section>'+
  '<section class="card"><h3>Questões deste assunto</h3>'+(q.n?'<p>'+plural(off,'questão oficial FCC','questões oficiais FCC')+(adp?' · '+adp+' FCC adaptada'+(adp>1?'s':'')+' à lei vigente (não oficial)':'')+'.</p>':'<p>Ainda não há questão oficial FCC deste assunto no banco.</p>')+(q.n<5?'<p class="mut">Poucas questões oficiais no acervo. É uma lacuna do banco, não do seu estudo.</p>':'')+(aut?'<p class="mut">Há '+aut+' questões autorais, feitas por IA, no treino do bloco. Elas não são da FCC.</p><button class="sm" data-go="autoral-q-bloco-'+a.bloco+'">Abrir treino autoral (IA)</button>':'')+'</section>'+
- ((a.materiais||[]).length?'<section class="card" id="ae-mat"><h3>Material de apoio</h3>'+(a.materiais||[]).map(m=>'<p class="ae-mt"><a href="'+esc(m.u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.t)+' ↗</a><small>'+esc(m.f)+(m.o?' · '+esc(m.o):'')+'</small></p>').join('')+'<p class="mut">Links oficiais, abertos fora do app. São apoio, não obrigação: a aula escrita cobre o assunto.</p></section>':'')+
+ ((a.materiais||[]).length?'<details class="card" id="ae-mat"><summary><b>Material de apoio opcional</b></summary>'+(a.materiais||[]).map(m=>'<p class="ae-mt"><a href="'+esc(m.u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.t)+' ↗</a><small>'+esc(m.f)+(m.o?' · '+esc(m.o):'')+'</small></p>').join('')+'<p class="mut">Links oficiais, abertos fora do app. São apoio, não obrigação: a aula escrita cobre o assunto.</p></details>':'')+
  '<section class="card"><h3>No edital</h3><p>'+esc(a.edital)+'</p></section>'+
  '<div class="ae-fim">'+(d?'<button type="button" class="btn ghost" data-ae="desfazer" data-id="'+id+'">Desfazer conclusão</button>':'<button type="button" class="btn" data-ae="concluir" data-id="'+id+'">✓ Concluir assunto</button>')+
  (o.next?'<button type="button" class="btn '+(d?'':'ghost')+'" data-go="teoria/'+o.next.id+'">Próximo assunto: '+esc(o.next.titulo)+' ›</button>':'')+'</div>');
@@ -142,7 +142,7 @@ async function ler(id,alvo){
  if(location.hash!==rota)return;
  const secs=parse(md),o=ordem(a),pf=pref(),voz='speechSynthesis' in window;
  pageWrap('videos',esc(a.titulo),
- '<div class="ae-bar" role="toolbar" aria-label="Ferramentas de leitura"><span class="ae-prog" aria-hidden="true"><i></i></span><div class="ae-tools">'+
+ '<div class="row"><button class="sm" data-go="teoria">‹ Todas as aulas</button><button class="sm" data-go="teoria/'+id+'/opcoes">Opções · vídeo e questões</button><button class="sm" data-go="teoria/'+id+'/resumo">Revisão rápida</button></div><div class="ae-bar" role="toolbar" aria-label="Ferramentas de leitura"><span class="ae-prog" aria-hidden="true"><i></i></span><div class="ae-tools">'+
  '<button data-ae="indice" aria-expanded="false">☰ Índice</button>'+
  '<button data-ae="menos" aria-label="Diminuir letra">A−</button><button data-ae="mais" aria-label="Aumentar letra">A+</button>'+
  '<button data-ae="pen" aria-pressed="false">✏ Caneta</button><button data-ae="rub" aria-pressed="false">⌫ Borracha</button>'+
@@ -154,7 +154,7 @@ async function ler(id,alvo){
   (s.s||s.l?'<div class="ae-exb">'+(s.s?'<button class="sm" data-ae="ex" data-k="s" aria-expanded="false">Explicar simples</button>':'')+(s.l?'<button class="sm" data-ae="ex" data-k="l" aria-expanded="false">Explicar para leigo</button>':'')+'<button class="sm" data-ae="nota" aria-expanded="false">Anotar</button></div>':'')+
   (s.s?'<div class="ae-expl" data-x="s" hidden><b>Simples:</b> '+inline(s.s)+'</div>':'')+(s.l?'<div class="ae-expl" data-x="l" hidden><b>Para leigo:</b> '+inline(s.l)+'</div>':'')+
   '<div class="ae-nota" hidden><textarea aria-label="Anotação desta parte" placeholder="Sua anotação sobre esta parte"></textarea></div>'+s.html+'</section>').join('')+
- '<section class="ae-sec ae-ref"><h3>Referências e fontes</h3><ul>'+(a.refs||[]).map(r=>'<li>'+inline(r)+'</li>').join('')+(a.materiais||[]).map(m=>'<li><a href="'+esc(m.u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.t)+' ↗</a> '+esc(m.f)+'</li>').join('')+'</ul><p class="mut">Texto autoral do Banco Unificado, escrito por IA (Claude) a partir da doutrina e das fontes acima. Exemplos e macetes são próprios. Corte legislativo: 30/10/2026.</p></section></article>'+
+ '<details class="ae-sec ae-ref"><summary><b>Referências e materiais opcionais</b></summary><ul>'+(a.refs||[]).map(r=>'<li>'+inline(r)+'</li>').join('')+(a.materiais||[]).map(m=>'<li><a href="'+esc(m.u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.t)+' ↗</a> '+esc(m.f)+'</li>').join('')+'</ul><p class="mut">Texto autoral do Banco Unificado, escrito por IA (Claude) a partir da doutrina e das fontes acima. Exemplos e macetes são próprios. Corte legislativo: 30/10/2026.</p></details></article>'+
  '<div class="ae-fim">'+(ids(a).length?'<button class="btn" data-go="teoria-q-'+id+'">Resolver '+plural(ids(a).length,'questão','questões')+' deste assunto</button>':'')+'<button class="btn '+(ids(a).length?'ghost':'')+'" data-ae="concluir" data-id="'+id+'">✓ Concluir assunto</button><div class="row">'+(o.prev?'<button class="sm" data-go="teoria/'+o.prev.id+'">‹ '+esc(o.prev.titulo)+'</button>':'')+(o.next?'<button class="sm" data-go="teoria/'+o.next.id+'">'+esc(o.next.titulo)+' ›</button>':'')+'</div></div>'+
  '<div class="ae-sel" hidden role="toolbar" aria-label="Marca-texto">'+Object.entries(CORES).map(([k,n])=>'<button class="c-'+k+'" data-cor="'+k+'" aria-label="'+n+'"></button>').join('')+'<button data-cor="0">Apagar</button></div>');
  live={id,rota,secs,modo:'',orig:{},falando:false};
@@ -321,6 +321,6 @@ function lista(){
  [...g].map(([d,l])=>'<section class="card ae-bloco"><h3>'+esc(d)+'</h3>'+l.map(a=>{const f=feita(a.id),s=st(a.id),q=ids(a).length;return '<button type="button" class="ae-row" data-go="teoria/'+a.id+'"><span class="ae-ck'+(f?' ok':'')+'">'+(f?'✓':a.etapa)+'</span><span><b>'+esc(a.titulo)+'</b><small>'+(f?'Concluído':s.pct?'Leitura em '+s.pct+'%':'Leitura de cerca de '+min(a.min))+' · '+plural(q,'questão FCC','questões FCC')+'</small></span><span aria-hidden="true">›</span></button>'}).join('')+'</section>').join('')+
  '<p class="mut">Aqui ficam os assuntos de teoria. Os que são só de lei continuam em Lei seca.</p>');
 }
-function page(r){dispose();const [,id,sub]=r.split('/');if(!id)return lista();return sub==='ler'||sub==='resumo'?ler(id,sub):hub(id)}
+function page(r){salvarPos();dispose();const [,id,sub]=r.split('/');if(!id)return lista();return sub==='opcoes'?hub(id):ler(id,sub||'ler')}
 return {page,set,get,concluir,has:id=>!!get(id),blocoHTML,dispose,feita,st,stats,catalogo:CAT,flush:salvarPos,_parse:parse};
 };
