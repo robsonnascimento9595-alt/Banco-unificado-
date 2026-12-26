@@ -1,7 +1,10 @@
-# Pendente de auditoria independente — Caderno 08
+# Caderno 08 — pendências de auditoria
 
-- Autoria: ChatGPT, 2026-12-26; 60 questões autorais inéditas. Não são questões da FCC.
-- Caderno e gabarito separados. Claude (ou outro revisor independente autorizado) deve receber primeiro o caderno cego, sem acesso ao gabarito nem ao JS. Registrar resposta por ID antes de comparar.
-- Verificar cada alternativa, precisão da fundamentação, normas vigentes na data de corte, ambiguidade, dificuldade, estilo FCC e duplicação semântica. Referências são pontos de conferência, não certificação de verificação individual.
-- Corrigir e reauditar divergências; registrar revisão efetivamente recebida por questão e parecer final. Sem resposta independente, manter status pendente.
-- Após aprovação, atualizar status legislativo individual, créditos e parecer; incluir script do caderno no index e retirar flag de pendência. Jamais tornar validado só para abrir o caderno.
+Correções do parecer Claude incorporadas; revisão editorial e comentários reconsolidados pelo ChatGPT em 2026-12-26. IDs e gabarito preservados.
+
+- [ ] Resolver o caderno final às cegas, sem consultar JS, gabarito nem parecer.
+- [ ] Conferir fundamento, cada alternativa, corte 30/10/2026, ambiguidades, pistas cruzadas e estilo FCC.
+- [ ] Registrar parecer independente da versão final por ID.
+- [ ] Só após aprovação real, atualizar auditoria e liberar no Banco Unificado.
+
+Relatório geral: [Parecer de reconsolidação](../PARECER-RECONSOLIDACAO-03-08.md).

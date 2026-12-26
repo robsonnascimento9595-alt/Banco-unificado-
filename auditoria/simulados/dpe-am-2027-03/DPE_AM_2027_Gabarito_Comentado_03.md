@@ -1,738 +1,683 @@
-# Gabarito comentado — Caderno 03
+# DPE-AM 2027 — Gabarito comentado 03
 
-**Não entregar este arquivo ao revisor até receber a resolução cega.** Autoria ChatGPT; gabarito preliminar, ainda não validado por outra IA. Corte 30/10/2026.
-
-## Língua Portuguesa
+Versão de trabalho; não disponibilizar ao candidato antes da prova. Revisão cruzada final pendente.
 
 **01. B — interpretação** · `dpe27-preditivo03-001`
 
-- (A) Errada: relatos pessoais substituem o conhecimento técnico. O critério correto é: A precisão de um dado não garante que ele contemple todas as condições relevantes.
+- (A) Errada: O relato de campo complementa o mapa, não o substitui.
 - (B) Correta: A precisão de um dado não garante que ele contemple todas as condições relevantes.
-- (C) Errada: o trabalho de campo prescinde de instrumentos de planejamento. O critério correto é: A precisão de um dado não garante que ele contemple todas as condições relevantes.
-- (D) Errada: os horários de funcionamento foram registrados de maneira equivocada. O critério correto é: A precisão de um dado não garante que ele contemple todas as condições relevantes.
-- (E) Errada: a precisão das distâncias é irrelevante para as visitas domiciliares. O critério correto é: A precisão de um dado não garante que ele contemple todas as condições relevantes.
+- (C) Errada: O mapa permanece como instrumento de planejamento.
+- (D) Errada: O texto afirma que os horários eram precisos.
+- (E) Errada: As distâncias são úteis; faltavam informações sobre condições de acesso.
 
 Fundamento: Texto, §§ 1–3 — texto autoral deste caderno.
 
-
-
 **02. B — interpretação** · `dpe27-preditivo03-002`
 
-- (A) Errada: tornar as impressões dos moradores o único parâmetro de decisão. O critério correto é: Ela propõe complementar as fontes, não substituí-las.
+- (A) Errada: Ela declara que não pretendia substituir o mapa.
 - (B) Correta: Ela propõe complementar as fontes, não substituí-las.
-- (C) Errada: desconsiderar as distâncias entre as unidades e os domicílios atendidos. O critério correto é: Ela propõe complementar as fontes, não substituí-las.
-- (D) Errada: uniformizar os horários das visitas independentemente das condições locais. O critério correto é: Ela propõe complementar as fontes, não substituí-las.
-- (E) Errada: refazer integralmente o mapa de ruas. O critério correto é: Ela propõe complementar as fontes, não substituí-las.
+- (C) Errada: As distâncias continuam sendo consideradas.
+- (D) Errada: O problema são as condições de acesso, não uniformizar horários.
+- (E) Errada: A proposta acrescenta dados ao mapa existente.
 
 Fundamento: Texto, § 2 — texto autoral deste caderno.
 
-
-
 **03. E — coesão** · `dpe27-preditivo03-003`
 
-- (A) Errada: simultaneidade. O critério correto é: Mutuamente indica que uma fonte corrige a outra.
-- (B) Errada: eventualidade. O critério correto é: Mutuamente indica que uma fonte corrige a outra.
-- (C) Errada: continuidade. O critério correto é: Mutuamente indica que uma fonte corrige a outra.
-- (D) Errada: proporcionalidade. O critério correto é: Mutuamente indica que uma fonte corrige a outra.
+- (A) Errada: Simultaneidade refere-se a fatos ocorridos ao mesmo tempo.
+- (B) Errada: Eventualidade exprime ocorrência possível ou ocasional.
+- (C) Errada: Continuidade indica duração, não ação de uma fonte sobre a outra.
+- (D) Errada: Proporcionalidade indica relação entre variações, não ação recíproca.
 - (E) Correta: Mutuamente indica que uma fonte corrige a outra.
 
 Fundamento: Texto, § 2 — texto autoral deste caderno.
 
-
-
 **04. D — conectivos** · `dpe27-preditivo03-004`
 
-- (A) Errada: Porquanto. O critério correto é: Contudo e entretanto são adversativos; porquanto é causal, consoante conformativo, portanto e destarte conclusivos.
-- (B) Errada: Consoante. O critério correto é: Contudo e entretanto são adversativos; porquanto é causal, consoante conformativo, portanto e destarte conclusivos.
-- (C) Errada: Destarte. O critério correto é: Contudo e entretanto são adversativos; porquanto é causal, consoante conformativo, portanto e destarte conclusivos.
+- (A) Errada: Porquanto introduz causa ou explicação.
+- (B) Errada: Consoante indica conformidade.
+- (C) Errada: Destarte introduz conclusão.
 - (D) Correta: Contudo e entretanto são adversativos; porquanto é causal, consoante conformativo, portanto e destarte conclusivos.
-- (E) Errada: Portanto. O critério correto é: Contudo e entretanto são adversativos; porquanto é causal, consoante conformativo, portanto e destarte conclusivos.
+- (E) Errada: Portanto introduz conclusão.
 
 Fundamento: Texto, § 1 — texto autoral deste caderno.
 
-
-
 **05. E — concordância** · `dpe27-preditivo03-005`
 
-- (A) Errada: Restou aos moradores alternativas pouco convenientes. O critério correto é: Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal.
-- (B) Errada: Haviam, no início da tarde, duas visitas agendadas. O critério correto é: Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal.
-- (C) Errada: Fazem três meses que os percursos foram alterados. O critério correto é: Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal.
-- (D) Errada: Deve existir, na cidade, diversos pontos de apoio. O critério correto é: Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal.
+- (A) Errada: Sujeito plural alternativas: restaram.
+- (B) Errada: Haver existencial é impessoal: havia.
+- (C) Errada: Fazer indicando tempo decorrido: faz três meses.
+- (D) Errada: Existir é pessoal: devem existir diversos pontos.
 - (E) Correta: Haver existencial é impessoal; existir e restar concordam com o sujeito; fazer temporal é impessoal.
 
 Fundamento: Norma-padrão da língua portuguesa — concordância.
 
-
-
 **06. E — crase** · `dpe27-preditivo03-006`
 
-- (A) Errada: O novo trajeto foi percorrido à partir das oito horas. O critério correto é: Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido.
-- (B) Errada: O técnico foi à pé. O critério correto é: Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido.
-- (C) Errada: A visita foi adiada devido à dificuldades logísticas. O critério correto é: Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido.
-- (D) Errada: Os dados permaneceram acessíveis à todos os técnicos. O critério correto é: Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido.
+- (A) Errada: Antes de infinitivo não ocorre artigo: a partir.
+- (B) Errada: Pé é masculino: a pé.
+- (C) Errada: Sem artigo definido plural: a dificuldades; com ele seria às dificuldades.
+- (D) Errada: Todos não admite artigo feminino: a todos.
 - (E) Correta: Retornar a + a unidade; não há artigo antes de cada, todos, infinitivo ou plural indefinido.
 
 Fundamento: Norma-padrão da língua portuguesa — crase.
 
-
-
 **07. A — regência** · `dpe27-preditivo03-007`
 
 - (A) Correta: Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.
-- (B) Errada: Os meios que os técnicos contavam eram insuficientes. O critério correto é: Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.
-- (C) Errada: As condições que a servidora aludiu eram precárias. O critério correto é: Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.
-- (D) Errada: O endereço que o morador se esqueceu foi atualizado. O critério correto é: Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.
-- (E) Errada: A via que aludiu foi fechada. O critério correto é: Referir-se a; necessitar de, aludir a, contar com, esquecer-se de.
+- (B) Errada: Contar com: os meios com que contavam.
+- (C) Errada: Aludir a: as condições a que aludiu.
+- (D) Errada: Esquecer-se de: o endereço de que se esqueceu.
+- (E) Errada: Aludir a: a via a que aludiu.
 
 Fundamento: Norma-padrão da língua portuguesa — regência.
 
-
-
 **08. B — vozes verbais** · `dpe27-preditivo03-008`
 
-- (A) Errada: A equipe passou a ser considerada pela experiência dos moradores. O critério correto é: O objeto torna-se sujeito paciente; preserva-se passou a.
+- (A) Errada: Inverte indevidamente paciente e agente.
 - (B) Correta: O objeto torna-se sujeito paciente; preserva-se passou a.
-- (C) Errada: A experiência dos moradores passara a ser considerada pela equipe. O critério correto é: O objeto torna-se sujeito paciente; preserva-se passou a.
-- (D) Errada: A experiência dos moradores seria considerada pela equipe. O critério correto é: O objeto torna-se sujeito paciente; preserva-se passou a.
-- (E) Errada: A experiência dos moradores foi considerada pela equipe desde sempre. O critério correto é: O objeto torna-se sujeito paciente; preserva-se passou a.
+- (C) Errada: Passara altera o pretérito perfeito para mais-que-perfeito.
+- (D) Errada: Seria introduz futuro do pretérito, não o início de ação passada.
+- (E) Errada: Desde sempre elimina a noção de começo expressa por passou a.
 
 Fundamento: Texto, § 2 — texto autoral deste caderno.
-
-
 
 **09. B — pontuação** · `dpe27-preditivo03-009`
 
-- (A) Errada: A equipe conseguiu, reunir os documentos necessários. O critério correto é: Adjunto adverbial inicial pode ser isolado; não se separa sujeito de verbo ou verbo de complemento.
+- (A) Errada: A vírgula separa o verbo conseguiu de seu complemento.
 - (B) Correta: Adjunto adverbial inicial pode ser isolado; não se separa sujeito de verbo ou verbo de complemento.
-- (C) Errada: Os moradores que aguardavam atendimento, receberam instruções. O critério correto é: Adjunto adverbial inicial pode ser isolado; não se separa sujeito de verbo ou verbo de complemento.
-- (D) Errada: A funcionária comunicou, aos colegas que o trajeto mudara. O critério correto é: Adjunto adverbial inicial pode ser isolado; não se separa sujeito de verbo ou verbo de complemento.
-- (E) Errada: Os moradores, receberam instruções. O critério correto é: Adjunto adverbial inicial pode ser isolado; não se separa sujeito de verbo ou verbo de complemento.
+- (C) Errada: A vírgula separa o sujeito completo de receberam.
+- (D) Errada: A vírgula separa comunicou do destinatário.
+- (E) Errada: A vírgula separa sujeito e verbo.
 
 Fundamento: Norma-padrão da língua portuguesa — pontuação.
 
-
-
 **10. D — pronomes** · `dpe27-preditivo03-010`
 
-- (A) Errada: predicativo do sujeito da oração principal. O critério correto é: O relativo retoma funcionária e é sujeito de acompanhara.
-- (B) Errada: complemento nominal do substantivo funcionária. O critério correto é: O relativo retoma funcionária e é sujeito de acompanhara.
-- (C) Errada: objeto direto da oração subordinada. O critério correto é: O relativo retoma funcionária e é sujeito de acompanhara.
+- (A) Errada: O pronome integra a subordinada, não predica o sujeito da principal.
+- (B) Errada: Não complementa um nome; pratica a ação de acompanhar.
+- (C) Errada: O objeto direto é várias visitas.
 - (D) Correta: O relativo retoma funcionária e é sujeito de acompanhara.
-- (E) Errada: adjunto adverbial da oração subordinada. O critério correto é: O relativo retoma funcionária e é sujeito de acompanhara.
+- (E) Errada: Não expressa circunstância de tempo, lugar ou modo.
 
 Fundamento: Norma-padrão da língua portuguesa — pronomes.
 
-
-
 **11. C — tempos verbais** · `dpe27-preditivo03-011`
 
-- (A) Errada: posterior a um fato ainda futuro. O critério correto é: Mais-que-perfeito indica passado anterior à sugestão.
-- (B) Errada: habitual no momento da enunciação. O critério correto é: Mais-que-perfeito indica passado anterior à sugestão.
+- (A) Errada: A ação ocorreu no passado, não depois de fato futuro.
+- (B) Errada: Não descreve hábito no presente.
 - (C) Correta: Mais-que-perfeito indica passado anterior à sugestão.
-- (D) Errada: hipotética em relação ao presente. O critério correto é: Mais-que-perfeito indica passado anterior à sugestão.
-- (E) Errada: simultânea a um acontecimento futuro. O critério correto é: Mais-que-perfeito indica passado anterior à sugestão.
+- (D) Errada: O mais-que-perfeito não expressa hipótese atual.
+- (E) Errada: Não há referência temporal futura.
 
 Fundamento: Texto, § 2 — texto autoral deste caderno.
 
+**12. C — discurso direto e indireto** · `dpe27-preditivo03-012`
 
+- (A) Errada: Inverte os termos da substituição (mapa e impressões).
+- (B) Errada: Quisera altera a relação temporal e antes acrescenta informação.
+- (C) Correta: No discurso indireto com afirmou, pretendo/quero passam a pretendia/queria; mantém-se o sentido e a relação adversativa.
+- (D) Errada: Preserva forma de discurso direto e primeira pessoa, não incorpora fala com que.
+- (E) Errada: Remove a negação inicial e inverte a intenção de complementar.
 
-**12. C — reescrita** · `dpe27-preditivo03-012`
-
-- (A) Errada: Pretendia que as impressões dispensassem o mapa. O critério correto é: Pretender equivale a ter intenção; o objeto da substituição é o mapa.
-- (B) Errada: Não admitia que as impressões complementassem o mapa. O critério correto é: Pretender equivale a ter intenção; o objeto da substituição é o mapa.
-- (C) Correta: Pretender equivale a ter intenção; o objeto da substituição é o mapa.
-- (D) Errada: Tinha a intenção de trocar as impressões pelo mapa. O critério correto é: Pretender equivale a ter intenção; o objeto da substituição é o mapa.
-- (E) Errada: Não acreditava que o mapa contivesse informações úteis. O critério correto é: Pretender equivale a ter intenção; o objeto da substituição é o mapa.
-
-Fundamento: Texto, § 2 — texto autoral deste caderno.
-
-
-
-## Legislação da Defensoria
+Fundamento: Norma-padrão da língua portuguesa — transposição de discurso.
 
 **13. D — Estrutura da DPE** · `dpe27-preditivo03-013`
 
-- (A) Errada: órgão de atuação institucional. O critério correto é: O inciso IV enumera a Ouvidoria-Geral como órgão auxiliar.
-- (B) Errada: órgão de controle externo. O critério correto é: O inciso IV enumera a Ouvidoria-Geral como órgão auxiliar.
-- (C) Errada: órgão de administração superior. O critério correto é: O inciso IV enumera a Ouvidoria-Geral como órgão auxiliar.
+- (A) Errada: Órgãos de atuação são os núcleos e defensorias enumerados no inciso II; a Ouvidoria está no IV.
+- (B) Errada: A Ouvidoria é órgão auxiliar da instituição, não órgão externo constitucional de controle.
+- (C) Errada: A administração superior está no inciso I; não inclui a Ouvidoria.
 - (D) Correta: O inciso IV enumera a Ouvidoria-Geral como órgão auxiliar.
-- (E) Errada: órgão de execução. O critério correto é: O inciso IV enumera a Ouvidoria-Geral como órgão auxiliar.
+- (E) Errada: Órgãos de execução são os defensores públicos (inciso III).
 
 Fundamento: LC federal 80/1994, art. 98.
-
-- https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html
+Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **14. E — Constituição do Amazonas** · `dpe27-preditivo03-014`
 
-- (A) Errada: a transferência da competência de nomeação ao presidente da Assembleia Legislativa. O critério correto é: O §5º determina a investidura automática do mais votado após 15 dias sem nomeação.
-- (B) Errada: a elaboração de nova lista tríplice. O critério correto é: O §5º determina a investidura automática do mais votado após 15 dias sem nomeação.
-- (C) Errada: a prorrogação indefinida do mandato do chefe anterior da instituição. O critério correto é: O §5º determina a investidura automática do mais votado após 15 dias sem nomeação.
-- (D) Errada: a designação automática do Corregedor-Geral para todo o mandato. O critério correto é: O §5º determina a investidura automática do mais votado após 15 dias sem nomeação.
+- (A) Errada: O presidente da ALEAM não recebe tal competência por decurso do prazo.
+- (B) Errada: O decurso não exige nova lista.
+- (C) Errada: A regra não prorroga o mandato anterior.
+- (D) Errada: O critério é a votação da lista tríplice, não o cargo de corregedor.
 - (E) Correta: O §5º determina a investidura automática do mais votado após 15 dias sem nomeação.
 
 Fundamento: Constituição do Amazonas, art. 102,§5º.
-
-- https://sapl.al.am.leg.br/norma/10048
+Referências de consulta: https://sapl.al.am.leg.br/norma/10048
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **15. A — Defensor Público-Geral** · `dpe27-preditivo03-015`
 
 - (A) Correta: O art. 100 confere direção, coordenação e representação ao DPG.
-- (B) Errada: ao Procurador-Geral do Estado em caráter exclusivo. O critério correto é: O art. 100 confere direção, coordenação e representação ao DPG.
-- (C) Errada: ao Ouvidor-Geral por delegação legal obrigatória. O critério correto é: O art. 100 confere direção, coordenação e representação ao DPG.
-- (D) Errada: ao Conselho Superior, por votação de seus membros. O critério correto é: O art. 100 confere direção, coordenação e representação ao DPG.
-- (E) Errada: ao presidente do Tribunal de Justiça estadual. O critério correto é: O art. 100 confere direção, coordenação e representação ao DPG.
+- (B) Errada: O PGE representa o ente estatal; o art. 100 atribui à chefia da DPE a representação institucional.
+- (C) Errada: Não há delegação obrigatória ao Ouvidor-Geral.
+- (D) Errada: O colegiado delibera em competências próprias, mas não representa a instituição nesse dispositivo.
+- (E) Errada: O Judiciário não assume a representação institucional da DPE.
 
 Fundamento: LC federal 80/1994, art. 100.
-
-- https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html
+Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **16. A — Jornada** · `dpe27-preditivo03-016`
 
 - (A) Correta: O art. 6º fixa quarenta horas semanais.
-- (B) Errada: 24 horas. O critério correto é: O art. 6º fixa quarenta horas semanais.
-- (C) Errada: 30 horas. O critério correto é: O art. 6º fixa quarenta horas semanais.
-- (D) Errada: 20 horas. O critério correto é: O art. 6º fixa quarenta horas semanais.
-- (E) Errada: 44 horas. O critério correto é: O art. 6º fixa quarenta horas semanais.
+- (B) Errada: 24 não é a carga semanal prevista no art. 6º.
+- (C) Errada: 30 não corresponde à jornada desses cargos e funções.
+- (D) Errada: 20 não é o número definido pelo dispositivo.
+- (E) Errada: A regra específica é 40, não 44 horas.
 
 Fundamento: Lei-AM 4.077/2014, art. 6.
-
-- https://sapl.al.am.leg.br/norma/8531
-
-## Conhecimentos Jurídicos e Institucionais
+Referências de consulta: https://sapl.al.am.leg.br/norma/8531
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **17. E — Igualdade material** · `dpe27-preditivo03-017`
 
-- (A) Errada: neutralidade formal. O critério correto é: A igualdade material admite medidas proporcionais para superar desigualdades reais.
-- (B) Errada: privatização do acesso à assistência jurídica estatal. O critério correto é: A igualdade material admite medidas proporcionais para superar desigualdades reais.
-- (C) Errada: renúncia ao caráter universal dos direitos fundamentais. O critério correto é: A igualdade material admite medidas proporcionais para superar desigualdades reais.
-- (D) Errada: discriminação arbitrária em razão do local de residência. O critério correto é: A igualdade material admite medidas proporcionais para superar desigualdades reais.
-- (E) Correta: A igualdade material admite medidas proporcionais para superar desigualdades reais.
+- (A) Errada: Igualdade formal é o tratamento idêntico perante a lei; aqui o tratamento é diferenciado.
+- (B) Errada: Neutralidade seria ignorar a diferença de acesso; a medida faz o contrário.
+- (C) Errada: Outorga cria ou usa outra pessoa jurídica; o serviço continua sendo da própria instituição.
+- (D) Errada: Discriminação indireta agrava a desvantagem por regra aparentemente neutra; a medida a reduz.
+- (E) Correta: Trata de modo diferente quem está em desvantagem real, na medida dessa desvantagem.
 
-Fundamento: Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 3º, III, e art. 5º, caput.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **18. A — Igualdade formal** · `dpe27-preditivo03-018`
 
-- (A) Correta: Igualdade perante a lei veda distinções arbitrárias.
-- (B) Errada: discriminação indireta em benefício do grupo predominante. O critério correto é: Igualdade perante a lei veda distinções arbitrárias.
-- (C) Errada: segregação administrativa. O critério correto é: Igualdade perante a lei veda distinções arbitrárias.
-- (D) Errada: distribuição desigual de recursos por mérito econômico. O critério correto é: Igualdade perante a lei veda distinções arbitrárias.
-- (E) Errada: reconhecimento de diferenças culturais como único critério. O critério correto é: Igualdade perante a lei veda distinções arbitrárias.
+- (A) Correta: É a igualdade perante a lei: situações equivalentes, tratamento equivalente.
+- (B) Errada: A igualdade material parte de situações desiguais e admite tratamento diferenciado.
+- (C) Errada: Discriminação positiva é tratamento favorecido e temporário para compensar desvantagem.
+- (D) Errada: Justiça distributiva trata da repartição de bens e oportunidades.
+- (E) Errada: Reconhecimento combate estigma e desvalorização de identidades.
 
-Fundamento: Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.
+Fundamento: CF, art. 5º, caput.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+**19. B — objetivos fundamentais** · `dpe27-preditivo03-019`
 
-**19. B — Justiça social** · `dpe27-preditivo03-019`
+- (A) Errada: Os fundamentos estão no art. 1º; a redução de desigualdades está no art. 3º, III.
+- (B) Correta: É objetivo fundamental expresso no art. 3º, III, da CF.
+- (C) Errada: Os princípios internacionais estão no art. 4º.
+- (D) Errada: Direitos políticos são disciplinados nos arts. 14–16.
+- (E) Errada: Os princípios administrativos expressos estão no art. 37, caput.
 
-- (A) Errada: promover o isolamento de grupos socialmente vulneráveis. O critério correto é: O art. 3º, III, prevê erradicação da pobreza e redução das desigualdades.
-- (B) Correta: O art. 3º, III, prevê erradicação da pobreza e redução das desigualdades.
-- (C) Errada: manter a distribuição inicial de oportunidades sem intervenção estatal. O critério correto é: O art. 3º, III, prevê erradicação da pobreza e redução das desigualdades.
-- (D) Errada: condicionar a proteção de direitos à capacidade contributiva individual. O critério correto é: O art. 3º, III, prevê erradicação da pobreza e redução das desigualdades.
-- (E) Errada: concentrar os serviços públicos nas regiões de maior arrecadação tributária. O critério correto é: O art. 3º, III, prevê erradicação da pobreza e redução das desigualdades.
-
-Fundamento: Constituição Federal, art. 3.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 3º, III; arts. 1º, 4º, 14 e 37.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **20. A — Reconhecimento** · `dpe27-preditivo03-020`
 
-- (A) Correta: Reconhecimento enfrenta estigmas e desvalorização social.
-- (B) Errada: concentração de serviços em grupos economicamente privilegiados. O critério correto é: Reconhecimento enfrenta estigmas e desvalorização social.
-- (C) Errada: distribuição de benefícios. O critério correto é: Reconhecimento enfrenta estigmas e desvalorização social.
-- (D) Errada: indenização compulsória por qualquer divergência de opinião. O critério correto é: Reconhecimento enfrenta estigmas e desvalorização social.
-- (E) Errada: seleção de pessoas conforme capacidade contributiva. O critério correto é: Reconhecimento enfrenta estigmas e desvalorização social.
+- (A) Correta: Políticas de reconhecimento enfrentam estigma e desvalorização de identidades.
+- (B) Errada: Redistribuição reparte bens e recursos materiais; o caso não trata disso.
+- (C) Errada: Não há indenização por dano no enunciado.
+- (D) Errada: A campanha é educativa e administrativa, não penal.
+- (E) Errada: Igualdade formal é tratamento idêntico; a campanha atua sobre um estigma específico.
 
-Fundamento: Constituição Federal, art. 1; Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-
-## Direito Administrativo
+Fundamento: CF, art. 1º, III, e art. 3º, IV; programa: políticas de distribuição e reconhecimento.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **21. B — Organização administrativa** · `dpe27-preditivo03-021`
 
-- (A) Errada: Concentração reúne atribuições em órgão único dentro da mesma pessoa. Nesta situação, Centralização é execução pela própria pessoa política.
+- (A) Errada: Concentração reúne atribuições em órgão único dentro da mesma pessoa.
 - (B) Correta: Centralização é execução pela própria pessoa política.
-- (C) Errada: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta. Nesta situação, Centralização é execução pela própria pessoa política.
-- (D) Errada: Desconcentração distribui competências dentro da mesma pessoa jurídica. Nesta situação, Centralização é execução pela própria pessoa política.
-- (E) Errada: Delegação transfere execução sem tirar a titularidade do poder concedente. Nesta situação, Centralização é execução pela própria pessoa política.
+- (C) Errada: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.
+- (D) Errada: Desconcentração distribui competências dentro da mesma pessoa jurídica.
+- (E) Errada: Delegação transfere execução sem tirar a titularidade do poder concedente.
 
 Fundamento: Doutrina administrativa — Organização administrativa.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
 
 **22. D — Administração indireta e entidades paraestatais** · `dpe27-preditivo03-022`
 
-- (A) Errada: Sociedade de economia mista deve ser S.A. com maioria pública de votos. Nesta situação, Empresa pública tem capital integralmente público e pode assumir formas societárias admitidas.
-- (B) Errada: Fundação pública de direito privado é autorizada por lei e adquire personalidade com registro. Nesta situação, Empresa pública tem capital integralmente público e pode assumir formas societárias admitidas.
-- (C) Errada: OS é entidade privada qualificada, vinculada por contrato de gestão, não integrante da Administração indireta. Nesta situação, Empresa pública tem capital integralmente público e pode assumir formas societárias admitidas.
+- (A) Errada: Economia mista: sociedade anônima, com maioria do capital votante público.
+- (B) Errada: Fundação pública de direito privado é autorizada por lei e adquire personalidade com registro.
+- (C) Errada: OS: entidade privada sem fins lucrativos qualificada, com contrato de gestão, fora da Administração indireta.
 - (D) Correta: Empresa pública tem capital integralmente público e pode assumir formas societárias admitidas.
-- (E) Errada: Autarquia é criada diretamente por lei e tem personalidade de direito público. Nesta situação, Empresa pública tem capital integralmente público e pode assumir formas societárias admitidas.
+- (E) Errada: Autarquia: criada por lei, com personalidade de direito público.
 
-Fundamento: Constituição Federal, art. 37,XIX; Decreto-Lei 200/1967, art. 5.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-- https://www.planalto.gov.br/ccivil_03/decreto-lei/del0200.htm
+Fundamento: DL 200/1967, art. 5º, II; CF, art. 37, XIX.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/decreto-lei/del0200.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **23. A — Elementos do ato administrativo** · `dpe27-preditivo03-023`
 
 - (A) Correta: Forma é o modo de exteriorização legalmente exigido para a manifestação.
-- (B) Errada: Finalidade é o fim público legal; desvio implica uso para propósito alheio. Nesta situação, Forma é o modo de exteriorização legalmente exigido para a manifestação.
-- (C) Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito. Nesta situação, Forma é o modo de exteriorização legalmente exigido para a manifestação.
-- (D) Errada: Motivo é o pressuposto de fato e de direito que justifica o ato. Nesta situação, Forma é o modo de exteriorização legalmente exigido para a manifestação.
-- (E) Errada: Competência é a atribuição legal do agente ou órgão para praticar o ato. Nesta situação, Forma é o modo de exteriorização legalmente exigido para a manifestação.
+- (B) Errada: Finalidade é o fim público legal; desvio implica uso para propósito alheio.
+- (C) Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.
+- (D) Errada: Motivo é o pressuposto de fato e de direito que justifica o ato.
+- (E) Errada: Competência é a atribuição legal do agente ou órgão para praticar o ato.
 
 Fundamento: Doutrina administrativa — Elementos do ato administrativo.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
 
 **24. C — Atributos dos atos** · `dpe27-preditivo03-024`
 
-- (A) Errada: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes. Nesta situação, Tipicidade exige correspondência a figuras previstas no direito.
-- (B) Errada: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração. Nesta situação, Tipicidade exige correspondência a figuras previstas no direito.
+- (A) Errada: Autoexecutoriedade: executar materialmente sem ordem judicial prévia.
+- (B) Errada: Veracidade: presumem-se verdadeiros os fatos declarados, não a conformidade com a lei.
 - (C) Correta: Tipicidade exige correspondência a figuras previstas no direito.
-- (D) Errada: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato. Nesta situação, Tipicidade exige correspondência a figuras previstas no direito.
-- (E) Errada: Presunção relativa de conformidade com o direito. Nesta situação, Tipicidade exige correspondência a figuras previstas no direito.
+- (D) Errada: Imperatividade: impor obrigação sem concordância do destinatário.
+- (E) Errada: Legitimidade: presume-se que o ato está conforme a lei.
 
-Fundamento: Doutrina administrativa — Atributos dos atos.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Fundamento: Doutrina: Atributos dos atos.
+Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
 
 **25. D — Extinção e saneamento de atos** · `dpe27-preditivo03-025`
 
-- (A) Errada: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais. Nesta situação, Caducidade do ato advém de norma superveniente incompatível.
-- (B) Errada: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade. Nesta situação, Caducidade do ato advém de norma superveniente incompatível.
-- (C) Errada: Cassação decorre do descumprimento superveniente das condições pelo beneficiário. Nesta situação, Caducidade do ato advém de norma superveniente incompatível.
+- (A) Errada: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais.
+- (B) Errada: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade.
+- (C) Errada: Cassação decorre do descumprimento superveniente das condições pelo beneficiário.
 - (D) Correta: Caducidade do ato advém de norma superveniente incompatível.
-- (E) Errada: Convalidação sana vício corrigível, em condições legais, com preservação do ato. Nesta situação, Caducidade do ato advém de norma superveniente incompatível.
+- (E) Errada: Convalidação sana vício corrigível, em condições legais, com preservação do ato.
 
 Fundamento: Doutrina administrativa — Extinção e saneamento de atos.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
 
 **26. D — Serviços públicos e delegação** · `dpe27-preditivo03-026`
 
-- (A) Errada: Permissão é delegação precária formalizada por contrato de adesão. Nesta situação, Concessão comum tem delegação contratual nos termos da Lei 8.987.
-- (B) Errada: Prestação centralizada ocorre pela própria pessoa política e seus órgãos. Nesta situação, Concessão comum tem delegação contratual nos termos da Lei 8.987.
-- (C) Errada: Concessão administrativa é contrato de prestação de serviços a Administração usuária direta ou indireta. Nesta situação, Concessão comum tem delegação contratual nos termos da Lei 8.987.
-- (D) Correta: Concessão comum tem delegação contratual nos termos da Lei 8.987.
-- (E) Errada: Concessão patrocinada combina tarifa e contraprestação pública. Nesta situação, Concessão comum tem delegação contratual nos termos da Lei 8.987.
+- (A) Errada: Permissão é delegação precária a pessoa física ou jurídica, mediante contrato de adesão. O consórcio é expressamente contemplado na concessão.
+- (B) Errada: O serviço passou a ser executado por consórcio contratado, não por órgão da própria Administração.
+- (C) Errada: Concessão administrativa é PPP em que a Administração é usuária direta ou indireta do serviço.
+- (D) Correta: Delegação a consórcio por prazo determinado, com risco e tarifa sem contraprestação pública, configura concessão comum.
+- (E) Errada: A concessão patrocinada envolve, além da tarifa, contraprestação pública.
 
-Fundamento: Constituição Federal, art. 175; Lei 8.987/1995, art. 2.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-- https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm
+Fundamento: Lei 8.987/1995, art. 2º, II e IV, e art. 40; Lei 11.079/2004, art. 2º, § 3º.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm, https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **27. C — Controle administrativo** · `dpe27-preditivo03-027`
 
-- (A) Errada: Controle prévio antecede o ato controlado. Nesta situação, Controle concomitante acompanha a execução do ato ou atividade.
-- (B) Errada: Controle posterior examina atos consumados. Nesta situação, Controle concomitante acompanha a execução do ato ou atividade.
+- (A) Errada: Controle prévio antecede o ato controlado.
+- (B) Errada: Controle posterior examina atos consumados.
 - (C) Correta: Controle concomitante acompanha a execução do ato ou atividade.
-- (D) Errada: Controle parlamentar é exercido pelo Poder Legislativo, diretamente ou com auxílio do Tribunal de Contas. Nesta situação, Controle concomitante acompanha a execução do ato ou atividade.
-- (E) Errada: Controle jurisdicional é exercido pelo Judiciário, mediante provocação. Nesta situação, Controle concomitante acompanha a execução do ato ou atividade.
+- (D) Errada: Controle parlamentar é exercido pelo Poder Legislativo, diretamente ou com auxílio do Tribunal de Contas.
+- (E) Errada: Controle jurisdicional é exercido pelo Judiciário, mediante provocação.
 
 Fundamento: Doutrina administrativa — Controle administrativo.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
 
 **28. E — Licitações e contratos** · `dpe27-preditivo03-028`
 
-- (A) Errada: Diálogo competitivo desenvolve alternativas em diálogos e solicita propostas finais após seu encerramento. Nesta situação, Concurso destina-se à escolha de trabalho técnico, científico ou artístico.
-- (B) Errada: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais. Nesta situação, Concurso destina-se à escolha de trabalho técnico, científico ou artístico.
-- (C) Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais. Nesta situação, Concurso destina-se à escolha de trabalho técnico, científico ou artístico.
-- (D) Errada: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais. Nesta situação, Concurso destina-se à escolha de trabalho técnico, científico ou artístico.
+- (A) Errada: Diálogo competitivo desenvolve alternativas em diálogos e solicita propostas finais após seu encerramento.
+- (B) Errada: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.
+- (C) Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.
+- (D) Errada: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.
 - (E) Correta: Concurso destina-se à escolha de trabalho técnico, científico ou artístico.
 
 Fundamento: Lei 14.133/2021, art. 6,XXXIX; Lei 14.133/2021, art. 30.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
-- https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+**29. A — sanções e inidoneidade** · `dpe27-preditivo03-029`
 
-**29. A — Sanções e procedimentos da Lei 14.133** · `dpe27-preditivo03-029`
+- (A) Correta: O art. 156, § 5º, prevê abrangência da Administração direta e indireta de todos os entes, com prazo de 3 a 6 anos.
+- (B) Errada: A inidoneidade abrange todos os entes, não apenas o ente sancionador.
+- (C) Errada: O prazo máximo da inidoneidade é seis anos; três anos é limite do impedimento.
+- (D) Errada: A sanção alcança todos os entes; a duração indicada também está incorreta.
+- (E) Errada: O mínimo e máximo legais são três e seis anos.
 
-- (A) Correta: Declaração de inidoneidade possui abrangência nacional e prazo mínimo de três e máximo de seis anos.
-- (B) Errada: Reabilitação exige requisitos cumulativos do art. 163. Nesta situação, Declaração de inidoneidade possui abrangência nacional e prazo mínimo de três e máximo de seis anos.
-- (C) Errada: Impedimento alcança o ente sancionador e dura no máximo três anos. Nesta situação, Declaração de inidoneidade possui abrangência nacional e prazo mínimo de três e máximo de seis anos.
-- (D) Errada: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º. Nesta situação, Declaração de inidoneidade possui abrangência nacional e prazo mínimo de três e máximo de seis anos.
-- (E) Errada: Advertência aplica-se exclusivamente à infração do art. 155, I, quando não couber sanção mais grave. Nesta situação, Declaração de inidoneidade possui abrangência nacional e prazo mínimo de três e máximo de seis anos.
-
-Fundamento: Lei 14.133/2021, art. 156,§5º.
-
-- https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+Fundamento: Lei 14.133/2021, arts. 155, IX, e 156, § 5º.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **30. B — Teoria dos motivos determinantes** · `dpe27-preditivo03-030`
 
-- (A) Errada: a inexistência do motivo é irrelevante sempre que o objeto seja lícito. O critério correto é: Motivos declarados vinculam validade do ato, mesmo discricionário.
+- (A) Errada: A licitude do objeto não elimina o vício no motivo declarado.
 - (B) Correta: Motivos declarados vinculam validade do ato, mesmo discricionário.
-- (C) Errada: o ato é válido por ser discricionário. O critério correto é: Motivos declarados vinculam validade do ato, mesmo discricionário.
-- (D) Errada: a decisão se converte automaticamente em ato vinculado de conteúdo equivalente. O critério correto é: Motivos declarados vinculam validade do ato, mesmo discricionário.
-- (E) Errada: a motivação falsa só tem relevância se o ato for de natureza vinculada. O critério correto é: Motivos declarados vinculam validade do ato, mesmo discricionário.
+- (C) Errada: A discricionariedade não protege o ato fundado em fato falso.
+- (D) Errada: Não existe conversão automática para ato vinculado.
+- (E) Errada: A teoria alcança também atos discricionários que foram motivados.
 
 Fundamento: Doutrina administrativa — Teoria dos motivos determinantes.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
 
 **31. C — PPP** · `dpe27-preditivo03-031`
 
-- (A) Errada: é admitida se o prazo contratual for de dez anos ou mais. O critério correto é: O inciso III veda PPP de objeto único fornecimento de mão de obra, equipamentos ou execução de obra.
-- (B) Errada: é obrigatória quando o valor estimado superar dez milhões de reais. O critério correto é: O inciso III veda PPP de objeto único fornecimento de mão de obra, equipamentos ou execução de obra.
+- (A) Errada: O prazo não afasta a vedação de objeto exclusivo.
+- (B) Errada: Valor superior ao mínimo não torna obrigatória nem válida a PPP de mão de obra.
 - (C) Correta: O inciso III veda PPP de objeto único fornecimento de mão de obra, equipamentos ou execução de obra.
-- (D) Errada: é admitida para qualquer objeto. O critério correto é: O inciso III veda PPP de objeto único fornecimento de mão de obra, equipamentos ou execução de obra.
-- (E) Errada: é permitida desde que o contrato não inclua execução de obra pública. O critério correto é: O inciso III veda PPP de objeto único fornecimento de mão de obra, equipamentos ou execução de obra.
+- (D) Errada: O art. 2º, § 4º, lista objetos exclusivos vedados.
+- (E) Errada: A ausência de obra não sana a vedação ao objeto exclusivo.
 
 Fundamento: Lei 11.079/2004, art. 2,§4º.
-
-- https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **32. B — Contratação direta** · `dpe27-preditivo03-032`
 
-- (A) Errada: é modalidade licitatória com fases obrigatórias idênticas às da concorrência. O critério correto é: Art. 72 prevê documentos, razão da escolha, justificativa de preço, autorização, entre outros.
+- (A) Errada: Dispensa e inexigibilidade são hipóteses de contratação direta, não modalidades licitatórias.
 - (B) Correta: Art. 72 prevê documentos, razão da escolha, justificativa de preço, autorização, entre outros.
-- (C) Errada: dispensa justificativa de preço porque não há competição entre licitantes. O critério correto é: Art. 72 prevê documentos, razão da escolha, justificativa de preço, autorização, entre outros.
-- (D) Errada: impede a divulgação do ato autorizador e do extrato decorrente. O critério correto é: Art. 72 prevê documentos, razão da escolha, justificativa de preço, autorização, entre outros.
-- (E) Errada: prescinde da razão de escolha do contratado se a autoridade decidir verbalmente. O critério correto é: Art. 72 prevê documentos, razão da escolha, justificativa de preço, autorização, entre outros.
+- (C) Errada: O art. 72, VII, exige justificativa de preço.
+- (D) Errada: O parágrafo único exige divulgação do ato ou extrato em sítio oficial.
+- (E) Errada: A razão de escolha do contratado é exigida pelo inciso VI.
 
 Fundamento: Lei 14.133/2021, art. 72.
-
-- https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **33. A — Controle externo** · `dpe27-preditivo03-033`
 
 - (A) Correta: Arts. 70 e 71: Congresso titular do controle externo, auxiliado pelo TCU.
-- (B) Errada: Ministério Público Federal, em substituição integral ao Congresso Nacional. O critério correto é: Arts. 70 e 71: Congresso titular do controle externo, auxiliado pelo TCU.
-- (C) Errada: Tribunal de Contas da União, isoladamente. O critério correto é: Arts. 70 e 71: Congresso titular do controle externo, auxiliado pelo TCU.
-- (D) Errada: Supremo Tribunal Federal, com apoio das comissões internas da Câmara. O critério correto é: Arts. 70 e 71: Congresso titular do controle externo, auxiliado pelo TCU.
-- (E) Errada: Poder Executivo, com auxílio da Controladoria, excluída a atuação legislativa. O critério correto é: Arts. 70 e 71: Congresso titular do controle externo, auxiliado pelo TCU.
+- (B) Errada: O MP não substitui o Congresso no controle externo.
+- (C) Errada: O TCU auxilia o Congresso, a quem se atribui o controle externo.
+- (D) Errada: O STF não é o titular dessa fiscalização parlamentar.
+- (E) Errada: O controle do Executivo é interno; não exclui o Legislativo.
 
 Fundamento: Constituição Federal, art. 70; Constituição Federal, art. 71.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-
-## Direito Constitucional
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **34. E — Princípios fundamentais** · `dpe27-preditivo03-034`
 
-- (A) Errada: A dignidade reconhece o valor inerente de cada pessoa. Nesta situação, O pluralismo político protege a diversidade de ideias e projetos políticos.
-- (B) Errada: A soberania diz respeito à autoridade própria do Estado. Nesta situação, O pluralismo político protege a diversidade de ideias e projetos políticos.
-- (C) Errada: O art. 1º, IV, reúne os valores sociais do trabalho e da livre iniciativa. Nesta situação, O pluralismo político protege a diversidade de ideias e projetos políticos.
-- (D) Errada: A cidadania relaciona-se à participação na vida política e à condição de titular de direitos. Nesta situação, O pluralismo político protege a diversidade de ideias e projetos políticos.
+- (A) Errada: A dignidade reconhece o valor inerente de cada pessoa.
+- (B) Errada: A soberania diz respeito à autoridade própria do Estado.
+- (C) Errada: O art. 1º, IV, reúne os valores sociais do trabalho e da livre iniciativa.
+- (D) Errada: A cidadania relaciona-se à participação na vida política e à condição de titular de direitos.
 - (E) Correta: O pluralismo político protege a diversidade de ideias e projetos políticos.
 
 Fundamento: Constituição Federal, art. 1.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **35. A — Relações internacionais** · `dpe27-preditivo03-035`
 
 - (A) Correta: O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.
-- (B) Errada: Autodeterminação dos povos consta do art. 4º, III. Nesta situação, O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.
-- (C) Errada: A solução pacífica dos conflitos é princípio do art. 4º. Nesta situação, O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.
-- (D) Errada: Independência nacional é princípio das relações internacionais. Nesta situação, O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.
-- (E) Errada: A prevalência dos direitos humanos é princípio internacional expresso. Nesta situação, O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade.
+- (B) Errada: Autodeterminação dos povos consta do art. 4º, III.
+- (C) Errada: A solução pacífica dos conflitos é princípio do art. 4º.
+- (D) Errada: Independência nacional é princípio das relações internacionais.
+- (E) Errada: A prevalência dos direitos humanos é princípio internacional expresso.
 
 Fundamento: Constituição Federal, art. 4.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **36. D — Direitos e garantias** · `dpe27-preditivo03-036`
 
-- (A) Errada: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal. Nesta situação, A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.
-- (B) Errada: É inviolável a liberdade de consciência e crença, assegurado o exercício dos cultos. Nesta situação, A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.
-- (C) Errada: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização. Nesta situação, A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.
+- (A) Errada: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal.
+- (B) Errada: É inviolável a liberdade de consciência e crença, assegurado o exercício dos cultos.
+- (C) Errada: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.
 - (D) Correta: A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.
-- (E) Errada: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI. Nesta situação, A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.
+- (E) Errada: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.
 
 Fundamento: Constituição Federal, art. 5,XXXIV,a.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **37. E — Garantias processuais** · `dpe27-preditivo03-037`
 
-- (A) Errada: O juiz natural impede tribunais de exceção e exige autoridade competente. Nesta situação, A regra do inciso LVII estabelece a presunção de não culpabilidade.
-- (B) Errada: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade. Nesta situação, A regra do inciso LVII estabelece a presunção de não culpabilidade.
-- (C) Errada: A lei não excluirá da apreciação judicial lesão ou ameaça a direito. Nesta situação, A regra do inciso LVII estabelece a presunção de não culpabilidade.
-- (D) Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos. Nesta situação, A regra do inciso LVII estabelece a presunção de não culpabilidade.
+- (A) Errada: O juiz natural impede tribunais de exceção e exige autoridade competente.
+- (B) Errada: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.
+- (C) Errada: Inafastabilidade: a lei não excluirá do Judiciário lesão ou ameaça a direito.
+- (D) Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos.
 - (E) Correta: A regra do inciso LVII estabelece a presunção de não culpabilidade.
 
-Fundamento: Constituição Federal, art. 5,LVII.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 5º, LVII.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **38. C — Direitos sociais** · `dpe27-preditivo03-038`
 
-- (A) Errada: O inciso XV assegura repouso semanal remunerado. Nesta situação, O inciso XVIII prevê licença à gestante por 120 dias.
-- (B) Errada: O inciso VIII disciplina o décimo terceiro salário. Nesta situação, O inciso XVIII prevê licença à gestante por 120 dias.
-- (C) Correta: O inciso XVIII prevê licença à gestante por 120 dias.
-- (D) Errada: O art. 7º, II, prevê seguro-desemprego em caso de desemprego involuntário. Nesta situação, O inciso XVIII prevê licença à gestante por 120 dias.
-- (E) Errada: O inciso XVII estabelece férias anuais remuneradas acrescidas de pelo menos um terço. Nesta situação, O inciso XVIII prevê licença à gestante por 120 dias.
+- (A) Errada: O prazo constitucional é de 120 dias.
+- (B) Errada: O salário também é preservado.
+- (C) Correta: Reproduz o art. 7º, XVIII.
+- (D) Errada: 180 dias não é o prazo da Constituição; a prorrogação vem de lei específica.
+- (E) Errada: O prazo está fixado na própria Constituição.
 
-Fundamento: Constituição Federal, art. 7,XVIII.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 7º, XVIII.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **39. C — Nacionalidade e direitos políticos** · `dpe27-preditivo03-039`
 
-- (A) Errada: O nascido no Brasil é nato, salvo filhos de estrangeiros a serviço do país de origem. Nesta situação, Alistamento e voto são obrigatórios aos maiores de dezoito anos, ressalvadas hipóteses constitucionais de facultatividade e vedação.
-- (B) Errada: Alistamento e voto são facultativos aos maiores de dezesseis e menores de dezoito anos. Nesta situação, Alistamento e voto são obrigatórios aos maiores de dezoito anos, ressalvadas hipóteses constitucionais de facultatividade e vedação.
-- (C) Correta: Alistamento e voto são obrigatórios aos maiores de dezoito anos, ressalvadas hipóteses constitucionais de facultatividade e vedação.
-- (D) Errada: O art. 12, II, b, prevê naturalização extraordinária mediante requerimento. Nesta situação, Alistamento e voto são obrigatórios aos maiores de dezoito anos, ressalvadas hipóteses constitucionais de facultatividade e vedação.
-- (E) Errada: Estrangeiros e conscritos durante serviço militar obrigatório são inalistáveis. Nesta situação, Alistamento e voto são obrigatórios aos maiores de dezoito anos, ressalvadas hipóteses constitucionais de facultatividade e vedação.
+- (A) Errada: Facultativo é para analfabetos, maiores de 70 e pessoas entre 16 e 18 anos.
+- (B) Errada: O voto segue a mesma regra do alistamento: obrigatório.
+- (C) Correta: Maior de 18 anos, alfabetizada e com menos de 70: regra do art. 14, § 1º, I.
+- (D) Errada: A Constituição não separa alistamento facultativo de voto obrigatório.
+- (E) Errada: A vedação atinge estrangeiros e conscritos; naturalizado é brasileiro.
 
-Fundamento: Constituição Federal, art. 14,§1º,I.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 14, §§ 1º e 2º.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **40. D — Competências federativas** · `dpe27-preditivo03-040`
 
-- (A) Errada: Direito financeiro é tema de competência legislativa concorrente do art. 24, I. Nesta situação, O art. 30, I, confere aos Municípios competência para legislar sobre interesse local.
-- (B) Errada: O art. 22, I, confere à União competência privativa para legislar sobre direito civil. Nesta situação, O art. 30, I, confere aos Municípios competência para legislar sobre interesse local.
-- (C) Errada: O art. 23, VI, atribui a todos os entes competência comum. Nesta situação, O art. 30, I, confere aos Municípios competência para legislar sobre interesse local.
+- (A) Errada: Concorrente: União, Estados e DF legislam, cabendo à União as normas gerais (art. 24).
+- (B) Errada: Privativa: só a União legisla, salvo autorização aos Estados por lei complementar (art. 22).
+- (C) Errada: Comum: atuação material de todos os entes (art. 23).
 - (D) Correta: O art. 30, I, confere aos Municípios competência para legislar sobre interesse local.
-- (E) Errada: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear. Nesta situação, O art. 30, I, confere aos Municípios competência para legislar sobre interesse local.
+- (E) Errada: Exclusiva: atuação material só da União (art. 21).
 
-Fundamento: Constituição Federal, art. 30,I.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 30, I.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **41. D — Administração pública** · `dpe27-preditivo03-041`
 
-- (A) Errada: Publicidade institucional não pode caracterizar promoção pessoal de autoridades. Nesta situação, A Administração está vinculada à ordem jurídica.
-- (B) Errada: Eficiência orienta o melhor uso dos recursos e resultados do serviço. Nesta situação, A Administração está vinculada à ordem jurídica.
-- (C) Errada: Moralidade exige atuação proba, ética e leal, além da mera forma. Nesta situação, A Administração está vinculada à ordem jurídica.
+- (A) Errada: Impessoalidade: tratar sem favorecer nem perseguir e sem promoção pessoal.
+- (B) Errada: Eficiência: melhor resultado com o uso adequado dos recursos.
+- (C) Errada: Moralidade: agir com probidade, lealdade e boa-fé.
 - (D) Correta: A Administração está vinculada à ordem jurídica.
-- (E) Errada: Publicidade promove transparência e conhecimento dos atos. Nesta situação, A Administração está vinculada à ordem jurídica.
+- (E) Errada: Publicidade: divulgar os atos, salvo sigilo legal.
 
-Fundamento: Constituição Federal, art. 37.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 37, caput.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **42. E — Servidores públicos** · `dpe27-preditivo03-042`
 
-- (A) Errada: O inciso IX autoriza contratação temporária na hipótese legal. Nesta situação, Funções de confiança são exclusivas de ocupantes de cargo efetivo.
-- (B) Errada: O art. 41 prevê estabilidade após três anos e avaliação especial. Nesta situação, Funções de confiança são exclusivas de ocupantes de cargo efetivo.
-- (C) Errada: Cargo em comissão é de livre nomeação e exoneração, conforme requisitos constitucionais, com percentual de carreira nos casos previstos em lei. Nesta situação, Funções de confiança são exclusivas de ocupantes de cargo efetivo.
-- (D) Errada: Investidura exige concurso de provas ou provas e títulos, exceto cargo em comissão de livre nomeação e exoneração. Nesta situação, Funções de confiança são exclusivas de ocupantes de cargo efetivo.
+- (A) Errada: O inciso IX autoriza contratação temporária na hipótese legal.
+- (B) Errada: O art. 41 prevê estabilidade após três anos e avaliação especial.
+- (C) Errada: Cargo em comissão é de livre nomeação e exoneração, conforme requisitos constitucionais, com percentual de carreira nos casos previstos em lei.
+- (D) Errada: Investidura exige concurso de provas ou provas e títulos, exceto cargo em comissão de livre nomeação e exoneração.
 - (E) Correta: Funções de confiança são exclusivas de ocupantes de cargo efetivo.
 
 Fundamento: Constituição Federal, art. 37,V.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **43. A — Poder Legislativo** · `dpe27-preditivo03-043`
 
 - (A) Correta: Art. 49, V: controle político-legislativo do Congresso.
-- (B) Errada: O TCU aprecia contas do Presidente e emite parecer; o Congresso julga. Nesta situação, Art. 49, V: controle político-legislativo do Congresso.
-- (C) Errada: A Câmara autoriza a instauração nos termos do art. 51, I. Nesta situação, Art. 49, V: controle político-legislativo do Congresso.
-- (D) Errada: O art. 52, I, atribui ao Senado julgamento de crimes de responsabilidade do Presidente. Nesta situação, Art. 49, V: controle político-legislativo do Congresso.
-- (E) Errada: A CPI investiga fato determinado por prazo certo e pode encaminhar conclusões ao MP. Nesta situação, Art. 49, V: controle político-legislativo do Congresso.
+- (B) Errada: O TCU auxilia o Congresso no controle externo: emite parecer sobre as contas do Presidente e julga as dos administradores (art. 71).
+- (C) Errada: À Câmara cabem as matérias do art. 51, como autorizar, por dois terços, a instauração de processo contra o Presidente.
+- (D) Errada: Ao Senado cabem as matérias do art. 52, como processar e julgar o Presidente nos crimes de responsabilidade.
+- (E) Errada: A CPI investiga fato determinado, por prazo certo, a pedido de um terço dos membros (art. 58, § 3º).
 
-Fundamento: Constituição Federal, art. 49,V.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 49, V.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **44. E — Poder Executivo e Judiciário** · `dpe27-preditivo03-044`
 
-- (A) Errada: O STF é o guardião da Constituição. Nesta situação, O CNJ exerce controle administrativo e disciplinar, não revisão jurisdicional de sentenças.
-- (B) Errada: O art. 84, IV, atribui a competência ao Presidente. Nesta situação, O CNJ exerce controle administrativo e disciplinar, não revisão jurisdicional de sentenças.
-- (C) Errada: TCU julga contas de administradores, na forma do art. 71, II. Nesta situação, O CNJ exerce controle administrativo e disciplinar, não revisão jurisdicional de sentenças.
-- (D) Errada: O art. 105, I, i, atribui ao STJ. Nesta situação, O CNJ exerce controle administrativo e disciplinar, não revisão jurisdicional de sentenças.
+- (A) Errada: Ao STF cabe, precipuamente, a guarda da Constituição (art. 102).
+- (B) Errada: Ao Presidente cabem as matérias do art. 84, como sancionar leis e expedir decretos.
+- (C) Errada: O TCU auxilia o Congresso no controle externo: emite parecer sobre as contas do Presidente e julga as dos administradores (art. 71).
+- (D) Errada: Ao STJ cabem as matérias do art. 105, como homologar sentenças estrangeiras e conceder exequatur.
 - (E) Correta: O CNJ exerce controle administrativo e disciplinar, não revisão jurisdicional de sentenças.
 
-Fundamento: Constituição Federal, art. 103-B,§4º.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 103-B, § 4º.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **45. C — Processo Legislativo** · `dpe27-preditivo03-045`
 
-- (A) Errada: PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas. Nesta situação, Leis delegadas são elaboradas pelo Presidente por delegação legislativa.
-- (B) Errada: A medida provisória tem força de lei e deve observar art. 62. Nesta situação, Leis delegadas são elaboradas pelo Presidente por delegação legislativa.
-- (C) Correta: Leis delegadas são elaboradas pelo Presidente por delegação legislativa.
-- (D) Errada: Lei ordinária segue em regra maioria simples com quórum de presença. Nesta situação, Leis delegadas são elaboradas pelo Presidente por delegação legislativa.
-- (E) Errada: Leis complementares exigem maioria absoluta. Nesta situação, Leis delegadas são elaboradas pelo Presidente por delegação legislativa.
+- (A) Errada: Decreto legislativo veicula as matérias do art. 49; aqui a forma é resolução.
+- (B) Errada: A delegação não é feita por lei.
+- (C) Correta: Art. 68, § 2º: resolução que especifica o conteúdo e os termos do exercício.
+- (D) Errada: A resolução é do Congresso, não de uma só Casa.
+- (E) Errada: As Mesas promulgam emendas; não delegam competência legislativa.
 
-Fundamento: Constituição Federal, art. 68.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Fundamento: CF, art. 68, § 2º.
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **46. B — Finanças Públicas e Ordem Econômica** · `dpe27-preditivo03-046`
 
-- (A) Errada: LOA compreende os orçamentos fiscal, de investimento e seguridade. Nesta situação, O PPA estabelece diretrizes, objetivos e metas regionalizados nas matérias previstas.
+- (A) Errada: LOA compreende os orçamentos fiscal, de investimento e seguridade.
 - (B) Correta: O PPA estabelece diretrizes, objetivos e metas regionalizados nas matérias previstas.
-- (C) Errada: Crédito especial destina-se a despesa sem dotação orçamentária específica. Nesta situação, O PPA estabelece diretrizes, objetivos e metas regionalizados nas matérias previstas.
-- (D) Errada: Programação financeira organiza execução e fluxo de desembolsos. Nesta situação, O PPA estabelece diretrizes, objetivos e metas regionalizados nas matérias previstas.
-- (E) Errada: LDO orienta a elaboração da LOA. Nesta situação, O PPA estabelece diretrizes, objetivos e metas regionalizados nas matérias previstas.
+- (C) Errada: Crédito especial destina-se a despesa sem dotação orçamentária específica.
+- (D) Errada: Programação financeira organiza execução e fluxo de desembolsos.
+- (E) Errada: LDO orienta a elaboração da LOA.
 
 Fundamento: Constituição Federal, art. 165,§1º.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **47. C — Nacionalidade** · `dpe27-preditivo03-047`
 
-- (A) Errada: veda o ingresso de naturalizados em qualquer cargo eletivo federal. O critério correto é: Deputado Federal não é cargo privativo de nato; a presidência da Câmara é.
-- (B) Errada: permite o exercício somente após quinze anos da naturalização obtida. O critério correto é: Deputado Federal não é cargo privativo de nato; a presidência da Câmara é.
+- (A) Errada: Naturalizados podem disputar cargos não privativos de nato.
+- (B) Errada: Não existe carência constitucional de quinze anos após a naturalização para esse cargo.
 - (C) Correta: Deputado Federal não é cargo privativo de nato; a presidência da Câmara é.
-- (D) Errada: reserva a condição de Deputado Federal aos natos e equiparados portugueses. O critério correto é: Deputado Federal não é cargo privativo de nato; a presidência da Câmara é.
-- (E) Errada: reserva o cargo a brasileiros natos. O critério correto é: Deputado Federal não é cargo privativo de nato; a presidência da Câmara é.
+- (D) Errada: Não há essa reserva a natos e portugueses; o naturalizado pode candidatar-se.
+- (E) Errada: O cargo privativo de nato é o de Presidente da Câmara, não o de Deputado Federal.
 
 Fundamento: Constituição Federal, art. 12,§3º.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **48. B — Competências** · `dpe27-preditivo03-048`
 
-- (A) Errada: pode editar apenas regulamentos administrativos, não leis em sentido formal. O critério correto é: O §3º autoriza competência plena; lei federal superveniente suspende eficácia do estadual no que for contrário.
+- (A) Errada: O § 3º permite editar leis, não apenas regulamentos.
 - (B) Correta: O §3º autoriza competência plena; lei federal superveniente suspende eficácia do estadual no que for contrário.
-- (C) Errada: fica impedido de legislar até que haja edição de normas gerais pela União. O critério correto é: O §3º autoriza competência plena; lei federal superveniente suspende eficácia do estadual no que for contrário.
-- (D) Errada: exerce competência plena, revogando automaticamente futura lei geral federal. O critério correto é: O §3º autoriza competência plena; lei federal superveniente suspende eficácia do estadual no que for contrário.
-- (E) Errada: depende de autorização por resolução específica do Senado Federal. O critério correto é: O §3º autoriza competência plena; lei federal superveniente suspende eficácia do estadual no que for contrário.
+- (C) Errada: A ausência de normas gerais federais permite competência plena estadual.
+- (D) Errada: Lei federal superveniente suspende eficácia da lei estadual no que lhe for contrário; não ocorre revogação da lei federal.
+- (E) Errada: Não há exigência de resolução do Senado para essa competência.
 
 Fundamento: Constituição Federal, art. 24,§§1–4.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **49. B — Poder Judiciário** · `dpe27-preditivo03-049`
 
-- (A) Errada: cinco anos de exercício. O critério correto é: A vitaliciedade no primeiro grau é adquirida após dois anos; estabilidade de servidor é instituto diverso.
+- (A) Errada: Cinco anos não é o prazo constitucional do primeiro grau.
 - (B) Correta: A vitaliciedade no primeiro grau é adquirida após dois anos; estabilidade de servidor é instituto diverso.
-- (C) Errada: três anos de exercício. O critério correto é: A vitaliciedade no primeiro grau é adquirida após dois anos; estabilidade de servidor é instituto diverso.
-- (D) Errada: um ano de exercício. O critério correto é: A vitaliciedade no primeiro grau é adquirida após dois anos; estabilidade de servidor é instituto diverso.
-- (E) Errada: quatro anos de exercício. O critério correto é: A vitaliciedade no primeiro grau é adquirida após dois anos; estabilidade de servidor é instituto diverso.
+- (C) Errada: Três anos é prazo associado à estabilidade do servidor efetivo, não à vitaliciedade judicial de primeiro grau.
+- (D) Errada: Um ano não completa o biênio exigido.
+- (E) Errada: Quatro anos supera o biênio constitucional.
 
 Fundamento: Constituição Federal, art. 95,I.
-
-- https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
-
-## Administração
+Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+Vigência exigível: 30/10/2026; confirmação final pendente.
 
 **50. E — Funções administrativas** · `dpe27-preditivo03-050`
 
-- (A) Errada: Organizar é estruturar recursos, tarefas e responsabilidades. Nesta situação, Planejar é definir objetivos e caminhos antes da execução.
-- (B) Errada: Direção envolve liderança, comunicação e motivação para execução. Nesta situação, Planejar é definir objetivos e caminhos antes da execução.
-- (C) Errada: Coordenação integra esforços de unidades para que atuem de maneira articulada. Nesta situação, Planejar é definir objetivos e caminhos antes da execução.
-- (D) Errada: Controle mede resultados, compara padrões e corrige desvios. Nesta situação, Planejar é definir objetivos e caminhos antes da execução.
+- (A) Errada: Organizar é estruturar recursos, tarefas e responsabilidades.
+- (B) Errada: Direção envolve liderança, comunicação e motivação para execução.
+- (C) Errada: Coordenação integra esforços de unidades para que atuem de maneira articulada.
+- (D) Errada: Controle mede resultados, compara padrões e corrige desvios.
 - (E) Correta: Planejar é definir objetivos e caminhos antes da execução.
 
 Fundamento: Doutrina administrativa — Funções administrativas.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/0f129bf5-c0ae-4c99-b320-4c349937969c/content
 
 **51. D — Planejamento organizacional** · `dpe27-preditivo03-051`
 
-- (A) Errada: Controle estratégico acompanha e ajusta a execução da estratégia. Nesta situação, Operacional detalha atividades e procedimentos de curto prazo.
-- (B) Errada: Estratégico abrange a organização e ambiente em horizonte amplo. Nesta situação, Operacional detalha atividades e procedimentos de curto prazo.
-- (C) Errada: Tático desdobra estratégia em planos das áreas organizacionais. Nesta situação, Operacional detalha atividades e procedimentos de curto prazo.
+- (A) Errada: Controle estratégico acompanha e ajusta a execução da estratégia.
+- (B) Errada: Estratégico abrange a organização e ambiente em horizonte amplo.
+- (C) Errada: Tático desdobra estratégia em planos das áreas organizacionais.
 - (D) Correta: Operacional detalha atividades e procedimentos de curto prazo.
-- (E) Errada: Análise externa identifica oportunidades e ameaças fora da organização. Nesta situação, Operacional detalha atividades e procedimentos de curto prazo.
+- (E) Errada: Análise externa identifica oportunidades e ameaças fora da organização.
 
 Fundamento: Doutrina administrativa — Planejamento organizacional.
-
-- https://repositorio.enap.gov.br/server/api/core/bitstreams/0f129bf5-c0ae-4c99-b320-4c349937969c/content
+Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/0f129bf5-c0ae-4c99-b320-4c349937969c/content
 
 **52. A — Qualidade e desempenho** · `dpe27-preditivo03-052`
 
 - (A) Correta: Eficácia é o alcance dos objetivos ou metas.
-- (B) Errada: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade. Nesta situação, Eficácia é o alcance dos objetivos ou metas.
-- (C) Errada: Conformidade mede aderência a requisitos, não necessariamente alcance de metas ou impactos. Nesta situação, Eficácia é o alcance dos objetivos ou metas.
-- (D) Errada: Economicidade considera custo dos recursos preservada a qualidade necessária. Nesta situação, Eficácia é o alcance dos objetivos ou metas.
-- (E) Errada: Eficiência relaciona recursos utilizados e resultados entregues. Nesta situação, Eficácia é o alcance dos objetivos ou metas.
+- (B) Errada: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade.
+- (C) Errada: Conformidade mede aderência a requisitos, não necessariamente alcance de metas ou impactos.
+- (D) Errada: Economicidade considera custo dos recursos preservada a qualidade necessária.
+- (E) Errada: Eficiência relaciona recursos utilizados e resultados entregues.
 
 Fundamento: Doutrina administrativa — Qualidade e desempenho.
-
-- https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf
+Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf, https://www.manaus.am.gov.br/semed/wp-content/uploads/sites/3/2025/11/Manual-de-Melhoria-dos-Processos.pdf
 
 **53. C — Ferramentas de qualidade e processos** · `dpe27-preditivo03-053`
 
-- (A) Errada: PDCA significa Plan, Do, Check, Act. Nesta situação, Fluxograma representa etapas, conexões e decisões de um fluxo.
-- (B) Errada: Ishikawa organiza causas potenciais de um efeito. Nesta situação, Fluxograma representa etapas, conexões e decisões de um fluxo.
+- (A) Errada: PDCA significa Plan, Do, Check, Act.
+- (B) Errada: Ishikawa organiza causas potenciais de um efeito.
 - (C) Correta: Fluxograma representa etapas, conexões e decisões de um fluxo.
-- (D) Errada: 5W2H estrutura ações mediante sete perguntas. Nesta situação, Fluxograma representa etapas, conexões e decisões de um fluxo.
-- (E) Errada: Pareto ordena categorias, permitindo priorização das causas mais relevantes. Nesta situação, Fluxograma representa etapas, conexões e decisões de um fluxo.
+- (D) Errada: 5W2H estrutura ações mediante sete perguntas.
+- (E) Errada: Pareto ordena categorias, permitindo priorização das causas mais relevantes.
 
 Fundamento: Doutrina administrativa — Ferramentas de qualidade e processos.
-
-- https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf
+Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf, https://www.manaus.am.gov.br/semed/wp-content/uploads/sites/3/2025/11/Manual-de-Melhoria-dos-Processos.pdf
 
 **54. E — Motivação** · `dpe27-preditivo03-054`
 
-- (A) Errada: Necessidade de realização envolve busca de excelência e desafios. Nesta situação, Fatores motivacionais relacionam-se ao conteúdo e à satisfação.
-- (B) Errada: Fatores higiênicos estão ligados ao contexto e evitam insatisfação. Nesta situação, Fatores motivacionais relacionam-se ao conteúdo e à satisfação.
-- (C) Errada: Afiliação refere-se ao desejo de pertencimento e boas relações. Nesta situação, Fatores motivacionais relacionam-se ao conteúdo e à satisfação.
-- (D) Errada: Poder refere-se à intenção de influenciar pessoas ou contextos. Nesta situação, Fatores motivacionais relacionam-se ao conteúdo e à satisfação.
-- (E) Correta: Fatores motivacionais relacionam-se ao conteúdo e à satisfação.
+- (A) Errada: Higiênicos são os do contexto (salário, chefia, condições físicas).
+- (B) Errada: Necessidade social é categoria de Maslow.
+- (C) Errada: Expectativa é conceito de Vroom.
+- (D) Errada: Instrumentalidade é conceito de Vroom.
+- (E) Correta: Ligados ao conteúdo do trabalho, geram satisfação.
 
-Fundamento: Doutrina administrativa — Motivação.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Fundamento: Doutrina: Herzberg, teoria dos dois fatores.
+Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf
 
 **55. C — Liderança** · `dpe27-preditivo03-055`
 
-- (A) Errada: Transacional baseia-se em trocas, recompensas contingentes e gestão por exceção. Nesta situação, Transformacional inspira, estimula e considera individualmente seguidores.
-- (B) Errada: Democrática envolve participação e diálogo com a equipe. Nesta situação, Transformacional inspira, estimula e considera individualmente seguidores.
+- (A) Errada: Transacional baseia-se em trocas, recompensas contingentes e gestão por exceção.
+- (B) Errada: Democrática envolve participação e diálogo com a equipe.
 - (C) Correta: Transformacional inspira, estimula e considera individualmente seguidores.
-- (D) Errada: Autocrática concentra decisões no líder. Nesta situação, Transformacional inspira, estimula e considera individualmente seguidores.
-- (E) Errada: Liberal atribui elevada liberdade de decisão à equipe e mínima intervenção. Nesta situação, Transformacional inspira, estimula e considera individualmente seguidores.
+- (D) Errada: Autocrática concentra decisões no líder.
+- (E) Errada: Liberal atribui elevada liberdade de decisão à equipe e mínima intervenção.
 
 Fundamento: Doutrina administrativa — Liderança.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf
 
 **56. C — Materiais e patrimônio** · `dpe27-preditivo03-056`
 
-- (A) Errada: Ponto de pedido indica quando iniciar nova aquisição. Nesta situação, Estoque de segurança protege contra incerteza de consumo ou suprimento.
-- (B) Errada: Tombamento identifica e registra bem permanente no controle patrimonial. Nesta situação, Estoque de segurança protege contra incerteza de consumo ou suprimento.
+- (A) Errada: Ponto de pedido indica quando iniciar nova aquisição.
+- (B) Errada: Tombamento identifica e registra bem permanente no controle patrimonial.
 - (C) Correta: Estoque de segurança protege contra incerteza de consumo ou suprimento.
-- (D) Errada: Inventário físico confere existência e quantidades reais com registros. Nesta situação, Estoque de segurança protege contra incerteza de consumo ou suprimento.
-- (E) Errada: ABC classifica itens segundo relevância econômica acumulada. Nesta situação, Estoque de segurança protege contra incerteza de consumo ou suprimento.
+- (D) Errada: Inventário físico confere existência e quantidades reais com registros.
+- (E) Errada: ABC classifica itens segundo relevância econômica acumulada.
 
 Fundamento: Doutrina administrativa — Materiais e patrimônio.
-
-- https://www.ba.gov.br/administracao/sites/site-saeb/files/migracao_2024/uploads/Manual_de_Gestao_de_Material_em_Almoxarifado.pdf
+Referências de consulta: https://www.ba.gov.br/administracao/sites/site-saeb/files/migracao_2024/uploads/Manual_de_Gestao_de_Material_em_Almoxarifado.pdf
 
 **57. D — Governança e accountability** · `dpe27-preditivo03-057`
 
-- (A) Errada: Transparência passiva ocorre mediante resposta a pedido de informação. Nesta situação, Gestão de riscos trata incertezas que afetam objetivos.
-- (B) Errada: Transparência ativa corresponde à divulgação proativa de informações. Nesta situação, Gestão de riscos trata incertezas que afetam objetivos.
-- (C) Errada: Horizontal é controle e responsabilização entre instituições estatais. Nesta situação, Gestão de riscos trata incertezas que afetam objetivos.
+- (A) Errada: Transparência passiva ocorre mediante resposta a pedido de informação.
+- (B) Errada: Transparência ativa corresponde à divulgação proativa de informações.
+- (C) Errada: Horizontal é controle e responsabilização entre instituições estatais.
 - (D) Correta: Gestão de riscos trata incertezas que afetam objetivos.
-- (E) Errada: Vertical descreve responsabilização dos governantes pelos cidadãos. Nesta situação, Gestão de riscos trata incertezas que afetam objetivos.
+- (E) Errada: Vertical descreve responsabilização dos governantes pelos cidadãos.
 
 Fundamento: Doutrina administrativa — Governança e accountability.
-
-- https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf
+Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf
 
 **58. A — Administração de materiais** · `dpe27-preditivo03-058`
 
 - (A) Correta: PP = consumo médio durante a reposição + segurança = 15 × 8 + 30 = 150.
-- (B) Errada: 120 unidades. O critério correto é: PP = consumo médio durante a reposição + segurança = 15 × 8 + 30 = 150.
-- (C) Errada: 240 unidades. O critério correto é: PP = consumo médio durante a reposição + segurança = 15 × 8 + 30 = 150.
-- (D) Errada: 180 unidades. O critério correto é: PP = consumo médio durante a reposição + segurança = 15 × 8 + 30 = 150.
-- (E) Errada: 90 unidades. O critério correto é: PP = consumo médio durante a reposição + segurança = 15 × 8 + 30 = 150.
+- (B) Errada: 120 é apenas o consumo durante a reposição, sem a segurança.
+- (C) Errada: 240 não resulta de 15×8+30.
+- (D) Errada: 180 conta a reserva duas vezes.
+- (E) Errada: 90 subtrai, em vez de somar, a segurança.
 
 Fundamento: Doutrina administrativa — Administração de materiais.
-
-- https://www.ba.gov.br/administracao/sites/site-saeb/files/migracao_2024/uploads/Manual_de_Gestao_de_Material_em_Almoxarifado.pdf
+Referências de consulta: https://www.ba.gov.br/administracao/sites/site-saeb/files/migracao_2024/uploads/Manual_de_Gestao_de_Material_em_Almoxarifado.pdf
 
 **59. B — Cultura organizacional** · `dpe27-preditivo03-059`
 
-- (A) Errada: impossibilidade de analisar a cultura pela observação de comportamentos. O critério correto é: Práticas podem contrariar valores declarados, revelando tensões culturais.
+- (A) Errada: Comportamentos observáveis são evidências de cultura.
 - (B) Correta: Práticas podem contrariar valores declarados, revelando tensões culturais.
-- (C) Errada: predomínio de clima positivo em virtude da existência de diretriz escrita. O critério correto é: Práticas podem contrariar valores declarados, revelando tensões culturais.
-- (D) Errada: coincidência necessária entre cultura formal e pressupostos subjacentes. O critério correto é: Práticas podem contrariar valores declarados, revelando tensões culturais.
-- (E) Errada: ausência de cultura, pois o valor declarado não orienta a conduta. O critério correto é: Práticas podem contrariar valores declarados, revelando tensões culturais.
+- (C) Errada: Uma diretriz escrita não garante clima positivo.
+- (D) Errada: Valores declarados podem divergir dos pressupostos e práticas.
+- (E) Errada: Toda organização tem cultura, mesmo com incongruências.
 
 Fundamento: Doutrina administrativa — Cultura organizacional.
-
-- https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf
+Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf, https://repositorio.enap.gov.br/server/api/core/bitstreams/0f129bf5-c0ae-4c99-b320-4c349937969c/content
 
 **60. D — Materiais e patrimônio** · `dpe27-preditivo03-060`
 
-- (A) Errada: incorporá-lo ao patrimônio de cada servidor que o utilize, sem registro de movimentações. O critério correto é: Bens permanentes exigem identificação e registro patrimonial, localização e responsabilidade.
-- (B) Errada: baixá-lo do patrimônio no momento do recebimento, ainda que esteja em uso. O critério correto é: Bens permanentes exigem identificação e registro patrimonial, localização e responsabilidade.
-- (C) Errada: dispensar registro porque o documento fiscal comprova por si só toda a movimentação. O critério correto é: Bens permanentes exigem identificação e registro patrimonial, localização e responsabilidade.
+- (A) Errada: O bem continua público; a responsabilidade de guarda não transfere propriedade.
+- (B) Errada: A baixa não ocorre simplesmente pelo recebimento de bem em uso.
+- (C) Errada: Nota fiscal não substitui registro individual e movimentações.
 - (D) Correta: Bens permanentes exigem identificação e registro patrimonial, localização e responsabilidade.
-- (E) Errada: controlar exclusivamente sua quantidade em estoque de consumo, sem identificação patrimonial. O critério correto é: Bens permanentes exigem identificação e registro patrimonial, localização e responsabilidade.
+- (E) Errada: Bens duráveis reclamam controle patrimonial, não só estoque de consumo.
 
 Fundamento: Doutrina administrativa — Materiais e patrimônio.
-
-- https://www.ba.gov.br/administracao/sites/site-saeb/files/migracao_2024/uploads/Manual_de_Gestao_de_Material_em_Almoxarifado.pdf
+Referências de consulta: https://www.ba.gov.br/administracao/sites/site-saeb/files/migracao_2024/uploads/Manual_de_Gestao_de_Material_em_Almoxarifado.pdf
 

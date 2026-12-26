@@ -1,2 +1,4956 @@
-/* Caderno autoral inédito, separado do acervo oficial FCC. Não liberar antes da revisão cruzada documentada. */
-window.BU_PREDITIVO_DPE_2027_07={"id":"preditivo-dpe-am-2027-07","titulo":"Simulado Preditivo DPE-AM 2027 · Caderno 07","dur":10800,"criado":"2026-12-26","autoria":"ChatGPT","origem":"autoral","corte_legislativo":"2026-10-30","status":"pendente_auditoria","matriz":{"Língua Portuguesa":12,"Legislação da Defensoria":4,"Conhecimentos Jurídicos e Institucionais":4,"Direito Administrativo":13,"Direito Constitucional":16,"Administração":11},"auditoria":{"revisor":null,"parecer":null,"data":null,"pendencias":"auditoria/simulados/dpe-am-2027-07/PENDENCIAS.md","revisor_previsto":"Claude"},"textos":{"dpe27-preditivo07-t1":{"cab":"Texto — A praça depois da reforma","t":"A praça foi reaberta com bancos novos, iluminação e caminhos pavimentados. Nas primeiras semanas, os registros oficiais destacaram a obra concluída no prazo. Algumas mães, todavia, comentaram que os brinquedos não tinham proteção contra o sol e que faltava um lugar para sentar perto deles.\n\nA administração poderia ter considerado encerrado o projeto. Preferiu acompanhar o uso do espaço. Descobriu que a praça estava mais bem iluminada, mas que algumas famílias ainda não permaneciam ali por muito tempo. Pequenos ajustes melhoraram a experiência dessas pessoas.\n\nTerminar uma obra é cumprir uma etapa; verificar seus efeitos é outra tarefa. Seria um equívoco tomar a conclusão da primeira como prova de que a segunda se realizou.","seg":null}},"questoes":[{"id":"dpe27-preditivo07-001","num":1,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"interpretação","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A decisão de acompanhar o uso da praça decorreu da percepção de que","o":["o registro oficial omitira de propósito os atrasos verificados durante a reforma.","a obra estava inacabada porque não se haviam instalado bancos nem iluminação.","a qualidade do empreendimento dependia exclusivamente da quantidade de visitantes.","o cumprimento do prazo não comprovava o pleno atendimento às necessidades dos usuários.","as famílias deixaram de frequentar a praça após a pavimentação de seus caminhos."],"a":3,"x":["Errada: o registro oficial omitira de propósito os atrasos verificados durante a reforma. O critério correto é: Conclusão física e efeitos sociais são distintos.","Errada: a obra estava inacabada porque não se haviam instalado bancos nem iluminação. O critério correto é: Conclusão física e efeitos sociais são distintos.","Errada: a qualidade do empreendimento dependia exclusivamente da quantidade de visitantes. O critério correto é: Conclusão física e efeitos sociais são distintos.","Correta: Conclusão física e efeitos sociais são distintos.","Errada: as famílias deixaram de frequentar a praça após a pavimentação de seus caminhos. O critério correto é: Conclusão física e efeitos sociais são distintos."],"err":["registro oficial omitira de propósito os atrasos verificados durante a","a obra estava inacabada porque não se haviam instalado bancos","a qualidade do empreendimento dependia exclusivamente da quantidade de visitantes.","","as famílias deixaram de frequentar a praça após a pavimentação"],"r":"Conclusão física e efeitos sociais são distintos.\nFundamento: Texto, §§ 1–3 — texto autoral deste caderno.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>interpretação</td><td>Conclusão física e efeitos sociais são distintos.</td></tr></table>","fundamentacao_legal":"Texto, §§ 1–3 — texto autoral deste caderno.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}],"txt":"dpe27-preditivo07-t1"},{"id":"dpe27-preditivo07-002","num":2,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"interpretação","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A evolução do projeto mostra que os comentários das mães","o":["permitiram identificar oportunidades de aperfeiçoamento após a entrega.","foram tratados como reclamações alheias às finalidades da administração.","demonstraram a inutilidade da reforma.","reduziram a importância de garantir a iluminação e a pavimentação do local.","justificaram a suspensão imediata do uso dos brinquedos recém-instalados."],"a":0,"x":["Correta: Os comentários motivaram acompanhamento e ajustes pontuais.","Errada: foram tratados como reclamações alheias às finalidades da administração. O critério correto é: Os comentários motivaram acompanhamento e ajustes pontuais.","Errada: demonstraram a inutilidade da reforma. O critério correto é: Os comentários motivaram acompanhamento e ajustes pontuais.","Errada: reduziram a importância de garantir a iluminação e a pavimentação do local. O critério correto é: Os comentários motivaram acompanhamento e ajustes pontuais.","Errada: justificaram a suspensão imediata do uso dos brinquedos recém-instalados. O critério correto é: Os comentários motivaram acompanhamento e ajustes pontuais."],"err":["","foram tratados como reclamações alheias às finalidades da administração.","demonstraram a inutilidade da reforma.","reduziram a importância de garantir a iluminação e a pavimentação","justificaram a suspensão imediata do uso dos brinquedos recém-instalados."],"r":"Os comentários motivaram acompanhamento e ajustes pontuais.\nFundamento: Texto, § 2 — texto autoral deste caderno.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>interpretação</td><td>Os comentários motivaram acompanhamento e ajustes pontuais.</td></tr></table>","fundamentacao_legal":"Texto, § 2 — texto autoral deste caderno.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}],"txt":"dpe27-preditivo07-t1"},{"id":"dpe27-preditivo07-003","num":3,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"conectivos","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"Sem alterar a relação lógica, “todavia” pode ser substituído por","o":["porquanto.","logo.","conforme.","pois que.","contudo."],"a":4,"x":["Errada: porquanto. O critério correto é: Todavia e contudo são adversativos.","Errada: logo. O critério correto é: Todavia e contudo são adversativos.","Errada: conforme. O critério correto é: Todavia e contudo são adversativos.","Errada: pois que. O critério correto é: Todavia e contudo são adversativos.","Correta: Todavia e contudo são adversativos."],"err":["porquanto.","logo.","conforme.","pois que.",""],"r":"Todavia e contudo são adversativos.\nFundamento: Texto, § 1 — texto autoral deste caderno.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>conectivos</td><td>Todavia e contudo são adversativos.</td></tr></table>","fundamentacao_legal":"Texto, § 1 — texto autoral deste caderno.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}],"txt":"dpe27-preditivo07-t1"},{"id":"dpe27-preditivo07-004","num":4,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"pronomes","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"O pronome “eles”, em “perto deles”, retoma","o":["os bancos novos.","os comentários.","os registros oficiais.","os caminhos.","os brinquedos."],"a":4,"x":["Errada: os bancos novos. O critério correto é: Perto dos brinquedos, conforme o comentário das mães.","Errada: os comentários. O critério correto é: Perto dos brinquedos, conforme o comentário das mães.","Errada: os registros oficiais. O critério correto é: Perto dos brinquedos, conforme o comentário das mães.","Errada: os caminhos. O critério correto é: Perto dos brinquedos, conforme o comentário das mães.","Correta: Perto dos brinquedos, conforme o comentário das mães."],"err":["bancos novos.","comentários.","registros oficiais.","caminhos.",""],"r":"Perto dos brinquedos, conforme o comentário das mães.\nFundamento: Texto, § 1 — texto autoral deste caderno.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>pronomes</td><td>Perto dos brinquedos, conforme o comentário das mães.</td></tr></table>","fundamentacao_legal":"Texto, § 1 — texto autoral deste caderno.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}],"txt":"dpe27-preditivo07-t1"},{"id":"dpe27-preditivo07-005","num":5,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"crase","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"O sinal de crase está corretamente empregado em:","o":["A administração deu atenção às famílias.","A praça foi aberta à qualquer cidadão.","A equipe começou à verificar os resultados.","Os ajustes foram realizados à partir de outubro.","A reforma buscava atender à necessidades diversas."],"a":0,"x":["Correta: Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.","Errada: A praça foi aberta à qualquer cidadão. O critério correto é: Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.","Errada: A equipe começou à verificar os resultados. O critério correto é: Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.","Errada: Os ajustes foram realizados à partir de outubro. O critério correto é: Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.","Errada: A reforma buscava atender à necessidades diversas. O critério correto é: Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado."],"err":["","praça foi aberta à qualquer cidadão.","equipe começou à verificar os resultados.","Os ajustes foram realizados à partir de outubro.","reforma buscava atender à necessidades diversas."],"r":"Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.\nFundamento: Norma-padrão da língua portuguesa — crase.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>crase</td><td>Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.</td></tr></table>","fundamentacao_legal":"Norma-padrão da língua portuguesa — crase.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-006","num":6,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"concordância","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A concordância verbal respeita a norma-padrão em:","o":["Houveram, no início da semana, novas sugestões.","Foi concluído, dentro do prazo, as intervenções previstas.","Faltava bancos no jardim.","Deve haverem formas de melhorar a iluminação.","Faltavam lugares adequados para sentar."],"a":4,"x":["Errada: Houveram, no início da semana, novas sugestões. O critério correto é: Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.","Errada: Foi concluído, dentro do prazo, as intervenções previstas. O critério correto é: Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.","Errada: Faltava bancos no jardim. O critério correto é: Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.","Errada: Deve haverem formas de melhorar a iluminação. O critério correto é: Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.","Correta: Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas."],"err":["Houveram, no início da semana, novas sugestões.","Foi concluído, dentro do prazo, as intervenções previstas.","Faltava bancos no jardim.","Deve haverem formas de melhorar a iluminação.",""],"r":"Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.\nFundamento: Norma-padrão da língua portuguesa — concordância.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>concordância</td><td>Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.</td></tr></table>","fundamentacao_legal":"Norma-padrão da língua portuguesa — concordância.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-007","num":7,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"regência","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A frase correta quanto à regência é:","o":["A situação que se aludiu estava prevista no relatório.","O projeto que todos discordavam foi reavaliado.","O local que as crianças se dirigiam era ensolarado.","As melhorias que as mães necessitavam foram avaliadas.","As famílias a que a servidora se referiu voltaram à praça."],"a":4,"x":["Errada: A situação que se aludiu estava prevista no relatório. O critério correto é: Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.","Errada: O projeto que todos discordavam foi reavaliado. O critério correto é: Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.","Errada: O local que as crianças se dirigiam era ensolarado. O critério correto é: Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.","Errada: As melhorias que as mães necessitavam foram avaliadas. O critério correto é: Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.","Correta: Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de."],"err":["A situação que se aludiu estava prevista no relatório.","O projeto que todos discordavam foi reavaliado.","O local que as crianças se dirigiam era ensolarado.","melhorias que as mães necessitavam foram avaliadas.",""],"r":"Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.\nFundamento: Norma-padrão da língua portuguesa — regência.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>regência</td><td>Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.</td></tr></table>","fundamentacao_legal":"Norma-padrão da língua portuguesa — regência.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-008","num":8,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"pontuação","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"Está corretamente pontuado o período:","o":["A obra concluída no prazo, foi acompanhada pela equipe.","Embora, a obra estivesse concluída a equipe acompanhou seus efeitos.","Embora a obra estivesse concluída, a equipe acompanhou seus efeitos.","A equipe verificou, se a praça atendia às famílias.","As mães que frequentavam o local, sugeriram mudanças."],"a":2,"x":["Errada: A obra concluída no prazo, foi acompanhada pela equipe. O critério correto é: Subordinada concessiva anteposta é separada por vírgula.","Errada: Embora, a obra estivesse concluída a equipe acompanhou seus efeitos. O critério correto é: Subordinada concessiva anteposta é separada por vírgula.","Correta: Subordinada concessiva anteposta é separada por vírgula.","Errada: A equipe verificou, se a praça atendia às famílias. O critério correto é: Subordinada concessiva anteposta é separada por vírgula.","Errada: As mães que frequentavam o local, sugeriram mudanças. O critério correto é: Subordinada concessiva anteposta é separada por vírgula."],"err":["A obra concluída no prazo, foi acompanhada pela equipe.","Embora, a obra estivesse concluída a equipe acompanhou seus efeitos.","","A equipe verificou, se a praça atendia às famílias.","As mães que frequentavam o local, sugeriram mudanças."],"r":"Subordinada concessiva anteposta é separada por vírgula.\nFundamento: Norma-padrão da língua portuguesa — pontuação.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>pontuação</td><td>Subordinada concessiva anteposta é separada por vírgula.</td></tr></table>","fundamentacao_legal":"Norma-padrão da língua portuguesa — pontuação.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-009","num":9,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"vozes verbais","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"Transpondo “Pequenos ajustes melhoraram a experiência dessas pessoas” para a voz passiva analítica, obtém-se:","o":["A experiência dessas pessoas seria melhorada por pequenos ajustes.","A experiência fora melhorada por ajustes.","Pequenos ajustes foram melhorados pela experiência dessas pessoas.","A experiência dessas pessoas estava sendo melhorada por pequenos ajustes.","A experiência dessas pessoas foi melhorada por pequenos ajustes."],"a":4,"x":["Errada: A experiência dessas pessoas seria melhorada por pequenos ajustes. O critério correto é: Pretérito perfeito preservado com foi melhorada.","Errada: A experiência fora melhorada por ajustes. O critério correto é: Pretérito perfeito preservado com foi melhorada.","Errada: Pequenos ajustes foram melhorados pela experiência dessas pessoas. O critério correto é: Pretérito perfeito preservado com foi melhorada.","Errada: A experiência dessas pessoas estava sendo melhorada por pequenos ajustes. O critério correto é: Pretérito perfeito preservado com foi melhorada.","Correta: Pretérito perfeito preservado com foi melhorada."],"err":["seria melhorada por pequenos ajustes.","fora melhorada por ajustes.","Pequenos ajustes foram melhorados pela experiência dessas pessoas.","estava sendo melhorada por pequenos ajustes.",""],"r":"Pretérito perfeito preservado com foi melhorada.\nFundamento: Texto, § 2 — texto autoral deste caderno.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>vozes verbais</td><td>Pretérito perfeito preservado com foi melhorada.</td></tr></table>","fundamentacao_legal":"Texto, § 2 — texto autoral deste caderno.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}],"txt":"dpe27-preditivo07-t1"},{"id":"dpe27-preditivo07-010","num":10,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"tempos verbais","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A forma “Seria”, na última frase, está flexionada no","o":["pretérito imperfeito do subjuntivo.","pretérito imperfeito do indicativo.","futuro do presente do indicativo.","pretérito mais-que-perfeito do indicativo.","futuro do pretérito do indicativo."],"a":4,"x":["Errada: pretérito imperfeito do subjuntivo. O critério correto é: Seria exprime hipótese no futuro do pretérito.","Errada: pretérito imperfeito do indicativo. O critério correto é: Seria exprime hipótese no futuro do pretérito.","Errada: futuro do presente do indicativo. O critério correto é: Seria exprime hipótese no futuro do pretérito.","Errada: pretérito mais-que-perfeito do indicativo. O critério correto é: Seria exprime hipótese no futuro do pretérito.","Correta: Seria exprime hipótese no futuro do pretérito."],"err":["pretérito imperfeito do subjuntivo.","pretérito imperfeito do indicativo.","presente do indicativo.","pretérito mais-que-perfeito do indicativo.",""],"r":"Seria exprime hipótese no futuro do pretérito.\nFundamento: Texto, § 3 — texto autoral deste caderno.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>tempos verbais</td><td>Seria exprime hipótese no futuro do pretérito.</td></tr></table>","fundamentacao_legal":"Texto, § 3 — texto autoral deste caderno.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}],"txt":"dpe27-preditivo07-t1"},{"id":"dpe27-preditivo07-011","num":11,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"formação de palavras","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A palavra “reaberta” contém o prefixo com valor de","o":["anterioridade.","repetição.","negação.","interposição.","inferioridade."],"a":1,"x":["Errada: anterioridade. O critério correto é: Re- em reabrir indica abrir novamente.","Correta: Re- em reabrir indica abrir novamente.","Errada: negação. O critério correto é: Re- em reabrir indica abrir novamente.","Errada: interposição. O critério correto é: Re- em reabrir indica abrir novamente.","Errada: inferioridade. O critério correto é: Re- em reabrir indica abrir novamente."],"err":["anterioridade.","","negação.","interposição.","inferioridade."],"r":"Re- em reabrir indica abrir novamente.\nFundamento: Norma-padrão da língua portuguesa — formação de palavras.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>formação de palavras</td><td>Re- em reabrir indica abrir novamente.</td></tr></table>","fundamentacao_legal":"Norma-padrão da língua portuguesa — formação de palavras.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-012","num":12,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Língua Portuguesa","t":"reescrita","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A construção “A administração poderia ter considerado encerrado o projeto. Preferiu acompanhar o uso do espaço” admite, sem prejuízo do sentido:","o":["Se tivesse acompanhado o uso do espaço, a administração teria considerado encerrado o projeto.","A administração encerrou o projeto, de modo que não acompanhou o uso do espaço.","A administração acompanhou o uso do espaço para evitar que o projeto fosse encerrado.","Como considerou encerrado o projeto, a administração deixou de acompanhar o uso do espaço.","Embora pudesse considerar encerrado o projeto, a administração preferiu acompanhar o uso do espaço."],"a":4,"x":["Errada: Se tivesse acompanhado o uso do espaço, a administração teria considerado encerrado o projeto. O critério correto é: A possibilidade de encerrar contrasta com a escolha de acompanhar.","Errada: A administração encerrou o projeto, de modo que não acompanhou o uso do espaço. O critério correto é: A possibilidade de encerrar contrasta com a escolha de acompanhar.","Errada: A administração acompanhou o uso do espaço para evitar que o projeto fosse encerrado. O critério correto é: A possibilidade de encerrar contrasta com a escolha de acompanhar.","Errada: Como considerou encerrado o projeto, a administração deixou de acompanhar o uso do espaço. O critério correto é: A possibilidade de encerrar contrasta com a escolha de acompanhar.","Correta: A possibilidade de encerrar contrasta com a escolha de acompanhar."],"err":["Se tivesse acompanhado o uso do espaço, a administração teria","A administração encerrou o projeto, de modo que não acompanhou","A administração acompanhou o uso do espaço para evitar que","Como considerou encerrado o projeto, a administração deixou de acompanhar",""],"r":"A possibilidade de encerrar contrasta com a escolha de acompanhar.\nFundamento: Texto, § 2 — texto autoral deste caderno.","s":"<table><tr><th>Regra</th><th>Aplicação</th></tr><tr><td>reescrita</td><td>A possibilidade de encerrar contrasta com a escolha de acompanhar.</td></tr></table>","fundamentacao_legal":"Texto, § 2 — texto autoral deste caderno.","fontes_de_revisao":[],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}],"txt":"dpe27-preditivo07-t1"},{"id":"dpe27-preditivo07-013","num":13,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Legislação da Defensoria","t":"Lei Orgânica Nacional","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"O mandato do Defensor Público-Geral do Estado, observada a LC 80/1994, é de","o":["três anos, admitidas duas reconduções consecutivas.","quatro anos, admitida uma nova nomeação por decisão do governador.","dois anos, admitida uma recondução.","dois anos, sem recondução.","quatro anos, vedada recondução à chefia institucional."],"a":2,"x":["Errada: três anos, admitidas duas reconduções consecutivas. O critério correto é: O art. 99 prevê dois anos e uma recondução.","Errada: quatro anos, admitida uma nova nomeação por decisão do governador. O critério correto é: O art. 99 prevê dois anos e uma recondução.","Correta: O art. 99 prevê dois anos e uma recondução.","Errada: dois anos, sem recondução. O critério correto é: O art. 99 prevê dois anos e uma recondução.","Errada: quatro anos, vedada recondução à chefia institucional. O critério correto é: O art. 99 prevê dois anos e uma recondução."],"err":["três anos, admitidas duas reconduções consecutivas.","quatro anos, admitida uma nova nomeação por decisão do governador.","","sem recondução.","quatro anos, vedada recondução à chefia institucional."],"r":"O art. 99 prevê dois anos e uma recondução.\nFundamento: LC federal 80/1994, art. 99.","s":"<p><b>Lei Orgânica Nacional</b> — O art. 99 prevê dois anos e uma recondução.</p><p>LC federal 80/1994, art. 99.</p>","fundamentacao_legal":"LC federal 80/1994, art. 99.","fontes_de_revisao":["https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-014","num":14,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Legislação da Defensoria","t":"Carreira auxiliar","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A estrutura do quadro de servidores auxiliares da DPE-AM, na Lei 4.077/2014, compreende","o":["três classes e seis padrões por classe.","cinco classes e quatro padrões em cada classe.","quatro classes e seis padrões por classe.","três classes e oito padrões em cada classe.","seis classes e três padrões."],"a":0,"x":["Correta: O inciso II prevê A, B, C e padrões 1 a 6.","Errada: cinco classes e quatro padrões em cada classe. O critério correto é: O inciso II prevê A, B, C e padrões 1 a 6.","Errada: quatro classes e seis padrões por classe. O critério correto é: O inciso II prevê A, B, C e padrões 1 a 6.","Errada: três classes e oito padrões em cada classe. O critério correto é: O inciso II prevê A, B, C e padrões 1 a 6.","Errada: seis classes e três padrões. O critério correto é: O inciso II prevê A, B, C e padrões 1 a 6."],"err":["","cinco classes e quatro padrões em cada classe.","quatro classes e seis padrões por classe.","oito padrões em cada classe.","seis classes e três padrões."],"r":"O inciso II prevê A, B, C e padrões 1 a 6.\nFundamento: Lei-AM 4.077/2014, art. 4.","s":"<p><b>Carreira auxiliar</b> — O inciso II prevê A, B, C e padrões 1 a 6.</p><p>Lei-AM 4.077/2014, art. 4.</p>","fundamentacao_legal":"Lei-AM 4.077/2014, art. 4.","fontes_de_revisao":["https://sapl.al.am.leg.br/norma/8531"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-015","num":15,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Legislação da Defensoria","t":"EC 80/2014","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A Defensoria Pública constitui, à luz da Constituição, instituição permanente que incumbe, entre outras funções, da","o":["consultoria jurídica exclusiva dos órgãos de administração direta do Estado.","representação judicial ordinária dos entes federativos em qualquer controvérsia patrimonial.","fiscalização contábil, financeira e orçamentária de entidades da administração indireta.","defesa integral e gratuita dos direitos individuais e coletivos dos necessitados.","titularidade privativa da ação penal pública e controle externo da atividade policial."],"a":3,"x":["Errada: consultoria jurídica exclusiva dos órgãos de administração direta do Estado. O critério correto é: O caput inclui defesa integral e gratuita e promoção dos direitos humanos.","Errada: representação judicial ordinária dos entes federativos em qualquer controvérsia patrimonial. O critério correto é: O caput inclui defesa integral e gratuita e promoção dos direitos humanos.","Errada: fiscalização contábil, financeira e orçamentária de entidades da administração indireta. O critério correto é: O caput inclui defesa integral e gratuita e promoção dos direitos humanos.","Correta: O caput inclui defesa integral e gratuita e promoção dos direitos humanos.","Errada: titularidade privativa da ação penal pública e controle externo da atividade policial. O critério correto é: O caput inclui defesa integral e gratuita e promoção dos direitos humanos."],"err":["consultoria jurídica exclusiva dos órgãos de administração direta do Estado.","representação judicial ordinária dos entes federativos em qualquer controvérsia patrimonial.","fiscalização contábil, financeira e orçamentária de entidades da administração indireta.","","titularidade privativa da ação penal pública e controle externo da"],"r":"O caput inclui defesa integral e gratuita e promoção dos direitos humanos.\nFundamento: Constituição Federal, art. 134.","s":"<p><b>EC 80/2014</b> — O caput inclui defesa integral e gratuita e promoção dos direitos humanos.</p><p>Constituição Federal, art. 134.</p>","fundamentacao_legal":"Constituição Federal, art. 134.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-016","num":16,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Legislação da Defensoria","t":"Carreira auxiliar","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A avaliação do estágio probatório dos servidores da DPE-AM, segundo a Lei 4.077/2014, é realizada","o":["exclusivamente pelo Conselho Superior, sem participação da chefia imediata.","pela Ouvidoria-Geral, mediante consulta aos assistidos da unidade.","pelo Defensor Público-Geral.","pelo chefe imediato, em conjunto com a Corregedoria.","pelo Tribunal de Contas, em inspeção anual de desempenho."],"a":3,"x":["Errada: exclusivamente pelo Conselho Superior, sem participação da chefia imediata. O critério correto é: O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.","Errada: pela Ouvidoria-Geral, mediante consulta aos assistidos da unidade. O critério correto é: O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.","Errada: pelo Defensor Público-Geral. O critério correto é: O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.","Correta: O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.","Errada: pelo Tribunal de Contas, em inspeção anual de desempenho. O critério correto é: O § 2º estabelece atuação conjunta chefe imediato e Corregedoria."],"err":["exclusivamente pelo Conselho Superior, sem participação da chefia imediata.","pela Ouvidoria-Geral, mediante consulta aos assistidos da unidade.","Defensor Público-Geral.","","Tribunal de Contas, em inspeção anual de desempenho."],"r":"O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.\nFundamento: Lei-AM 4.077/2014, art. 11.","s":"<p><b>Carreira auxiliar</b> — O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.</p><p>Lei-AM 4.077/2014, art. 11.</p>","fundamentacao_legal":"Lei-AM 4.077/2014, art. 11.","fontes_de_revisao":["https://sapl.al.am.leg.br/norma/8531"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-017","num":17,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Conhecimentos Jurídicos e Institucionais","t":"Atuação institucional","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A equipe organiza atividade educativa sobre direitos humanos e o funcionamento do sistema de justiça. A atuação é","o":["atividade incompatível com a orientação jurídica prestada aos necessitados.","competência jurisdicional exclusiva dos juízes estaduais.","função institucional de difusão e conscientização.","propaganda partidária.","desvio de finalidade por não envolver necessariamente processo judicial."],"a":2,"x":["Errada: atividade incompatível com a orientação jurídica prestada aos necessitados. O critério correto é: O inciso III prevê difusão dos direitos humanos, cidadania e ordenamento.","Errada: competência jurisdicional exclusiva dos juízes estaduais. O critério correto é: O inciso III prevê difusão dos direitos humanos, cidadania e ordenamento.","Correta: O inciso III prevê difusão dos direitos humanos, cidadania e ordenamento.","Errada: propaganda partidária. O critério correto é: O inciso III prevê difusão dos direitos humanos, cidadania e ordenamento.","Errada: desvio de finalidade por não envolver necessariamente processo judicial. O critério correto é: O inciso III prevê difusão dos direitos humanos, cidadania e ordenamento."],"err":["atividade incompatível com a orientação jurídica prestada aos necessitados.","competência jurisdicional exclusiva dos juízes estaduais.","","propaganda partidária.","desvio de finalidade por não envolver necessariamente processo judicial."],"r":"O inciso III prevê difusão dos direitos humanos, cidadania e ordenamento.\nFundamento: LC federal 80/1994, art. 4.","s":"<p><b>Atuação institucional</b> — O inciso III prevê difusão dos direitos humanos, cidadania e ordenamento.</p><p>LC federal 80/1994, art. 4.</p>","fundamentacao_legal":"LC federal 80/1994, art. 4.","fontes_de_revisao":["https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-018","num":18,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Conhecimentos Jurídicos e Institucionais","t":"Ética","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"Ao consultar informação pessoal de atendido para finalidade estranha ao serviço, um assistente","o":["cumpre o princípio da publicidade, que autoriza acesso irrestrito a dados pessoais.","desrespeita a finalidade pública e a proteção da privacidade.","pratica controle externo da atividade administrativa da unidade de atendimento.","exerce autonomia para fins privados.","realiza prestação de contas por meio de uso particular dos dados institucionais."],"a":1,"x":["Errada: cumpre o princípio da publicidade, que autoriza acesso irrestrito a dados pessoais. O critério correto é: Dados pessoais e intimidade são protegidos; acesso funcional não legitima uso privado.","Correta: Dados pessoais e intimidade são protegidos; acesso funcional não legitima uso privado.","Errada: pratica controle externo da atividade administrativa da unidade de atendimento. O critério correto é: Dados pessoais e intimidade são protegidos; acesso funcional não legitima uso privado.","Errada: exerce autonomia para fins privados. O critério correto é: Dados pessoais e intimidade são protegidos; acesso funcional não legitima uso privado.","Errada: realiza prestação de contas por meio de uso particular dos dados institucionais. O critério correto é: Dados pessoais e intimidade são protegidos; acesso funcional não legitima uso privado."],"err":["cumpre o princípio da publicidade, que autoriza acesso irrestrito a","","pratica controle externo da atividade administrativa da unidade de atendimento.","exerce autonomia para fins privados.","realiza prestação de contas por meio de uso particular dos"],"r":"Dados pessoais e intimidade são protegidos; acesso funcional não legitima uso privado.\nFundamento: Constituição Federal, art. 5; Constituição Federal, art. 37.","s":"<p><b>Ética</b> — Dados pessoais e intimidade são protegidos; acesso funcional não legitima uso privado.</p><p>Constituição Federal, art. 5; Constituição Federal, art. 37.</p>","fundamentacao_legal":"Constituição Federal, art. 5; Constituição Federal, art. 37.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-019","num":19,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Conhecimentos Jurídicos e Institucionais","t":"Ações afirmativas","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"Um programa oferece apoio de preparação para candidatas de grupo sub-representado, com critérios objetivos e avaliação periódica. Sua justificativa mais adequada é","o":["excluir definitivamente os grupos não abrangidos de toda oportunidade.","estabelecer hierarquia de dignidade entre participantes e não participantes.","reduzir desigualdade de oportunidades identificada no contexto.","garantir o resultado individual.","permitir escolhas por afinidade pessoal, sem critérios de elegibilidade."],"a":2,"x":["Errada: excluir definitivamente os grupos não abrangidos de toda oportunidade. O critério correto é: Ações afirmativas buscam corrigir desigualdades de oportunidades.","Errada: estabelecer hierarquia de dignidade entre participantes e não participantes. O critério correto é: Ações afirmativas buscam corrigir desigualdades de oportunidades.","Correta: Ações afirmativas buscam corrigir desigualdades de oportunidades.","Errada: garantir o resultado individual. O critério correto é: Ações afirmativas buscam corrigir desigualdades de oportunidades.","Errada: permitir escolhas por afinidade pessoal, sem critérios de elegibilidade. O critério correto é: Ações afirmativas buscam corrigir desigualdades de oportunidades."],"err":["excluir definitivamente os grupos não abrangidos de toda oportunidade.","estabelecer hierarquia de dignidade entre participantes e não participantes.","","garantir o resultado individual.","permitir escolhas por afinidade pessoal, sem critérios de elegibilidade."],"r":"Ações afirmativas buscam corrigir desigualdades de oportunidades.\nFundamento: Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.","s":"<p><b>Ações afirmativas</b> — Ações afirmativas buscam corrigir desigualdades de oportunidades.</p><p>Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.</p>","fundamentacao_legal":"Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-020","num":20,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Conhecimentos Jurídicos e Institucionais","t":"Políticas distributivas","grupo":"basicas","dificuldade":"basica a intermediaria (estimada)","e":"A destinação de transporte acessível a usuários vulneráveis sem meios de chegar à unidade é exemplo prioritário de política de","o":["reconhecimento simbólico.","privatização da assistência e interrupção do serviço institucional.","uniformização que ignora as diferenças concretas entre usuários.","distribuição de recursos para reduzir barreiras materiais.","distribuição de privilégios sem relação com necessidade objetiva."],"a":3,"x":["Errada: reconhecimento simbólico. O critério correto é: A distribuição de bens e serviços reduz desigualdades materiais.","Errada: privatização da assistência e interrupção do serviço institucional. O critério correto é: A distribuição de bens e serviços reduz desigualdades materiais.","Errada: uniformização que ignora as diferenças concretas entre usuários. O critério correto é: A distribuição de bens e serviços reduz desigualdades materiais.","Correta: A distribuição de bens e serviços reduz desigualdades materiais.","Errada: distribuição de privilégios sem relação com necessidade objetiva. O critério correto é: A distribuição de bens e serviços reduz desigualdades materiais."],"err":["reconhecimento simbólico.","privatização da assistência e interrupção do serviço institucional.","uniformização que ignora as diferenças concretas entre usuários.","","privilégios sem relação com necessidade objetiva."],"r":"A distribuição de bens e serviços reduz desigualdades materiais.\nFundamento: Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.","s":"<p><b>Políticas distributivas</b> — A distribuição de bens e serviços reduz desigualdades materiais.</p><p>Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.</p>","fundamentacao_legal":"Constituição Federal, art. 3; Constituição Federal, art. 5; Aplicação conceitual do direito antidiscriminatório e da equidade, conforme edital.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-021","num":21,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Organização administrativa","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Atividades antes distribuídas a vários departamentos internos são reunidas em um único órgão, sem criação de nova pessoa jurídica. Ocorre:","o":["descentralização por outorga","centralização administrativa","concentração administrativa","descentralização por delegação","desconcentração administrativa"],"a":2,"x":["Errada: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta. Nesta situação, Concentração reúne atribuições em órgão único dentro da mesma pessoa.","Errada: Centralização é execução pela própria pessoa política. Nesta situação, Concentração reúne atribuições em órgão único dentro da mesma pessoa.","Correta: Concentração reúne atribuições em órgão único dentro da mesma pessoa.","Errada: Delegação transfere execução sem tirar a titularidade do poder concedente. Nesta situação, Concentração reúne atribuições em órgão único dentro da mesma pessoa.","Errada: Desconcentração distribui competências dentro da mesma pessoa jurídica. Nesta situação, Concentração reúne atribuições em órgão único dentro da mesma pessoa."],"err":["descentralização por outorga","centralização administrativa","","descentralização por delegação","desconcentração administrativa"],"r":"Concentração reúne atribuições em órgão único dentro da mesma pessoa.\nFundamento: Doutrina administrativa — Organização administrativa.","s":"<p><b>Organização administrativa</b> — Concentração reúne atribuições em órgão único dentro da mesma pessoa.</p><p>Doutrina administrativa — Organização administrativa.</p>","fundamentacao_legal":"Doutrina administrativa — Organização administrativa.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-022","num":22,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Elementos do ato administrativo","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Um servidor pratica ato reservado legalmente a autoridade diversa, sem delegação possível. O vício afeta o elemento:","o":["competência","forma","motivo","objeto do ato administrativo","finalidade"],"a":0,"x":["Correta: Competência é a atribuição legal do agente ou órgão para praticar o ato.","Errada: Forma é o modo de exteriorização legalmente exigido para a manifestação. Nesta situação, Competência é a atribuição legal do agente ou órgão para praticar o ato.","Errada: Motivo é o pressuposto de fato e de direito que justifica o ato. Nesta situação, Competência é a atribuição legal do agente ou órgão para praticar o ato.","Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito. Nesta situação, Competência é a atribuição legal do agente ou órgão para praticar o ato.","Errada: Finalidade é o fim público legal; desvio implica uso para propósito alheio. Nesta situação, Competência é a atribuição legal do agente ou órgão para praticar o ato."],"err":["","forma","motivo","objeto do ato administrativo","finalidade"],"r":"Competência é a atribuição legal do agente ou órgão para praticar o ato.\nFundamento: Doutrina administrativa — Elementos do ato administrativo.","s":"<p><b>Elementos do ato administrativo</b> — Competência é a atribuição legal do agente ou órgão para praticar o ato.</p><p>Doutrina administrativa — Elementos do ato administrativo.</p>","fundamentacao_legal":"Doutrina administrativa — Elementos do ato administrativo.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-023","num":23,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Atributos dos atos","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Uma ordem administrativa válida cria obrigação ao destinatário independentemente de sua concordância. O atributo evidenciado é:","o":["presunção de veracidade","tipicidade dos atos administrativos","presunção de legitimidade","autoexecutoriedade","imperatividade"],"a":4,"x":["Errada: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração. Nesta situação, Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.","Errada: Tipicidade exige correspondência a figuras previstas no direito. Nesta situação, Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.","Errada: Presunção relativa de conformidade com o direito. Nesta situação, Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.","Errada: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes. Nesta situação, Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.","Correta: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato."],"err":["presunção de veracidade","tipicidade dos atos administrativos","presunção de legitimidade","autoexecutoriedade",""],"r":"Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.\nFundamento: Doutrina administrativa — Atributos dos atos.","s":"<p><b>Atributos dos atos</b> — Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.</p><p>Doutrina administrativa — Atributos dos atos.</p>","fundamentacao_legal":"Doutrina administrativa — Atributos dos atos.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-024","num":24,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Extinção e saneamento de atos","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Vício sanável de competência não exclusiva é corrigido pela autoridade competente, sem lesão ao interesse público nem prejuízo a terceiros. A medida é:","o":["convalidação","anulação","caducidade do ato administrativo","revogação","cassação"],"a":0,"x":["Correta: Convalidação sana vício corrigível, em condições legais, com preservação do ato.","Errada: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais. Nesta situação, Convalidação sana vício corrigível, em condições legais, com preservação do ato.","Errada: Caducidade do ato advém de norma superveniente incompatível. Nesta situação, Convalidação sana vício corrigível, em condições legais, com preservação do ato.","Errada: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade. Nesta situação, Convalidação sana vício corrigível, em condições legais, com preservação do ato.","Errada: Cassação decorre do descumprimento superveniente das condições pelo beneficiário. Nesta situação, Convalidação sana vício corrigível, em condições legais, com preservação do ato."],"err":["","anulação","caducidade do ato administrativo","revogação","cassação"],"r":"Convalidação sana vício corrigível, em condições legais, com preservação do ato.\nFundamento: Doutrina administrativa — Extinção e saneamento de atos.","s":"<p><b>Extinção e saneamento de atos</b> — Convalidação sana vício corrigível, em condições legais, com preservação do ato.</p><p>Doutrina administrativa — Extinção e saneamento de atos.</p>","fundamentacao_legal":"Doutrina administrativa — Extinção e saneamento de atos.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-025","num":25,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Classificação e controle de atos","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"A formação de um único ato depende da conjugação de manifestações autônomas de vontade de dois órgãos, sem que uma seja mero ato acessório. A classificação é:","o":["ato discricionário","ato complexo","ato composto","ato simples","ato vinculado"],"a":1,"x":["Errada: Discricionariedade é margem de escolha legalmente admitida, não arbitrariedade. Nesta situação, Ato complexo resulta da reunião de vontades para formar um ato único.","Correta: Ato complexo resulta da reunião de vontades para formar um ato único.","Errada: Ato composto possui vontade principal e ato acessório de aprovação ou verificação. Nesta situação, Ato complexo resulta da reunião de vontades para formar um ato único.","Errada: Ato simples resulta de uma só vontade de órgão, ainda que colegiado. Nesta situação, Ato complexo resulta da reunião de vontades para formar um ato único.","Errada: Ato vinculado não admite escolha quanto à prática se preenchidas condições legais. Nesta situação, Ato complexo resulta da reunião de vontades para formar um ato único."],"err":["discricionário","","composto","simples","vinculado"],"r":"Ato complexo resulta da reunião de vontades para formar um ato único.\nFundamento: Doutrina administrativa — Classificação e controle de atos.","s":"<p><b>Classificação e controle de atos</b> — Ato complexo resulta da reunião de vontades para formar um ato único.</p><p>Doutrina administrativa — Classificação e controle de atos.</p>","fundamentacao_legal":"Doutrina administrativa — Classificação e controle de atos.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-026","num":26,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Serviços públicos e delegação","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"O Município presta determinado serviço através de departamento sem personalidade jurídica própria, sem delegação contratual nem transferência a outra entidade. A forma é:","o":["concessão comum de serviço público","prestação direta centralizada","permissão de serviço público","concessão patrocinada","concessão administrativa"],"a":1,"x":["Errada: Concessão comum tem delegação contratual nos termos da Lei 8.987. Nesta situação, Prestação centralizada ocorre pela própria pessoa política e seus órgãos.","Correta: Prestação centralizada ocorre pela própria pessoa política e seus órgãos.","Errada: Permissão é delegação precária formalizada por contrato de adesão. Nesta situação, Prestação centralizada ocorre pela própria pessoa política e seus órgãos.","Errada: Concessão patrocinada combina tarifa e contraprestação pública. Nesta situação, Prestação centralizada ocorre pela própria pessoa política e seus órgãos.","Errada: Concessão administrativa é contrato de prestação de serviços a Administração usuária direta ou indireta. Nesta situação, Prestação centralizada ocorre pela própria pessoa política e seus órgãos."],"err":["concessão comum de serviço público","","permissão de serviço público","concessão patrocinada","concessão administrativa"],"r":"Prestação centralizada ocorre pela própria pessoa política e seus órgãos.\nFundamento: Doutrina administrativa — Serviços públicos e delegação.","s":"<p><b>Serviços públicos e delegação</b> — Prestação centralizada ocorre pela própria pessoa política e seus órgãos.</p><p>Doutrina administrativa — Serviços públicos e delegação.</p>","fundamentacao_legal":"Doutrina administrativa — Serviços públicos e delegação.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-027","num":27,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Licitações e contratos","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"A Administração pretende adquirir bens comuns, com padrões de desempenho e qualidade objetivamente definidos por especificações usuais de mercado. A modalidade obrigatória, em regra, é:","o":["pregão","concurso","leilão","concorrência","diálogo competitivo"],"a":0,"x":["Correta: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.","Errada: Concurso destina-se à escolha de trabalho técnico, científico ou artístico. Nesta situação, Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.","Errada: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais. Nesta situação, Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.","Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais. Nesta situação, Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.","Errada: Diálogo competitivo desenvolve alternativas em diálogos e solicita propostas finais após seu encerramento. Nesta situação, Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais."],"err":["","concurso","leilão","concorrência","diálogo competitivo"],"r":"Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.\nFundamento: Lei 14.133/2021, art. 6,XLI; Lei 14.133/2021, art. 29.","s":"<p><b>Licitações e contratos</b> — Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.</p><p>Lei 14.133/2021, art. 6,XLI; Lei 14.133/2021, art. 29.</p>","fundamentacao_legal":"Lei 14.133/2021, art. 6,XLI; Lei 14.133/2021, art. 29.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-028","num":28,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Sanções e procedimentos da Lei 14.133","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"A sanção administrativa calculada na forma prevista em edital ou contrato, observados limites legais de 0,5% a 30% do valor contratual, é:","o":["declaração de inidoneidade","reabilitação do licitante sancionado","impedimento de licitar e contratar","multa","advertência"],"a":3,"x":["Errada: Declaração de inidoneidade possui abrangência nacional e prazo mínimo de três e máximo de seis anos. Nesta situação, Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.","Errada: Reabilitação exige requisitos cumulativos do art. 163. Nesta situação, Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.","Errada: Impedimento alcança o ente sancionador e dura no máximo três anos. Nesta situação, Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.","Correta: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.","Errada: Advertência aplica-se exclusivamente à infração do art. 155, I, quando não couber sanção mais grave. Nesta situação, Multa tem limites de 0,5% a 30%, aplicável na forma do §3º."],"err":["declaração de inidoneidade","reabilitação do licitante sancionado","impedimento de licitar e contratar","","advertência"],"r":"Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.\nFundamento: Lei 14.133/2021, art. 156,§3º.","s":"<p><b>Sanções e procedimentos da Lei 14.133</b> — Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.</p><p>Lei 14.133/2021, art. 156,§3º.</p>","fundamentacao_legal":"Lei 14.133/2021, art. 156,§3º.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-029","num":29,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Entidades paraestatais","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"A entidade privada sem fins lucrativos qualificada como organização social, nos termos legais,","o":["tem suas funções exercidas exclusivamente por servidores públicos estáveis.","não se torna entidade da Administração indireta em razão da qualificação.","adquire necessariamente personalidade jurídica de direito público autárquico.","converte-se em sociedade de economia mista com controle acionário estatal.","passa a integrar a estrutura hierárquica ordinária do Poder Executivo."],"a":1,"x":["Errada: tem suas funções exercidas exclusivamente por servidores públicos estáveis. O critério correto é: Qualificação de OS não transforma entidade privada em integrante da indireta.","Correta: Qualificação de OS não transforma entidade privada em integrante da indireta.","Errada: adquire necessariamente personalidade jurídica de direito público autárquico. O critério correto é: Qualificação de OS não transforma entidade privada em integrante da indireta.","Errada: converte-se em sociedade de economia mista com controle acionário estatal. O critério correto é: Qualificação de OS não transforma entidade privada em integrante da indireta.","Errada: passa a integrar a estrutura hierárquica ordinária do Poder Executivo. O critério correto é: Qualificação de OS não transforma entidade privada em integrante da indireta."],"err":["tem suas funções exercidas exclusivamente por servidores públicos estáveis.","","adquire necessariamente personalidade jurídica de direito público autárquico.","converte-se em sociedade de economia mista com controle acionário estatal.","passa a integrar a estrutura hierárquica ordinária do Poder Executivo."],"r":"Qualificação de OS não transforma entidade privada em integrante da indireta.\nFundamento: Lei 9.637/1998, art. 1; Lei 9.637/1998, art. 5.","s":"<p><b>Entidades paraestatais</b> — Qualificação de OS não transforma entidade privada em integrante da indireta.</p><p>Lei 9.637/1998, art. 1; Lei 9.637/1998, art. 5.</p>","fundamentacao_legal":"Lei 9.637/1998, art. 1; Lei 9.637/1998, art. 5.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/leis/l9637.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-030","num":30,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Concessão","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"A retomada da concessão pelo poder concedente durante o prazo contratual, por interesse público, mediante lei autorizativa específica e prévia indenização, denomina-se","o":["anulação por vício jurídico originário.","caducidade por inadimplemento.","rescisão judicial pela concessionária.","reversão automática no término normal do contrato.","encampação."],"a":4,"x":["Errada: anulação por vício jurídico originário. O critério correto é: A encampação do art. 37 exige lei autorizativa específica e prévia indenização.","Errada: caducidade por inadimplemento. O critério correto é: A encampação do art. 37 exige lei autorizativa específica e prévia indenização.","Errada: rescisão judicial pela concessionária. O critério correto é: A encampação do art. 37 exige lei autorizativa específica e prévia indenização.","Errada: reversão automática no término normal do contrato. O critério correto é: A encampação do art. 37 exige lei autorizativa específica e prévia indenização.","Correta: A encampação do art. 37 exige lei autorizativa específica e prévia indenização."],"err":["anulação por vício jurídico originário.","caducidade por inadimplemento.","rescisão judicial pela concessionária.","reversão automática no término normal do contrato.",""],"r":"A encampação do art. 37 exige lei autorizativa específica e prévia indenização.\nFundamento: Lei 8.987/1995, art. 37.","s":"<p><b>Concessão</b> — A encampação do art. 37 exige lei autorizativa específica e prévia indenização.</p><p>Lei 8.987/1995, art. 37.</p>","fundamentacao_legal":"Lei 8.987/1995, art. 37.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-031","num":31,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Contratação direta","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"Comprovado que determinado bem só pode ser fornecido por produtor, empresa ou representante comercial exclusivo, sem direcionamento injustificado de marca, pode configurar-se","o":["modalidade de licitação denominada diálogo competitivo simplificado.","procedimento de pregão com obrigatoriedade de três propostas formais.","inexigibilidade de licitação por inviabilidade de competição.","dispensa por valor.","revogação de licitação válida por motivo de conveniência econômica."],"a":2,"x":["Errada: modalidade de licitação denominada diálogo competitivo simplificado. O critério correto é: Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.","Errada: procedimento de pregão com obrigatoriedade de três propostas formais. O critério correto é: Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.","Correta: Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.","Errada: dispensa por valor. O critério correto é: Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.","Errada: revogação de licitação válida por motivo de conveniência econômica. O critério correto é: Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade."],"err":["modalidade de licitação denominada diálogo competitivo simplificado.","procedimento de pregão com obrigatoriedade de três propostas formais.","","dispensa por valor.","revogação de licitação válida por motivo de conveniência econômica."],"r":"Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.\nFundamento: Lei 14.133/2021, art. 74,I.","s":"<p><b>Contratação direta</b> — Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.</p><p>Lei 14.133/2021, art. 74,I.</p>","fundamentacao_legal":"Lei 14.133/2021, art. 74,I.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-032","num":32,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Contratos administrativos","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"Na alteração unilateral de contrato de reforma de edifício, o contratado fica obrigado a aceitar, nas mesmas condições, acréscimos até o limite de","o":["100% do valor inicial se houver justificativa de conveniência.","25% do valor inicial atualizado.","50% do valor inicial atualizado do contrato.","60% do valor inicialmente estimado para toda a licitação.","10% do valor vigente, independentemente da natureza do objeto."],"a":2,"x":["Errada: 100% do valor inicial se houver justificativa de conveniência. O critério correto é: Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.","Errada: 25% do valor inicial atualizado. O critério correto é: Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.","Correta: Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.","Errada: 60% do valor inicialmente estimado para toda a licitação. O critério correto é: Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.","Errada: 10% do valor vigente, independentemente da natureza do objeto. O critério correto é: Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%."],"err":["100% do valor inicial se houver justificativa de conveniência.","25% do valor inicial atualizado.","","60% do valor inicialmente estimado para toda a licitação.","10% do valor vigente, independentemente da natureza do objeto."],"r":"Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.\nFundamento: Lei 14.133/2021, art. 125.","s":"<p><b>Contratos administrativos</b> — Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.</p><p>Lei 14.133/2021, art. 125.</p>","fundamentacao_legal":"Lei 14.133/2021, art. 125.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-033","num":33,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Administrativo","t":"Licitações","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"O critério de julgamento que considera o maior retorno econômico é reservado, nos termos da Lei 14.133/2021, à celebração de","o":["contrato de eficiência.","contrato de obra de engenharia em qualquer regime.","concessão de uso de imóvel sem avaliação econômica.","contrato de compra por menor preço.","contrato de locação residencial por inexigibilidade."],"a":0,"x":["Correta: Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.","Errada: contrato de obra de engenharia em qualquer regime. O critério correto é: Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.","Errada: concessão de uso de imóvel sem avaliação econômica. O critério correto é: Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.","Errada: contrato de compra por menor preço. O critério correto é: Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.","Errada: contrato de locação residencial por inexigibilidade. O critério correto é: Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência."],"err":["","obra de engenharia em qualquer regime.","concessão de uso de imóvel sem avaliação econômica.","compra por menor preço.","locação residencial por inexigibilidade."],"r":"Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.\nFundamento: Lei 14.133/2021, art. 33; Lei 14.133/2021, art. 39.","s":"<p><b>Licitações</b> — Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.</p><p>Lei 14.133/2021, art. 33; Lei 14.133/2021, art. 39.</p>","fundamentacao_legal":"Lei 14.133/2021, art. 33; Lei 14.133/2021, art. 39.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-034","num":34,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Relações internacionais","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"A orientação de não sujeitar as decisões externas brasileiras aos comandos políticos de outra nação relaciona-se diretamente:","o":["solução pacífica dos conflitos","autodeterminação dos povos","independência nacional","prevalência dos direitos humanos","cooperação entre os povos para o progresso da humanidade"],"a":2,"x":["Errada: A solução pacífica dos conflitos é princípio do art. 4º. Nesta situação, Independência nacional é princípio das relações internacionais.","Errada: Autodeterminação dos povos consta do art. 4º, III. Nesta situação, Independência nacional é princípio das relações internacionais.","Correta: Independência nacional é princípio das relações internacionais.","Errada: A prevalência dos direitos humanos é princípio internacional expresso. Nesta situação, Independência nacional é princípio das relações internacionais.","Errada: O art. 4º, IX, estabelece cooperação entre os povos para o progresso da humanidade. Nesta situação, Independência nacional é princípio das relações internacionais."],"err":["solução pacífica dos conflitos","autodeterminação dos povos","","prevalência dos direitos humanos","cooperação entre os povos para o progresso da humanidade"],"r":"Independência nacional é princípio das relações internacionais.\nFundamento: Constituição Federal, art. 4.","s":"<p><b>Relações internacionais</b> — Independência nacional é princípio das relações internacionais.</p><p>Constituição Federal, art. 4.</p>","fundamentacao_legal":"Constituição Federal, art. 4.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-035","num":35,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Remédios constitucionais","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Uma pessoa teve negado o conhecimento de dados pessoais constantes de banco de dados governamental e pretende unicamente acessá-los. O remédio constitucional adequado, em tese, é:","o":["mandado de segurança individual","habeas data","mandado de injunção individual","habeas corpus","ação popular"],"a":1,"x":["Errada: MS protege direito líquido e certo não amparado por HC ou HD. Nesta situação, HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.","Correta: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.","Errada: MI enfrenta falta de norma regulamentadora que inviabiliza direitos e prerrogativas constitucionais. Nesta situação, HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.","Errada: HC protege liberdade de locomoção contra ilegalidade ou abuso de poder. Nesta situação, HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.","Errada: A ação popular permite ao cidadão pleitear anulação dos atos lesivos previstos no inciso LXXIII. Nesta situação, HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais."],"err":["mandado de segurança individual","","mandado de injunção individual","corpus","ação popular"],"r":"HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.\nFundamento: Constituição Federal, art. 5,LXXII.","s":"<p><b>Remédios constitucionais</b> — HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.</p><p>Constituição Federal, art. 5,LXXII.</p>","fundamentacao_legal":"Constituição Federal, art. 5,LXXII.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-036","num":36,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Direitos e garantias","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Um grupo realiza manifestação pacífica, sem armas, em local aberto ao público, com prévio aviso e sem frustrar evento anterior no mesmo local. Exerce:","o":["liberdade de reunião","liberdade de associação","liberdade de consciência e de crença","direito de petição","direito de obtenção de certidões"],"a":0,"x":["Correta: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.","Errada: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização. Nesta situação, Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.","Errada: É inviolável a liberdade de consciência e crença, assegurado o exercício dos cultos. Nesta situação, Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.","Errada: A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso. Nesta situação, Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.","Errada: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal. Nesta situação, Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI."],"err":["","associação","consciência e de crença","direito de petição","direito de obtenção de certidões"],"r":"Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.\nFundamento: Constituição Federal, art. 5,XVI.","s":"<p><b>Direitos e garantias</b> — Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.</p><p>Constituição Federal, art. 5,XVI.</p>","fundamentacao_legal":"Constituição Federal, art. 5,XVI.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-037","num":37,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Garantias processuais","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Uma lei tenta impedir que ameaça a direito seja submetida à apreciação judicial. A garantia diretamente violada é:","o":["razoável duração do processo","princípio do juiz natural","presunção de inocência","inafastabilidade da jurisdição","contraditório e ampla defesa"],"a":3,"x":["Errada: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade. Nesta situação, A lei não excluirá da apreciação judicial lesão ou ameaça a direito.","Errada: O juiz natural impede tribunais de exceção e exige autoridade competente. Nesta situação, A lei não excluirá da apreciação judicial lesão ou ameaça a direito.","Errada: A regra do inciso LVII estabelece a presunção de não culpabilidade. Nesta situação, A lei não excluirá da apreciação judicial lesão ou ameaça a direito.","Correta: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.","Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos. Nesta situação, A lei não excluirá da apreciação judicial lesão ou ameaça a direito."],"err":["razoável duração do processo","princípio do juiz natural","presunção de inocência","","contraditório e ampla defesa"],"r":"A lei não excluirá da apreciação judicial lesão ou ameaça a direito.\nFundamento: Constituição Federal, art. 5,XXXV.","s":"<p><b>Garantias processuais</b> — A lei não excluirá da apreciação judicial lesão ou ameaça a direito.</p><p>Constituição Federal, art. 5,XXXV.</p>","fundamentacao_legal":"Constituição Federal, art. 5,XXXV.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-038","num":38,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Direitos sociais","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"O direito remuneratório anual calculado com base na remuneração integral ou no valor da aposentadoria é:","o":["licença à gestante","adicional de férias","repouso semanal remunerado","décimo terceiro salário","seguro-desemprego"],"a":3,"x":["Errada: O inciso XVIII prevê licença à gestante por 120 dias. Nesta situação, O inciso VIII disciplina o décimo terceiro salário.","Errada: O inciso XVII estabelece férias anuais remuneradas acrescidas de pelo menos um terço. Nesta situação, O inciso VIII disciplina o décimo terceiro salário.","Errada: O inciso XV assegura repouso semanal remunerado. Nesta situação, O inciso VIII disciplina o décimo terceiro salário.","Correta: O inciso VIII disciplina o décimo terceiro salário.","Errada: O art. 7º, II, prevê seguro-desemprego em caso de desemprego involuntário. Nesta situação, O inciso VIII disciplina o décimo terceiro salário."],"err":["licença à gestante","adicional de férias","repouso semanal remunerado","","seguro-desemprego"],"r":"O inciso VIII disciplina o décimo terceiro salário.\nFundamento: Constituição Federal, art. 7,VIII.","s":"<p><b>Direitos sociais</b> — O inciso VIII disciplina o décimo terceiro salário.</p><p>Constituição Federal, art. 7,VIII.</p>","fundamentacao_legal":"Constituição Federal, art. 7,VIII.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-039","num":39,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Competências federativas","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Explorar serviços e instalações nucleares e exercer monopólio estatal previsto sobre pesquisa, lavra e outras atividades nucleares, nos termos constitucionais, enquadra-se na:","o":["competência material exclusiva da União","competência legislativa concorrente","competência administrativa comum","competência legislativa privativa da União","competência legislativa municipal de interesse local"],"a":0,"x":["Correta: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.","Errada: Direito financeiro é tema de competência legislativa concorrente do art. 24, I. Nesta situação, O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.","Errada: O art. 23, VI, atribui a todos os entes competência comum. Nesta situação, O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.","Errada: O art. 22, I, confere à União competência privativa para legislar sobre direito civil. Nesta situação, O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.","Errada: O art. 30, I, confere aos Municípios competência para legislar sobre interesse local. Nesta situação, O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear."],"err":["","legislativa concorrente","administrativa comum","legislativa privativa da União","legislativa municipal de interesse local"],"r":"O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.\nFundamento: Constituição Federal, art. 21,XXIII.","s":"<p><b>Competências federativas</b> — O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.</p><p>Constituição Federal, art. 21,XXIII.</p>","fundamentacao_legal":"Constituição Federal, art. 21,XXIII.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-040","num":40,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Intervenção e organização estatal","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"O ente responsável por decretar intervenção em Município situado em seu território, fora da hipótese de Município de Território Federal, é:","o":["Estado-membro","Distrito Federal","Município","União","Território Federal"],"a":0,"x":["Correta: O art. 35 regula intervenção dos Estados nos Municípios.","Errada: O art. 32 veda divisão do DF em Municípios e lhe confere competências legislativas estaduais e municipais. Nesta situação, O art. 35 regula intervenção dos Estados nos Municípios.","Errada: O art. 29 disciplina a lei orgânica municipal. Nesta situação, O art. 35 regula intervenção dos Estados nos Municípios.","Errada: O art. 34 estabelece as hipóteses de intervenção da União nos Estados ou DF. Nesta situação, O art. 35 regula intervenção dos Estados nos Municípios.","Errada: Os Territórios Federais integram a União; não são entes autônomos como os Estados. Nesta situação, O art. 35 regula intervenção dos Estados nos Municípios."],"err":["","Distrito Federal","Município","União","Território Federal"],"r":"O art. 35 regula intervenção dos Estados nos Municípios.\nFundamento: Constituição Federal, art. 35.","s":"<p><b>Intervenção e organização estatal</b> — O art. 35 regula intervenção dos Estados nos Municípios.</p><p>Constituição Federal, art. 35.</p>","fundamentacao_legal":"Constituição Federal, art. 35.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-041","num":41,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Administração pública","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Um ato aparentemente ajustado à literalidade de norma é praticado de modo desleal, com intuito de contornar dever de probidade. O princípio diretamente afetado é:","o":["eficiência","moralidade","impessoalidade","legalidade","publicidade"],"a":1,"x":["Errada: Eficiência orienta o melhor uso dos recursos e resultados do serviço. Nesta situação, Moralidade exige atuação proba, ética e leal, além da mera forma.","Correta: Moralidade exige atuação proba, ética e leal, além da mera forma.","Errada: Publicidade institucional não pode caracterizar promoção pessoal de autoridades. Nesta situação, Moralidade exige atuação proba, ética e leal, além da mera forma.","Errada: A Administração está vinculada à ordem jurídica. Nesta situação, Moralidade exige atuação proba, ética e leal, além da mera forma.","Errada: Publicidade promove transparência e conhecimento dos atos. Nesta situação, Moralidade exige atuação proba, ética e leal, além da mera forma."],"err":["eficiência","","impessoalidade","legalidade","publicidade"],"r":"Moralidade exige atuação proba, ética e leal, além da mera forma.\nFundamento: Constituição Federal, art. 37.","s":"<p><b>Administração pública</b> — Moralidade exige atuação proba, ética e leal, além da mera forma.</p><p>Constituição Federal, art. 37.</p>","fundamentacao_legal":"Constituição Federal, art. 37.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-042","num":42,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Servidores públicos","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"A admissão por tempo determinado, nas hipóteses estabelecidas em lei, para atender necessidade temporária de excepcional interesse público corresponde:","o":["contratação temporária por interesse público","estabilidade do servidor público efetivo","concurso público de provas ou de provas e títulos","função de confiança","cargo em comissão"],"a":0,"x":["Correta: O inciso IX autoriza contratação temporária na hipótese legal.","Errada: O art. 41 prevê estabilidade após três anos e avaliação especial. Nesta situação, O inciso IX autoriza contratação temporária na hipótese legal.","Errada: Investidura exige concurso de provas ou provas e títulos, exceto cargo em comissão de livre nomeação e exoneração. Nesta situação, O inciso IX autoriza contratação temporária na hipótese legal.","Errada: Funções de confiança são exclusivas de ocupantes de cargo efetivo. Nesta situação, O inciso IX autoriza contratação temporária na hipótese legal.","Errada: Cargo em comissão é de livre nomeação e exoneração, conforme requisitos constitucionais, com percentual de carreira nos casos previstos em lei. Nesta situação, O inciso IX autoriza contratação temporária na hipótese legal."],"err":["","estabilidade do servidor público efetivo","concurso público de provas ou de provas e títulos","função de confiança","cargo em comissão"],"r":"O inciso IX autoriza contratação temporária na hipótese legal.\nFundamento: Constituição Federal, art. 37,IX.","s":"<p><b>Servidores públicos</b> — O inciso IX autoriza contratação temporária na hipótese legal.</p><p>Constituição Federal, art. 37,IX.</p>","fundamentacao_legal":"Constituição Federal, art. 37,IX.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-043","num":43,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Poder Legislativo","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"A investigação de fato determinado e por prazo certo, com poderes de investigação próprios das autoridades judiciais, mediante requerimento de um terço dos membros da Casa, é função:","o":["Tribunal de Contas da União","Senado Federal","Congresso Nacional","comissão parlamentar de inquérito","Câmara dos Deputados (em plenário)"],"a":3,"x":["Errada: O TCU aprecia contas do Presidente e emite parecer; o Congresso julga. Nesta situação, A CPI investiga fato determinado por prazo certo e pode encaminhar conclusões ao MP.","Errada: O art. 52, I, atribui ao Senado julgamento de crimes de responsabilidade do Presidente. Nesta situação, A CPI investiga fato determinado por prazo certo e pode encaminhar conclusões ao MP.","Errada: Art. 49, V: controle político-legislativo do Congresso. Nesta situação, A CPI investiga fato determinado por prazo certo e pode encaminhar conclusões ao MP.","Correta: A CPI investiga fato determinado por prazo certo e pode encaminhar conclusões ao MP.","Errada: A Câmara autoriza a instauração nos termos do art. 51, I. Nesta situação, A CPI investiga fato determinado por prazo certo e pode encaminhar conclusões ao MP."],"err":["Tribunal de Contas da União","Senado Federal","Congresso Nacional","","Câmara dos Deputados (em plenário)"],"r":"A CPI investiga fato determinado por prazo certo e pode encaminhar conclusões ao MP.\nFundamento: Constituição Federal, art. 58,§3º.","s":"<p><b>Poder Legislativo</b> — A CPI investiga fato determinado por prazo certo e pode encaminhar conclusões ao MP.</p><p>Constituição Federal, art. 58,§3º.</p>","fundamentacao_legal":"Constituição Federal, art. 58,§3º.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-044","num":44,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Processo Legislativo","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"A alteração formal da Constituição mediante aprovação em dois turnos em cada Casa do Congresso, por três quintos dos membros, resulta:","o":["lei complementar","emenda constitucional","medida provisória","lei delegada, mediante delegação legislativa","lei ordinária"],"a":1,"x":["Errada: Leis complementares exigem maioria absoluta. Nesta situação, PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.","Correta: PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.","Errada: A medida provisória tem força de lei e deve observar art. 62. Nesta situação, PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.","Errada: Leis delegadas são elaboradas pelo Presidente por delegação legislativa. Nesta situação, PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.","Errada: Lei ordinária segue em regra maioria simples com quórum de presença. Nesta situação, PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas."],"err":["lei complementar","","medida provisória","lei delegada, mediante delegação legislativa","lei ordinária"],"r":"PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.\nFundamento: Constituição Federal, art. 60.","s":"<p><b>Processo Legislativo</b> — PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.</p><p>Constituição Federal, art. 60.</p>","fundamentacao_legal":"Constituição Federal, art. 60.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-045","num":45,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Tributação","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"A cobrança tributária constitucionalmente vinculada à fiscalização regular de determinada atividade particular é:","o":["imposto","taxa pelo exercício do poder de polícia","empréstimo compulsório","taxa de serviço público específico e divisível","contribuição de melhoria"],"a":1,"x":["Errada: Imposto é tributo não vinculado a atividade estatal específica. Nesta situação, Taxa pode decorrer do exercício regular do poder de polícia.","Correta: Taxa pode decorrer do exercício regular do poder de polícia.","Errada: O empréstimo compulsório está previsto no art. 148 e é de competência da União. Nesta situação, Taxa pode decorrer do exercício regular do poder de polícia.","Errada: Art. 145, II, autoriza taxa de serviço específico e divisível. Nesta situação, Taxa pode decorrer do exercício regular do poder de polícia.","Errada: A contribuição de melhoria decorre de obra pública com valorização imobiliária. Nesta situação, Taxa pode decorrer do exercício regular do poder de polícia."],"err":["imposto","","empréstimo compulsório","de serviço público específico e divisível","contribuição de melhoria"],"r":"Taxa pode decorrer do exercício regular do poder de polícia.\nFundamento: Constituição Federal, art. 145,II.","s":"<p><b>Tributação</b> — Taxa pode decorrer do exercício regular do poder de polícia.</p><p>Constituição Federal, art. 145,II.</p>","fundamentacao_legal":"Constituição Federal, art. 145,II.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-046","num":46,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Finanças Públicas e Ordem Econômica","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"O instrumento que compreende orçamento fiscal, de investimento das empresas em que a União detenha a maioria do capital votante, e da seguridade social é:","o":["programação financeira de desembolso","plano plurianual","lei de diretrizes orçamentárias","lei orçamentária anual","crédito adicional especial"],"a":3,"x":["Errada: Programação financeira organiza execução e fluxo de desembolsos. Nesta situação, A LOA compreende os três orçamentos referidos no § 5º.","Errada: PPA estabelece diretrizes, objetivos e metas regionalizados. Nesta situação, A LOA compreende os três orçamentos referidos no § 5º.","Errada: LDO orienta a elaboração da LOA. Nesta situação, A LOA compreende os três orçamentos referidos no § 5º.","Correta: A LOA compreende os três orçamentos referidos no § 5º.","Errada: Crédito especial destina-se a despesa sem dotação orçamentária específica. Nesta situação, A LOA compreende os três orçamentos referidos no § 5º."],"err":["programação financeira de desembolso","plano plurianual","de diretrizes orçamentárias","","crédito adicional especial"],"r":"A LOA compreende os três orçamentos referidos no § 5º.\nFundamento: Constituição Federal, art. 165,§5º.","s":"<p><b>Finanças Públicas e Ordem Econômica</b> — A LOA compreende os três orçamentos referidos no § 5º.</p><p>Constituição Federal, art. 165,§5º.</p>","fundamentacao_legal":"Constituição Federal, art. 165,§5º.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-047","num":47,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Direitos políticos","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"O governador em primeiro mandato pretende concorrer à reeleição para o mesmo cargo. Segundo a regra constitucional,","o":["exige-se desincompatibilização definitiva seis meses antes da eleição para o mesmo cargo.","admite-se uma única reeleição para o período subsequente.","admite-se reeleição ilimitada, contanto que ocorram eleições periódicas.","a reeleição depende de autorização da Assembleia Legislativa do respectivo Estado.","a reeleição é vedada aos chefes do Executivo estadual em qualquer hipótese."],"a":1,"x":["Errada: exige-se desincompatibilização definitiva seis meses antes da eleição para o mesmo cargo. O critério correto é: Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.","Correta: Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.","Errada: admite-se reeleição ilimitada, contanto que ocorram eleições periódicas. O critério correto é: Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.","Errada: a reeleição depende de autorização da Assembleia Legislativa do respectivo Estado. O critério correto é: Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.","Errada: a reeleição é vedada aos chefes do Executivo estadual em qualquer hipótese. O critério correto é: Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos."],"err":["exige-se desincompatibilização definitiva seis meses antes da eleição para o","","reeleição ilimitada, contanto que ocorram eleições periódicas.","a reeleição depende de autorização da Assembleia Legislativa do respectivo","a reeleição é vedada aos chefes do Executivo estadual em"],"r":"Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.\nFundamento: Constituição Federal, art. 14,§5º.","s":"<p><b>Direitos políticos</b> — Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.</p><p>Constituição Federal, art. 14,§5º.</p>","fundamentacao_legal":"Constituição Federal, art. 14,§5º.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-048","num":48,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Poder Legislativo","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"No Senado Federal, a representação de cada Estado e do Distrito Federal é composta de","o":["três senadores, com mandato de quatro anos.","dois senadores, com mandato de oito anos.","quatro senadores, com mandato de seis anos.","dois senadores, com mandato de quatro anos.","três senadores, com mandato de oito anos."],"a":4,"x":["Errada: três senadores, com mandato de quatro anos. O critério correto é: Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos.","Errada: dois senadores, com mandato de oito anos. O critério correto é: Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos.","Errada: quatro senadores, com mandato de seis anos. O critério correto é: Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos.","Errada: dois senadores, com mandato de quatro anos. O critério correto é: Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos.","Correta: Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos."],"err":["quatro anos.","dois senadores, com mandato de oito anos.","quatro senadores, com mandato de seis anos.","dois senadores, com mandato de quatro anos.",""],"r":"Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos.\nFundamento: Constituição Federal, art. 46.","s":"<p><b>Poder Legislativo</b> — Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos.</p><p>Constituição Federal, art. 46.</p>","fundamentacao_legal":"Constituição Federal, art. 46.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-049","num":49,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Direito Constitucional","t":"Tributação","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"O Município pretende exigir tributo novo exclusivamente com base em decreto do Prefeito, sem lei que o institua. A medida viola, em regra,","o":["o princípio da capacidade contributiva como única limitação aplicável ao caso.","a anterioridade exclusivamente anual, sem relação com a exigência de lei.","a legalidade tributária.","a vedação de tributo com efeito de confisco, independentemente da alíquota.","a imunidade recíproca entre entes, aplicável a qualquer contribuinte particular."],"a":2,"x":["Errada: o princípio da capacidade contributiva como única limitação aplicável ao caso. O critério correto é: Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.","Errada: a anterioridade exclusivamente anual, sem relação com a exigência de lei. O critério correto é: Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.","Correta: Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.","Errada: a vedação de tributo com efeito de confisco, independentemente da alíquota. O critério correto é: Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.","Errada: a imunidade recíproca entre entes, aplicável a qualquer contribuinte particular. O critério correto é: Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I."],"err":["o princípio da capacidade contributiva como única limitação aplicável ao","anterioridade exclusivamente anual, sem relação com a exigência de lei.","","vedação de tributo com efeito de confisco, independentemente da alíquota.","imunidade recíproca entre entes, aplicável a qualquer contribuinte particular."],"r":"Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.\nFundamento: Constituição Federal, art. 150,I.","s":"<p><b>Tributação</b> — Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.</p><p>Constituição Federal, art. 150,I.</p>","fundamentacao_legal":"Constituição Federal, art. 150,I.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-050","num":50,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Funções administrativas","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"O coordenador orienta os servidores, comunica as prioridades e mobiliza a equipe para executar o trabalho. Exerce predominantemente:","o":["coordenação entre unidades","controle","planejamento","direção","organização"],"a":3,"x":["Errada: Coordenação integra esforços de unidades para que atuem de maneira articulada. Nesta situação, Direção envolve liderança, comunicação e motivação para execução.","Errada: Controle mede resultados, compara padrões e corrige desvios. Nesta situação, Direção envolve liderança, comunicação e motivação para execução.","Errada: Planejar é definir objetivos e caminhos antes da execução. Nesta situação, Direção envolve liderança, comunicação e motivação para execução.","Correta: Direção envolve liderança, comunicação e motivação para execução.","Errada: Organizar é estruturar recursos, tarefas e responsabilidades. Nesta situação, Direção envolve liderança, comunicação e motivação para execução."],"err":["coordenação entre unidades","controle","planejamento","","organização"],"r":"Direção envolve liderança, comunicação e motivação para execução.\nFundamento: Doutrina administrativa — Funções administrativas.","s":"<p><b>Funções administrativas</b> — Direção envolve liderança, comunicação e motivação para execução.</p><p>Doutrina administrativa — Funções administrativas.</p>","fundamentacao_legal":"Doutrina administrativa — Funções administrativas.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-051","num":51,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Modelos da Administração Pública","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Para superar o favoritismo, a administração adota seleção por mérito, competência formal, hierarquia e procedimentos impessoais. Predomina:","o":["gestão pública operacional","modelo gerencial","governança pública","modelo burocrático","modelo patrimonialista"],"a":3,"x":["Errada: Gestão implementa e controla atividades e recursos para cumprir objetivos. Nesta situação, Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.","Errada: Gerencialismo orienta a atuação a resultados e qualidade do serviço. Nesta situação, Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.","Errada: Governança envolve avaliar, direcionar e monitorar a gestão. Nesta situação, Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.","Correta: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.","Errada: Patrimonialismo confunde patrimônio e interesses públicos e privados. Nesta situação, Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização."],"err":["gestão pública operacional","gerencial","governança pública","","patrimonialista"],"r":"Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.\nFundamento: Doutrina administrativa — Modelos da Administração Pública.","s":"<p><b>Modelos da Administração Pública</b> — Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.</p><p>Doutrina administrativa — Modelos da Administração Pública.</p>","fundamentacao_legal":"Doutrina administrativa — Modelos da Administração Pública.","fontes_de_revisao":["https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-052","num":52,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Qualidade e desempenho","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Na aquisição de material, o gestor busca obter insumos de qualidade adequada com menor custo, consideradas as condições de mercado. O foco é:","o":["eficiência","eficácia","economicidade","conformidade dos procedimentos","efetividade"],"a":2,"x":["Errada: Eficiência relaciona recursos utilizados e resultados entregues. Nesta situação, Economicidade considera custo dos recursos preservada a qualidade necessária.","Errada: Eficácia é o alcance dos objetivos ou metas. Nesta situação, Economicidade considera custo dos recursos preservada a qualidade necessária.","Correta: Economicidade considera custo dos recursos preservada a qualidade necessária.","Errada: Conformidade mede aderência a requisitos, não necessariamente alcance de metas ou impactos. Nesta situação, Economicidade considera custo dos recursos preservada a qualidade necessária.","Errada: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade. Nesta situação, Economicidade considera custo dos recursos preservada a qualidade necessária."],"err":["eficiência","eficácia","","conformidade dos procedimentos","efetividade"],"r":"Economicidade considera custo dos recursos preservada a qualidade necessária.\nFundamento: Doutrina administrativa — Qualidade e desempenho.","s":"<p><b>Qualidade e desempenho</b> — Economicidade considera custo dos recursos preservada a qualidade necessária.</p><p>Doutrina administrativa — Qualidade e desempenho.</p>","fundamentacao_legal":"Doutrina administrativa — Qualidade e desempenho.","fontes_de_revisao":["https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-053","num":53,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Cultura organizacional","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Segundo os níveis de cultura de Schein, o mobiliário, as cerimônias e os símbolos facilmente observados correspondem:","o":["clima organizacional percebido","socialização organizacional","valores compartilhados declarados","pressupostos básicos subjacentes","artefatos visíveis"],"a":4,"x":["Errada: Clima corresponde a percepções compartilhadas sobre o ambiente de trabalho. Nesta situação, Artefatos são manifestações perceptíveis da cultura organizacional.","Errada: Socialização é a aprendizagem e integração às práticas e valores organizacionais. Nesta situação, Artefatos são manifestações perceptíveis da cultura organizacional.","Errada: Valores declarados são estratégias, objetivos e princípios explicitados. Nesta situação, Artefatos são manifestações perceptíveis da cultura organizacional.","Errada: Pressupostos básicos são crenças profundas e naturalizadas. Nesta situação, Artefatos são manifestações perceptíveis da cultura organizacional.","Correta: Artefatos são manifestações perceptíveis da cultura organizacional."],"err":["clima organizacional percebido","socialização organizacional","valores compartilhados declarados","pressupostos básicos subjacentes",""],"r":"Artefatos são manifestações perceptíveis da cultura organizacional.\nFundamento: Doutrina administrativa — Cultura organizacional.","s":"<p><b>Cultura organizacional</b> — Artefatos são manifestações perceptíveis da cultura organizacional.</p><p>Doutrina administrativa — Cultura organizacional.</p>","fundamentacao_legal":"Doutrina administrativa — Cultura organizacional.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-054","num":54,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Motivação","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Na teoria das necessidades adquiridas, servidor busca influenciar decisões e orientar o comportamento de outras pessoas. Predomina:","o":["necessidade de realização de McClelland","fator higiênico de Herzberg","necessidade de afiliação de McClelland","fator motivacional de Herzberg","necessidade de poder de McClelland"],"a":4,"x":["Errada: Necessidade de realização envolve busca de excelência e desafios. Nesta situação, Poder refere-se à intenção de influenciar pessoas ou contextos.","Errada: Fatores higiênicos estão ligados ao contexto e evitam insatisfação. Nesta situação, Poder refere-se à intenção de influenciar pessoas ou contextos.","Errada: Afiliação refere-se ao desejo de pertencimento e boas relações. Nesta situação, Poder refere-se à intenção de influenciar pessoas ou contextos.","Errada: Fatores motivacionais relacionam-se ao conteúdo e à satisfação. Nesta situação, Poder refere-se à intenção de influenciar pessoas ou contextos.","Correta: Poder refere-se à intenção de influenciar pessoas ou contextos."],"err":["realização de McClelland","fator higiênico de Herzberg","afiliação de McClelland","fator motivacional de Herzberg",""],"r":"Poder refere-se à intenção de influenciar pessoas ou contextos.\nFundamento: Doutrina administrativa — Motivação.","s":"<p><b>Motivação</b> — Poder refere-se à intenção de influenciar pessoas ou contextos.</p><p>Doutrina administrativa — Motivação.</p>","fundamentacao_legal":"Doutrina administrativa — Motivação.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-055","num":55,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Avaliação de desempenho","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"O avaliador desconsidera a maior parte do ciclo avaliativo e baseia sua nota principalmente nos acontecimentos da última semana. Configura:","o":["leniência na avaliação","viés de recência","avaliação por múltiplas fontes (360 graus)","tendência central de avaliação","efeito halo"],"a":1,"x":["Errada: Leniência é a tendência de avaliar de forma excessivamente benevolente. Nesta situação, Recência supervaloriza acontecimentos mais recentes.","Correta: Recência supervaloriza acontecimentos mais recentes.","Errada: Avaliação 360 graus agrega informações de múltiplas perspectivas. Nesta situação, Recência supervaloriza acontecimentos mais recentes.","Errada: Tendência central concentra notas no meio e reduz capacidade discriminatória. Nesta situação, Recência supervaloriza acontecimentos mais recentes.","Errada: Efeito halo generaliza impressão sobre uma dimensão para as demais. Nesta situação, Recência supervaloriza acontecimentos mais recentes."],"err":["leniência na avaliação","","avaliação por múltiplas fontes (360 graus)","tendência central de avaliação","efeito halo"],"r":"Recência supervaloriza acontecimentos mais recentes.\nFundamento: Doutrina administrativa — Avaliação de desempenho.","s":"<p><b>Avaliação de desempenho</b> — Recência supervaloriza acontecimentos mais recentes.</p><p>Doutrina administrativa — Avaliação de desempenho.</p>","fundamentacao_legal":"Doutrina administrativa — Avaliação de desempenho.","fontes_de_revisao":["https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-056","num":56,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Materiais e patrimônio","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"Uma equipe conta os materiais existentes e compara quantidades observadas com os registros do sistema para identificar diferenças. A atividade é:","o":["ponto de pedido","inventário físico","estoque de segurança","tombamento de bem permanente","classificação ABC"],"a":1,"x":["Errada: Ponto de pedido indica quando iniciar nova aquisição. Nesta situação, Inventário físico confere existência e quantidades reais com registros.","Correta: Inventário físico confere existência e quantidades reais com registros.","Errada: Estoque de segurança protege contra incerteza de consumo ou suprimento. Nesta situação, Inventário físico confere existência e quantidades reais com registros.","Errada: Tombamento identifica e registra bem permanente no controle patrimonial. Nesta situação, Inventário físico confere existência e quantidades reais com registros.","Errada: ABC classifica itens segundo relevância econômica acumulada. Nesta situação, Inventário físico confere existência e quantidades reais com registros."],"err":["ponto de pedido","","estoque de segurança","tombamento de bem permanente","classificação ABC"],"r":"Inventário físico confere existência e quantidades reais com registros.\nFundamento: Doutrina administrativa — Materiais e patrimônio.","s":"<p><b>Materiais e patrimônio</b> — Inventário físico confere existência e quantidades reais com registros.</p><p>Doutrina administrativa — Materiais e patrimônio.</p>","fundamentacao_legal":"Doutrina administrativa — Materiais e patrimônio.","fontes_de_revisao":["https://www.ba.gov.br/administracao/sites/site-saeb/files/migracao_2024/uploads/Manual_de_Gestao_de_Material_em_Almoxarifado.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-057","num":57,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Orçamento público","grupo":"especificas","dificuldade":"intermediaria (estimada)","e":"O orçamento anual estima receitas e fixa despesas para período financeiro determinado, normalmente um ano. O princípio é:","o":["princípio da exclusividade","princípio da universalidade","princípio da anualidade","princípio da não vinculação de receitas de impostos","princípio do orçamento bruto"],"a":2,"x":["Errada: Exclusividade veda matéria estranha, exceto autorização para créditos suplementares e operações de crédito. Nesta situação, Anualidade delimita vigência ao exercício financeiro.","Errada: Universalidade exige inclusão das receitas e despesas orçamentárias. Nesta situação, Anualidade delimita vigência ao exercício financeiro.","Correta: Anualidade delimita vigência ao exercício financeiro.","Errada: Não vinculação proíbe afetação de receitas de impostos em regra. Nesta situação, Anualidade delimita vigência ao exercício financeiro.","Errada: Orçamento bruto exige registro por valores totais, sem deduções. Nesta situação, Anualidade delimita vigência ao exercício financeiro."],"err":["exclusividade","universalidade","","não vinculação de receitas de impostos","do orçamento bruto"],"r":"Anualidade delimita vigência ao exercício financeiro.\nFundamento: Constituição Federal, art. 165; Doutrina administrativa — Orçamento público.","s":"<p><b>Orçamento público</b> — Anualidade delimita vigência ao exercício financeiro.</p><p>Constituição Federal, art. 165; Doutrina administrativa — Orçamento público.</p>","fundamentacao_legal":"Constituição Federal, art. 165; Doutrina administrativa — Orçamento público.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-058","num":58,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Motivação","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"Na teoria da expectativa de Vroom, a percepção de que determinado desempenho conduzirá a uma recompensa corresponde à","o":["percepção de equidade distributiva.","valência da recompensa.","instrumentalidade.","necessidade de autorrealização.","expectativa esforço-desempenho."],"a":2,"x":["Errada: percepção de equidade distributiva. O critério correto é: Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.","Errada: valência da recompensa. O critério correto é: Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.","Correta: Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.","Errada: necessidade de autorrealização. O critério correto é: Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.","Errada: expectativa esforço-desempenho. O critério correto é: Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado."],"err":["percepção de equidade distributiva.","valência da recompensa.","","necessidade de autorrealização.","expectativa esforço-desempenho."],"r":"Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.\nFundamento: Doutrina administrativa — Motivação.","s":"<p><b>Motivação</b> — Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.</p><p>Doutrina administrativa — Motivação.</p>","fundamentacao_legal":"Doutrina administrativa — Motivação.","fontes_de_revisao":["https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf"],"status_legislativo":"nao_se_aplica","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-059","num":59,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Orçamento","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"Nos termos constitucionais, a LOA compreende, entre outros, o orçamento de investimento das empresas","o":["em que a União, direta ou indiretamente, detenha a maioria do capital social com direito a voto.","que tenham celebrado contrato com a União, independentemente de sua composição societária.","cujo capital pertença exclusivamente a Estados e Municípios, sem participação da União.","nas quais a União detenha qualquer participação minoritária, sem direito de voto.","privadas beneficiadas por incentivo fiscal, ainda que sem participação acionária da União."],"a":0,"x":["Correta: Art. 165, §5º, II, exige maioria do capital votante detida direta ou indiretamente pela União.","Errada: que tenham celebrado contrato com a União, independentemente de sua composição societária. O critério correto é: Art. 165, §5º, II, exige maioria do capital votante detida direta ou indiretamente pela União.","Errada: cujo capital pertença exclusivamente a Estados e Municípios, sem participação da União. O critério correto é: Art. 165, §5º, II, exige maioria do capital votante detida direta ou indiretamente pela União.","Errada: nas quais a União detenha qualquer participação minoritária, sem direito de voto. O critério correto é: Art. 165, §5º, II, exige maioria do capital votante detida direta ou indiretamente pela União.","Errada: privadas beneficiadas por incentivo fiscal, ainda que sem participação acionária da União. O critério correto é: Art. 165, §5º, II, exige maioria do capital votante detida direta ou indiretamente pela União."],"err":["","que tenham celebrado contrato com a União, independentemente de sua","cujo capital pertença exclusivamente a Estados e Municípios, sem participação","nas quais a União detenha qualquer participação minoritária, sem direito","privadas beneficiadas por incentivo fiscal, ainda que sem participação acionária"],"r":"Art. 165, §5º, II, exige maioria do capital votante detida direta ou indiretamente pela União.\nFundamento: Constituição Federal, art. 165,§5º.","s":"<p><b>Orçamento</b> — Art. 165, §5º, II, exige maioria do capital votante detida direta ou indiretamente pela União.</p><p>Constituição Federal, art. 165,§5º.</p>","fundamentacao_legal":"Constituição Federal, art. 165,§5º.","fontes_de_revisao":["https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]},{"id":"dpe27-preditivo07-060","num":60,"prova":"","origem":"autoral","autoria":"ChatGPT","ano":2026,"prova_alvo":"DPE-AM 2027","m":"Administração","t":"Atos administrativos","grupo":"especificas","dificuldade":"basica a intermediaria (estimada)","e":"Uma chefia constata que autorização discricionária válida se tornou inconveniente para a gestão, sem vício de legalidade ou impedimento à retirada. O instituto adequado é","o":["cassação por descumprimento do beneficiário.","convalidação de vício formal insanável.","caducidade por superveniência de norma incompatível.","revogação.","anulação por ilegalidade originária."],"a":3,"x":["Errada: cassação por descumprimento do beneficiário. O critério correto é: Revogação retira ato válido por mérito, respeitados direitos e limites.","Errada: convalidação de vício formal insanável. O critério correto é: Revogação retira ato válido por mérito, respeitados direitos e limites.","Errada: caducidade por superveniência de norma incompatível. O critério correto é: Revogação retira ato válido por mérito, respeitados direitos e limites.","Correta: Revogação retira ato válido por mérito, respeitados direitos e limites.","Errada: anulação por ilegalidade originária. O critério correto é: Revogação retira ato válido por mérito, respeitados direitos e limites."],"err":["cassação por descumprimento do beneficiário.","convalidação de vício formal insanável.","caducidade por superveniência de norma incompatível.","","anulação por ilegalidade originária."],"r":"Revogação retira ato válido por mérito, respeitados direitos e limites.\nFundamento: Doutrina administrativa — Atos administrativos; Súmula 473 do STF.","s":"<p><b>Atos administrativos</b> — Revogação retira ato válido por mérito, respeitados direitos e limites.</p><p>Doutrina administrativa — Atos administrativos; Súmula 473 do STF.</p>","fundamentacao_legal":"Doutrina administrativa — Atos administrativos; Súmula 473 do STF.","fontes_de_revisao":["https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30"],"status_legislativo":"pendente_conferencia","corte_legislativo":"2026-10-30","data_ultima_revisao":"2026-12-26","revisao_cruzada":{"status":"pendente","revisor":null,"parecer":null},"historico_revisoes":[{"data":"2026-12-26","autor":"ChatGPT","campos":["e","o","a","x","err","fundamentacao_legal"],"resumo":"Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."}]}]};
+window.BU_PREDITIVO_DPE_2027_07={
+  "id": "preditivo-dpe-am-2027-07",
+  "titulo": "Simulado Preditivo DPE-AM 2027 · Caderno 07",
+  "dur": 10800,
+  "criado": "2026-12-26",
+  "autoria": "ChatGPT",
+  "origem": "autoral",
+  "corte_legislativo": "2026-10-30",
+  "status": "pendente_auditoria",
+  "matriz": {
+    "Língua Portuguesa": 12,
+    "Legislação da Defensoria": 4,
+    "Conhecimentos Jurídicos e Institucionais": 4,
+    "Direito Administrativo": 13,
+    "Direito Constitucional": 16,
+    "Administração": 11
+  },
+  "auditoria": {
+    "revisor": null,
+    "parecer": null,
+    "data": null,
+    "pendencias": "auditoria/simulados/dpe-am-2027-07/PENDENCIAS.md",
+    "revisor_previsto": "Claude",
+    "parecer_preliminar": "auditoria/simulados/PARECER-RECONSOLIDACAO-03-08.md",
+    "versao_final_pendente": true
+  },
+  "textos": {
+    "dpe27-preditivo07-t1": {
+      "cab": "Texto — A praça depois da reforma",
+      "t": "A praça foi reaberta com bancos novos, iluminação e caminhos pavimentados. Nas primeiras semanas, os registros oficiais destacaram a obra concluída no prazo. Algumas mães, todavia, comentaram que os brinquedos não tinham proteção contra o sol e que faltava um lugar para sentar perto deles.\n\nA administração poderia ter considerado encerrado o projeto. Preferiu acompanhar o uso do espaço. Descobriu que a praça estava mais bem iluminada, mas que algumas famílias ainda não permaneciam ali por muito tempo. Pequenos ajustes melhoraram a experiência dessas pessoas.\n\nTerminar uma obra é cumprir uma etapa; verificar seus efeitos é outra tarefa. Seria um equívoco tomar a conclusão da primeira como prova de que a segunda se realizou.",
+      "seg": null
+    }
+  },
+  "questoes": [
+    {
+      "id": "dpe27-preditivo07-001",
+      "num": 1,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "interpretação",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A decisão de acompanhar o uso da praça decorreu da percepção de que",
+      "o": [
+        "o registro oficial omitira de propósito os atrasos verificados durante a reforma.",
+        "a obra estava inacabada porque não se haviam instalado bancos nem iluminação.",
+        "a qualidade do empreendimento dependia exclusivamente da quantidade de visitantes.",
+        "o cumprimento do prazo não comprovava o pleno atendimento às necessidades dos usuários.",
+        "as famílias deixaram de frequentar a praça após a pavimentação de seus caminhos."
+      ],
+      "a": 3,
+      "x": [
+        "Errada: O texto não atribui ocultação proposital de atrasos.",
+        "Errada: A obra foi concluída e equipada.",
+        "Errada: Não se limita à quantidade de visitantes.",
+        "Correta: Conclusão física e efeitos sociais são distintos.",
+        "Errada: O texto não diz que as famílias deixaram de usar a praça."
+      ],
+      "err": [
+        "registro oficial omitira de propósito os atrasos verificados durante a",
+        "a obra estava inacabada porque não se haviam instalado bancos",
+        "a qualidade do empreendimento dependia exclusivamente da quantidade de visitantes.",
+        "",
+        "as famílias deixaram de frequentar a praça após a pavimentação"
+      ],
+      "r": "Conclusão física e efeitos sociais são distintos.\nFundamento: Texto, §§ 1–3 — texto autoral deste caderno.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>interpretação</td><td>Conclusão física e efeitos sociais são distintos.</td></tr></table>",
+      "fundamentacao_legal": "Texto, §§ 1–3 — texto autoral deste caderno.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ],
+      "txt": "dpe27-preditivo07-t1"
+    },
+    {
+      "id": "dpe27-preditivo07-002",
+      "num": 2,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "interpretação",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A evolução do projeto mostra que os comentários das mães",
+      "o": [
+        "permitiram identificar oportunidades de aperfeiçoamento após a entrega.",
+        "foram tratados como reclamações alheias às finalidades da administração.",
+        "demonstraram a inutilidade da reforma.",
+        "reduziram a importância de garantir a iluminação e a pavimentação do local.",
+        "justificaram a suspensão imediata do uso dos brinquedos recém-instalados."
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Os comentários motivaram acompanhamento e ajustes pontuais.",
+        "Errada: O acompanhamento levou as sugestões em consideração.",
+        "Errada: As sugestões não demonstram inutilidade da reforma.",
+        "Errada: Melhorias de conforto não anulam pavimentação e iluminação.",
+        "Errada: O texto não menciona suspender brinquedos."
+      ],
+      "err": [
+        "",
+        "foram tratados como reclamações alheias às finalidades da administração.",
+        "demonstraram a inutilidade da reforma.",
+        "reduziram a importância de garantir a iluminação e a pavimentação",
+        "justificaram a suspensão imediata do uso dos brinquedos recém-instalados."
+      ],
+      "r": "Os comentários motivaram acompanhamento e ajustes pontuais.\nFundamento: Texto, § 2 — texto autoral deste caderno.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>interpretação</td><td>Os comentários motivaram acompanhamento e ajustes pontuais.</td></tr></table>",
+      "fundamentacao_legal": "Texto, § 2 — texto autoral deste caderno.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ],
+      "txt": "dpe27-preditivo07-t1"
+    },
+    {
+      "id": "dpe27-preditivo07-003",
+      "num": 3,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "conectivos",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Sem alterar a relação lógica, “todavia” pode ser substituído por",
+      "o": [
+        "porquanto.",
+        "logo.",
+        "conforme.",
+        "pois que.",
+        "contudo."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Porquanto introduz explicação ou causa.",
+        "Errada: Logo indica conclusão.",
+        "Errada: Conforme exprime conformidade.",
+        "Errada: Pois que indica causa, não adversidade.",
+        "Correta: Todavia e contudo são adversativos."
+      ],
+      "err": [
+        "porquanto.",
+        "logo.",
+        "conforme.",
+        "pois que.",
+        ""
+      ],
+      "r": "Todavia e contudo são adversativos.\nFundamento: Texto, § 1 — texto autoral deste caderno.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>conectivos</td><td>Todavia e contudo são adversativos.</td></tr></table>",
+      "fundamentacao_legal": "Texto, § 1 — texto autoral deste caderno.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ],
+      "txt": "dpe27-preditivo07-t1"
+    },
+    {
+      "id": "dpe27-preditivo07-004",
+      "num": 4,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "pronomes",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "O pronome “eles”, em “perto deles”, retoma",
+      "o": [
+        "os bancos novos.",
+        "os comentários.",
+        "os registros oficiais.",
+        "os caminhos.",
+        "os brinquedos."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: O antecedente no período é brinquedos, não bancos.",
+        "Errada: Comentários não são o objeto perto do qual se permanece.",
+        "Errada: Os registros oficiais não são o referente de deles.",
+        "Errada: Os caminhos não são o antecedente imediato.",
+        "Correta: Perto dos brinquedos, conforme o comentário das mães."
+      ],
+      "err": [
+        "bancos novos.",
+        "comentários.",
+        "registros oficiais.",
+        "caminhos.",
+        ""
+      ],
+      "r": "Perto dos brinquedos, conforme o comentário das mães.\nFundamento: Texto, § 1 — texto autoral deste caderno.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>pronomes</td><td>Perto dos brinquedos, conforme o comentário das mães.</td></tr></table>",
+      "fundamentacao_legal": "Texto, § 1 — texto autoral deste caderno.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ],
+      "txt": "dpe27-preditivo07-t1"
+    },
+    {
+      "id": "dpe27-preditivo07-005",
+      "num": 5,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "crase",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "O sinal de crase está corretamente empregado em:",
+      "o": [
+        "A administração deu atenção às famílias.",
+        "A praça foi aberta à qualquer cidadão.",
+        "A equipe começou à verificar os resultados.",
+        "Os ajustes foram realizados à partir de outubro.",
+        "A reforma buscava atender à necessidades diversas."
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.",
+        "Errada: Qualquer não admite artigo feminino: a qualquer.",
+        "Errada: Verificar é infinitivo: a verificar.",
+        "Errada: Partir é infinitivo: a partir.",
+        "Errada: Necessidades sem artigo definido: a necessidades."
+      ],
+      "err": [
+        "",
+        "praça foi aberta à qualquer cidadão.",
+        "equipe começou à verificar os resultados.",
+        "Os ajustes foram realizados à partir de outubro.",
+        "reforma buscava atender à necessidades diversas."
+      ],
+      "r": "Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.\nFundamento: Norma-padrão da língua portuguesa — crase.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>crase</td><td>Atenção a + as famílias; demais não têm artigo feminino plural/singular adequado.</td></tr></table>",
+      "fundamentacao_legal": "Norma-padrão da língua portuguesa — crase.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-006",
+      "num": 6,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "concordância",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A concordância verbal respeita a norma-padrão em:",
+      "o": [
+        "Houveram, no início da semana, novas sugestões.",
+        "Foi concluído, dentro do prazo, as intervenções previstas.",
+        "Faltava bancos no jardim.",
+        "Deve haverem formas de melhorar a iluminação.",
+        "Faltavam lugares adequados para sentar."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Haver existencial: houve.",
+        "Errada: Intervenções é sujeito plural: foram concluídas.",
+        "Errada: Bancos é sujeito plural: faltavam.",
+        "Errada: Haver impessoal mantém auxiliar no singular: deve haver.",
+        "Correta: Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas."
+      ],
+      "err": [
+        "Houveram, no início da semana, novas sugestões.",
+        "Foi concluído, dentro do prazo, as intervenções previstas.",
+        "Faltava bancos no jardim.",
+        "Deve haverem formas de melhorar a iluminação.",
+        ""
+      ],
+      "r": "Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.\nFundamento: Norma-padrão da língua portuguesa — concordância.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>concordância</td><td>Lugares é sujeito plural; haver impessoal, intervenções sujeito plural de foram concluídas.</td></tr></table>",
+      "fundamentacao_legal": "Norma-padrão da língua portuguesa — concordância.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-007",
+      "num": 7,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "regência",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A frase correta quanto à regência é:",
+      "o": [
+        "A situação que se aludiu estava prevista no relatório.",
+        "O projeto que todos discordavam foi reavaliado.",
+        "O local que as crianças se dirigiam era ensolarado.",
+        "As melhorias que as mães necessitavam foram avaliadas.",
+        "As famílias a que a servidora se referiu voltaram à praça."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Aludir a: a que se aludiu.",
+        "Errada: Discordar de: de que todos discordavam.",
+        "Errada: Dirigir-se a: a que se dirigiam.",
+        "Errada: Necessitar de: de que necessitavam.",
+        "Correta: Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de."
+      ],
+      "err": [
+        "A situação que se aludiu estava prevista no relatório.",
+        "O projeto que todos discordavam foi reavaliado.",
+        "O local que as crianças se dirigiam era ensolarado.",
+        "melhorias que as mães necessitavam foram avaliadas.",
+        ""
+      ],
+      "r": "Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.\nFundamento: Norma-padrão da língua portuguesa — regência.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>regência</td><td>Referir-se a, necessitar de, aludir a, dirigir-se a, discordar de.</td></tr></table>",
+      "fundamentacao_legal": "Norma-padrão da língua portuguesa — regência.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-008",
+      "num": 8,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "pontuação",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Está corretamente pontuado o período:",
+      "o": [
+        "A obra concluída no prazo, foi acompanhada pela equipe.",
+        "Embora, a obra estivesse concluída a equipe acompanhou seus efeitos.",
+        "Embora a obra estivesse concluída, a equipe acompanhou seus efeitos.",
+        "A equipe verificou, se a praça atendia às famílias.",
+        "As mães que frequentavam o local, sugeriram mudanças."
+      ],
+      "a": 2,
+      "x": [
+        "Errada: A vírgula separa sujeito de foi acompanhada.",
+        "Errada: Não se separa embora da oração; a vírgula deve vir após concluída.",
+        "Correta: Subordinada concessiva anteposta é separada por vírgula.",
+        "Errada: Verificou não se separa da oração completiva.",
+        "Errada: A vírgula separa sujeito com oração restritiva do verbo."
+      ],
+      "err": [
+        "A obra concluída no prazo, foi acompanhada pela equipe.",
+        "Embora, a obra estivesse concluída a equipe acompanhou seus efeitos.",
+        "",
+        "A equipe verificou, se a praça atendia às famílias.",
+        "As mães que frequentavam o local, sugeriram mudanças."
+      ],
+      "r": "Subordinada concessiva anteposta é separada por vírgula.\nFundamento: Norma-padrão da língua portuguesa — pontuação.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>pontuação</td><td>Subordinada concessiva anteposta é separada por vírgula.</td></tr></table>",
+      "fundamentacao_legal": "Norma-padrão da língua portuguesa — pontuação.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-009",
+      "num": 9,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "vozes verbais",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Transpondo “Pequenos ajustes melhoraram a experiência dessas pessoas” para a voz passiva analítica, obtém-se:",
+      "o": [
+        "A experiência dessas pessoas seria melhorada por pequenos ajustes.",
+        "A experiência fora melhorada por ajustes.",
+        "Pequenos ajustes foram melhorados pela experiência dessas pessoas.",
+        "A experiência dessas pessoas estava sendo melhorada por pequenos ajustes.",
+        "A experiência dessas pessoas foi melhorada por pequenos ajustes."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Seria melhorada muda o tempo.",
+        "Errada: Fora melhorada introduz anterioridade.",
+        "Errada: Troca agente e paciente.",
+        "Errada: Estava sendo melhorada descreve ação em progresso, não pretérito perfeito.",
+        "Correta: Pretérito perfeito preservado com foi melhorada."
+      ],
+      "err": [
+        "seria melhorada por pequenos ajustes.",
+        "fora melhorada por ajustes.",
+        "Pequenos ajustes foram melhorados pela experiência dessas pessoas.",
+        "estava sendo melhorada por pequenos ajustes.",
+        ""
+      ],
+      "r": "Pretérito perfeito preservado com foi melhorada.\nFundamento: Texto, § 2 — texto autoral deste caderno.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>vozes verbais</td><td>Pretérito perfeito preservado com foi melhorada.</td></tr></table>",
+      "fundamentacao_legal": "Texto, § 2 — texto autoral deste caderno.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ],
+      "txt": "dpe27-preditivo07-t1"
+    },
+    {
+      "id": "dpe27-preditivo07-010",
+      "num": 10,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "tempos verbais",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A forma “Seria”, na última frase, está flexionada no",
+      "o": [
+        "pretérito imperfeito do subjuntivo.",
+        "pretérito imperfeito do indicativo.",
+        "futuro do presente do indicativo.",
+        "pretérito mais-que-perfeito do indicativo.",
+        "futuro do pretérito do indicativo."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: O imperfeito do subjuntivo seria fosse.",
+        "Errada: O imperfeito do indicativo é era.",
+        "Errada: O futuro do presente é será.",
+        "Errada: O mais-que-perfeito é fora.",
+        "Correta: Seria exprime hipótese no futuro do pretérito."
+      ],
+      "err": [
+        "pretérito imperfeito do subjuntivo.",
+        "pretérito imperfeito do indicativo.",
+        "presente do indicativo.",
+        "pretérito mais-que-perfeito do indicativo.",
+        ""
+      ],
+      "r": "Seria exprime hipótese no futuro do pretérito.\nFundamento: Texto, § 3 — texto autoral deste caderno.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>tempos verbais</td><td>Seria exprime hipótese no futuro do pretérito.</td></tr></table>",
+      "fundamentacao_legal": "Texto, § 3 — texto autoral deste caderno.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ],
+      "txt": "dpe27-preditivo07-t1"
+    },
+    {
+      "id": "dpe27-preditivo07-011",
+      "num": 11,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "discurso indireto livre",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Leia este trecho autoral: “A servidora caminhou pela praça e viu a fila sob o sol. Como era possível deixar aquelas crianças ali? Precisava providenciar uma cobertura. Continuou a tomar notas.” O recurso que mistura a voz do narrador à percepção da personagem, sem introduzir a fala por verbo dicendi, denomina-se",
+      "o": [
+        "discurso direto, com reprodução literal da fala da personagem.",
+        "discurso indireto livre, com incorporação da perspectiva da personagem.",
+        "discurso indireto, com oração subordinada a verbo de elocução.",
+        "narração objetiva, sem qualquer manifestação interior da personagem.",
+        "diálogo dramático, com turnos de fala entre personagens."
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Não há travessão nem fala apresentada como citação literal.",
+        "Correta: O narrador incorpora pensamentos e entonação da personagem sem delimitação formal da fala.",
+        "Errada: Não há oração completiva introduzida por verbo de elocução.",
+        "Errada: O questionamento e a necessidade expressam a perspectiva interior.",
+        "Errada: Não há dois interlocutores alternando falas."
+      ],
+      "err": [
+        "discurso direto, com reprodução literal da fala da personagem.",
+        "",
+        "discurso indireto, com oração subordinada a verbo de elocução.",
+        "narração objetiva, sem qualquer manifestação interior da personagem.",
+        "diálogo dramático, com turnos de fala entre personagens."
+      ],
+      "r": "O narrador incorpora pensamentos e entonação da personagem sem delimitação formal da fala.\nFundamento: Norma-padrão da língua portuguesa — modalidades de discurso.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>discurso indireto livre</td><td>O narrador incorpora pensamentos e entonação da personagem sem delimitação formal da fala.</td></tr></table>",
+      "fundamentacao_legal": "Norma-padrão da língua portuguesa — modalidades de discurso.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Nova redação para cobertura e dificuldade FCC; requer resolução externa da versão final. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-012",
+      "num": 12,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Língua Portuguesa",
+      "t": "reescrita",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A construção “A administração poderia ter considerado encerrado o projeto. Preferiu acompanhar o uso do espaço” admite, sem prejuízo do sentido:",
+      "o": [
+        "Se tivesse acompanhado o uso do espaço, a administração teria considerado encerrado o projeto.",
+        "A administração encerrou o projeto, de modo que não acompanhou o uso do espaço.",
+        "A administração acompanhou o uso do espaço para evitar que o projeto fosse encerrado.",
+        "Como considerou encerrado o projeto, a administração deixou de acompanhar o uso do espaço.",
+        "Embora pudesse considerar encerrado o projeto, a administração preferiu acompanhar o uso do espaço."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Condicional altera a relação de oposição.",
+        "Errada: Nega o acompanhamento que ocorreu no original.",
+        "Errada: Transforma contraste em finalidade não afirmada.",
+        "Errada: Afirma que o acompanhamento não ocorreu.",
+        "Correta: A possibilidade de encerrar contrasta com a escolha de acompanhar."
+      ],
+      "err": [
+        "Se tivesse acompanhado o uso do espaço, a administração teria",
+        "A administração encerrou o projeto, de modo que não acompanhou",
+        "A administração acompanhou o uso do espaço para evitar que",
+        "Como considerou encerrado o projeto, a administração deixou de acompanhar",
+        ""
+      ],
+      "r": "A possibilidade de encerrar contrasta com a escolha de acompanhar.\nFundamento: Texto, § 2 — texto autoral deste caderno.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>reescrita</td><td>A possibilidade de encerrar contrasta com a escolha de acompanhar.</td></tr></table>",
+      "fundamentacao_legal": "Texto, § 2 — texto autoral deste caderno.",
+      "fontes_de_revisao": [],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ],
+      "txt": "dpe27-preditivo07-t1"
+    },
+    {
+      "id": "dpe27-preditivo07-013",
+      "num": 13,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Legislação da Defensoria",
+      "t": "Lei Orgânica Nacional",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "O mandato do Defensor Público-Geral do Estado, observada a LC 80/1994, é de",
+      "o": [
+        "três anos, admitidas duas reconduções consecutivas.",
+        "quatro anos, admitida uma nova nomeação por decisão do governador.",
+        "dois anos, admitida uma recondução.",
+        "dois anos, sem recondução.",
+        "quatro anos, vedada recondução à chefia institucional."
+      ],
+      "a": 2,
+      "x": [
+        "Errada: A lei prevê dois anos e uma recondução, não três e duas.",
+        "Errada: Quatro anos não é o mandato legal.",
+        "Correta: O art. 99 prevê dois anos e uma recondução.",
+        "Errada: A lei permite uma recondução.",
+        "Errada: O mandato não é quadrienal e nova condução é admitida uma vez."
+      ],
+      "err": [
+        "três anos, admitidas duas reconduções consecutivas.",
+        "quatro anos, admitida uma nova nomeação por decisão do governador.",
+        "",
+        "sem recondução.",
+        "quatro anos, vedada recondução à chefia institucional."
+      ],
+      "r": "O art. 99 prevê dois anos e uma recondução.\nFundamento: LC federal 80/1994, art. 99.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Lei Orgânica Nacional</td><td>O art. 99 prevê dois anos e uma recondução.</td></tr></table>",
+      "fundamentacao_legal": "LC federal 80/1994, art. 99.",
+      "fontes_de_revisao": [
+        "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-014",
+      "num": 14,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Legislação da Defensoria",
+      "t": "Carreira auxiliar",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A estrutura do quadro de servidores auxiliares da DPE-AM, na Lei 4.077/2014, compreende",
+      "o": [
+        "três classes e seis padrões por classe.",
+        "cinco classes e quatro padrões em cada classe.",
+        "quatro classes e seis padrões por classe.",
+        "três classes e oito padrões em cada classe.",
+        "seis classes e três padrões."
+      ],
+      "a": 0,
+      "x": [
+        "Correta: O inciso II prevê A, B, C e padrões 1 a 6.",
+        "Errada: A lei prevê três classes, não cinco; cada uma tem seis padrões.",
+        "Errada: O quadro tem três classes, não quatro.",
+        "Errada: Há seis padrões por classe, não oito.",
+        "Errada: Inverte o número de classes e padrões."
+      ],
+      "err": [
+        "",
+        "cinco classes e quatro padrões em cada classe.",
+        "quatro classes e seis padrões por classe.",
+        "oito padrões em cada classe.",
+        "seis classes e três padrões."
+      ],
+      "r": "O inciso II prevê A, B, C e padrões 1 a 6.\nFundamento: Lei-AM 4.077/2014, art. 4.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Carreira auxiliar</td><td>O inciso II prevê A, B, C e padrões 1 a 6.</td></tr></table>",
+      "fundamentacao_legal": "Lei-AM 4.077/2014, art. 4.",
+      "fontes_de_revisao": [
+        "https://sapl.al.am.leg.br/norma/8531"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-015",
+      "num": 15,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Legislação da Defensoria",
+      "t": "EC 80/2014",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A Defensoria Pública constitui, à luz da Constituição, instituição permanente que incumbe, entre outras funções, da",
+      "o": [
+        "consultoria jurídica exclusiva dos órgãos de administração direta do Estado.",
+        "representação judicial ordinária dos entes federativos em qualquer controvérsia patrimonial.",
+        "fiscalização contábil, financeira e orçamentária de entidades da administração indireta.",
+        "defesa integral e gratuita dos direitos individuais e coletivos dos necessitados.",
+        "titularidade privativa da ação penal pública e controle externo da atividade policial."
+      ],
+      "a": 3,
+      "x": [
+        "Errada: Consultoria jurídica do Executivo é da advocacia pública, não função descrita da DPE.",
+        "Errada: Representar entes federativos cabe à advocacia pública.",
+        "Errada: Fiscalização contábil cabe ao sistema de controle, não à função constitucional aqui pedida.",
+        "Correta: O caput inclui defesa integral e gratuita e promoção dos direitos humanos.",
+        "Errada: A titularidade da ação penal pública é do Ministério Público."
+      ],
+      "err": [
+        "consultoria jurídica exclusiva dos órgãos de administração direta do Estado.",
+        "representação judicial ordinária dos entes federativos em qualquer controvérsia patrimonial.",
+        "fiscalização contábil, financeira e orçamentária de entidades da administração indireta.",
+        "",
+        "titularidade privativa da ação penal pública e controle externo da"
+      ],
+      "r": "O caput inclui defesa integral e gratuita e promoção dos direitos humanos.\nFundamento: Constituição Federal, art. 134.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>EC 80/2014</td><td>O caput inclui defesa integral e gratuita e promoção dos direitos humanos.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 134.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-016",
+      "num": 16,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Legislação da Defensoria",
+      "t": "Carreira auxiliar",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A avaliação do estágio probatório dos servidores da DPE-AM, segundo a Lei 4.077/2014, é realizada",
+      "o": [
+        "exclusivamente pelo Conselho Superior, sem participação da chefia imediata.",
+        "pela Ouvidoria-Geral, mediante consulta aos assistidos da unidade.",
+        "pelo Defensor Público-Geral.",
+        "pelo chefe imediato, em conjunto com a Corregedoria.",
+        "pelo Tribunal de Contas, em inspeção anual de desempenho."
+      ],
+      "a": 3,
+      "x": [
+        "Errada: O Conselho Superior não avalia sozinho; a chefia participa.",
+        "Errada: Ouvidoria não realiza essa avaliação probatória.",
+        "Errada: A avaliação é feita pela chefia imediata com a Corregedoria, não exclusivamente pelo DPG.",
+        "Correta: O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.",
+        "Errada: TCE não é a instância avaliadora prevista nessa lei."
+      ],
+      "err": [
+        "exclusivamente pelo Conselho Superior, sem participação da chefia imediata.",
+        "pela Ouvidoria-Geral, mediante consulta aos assistidos da unidade.",
+        "Defensor Público-Geral.",
+        "",
+        "Tribunal de Contas, em inspeção anual de desempenho."
+      ],
+      "r": "O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.\nFundamento: Lei-AM 4.077/2014, art. 11.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Carreira auxiliar</td><td>O § 2º estabelece atuação conjunta chefe imediato e Corregedoria.</td></tr></table>",
+      "fundamentacao_legal": "Lei-AM 4.077/2014, art. 11.",
+      "fontes_de_revisao": [
+        "https://sapl.al.am.leg.br/norma/8531"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-017",
+      "num": 17,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Conhecimentos Jurídicos e Institucionais",
+      "t": "Atuação institucional",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A equipe da Defensoria organiza atividade educativa sobre direitos humanos e o funcionamento do sistema de justiça. Nos termos da LC 80/1994, a atuação corresponde à função institucional de",
+      "o": [
+        "solução extrajudicial de litígios.",
+        "curadoria especial.",
+        "difusão e conscientização dos direitos.",
+        "acompanhamento de inquérito policial.",
+        "representação aos sistemas internacionais."
+      ],
+      "a": 2,
+      "x": [
+        "Errada: Art. 4º, II: exige conflito a compor.",
+        "Errada: Art. 4º, XVI: atuação em processo, nos casos da lei.",
+        "Correta: Art. 4º, III: direitos humanos, cidadania e ordenamento jurídico.",
+        "Errada: Art. 4º, XIV: atuação na esfera policial.",
+        "Errada: Art. 4º, VI: postulação perante órgãos internacionais."
+      ],
+      "err": [
+        "solução extrajudicial de litígios",
+        "curadoria especial",
+        "",
+        "acompanhamento de inquérito policial",
+        "representação aos sistemas internacionais"
+      ],
+      "r": "Art. 4º, III: direitos humanos, cidadania e ordenamento jurídico.\nFundamento: LC 80/1994, art. 4º, III.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Atuação institucional</td><td>Art. 4º, III: direitos humanos, cidadania e ordenamento jurídico.</td></tr></table>",
+      "fundamentacao_legal": "LC 80/1994, art. 4º, III.",
+      "fontes_de_revisao": [
+        "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-018",
+      "num": 18,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Conhecimentos Jurídicos e Institucionais",
+      "t": "Ética",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Ao consultar dados pessoais de pessoa atendida para finalidade estranha ao serviço, um assistente viola, de modo mais direto,",
+      "o": [
+        "a publicidade dos atos administrativos.",
+        "a intimidade e a vida privada do titular.",
+        "a continuidade do serviço público.",
+        "a motivação dos atos administrativos.",
+        "a inafastabilidade da jurisdição."
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Publicidade trata de divulgar atos, não de proteger dados.",
+        "Correta: Acesso funcional não autoriza uso particular dos dados.",
+        "Errada: O serviço não foi interrompido.",
+        "Errada: Não se discute falta de justificativa de ato.",
+        "Errada: Trata do acesso ao Judiciário."
+      ],
+      "err": [
+        "a publicidade dos atos administrativos",
+        "",
+        "a continuidade do serviço público",
+        "a motivação dos atos administrativos",
+        "a inafastabilidade da jurisdição"
+      ],
+      "r": "Acesso funcional não autoriza uso particular dos dados.\nFundamento: CF, art. 5º, X e LXXIX, e art. 37, caput.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Ética</td><td>Acesso funcional não autoriza uso particular dos dados.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 5º, X e LXXIX, e art. 37, caput.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-019",
+      "num": 19,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Conhecimentos Jurídicos e Institucionais",
+      "t": "Ações afirmativas",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Um programa oferece apoio de preparação para candidatas de grupo sub-representado, com critérios objetivos e avaliação periódica. Sua justificativa mais adequada é",
+      "o": [
+        "assegurar a neutralidade formal da seleção.",
+        "garantir a aprovação das candidatas.",
+        "reduzir desigualdade de oportunidades.",
+        "substituir o critério de mérito do concurso.",
+        "indenizar danos individuais já apurados."
+      ],
+      "a": 2,
+      "x": [
+        "Errada: O programa considera o grupo; não é neutro.",
+        "Errada: Apoio na preparação não garante resultado.",
+        "Correta: Corrige a diferença no ponto de partida.",
+        "Errada: A seleção continua com seus critérios; muda o acesso à preparação.",
+        "Errada: Não há reparação de dano a pessoa determinada."
+      ],
+      "err": [
+        "neutralidade formal",
+        "garantir a aprovação",
+        "",
+        "substituir o critério de mérito",
+        "indenizar danos individuais"
+      ],
+      "r": "Corrige a diferença no ponto de partida.\nFundamento: CF, art. 3º, III e IV, e art. 5º, caput.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Ações afirmativas</td><td>Corrige a diferença no ponto de partida.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 3º, III e IV, e art. 5º, caput.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-020",
+      "num": 20,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Conhecimentos Jurídicos e Institucionais",
+      "t": "Políticas distributivas",
+      "grupo": "basicas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A destinação de transporte acessível a usuários vulneráveis sem meios de chegar à unidade é exemplo, sobretudo, de política de",
+      "o": [
+        "reconhecimento.",
+        "responsabilização.",
+        "igualdade formal.",
+        "distribuição.",
+        "representação."
+      ],
+      "a": 3,
+      "x": [
+        "Errada: Reconhecimento combate estigma; aqui a barreira é material.",
+        "Errada: Não há apuração de responsabilidade.",
+        "Errada: O benefício é dirigido a quem precisa, não igual para todos.",
+        "Correta: Reparte bens e serviços para reduzir barreira material.",
+        "Errada: Não trata de participação em decisões."
+      ],
+      "err": [
+        "reconhecimento",
+        "responsabilização",
+        "igualdade formal",
+        "",
+        "representação"
+      ],
+      "r": "Reparte bens e serviços para reduzir barreira material.\nFundamento: CF, art. 3º, III; programa: políticas de distribuição e reconhecimento.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Políticas distributivas</td><td>Reparte bens e serviços para reduzir barreira material.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 3º, III; programa: políticas de distribuição e reconhecimento.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-021",
+      "num": 21,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Organização administrativa",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Atividades antes distribuídas a vários departamentos internos são reunidas em um único órgão, sem criação de nova pessoa jurídica. Ocorre:",
+      "o": [
+        "descentralização por outorga",
+        "centralização administrativa",
+        "concentração administrativa",
+        "descentralização por delegação",
+        "desconcentração administrativa"
+      ],
+      "a": 2,
+      "x": [
+        "Errada: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.",
+        "Errada: Centralização é execução pela própria pessoa política.",
+        "Correta: Concentração reúne atribuições em órgão único dentro da mesma pessoa.",
+        "Errada: Delegação transfere execução sem tirar a titularidade do poder concedente.",
+        "Errada: Desconcentração distribui competências dentro da mesma pessoa jurídica."
+      ],
+      "err": [
+        "descentralização por outorga",
+        "centralização administrativa",
+        "",
+        "descentralização por delegação",
+        "desconcentração administrativa"
+      ],
+      "r": "Concentração reúne atribuições em órgão único dentro da mesma pessoa.\nFundamento: Doutrina administrativa — Organização administrativa.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Organização administrativa</td><td>Concentração reúne atribuições em órgão único dentro da mesma pessoa.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Organização administrativa.",
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-022",
+      "num": 22,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Elementos do ato administrativo",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Um servidor pratica ato reservado legalmente a autoridade diversa, sem delegação possível. O vício afeta o elemento:",
+      "o": [
+        "competência",
+        "forma",
+        "motivo",
+        "objeto do ato administrativo",
+        "finalidade"
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Competência é a atribuição legal do agente ou órgão para praticar o ato.",
+        "Errada: Forma é o modo de exteriorização legalmente exigido para a manifestação.",
+        "Errada: Motivo é o pressuposto de fato e de direito que justifica o ato.",
+        "Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.",
+        "Errada: Finalidade é o fim público legal; desvio implica uso para propósito alheio."
+      ],
+      "err": [
+        "",
+        "forma",
+        "motivo",
+        "objeto do ato administrativo",
+        "finalidade"
+      ],
+      "r": "Competência é a atribuição legal do agente ou órgão para praticar o ato.\nFundamento: Doutrina administrativa — Elementos do ato administrativo.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Elementos do ato administrativo</td><td>Competência é a atribuição legal do agente ou órgão para praticar o ato.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Elementos do ato administrativo.",
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-023",
+      "num": 23,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Atributos dos atos",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Uma ordem administrativa válida cria obrigação ao destinatário independentemente de sua concordância. O atributo evidenciado é:",
+      "o": [
+        "presunção de veracidade",
+        "tipicidade dos atos administrativos",
+        "presunção de legitimidade",
+        "autoexecutoriedade",
+        "imperatividade"
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.",
+        "Errada: Tipicidade exige correspondência a figuras previstas no direito.",
+        "Errada: Presunção relativa de conformidade com o direito.",
+        "Errada: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes.",
+        "Correta: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato."
+      ],
+      "err": [
+        "presunção de veracidade",
+        "tipicidade dos atos administrativos",
+        "presunção de legitimidade",
+        "autoexecutoriedade",
+        ""
+      ],
+      "r": "Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.\nFundamento: Doutrina administrativa — Atributos dos atos.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Atributos dos atos</td><td>Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Atributos dos atos.",
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-024",
+      "num": 24,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Extinção e saneamento de atos",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Vício sanável de competência não exclusiva é corrigido pela autoridade competente, sem lesão ao interesse público nem prejuízo a terceiros. A medida é:",
+      "o": [
+        "convalidação",
+        "anulação",
+        "caducidade do ato administrativo",
+        "revogação",
+        "cassação"
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Convalidação sana vício corrigível, em condições legais, com preservação do ato.",
+        "Errada: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais.",
+        "Errada: Caducidade do ato advém de norma superveniente incompatível.",
+        "Errada: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade.",
+        "Errada: Cassação decorre do descumprimento superveniente das condições pelo beneficiário."
+      ],
+      "err": [
+        "",
+        "anulação",
+        "caducidade do ato administrativo",
+        "revogação",
+        "cassação"
+      ],
+      "r": "Convalidação sana vício corrigível, em condições legais, com preservação do ato.\nFundamento: Doutrina administrativa — Extinção e saneamento de atos.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Extinção e saneamento de atos</td><td>Convalidação sana vício corrigível, em condições legais, com preservação do ato.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Extinção e saneamento de atos.",
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-025",
+      "num": 25,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Classificação e controle de atos",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "A formação de um único ato depende da conjugação de manifestações autônomas de vontade de dois órgãos, sem que uma seja mero ato acessório. A classificação é:",
+      "o": [
+        "ato discricionário",
+        "ato complexo",
+        "ato composto",
+        "ato simples",
+        "ato vinculado"
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Discricionariedade é margem de escolha legalmente admitida, não arbitrariedade.",
+        "Correta: Ato complexo resulta da reunião de vontades para formar um ato único.",
+        "Errada: Ato composto possui vontade principal e ato acessório de aprovação ou verificação.",
+        "Errada: Ato simples resulta de uma só vontade de órgão, ainda que colegiado.",
+        "Errada: Ato vinculado não admite escolha quanto à prática se preenchidas condições legais."
+      ],
+      "err": [
+        "discricionário",
+        "",
+        "composto",
+        "simples",
+        "vinculado"
+      ],
+      "r": "Ato complexo resulta da reunião de vontades para formar um ato único.\nFundamento: Doutrina administrativa — Classificação e controle de atos.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Classificação e controle de atos</td><td>Ato complexo resulta da reunião de vontades para formar um ato único.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Classificação e controle de atos.",
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-026",
+      "num": 26,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "autorização de serviço público",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "A Constituição Federal atribui à União a exploração de serviços de telecomunicações, diretamente ou mediante autorização, concessão ou permissão. Se a delegação observar o regime de prestação em interesse privado definido pela Lei 9.472/1997, em que a exploração depende de ato administrativo vinculado do órgão regulador quando preenchidas as condições legais, será feita mediante",
+      "o": [
+        "concessão de serviço público.",
+        "autorização de serviço de telecomunicações.",
+        "contrato de gestão com organização social.",
+        "permissão de serviço público.",
+        "descentralização por criação de autarquia."
+      ],
+      "a": 1,
+      "x": [
+        "Errada: A concessão é o regime contratual previsto para prestação em regime público.",
+        "Correta: Na Lei 9.472/1997, art. 131, § 1º, a autorização é ato administrativo vinculado que faculta a exploração no regime privado quando preenchidos os requisitos.",
+        "Errada: Não há entidade qualificada como organização social.",
+        "Errada: A permissão não é o ato vinculado definido no art. 131 da Lei 9.472.",
+        "Errada: Não se cria nova pessoa jurídica de direito público."
+      ],
+      "err": [
+        "concessão de serviço público.",
+        "",
+        "contrato de gestão com organização social.",
+        "permissão de serviço público.",
+        "descentralização por criação de autarquia."
+      ],
+      "r": "Na Lei 9.472/1997, art. 131, § 1º, a autorização é ato administrativo vinculado que faculta a exploração no regime privado quando preenchidos os requisitos.\nFundamento: CF, art. 21, XI; Lei 9.472/1997, art. 131, § 1º.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>autorização de serviço público</td><td>Na Lei 9.472/1997, art. 131, § 1º, a autorização é ato administrativo vinculado que faculta a exploração no regime privado quando preenchidos os requisitos.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 21, XI; Lei 9.472/1997, art. 131, § 1º.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://www.planalto.gov.br/ccivil_03/leis/l9472.htm"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Nova redação para cobertura e dificuldade FCC; requer resolução externa da versão final. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-027",
+      "num": 27,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Licitações e contratos",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "A Administração pretende adquirir bens comuns, com padrões de desempenho e qualidade objetivamente definidos por especificações usuais de mercado. A modalidade obrigatória, em regra, é:",
+      "o": [
+        "pregão",
+        "concurso",
+        "leilão",
+        "concorrência",
+        "diálogo competitivo"
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.",
+        "Errada: Concurso destina-se à escolha de trabalho técnico, científico ou artístico.",
+        "Errada: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.",
+        "Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.",
+        "Errada: Diálogo competitivo desenvolve alternativas em diálogos e solicita propostas finais após seu encerramento."
+      ],
+      "err": [
+        "",
+        "concurso",
+        "leilão",
+        "concorrência",
+        "diálogo competitivo"
+      ],
+      "r": "Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.\nFundamento: Lei 14.133/2021, art. 6,XLI; Lei 14.133/2021, art. 29.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Licitações e contratos</td><td>Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.</td></tr></table>",
+      "fundamentacao_legal": "Lei 14.133/2021, art. 6,XLI; Lei 14.133/2021, art. 29.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-028",
+      "num": 28,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Sanções e procedimentos da Lei 14.133",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "A sanção administrativa calculada na forma prevista em edital ou contrato, observados limites legais de 0,5% a 30% do valor contratual, é:",
+      "o": [
+        "declaração de inidoneidade",
+        "reabilitação do licitante sancionado",
+        "impedimento de licitar e contratar",
+        "multa",
+        "advertência"
+      ],
+      "a": 3,
+      "x": [
+        "Errada: Declaração de inidoneidade possui abrangência nacional e prazo mínimo de três e máximo de seis anos.",
+        "Errada: Reabilitação exige requisitos cumulativos do art. 163.",
+        "Errada: Impedimento alcança o ente sancionador e dura no máximo três anos.",
+        "Correta: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.",
+        "Errada: Advertência aplica-se exclusivamente à infração do art. 155, I, quando não couber sanção mais grave."
+      ],
+      "err": [
+        "declaração de inidoneidade",
+        "reabilitação do licitante sancionado",
+        "impedimento de licitar e contratar",
+        "",
+        "advertência"
+      ],
+      "r": "Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.\nFundamento: Lei 14.133/2021, art. 156,§3º.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Sanções e procedimentos da Lei 14.133</td><td>Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.</td></tr></table>",
+      "fundamentacao_legal": "Lei 14.133/2021, art. 156,§3º.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-029",
+      "num": 29,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Entidades paraestatais",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A entidade privada sem fins lucrativos qualificada como organização social, nos termos legais,",
+      "o": [
+        "tem suas funções exercidas exclusivamente por servidores públicos estáveis.",
+        "não se torna entidade da Administração indireta em razão da qualificação.",
+        "adquire necessariamente personalidade jurídica de direito público autárquico.",
+        "converte-se em sociedade de economia mista com controle acionário estatal.",
+        "passa a integrar a estrutura hierárquica ordinária do Poder Executivo."
+      ],
+      "a": 1,
+      "x": [
+        "Errada: A OS é entidade privada e pode contar com empregados; não se limita a servidores estáveis.",
+        "Correta: Qualificação de OS não transforma entidade privada em integrante da indireta.",
+        "Errada: A qualificação não transforma a personalidade privada em autarquia.",
+        "Errada: O contrato de gestão não converte a OS em sociedade de economia mista.",
+        "Errada: A colaboração não transforma a entidade em órgão hierarquicamente integrado ao Executivo."
+      ],
+      "err": [
+        "tem suas funções exercidas exclusivamente por servidores públicos estáveis.",
+        "",
+        "adquire necessariamente personalidade jurídica de direito público autárquico.",
+        "converte-se em sociedade de economia mista com controle acionário estatal.",
+        "passa a integrar a estrutura hierárquica ordinária do Poder Executivo."
+      ],
+      "r": "Qualificação de OS não transforma entidade privada em integrante da indireta.\nFundamento: Lei 9.637/1998, art. 1; Lei 9.637/1998, art. 5.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Entidades paraestatais</td><td>Qualificação de OS não transforma entidade privada em integrante da indireta.</td></tr></table>",
+      "fundamentacao_legal": "Lei 9.637/1998, art. 1; Lei 9.637/1998, art. 5.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/leis/l9637.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-030",
+      "num": 30,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Concessão",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "A retomada da concessão pelo poder concedente durante o prazo contratual, por interesse público, mediante lei autorizativa específica e prévia indenização, denomina-se",
+      "o": [
+        "anulação por vício jurídico originário.",
+        "caducidade por inadimplemento.",
+        "rescisão judicial pela concessionária.",
+        "reversão automática no término normal do contrato.",
+        "encampação."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Anulação decorre de ilegalidade, não interesse público superveniente.",
+        "Errada: Caducidade decorre de inadimplemento da concessionária.",
+        "Errada: Rescisão a pedido da concessionária é hipótese judicial distinta.",
+        "Errada: Reversão de bens no término não descreve retomada antecipada.",
+        "Correta: A encampação do art. 37 exige lei autorizativa específica e prévia indenização."
+      ],
+      "err": [
+        "anulação por vício jurídico originário.",
+        "caducidade por inadimplemento.",
+        "rescisão judicial pela concessionária.",
+        "reversão automática no término normal do contrato.",
+        ""
+      ],
+      "r": "A encampação do art. 37 exige lei autorizativa específica e prévia indenização.\nFundamento: Lei 8.987/1995, art. 37.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Concessão</td><td>A encampação do art. 37 exige lei autorizativa específica e prévia indenização.</td></tr></table>",
+      "fundamentacao_legal": "Lei 8.987/1995, art. 37.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-031",
+      "num": 31,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Contratação direta",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Comprovado que determinado bem só pode ser fornecido por produtor, empresa ou representante comercial exclusivo, sem direcionamento injustificado de marca, pode configurar-se",
+      "o": [
+        "modalidade de licitação denominada diálogo competitivo simplificado.",
+        "procedimento de pregão com obrigatoriedade de três propostas formais.",
+        "inexigibilidade de licitação por inviabilidade de competição.",
+        "dispensa por valor.",
+        "revogação de licitação válida por motivo de conveniência econômica."
+      ],
+      "a": 2,
+      "x": [
+        "Errada: Inexiste essa modalidade de diálogo competitivo simplificado.",
+        "Errada: A inviabilidade de competição não exige pregão com três propostas.",
+        "Correta: Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.",
+        "Errada: Dispensa por valor é distinta da exclusividade por inviabilidade de competição.",
+        "Errada: Não se descreve revogação de certame; trata-se de hipótese de contratação direta."
+      ],
+      "err": [
+        "modalidade de licitação denominada diálogo competitivo simplificado.",
+        "procedimento de pregão com obrigatoriedade de três propostas formais.",
+        "",
+        "dispensa por valor.",
+        "revogação de licitação válida por motivo de conveniência econômica."
+      ],
+      "r": "Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.\nFundamento: Lei 14.133/2021, art. 74,I.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Contratação direta</td><td>Inexigibilidade quando inviável competição, art. 74, I; comprovar exclusividade.</td></tr></table>",
+      "fundamentacao_legal": "Lei 14.133/2021, art. 74,I.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-032",
+      "num": 32,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Contratos administrativos",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Na alteração unilateral de contrato de reforma de edifício, o contratado fica obrigado a aceitar, nas mesmas condições, acréscimos até o limite de",
+      "o": [
+        "100% do valor inicial se houver justificativa de conveniência.",
+        "25% do valor inicial atualizado.",
+        "50% do valor inicial atualizado do contrato.",
+        "60% do valor inicialmente estimado para toda a licitação.",
+        "10% do valor vigente, independentemente da natureza do objeto."
+      ],
+      "a": 2,
+      "x": [
+        "Errada: O limite de acréscimo unilateral não sobe a 100% por conveniência.",
+        "Errada: 25% é a regra geral; para acréscimos em reforma, o limite é 50%.",
+        "Correta: Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.",
+        "Errada: A lei não adota 60% nem o valor estimado da licitação como base.",
+        "Errada: 10% não é o limite; a natureza do objeto importa na exceção de reforma."
+      ],
+      "err": [
+        "100% do valor inicial se houver justificativa de conveniência.",
+        "25% do valor inicial atualizado.",
+        "",
+        "60% do valor inicialmente estimado para toda a licitação.",
+        "10% do valor vigente, independentemente da natureza do objeto."
+      ],
+      "r": "Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.\nFundamento: Lei 14.133/2021, art. 125.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Contratos administrativos</td><td>Regra geral 25%; em reforma de edifício ou equipamento, acréscimos até 50%.</td></tr></table>",
+      "fundamentacao_legal": "Lei 14.133/2021, art. 125.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-033",
+      "num": 33,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Administrativo",
+      "t": "Licitações",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "O critério de julgamento que considera o maior retorno econômico é reservado, nos termos da Lei 14.133/2021, à celebração de",
+      "o": [
+        "contrato de eficiência.",
+        "contrato de obra de engenharia em qualquer regime.",
+        "concessão de uso de imóvel sem avaliação econômica.",
+        "contrato de compra por menor preço.",
+        "contrato de locação residencial por inexigibilidade."
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.",
+        "Errada: O maior retorno econômico não é critério reservado a quaisquer obras.",
+        "Errada: Não se confunde com mera concessão de uso de imóvel.",
+        "Errada: Menor preço é critério distinto.",
+        "Errada: Locação por inexigibilidade não configura contrato de eficiência."
+      ],
+      "err": [
+        "",
+        "obra de engenharia em qualquer regime.",
+        "concessão de uso de imóvel sem avaliação econômica.",
+        "compra por menor preço.",
+        "locação residencial por inexigibilidade."
+      ],
+      "r": "Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.\nFundamento: Lei 14.133/2021, art. 33; Lei 14.133/2021, art. 39.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Licitações</td><td>Art. 39: maior retorno econômico utilizado exclusivamente em contrato de eficiência.</td></tr></table>",
+      "fundamentacao_legal": "Lei 14.133/2021, art. 33; Lei 14.133/2021, art. 39.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-034",
+      "num": 34,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Relações internacionais",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "A orientação de não sujeitar as decisões externas brasileiras aos comandos políticos de outra nação relaciona-se diretamente ao princípio da:",
+      "o": [
+        "solução pacífica dos conflitos",
+        "autodeterminação dos povos",
+        "independência nacional",
+        "prevalência dos direitos humanos",
+        "cooperação entre os povos para o progresso da humanidade"
+      ],
+      "a": 2,
+      "x": [
+        "Errada: Solução pacífica: resolver controvérsias sem uso da força (art. 4º, VII).",
+        "Errada: Autodeterminação: cada povo decide seu destino político (art. 4º, III).",
+        "Correta: Independência nacional é princípio das relações internacionais.",
+        "Errada: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).",
+        "Errada: Cooperação: atuação conjunta entre países (art. 4º, IX)."
+      ],
+      "err": [
+        "solução pacífica dos conflitos",
+        "autodeterminação dos povos",
+        "",
+        "prevalência dos direitos humanos",
+        "cooperação entre os povos para o progresso da humanidade"
+      ],
+      "r": "Independência nacional é princípio das relações internacionais.\nFundamento: CF, art. 4º, I.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Relações internacionais</td><td>Independência nacional é princípio das relações internacionais.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 4º, I.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-035",
+      "num": 35,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Remédios constitucionais",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Uma pessoa teve negado o conhecimento de dados pessoais constantes de banco de dados governamental e pretende unicamente acessá-los. O remédio constitucional adequado, em tese, é:",
+      "o": [
+        "mandado de segurança individual",
+        "habeas data",
+        "mandado de injunção individual",
+        "habeas corpus",
+        "ação popular"
+      ],
+      "a": 1,
+      "x": [
+        "Errada: MS protege direito líquido e certo não amparado por HC ou HD.",
+        "Correta: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.",
+        "Errada: MI enfrenta falta de norma regulamentadora que inviabiliza direitos e prerrogativas constitucionais.",
+        "Errada: HC protege liberdade de locomoção contra ilegalidade ou abuso de poder.",
+        "Errada: A ação popular permite ao cidadão pleitear anulação dos atos lesivos previstos no inciso LXXIII."
+      ],
+      "err": [
+        "mandado de segurança individual",
+        "",
+        "mandado de injunção individual",
+        "corpus",
+        "ação popular"
+      ],
+      "r": "HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.\nFundamento: Constituição Federal, art. 5,LXXII.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Remédios constitucionais</td><td>HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 5,LXXII.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-036",
+      "num": 36,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Direitos e garantias",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Um grupo realiza manifestação pacífica, sem armas, em local aberto ao público, com prévio aviso e sem frustrar evento anterior no mesmo local. Exerce:",
+      "o": [
+        "liberdade de reunião",
+        "liberdade de associação",
+        "liberdade de consciência e de crença",
+        "direito de petição",
+        "direito de obtenção de certidões"
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.",
+        "Errada: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.",
+        "Errada: É inviolável a liberdade de consciência e crença, assegurado o exercício dos cultos.",
+        "Errada: A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.",
+        "Errada: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal."
+      ],
+      "err": [
+        "",
+        "associação",
+        "consciência e de crença",
+        "direito de petição",
+        "direito de obtenção de certidões"
+      ],
+      "r": "Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.\nFundamento: Constituição Federal, art. 5,XVI.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Direitos e garantias</td><td>Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 5,XVI.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-037",
+      "num": 37,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Garantias processuais",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Uma lei tenta impedir que ameaça a direito seja submetida à apreciação judicial. A garantia diretamente violada é:",
+      "o": [
+        "razoável duração do processo",
+        "princípio do juiz natural",
+        "presunção de inocência",
+        "inafastabilidade da jurisdição",
+        "contraditório e ampla defesa"
+      ],
+      "a": 3,
+      "x": [
+        "Errada: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.",
+        "Errada: O juiz natural impede tribunais de exceção e exige autoridade competente.",
+        "Errada: A regra do inciso LVII estabelece a presunção de não culpabilidade.",
+        "Correta: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.",
+        "Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos."
+      ],
+      "err": [
+        "razoável duração do processo",
+        "princípio do juiz natural",
+        "presunção de inocência",
+        "",
+        "contraditório e ampla defesa"
+      ],
+      "r": "A lei não excluirá da apreciação judicial lesão ou ameaça a direito.\nFundamento: Constituição Federal, art. 5,XXXV.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Garantias processuais</td><td>A lei não excluirá da apreciação judicial lesão ou ameaça a direito.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 5,XXXV.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-038",
+      "num": 38,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Direitos sociais",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "O direito remuneratório anual calculado com base na remuneração integral ou no valor da aposentadoria é:",
+      "o": [
+        "licença à gestante",
+        "adicional de férias",
+        "repouso semanal remunerado",
+        "décimo terceiro salário",
+        "seguro-desemprego"
+      ],
+      "a": 3,
+      "x": [
+        "Errada: O inciso XVIII prevê licença à gestante por 120 dias.",
+        "Errada: O inciso XVII estabelece férias anuais remuneradas acrescidas de pelo menos um terço.",
+        "Errada: O inciso XV assegura repouso semanal remunerado.",
+        "Correta: O inciso VIII disciplina o décimo terceiro salário.",
+        "Errada: O art. 7º, II, prevê seguro-desemprego em caso de desemprego involuntário."
+      ],
+      "err": [
+        "licença à gestante",
+        "adicional de férias",
+        "repouso semanal remunerado",
+        "",
+        "seguro-desemprego"
+      ],
+      "r": "O inciso VIII disciplina o décimo terceiro salário.\nFundamento: Constituição Federal, art. 7,VIII.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Direitos sociais</td><td>O inciso VIII disciplina o décimo terceiro salário.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 7,VIII.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-039",
+      "num": 39,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Competências federativas",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Explorar serviços e instalações nucleares e exercer monopólio estatal previsto sobre pesquisa, lavra e outras atividades nucleares, nos termos constitucionais, enquadra-se na:",
+      "o": [
+        "competência material exclusiva da União",
+        "competência legislativa concorrente",
+        "competência administrativa comum",
+        "competência legislativa privativa da União",
+        "competência legislativa municipal de interesse local"
+      ],
+      "a": 0,
+      "x": [
+        "Correta: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.",
+        "Errada: Direito financeiro é tema de competência legislativa concorrente do art. 24, I.",
+        "Errada: O art. 23, VI, atribui a todos os entes competência comum.",
+        "Errada: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.",
+        "Errada: O art. 30, I, confere aos Municípios competência para legislar sobre interesse local."
+      ],
+      "err": [
+        "",
+        "legislativa concorrente",
+        "administrativa comum",
+        "legislativa privativa da União",
+        "legislativa municipal de interesse local"
+      ],
+      "r": "O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.\nFundamento: Constituição Federal, art. 21,XXIII.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Competências federativas</td><td>O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 21,XXIII.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-040",
+      "num": 40,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Intervenção e organização estatal",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "O ente responsável por decretar intervenção em Município situado em seu território, fora da hipótese de Município de Território Federal, é:",
+      "o": [
+        "Estado-membro",
+        "Distrito Federal",
+        "Município",
+        "União",
+        "Território Federal"
+      ],
+      "a": 0,
+      "x": [
+        "Correta: O art. 35 regula intervenção dos Estados nos Municípios.",
+        "Errada: O art. 32 veda divisão do DF em Municípios e lhe confere competências legislativas estaduais e municipais.",
+        "Errada: O art. 29 disciplina a lei orgânica municipal.",
+        "Errada: O art. 34 estabelece as hipóteses de intervenção da União nos Estados ou DF.",
+        "Errada: Os Territórios Federais integram a União; não são entes autônomos como os Estados."
+      ],
+      "err": [
+        "",
+        "Distrito Federal",
+        "Município",
+        "União",
+        "Território Federal"
+      ],
+      "r": "O art. 35 regula intervenção dos Estados nos Municípios.\nFundamento: Constituição Federal, art. 35.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Intervenção e organização estatal</td><td>O art. 35 regula intervenção dos Estados nos Municípios.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 35.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-041",
+      "num": 41,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Administração pública",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Um ato aparentemente ajustado à literalidade de norma é praticado de modo desleal, com intuito de contornar dever de probidade. O princípio diretamente afetado é:",
+      "o": [
+        "eficiência",
+        "moralidade",
+        "impessoalidade",
+        "legalidade",
+        "publicidade"
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Eficiência orienta o melhor uso dos recursos e resultados do serviço.",
+        "Correta: Moralidade exige atuação proba, ética e leal, além da mera forma.",
+        "Errada: Publicidade institucional não pode caracterizar promoção pessoal de autoridades.",
+        "Errada: A Administração está vinculada à ordem jurídica.",
+        "Errada: Publicidade promove transparência e conhecimento dos atos."
+      ],
+      "err": [
+        "eficiência",
+        "",
+        "impessoalidade",
+        "legalidade",
+        "publicidade"
+      ],
+      "r": "Moralidade exige atuação proba, ética e leal, além da mera forma.\nFundamento: Constituição Federal, art. 37.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Administração pública</td><td>Moralidade exige atuação proba, ética e leal, além da mera forma.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 37.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-042",
+      "num": 42,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Servidores públicos",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Para atender a necessidade temporária de excepcional interesse público, a Constituição admite a contratação",
+      "o": [
+        "por tempo determinado, nos casos estabelecidos em lei.",
+        "por tempo indeterminado, nos casos estabelecidos em lei.",
+        "para cargo efetivo, dispensado o concurso público.",
+        "por tempo determinado, nos casos fixados em decreto.",
+        "para função de confiança, por prazo certo."
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Art. 37, IX.",
+        "Errada: A contratação é por tempo determinado.",
+        "Errada: Cargo efetivo exige concurso (art. 37, II).",
+        "Errada: Os casos são estabelecidos em lei.",
+        "Errada: Função de confiança é exclusiva de servidor efetivo (art. 37, V)."
+      ],
+      "err": [
+        "",
+        "indeterminado",
+        "cargo efetivo",
+        "decreto",
+        "função de confiança"
+      ],
+      "r": "Art. 37, IX.\nFundamento: CF, art. 37, IX.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Servidores públicos</td><td>Art. 37, IX.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 37, IX.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-043",
+      "num": 43,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Poder Legislativo",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "A Câmara dos Deputados e o Senado Federal, em conjunto ou separadamente, podem constituir, mediante requerimento de um terço de seus membros, órgão temporário com poderes de investigação próprios das autoridades judiciais, para fato determinado e por prazo certo. Trata-se de",
+      "o": [
+        "comissão permanente de constituição e justiça.",
+        "comissão mista de orçamento e fiscalização financeira.",
+        "comissão representativa do Congresso Nacional.",
+        "comissão parlamentar de inquérito.",
+        "comissão de assessoramento técnico da Mesa Diretora."
+      ],
+      "a": 3,
+      "x": [
+        "Errada: Comissão permanente exerce competências legislativas previstas no regimento, não é a CPI descrita.",
+        "Errada: A comissão mista de orçamento exerce funções do art. 166, § 1º, não os poderes específicos do art. 58, § 3º.",
+        "Errada: A comissão representativa funciona durante o recesso (art. 58, § 4º).",
+        "Correta: A descrição é a do art. 58, § 3º: CPI, fato determinado, prazo certo e requerimento de um terço.",
+        "Errada: Assessoramento técnico não possui os poderes constitucionais de investigação descritos."
+      ],
+      "err": [
+        "comissão permanente de constituição e justiça.",
+        "comissão mista de orçamento e fiscalização financeira.",
+        "do Congresso Nacional",
+        "",
+        "comissão de assessoramento técnico da Mesa Diretora."
+      ],
+      "r": "A descrição é a do art. 58, § 3º: CPI, fato determinado, prazo certo e requerimento de um terço.\nFundamento: CF, art. 58, §§ 3º e 4º; art. 166, § 1º.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Poder Legislativo</td><td>A descrição é a do art. 58, § 3º: CPI, fato determinado, prazo certo e requerimento de um terço.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 58, §§ 3º e 4º; art. 166, § 1º.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Nova redação para cobertura e dificuldade FCC; requer resolução externa da versão final. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-044",
+      "num": 44,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Processo Legislativo",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "A proposta aprovada em dois turnos em cada Casa do Congresso, por três quintos dos votos dos respectivos membros, resulta em:",
+      "o": [
+        "lei complementar federal",
+        "emenda constitucional",
+        "medida provisória federal",
+        "lei delegada pelo Congresso",
+        "lei ordinária de iniciativa parlamentar"
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Leis complementares exigem maioria absoluta.",
+        "Correta: PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.",
+        "Errada: A medida provisória tem força de lei e deve observar art. 62.",
+        "Errada: Leis delegadas são elaboradas pelo Presidente por delegação legislativa.",
+        "Errada: Lei ordinária segue em regra maioria simples com quórum de presença."
+      ],
+      "err": [
+        "lei complementar",
+        "",
+        "medida provisória",
+        "lei delegada",
+        "lei ordinária"
+      ],
+      "r": "PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.\nFundamento: CF, art. 60, § 2º.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Processo Legislativo</td><td>PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 60, § 2º.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Aprimoramento de precisão e dificuldade, aguardando revisão independente da redação final. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-045",
+      "num": 45,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Tributação",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "A cobrança tributária constitucionalmente vinculada à fiscalização regular de determinada atividade particular é:",
+      "o": [
+        "imposto",
+        "taxa pelo exercício do poder de polícia",
+        "empréstimo compulsório",
+        "taxa de serviço público específico e divisível",
+        "contribuição de melhoria"
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Imposto é tributo não vinculado a atividade estatal específica.",
+        "Correta: Taxa pode decorrer do exercício regular do poder de polícia.",
+        "Errada: O empréstimo compulsório está previsto no art. 148 e é de competência da União.",
+        "Errada: Art. 145, II, autoriza taxa de serviço específico e divisível.",
+        "Errada: A contribuição de melhoria decorre de obra pública com valorização imobiliária."
+      ],
+      "err": [
+        "imposto",
+        "",
+        "empréstimo compulsório",
+        "de serviço público específico e divisível",
+        "contribuição de melhoria"
+      ],
+      "r": "Taxa pode decorrer do exercício regular do poder de polícia.\nFundamento: Constituição Federal, art. 145,II.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Tributação</td><td>Taxa pode decorrer do exercício regular do poder de polícia.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 145,II.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-046",
+      "num": 46,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Finanças Públicas e Ordem Econômica",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "O instrumento que compreende orçamento fiscal, de investimento das empresas em que a União detenha a maioria do capital votante, e da seguridade social é:",
+      "o": [
+        "programação financeira de desembolso",
+        "plano plurianual",
+        "lei de diretrizes orçamentárias",
+        "lei orçamentária anual",
+        "crédito adicional especial"
+      ],
+      "a": 3,
+      "x": [
+        "Errada: Programação financeira organiza execução e fluxo de desembolsos.",
+        "Errada: PPA estabelece diretrizes, objetivos e metas regionalizados.",
+        "Errada: LDO orienta a elaboração da LOA.",
+        "Correta: A LOA compreende os três orçamentos referidos no § 5º.",
+        "Errada: Crédito especial destina-se a despesa sem dotação orçamentária específica."
+      ],
+      "err": [
+        "programação financeira de desembolso",
+        "plano plurianual",
+        "de diretrizes orçamentárias",
+        "",
+        "crédito adicional especial"
+      ],
+      "r": "A LOA compreende os três orçamentos referidos no § 5º.\nFundamento: Constituição Federal, art. 165,§5º.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Finanças Públicas e Ordem Econômica</td><td>A LOA compreende os três orçamentos referidos no § 5º.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 165,§5º.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-047",
+      "num": 47,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Direitos políticos",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "O governador em primeiro mandato pretende concorrer à reeleição para o mesmo cargo. Segundo a regra constitucional,",
+      "o": [
+        "exige-se desincompatibilização definitiva seis meses antes da eleição para o mesmo cargo.",
+        "admite-se uma única reeleição para o período subsequente.",
+        "admite-se reeleição ilimitada, contanto que ocorram eleições periódicas.",
+        "a reeleição depende de autorização da Assembleia Legislativa do respectivo Estado.",
+        "a reeleição é vedada aos chefes do Executivo estadual em qualquer hipótese."
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Renúncia seis meses antes aplica-se à candidatura a outro cargo, não à reeleição ao mesmo.",
+        "Correta: Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.",
+        "Errada: O art. 14, § 5º, permite apenas o período subsequente.",
+        "Errada: A reeleição não exige autorização da Assembleia.",
+        "Errada: A Constituição admite uma reeleição consecutiva."
+      ],
+      "err": [
+        "exige-se desincompatibilização definitiva seis meses antes da eleição para o",
+        "",
+        "reeleição ilimitada, contanto que ocorram eleições periódicas.",
+        "a reeleição depende de autorização da Assembleia Legislativa do respectivo",
+        "a reeleição é vedada aos chefes do Executivo estadual em"
+      ],
+      "r": "Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.\nFundamento: Constituição Federal, art. 14,§5º.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Direitos políticos</td><td>Art. 14, §5º permite reeleição para um único período subsequente; renúncia 6 meses refere-se a outros cargos.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 14,§5º.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-048",
+      "num": 48,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Poder Legislativo",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "No Senado Federal, a representação de cada Estado e do Distrito Federal é composta de",
+      "o": [
+        "três senadores, com mandato de quatro anos.",
+        "dois senadores, com mandato de oito anos.",
+        "quatro senadores, com mandato de seis anos.",
+        "dois senadores, com mandato de quatro anos.",
+        "três senadores, com mandato de oito anos."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: A quantidade é três, mas o mandato é de oito anos.",
+        "Errada: O mandato está correto; não são dois senadores.",
+        "Errada: Não são quatro senadores nem mandato de seis anos.",
+        "Errada: Tanto a quantidade quanto o mandato estão incorretos.",
+        "Correta: Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos."
+      ],
+      "err": [
+        "quatro anos.",
+        "dois senadores, com mandato de oito anos.",
+        "quatro senadores, com mandato de seis anos.",
+        "dois senadores, com mandato de quatro anos.",
+        ""
+      ],
+      "r": "Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos.\nFundamento: Constituição Federal, art. 46.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Poder Legislativo</td><td>Art. 46, §1º: três senadores por Estado e DF, mandato de 8 anos.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 46.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-049",
+      "num": 49,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Direito Constitucional",
+      "t": "Tributação",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "O Município pretende exigir tributo novo exclusivamente com base em decreto do Prefeito, sem lei que o institua. A medida viola, em regra,",
+      "o": [
+        "o princípio da capacidade contributiva como única limitação aplicável ao caso.",
+        "a anterioridade exclusivamente anual, sem relação com a exigência de lei.",
+        "a legalidade tributária.",
+        "a vedação de tributo com efeito de confisco, independentemente da alíquota.",
+        "a imunidade recíproca entre entes, aplicável a qualquer contribuinte particular."
+      ],
+      "a": 2,
+      "x": [
+        "Errada: Capacidade contributiva não resolve nem substitui exigência de lei instituidora.",
+        "Errada: Anterioridade trata do momento de cobrança, não da fonte de instituição.",
+        "Correta: Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.",
+        "Errada: Confisco depende de outra análise; não é o vício central descrito.",
+        "Errada: Imunidade recíproca protege patrimônio/renda/serviços dos entes nos termos constitucionais, não qualquer particular."
+      ],
+      "err": [
+        "o princípio da capacidade contributiva como única limitação aplicável ao",
+        "anterioridade exclusivamente anual, sem relação com a exigência de lei.",
+        "",
+        "vedação de tributo com efeito de confisco, independentemente da alíquota.",
+        "imunidade recíproca entre entes, aplicável a qualquer contribuinte particular."
+      ],
+      "r": "Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.\nFundamento: Constituição Federal, art. 150,I.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Tributação</td><td>Vedação a exigir ou aumentar tributo sem lei que o estabeleça, art. 150, I.</td></tr></table>",
+      "fundamentacao_legal": "Constituição Federal, art. 150,I.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-050",
+      "num": 50,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Funções administrativas",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "O coordenador orienta os servidores, comunica as prioridades e mobiliza a equipe para executar o trabalho. Exerce predominantemente:",
+      "o": [
+        "coordenação entre unidades",
+        "controle",
+        "planejamento",
+        "direção",
+        "organização"
+      ],
+      "a": 3,
+      "x": [
+        "Errada: Coordenação integra esforços de unidades para que atuem de maneira articulada.",
+        "Errada: Controle mede resultados, compara padrões e corrige desvios.",
+        "Errada: Planejar é definir objetivos e caminhos antes da execução.",
+        "Correta: Direção envolve liderança, comunicação e motivação para execução.",
+        "Errada: Organizar é estruturar recursos, tarefas e responsabilidades."
+      ],
+      "err": [
+        "coordenação entre unidades",
+        "controle",
+        "planejamento",
+        "",
+        "organização"
+      ],
+      "r": "Direção envolve liderança, comunicação e motivação para execução.\nFundamento: Doutrina administrativa — Funções administrativas.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Funções administrativas</td><td>Direção envolve liderança, comunicação e motivação para execução.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Funções administrativas.",
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/server/api/core/bitstreams/0f129bf5-c0ae-4c99-b320-4c349937969c/content"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-051",
+      "num": 51,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Modelos da Administração Pública",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Para superar o favoritismo, a administração adota seleção por mérito, competência formal, hierarquia e procedimentos impessoais. Predomina:",
+      "o": [
+        "gestão pública operacional",
+        "modelo gerencial",
+        "governança pública",
+        "modelo burocrático",
+        "modelo patrimonialista"
+      ],
+      "a": 3,
+      "x": [
+        "Errada: Gestão implementa e controla atividades e recursos para cumprir objetivos.",
+        "Errada: Gerencialismo orienta a atuação a resultados e qualidade do serviço.",
+        "Errada: Governança envolve avaliar, direcionar e monitorar a gestão.",
+        "Correta: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.",
+        "Errada: Patrimonialismo confunde patrimônio e interesses públicos e privados."
+      ],
+      "err": [
+        "gestão pública operacional",
+        "gerencial",
+        "governança pública",
+        "",
+        "patrimonialista"
+      ],
+      "r": "Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.\nFundamento: Doutrina administrativa — Modelos da Administração Pública.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Modelos da Administração Pública</td><td>Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Modelos da Administração Pública.",
+      "fontes_de_revisao": [
+        "https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-052",
+      "num": 52,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Qualidade e desempenho",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Na aquisição de material, o gestor busca obter insumos de qualidade adequada com menor custo, consideradas as condições de mercado. O foco é:",
+      "o": [
+        "eficiência",
+        "eficácia",
+        "economicidade",
+        "conformidade dos procedimentos",
+        "efetividade"
+      ],
+      "a": 2,
+      "x": [
+        "Errada: Eficiência relaciona recursos utilizados e resultados entregues.",
+        "Errada: Eficácia é o alcance dos objetivos ou metas.",
+        "Correta: Economicidade considera custo dos recursos preservada a qualidade necessária.",
+        "Errada: Conformidade mede aderência a requisitos, não necessariamente alcance de metas ou impactos.",
+        "Errada: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade."
+      ],
+      "err": [
+        "eficiência",
+        "eficácia",
+        "",
+        "conformidade dos procedimentos",
+        "efetividade"
+      ],
+      "r": "Economicidade considera custo dos recursos preservada a qualidade necessária.\nFundamento: Doutrina administrativa — Qualidade e desempenho.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Qualidade e desempenho</td><td>Economicidade considera custo dos recursos preservada a qualidade necessária.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Qualidade e desempenho.",
+      "fontes_de_revisao": [
+        "https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf",
+        "https://www.manaus.am.gov.br/semed/wp-content/uploads/sites/3/2025/11/Manual-de-Melhoria-dos-Processos.pdf"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-053",
+      "num": 53,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Cultura organizacional",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Segundo os níveis de cultura de Schein, o mobiliário, as cerimônias e os símbolos facilmente observados são denominados:",
+      "o": [
+        "clima organizacional percebido",
+        "socialização organizacional",
+        "valores compartilhados declarados",
+        "pressupostos básicos subjacentes",
+        "artefatos visíveis"
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Clima corresponde a percepções compartilhadas sobre o ambiente de trabalho.",
+        "Errada: Socialização é a aprendizagem e integração às práticas e valores organizacionais.",
+        "Errada: Valores declarados são estratégias, objetivos e princípios explicitados.",
+        "Errada: Pressupostos básicos são crenças profundas e naturalizadas.",
+        "Correta: Artefatos são manifestações perceptíveis da cultura organizacional."
+      ],
+      "err": [
+        "clima organizacional percebido",
+        "socialização organizacional",
+        "valores compartilhados declarados",
+        "pressupostos básicos subjacentes",
+        ""
+      ],
+      "r": "Artefatos são manifestações perceptíveis da cultura organizacional.\nFundamento: Doutrina: Cultura organizacional.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Cultura organizacional</td><td>Artefatos são manifestações perceptíveis da cultura organizacional.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina: Cultura organizacional.",
+      "fontes_de_revisao": [
+        "https://editora.ifb.edu.br/documents/67/107-43-PB.pdf",
+        "https://repositorio.enap.gov.br/server/api/core/bitstreams/0f129bf5-c0ae-4c99-b320-4c349937969c/content"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-054",
+      "num": 54,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Motivação",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Na teoria das necessidades adquiridas, o servidor que busca influenciar decisões e orientar o comportamento de outras pessoas revela predomínio da necessidade de",
+      "o": [
+        "realização.",
+        "segurança.",
+        "afiliação.",
+        "estima.",
+        "poder."
+      ],
+      "a": 4,
+      "x": [
+        "Errada: Realização é a busca de desafio e excelência.",
+        "Errada: Segurança é categoria de Maslow.",
+        "Errada: Afiliação é o desejo de pertencer e ter boas relações.",
+        "Errada: Estima é categoria de Maslow.",
+        "Correta: Desejo de influenciar pessoas e decisões."
+      ],
+      "err": [
+        "realização",
+        "segurança",
+        "afiliação",
+        "estima",
+        ""
+      ],
+      "r": "Desejo de influenciar pessoas e decisões.\nFundamento: Doutrina: McClelland, necessidades adquiridas.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Motivação</td><td>Desejo de influenciar pessoas e decisões.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina: McClelland, necessidades adquiridas.",
+      "fontes_de_revisao": [
+        "https://editora.ifb.edu.br/documents/67/107-43-PB.pdf"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-055",
+      "num": 55,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Avaliação de desempenho",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "O avaliador desconsidera a maior parte do ciclo avaliativo e baseia sua nota principalmente nos acontecimentos da última semana. Configura:",
+      "o": [
+        "leniência na avaliação",
+        "viés de recência",
+        "avaliação por múltiplas fontes (360 graus)",
+        "tendência central de avaliação",
+        "efeito halo"
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Leniência é a tendência de avaliar de forma excessivamente benevolente.",
+        "Correta: Recência supervaloriza acontecimentos mais recentes.",
+        "Errada: Avaliação 360 graus agrega informações de múltiplas perspectivas.",
+        "Errada: Tendência central concentra notas no meio e reduz capacidade discriminatória.",
+        "Errada: Efeito halo generaliza impressão sobre uma dimensão para as demais."
+      ],
+      "err": [
+        "leniência na avaliação",
+        "",
+        "avaliação por múltiplas fontes (360 graus)",
+        "tendência central de avaliação",
+        "efeito halo"
+      ],
+      "r": "Recência supervaloriza acontecimentos mais recentes.\nFundamento: Doutrina administrativa — Avaliação de desempenho.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Avaliação de desempenho</td><td>Recência supervaloriza acontecimentos mais recentes.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Avaliação de desempenho.",
+      "fontes_de_revisao": [
+        "https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf",
+        "https://www.toledo.pr.gov.br/sites/default/files/2022-08/manual_de_conduta_de_avaliacao_rh_final_2021.pdf"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-056",
+      "num": 56,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Materiais e patrimônio",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "Uma equipe conta os materiais existentes e compara quantidades observadas com os registros do sistema para identificar diferenças. A atividade é:",
+      "o": [
+        "ponto de pedido",
+        "inventário físico",
+        "estoque de segurança",
+        "tombamento de bem permanente",
+        "classificação ABC"
+      ],
+      "a": 1,
+      "x": [
+        "Errada: Ponto de pedido indica quando iniciar nova aquisição.",
+        "Correta: Inventário físico confere existência e quantidades reais com registros.",
+        "Errada: Estoque de segurança protege contra incerteza de consumo ou suprimento.",
+        "Errada: Tombamento identifica e registra bem permanente no controle patrimonial.",
+        "Errada: ABC classifica itens segundo relevância econômica acumulada."
+      ],
+      "err": [
+        "ponto de pedido",
+        "",
+        "estoque de segurança",
+        "tombamento de bem permanente",
+        "classificação ABC"
+      ],
+      "r": "Inventário físico confere existência e quantidades reais com registros.\nFundamento: Doutrina administrativa — Materiais e patrimônio.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Materiais e patrimônio</td><td>Inventário físico confere existência e quantidades reais com registros.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Materiais e patrimônio.",
+      "fontes_de_revisao": [
+        "https://www.ba.gov.br/administracao/sites/site-saeb/files/migracao_2024/uploads/Manual_de_Gestao_de_Material_em_Almoxarifado.pdf"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários conceituais específicos preservados e enxugados; removida a repetição da justificativa da correta. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-057",
+      "num": 57,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Orçamento público",
+      "grupo": "especificas",
+      "dificuldade": "intermediaria (estimada)",
+      "e": "O orçamento estima receitas e fixa despesas para vigorar em período determinado, coincidente com o exercício financeiro. O princípio é:",
+      "o": [
+        "princípio da exclusividade",
+        "princípio da universalidade",
+        "princípio da anualidade",
+        "princípio da não vinculação de receitas de impostos",
+        "princípio do orçamento bruto"
+      ],
+      "a": 2,
+      "x": [
+        "Errada: Exclusividade veda matéria estranha, exceto autorização para créditos suplementares e operações de crédito.",
+        "Errada: Universalidade exige inclusão das receitas e despesas orçamentárias.",
+        "Correta: Anualidade delimita vigência ao exercício financeiro.",
+        "Errada: Não vinculação: receita de imposto não se prende a órgão, fundo ou despesa.",
+        "Errada: Orçamento bruto exige registro por valores totais, sem deduções."
+      ],
+      "err": [
+        "princípio da exclusividade",
+        "princípio da universalidade",
+        "",
+        "princípio da não vinculação de receitas de impostos",
+        "princípio do orçamento bruto"
+      ],
+      "r": "Anualidade delimita vigência ao exercício financeiro.\nFundamento: Lei 4.320/1964, art. 2º; CF, art. 165, III.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Orçamento público</td><td>Anualidade delimita vigência ao exercício financeiro.</td></tr></table>",
+      "fundamentacao_legal": "Lei 4.320/1964, art. 2º; CF, art. 165, III.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-058",
+      "num": 58,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Motivação",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Na teoria da expectativa de Vroom, a percepção de que determinado desempenho conduzirá a uma recompensa corresponde à",
+      "o": [
+        "percepção de equidade distributiva.",
+        "valência da recompensa.",
+        "instrumentalidade.",
+        "necessidade de autorrealização.",
+        "expectativa esforço-desempenho."
+      ],
+      "a": 2,
+      "x": [
+        "Errada: Equidade trata de comparação de justiça entre contribuições e recompensas.",
+        "Errada: Valência é o valor subjetivo atribuído à recompensa.",
+        "Correta: Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.",
+        "Errada: Autorrealização é categoria de outra teoria motivacional.",
+        "Errada: Expectativa liga esforço ao desempenho, não desempenho à recompensa."
+      ],
+      "err": [
+        "percepção de equidade distributiva.",
+        "valência da recompensa.",
+        "",
+        "necessidade de autorrealização.",
+        "expectativa esforço-desempenho."
+      ],
+      "r": "Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.\nFundamento: Doutrina administrativa — Motivação.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Motivação</td><td>Instrumentalidade liga desempenho a resultado; expectativa liga esforço a desempenho, e valência é valor atribuído ao resultado.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Motivação.",
+      "fontes_de_revisao": [
+        "https://editora.ifb.edu.br/documents/67/107-43-PB.pdf"
+      ],
+      "status_legislativo": "nao_se_aplica",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-059",
+      "num": 59,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Orçamento",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Crédito especial foi autorizado no curso do exercício financeiro. Segundo a Constituição, ele poderá ser reaberto, no limite de seu saldo, no exercício subsequente se o ato de autorização tiver sido promulgado nos últimos",
+      "o": [
+        "quatro meses do exercício.",
+        "dois meses do exercício.",
+        "três meses do exercício.",
+        "seis meses do exercício.",
+        "trinta dias do exercício."
+      ],
+      "a": 0,
+      "x": [
+        "Correta: Art. 167, § 2º.",
+        "Errada: O prazo é de quatro meses.",
+        "Errada: O prazo é de quatro meses.",
+        "Errada: O prazo é de quatro meses.",
+        "Errada: O prazo é de quatro meses."
+      ],
+      "err": [
+        "",
+        "dois",
+        "três",
+        "seis",
+        "trinta dias"
+      ],
+      "r": "Art. 167, § 2º.\nFundamento: CF, art. 167, § 2º.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Orçamento</td><td>Art. 167, § 2º.</td></tr></table>",
+      "fundamentacao_legal": "CF, art. 167, § 2º.",
+      "fontes_de_revisao": [
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Parecer preliminar recebido; correção/substituição proposta. ChatGPT comparou a versão proposta com o gabarito. Não equivale à validação da redação final."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    },
+    {
+      "id": "dpe27-preditivo07-060",
+      "num": 60,
+      "prova": "",
+      "origem": "autoral",
+      "autoria": "ChatGPT",
+      "ano": 2026,
+      "prova_alvo": "DPE-AM 2027",
+      "m": "Administração",
+      "t": "Atos administrativos",
+      "grupo": "especificas",
+      "dificuldade": "basica a intermediaria (estimada)",
+      "e": "Uma chefia constata que autorização discricionária válida se tornou inconveniente para a gestão, sem vício de legalidade ou impedimento à retirada. O instituto adequado é",
+      "o": [
+        "cassação por descumprimento do beneficiário.",
+        "convalidação de vício formal insanável.",
+        "caducidade por superveniência de norma incompatível.",
+        "revogação.",
+        "anulação por ilegalidade originária."
+      ],
+      "a": 3,
+      "x": [
+        "Errada: Cassação decorre de descumprimento de condições pelo beneficiário.",
+        "Errada: Vício insanável não se convalida; não há vício no caso.",
+        "Errada: Caducidade depende de norma superveniente incompatível.",
+        "Correta: Revogação retira ato válido por mérito, respeitados direitos e limites.",
+        "Errada: Anulação pressupõe ilegalidade; o ato descrito é válido."
+      ],
+      "err": [
+        "cassação por descumprimento do beneficiário.",
+        "convalidação de vício formal insanável.",
+        "caducidade por superveniência de norma incompatível.",
+        "",
+        "anulação por ilegalidade originária."
+      ],
+      "r": "Revogação retira ato válido por mérito, respeitados direitos e limites.\nFundamento: Doutrina administrativa — Atos administrativos; Súmula 473 do STF.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Atos administrativos</td><td>Revogação retira ato válido por mérito, respeitados direitos e limites.</td></tr></table>",
+      "fundamentacao_legal": "Doutrina administrativa — Atos administrativos; Súmula 473 do STF.",
+      "fontes_de_revisao": [
+        "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30"
+      ],
+      "status_legislativo": "pendente_revisao",
+      "corte_legislativo": "2026-10-30",
+      "data_ultima_revisao": "2026-12-26",
+      "revisao_cruzada": {
+        "status": "pendente",
+        "revisor": null,
+        "parecer": null
+      },
+      "historico_revisoes": [
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "a",
+            "x",
+            "err",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Elaboração autoral e triagem preliminar com referências. Revisão cruzada, verificação jurídica individual e aprovação de estilo pendentes."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "err",
+            "r",
+            "s",
+            "fundamentacao_legal",
+            "fontes_de_revisao"
+          ],
+          "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        }
+      ]
+    }
+  ]
+};
