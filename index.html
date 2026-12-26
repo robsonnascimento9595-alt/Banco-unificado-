@@ -1606,6 +1606,9 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-edition] .bu-premium-brand,:root[data-edition] .bu-rail-toggle,:root[data-edition] .bu-profile,:root[data-edition] #app .qh .ib{color:var(--bu-header-ink)}
 :root[data-edition] .bu-premium-brand small{color:var(--bu-header-muted)}
 :root[data-edition] .bu-brandmark{color:#fff;background:#245adc;border-color:#6c92f7}
+.bu-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:40px;height:40px;padding:0 12px 0 8px;border:0;border-radius:9px;background:#294574;color:#fff;font:700 14px/1 "Nunito Sans",sans-serif;cursor:pointer}
+.bu-back:active{background:#365a94}
+@media(max-width:700px){.bu-back{padding:0}.bu-back span{display:none}}
 :root[data-edition] .bu-profile,:root[data-edition] #app .bu-rail-toggle[aria-expanded=true]{background:#294574;color:#fff}
 :root[data-edition] .bu-edition-switch{background:#203b66;border-color:#385486}
 :root[data-edition] .bu-edition-switch button{color:#dce7ff;background:transparent}
@@ -4728,6 +4731,18 @@ function go(r){
   if(r.startsWith('q-')){const q=QL.find(x=>slug(x.id)===r.slice(2)),m=escopoQuestao(q);if(m==='geral'||m==='dpe')trocarModo(m)}
   if(location.hash!=='#'+r)location.hash=r;else render()
 }
+/* Botão Voltar: numera cada tela no histórico para só voltar dentro do app. */
+let buNavPos=0;
+function buNavMark(){
+  try{const n=history.state?.buNav;if(Number.isInteger(n)){buNavPos=n;return}
+    history.replaceState({...(history.state||{}),buNav:buNavPos},'')}catch(e){}
+}
+buNavMark();
+window.addEventListener('hashchange',()=>{if(!Number.isInteger(history.state?.buNav))buNavPos++;buNavMark()});
+function buVoltar(){
+  if(buNavPos>0){history.back();return}
+  const h=location.hash.slice(1);go(h.includes('/')?h.split('/').slice(0,-1).join('/'):'home');
+}
 window.addEventListener('hashchange',()=>{if(BU_BANK_READY)render()});
 
 /* Trilha DPE-AM: mapa editorial do Anexo II, cargo A. Prioridades pedagógicas, não probabilidades. */
@@ -5723,7 +5738,7 @@ function top(on){const nav=avisos().length,qn=pool().length,hs=location.hash.sli
   const tabOn=t=>t[0]==='home'?(hs===''||hs==='home'):activeMaterial?t[0]===activeMaterial:t[0]===on&&!hs.startsWith('lei-seca');
   const menuOn=!TABS.some(tabOn);
   return`<header class="top"><div class="tin">
-  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}<span class="bu-omega">Ω</span></span><span>Banco Unificado<small><span class="bu-edition-label-standard">Intelligence Edition</span><span class="bu-edition-label-deus">DEUS · Supreme Intelligence</span></small></span></button><div class="bu-edition-switch" role="group" aria-label="Aparência">${['pro','max','deus'].map(v=>'<button type="button" data-bu-edition="'+v+'" aria-pressed="'+(document.documentElement.dataset.edition===v)+'">'+v.toUpperCase()+'</button>').join('')}</div><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
+  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button>${hs===''||hs==='home'?'':'<button type="button" class="bu-back" data-bu-back aria-label="Voltar para a página anterior" title="Voltar">'+ic("back")+'<span>Voltar</span></button>'}<button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}<span class="bu-omega">Ω</span></span><span>Banco Unificado<small><span class="bu-edition-label-standard">Intelligence Edition</span><span class="bu-edition-label-deus">DEUS · Supreme Intelligence</span></small></span></button><div class="bu-edition-switch" role="group" aria-label="Aparência">${['pro','max','deus'].map(v=>'<button type="button" data-bu-edition="'+v+'" aria-pressed="'+(document.documentElement.dataset.edition===v)+'">'+v.toUpperCase()+'</button>').join('')}</div><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
   <nav class="nav" id="bu-main-nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[3]||t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
   <div class="mnu" id="mnu" hidden>${MENU.map(t=>`<button class="${t[0]===on&&!TABS.some(x=>x[0]===on)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</div></div></header>`}
 /* Appearance is local to each device; toggling never rerenders study or audio. */
@@ -9711,6 +9726,7 @@ document.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,
 document.addEventListener('click',e=>{
   ['mn','aa'].forEach(id=>{const mn=$(id);if(mn&&!mn.hidden&&!e.target.closest('.mw'))mn.hidden=true});
   {const m=$('mnu');if(m&&!m.hidden&&!e.target.closest('#mnu,[data-act=menu]'))m.hidden=true}
+  if(e.target.closest('[data-bu-back]')){buVoltar();return}
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const ef=e.target.closest('[data-erf]');if(ef){erF=ef.dataset.erf;erM='';if(SET)quiz();else errosPage();return}
   const em=e.target.closest('[data-erm]');if(em){erM=em.dataset.erm;if(SET)quiz();else errosPage();return}
