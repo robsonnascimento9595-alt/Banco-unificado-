@@ -1,5 +1,5 @@
 {
-  "versao": 4,
+  "versao": 5,
   "videos": [
     {
       "id": "F-LxP4u5xe4",
@@ -53,19 +53,6 @@
         53
       ],
       "obs": "Complemento conceitual sobre 360°; não é aula específica da FCC.",
-      "conferencia": "2026-12-21",
-      "validacao": "Título e descrição localizados; conteúdo integral não conferido."
-    },
-    {
-      "id": "GiGYrbVqjVY",
-      "titulo": "Governança na gestão pública",
-      "materia": "Administração",
-      "assunto": "Governança, liderança, estratégia e controle",
-      "canal": "Carranza Cursos",
-      "pos_caderno02": [
-        57
-      ],
-      "obs": "Aula para BACEN; conceitos úteis ao edital DPE-AM.",
       "conferencia": "2026-12-21",
       "validacao": "Título e descrição localizados; conteúdo integral não conferido."
     },
@@ -665,7 +652,7 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=qjq8kMW5FLs",
-              "label": "Planejamento — DPE-AM",
+              "label": "Giovanna Carranza — planejamento, DPE-AM",
               "extra": [
                 [
                   "Função direção — DPE-AM",
@@ -690,20 +677,20 @@
               "page": 43,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=I2e3kQql9Hg",
-              "label": "Modelos de administração pública",
+              "url": "https://www.youtube.com/watch?v=3x7JDEtupD4",
+              "label": "Giovanna Carranza — modelos de Administração Pública, DPE-AM",
               "extra": [
                 [
                   "Administração esquematizada — Giovanna Carranza",
                   "https://www.youtube.com/watch?v=v2zrX-KbXio"
                 ],
                 [
-                  "Revisão Geral e Pública — Stefan Fantini",
-                  "https://www.youtube.com/watch?v=QKEr3Pcn6p0"
+                  "Patrimonialista, burocrática e gerencial — País do Futuro",
+                  "https://www.youtube.com/watch?v=I2e3kQql9Hg"
                 ],
                 [
-                  "Modelos — Giovanna Carranza, DPE-AM",
-                  "https://www.youtube.com/watch?v=3x7JDEtupD4"
+                  "Revisão Geral e Pública — Stefan Fantini",
+                  "https://www.youtube.com/watch?v=QKEr3Pcn6p0"
                 ]
               ],
               "apoios": [
@@ -716,16 +703,16 @@
             {
               "id": "lideranca",
               "title": "Motivação, liderança e direção",
-              "description": "Compare teorias da motivação e estilos de liderança.",
+              "description": "Teorias da motivação, estilos de liderança e função direção. A aula é de outro concurso (SES-RJ), mas trata do mesmo assunto; o que faltar está na teoria escrita.",
               "page": 41,
               "block": 3,
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=MfcJHktkisY",
-              "label": "Motivação e liderança",
+              "url": "https://www.youtube.com/watch?v=-GA_zTHwfIU",
+              "label": "Giovanna Carranza — pessoas, motivação e liderança",
               "extra": [
                 [
-                  "Comportamento, motivação e cultura",
-                  "https://www.youtube.com/watch?v=-GA_zTHwfIU"
+                  "Função direção — Giovanna Carranza, DPE-AM",
+                  "https://www.youtube.com/watch?v=xjFFAeDjxzI"
                 ]
               ],
               "apoios": [
@@ -738,7 +725,7 @@
             {
               "id": "desempenho",
               "title": "Avaliação de desempenho",
-              "description": "Métodos, vieses e diferenças entre avaliação de pessoas e resultados.",
+              "description": "Métodos, vieses e diferenças entre avaliação de pessoas e resultados. O vídeo é a parte 2 de uma série; a introdução está na teoria escrita.",
               "page": 40,
               "block": 3,
               "kind": "v",
@@ -1882,5 +1869,21 @@
         }
       ]
     }
+  },
+  "auditoria": {
+    "data": "2026-12-25",
+    "metodo": "Consulta oEmbed do YouTube, vídeo a vídeo: 56 da trilha principal e 20 do acervo fora dela. Playlists e a trilha da Paraíba não foram abertas nesta rodada.",
+    "privados": [
+      {
+        "id": "MfcJHktkisY",
+        "onde": "trilha, etapa lideranca",
+        "acao": "substituído por -GA_zTHwfIU (Giovanna Carranza)"
+      },
+      {
+        "id": "GiGYrbVqjVY",
+        "onde": "acervo, Governança na gestão pública",
+        "acao": "retirado; continua a aula 8DWhpmq6hzI na trilha"
+      }
+    ]
   }
 }
