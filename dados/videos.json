@@ -1,5 +1,5 @@
 {
-  "versao": 3,
+  "versao": 4,
   "videos": [
     {
       "id": "F-LxP4u5xe4",
@@ -492,6 +492,161 @@
       "obs": "",
       "conferencia": "2026-12-21",
       "validacao": "Título e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "qjq8kMW5FLs",
+      "titulo": "Concurso DPE/AM — funções da administração: planejamento",
+      "materia": "Administração",
+      "assunto": "PODC e níveis de planejamento",
+      "canal": "Carranza Cursos · Giovanna Carranza",
+      "obs": "Direcionada à DPE-AM; objetivos, metas e níveis de planejamento.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "3x7JDEtupD4",
+      "titulo": "Concurso DPE/AM — modelos de administração pública",
+      "materia": "Administração",
+      "assunto": "Patrimonialismo, burocracia e gerencialismo",
+      "canal": "Carranza Cursos · Giovanna Carranza",
+      "obs": "Direcionada à DPE-AM; compare os três modelos.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "Gk45oI5ZfgM",
+      "titulo": "Curso Teórico — Aula 02 — Gestão por Processos e BPM",
+      "materia": "Administração",
+      "assunto": "Fluxo, mapeamento e melhoria de processos",
+      "canal": "Raphael Nardelli - Administração para concursos",
+      "obs": "Use os trechos de introdução (1:43), tipos de processos (24:59), ciclo (47:30), mapeamento (59:34) e resumo (1:38:17). Priorize os conceitos do edital.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "08nIe8kG5tU",
+      "titulo": "Concurso CAU/AP — Administração de materiais",
+      "materia": "Administração",
+      "assunto": "Materiais, recebimento, armazenagem e estoques",
+      "canal": "Carranza Cursos · Giovanna Carranza",
+      "obs": "Aula de outra seleção, de 21/10/2026; concentre-se em conceitos e controle de estoques.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "muUQ60TmzC4",
+      "titulo": "Concurso UFMG 2026 — Administração de Materiais",
+      "materia": "Administração",
+      "assunto": "Classificação ABC/XYZ, patrimônio e estoques",
+      "canal": "Deverson Wulpi",
+      "obs": "Complemento conceitual: materiais e patrimônio, classificações e estoques. Não é específico da FCC.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "Um68m8YogQY",
+      "titulo": "Revisão de Véspera DPE AM (2023)",
+      "materia": "Legislação da Defensoria",
+      "assunto": "Constituição estadual e legislação institucional",
+      "canal": "Estratégia Concursos",
+      "obs": "Revisão histórica: procure os blocos de Constituição estadual e legislação. A programação anuncia arts. 102–103 e legislação; os demais temas podem não constar do edital atual. Não memorize redação de 2023.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "2fwJEKCxB1c",
+      "titulo": "CF/88 — Artigos 134 e 135 — Defensoria Pública",
+      "materia": "Legislação da Defensoria",
+      "assunto": "Fundamentos constitucionais, EC 45/2004 e EC 80/2014 (trechos)",
+      "canal": "Prof. Leonardo Saraiva",
+      "obs": "Introdução ao art. 134; use o estudo próprio das duas emendas e dos arts. 5º e 37. A aula não substitui a leitura das emendas.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "-O8c5yPhDqY",
+      "titulo": "Defensoria Informa: função do DEFENSOR PÚBLICO",
+      "materia": "Conhecimentos Jurídicos e Institucionais",
+      "assunto": "Orientação jurídica e atuação judicial/extrajudicial",
+      "canal": "Defensoria Pública do RS",
+      "obs": "Vídeo institucional introdutório; não trata de organização local do Amazonas nem cobre toda ética institucional. Complete com a professora do Banco.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "HwFPDdZuSs0",
+      "titulo": "Aula 2 do Curso de formação Defensoras Populares",
+      "materia": "Conhecimentos Jurídicos e Institucionais",
+      "assunto": "Gênero, diversidade sexual, cidadania e pessoas com deficiência",
+      "canal": "Defensoria Pública do Amazonas",
+      "obs": "Formação institucional de 2021, não curso FCC; selecione os trechos pertinentes e complemente equidade racial, inclusão e desenvolvimento sustentável com o bloco próprio.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "TSUFSXRxZjY",
+      "titulo": "Sistema de registro de preços: quando usar e se a ata obriga contratar — PCE #831",
+      "materia": "Direito Administrativo",
+      "assunto": "Sistema de registro de preços, ata e pregão",
+      "canal": "Forseti Soluções em Licitação",
+      "obs": "Apoio prático de 2026, não aula FCC. Compare a ata com contrato, cabimento e modalidades; confira arts. 82–86 da Lei 14.133 e regulamentação pertinente no corte.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido.",
+      "revisao_legislativa": "pendente"
+    },
+    {
+      "id": "zmHgsNbL420",
+      "titulo": "Treine comigo / Interpretação de texto banca FCC",
+      "materia": "Língua Portuguesa",
+      "assunto": "Interpretação, inferência e questões FCC",
+      "canal": "Décio Terror",
+      "obs": "Resolva as questões antes da correção. Se já estiver acertando, deixe o vídeo para os erros.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "d_3sLER2BBI",
+      "titulo": "Maratona de questões banca FCC | Interpretação de Textos",
+      "materia": "Língua Portuguesa",
+      "assunto": "Interpretação e coesão",
+      "canal": "Focus Concursos · Douglas Wisniewski",
+      "obs": "Complemento por questões; priorize os itens em que teve dúvida.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "YVt0IJT268o",
+      "titulo": "Maratona de questões banca FCC | Coesão Textual e Interpretação de Textos",
+      "materia": "Língua Portuguesa",
+      "assunto": "Coesão textual e interpretação",
+      "canal": "Focus Concursos · Douglas Wisniewski",
+      "obs": "Título e professor confirmados na página do Focus. Use em sessões parciais, focadas nos erros.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "wgvs0E34OcQ",
+      "titulo": "PORTUGUÊS FCC: REGÊNCIA VERBAL",
+      "materia": "Língua Portuguesa",
+      "assunto": "Regência verbal",
+      "canal": "Aprovação Certa",
+      "obs": "Revisão focada em verbos e regência para a banca FCC.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "naPwdGK8n64",
+      "titulo": "FCC — Correção de provas — SEFAZ SP/2026 — Parte I",
+      "materia": "Língua Portuguesa",
+      "assunto": "Reescrita, coesão, sintaxe e interpretação",
+      "canal": "Professora Flávia Rita",
+      "obs": "A descrição informa que são questões inéditas no estilo FCC de nível fiscal; complemento, não prova oficial. Use só se persistir dúvida.",
+      "conferencia": "2026-12-25",
+      "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
     }
   ],
   "trilhas": {
@@ -500,48 +655,8 @@
       "grupos": [
         {
           "title": "Administração Pública e Geral",
-          "reason": "Comece pelo que requer mais reforço. Faça teoria curta e teste os conceitos antes de avançar.",
+          "reason": "Prioridade máxima: matéria nova para você. Inicie pelo PODC, depois modelos e pessoas; antecipe orçamento, processos e materiais. Aula curta → questões FCC → correção.",
           "items": [
-            {
-              "id": "modelos",
-              "title": "Modelos de Administração Pública",
-              "description": "Patrimonialista, burocrático e gerencial. Compare finalidade, características e limitações.",
-              "page": 43,
-              "block": "",
-              "kind": "v",
-              "url": "https://www.youtube.com/watch?v=I2e3kQql9Hg",
-              "label": "Modelos de administração pública",
-              "extra": [
-                [
-                  "Administração esquematizada — Giovanna Carranza",
-                  "https://www.youtube.com/watch?v=v2zrX-KbXio"
-                ],
-                [
-                  "Revisão Geral e Pública — Stefan Fantini",
-                  "https://www.youtube.com/watch?v=QKEr3Pcn6p0"
-                ]
-              ]
-            },
-            {
-              "id": "governanca",
-              "title": "Governança e accountability",
-              "description": "Diferencie governança, governabilidade, transparência e responsabilização.",
-              "page": 45,
-              "block": "",
-              "kind": "v",
-              "url": "https://www.youtube.com/watch?v=8DWhpmq6hzI",
-              "label": "Governança e accountability"
-            },
-            {
-              "id": "desempenho",
-              "title": "Avaliação de desempenho",
-              "description": "Métodos, vieses e diferenças entre avaliação de pessoas e resultados.",
-              "page": 40,
-              "block": 3,
-              "kind": "v",
-              "url": "https://www.youtube.com/watch?v=0Vvbl0RUQy8",
-              "label": "Métodos de avaliação de desempenho"
-            },
             {
               "id": "planejamento",
               "title": "Funções administrativas e planejamento",
@@ -560,17 +675,43 @@
                   "SWOT",
                   "https://www.youtube.com/watch?v=xA62BDrA5uo"
                 ]
+              ],
+              "apoios": [
+                [
+                  "Aula própria do Banco",
+                  "trilha/gest/gpodc"
+                ]
               ]
             },
             {
-              "id": "cultura",
-              "title": "Cultura organizacional",
-              "description": "Valores, pressupostos, clima e cultura. Faça a leitura da apostila após a aula.",
-              "page": 46,
+              "id": "modelos",
+              "title": "Modelos de Administração Pública",
+              "description": "Patrimonialista, burocrático e gerencial. Compare finalidade, características e limitações.",
+              "page": 43,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=hU2_-XbTmKk",
-              "label": "Cultura organizacional — DPE-AM (trecho temático)"
+              "url": "https://www.youtube.com/watch?v=I2e3kQql9Hg",
+              "label": "Modelos de administração pública",
+              "extra": [
+                [
+                  "Administração esquematizada — Giovanna Carranza",
+                  "https://www.youtube.com/watch?v=v2zrX-KbXio"
+                ],
+                [
+                  "Revisão Geral e Pública — Stefan Fantini",
+                  "https://www.youtube.com/watch?v=QKEr3Pcn6p0"
+                ],
+                [
+                  "Modelos — Giovanna Carranza, DPE-AM",
+                  "https://www.youtube.com/watch?v=3x7JDEtupD4"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Aula própria do Banco",
+                  "trilha/gest/gmod"
+                ]
+              ]
             },
             {
               "id": "lideranca",
@@ -586,6 +727,60 @@
                   "Comportamento, motivação e cultura",
                   "https://www.youtube.com/watch?v=-GA_zTHwfIU"
                 ]
+              ],
+              "apoios": [
+                [
+                  "Pessoas, cultura e liderança",
+                  "trilha/gest/gpess"
+                ]
+              ]
+            },
+            {
+              "id": "desempenho",
+              "title": "Avaliação de desempenho",
+              "description": "Métodos, vieses e diferenças entre avaliação de pessoas e resultados.",
+              "page": 40,
+              "block": 3,
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=0Vvbl0RUQy8",
+              "label": "Métodos de avaliação de desempenho",
+              "apoios": [
+                [
+                  "Avaliação, cultura e liderança",
+                  "trilha/gest/gpess"
+                ]
+              ]
+            },
+            {
+              "id": "cultura",
+              "title": "Cultura organizacional",
+              "description": "Valores, pressupostos, clima e cultura. Faça a leitura da apostila após a aula.",
+              "page": 46,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=hU2_-XbTmKk",
+              "label": "Cultura organizacional — DPE-AM (trecho temático)",
+              "apoios": [
+                [
+                  "Pessoas, cultura e liderança",
+                  "trilha/gest/gpess"
+                ]
+              ]
+            },
+            {
+              "id": "governanca",
+              "title": "Governança e accountability",
+              "description": "Diferencie governança, governabilidade, transparência e responsabilização.",
+              "page": 45,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=8DWhpmq6hzI",
+              "label": "Governança e accountability",
+              "apoios": [
+                [
+                  "Qualidade e governança",
+                  "trilha/gest/gqual"
+                ]
               ]
             },
             {
@@ -596,7 +791,13 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=Mzf4DyNfI5M",
-              "label": "Gestão da qualidade"
+              "label": "Gestão da qualidade",
+              "apoios": [
+                [
+                  "Qualidade e governança",
+                  "trilha/gest/gqual"
+                ]
+              ]
             },
             {
               "id": "orcamento",
@@ -612,6 +813,12 @@
                   "PPA, LDO e LOA — outra abordagem",
                   "https://www.youtube.com/watch?v=4r8e_bg_whU"
                 ]
+              ],
+              "apoios": [
+                [
+                  "Orçamento público",
+                  "trilha/gest/gorc"
+                ]
               ]
             },
             {
@@ -622,14 +829,90 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=JM7dKyXKCaM",
-              "label": "Maratona FCC — princípios orçamentários"
+              "label": "Maratona FCC — princípios orçamentários",
+              "apoios": [
+                [
+                  "Orçamento público",
+                  "trilha/gest/gorc"
+                ]
+              ]
+            },
+            {
+              "id": "fluxo-processos",
+              "title": "Administração e fluxo de processos",
+              "description": "Mapeamento, tipos e ciclo de processos; administração direta/indireta/fundacional e atos são retomados na trilha administrativa. Assista apenas aos capítulos pertinentes; conteúdo integral não conferido.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=Gk45oI5ZfgM",
+              "label": "Raphael Nardelli — gestão por processos e BPM",
+              "apoios": [
+                [
+                  "Aula própria: processos e estrutura",
+                  "trilha/gest/gproc"
+                ],
+                [
+                  "Organização administrativa",
+                  "trilha/adm/adorg"
+                ]
+              ]
+            },
+            {
+              "id": "materiais-patrimonio",
+              "title": "Materiais, patrimônio e estoques",
+              "description": "Dimensionamento, controle, classificação, localização e armazenagem. Comece pelos conceitos e reforce ABC/XYZ e patrimônio com o complemento. Aula de outro concurso; faça questões FCC no Banco.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=08nIe8kG5tU",
+              "label": "Giovanna Carranza — administração de materiais",
+              "extra": [
+                [
+                  "Patrimônio e estoques — Deverson Wulpi",
+                  "https://www.youtube.com/watch?v=muUQ60TmzC4"
+                ],
+                [
+                  "Curva ABC — aula já cadastrada",
+                  "https://www.youtube.com/watch?v=SVLgpfVGkJQ"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Aula própria: materiais e patrimônio",
+                  "trilha/gest/gmat"
+                ]
+              ]
             }
           ]
         },
         {
           "title": "Legislação da Defensoria e conhecimentos institucionais",
-          "reason": "Conteúdo próprio da DPE-AM: não misture as leis estaduais da Paraíba com as do Amazonas.",
+          "reason": "Prioridade máxima: estudar em paralelo com Administração. Normas locais só do Amazonas e redação vigente até 30/10/2026. Vídeo antigo é apoio, nunca substitui a lei seca.",
           "items": [
+            {
+              "id": "defensoria-cf-emendas",
+              "title": "Defensoria na CF e EC 45/2004 e 80/2014",
+              "description": "CF arts. 5º, 37 e 134; autonomia e expansão territorial. O vídeo introduz o art. 134 e não substitui a leitura das duas emendas. Consulte os módulos próprios.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=2fwJEKCxB1c",
+              "label": "Leonardo Saraiva — arts. 134 e 135",
+              "apoios": [
+                [
+                  "Defensoria na Constituição",
+                  "trilha/inst/instcf"
+                ],
+                [
+                  "EC 45/2004",
+                  "trilha/inst/instec45"
+                ],
+                [
+                  "EC 80/2014",
+                  "trilha/inst/instec80"
+                ]
+              ]
+            },
             {
               "id": "lc80",
               "title": "LC 80/1994 e fundamentos constitucionais",
@@ -652,6 +935,16 @@
                   "Lei 80 — disposições gerais",
                   "https://www.youtube.com/watch?v=SMLvnTBwP5o"
                 ]
+              ],
+              "apoios": [
+                [
+                  "LC 80: missão, princípios e funções",
+                  "trilha/inst/instlc80a"
+                ],
+                [
+                  "LC 80: Defensorias estaduais",
+                  "trilha/inst/instlc80b"
+                ]
               ]
             },
             {
@@ -662,12 +955,50 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/playlist?list=PLdZP4BVBHevM",
-              "label": "Doutor da Lei — 4 aulas"
+              "label": "Doutor da Lei — 4 aulas",
+              "extra": [
+                [
+                  "Revisão DPE-AM 2023 — procure o bloco de legislação",
+                  "https://www.youtube.com/watch?v=Um68m8YogQY"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Organização da DPE-AM",
+                  "trilha/inst/instlc01"
+                ]
+              ]
+            },
+            {
+              "id": "carreiras",
+              "title": "Lei estadual 4.077/2014",
+              "description": "Quadro de servidores auxiliares, cargos, carreira, remuneração, direitos, deveres e vedações. Sem videoaula externa gratuita específica localizada. Use a aula temática própria já existente e confira o texto original e todas as alterações até 30/10/2026, inclusive Lei 8.345/2026.",
+              "page": null,
+              "block": "",
+              "kind": "r",
+              "url": "https://sapl.al.am.leg.br/norma/8531",
+              "label": "ALEAM — Lei 4.077/2014 e normas relacionadas",
+              "extra": [
+                [
+                  "Texto original — Diário Oficial",
+                  "https://legisla.imprensaoficial.am.gov.br/diario_am/12/2014/9/7481"
+                ],
+                [
+                  "Lei 8.345/2026 — alteração de junho",
+                  "https://sapl.al.am.leg.br/norma/14943"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Aula temática da Lei 4.077/2014",
+                  "trilha/inst/inst4077"
+                ]
+              ]
             },
             {
               "id": "estatuto",
               "title": "Lei estadual 1.762/1986",
-              "description": "Estatuto dos servidores do Amazonas. A aula é de 2019: não memorize disposições sem consultar alterações até 30/10/2026.",
+              "description": "Estatuto dos servidores estaduais: use a aula própria e a fonte ALEAM; a série de 2019 é apoio introdutório e pode estar desatualizada. Confira alterações até 30/10/2026.",
               "page": null,
               "block": "",
               "kind": "v",
@@ -678,43 +1009,93 @@
                   "Consultar normas e alterações na ALEAM",
                   "https://sapl.al.am.leg.br/norma/6213"
                 ]
+              ],
+              "apoios": [
+                [
+                  "Aula temática do Estatuto estadual",
+                  "trilha/inst/inst1762"
+                ]
               ]
-            },
-            {
-              "id": "carreiras",
-              "title": "Lei estadual 4.077/2014",
-              "description": "Quadro de servidores auxiliares, cargos, carreira e remuneração. Estude a lei e as alterações no corte; ainda sem uma aula gratuita validada.",
-              "page": null,
-              "block": "",
-              "kind": "r",
-              "url": "https://legisla.imprensaoficial.am.gov.br/diario_am/12/2014/9/7481",
-              "label": "Texto original oficial"
             },
             {
               "id": "const-am",
               "title": "Constituição do Estado do Amazonas",
-              "description": "Reforce as disposições pertinentes à Defensoria; consulte também as emendas até o corte. Ainda sem aula gratuita validada.",
+              "description": "Estude os dispositivos pertinentes à Defensoria, inclusive arts. 102–103, na aula própria e na fonte oficial. A revisão do Estratégia é de 2023: veja apenas o bloco estadual, conferindo emendas no corte. Ainda sem aula gratuita específica atualizada validada.",
               "page": null,
               "block": "",
               "kind": "r",
               "url": "https://sapl.al.am.leg.br/norma/10048",
-              "label": "ALEAM — Constituição estadual"
+              "label": "ALEAM — Constituição estadual",
+              "extra": [
+                [
+                  "Revisão DPE-AM 2023 — bloco de Constituição estadual",
+                  "https://www.youtube.com/watch?v=Um68m8YogQY"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Constituição estadual — aula própria",
+                  "trilha/inst/instce"
+                ]
+              ]
+            },
+            {
+              "id": "atuacao-etica",
+              "title": "Atuação institucional, extrajudicial e ética",
+              "description": "Vídeo introdutório sobre orientação jurídica e atuação judicial/extrajudicial. Ética, atribuições e organização local devem ser estudadas no bloco próprio; não há vídeo único validado que cubra tudo.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=-O8c5yPhDqY",
+              "label": "Defensoria Pública do RS — funções institucionais",
+              "apoios": [
+                [
+                  "Fundamentos e atuação institucional",
+                  "trilha/jur/jfund"
+                ],
+                [
+                  "LC estadual 01/1990",
+                  "trilha/inst/instlc01"
+                ]
+              ]
             },
             {
               "id": "igualdade",
               "title": "Direito antidiscriminatório e inclusão",
-              "description": "Igualdade formal e material, ações afirmativas, equidade, diversidade e inclusão. Complementar com a lista do edital.",
+              "description": "Igualdade formal/material, direito à diferença, discriminação positiva, ações afirmativas, justiça e solidariedade. Complete inclusão, equidades e participação no bloco seguinte; a aula não cobre integralmente o edital.",
               "page": null,
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=pbZyWVIurIE",
-              "label": "Igualdade e não discriminação"
+              "label": "Igualdade e não discriminação",
+              "apoios": [
+                [
+                  "Aula própria: direito antidiscriminatório",
+                  "trilha/jur/jigual"
+                ]
+              ]
+            },
+            {
+              "id": "politicas-inclusao",
+              "title": "Inclusão, participação e políticas públicas",
+              "description": "Equidade racial e de gênero, diversidade, população LGBTQIAPN+, pessoas com deficiência, participação e desenvolvimento sustentável. Formação oficial da DPE-AM de 2021 aborda gênero, diversidade e deficiência; complemente os demais tópicos na aula própria.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=HwFPDdZuSs0",
+              "label": "DPE-AM — formação Defensoras Populares",
+              "apoios": [
+                [
+                  "Inclusão e políticas públicas",
+                  "trilha/jur/jinc"
+                ]
+              ]
             }
           ]
         },
         {
           "title": "Direito Constitucional",
-          "reason": "Você já tem boa base. Reforce primeiro as dúvidas de nacionalidade, direitos políticos, organização do Estado e os pontos novos do edital.",
+          "reason": "Você já tem base. Faça primeiro um teste de 15 questões (quando houver acervo) e veja só os trechos das aulas ligados aos erros; reforce nacionalidade, direitos políticos, competências e processo legislativo.",
           "items": [
             {
               "id": "nacionalidade",
@@ -724,7 +1105,13 @@
               "block": 1,
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=G8mAniK6YAE",
-              "label": "Adriane Fauth — nacionalidade"
+              "label": "Adriane Fauth — nacionalidade",
+              "apoios": [
+                [
+                  "Nacionalidade",
+                  "trilha/cf/cf12"
+                ]
+              ]
             },
             {
               "id": "politicos",
@@ -734,7 +1121,13 @@
               "block": 1,
               "kind": "v",
               "url": "https://www.youtube.com/playlist?list=PLBkozukn4cGVWrkm01s-tl0G_zb8bgpvi",
-              "label": "Playlist de direitos políticos"
+              "label": "Playlist de direitos políticos",
+              "apoios": [
+                [
+                  "Direitos políticos",
+                  "trilha/cf/cf14"
+                ]
+              ]
             },
             {
               "id": "estado",
@@ -744,7 +1137,17 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/playlist?list=PLBkozukn4cGXKk9YvmUNu1Pyhw2QMbfqB",
-              "label": "Organização político-administrativa"
+              "label": "Organização político-administrativa",
+              "apoios": [
+                [
+                  "Organização do Estado",
+                  "trilha/cf/cf18"
+                ],
+                [
+                  "Intervenção",
+                  "trilha/cf/cf34"
+                ]
+              ]
             },
             {
               "id": "poderes",
@@ -768,6 +1171,24 @@
                   "Curso de Constitucional — playlist",
                   "https://www.youtube.com/playlist?list=PLBkozukn4cGUv5KpSOOmIK2ocE64em7N3"
                 ]
+              ],
+              "apoios": [
+                [
+                  "Legislativo",
+                  "trilha/cf/cf44"
+                ],
+                [
+                  "Processo legislativo",
+                  "trilha/cf/cf59"
+                ],
+                [
+                  "Executivo",
+                  "trilha/cf/cf76"
+                ],
+                [
+                  "Judiciário",
+                  "trilha/cf/cf92"
+                ]
               ]
             },
             {
@@ -778,7 +1199,13 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=1zWiQ4YqKw0",
-              "label": "Administração Pública — arts. 37 a 41"
+              "label": "Administração Pública — arts. 37 a 41",
+              "apoios": [
+                [
+                  "Administração Pública e servidores",
+                  "trilha/cf/cf37"
+                ]
+              ]
             },
             {
               "id": "tributos",
@@ -788,7 +1215,21 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=7S760vovtbQ",
-              "label": "Sistema tributário, orçamento e ordem econômica"
+              "label": "Sistema tributário, orçamento e ordem econômica",
+              "apoios": [
+                [
+                  "Tributação",
+                  "trilha/cf/cf145"
+                ],
+                [
+                  "Finanças públicas",
+                  "trilha/cf/cf163"
+                ],
+                [
+                  "Ordem econômica",
+                  "trilha/cf/cf170"
+                ]
+              ]
             },
             {
               "id": "fundamentais",
@@ -812,13 +1253,27 @@
                   "Direitos sociais — arts. 6º a 11",
                   "https://www.youtube.com/watch?v=20n7uzjkPsA"
                 ]
+              ],
+              "apoios": [
+                [
+                  "Princípios fundamentais",
+                  "trilha/cf/cf1"
+                ],
+                [
+                  "Art. 5º",
+                  "trilha/cf/cf5"
+                ],
+                [
+                  "Direitos sociais",
+                  "trilha/cf/cf6"
+                ]
               ]
             }
           ]
         },
         {
           "title": "Direito Administrativo",
-          "reason": "Você já conhece boa parte das licitações. Priorize atos, serviços, controle e organização; volte à Lei 14.133 pelos erros e dúvidas.",
+          "reason": "Priorize questões diagnósticas (especialmente atos e Lei 14.133). Volte à teoria pelos erros; revise organização, serviços, controle, PPP, pregão e registro de preços.",
           "items": [
             {
               "id": "atos",
@@ -828,7 +1283,13 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=WQMwGFje3NE",
-              "label": "Herbert — atos administrativos (priorize esse trecho)"
+              "label": "Herbert — atos administrativos (priorize esse trecho)",
+              "apoios": [
+                [
+                  "Atos administrativos",
+                  "trilha/adm/adatos"
+                ]
+              ]
             },
             {
               "id": "organizacao",
@@ -843,6 +1304,12 @@
                 [
                   "Curso completo de Administrativo — Herbert",
                   "https://www.youtube.com/watch?v=z7e5sLoJ-zE"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Organização administrativa",
+                  "trilha/adm/adorg"
                 ]
               ]
             },
@@ -860,6 +1327,12 @@
                   "Herbert — concessão, permissão e autorização",
                   "https://www.youtube.com/watch?v=P_AUYPbM9uY"
                 ]
+              ],
+              "apoios": [
+                [
+                  "Serviços públicos",
+                  "trilha/adm/adserv"
+                ]
               ]
             },
             {
@@ -870,7 +1343,17 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=jv3-5QuBhh8",
-              "label": "Controle interno e externo"
+              "label": "Controle interno e externo",
+              "apoios": [
+                [
+                  "Controle da Administração",
+                  "trilha/adm/adctrl"
+                ],
+                [
+                  "Fiscalização e tribunais de contas",
+                  "trilha/cf/cf70"
+                ]
+              ]
             },
             {
               "id": "ppp",
@@ -880,7 +1363,13 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=DHyr-nJGfHM",
-              "label": "PPP — Lei 11.079/2004 (antiga)"
+              "label": "PPP — Lei 11.079/2004 (antiga)",
+              "apoios": [
+                [
+                  "PPP",
+                  "trilha/adm/adppp"
+                ]
+              ]
             },
             {
               "id": "licitacoes",
@@ -896,6 +1385,36 @@
                   "Playlist da Lei 14.133 — Herbert",
                   "https://www.youtube.com/playlist?list=PLjy4a2nOjAEbCt3ta2oWgTMYuySt1Y--B"
                 ]
+              ],
+              "apoios": [
+                [
+                  "Licitações: fundamentos",
+                  "trilha/adm/adlic1"
+                ],
+                [
+                  "Procedimento e contratação direta",
+                  "trilha/adm/adlic2"
+                ]
+              ]
+            },
+            {
+              "id": "pregao-srp",
+              "title": "Pregão e sistema de registro de preços",
+              "description": "Revisão transversal de Administração e Direito Administrativo: pregão presencial/eletrônico, SRP, ata e contratação. O vídeo é de aplicação prática, não específico da FCC; use a lei e questões no corte de 30/10/2026.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=TSUFSXRxZjY",
+              "label": "Sistema de registro de preços — Forseti",
+              "apoios": [
+                [
+                  "Licitações e modalidades",
+                  "trilha/adm/adlic1"
+                ],
+                [
+                  "Instrumentos auxiliares: SRP",
+                  "trilha/adm/adlic3"
+                ]
               ]
             },
             {
@@ -906,13 +1425,23 @@
               "block": 2,
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=Pecf9lc-UGo",
-              "label": "Herbert — licitações e contratos esquematizados"
+              "label": "Herbert — licitações e contratos esquematizados",
+              "apoios": [
+                [
+                  "Contratos administrativos",
+                  "trilha/adm/adlic4"
+                ],
+                [
+                  "Sanções e recursos",
+                  "trilha/adm/adlic5"
+                ]
+              ]
             }
           ]
         },
         {
           "title": "Português — prática diária",
-          "reason": "Não espere o fim da trilha. Reserve uma sessão curta de Português FCC todos os dias, em paralelo.",
+          "reason": "Prática de Português diariamente, sem esperar o fim da trilha. Resolva questões primeiro; consulte a aula apenas nos pontos de dúvida.",
           "items": [
             {
               "id": "portugues",
@@ -922,7 +1451,67 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=PLbbx_w0mR0",
-              "label": "Sabadão de Português FCC"
+              "label": "Sabadão de Português FCC",
+              "extra": [
+                [
+                  "Interpretação FCC — Décio Terror",
+                  "https://www.youtube.com/watch?v=zmHgsNbL420"
+                ],
+                [
+                  "Maratona de interpretação — Focus",
+                  "https://www.youtube.com/watch?v=d_3sLER2BBI"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Interpretação, contexto e sentido",
+                  "trilha/port/ptint"
+                ]
+              ]
+            },
+            {
+              "id": "coesao-reescrita",
+              "title": "Coesão, conectivos e reescrita",
+              "description": "Pratique interpretação, coordenação/subordinação, equivalência e transformação de estruturas. O complemento de Flávia Rita usa questões inéditas de nível fiscal, não provas oficiais.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=YVt0IJT268o",
+              "label": "Focus — coesão e interpretação FCC",
+              "extra": [
+                [
+                  "Reescrita e sintaxe — Flávia Rita (inéditas)",
+                  "https://www.youtube.com/watch?v=naPwdGK8n64"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Coesão e reescrita",
+                  "trilha/port/ptcoes"
+                ]
+              ]
+            },
+            {
+              "id": "regencia-ortografia",
+              "title": "Regência, crase, pontuação e ortografia",
+              "description": "Revisão direcionada de regência; complemente crase, pontuação, ortografia e acentuação pela aula própria. Resolva questões FCC para validar.",
+              "page": null,
+              "block": "",
+              "kind": "v",
+              "url": "https://www.youtube.com/watch?v=wgvs0E34OcQ",
+              "label": "Aprovação Certa — regência verbal FCC",
+              "extra": [
+                [
+                  "Crase FCC — aula já cadastrada",
+                  "https://www.youtube.com/watch?v=8rGKdVvETwI"
+                ]
+              ],
+              "apoios": [
+                [
+                  "Pontuação, regência, crase e ortografia",
+                  "trilha/port/ptpont"
+                ]
+              ]
             },
             {
               "id": "portugues2",
@@ -932,11 +1521,23 @@
               "block": "",
               "kind": "v",
               "url": "https://www.youtube.com/watch?v=Fd36jPMIgWc",
-              "label": "Desvendando a FCC"
+              "label": "Desvendando a FCC",
+              "apoios": [
+                [
+                  "Morfossintaxe e concordância",
+                  "trilha/port/ptsint"
+                ],
+                [
+                  "Verbos e discurso",
+                  "trilha/port/ptver"
+                ]
+              ]
             }
           ]
         }
-      ]
+      ],
+      "metodo": "20% de teoria e 80% de questões, correção e revisão. Em temas dominados, faça diagnóstico antes de assistir. Português diariamente. Prioridade por dificuldade pessoal, sem alterar o peso oficial do edital.",
+      "validacao": "Novos links conferidos pelo título, canal e descrição em 25/12/2026; conteúdo integral e atualização legislativa não auditados. Aulas antigas são apoio, não fonte normativa."
     },
     "paraiba": {
       "titulo": "Playlist DPE-PB",
