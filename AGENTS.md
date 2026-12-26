@@ -85,7 +85,7 @@ Cada questão tem os campos:
 - Depois de editar: suba `versao` no catálogo, rode `node ferramentas/aulas-escritas.cjs` (valida e gera `indice.js`) e aumente o `?v=` de `indice.js` em `index.html` e `lei-offline.js`.
 - Mudar um parágrafo apaga só as marcas de caneta e marca-texto daquele parágrafo. Evite reescrever texto sem necessidade.
 - Só use `>fcc` para o que está em questão real do banco. Confira a vigência das leis na fonte oficial (corte 30/10/2026).
-- Pedido do Robson (25/12/2026): **só teoria, e só dos assuntos sem lei para estudar**. Feito: Administração (11) e Direito Administrativo (atos, organização, serviços públicos, controle). **Próximos:** Português (5 blocos) e Jurídicos (direito antidiscriminatório, inclusão).
+- Pedido do Robson (25/12/2026): **só teoria, e só dos assuntos sem lei para estudar**. Feito: Administração (11) e Direito Administrativo (atos, organização, serviços públicos, controle). Português: interpretação (bloco ptint). **Próximos:** Português (morfossintaxe, verbos, pontuação/crase, coesão) e Jurídicos (direito antidiscriminatório, inclusão).
 
 ## Vídeos do YouTube (`dados/videos.json`)
 

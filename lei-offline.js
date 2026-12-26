@@ -2,7 +2,7 @@
 const cacheLei='bu-lei-offline-v1';
 const basicos=new Set(['','index.html','dados/banco.json','dados/lei-seca.json','mascote.webp','avatar.webp','manifest.webmanifest','icon-192.png','icon-512.png','professora-idle.svg','professora-speaking.svg','professora-listening.svg','professor-robo.svg','dados/videos.json','dados/auditoria.json']);
 const scripts=new Set(['dados/cf-autoral.js','dados/simulados/dpe-am-2027-01.js','dados/simulados/dpe-am-2027-02.js','professor-lei.js','pos-simulado.js','aula-escrita.js','dados/aulas-escritas/indice.js','sync-privado.js']);
-const warmFiles=['index.html','dados/banco.json','dados/cf-autoral.js?v=9','dados/simulados/dpe-am-2027-01.js?v=1','dados/simulados/dpe-am-2027-02.js?v=1','professor-lei.js?v=148-tematica-todos','pos-simulado.js?v=3','aula-escrita.js?v=4','dados/aulas-escritas/indice.js?v=3','sync-privado.js?v=merge14-leitura','mascote.webp','avatar.webp','professora-idle.svg'];
+const warmFiles=['index.html','dados/banco.json','dados/cf-autoral.js?v=9','dados/simulados/dpe-am-2027-01.js?v=1','dados/simulados/dpe-am-2027-02.js?v=1','professor-lei.js?v=148-tematica-todos','pos-simulado.js?v=3','aula-escrita.js?v=5','dados/aulas-escritas/indice.js?v=4','sync-privado.js?v=merge14-leitura','mascote.webp','avatar.webp','professora-idle.svg'];
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 function savedBank(response){const h=new Headers(response.headers);h.set('X-BU-Saved','1');return new Response(response.body,{status:response.status,statusText:response.statusText,headers:h});}
@@ -34,11 +34,15 @@ self.addEventListener('fetch',event=>{
   // publisher forgot to bump the version. Never substitute a different URL.
   const updating=network(request,cache,key,relative);
   const done=updating.then(x=>x.done).catch(()=>{});
+  // Abriu a cópia salva da página e já existe outra publicada: avisa a tela.
+  const antiga=saved&&(!relative||relative==='index.html')&&request.mode==='navigate'?saved.clone():null;
+  const avisar=async()=>{if(!antiga)return;try{const n=await updating;await n.done;const atual=await cache.match(key);if(!atual||await atual.text()===await antiga.text())return;
+   for(const c of await self.clients.matchAll({type:'window'}))c.postMessage({type:'bu-nova-versao'});}catch(e){}};
   if(saved&&!fresh){
    // Prefer the current publication if it is quick; otherwise open with the
    // saved copy and complete the update in the background for the next access.
    let timer;const fast=await Promise.race([updating.catch(()=>null),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),400)})]);clearTimeout(timer);
-   return {response:fast?.response||(relative==='dados/banco.json'?savedBank(saved):saved),done};
+   return {response:fast?.response||(relative==='dados/banco.json'?savedBank(saved):saved),done:fast?.response?done:Promise.all([done,avisar()])};
   }
   try{const next=await updating;return {response:next.response,done}}
   catch(e){if(saved)return {response:relative==='dados/banco.json'?savedBank(saved):saved,done};throw e}

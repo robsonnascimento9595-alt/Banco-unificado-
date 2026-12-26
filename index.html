@@ -1607,6 +1607,12 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-edition] .bu-premium-brand small{color:var(--bu-header-muted)}
 :root[data-edition] .bu-brandmark{color:#fff;background:#245adc;border-color:#6c92f7}
 /* Aulas escritas */
+@media(max-width:480px){#app>.top .nav button{flex:1 1 auto!important;padding:5px 1px!important;font-size:9px!important}}
+#app .ae-row{display:flex;gap:12px;align-items:center;width:100%;min-height:60px;padding:10px 4px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font-family:"Nunito Sans",sans-serif}
+.ae-row>span:nth-child(2){flex:1;min-width:0}.ae-row b{display:block;font-size:16px}.ae-row small{color:var(--mut);font-size:13px}
+.ae-ck{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--gold2);font-weight:800}.ae-ck.ok{background:#dff3e2;color:#1d5c27}
+#bu-nova{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:460px;margin:auto;z-index:90;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#16264a;color:#fff;box-shadow:0 8px 28px #0007;font:700 15px/1.35 "Nunito Sans",sans-serif}
+#bu-nova button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:#fff;color:#16264a;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
 .ae-sub{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--mut);margin:-6px 0 14px}
 .ae-st{padding:3px 10px;border-radius:99px;background:var(--gold2);color:var(--ink);font-weight:700;font-size:13px}.ae-st.ok{background:#dff3e2;color:#1d5c27}
 .ae-resume{width:100%;margin-bottom:12px;white-space:normal}
@@ -1762,8 +1768,8 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
 <script src="professor-lei.js?v=148-tematica-todos"></script>
 <script src="pos-simulado.js?v=3"></script>
-<script src="dados/aulas-escritas/indice.js?v=3"></script>
-<script src="aula-escrita.js?v=4"></script>
+<script src="dados/aulas-escritas/indice.js?v=4"></script>
+<script src="aula-escrita.js?v=5"></script>
 <script src="sync-privado.js?v=merge14-leitura"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -5787,7 +5793,7 @@ function render(){
     LS.set(P+'last',r);
     if(SET.kind==='rr'){const l=LS.get(P+'rrlist',[]);if(!l.includes(r)){l.unshift(r);LS.set(P+'rrlist',l.slice(0,60))}}
     if(!dpeAtualizaTempo()){save();quiz()}}
-  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='trilha'||r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else if(r.startsWith('teoria/')&&window.BUAulaEscrita)window.BUAulaEscrita.page(r);else if(r==='pos-simulado'||r.startsWith('pos-simulado/'))window.BUPosSim?.page(r);else if(r.startsWith('escolher/'))buEscolherGrupoPage(r.slice(9));else (PAGES[r]||home)();
+  else{const empty=!!SET;S=null;SET=null;route='';if(r==='lei-seca'||r.startsWith('lei-seca/'))leiPagina(r);else if(r==='trilha'||r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-cronograma'||r.startsWith('meu-cronograma/'))planoPagina(r);else if(r==='aulas-basicas'||r.startsWith('aulas-basicas/'))basicLessonsPage(r);else if((r==='teoria'||r.startsWith('teoria/'))&&window.BUAulaEscrita)window.BUAulaEscrita.page(r);else if(r==='pos-simulado'||r.startsWith('pos-simulado/'))window.BUPosSim?.page(r);else if(r.startsWith('escolher/'))buEscolherGrupoPage(r.slice(9));else (PAGES[r]||home)();
     if(empty)toast(r==='rev-erros'?'Nenhum erro pendente para revisar 👏':r==='rev-esp'?'Nada vencido na revisão espaçada hoje 👏':'Ainda não há questões importadas aqui')}
   window.scrollTo(0,0);
   if(buGuideFinalize===r){buGuideFinalize='';if(S&&SET){if(!S.fin&&SET.qs.every(id=>S.sent[id]!==undefined))finalize();if(S.fin){buGuideFinishQuiz(r);return;}}}
@@ -5795,7 +5801,7 @@ function render(){
 }
 
 /* ---------- cabeçalho ---------- */
-const TABS=[['home','Início','home'],['material-especifico','Material Específico','scale','Específico'],['material-basico','Material Básico','book','Básico'],['videos','Videoaulas','yt','Vídeos'],['questoes','Questões','qs'],['simulados','Simulados','sim']];
+const TABS=[['home','Início','home'],['material-especifico','Material Específico','scale','Específico'],['material-basico','Material Básico','book','Básico'],['videos','Videoaulas','yt','Vídeos'],['teoria','Teoria escrita','list','Teoria'],['questoes','Questões','qs'],['simulados','Simulados','sim']];
 const MENU=[['lei-seca','Lei seca','book'],['ciclo-estudos','Planejamento e escada','list'],['desempenho','Meu desempenho','des'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['radar','Radar de vulnerabilidades','target'],['meu-cronograma','Meu Cronograma','list'],['trilha','Minha trilha de estudos','list'],['dpe-am-gerais','Treino de conhecimentos gerais','book'],['inteligencia','Central de inteligência','des'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
 function top(on){const nav=avisos().length,qn=pool().length,hs=location.hash.slice(1);
   const subject=hs.startsWith('trilha/')?hs.split('/')[1]:'';
@@ -10139,6 +10145,13 @@ requestAnimationFrame(()=>setTimeout(()=>window.BUSync?.prepare?.().catch(()=>{}
 try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.hostname)){
  const warm=worker=>worker?.postMessage({type:'bu-warm-start'});
  navigator.serviceWorker.addEventListener('controllerchange',()=>warm(navigator.serviceWorker.controller));
+ // Versão nova publicada: recarrega sozinho se o app acabou de abrir na tela inicial; senão, avisa.
+ navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data?.type!=='bu-nova-versao')return;
+  const k='bu-nova-t',ult=Number(sessionStorage.getItem(k)||0),recarregar=()=>{sessionStorage.setItem(k,Date.now());location.reload()};
+  if(Date.now()-ult<60000)return;
+  if(performance.now()<15000&&['','#home'].includes(location.hash)&&document.getElementById('dlg')?.hidden!==false)return recarregar();
+  if(document.getElementById('bu-nova'))return;const d=document.createElement('div');d.id='bu-nova';d.setAttribute('role','status');d.innerHTML='<span>Tem atualização no app.</span><button type="button">Atualizar agora</button>';d.querySelector('button').onclick=recarregar;document.body.append(d)});
+ navigator.serviceWorker.startMessages?.();
  navigator.serviceWorker.register('lei-offline.js').then(()=>navigator.serviceWorker.ready).then(reg=>warm(reg.active)).catch(()=>{});
 }}catch(_){}
 </script>

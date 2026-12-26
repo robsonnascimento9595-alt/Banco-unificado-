@@ -125,7 +125,7 @@ async function hub(id){
  (leis.length?leis.map(l=>card(/^https:/.test(l[1])?'data-ae="link" data-u="'+esc(l[1])+'"':'data-go="'+esc(l[1])+'"','§','Lei seca',esc(l[0]))).join(''):'')+
  '</section>'+
  '<section class="card"><h3>Questões deste assunto</h3>'+(q.n?'<p>'+plural(off,'questão oficial FCC','questões oficiais FCC')+(adp?' · '+adp+' FCC adaptada'+(adp>1?'s':'')+' à lei vigente (não oficial)':'')+'.</p>':'<p>Ainda não há questão oficial FCC deste assunto no banco.</p>')+(q.n<5?'<p class="mut">Poucas questões oficiais no acervo. É uma lacuna do banco, não do seu estudo.</p>':'')+(aut?'<p class="mut">Há '+aut+' questões autorais, feitas por IA, no treino do bloco. Elas não são da FCC.</p><button class="sm" data-go="autoral-q-bloco-'+a.bloco+'">Abrir treino autoral (IA)</button>':'')+'</section>'+
- '<section class="card" id="ae-mat"><h3>Material de apoio</h3>'+(a.materiais||[]).map(m=>'<p class="ae-mt"><a href="'+esc(m.u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.t)+' ↗</a><small>'+esc(m.f)+(m.o?' · '+esc(m.o):'')+'</small></p>').join('')+'<p class="mut">Links oficiais, abertos fora do app. São apoio, não obrigação: a aula escrita cobre o assunto.</p></section>'+
+ ((a.materiais||[]).length?'<section class="card" id="ae-mat"><h3>Material de apoio</h3>'+(a.materiais||[]).map(m=>'<p class="ae-mt"><a href="'+esc(m.u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.t)+' ↗</a><small>'+esc(m.f)+(m.o?' · '+esc(m.o):'')+'</small></p>').join('')+'<p class="mut">Links oficiais, abertos fora do app. São apoio, não obrigação: a aula escrita cobre o assunto.</p></section>':'')+
  '<section class="card"><h3>No edital</h3><p>'+esc(a.edital)+'</p></section>'+
  '<div class="ae-fim">'+(d?'<button type="button" class="btn ghost" data-ae="desfazer" data-id="'+id+'">Desfazer conclusão</button>':'<button type="button" class="btn" data-ae="concluir" data-id="'+id+'">✓ Concluir assunto</button>')+
  (o.next?'<button type="button" class="btn '+(d?'':'ghost')+'" data-go="teoria/'+o.next.id+'">Próximo assunto: '+esc(o.next.titulo)+' ›</button>':'')+'</div>');
@@ -313,6 +313,14 @@ function blocoHTML(bid){
  return '<section class="card ae-bloco"><h3>Vídeo ou leitura: você escolhe</h3><p class="mut">Os dois valem igual para concluir a etapa.</p>'+l.map(a=>{const d=feita(a.id),s=st(a.id),q=stats(a);
   return '<div class="ae-li"><div><b>'+(d?'✓ ':'')+esc(a.titulo)+'</b><small>'+(d?(d==='leitura'?'Concluído pela leitura':'Concluído pela videoaula'):s.pct?'Leitura em '+s.pct+'%':'Leitura de cerca de '+min(a.min))+(q.n?' · '+plural(q.n,'questão','questões'):'')+'</small></div><button type="button" class="btn" data-go="teoria/'+a.id+(s.pct&&!d?'/ler':'')+'">'+(s.pct&&!d?'Continuar leitura':'Estudar pela teoria')+'</button><button type="button" class="btn ghost" data-ae="video" data-id="'+a.id+'">Assistir à aula</button></div>'}).join('')+'</section>';
 }
-function page(r){dispose();const [,id,sub]=r.split('/');if(!id)return go('trilha/gest');return sub==='ler'||sub==='resumo'?ler(id,sub):hub(id)}
+/* Aba "Teoria escrita": todas as aulas, por disciplina. */
+function lista(){
+ const g=new Map();for(const a of CAT())(g.get(a.disc)||g.set(a.disc,[]).get(a.disc)).push(a);
+ const n=CAT().length,ok=CAT().filter(a=>feita(a.id)).length,cur=CAT().filter(a=>!feita(a.id)&&st(a.id).pct).sort((x,y)=>st(y.id).updatedAt-st(x.id).updatedAt)[0];
+ pageWrap('teoria','Teoria escrita','<p class="ae-sub">'+ok+' de '+n+' assuntos concluídos</p>'+(cur?'<button type="button" class="btn ae-resume" data-go="teoria/'+cur.id+'/ler">Onde parei · '+esc(cur.titulo)+' · '+st(cur.id).pct+'%</button>':'')+
+ [...g].map(([d,l])=>'<section class="card ae-bloco"><h3>'+esc(d)+'</h3>'+l.map(a=>{const f=feita(a.id),s=st(a.id),q=ids(a).length;return '<button type="button" class="ae-row" data-go="teoria/'+a.id+'"><span class="ae-ck'+(f?' ok':'')+'">'+(f?'✓':a.etapa)+'</span><span><b>'+esc(a.titulo)+'</b><small>'+(f?'Concluído':s.pct?'Leitura em '+s.pct+'%':'Leitura de cerca de '+min(a.min))+' · '+plural(q,'questão FCC','questões FCC')+'</small></span><span aria-hidden="true">›</span></button>'}).join('')+'</section>').join('')+
+ '<p class="mut">Aqui ficam os assuntos de teoria. Os que são só de lei continuam em Lei seca.</p>');
+}
+function page(r){dispose();const [,id,sub]=r.split('/');if(!id)return lista();return sub==='ler'||sub==='resumo'?ler(id,sub):hub(id)}
 return {page,set,get,concluir,has:id=>!!get(id),blocoHTML,dispose,feita,st,stats,catalogo:CAT,flush:salvarPos,_parse:parse};
 };
