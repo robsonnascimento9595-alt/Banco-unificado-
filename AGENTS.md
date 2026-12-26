@@ -77,6 +77,16 @@ Cada questão tem os campos:
 - Para adicionar ou revisar blocos, atualize ferramentas/roteiros-tematicos.txt e execute node ferramentas/gerar-aulas-tematicas.cjs; a geração valida cobertura dos dispositivos no acervo de prova. Execute também os testes de aula temática e interface. Não confunda roteiro de apoio com parecer jurídico independente.
 - Ao concluir teoria, fazer síntese breve e encaminhar às questões; aprofundar a partir dos erros, sem afirmar domínio só por ouvir a aula.
 
+## Aulas escritas (25/12/2026)
+
+- Teoria completa como alternativa à videoaula. **Concluir pela leitura vale igual a concluir pelo vídeo**: as duas gravam `bu3-vtrilhaDone` (`1` = vídeo, `'leitura'` = leitura). Não crie outro progresso paralelo.
+- Texto em `dados/aulas-escritas/<id>.md`; o `<id>` é o da etapa em `videos.json` (trilha principal). Metadados (edital, questões, materiais, referências) em `catalogo.json`.
+- Sintaxe: `## Seção`; `!s` (explicar simples) e `!l` (explicar para leigo) logo abaixo; tabelas com `|`; caixas `>ex`, `>fcc`, `>peg`, `>mnem`, `>dout`, `>lei`, `>comp` (complementar), `>nc` (NÃO CONFIRMADO).
+- Depois de editar: suba `versao` no catálogo, rode `node ferramentas/aulas-escritas.cjs` (valida e gera `indice.js`) e aumente o `?v=` de `indice.js` em `index.html` e `lei-offline.js`.
+- Mudar um parágrafo apaga só as marcas de caneta e marca-texto daquele parágrafo. Evite reescrever texto sem necessidade.
+- Só use `>fcc` para o que está em questão real do banco. Confira a vigência das leis na fonte oficial (corte 30/10/2026).
+- Feito: as 11 etapas de Administração. **Próxima disciplina na ordem da trilha: Legislação da Defensoria e conhecimentos institucionais.**
+
 ## Vídeos do YouTube (`dados/videos.json`)
 
 A página **Vídeos** (cartão na tela inicial) lê `dados/videos.json`. Para incluir um vídeo, acrescente um item na lista `videos`:

@@ -131,6 +131,10 @@
     "bu-home-ciclos",
     "BU_CICLO_AULAS",
     "ciclo-etapa",
-    "buCicloTeoriaStep"
+    "buCicloTeoriaStep",
+    "aula-escrita.js",
+    "BUAulaEscrita",
+    "buDisciplinaPainel",
+    "data-bu-back"
   ]
 }

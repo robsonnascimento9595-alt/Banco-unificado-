@@ -36,16 +36,15 @@ function concluir(id,via){
  const d=H.vidStudyDone();
  if(!d[doneKey(id)]||via==='leitura')d[doneKey(id)]=via==='leitura'?'leitura':1;
  if(!LS.set(H.vidStudyKey(),d)){toast('Não foi possível salvar.');return false}
- if(via==='leitura')setSt(id,{lida:true,pct:100});
+ if(via==='leitura')setSt(id,{pct:100});
  // Texto cobre a aula e o complemento: se todas as etapas do bloco foram lidas e não há lei obrigatória, a teoria do bloco está feita.
- const f=H.buGuideFind(a.bloco),todas=H.aulasDoBloco(a.bloco),all=LS.get(KEY,{}),T=P+'trilha-dpe-v1';
- if(via==='leitura'&&f&&!f.b[3]&&todas.every(x=>all[x]?.lida)&&!LS.get(T,{})[a.bloco]?.lido&&H.buGuideMarkRead(a.bloco)){const t=LS.get(T,{});t[a.bloco].lidoPor='leitura';LS.set(T,t)}
+ const f=H.buGuideFind(a.bloco),todas=H.aulasDoBloco(a.bloco),T=P+'trilha-dpe-v1';
+ if(via==='leitura'&&f&&!f.b[3]&&todas.every(x=>d[doneKey(x)]==='leitura')&&!LS.get(T,{})[a.bloco]?.lido&&H.buGuideMarkRead(a.bloco)){const t=LS.get(T,{});t[a.bloco].lidoPor='leitura';LS.set(T,t)}
  H.buGuideClear();return true;
 }
 function desfazer(id){
  const d=H.vidStudyDone();delete d[doneKey(id)];
  if(!LS.set(H.vidStudyKey(),d))return toast('Não foi possível salvar.');
- setSt(id,{lida:false});
  const T=P+'trilha-dpe-v1',t=LS.get(T,{}),v=t[get(id).bloco];if(v?.lidoPor==='leitura'){v.lido=false;delete v.lidoPor;delete v.primeiraPassagem;v.updatedAt=Date.now();LS.set(T,t)}
  toast('Conclusão desfeita. Suas marcas e respostas continuam salvas.');
 }
@@ -164,7 +163,7 @@ async function ler(id,alvo){
  pintarTudo();notas();ligarCaneta();
  const s=st(id);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!vivo())return;
-  if(alvo==='resumo'){const i=secs.findIndex(x=>/^Resumo/.test(x.t));$('ae-s'+i)?.scrollIntoView()}
+  if(alvo==='resumo'){const i=secs.findIndex(x=>/^Resumo/.test(x.t));const x=$('ae-s'+i);if(x)window.scrollTo(0,x.getBoundingClientRect().top+scrollY-topo())}
   else if(s.b)irPara(s.b,s.dy||0);
   live.pronto=true;progresso()}));
 }
@@ -196,7 +195,8 @@ window.addEventListener('pagehide',()=>salvarPos());
 
 /* marca-texto: guarda cor por posição de letra dentro de cada parágrafo */
 const marcas=()=>LS.get(MK(live.id),{});
-const gravar=m=>{m.updatedAt=Date.now();return LS.set(MK(live.id),m)||(toast('Sem espaço para salvar a marca.'),false)};
+// Sem carimbo de data: assim a sincronização une as marcas dos dois aparelhos parágrafo a parágrafo.
+const gravar=m=>{return LS.set(MK(live.id),m)||(toast('Sem espaço para salvar a marca.'),false)};
 function pintar(b){
  const k=b.dataset.b,m=marcas();b.innerHTML=live.orig[k];
  for(const r of m.hl?.[k]||[]){

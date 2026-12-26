@@ -2,7 +2,7 @@
 const cacheLei='bu-lei-offline-v1';
 const basicos=new Set(['','index.html','dados/banco.json','dados/lei-seca.json','mascote.webp','avatar.webp','manifest.webmanifest','icon-192.png','icon-512.png','professora-idle.svg','professora-speaking.svg','professora-listening.svg','professor-robo.svg','dados/videos.json','dados/auditoria.json']);
 const scripts=new Set(['dados/cf-autoral.js','dados/simulados/dpe-am-2027-01.js','dados/simulados/dpe-am-2027-02.js','professor-lei.js','pos-simulado.js','aula-escrita.js','dados/aulas-escritas/indice.js','sync-privado.js']);
-const warmFiles=['index.html','dados/banco.json','dados/cf-autoral.js?v=9','dados/simulados/dpe-am-2027-01.js?v=1','dados/simulados/dpe-am-2027-02.js?v=1','professor-lei.js?v=148-tematica-todos','pos-simulado.js?v=3','aula-escrita.js?v=1','dados/aulas-escritas/indice.js?v=1','sync-privado.js?v=merge14-leitura','mascote.webp','avatar.webp','professora-idle.svg'];
+const warmFiles=['index.html','dados/banco.json','dados/cf-autoral.js?v=9','dados/simulados/dpe-am-2027-01.js?v=1','dados/simulados/dpe-am-2027-02.js?v=1','professor-lei.js?v=148-tematica-todos','pos-simulado.js?v=3','aula-escrita.js?v=3','dados/aulas-escritas/indice.js?v=2','sync-privado.js?v=merge14-leitura','mascote.webp','avatar.webp','professora-idle.svg'];
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 function savedBank(response){const h=new Headers(response.headers);h.set('X-BU-Saved','1');return new Response(response.body,{status:response.status,statusText:response.statusText,headers:h});}

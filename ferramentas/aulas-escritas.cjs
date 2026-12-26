@@ -1,4 +1,4 @@
-/* Valida as aulas escritas e gera dados/aulas-escritas/indice.js (tempo de leitura calculado do texto, 170 palavras/min). */
+/* Valida as aulas escritas e gera dados/aulas-escritas/indice.js (tempo de leitura calculado do texto, ritmo de estudo, 130 palavras/min). */
 const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),dir=path.join(root,'dados/aulas-escritas');
 const cat=JSON.parse(fs.readFileSync(dir+'/catalogo.json','utf8')),banco=JSON.parse(fs.readFileSync(root+'/dados/banco.json','utf8')),videos=JSON.parse(fs.readFileSync(root+'/dados/videos.json','utf8'));
 const q=new Map(banco.questoes.map(x=>[x.id,x])),prova=new Map((Array.isArray(banco.provas)?banco.provas:Object.values(banco.provas)).map(p=>[p.id,p])),itens=new Set(videos.trilhas.principal.grupos.flatMap(g=>g.items.map(i=>i.id)));
@@ -15,7 +15,7 @@ const aulas=cat.aulas.sort((a,b)=>a.etapa-b.etapa).map(a=>{
  for(const id of questoes){const x=q.get(id);if(!x)e('questão inexistente '+id);else{if(x.anulada)e('questão anulada '+id);if(prova.get(x.prova)?.banca!=='FCC')e('não é FCC '+id);if(x.origem==='autoral')e('autoral '+id)}if(seen.has(id))e('questão repetida em outra aula '+id);seen.add(id)}
  for(const m of a.materiais)if(!/^https:\/\//.test(m.u))e('link inválido '+m.u);
  const palavras=md.replace(/[|#>*!-]/g,' ').split(/\s+/).filter(Boolean).length;soma+=palavras;
- return {...a,questoes,palavras,secoes:secs.length,min:Math.max(5,Math.round(palavras/170/5)*5)};
+ return {...a,questoes,palavras,secoes:secs.length,min:Math.max(5,Math.ceil(palavras/130/5)*5)};
 });
 if(erros.length){console.error(erros.join('\n'));process.exit(1)}
 fs.writeFileSync(dir+'/indice.js','/* Gerado por ferramentas/aulas-escritas.cjs. Edite catalogo.json. */\nwindow.BU_AULAS_ESCRITAS='+JSON.stringify({versao:cat.versao||1,corte:'2026-10-30',aulas})+';\n');
