@@ -127,6 +127,10 @@
     "bu-central-grid",
     "material-especifico",
     "material-basico",
-    "bu-material-page"
+    "bu-material-page",
+    "bu-home-ciclos",
+    "BU_CICLO_AULAS",
+    "ciclo-etapa",
+    "buCicloTeoriaStep"
   ]
 }
