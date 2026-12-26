@@ -1,5 +1,5 @@
 {
-  "versao": 6,
+  "versao": 7,
   "videos": [
     {
       "id": "F-LxP4u5xe4",
@@ -634,6 +634,411 @@
       "obs": "A descrição informa que são questões inéditas no estilo FCC de nível fiscal; complemento, não prova oficial. Use só se persistir dúvida.",
       "conferencia": "2026-12-25",
       "validacao": "Título, canal e descrição localizados; conteúdo integral não conferido."
+    },
+    {
+      "id": "DP01U65Gntk",
+      "titulo": "Processo Administrativo: Planejar, Organizar, Dirigir e Controlar — Parte 1 | CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Funções administrativas e planejamento",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "planejamento",
+      "uso": "principal",
+      "obs": "PODC — parte 1 (comece aqui). Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "9KrLsj8eM-A",
+      "titulo": "Processo Administrativo — Parte 2 e Planejamento — Parte 1 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Funções administrativas e planejamento",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "planejamento",
+      "uso": "sequencia",
+      "obs": "PODC parte 2 e planejamento parte 1. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "lUP66GyFVqQ",
+      "titulo": "Planejamento — Parte 2 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Funções administrativas e planejamento",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "planejamento",
+      "uso": "sequencia",
+      "obs": "Planejamento estratégico, tático e operacional — parte 2. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "xCNjpGu0iPk",
+      "titulo": "Planejamento — Parte 3 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Funções administrativas e planejamento",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "planejamento",
+      "uso": "sequencia",
+      "obs": "Planejamento estratégico e BSC — parte 3. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "Mr4_9nlyngM",
+      "titulo": "Funções da Administração: Planejamento, Organização, Direção e Controle — Aula 1 | FGV",
+      "materia": "Administração",
+      "assunto": "Funções administrativas e planejamento",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FGV",
+      "etapa": "planejamento",
+      "uso": "alternativa",
+      "obs": "Alternativa de teoria: funções da Administração. Alternativa/complemento opcional: use somente se houver lacuna ou dúvida. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?after=1796",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "gmdkDXKLGQM",
+      "titulo": "Planejamento: Princípios e Conceitos Básicos, Níveis e Ferramentas — Parte 1 | FGV",
+      "materia": "Administração",
+      "assunto": "Funções administrativas e planejamento",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FGV",
+      "etapa": "planejamento",
+      "uso": "alternativa",
+      "obs": "Alternativa de teoria: níveis e ferramentas. Alternativa/complemento opcional: use somente se houver lacuna ou dúvida. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?after=1796",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "1tsrlLFEs20",
+      "titulo": "Aula discursiva - Planejamento estratégico, matriz SWOT e Balancedscorecard - Prof. Rafael Barbosa",
+      "materia": "Administração",
+      "assunto": "Funções administrativas e planejamento",
+      "canal": "ADMAPROVA",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "Não específica",
+      "etapa": "planejamento",
+      "uso": "alternativa",
+      "obs": "SWOT e BSC — apoio conceitual (aula discursiva, opcional). Alternativa/complemento opcional: use somente se houver lacuna ou dúvida.",
+      "fonte": "https://www.youtube.com/watch?v=1tsrlLFEs20",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "GcrnrELMGww",
+      "titulo": "Evolução da Administração Pública: Patrimonialista, Burocrática e Gerencial; Reformas | FGV",
+      "materia": "Administração",
+      "assunto": "Modelos de Administração Pública",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FGV",
+      "etapa": "modelos",
+      "uso": "principal",
+      "obs": "Modelos patrimonialista, burocrático e gerencial. Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?after=1796",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "XoyVlOOcFrw",
+      "titulo": "Motivação — Parte 1 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Motivação, liderança e direção",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "lideranca",
+      "uso": "principal",
+      "obs": "Motivação (comece aqui). Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "TN_61qOFBnU",
+      "titulo": "Liderança — Parte 1 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Motivação, liderança e direção",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "lideranca",
+      "uso": "sequencia",
+      "obs": "Liderança — parte 1. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "Zm6hS-yFArQ",
+      "titulo": "Liderança — Parte 2 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Motivação, liderança e direção",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "lideranca",
+      "uso": "sequencia",
+      "obs": "Liderança — parte 2. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "2RZhLaAIHqg",
+      "titulo": "Gestão do Desempenho — Aula 1 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Avaliação de desempenho",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "desempenho",
+      "uso": "principal",
+      "obs": "Gestão e avaliação de desempenho. Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "4L_iNAIsfPU",
+      "titulo": "Cultura Organizacional | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Cultura organizacional",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "cultura",
+      "uso": "principal",
+      "obs": "Cultura organizacional. Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "LORPekadpq0",
+      "titulo": "Governabilidade e Governança | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Governança e accountability",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "governanca",
+      "uso": "principal",
+      "obs": "Governabilidade e governança. Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "e9m6Z-Pakrk",
+      "titulo": "Accountability | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Governança e accountability",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "governanca",
+      "uso": "sequencia",
+      "obs": "Accountability. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "5Jkh74K6MrE",
+      "titulo": "Concurso CGM SP | Foco na Banca: Resolvendo questões de Gestão Pública da FCC",
+      "materia": "Administração",
+      "assunto": "Governança e accountability",
+      "canal": "Gran Cursos Online",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FCC",
+      "etapa": "governanca",
+      "uso": "revisao",
+      "obs": "Revisão FCC: Gestão Pública — questões comentadas (Gran). Revisão comentada FCC, depois da teoria e das questões do Banco. Não substitui as questões oficiais.",
+      "fonte": "https://blog.grancursosonline.com.br/concursos-publicos-aulas-gratuitas-23-dezembro-2024/",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "qrM8z353XUY",
+      "titulo": "Gestão da Qualidade — Aula 1 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Qualidade e excelência no serviço público",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "qualidade",
+      "uso": "principal",
+      "obs": "Gestão da qualidade — parte 1. Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "r72-8vgDY7k",
+      "titulo": "Gestão da Qualidade — Aula 2 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Qualidade e excelência no serviço público",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "qualidade",
+      "uso": "sequencia",
+      "obs": "Gestão da qualidade — parte 2. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "rIhtn2nl4qE",
+      "titulo": "Gestão da Qualidade — Aula 3 | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Qualidade e excelência no serviço público",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "qualidade",
+      "uso": "sequencia",
+      "obs": "Gestão da qualidade — parte 3. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "tdbeH_l0YNU",
+      "titulo": "Excelência nos Serviços Públicos | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Qualidade e excelência no serviço público",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "qualidade",
+      "uso": "sequencia",
+      "obs": "Excelência nos serviços públicos — complemento. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "fgV-9geoZ9M",
+      "titulo": "Gestão de Processos — Aula Única | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Administração e fluxo de processos",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "fluxo-processos",
+      "uso": "principal",
+      "obs": "Gestão por processos: aula única. Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "FQxL86ggUpE",
+      "titulo": "Gestão de Processos — BPM CBOK | Administração para CEBRASPE",
+      "materia": "Administração",
+      "assunto": "Administração e fluxo de processos",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "CEBRASPE",
+      "etapa": "fluxo-processos",
+      "uso": "alternativa",
+      "obs": "BPM CBOK — complemento somente se necessário. Alternativa/complemento opcional: use somente se houver lacuna ou dúvida. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?before=1682",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "eggfb-dHrVA",
+      "titulo": "Aprenda Administração de Materiais para concursos - Aula 1 (FGV)",
+      "materia": "Administração",
+      "assunto": "Materiais, patrimônio e estoques",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FGV",
+      "etapa": "materiais-patrimonio",
+      "uso": "principal",
+      "obs": "Materiais e estoques — aula 1. Aula de referência para iniciar o tópico. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?after=1799",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "Q_BAhCHDEQM",
+      "titulo": "Aprenda Administração de Materiais para concursos - Aula 2 (FGV)",
+      "materia": "Administração",
+      "assunto": "Materiais, patrimônio e estoques",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FGV",
+      "etapa": "materiais-patrimonio",
+      "uso": "sequencia",
+      "obs": "Materiais e estoques — aula 2. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?after=1799",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "nq2ps7o4N40",
+      "titulo": "Aprenda Administração de Materiais para concursos - Aula 3 (FGV)",
+      "materia": "Administração",
+      "assunto": "Materiais, patrimônio e estoques",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FGV",
+      "etapa": "materiais-patrimonio",
+      "uso": "sequencia",
+      "obs": "Materiais e estoques — aula 3. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?after=1799",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "UWJMjKHokjI",
+      "titulo": "Aprenda Administração de Materiais para concursos - Aula 4 (FGV)",
+      "materia": "Administração",
+      "assunto": "Materiais, patrimônio e estoques",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FGV",
+      "etapa": "materiais-patrimonio",
+      "uso": "sequencia",
+      "obs": "Materiais e estoques — aula 4. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?after=1799",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
+    },
+    {
+      "id": "b1amc7RfWZA",
+      "titulo": "Aprenda Administração de Materiais para concursos - Aula 5 (FGV)",
+      "materia": "Administração",
+      "assunto": "Materiais, patrimônio e estoques",
+      "canal": "Administração com Rafael Barbosa",
+      "professor": "Rafael Barbosa",
+      "banca_referencia": "FGV",
+      "etapa": "materiais-patrimonio",
+      "uso": "sequencia",
+      "obs": "Materiais e estoques — aula 5. Continuação da aula de referência; assista apenas aos trechos pertinentes ao edital. Teoria aproveitável para a DPE-AM; pratique o padrão FCC no Banco.",
+      "fonte": "https://t.me/s/RafaelBarbosaapu?after=1799",
+      "conferencia": "2026-12-26",
+      "validacao": "Título, canal e disponibilidade de metadados oEmbed conferidos no YouTube em 26/12/2026. Duração e conteúdo integral não auditados."
     }
   ],
   "trilhas": {
@@ -642,18 +1047,46 @@
       "grupos": [
         {
           "title": "Administração Pública e Geral",
-          "reason": "Prioridade máxima: matéria nova para você. Inicie pelo PODC, depois modelos e pessoas; antecipe orçamento, processos e materiais. Aula curta → questões FCC → correção.",
+          "reason": "Rafael Barbosa é a referência em 9 das 11 etapas de Administração, com os módulos em sequência e alternativas opcionais. Orçamento e princípios ficam com as aulas já cadastradas; atos, organização administrativa e Lei 14.133/2021 estão na trilha jurídica. Faça 20% de teoria e 80% de questões FCC/correção/revisão; não assista a aulas duplicadas.",
           "items": [
             {
               "id": "planejamento",
               "title": "Funções administrativas e planejamento",
-              "description": "PODC; níveis estratégico, tático e operacional; objetivos e metas.",
+              "description": "PODC, níveis estratégico, tático e operacional, metas, SWOT e BSC. Rafael: comece por PODC parte 1; continue a sequência em Materiais complementares. As aulas FGV e a aula discursiva são alternativas opcionais. Use as tabelas MEMORIZAR e faça questões FCC.",
               "page": 38,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=qjq8kMW5FLs",
-              "label": "Giovanna Carranza — planejamento, DPE-AM",
+              "url": "https://www.youtube.com/watch?v=DP01U65Gntk",
+              "label": "Rafael Barbosa — PODC — parte 1 (comece aqui)",
               "extra": [
+                [
+                  "Rafael Barbosa — PODC parte 2 e planejamento parte 1",
+                  "https://www.youtube.com/watch?v=9KrLsj8eM-A"
+                ],
+                [
+                  "Rafael Barbosa — Planejamento estratégico, tático e operacional — parte 2",
+                  "https://www.youtube.com/watch?v=lUP66GyFVqQ"
+                ],
+                [
+                  "Rafael Barbosa — Planejamento estratégico e BSC — parte 3",
+                  "https://www.youtube.com/watch?v=xCNjpGu0iPk"
+                ],
+                [
+                  "Rafael Barbosa — Alternativa de teoria: funções da Administração",
+                  "https://www.youtube.com/watch?v=Mr4_9nlyngM"
+                ],
+                [
+                  "Rafael Barbosa — Alternativa de teoria: níveis e ferramentas",
+                  "https://www.youtube.com/watch?v=gmdkDXKLGQM"
+                ],
+                [
+                  "Rafael Barbosa — SWOT e BSC — apoio conceitual (aula discursiva, opcional)",
+                  "https://www.youtube.com/watch?v=1tsrlLFEs20"
+                ],
+                [
+                  "Alternativa anterior: Giovanna Carranza — planejamento, DPE-AM",
+                  "https://www.youtube.com/watch?v=qjq8kMW5FLs"
+                ],
                 [
                   "Função direção — DPE-AM",
                   "https://www.youtube.com/watch?v=xjFFAeDjxzI"
@@ -673,13 +1106,17 @@
             {
               "id": "modelos",
               "title": "Modelos de Administração Pública",
-              "description": "Patrimonialista, burocrático e gerencial. Compare finalidade, características e limitações.",
+              "description": "Compare os modelos patrimonialista, burocrático e gerencial. Rafael explica a evolução e as reformas; concentre-se nas diferenças entre os modelos e nas questões FCC.",
               "page": 43,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=3x7JDEtupD4",
-              "label": "Giovanna Carranza — modelos de Administração Pública, DPE-AM",
+              "url": "https://www.youtube.com/watch?v=GcrnrELMGww",
+              "label": "Rafael Barbosa — Modelos patrimonialista, burocrático e gerencial",
               "extra": [
+                [
+                  "Alternativa anterior: Giovanna Carranza — modelos de Administração Pública, DPE-AM",
+                  "https://www.youtube.com/watch?v=3x7JDEtupD4"
+                ],
                 [
                   "Administração esquematizada — Giovanna Carranza",
                   "https://www.youtube.com/watch?v=v2zrX-KbXio"
@@ -703,13 +1140,25 @@
             {
               "id": "lideranca",
               "title": "Motivação, liderança e direção",
-              "description": "Teorias da motivação, estilos de liderança e função direção. A aula é de outro concurso (SES-RJ), mas trata do mesmo assunto; o que faltar está na teoria escrita.",
+              "description": "Motivação e estilos de liderança. Rafael: motivação primeiro; as duas partes de liderança estão em Materiais complementares. Depois resolva questões FCC e consulte a teoria escrita nas dúvidas.",
               "page": 41,
               "block": 3,
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=-GA_zTHwfIU",
-              "label": "Giovanna Carranza — pessoas, motivação e liderança",
+              "url": "https://www.youtube.com/watch?v=XoyVlOOcFrw",
+              "label": "Rafael Barbosa — Motivação (comece aqui)",
               "extra": [
+                [
+                  "Rafael Barbosa — Liderança — parte 1",
+                  "https://www.youtube.com/watch?v=TN_61qOFBnU"
+                ],
+                [
+                  "Rafael Barbosa — Liderança — parte 2",
+                  "https://www.youtube.com/watch?v=Zm6hS-yFArQ"
+                ],
+                [
+                  "Alternativa anterior: Giovanna Carranza — pessoas, motivação e liderança",
+                  "https://www.youtube.com/watch?v=-GA_zTHwfIU"
+                ],
                 [
                   "Função direção — Giovanna Carranza, DPE-AM",
                   "https://www.youtube.com/watch?v=xjFFAeDjxzI"
@@ -725,71 +1174,115 @@
             {
               "id": "desempenho",
               "title": "Avaliação de desempenho",
-              "description": "Métodos, vieses e diferenças entre avaliação de pessoas e resultados. O vídeo é a parte 2 de uma série; a introdução está na teoria escrita.",
+              "description": "Gestão e avaliação de desempenho com Rafael. Diferencie métodos, vieses, avaliação individual e resultados na teoria escrita; o conteúdo integral do vídeo não foi conferido.",
               "page": 40,
               "block": 3,
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=0Vvbl0RUQy8",
-              "label": "Métodos de avaliação de desempenho",
+              "url": "https://www.youtube.com/watch?v=2RZhLaAIHqg",
+              "label": "Rafael Barbosa — Gestão e avaliação de desempenho",
               "apoios": [
                 [
                   "Avaliação, cultura e liderança",
                   "trilha/gest/gpess"
+                ]
+              ],
+              "extra": [
+                [
+                  "Alternativa anterior: Métodos de avaliação de desempenho",
+                  "https://www.youtube.com/watch?v=0Vvbl0RUQy8"
                 ]
               ]
             },
             {
               "id": "cultura",
               "title": "Cultura organizacional",
-              "description": "Valores, pressupostos, clima e cultura. Faça a leitura da apostila após a aula.",
+              "description": "Cultura, valores, pressupostos e diferença entre clima e cultura. Rafael é a aula de referência; confira as pegadinhas na teoria escrita.",
               "page": 46,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=hU2_-XbTmKk",
-              "label": "Cultura organizacional — DPE-AM (trecho temático)",
+              "url": "https://www.youtube.com/watch?v=4L_iNAIsfPU",
+              "label": "Rafael Barbosa — Cultura organizacional",
               "apoios": [
                 [
                   "Pessoas, cultura e liderança",
                   "trilha/gest/gpess"
+                ]
+              ],
+              "extra": [
+                [
+                  "Alternativa anterior: Cultura organizacional — DPE-AM (trecho temático)",
+                  "https://www.youtube.com/watch?v=hU2_-XbTmKk"
                 ]
               ]
             },
             {
               "id": "governanca",
               "title": "Governança e accountability",
-              "description": "Diferencie governança, governabilidade, transparência e responsabilização.",
+              "description": "Rafael: governabilidade e governança, depois accountability (complemento). A revisão de Gestão Pública da FCC do Gran é opcional, preferencialmente depois das questões do Banco.",
               "page": 45,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=8DWhpmq6hzI",
-              "label": "Governança e accountability",
+              "url": "https://www.youtube.com/watch?v=LORPekadpq0",
+              "label": "Rafael Barbosa — Governabilidade e governança",
               "apoios": [
                 [
                   "Qualidade e governança",
                   "trilha/gest/gqual"
+                ]
+              ],
+              "extra": [
+                [
+                  "Rafael Barbosa — Accountability",
+                  "https://www.youtube.com/watch?v=e9m6Z-Pakrk"
+                ],
+                [
+                  "Rafael Barbosa — Revisão FCC: Gestão Pública — questões comentadas (Gran)",
+                  "https://www.youtube.com/watch?v=5Jkh74K6MrE"
+                ],
+                [
+                  "Alternativa anterior: Governança e accountability",
+                  "https://www.youtube.com/watch?v=8DWhpmq6hzI"
                 ]
               ]
             },
             {
               "id": "qualidade",
               "title": "Qualidade e excelência no serviço público",
-              "description": "Ferramentas da qualidade e gestão orientada a resultados.",
+              "description": "Rafael: gestão da qualidade em três partes (autores, PDCA e ferramentas, conforme seu roteiro) e excelência nos serviços públicos. Consulte os quadros de memorização; pratique questões FCC.",
               "page": 45,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=Mzf4DyNfI5M",
-              "label": "Gestão da qualidade",
+              "url": "https://www.youtube.com/watch?v=qrM8z353XUY",
+              "label": "Rafael Barbosa — Gestão da qualidade — parte 1",
               "apoios": [
                 [
                   "Qualidade e governança",
                   "trilha/gest/gqual"
+                ]
+              ],
+              "extra": [
+                [
+                  "Rafael Barbosa — Gestão da qualidade — parte 2",
+                  "https://www.youtube.com/watch?v=r72-8vgDY7k"
+                ],
+                [
+                  "Rafael Barbosa — Gestão da qualidade — parte 3",
+                  "https://www.youtube.com/watch?v=rIhtn2nl4qE"
+                ],
+                [
+                  "Rafael Barbosa — Excelência nos serviços públicos — complemento",
+                  "https://www.youtube.com/watch?v=tdbeH_l0YNU"
+                ],
+                [
+                  "Alternativa anterior: Gestão da qualidade",
+                  "https://www.youtube.com/watch?v=Mzf4DyNfI5M"
                 ]
               ]
             },
             {
               "id": "orcamento",
               "title": "Orçamento público",
-              "description": "PPA, LDO, LOA e princípios orçamentários. Faça também a revisão constitucional.",
+              "description": "PPA, LDO, LOA e princípios orçamentários. Faça também a revisão constitucional. Não foi localizada aula pública de Rafael Barbosa confirmada para este tópico; mantenha este professor e a leitura constitucional/teoria do Banco.",
               "page": 44,
               "block": "",
               "kind": "v",
@@ -811,7 +1304,7 @@
             {
               "id": "principios-orc",
               "title": "Princípios orçamentários — questões FCC",
-              "description": "Reforce os princípios e suas exceções; use a teoria com o corte legislativo.",
+              "description": "Reforce os princípios e suas exceções; use a teoria com o corte legislativo. Não foi localizada aula pública de Rafael Barbosa confirmada para este tópico; mantenha este professor e a leitura constitucional/teoria do Banco.",
               "page": 44,
               "block": "",
               "kind": "v",
@@ -827,12 +1320,12 @@
             {
               "id": "fluxo-processos",
               "title": "Administração e fluxo de processos",
-              "description": "Mapeamento, tipos e ciclo de processos; administração direta/indireta/fundacional e atos são retomados na trilha administrativa. Assista apenas aos capítulos pertinentes; conteúdo integral não conferido.",
+              "description": "Rafael: gestão de processos em uma aula. BPM CBOK é complemento, só se houver dúvida. Organização direta, indireta e fundacional, atos e Lei 14.133/2021 estão nas etapas de Direito Administrativo vinculadas, sem repetir estudo.",
               "page": null,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=Gk45oI5ZfgM",
-              "label": "Raphael Nardelli — gestão por processos e BPM",
+              "url": "https://www.youtube.com/watch?v=fgV-9geoZ9M",
+              "label": "Rafael Barbosa — Gestão por processos: aula única",
               "apoios": [
                 [
                   "Aula própria: processos e estrutura",
@@ -841,19 +1334,61 @@
                 [
                   "Organização administrativa",
                   "trilha/adm/adorg"
+                ],
+                [
+                  "Atos administrativos (Direito Administrativo)",
+                  "trilha/adm/adatos"
+                ],
+                [
+                  "Licitações — Lei 14.133/2021",
+                  "trilha/adm/adlic1"
+                ],
+                [
+                  "Contratos — Lei 14.133/2021",
+                  "trilha/adm/adlic4"
+                ]
+              ],
+              "extra": [
+                [
+                  "Rafael Barbosa — BPM CBOK — complemento somente se necessário",
+                  "https://www.youtube.com/watch?v=FQxL86ggUpE"
+                ],
+                [
+                  "Alternativa anterior: Raphael Nardelli — gestão por processos e BPM",
+                  "https://www.youtube.com/watch?v=Gk45oI5ZfgM"
                 ]
               ]
             },
             {
               "id": "materiais-patrimonio",
               "title": "Materiais, patrimônio e estoques",
-              "description": "Dimensionamento, controle, classificação, localização e armazenagem. Comece pelos conceitos e reforce ABC/XYZ e patrimônio com o complemento. Aula de outro concurso; faça questões FCC no Banco.",
+              "description": "Rafael: série de cinco aulas de administração de materiais e estoques, na sequência. Use a teoria escrita para patrimônio, dimensionamento, controle, classificação e localização de materiais; cobertura detalhada por vídeo não auditada.",
               "page": null,
               "block": "",
               "kind": "v",
-              "url": "https://www.youtube.com/watch?v=08nIe8kG5tU",
-              "label": "Giovanna Carranza — administração de materiais",
+              "url": "https://www.youtube.com/watch?v=eggfb-dHrVA",
+              "label": "Rafael Barbosa — Materiais e estoques — aula 1",
               "extra": [
+                [
+                  "Rafael Barbosa — Materiais e estoques — aula 2",
+                  "https://www.youtube.com/watch?v=Q_BAhCHDEQM"
+                ],
+                [
+                  "Rafael Barbosa — Materiais e estoques — aula 3",
+                  "https://www.youtube.com/watch?v=nq2ps7o4N40"
+                ],
+                [
+                  "Rafael Barbosa — Materiais e estoques — aula 4",
+                  "https://www.youtube.com/watch?v=UWJMjKHokjI"
+                ],
+                [
+                  "Rafael Barbosa — Materiais e estoques — aula 5",
+                  "https://www.youtube.com/watch?v=b1amc7RfWZA"
+                ],
+                [
+                  "Alternativa anterior: Giovanna Carranza — administração de materiais",
+                  "https://www.youtube.com/watch?v=08nIe8kG5tU"
+                ],
                 [
                   "Patrimônio e estoques — Deverson Wulpi",
                   "https://www.youtube.com/watch?v=muUQ60TmzC4"
@@ -1556,7 +2091,7 @@
         }
       ],
       "metodo": "20% de teoria e 80% de questões, correção e revisão. Em temas dominados, faça diagnóstico antes de assistir. Português diariamente. Prioridade por dificuldade pessoal, sem alterar o peso oficial do edital.",
-      "validacao": "Novos links conferidos pelo título, canal e descrição em 25/12/2026; conteúdo integral e atualização legislativa não auditados. Aulas antigas são apoio, não fonte normativa."
+      "validacao": "Novos links conferidos pelo título, canal e descrição em 25/12/2026; conteúdo integral e atualização legislativa não auditados. Aulas antigas são apoio, não fonte normativa. Rafael Barbosa: 27 vídeos com título/canal verificados pelo oEmbed em 26/12/2026 e associação temática cruzada pelo Anexo II (p. 38) do edital 01/2026, com retificação 02/2026. Conteúdo integral e cobertura de cada subitem não auditados."
     },
     "paraiba": {
       "titulo": "Playlist DPE-PB",
@@ -1916,6 +2451,37 @@
         "onde": "acervo, Governança na gestão pública",
         "acao": "retirado; continua a aula 8DWhpmq6hzI na trilha"
       }
-    ]
+    ],
+    "rafael_barbosa": {
+      "data": "2026-12-26",
+      "professor": "Rafael Barbosa",
+      "canal": "https://www.youtube.com/@profrafaelbarbosaadm",
+      "edital": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf#page=38",
+      "retificacao": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/12/Edicao_2785-2026__publicada_em_03_dezembro_de_2026.pdf#page=26",
+      "metodo": "Mapa do edital + roteiro público do professor + metadados oEmbed do YouTube de cada vídeo. Não implica auditoria integral de aula nem garante reprodução em todos os dispositivos.",
+      "videos_confirmados": 27,
+      "etapas_com_rafael": 9,
+      "sem_aula_confirmada": [
+        "Orçamento público (PPA, LDO, LOA)",
+        "Princípios orçamentários",
+        "Atos administrativos, organização administrativa e Lei 14.133/2021 (continuam na trilha jurídica)"
+      ],
+      "excluidos": [
+        {
+          "id": "73nTtVzRNs4",
+          "motivo": "oEmbed HTTP 403, não cadastrado"
+        }
+      ],
+      "fontes": [
+        "https://t.me/s/RafaelBarbosaapu?before=1682",
+        "https://t.me/s/RafaelBarbosaapu?after=1796",
+        "https://t.me/s/RafaelBarbosaapu?after=1799",
+        "https://blog.grancursosonline.com.br/concursos-publicos-aulas-gratuitas-23-dezembro-2024/"
+      ],
+      "material_fcc_publicado_pelo_professor": [
+        "https://docs.google.com/document/d/1PW5yGZNFbK5711y8Z1mZ_sKS24DvUJyMov-126Pg1Kg/edit",
+        "https://docs.google.com/document/d/19LGFDGyk2pHvbofNKtcqr8fT8WGrWI3Tar4o3XNTMCQ/edit"
+      ]
+    }
   }
 }
