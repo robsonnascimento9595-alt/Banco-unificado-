@@ -1,8 +1,33 @@
 {
- "data": "2026-12-25",
+ "data": "2026-12-26",
  "erro": 0,
- "alerta": 0,
+ "alerta": 4,
  "info": 0,
  "mudancas": [],
- "achados": []
+ "achados": [
+  {
+   "nivel": "alerta",
+   "area": "Leis",
+   "onde": "LC Estadual 01/1990 (fonte da Lei Seca)",
+   "msg": "Não consegui baixar (HTTP 429). Fonte: https://sapl.al.am.leg.br/norma/796"
+  },
+  {
+   "nivel": "alerta",
+   "area": "Leis",
+   "onde": "Lei AM 4.077/2014 (fonte da Lei Seca)",
+   "msg": "Não consegui baixar (HTTP 429). Fonte: https://sapl.al.am.leg.br/norma/8531"
+  },
+  {
+   "nivel": "alerta",
+   "area": "Leis",
+   "onde": "Lei AM 1.762/1986 (fonte da Lei Seca)",
+   "msg": "Não consegui baixar (HTTP 429). Fonte: https://sapl.al.am.leg.br/norma/6213"
+  },
+  {
+   "nivel": "alerta",
+   "area": "Leis",
+   "onde": "Constituição do Amazonas (fonte da Lei Seca)",
+   "msg": "Não consegui baixar (HTTP 429). Fonte: https://sapl.al.am.leg.br/norma/10048"
+  }
+ ]
 }
