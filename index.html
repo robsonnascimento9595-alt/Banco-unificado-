@@ -27,7 +27,7 @@ window.__buBankRequest=(async()=>{
  }finally{clearTimeout(timer)}
 })();
 </script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#244e7b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152b53"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Banco Unificado FCC: aplicativo de estudos para concursos com banco com 540 questões de 9 provas reais da FCC (versão 10) (com a imagem do caderno original de cada questão), uma questão por tela, cronômetro, marca-texto, riscos, anotações, professor particular com mascote, simulados, revisões, painel de desempenho e atualização do banco por arquivos JSON com status legislativo. Visual verde-oliva, creme e dourado, com cabeçalho verde, cartões arredondados e um mascote de óculos acenando na tela inicial.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Caveat:wght@700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -1532,6 +1532,70 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
  .bu-hybrid-panel-head{flex-wrap:wrap}
  .bu-hybrid-meter-label{align-items:flex-start}
 }
+
+
+
+/* Paleta azul de estudos: inspiração cromática, com identidade do Banco Unificado. */
+:root[data-edition]{
+ color-scheme:light;
+ --bu-navy:#152b53;--bu-blue:#245adc;--bu-header-ink:#f7faff;--bu-header-muted:#c8d7fa;
+ --g9:#152b53;--g8:#245adc;--g7:#1b4aaf;--g1:#edf3ff;--gold:#4779ea;--gold2:#edf3ff;
+ --bg:#f3f5fa;--card:#ffffff;--line:#dbe2ef;--ink:#192b45;--mut:#52647d;--pc:#ffffff;
+ --bu-accent:#245adc;--bu-on-accent:#fff;--bu-hero:#e3ecff;--bu-hero2:#f5f8ff;--bu-champagne:#9cb9ff;
+ --ok:#17754a;--okb:#269761;--bad:#ba293a;--badbg:#feebed;--yb:#fff4d8;--yl:#e7c55d;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --bu-navy:#121f3b;--bu-blue:#8aafff;--bu-header-ink:#f2f6ff;--bu-header-muted:#becff4;
+ --g9:#cddcff;--g8:#406fe2;--g7:#a2bfff;--g1:#223658;--gold:#86aaff;--gold2:#223658;
+ --bg:#101a2b;--card:#17243a;--line:#304563;--ink:#edf3ff;--mut:#b3c4df;--pc:#17243a;
+ --bu-accent:#8aafff;--bu-on-accent:#101d36;--bu-hero:#20345c;--bu-hero2:#17243a;--bu-champagne:#a9c3ff;
+ --ok:#82d6a5;--okb:#66bc8d;--bad:#ff9ba8;--badbg:#422633;--yb:#3a3224;--yl:#b9a164;
+}
+:root[data-edition] #app>.top,:root[data-edition] .bu-premium-head,:root[data-edition] #app .qh{background:var(--bu-navy);color:var(--bu-header-ink);border-color:#29436b}
+:root[data-edition] .bu-premium-brand,:root[data-edition] .bu-rail-toggle,:root[data-edition] .bu-profile,:root[data-edition] #app .qh .ib{color:var(--bu-header-ink)}
+:root[data-edition] .bu-premium-brand small{color:var(--bu-header-muted)}
+:root[data-edition] .bu-brandmark{color:#fff;background:#245adc;border-color:#6c92f7}
+:root[data-edition] .bu-profile,:root[data-edition] #app .bu-rail-toggle[aria-expanded=true]{background:#294574;color:#fff}
+:root[data-edition] .bu-edition-switch{background:#203b66;border-color:#385486}
+:root[data-edition] .bu-edition-switch button{color:#dce7ff;background:transparent}
+:root[data-edition] .bu-edition-switch button[aria-pressed=true]{background:#fff;color:#1742a1;box-shadow:none}
+:root[data-edition] #app>.top .nav{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root[data-edition] #app>.top .nav button.on{background:var(--g1)!important;color:var(--g7)!important}
+:root[data-edition] #app>.top .nav .nbal{background:var(--g1);color:var(--g7);border-color:var(--line)}
+:root[data-edition] #app .btn.ghost{color:var(--g7);border-color:var(--line);background:transparent}
+:root[data-edition] #app .qcard,:root[data-edition] #app .alt{background:var(--card);color:var(--ink)}
+:root[data-edition] #app .alt.sel:not(.ok):not(.bad){background:var(--g1);border-color:var(--gold)}
+:root[data-edition] #app .alt.ok{background:#e8f7ef;color:#164f35}
+:root[data-theme=dark] #app .alt.ok{background:#203e35;color:var(--ink)}
+:root[data-edition] #app .alt.bad{background:var(--badbg);color:var(--ink)}
+:root[data-edition] #app .bu-study-now{background:linear-gradient(115deg,var(--bu-hero),var(--bu-hero2));color:var(--ink);border-color:var(--line)}
+:root[data-edition] #app .bu-study-now h2,:root[data-edition] .bu-study-phase{color:var(--ink)}
+:root[data-edition] .bu-study-eyebrow,:root[data-edition] .bu-study-sub,:root[data-edition] .bu-study-now p{color:var(--mut)}
+:root[data-edition] .bu-study-steps span{background:var(--card);color:var(--mut);border-color:var(--line)}
+:root[data-edition] .bu-study-steps span.is-done{background:#e2efe5;color:#28613f;border-color:#b5d1bc}
+:root[data-theme=dark] .bu-study-steps span.is-done{background:#203e35;color:#a5dfbd;border-color:#3f6a52}
+:root[data-edition] .bu-study-steps span.is-current,:root[data-edition] .bu-study-action{background:var(--bu-accent);color:var(--bu-on-accent);border-color:var(--bu-accent)}
+:root[data-edition] .bu-subject-row.selected{background:var(--g1)}
+:root[data-edition] .bu-subject-bar i{background:var(--gold)}
+:root[data-edition] .bu-subject-bar em{background:var(--okb)}
+:root[data-edition] .bu-deus-ring{background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}
+:root[data-edition] .bu-deus-ring>span{background:var(--card)}
+:root[data-edition] .bu-deus-ring strong{color:var(--g7)}
+:root[data-edition] .bu-deus-ring small{color:var(--mut)}
+:root[data-edition] #app .bu-home-aside .card{border-color:var(--line)}
+:root[data-edition] #app .lei-leitor:not(.lei-escuro){background:var(--card);color:var(--ink)}
+:root[data-edition] body.lei-full:has(.lei-leitor:not(.lei-escuro)),:root[data-edition] body.lei-full .lei-leitor:not(.lei-escuro){background:var(--card);color:var(--ink)}
+:root[data-edition] #app .lei-leitor:not(.lei-escuro) .lei-texto [data-lei-tema]::before{background:var(--g1);color:var(--g7);border-color:var(--gold)}
+:root[data-edition] #app .lei-leitor:not(.lei-escuro) .lei-redacao-nova,:root[data-edition] #app .lei-leitor:not(.lei-escuro) .lei-redacao-nova .lei-n{color:var(--g7)}
+:root[data-edition] body.lei-full .lei-leitor:not(.lei-escuro) .lei-bot,:root[data-edition] body.lei-full .lei-leitor:not(.lei-escuro) .lei-rail{background:var(--card);border-color:var(--line)}
+:root[data-edition] .bu-video-player{background:#111d33}
+:root[data-edition] .bu-video-play>span{background:#245adc;color:#fff}
+:root[data-edition] .bu-hub-summary{border-left-color:var(--bu-accent)}
+:root[data-edition] .bu-hub-subject-icon{background:var(--g1);color:var(--g7)}
+:root[data-edition] .bu-video-row[aria-current=true]{background:var(--g1);border-left-color:var(--bu-accent)}
+:root[data-edition] .bu-vtrail-nav button[aria-pressed=true]{border-color:var(--bu-accent);background:var(--g1);color:var(--g7)}
+:root[data-edition] input[type=checkbox],:root[data-edition] input[type=radio]{accent-color:var(--bu-accent)}
 
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
@@ -5486,7 +5550,7 @@ document.addEventListener('click',e=>{
  document.documentElement.dataset.theme=v==='max'?'dark':'light';
  try{localStorage.setItem('bu-edition-v3',v)}catch(e){}
  document.querySelectorAll('[data-bu-edition]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.buEdition===v)));
- document.querySelector('meta[name="theme-color"]')?.setAttribute('content',v==='pro'?'#edf0f4':v==='max'?'#1a1d22':'#244e7b');
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',v==='max'?'#121f3b':'#152b53');
 });
 const buPrazo=id=>['cf','adm','port'].includes(id)?'23/01':'30/01';
 /* Radar: latest answer per distinct question, not repeated-attempt averages. */
