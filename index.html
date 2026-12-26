@@ -1597,6 +1597,66 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-edition] .bu-vtrail-nav button[aria-pressed=true]{border-color:var(--bu-accent);background:var(--g1);color:var(--g7)}
 :root[data-edition] input[type=checkbox],:root[data-edition] input[type=radio]{accent-color:var(--bu-accent)}
 
+
+/* Lei Seca: índice enxuto, ações secundárias sob demanda. */
+#app .bu-law-hub{display:grid;gap:8px;max-width:900px;margin:0 auto}
+#app .bu-law-hub .lei-menu{margin:0;border-radius:9px}
+#app .bu-law-hub .lei-menu>summary{min-height:42px;padding:8px 11px;font-size:14px}
+#app .bu-law-focus,#app .bu-law-list,#app .bu-law-panel{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:0;margin:0}
+#app .bu-law-focus{padding:9px 12px}
+#app .bu-law-focus-line{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#app .bu-law-focus-text{display:grid;gap:2px;min-width:0;line-height:1.3}
+#app .bu-law-focus-text small,#app .bu-law-focus-text span{color:var(--mut);font-size:12px}
+#app .bu-law-focus-text b{font-size:14px;overflow-wrap:anywhere}
+#app .bu-law-focus #lei-foco-retomar{font-size:13px;min-height:42px;flex:none;width:auto;margin:0;padding:8px 12px}
+#app .bu-law-focus details{border-top:1px solid var(--line);margin-top:7px;padding-top:6px;font-size:12px}
+#app .bu-law-focus details summary{cursor:pointer;color:var(--g7);min-height:30px;display:list-item;padding-top:5px}
+#app .bu-law-focus details label{display:block;margin:7px 0}
+#app .bu-law-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#app .bu-law-list{overflow:hidden}
+#app .bu-law-list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line)}
+#app .bu-law-list-head h3{font-size:16px;line-height:1.25;margin:0}
+#app .bu-law-list-head small{color:var(--mut);font-size:12px}
+#app .bu-law-hub .lp-list{padding:0}
+#app .bu-law-hub .lp-row{display:flex;flex-wrap:wrap;align-items:center;gap:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:0 9px 0 12px;background:var(--card)}
+#app .bu-law-hub .lp-row:first-child{border-top:0}
+#app .bu-law-hub .lp-row.on{background:var(--g1);border-left:3px solid var(--bu-accent,var(--gold));padding-left:9px}
+#app .bu-law-hub .lp-info{min-height:58px;padding:7px 0;gap:9px;flex:1;max-width:100%;line-height:1.25}
+#app .bu-law-hub .lp-n{width:26px;height:26px;font-size:12px;border-radius:7px}
+#app .bu-law-hub .lp-row.on .lp-n{background:#245adc;color:white}
+#app .bu-law-hub .lp-desc b{font-size:14px;font-weight:750;overflow-wrap:anywhere}
+#app .bu-law-hub .lp-desc small{font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
+#app .bu-law-hub .lp-bar.lp-mini{height:3px;margin-top:4px;max-width:180px}
+#app .bu-law-hub .lp-bar>i{background:var(--bu-accent,var(--gold))}
+#app .bu-law-hub .lp-row.ok .lp-bar>i{background:var(--okb)}
+#app .bu-law-hub .lp-go{min-width:26px;min-height:32px;margin-left:3px}
+#app .bu-law-hub .lp-go em{font-size:12px;padding:4px 8px;border-radius:6px;background:#245adc}
+#app .bu-law-row-toggle{border:0;background:transparent;color:var(--mut);width:44px;min-height:44px;font-size:23px;line-height:1;flex:none;cursor:pointer;border-radius:8px}
+#app .bu-law-row-toggle[aria-expanded=true]{color:var(--g7);background:var(--gold2)}
+#app .bu-law-row-actions{width:100%;padding:0 0 8px}
+#app .bu-law-row-actions[hidden],#app .bu-law-hub .lp-list.reord .bu-law-row-toggle,#app .bu-law-hub .lp-list.reord .bu-law-row-actions{display:none!important}
+#app .bu-law-hub .lei-diag-acoes{padding-left:0!important;gap:5px!important}
+#app .bu-law-hub .lei-diag-acoes small{flex-basis:100%;font-size:12px}
+#app .bu-law-hub .lei-diag-acoes .sm{font-size:12px;min-height:36px}
+#app .bu-law-panel>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:44px;font-size:13px;font-weight:750;cursor:pointer}
+#app .bu-law-panel>summary::-webkit-details-marker{display:none}
+#app .bu-law-panel>summary::after{content:'▾';margin-left:auto;color:var(--mut)}
+#app .bu-law-panel[open]>summary::after{content:'▴'}
+#app .bu-law-panel>summary small{color:var(--mut);margin-left:auto;font-size:12px}
+#app .bu-law-panel>summary small+*{margin-left:0}
+#app .bu-law-panel-body{padding:8px 12px 12px;border-top:1px solid var(--line)}
+#app .bu-law-hub .lp-hero{background:var(--bu-navy,#152b53);border-radius:8px;color:white;box-shadow:none;padding:9px 11px;gap:10px;margin:0 0 8px}
+#app .bu-law-hub .lp-ring{width:43px;height:43px}
+#app .bu-law-hub .lp-ring b,#app .bu-law-hub .lp-ht small,#app .bu-law-hub .lp-ht span{font-size:11px}
+#app .bu-law-hub .lp-ht b{font-size:14px}
+#app .bu-law-hub .lp-kp{gap:5px;margin-bottom:8px}
+#app .bu-law-hub .lp-kp>div{border-radius:7px;padding:7px 3px}
+#app .bu-law-hub .lp-kp b{font-size:15px}
+#app .bu-law-hub .lp-kp span{font-size:10px}
+#app .bu-law-hub .lp-ciclo{padding:8px;margin:0}
+#app .bu-law-hub details.card.pmh,#app .bu-law-hub details.card.lp-mais{padding:10px 12px;border-radius:10px;margin:0;min-height:44px;font-size:13px}
+#app .bu-law-hub details.card.pmh>summary .mut{display:none}
+@media(max-width:480px){#app .bu-law-hub .lp-info{min-height:60px;gap:7px}#app .bu-law-hub .lp-row{padding-right:3px;padding-left:8px}#app .bu-law-hub .lp-row.on{padding-left:5px}#app .bu-law-hub .lp-desc b{font-size:13px}#app .bu-law-hub .lp-desc small{font-size:11px}#app .bu-law-hub .lp-n{width:23px;height:23px}#app .bu-law-hub .lp-go{min-width:20px}#app .bu-law-focus #lei-foco-retomar{padding:7px 9px}}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -6213,7 +6273,7 @@ function leiDiagRecuperarArquivo(j){
 function leiDiagPainel(){
   const d=leiDiagEstado();
   const regs=leiAcervo.normas.filter(n=>d[n.id]?.sessao||d[n.id]?.ultimaSessao||Object.keys(d[n.id]?.historico||{}).length);
-  return '<section class="card"><h3>Meus diagnósticos salvos</h3>'+
+  return '<section class="bu-law-diagnostics">'+
     (regs.map(n=>{const r=d[n.id],v=leiDiagVinculos(n),s=leiDiagResumo(n,v,r),roteiro=leiDiagRoteiro(n,v,r,s),t=r.ultimaSessao,cont=r.sessao?Object.keys(r.sessao.respostas).length:0;
       return '<div style="border-bottom:1px solid #e7dccb;padding:10px 0"><b>'+esc(n.nome)+'</b><p class="mut">'+(r.sessao?cont+' resposta(s) confirmada(s) na sessão · ':'')+(s.nota!==null?s.nota+'% de domínio estimado':t?(t.acertos+t.erros?t.acertos+'/'+(t.acertos+t.erros)+' acertos na última sessão':'Última sessão sem nota válida'):'Histórico disponível')+(s.invalidadas?' · '+s.invalidadas+' resposta(s) requerem revisão':'')+'</p><div class="row"><button class="sm" data-go="lei-seca/diagnostico/'+esc(n.id)+'">'+(r.sessao?'Continuar diagnóstico':'Ver resultado')+'</button>'+(roteiro.resumo.nota!==null?'<button class="btn gold" data-go="lei-seca/foco/'+esc(n.id)+'">Continuar estudo direcionado</button>':'')+'</div></div>';
     }).join('')||'<p class="mut">Nenhum diagnóstico encontrado neste navegador. Se você baixou um backup completo, pode recuperar apenas o diagnóstico abaixo.</p>')+
@@ -6618,8 +6678,9 @@ function leiFocoRetomar(n,a,modo='foco'){
 }
 function leiFocoPainel(e){
   const u=leiPref(e,'foco-ultimo',null),n=leiAcervo.normas.find(x=>x.id===u?.n),a=n?.prova.find(x=>x.id===u?.a);
-  return '<section class="card"><h3>Meu ponto de estudo</h3>'+
-    (a?'<p><b>'+esc(n.nome)+' · '+esc(a.rotulo)+'</b><br><small class="mut">'+esc(leiFocoStatus(e,n.id,a.id))+'</small></p><button class="btn gold" id="lei-foco-retomar">Continuar de onde parei</button>':'<p class="mut">Nenhum ponto de leitura direcionada salvo ainda.</p>')+
+  return '<section class="bu-law-focus"><div class="bu-law-focus-line"><div class="bu-law-focus-text"><small>Meu ponto de estudo</small>'+
+    (a?'<b>'+esc(n.nome)+' · '+esc(a.rotulo)+'</b><span>'+esc(leiFocoStatus(e,n.id,a.id))+'</span>':'<span>Nenhum ponto direcionado salvo</span>')+'</div>'+
+    (a?'<button class="btn gold" id="lei-foco-retomar">Continuar <span aria-hidden="true">›</span><span class="bu-law-sr"> de onde parei</span></button>':'')+'</div>'+
     '<details><summary>Definir onde parei</summary><p class="mut">Escolha o último artigo estudado. Os anteriores não serão marcados automaticamente.</p><label>Lei <select class="inp" id="lei-foco-norma">'+leiAcervo.normas.filter(x=>x.prova.length).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===n?.id?'selected':'')+'>'+esc(x.nome)+'</option>').join('')+'</select></label><label>Artigo <select class="inp" id="lei-foco-artigo"></select></label><button class="btn ghost" id="lei-foco-definir">Salvar onde parei</button></details></section>';
 }
 function leiFocoPainelBind(){
@@ -6863,9 +6924,16 @@ function leiPainel(e) {
   const cicloNome=LEI_MODOS[c-1]||'Releitura integral';
   const pct=total?Math.round(feitos*100/total):0,proximo=ativa&&(ultimoArt||leiProximoArt(e,ativa)),R=34,CC=2*Math.PI*R;
   const am=ativa?andamentos[fila.indexOf(ativa)]:null;
-  pageWrap('home','Lei Seca — Ler e Reler',leiNav()+`
-    ${leiDiagPainel()}
+  pageWrap('home','Lei Seca — Ler e Reler',`<div class="bu-law-hub">${leiNav()}
     ${leiFocoPainel(e)}
+    <section class="bu-law-list"><div class="bu-law-list-head"><div><h3>Normas do ciclo</h3><small>Ciclo ${c} · ${andamentos.filter(a=>a.completa).length}/${fila.length} normas concluídas · ${pct}%</small></div>${podeOrdenar?`<button class="sm" data-act="lei-reord">↕ Reordenar</button>`:''}</div>
+    <div class="lp-list ${leiPref(e,'reord',false)&&podeOrdenar?'reord':''}">${fila.map((n,i)=>{
+      const a=andamentos[i],st=a.completa?'ok':n===ativa?'on':'esp',p=a.total?Math.round(a.lidas*100/a.total):0;
+      return `<div class="lp-row ${st}">
+       <button type="button" class="lp-info" data-go="${leiDiagTemRoteiro(n)?'lei-seca/foco/'+n.id:leiRota(n,n===ativa?leiProximoArt(e,n):null)}" aria-label="Ler ${esc(n.nome)}"><span class="lp-n" aria-hidden="true">${a.completa?ic('ck'):i+1}</span><span class="lp-desc"><b>${esc(n.nome)}</b><small>${a.completa?(n.integral?'Concluída':'Recorte concluído'):!a.total?'Texto pendente':n===ativa?'Em leitura':'Aguardando'} · ${a.lidas}/${a.total}${n.integral?'':' · texto em consolidação'}</small><span class="lp-bar lp-mini"><i style="width:${p}%"></i></span></span><span class="lp-go" aria-hidden="true">${n===ativa?'<em>Ler</em>':ic('cr')}</span></button>
+       <span class="lp-ord"><button data-act="lei-ordem" data-id="${n.id}" data-inc="-1" aria-label="Subir ${esc(n.nome)}" ${i?'':'disabled'}>↑</button><button data-act="lei-ordem" data-id="${n.id}" data-inc="1" aria-label="Descer ${esc(n.nome)}" ${i<fila.length-1?'':'disabled'}>↓</button></span><button class="bu-law-row-toggle" type="button" data-bu-law-toggle aria-expanded="false" aria-controls="bu-law-actions-${esc(n.id)}" aria-label="Opções: ${esc(n.nome)}">⋯</button><div class="bu-law-row-actions" id="bu-law-actions-${esc(n.id)}" hidden>${leiDiagBotoes(n)}</div></div>`;
+    }).join('')}</div></section>
+    <details class="bu-law-panel"><summary>Progresso e retomada do ciclo <small>${pct}%</small></summary><div class="bu-law-panel-body">
     ${ativa?`<button class="lp-hero" data-go="${leiDiagTemRoteiro(ativa)?'lei-seca/foco/'+ativa.id:leiRota(ativa,proximo)}">
       <span class="lp-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${am&&am.total?am.lidas/am.total*CC:0} ${CC}" transform="rotate(-90 40 40)"/></svg><b>${am&&am.total?Math.round(am.lidas*100/am.total):0}%</b></span>
       <span class="lp-ht"><small>Continuar de onde parei</small><b>${esc(ativa.nome)}</b><span>${proximo?esc(proximo.rotulo)+' · ':''}${am?am.lidas+' de '+am.total+' lidos':''}</span></span>${ic('cr')}</button>`:''}
@@ -6873,17 +6941,18 @@ function leiPainel(e) {
     <div class="card lp-ciclo"><div class="lp-ch"><b>Ciclo ${c} · ${cicloNome}</b><span>${pct}%</span></div>
       <span class="lp-bar"><i style="width:${pct}%"></i></span>
       <p class="mut">${feitos} de ${total} dispositivos · ${andamentos.filter(a=>a.completa).length} de ${fila.length} normas concluídas · versão de prova (corte ${br(leiAcervo.corte)}) · ${leiFonte(leiAcervo.edital,'edital')}</p></div>
+    </div></details>
+    <details class="bu-law-panel"><summary>Meus diagnósticos salvos</summary><div class="bu-law-panel-body">${leiDiagPainel()}</div></details>
     <details class="card pmh"><summary><b>Roteiro de leitura · base comum primeiro</b><span class="mut">toque para abrir</span></summary><p class="mut">Conclua os dispositivos disponíveis de cada norma antes de avançar. Recortes não equivalem à leitura integral da lei. Normas sem texto consolidado ficam sinalizadas e não travam o ciclo.</p><p><b>1. Direito Constitucional</b> — Constituição Federal, direitos fundamentais, organização do Estado e Administração Pública.</p><p><b>2. Direito Administrativo</b> — organização, agentes, atos, poderes, serviços, controle, licitações, processo administrativo e improbidade.</p><p><b>3. Direito Civil e Processual Civil</b> — LINDB, Parte Geral, atos e prazos processuais (leituras ainda não integradas neste leitor).</p><p><b>4. Administração Pública e orçamento</b> — planejamento, processos, transparência e gestão.</p><p><b>5. DPE-AM (última etapa)</b> — LC 80/1994, LC AM 01/1990, Lei AM 4.077/2014 e EC 80/2014.</p><p class="mut">Estatuto e Constituição do Amazonas: base regional, não nacional.</p><p><a href="dados/fontes/l9784.txt" target="_blank" rel="noopener">Lei 9.784/1999 · texto de referência</a> · <a href="dados/fontes/l8429.txt" target="_blank" rel="noopener">Lei 8.429/1992 · texto de referência</a> · <a href="dados/fontes/l12527.txt" target="_blank" rel="noopener">Lei 12.527/2011 · texto de referência</a> · <a href="dados/fontes/l13709.txt" target="_blank" rel="noopener">Lei 13.709/2018 · texto de referência</a></p></details>
-    <div class="card"><div class="lp-ch"><b>Ordem do ciclo</b>${podeOrdenar?`<button class="sm" data-act="lei-reord">↕ Reordenar</button>`:''}</div>
-    <div class="lp-list ${leiPref(e,'reord',false)&&podeOrdenar?'reord':''}">${fila.map((n,i)=>{
-      const a=andamentos[i],st=a.completa?'ok':n===ativa?'on':'esp',p=a.total?Math.round(a.lidas*100/a.total):0;
-      return `<div class="lp-row ${st}">
-       <button type="button" class="lp-info" data-go="${leiDiagTemRoteiro(n)?'lei-seca/foco/'+n.id:leiRota(n,n===ativa?leiProximoArt(e,n):null)}" aria-label="Ler ${esc(n.nome)}"><span class="lp-n" aria-hidden="true">${a.completa?ic('ck'):i+1}</span><span class="lp-desc"><b>${esc(n.nome)}</b><small>${a.completa?(n.integral?'Concluída':'Recorte concluído'):!a.total?'Texto pendente':n===ativa?'Em leitura':'Aguardando'} · ${a.lidas}/${a.total}${n.integral?'':' · texto em consolidação'}</small><span class="lp-bar lp-mini"><i style="width:${p}%"></i></span></span><span class="lp-go" aria-hidden="true">${n===ativa?'<em>Ler</em>':ic('cr')}</span></button>
-       <span class="lp-ord"><button data-act="lei-ordem" data-id="${n.id}" data-inc="-1" aria-label="Subir ${esc(n.nome)}" ${i?'':'disabled'}>↑</button><button data-act="lei-ordem" data-id="${n.id}" data-inc="1" aria-label="Descer ${esc(n.nome)}" ${i<fila.length-1?'':'disabled'}>↓</button></span>${leiDiagBotoes(n)}</div>`;
-    }).join('')}</div></div>
     <details class="card lp-mais"><summary>⚙ Meta, leitura offline e backup</summary>
       <div class="row"><label>Meta de ciclos <input class="inp" id="lei-meta" type="number" inputmode="numeric" min="1" max="100" value="${meta}" style="max-width:90px"></label><button class="btn ghost" data-act="lei-meta">Salvar meta</button></div>
-      <div class="row"><button class="btn ghost" data-act="lei-offline">Baixar para ler offline</button><button class="btn ghost" data-act="lei-exportar">Exportar progresso</button><label class="btn ghost">Importar progresso <input type="file" id="lei-importar" accept=".json,application/json" hidden></label></div><p class="mut" id="lei-offline-status"></p></details>`);
+      <div class="row"><button class="btn ghost" data-act="lei-offline">Baixar para ler offline</button><button class="btn ghost" data-act="lei-exportar">Exportar progresso</button><label class="btn ghost">Importar progresso <input type="file" id="lei-importar" accept=".json,application/json" hidden></label></div><p class="mut" id="lei-offline-status"></p></details></div>`);
+  document.querySelectorAll('[data-bu-law-toggle]').forEach(b=>b.onclick=()=>{
+    const panel=$(b.getAttribute('aria-controls'));if(!panel)return;
+    const open=panel.hidden;
+    document.querySelectorAll('[data-bu-law-toggle]').forEach(other=>{other.setAttribute('aria-expanded','false');const p=$(other.getAttribute('aria-controls'));if(p)p.hidden=true;});
+    panel.hidden=!open;b.setAttribute('aria-expanded',String(open));
+  });
   leiFocoPainelBind();
   leiDiagPainelBind();
   $('lei-importar').addEventListener('change',async ev=>{
