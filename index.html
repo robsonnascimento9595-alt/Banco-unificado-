@@ -1151,6 +1151,67 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 }
 @media(max-width:520px){.bu-premium-head{gap:6px;padding:7px 10px}.bu-premium-brand{font-size:14px;gap:6px}.bu-premium-brand small{font-size:8px}.bu-edition-switch button{padding:6px 7px;font-size:10px}.bu-home-intro-right{gap:6px}.bu-exam-count strong{font-size:23px}.bu-exam-count small{font-size:8px}.bu-home-metrics>button{padding:9px}.bu-home-metrics label,.bu-home-metrics small{font-size:10px}.bu-home-metrics{gap:5px}}
 
+/* Central de estudos compacta: quatro destinos principais, sem duplicar painéis na página inicial. */
+#app .hm.h2.bu-central-home{max-width:1020px;gap:14px}
+.bu-central-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bu-central-tile{position:relative;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:20px 18px;min-height:118px;background:var(--card);color:var(--ink);box-shadow:none;line-height:1.25}
+.bu-central-tile.bu-central-material{border-color:var(--g7);background:var(--g1)}
+.bu-central-tile:hover,.bu-central-tile:focus-visible{border-color:var(--g7);background:var(--gold2)}
+.bu-central-icon{width:49px;height:49px;border-radius:12px;background:var(--gold2);color:var(--g7);display:grid;place-items:center;flex:none}
+.bu-central-material .bu-central-icon{background:var(--bu-accent,var(--g8));color:var(--bu-on-accent,#fff)}
+.bu-central-icon .i{width:26px;height:26px}
+.bu-central-copy{flex:1;min-width:0}
+.bu-central-copy b{display:block;font-size:clamp(17px,2.3vw,22px);font-weight:850;letter-spacing:-.015em}
+.bu-central-copy small{display:block;font-size:12px;color:var(--mut);margin-top:7px;line-height:1.35}
+.bu-central-arrow{flex:none;color:var(--g7)}
+.bu-central-arrow .i{width:20px;height:20px}
+#app .bu-central-home .bu-central-resume{padding:14px 16px;gap:9px}
+#app .bu-central-home .bu-central-resume .bu-hybrid-title{font-size:clamp(19px,2.7vw,24px)}
+#app .bu-central-home .bu-central-resume .bu-hybrid-meter-note{display:none}
+.bu-central-secondary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bu-central-secondary button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:0;border-radius:8px;background:transparent;color:var(--g7);font-size:12px;font-weight:750;line-height:1.2;text-align:center;padding:5px 4px}
+.bu-central-secondary button:hover{background:var(--gold2)}
+#app .bu-central-secondary .bu-vtrail-home{justify-content:center;text-align:center}
+.bu-central-secondary button .i{width:18px;height:18px}
+.bu-central-status{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mut);font-size:12px;flex-wrap:wrap}
+.bu-material-page{max-width:840px;margin:0 auto}
+.bu-material-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bu-material-tools button{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:10px 13px;color:var(--g7);font-weight:750;font-size:13px;min-height:44px}
+.bu-edital-grupos.single{grid-template-columns:1fr}
+.bu-edital-grupos.single>.bu-edital-grupo{background:var(--card);border-radius:12px}
+.bu-edital-grupos.single .bu-edital-materia{padding:0 13px}
+.bu-edital-grupos.single .bu-edital-materia>summary{min-height:66px;font-size:1rem}
+.bu-edital-materia>summary span>b,.bu-edital-progress{display:block}
+.bu-edital-materia>summary .bu-edital-progress{font-size:11px;margin-top:3px;white-space:normal;font-weight:500}
+.bu-material-sub-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;margin:3px 0 9px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+.bu-clean-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;color:var(--ink);font-size:15px}
+.bu-clean-fold>summary::-webkit-details-marker{display:none}
+.bu-clean-fold>summary:after{content:'›';font-size:20px;color:var(--g7);line-height:1;flex:none}
+.bu-clean-fold[open]>summary:after{content:'⌄'}
+.bu-clean-fold[open]>.bu-clean-fold-body{margin-top:10px}
+.bu-clean-fold-body>.card{margin:8px 0;box-shadow:none}
+.bu-question-actions{display:flex;flex-wrap:wrap;gap:8px}
+.bu-question-actions button{flex:1 1 145px}
+.bu-question-group-title{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.bu-question-group-title .i{flex:none;color:var(--g7)}
+.bu-question-group-title b{flex:1;font-size:14px}
+.bu-question-group-title small{white-space:nowrap;color:var(--mut);font-size:11px}
+.bu-question-group[open] .bu-clean-fold-body{border-top:1px solid var(--line);padding-top:5px}
+@media(max-width:420px){.bu-question-group-title{gap:5px}.bu-question-group-title b{font-size:13px}.bu-question-group-title small{font-size:10px}}
+@media(max-width:600px){
+ #app .hm.h2.bu-central-home{gap:10px}
+ .bu-central-grid{gap:8px}
+ .bu-central-tile{min-height:118px;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:11px 10px}
+ .bu-central-icon{width:35px;height:35px;border-radius:8px}
+ .bu-central-icon .i{width:21px;height:21px}
+ .bu-central-copy b{font-size:16px}
+ .bu-central-copy small{margin-top:4px;font-size:11px}
+ .bu-central-arrow{position:absolute;top:16px;right:10px}
+ .bu-central-arrow .i{width:16px;height:16px}
+ .bu-central-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bu-material-tools button{flex:1 1 100px}
+}
+@media(max-width:360px){.bu-central-copy b{font-size:15px}.bu-central-copy small{font-size:10px}.bu-central-tile{min-height:114px}}
 /* Mapa do edital: os pesos identificam os blocos, não alteram o motor de estudo. */
 .bu-edital-grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0}
 .bu-edital-grupo{border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:start}
@@ -4514,12 +4575,28 @@ function buEditalBlocos(m){
  const extra=m.id==='gest'?'<p class="mut bu-edital-extra">Licitações e contratos também constam de Noções de Administração. Use a mesma trilha, sem duplicar seu progresso.</p><button class="sm" data-go="trilha/adm/adlic1">Lei 14.133/2021 · abrir licitações ›</button>':m.id==='inst'?'<p class="mut bu-edital-extra">O edital inclui ainda outras normas estaduais pertinentes à organização da DPE-AM. LC 80, LC 01 e Lei 4.077 são um ponto de partida, não uma lista exaustiva.</p>':m.id==='adm'?'<p class="mut bu-edital-extra">Improbidade administrativa não aparece como tópico autônomo no edital deste cargo; o art. 37 da CF continua na trilha constitucional.</p>':'';
  return '<ul class="bu-edital-topicos">'+rows+'</ul>'+extra;
 }
-function buMapaEditalHTML(subjectRow){
- return '<div class="bu-edital-grupos">'+BU_EDITAL_GRUPOS.map(g=>'<section class="bu-edital-grupo"><header><h3>'+esc(g.titulo)+'</h3><b>'+g.total+' questões · Peso '+g.peso+'</b><small>'+esc(g.nota)+'</small></header>'+g.ids.map(id=>{
+function buMapaEditalHTML(subjectRow,peso,subjectStats){
+ const gs=BU_EDITAL_GRUPOS.filter(g=>!peso||g.peso===peso);
+ return '<div class="bu-edital-grupos'+(gs.length===1?' single':'')+'">'+gs.map(g=>'<section class="bu-edital-grupo"><header><h3>'+esc(g.titulo)+'</h3><b>'+g.total+' questões · Peso '+g.peso+'</b><small>'+esc(g.nota)+'</small></header>'+g.ids.map(id=>{
   const m=BU_TRILHA.find(x=>x.id===id),p=BU_PRIORIDADE_DPE[id],n=p.atual??p.estimativa;
-  return '<details class="bu-edital-materia"><summary><span>'+esc(m.nome)+'</span><small>'+(p.atual==null?'≈ ':'')+n+' questões</small></summary>'+subjectRow(m)+buEditalBlocos(m)+'</details>';
- }).join('')+'</section>').join('')+'</div><p class="mut bu-edital-extra">As 20 gerais têm distribuição oficial por matéria. As 40 específicas têm divisão interna estimada; o peso incide sobre o bloco, e cada acerto tem o mesmo valor nesta prova (20/40 questões). Corte legislativo: 30/10/2026.</p><a class="sm" href="'+DPE_AM_EDITAL+'" target="_blank" rel="noopener">Consultar edital oficial</a>';
+  return '<details class="bu-edital-materia"><summary><span><b>'+esc(m.nome)+'</b>'+(subjectStats?'<small class="bu-edital-progress">'+esc(subjectStats(m))+'</small>':'')+'</span><small>'+(p.atual==null?'≈ ':'')+n+' questões</small></summary>'+subjectRow(m)+buEditalBlocos(m)+'</details>';
+ }).join('')+'</section>').join('')+'</div><p class="mut bu-edital-extra">'+(peso===2?'Os 40 itens específicos estão confirmados; a divisão por disciplina é estimada.':'As quantidades por disciplina dos conhecimentos gerais são oficiais.')+' Corte legislativo: 30/10/2026.</p><a class="sm" href="'+DPE_AM_EDITAL+'" target="_blank" rel="noopener">Consultar edital oficial</a>';
 }
+function buMaterialPage(peso){
+ const grupo=BU_EDITAL_GRUPOS.find(g=>g.peso===peso),state=LS.get(P+'trilha-dpe-v1',{}),basico=peso===1,route=basico?'material-basico':'material-especifico';
+ const counts=new Map(grupo.ids.map(id=>{
+  const m=BU_TRILHA.find(x=>x.id===id),xs=m.blocos.map(b=>buTrilhaStatus(b,state));
+  return [id,{pass:xs.filter(x=>x.pass).length,read:xs.filter(x=>x.v.lido).length,total:xs.length}];
+ }));
+ const subjectStats=m=>{const n=counts.get(m.id);return n.pass+'/'+n.total+' primeira passagem';};
+ const subjectRow=m=>{const n=counts.get(m.id);return '<div class="bu-material-sub-actions"><span class="mut">'+n.read+'/'+n.total+' lidos · '+esc(buPrioridadeInfo(m.id))+'</span><button class="sm" data-go="trilha/'+m.id+'">Abrir trilha completa '+ic('cr')+'</button></div>';};
+ pageWrap(route,basico?'Material Básico':'Material Específico','<div class="bu-material-page"><div class="bu-material-tools"><button data-go="lei-seca">'+ic('book')+' Lei seca</button><button data-go="videos">'+ic('yt')+' Videoaulas</button>'+(basico?'<button data-go="aulas-basicas">'+ic('book')+' Aulas com a professora</button>':'')+'</div>'+buMapaEditalHTML(subjectRow,peso,subjectStats)+buPrioridadeFonte()+'</div>');
+}
+function buUiFold(title,body,open=false){
+ if(!body)return '';
+ return '<details class="card bu-clean-fold"'+(open?' open':'')+'><summary><b>'+esc(title)+'</b></summary><div class="bu-clean-fold-body">'+body+'</div></details>';
+}
+
 function buEditalSeletor(active,kind){
  return BU_EDITAL_GRUPOS.map(g=>'<section class="bu-edital-selector"><b>'+esc(g.titulo)+' · Peso '+g.peso+'</b><div class="'+(kind==='escada'?'bu-stair-selector':'bu-trilha-mats')+'">'+g.ids.map(id=>{
   const m=BU_TRILHA.find(x=>x.id===id),p=BU_PRIORIDADE_DPE[id],n=p.atual??p.estimativa;
@@ -5065,7 +5142,10 @@ function buCicloPanel(full=false){
  return '<section class="card bu-cycle-top">'+summary+buEscadaHTML(rows,LS.get(P+'escada-materia-v1',next?.g.id||'cf'))+(full?BU_CICLO_SEMANAS.map((wk,i)=>i===week?'':'<details class="bu-cycle-detail"><summary><b>Semana '+(i+1)+' · '+buCicloDate(wk.inicio)+' a '+buCicloDate(wk.fim)+'</b><span>'+rows.filter(o=>o.week===i&&o.x.done).length+'/'+wk.ids.length+'</span></summary>'+buCicloRows(rows.filter(o=>o.week===i))+'</details>').join(''):'<button class="sm bu-cycle-link" data-go="ciclo-estudos">Ver cronograma completo e próximas etapas '+ic('cr')+'</button>')+
  (srsDue().length&&action.r!=='rev-esp'?'<div class="row"><button class="sm" data-go="rev-esp">Revisão geral separada · '+srsDue().length+' vencida(s)</button></div>':'')+'<p class="mut bu-cycle-foot">Revisões gerais ficam separadas da bateria do tópico. Tópicos sem questões validadas permanecem pendentes, sem impedir o avanço da teoria. Os prazos são metas, não bloqueios.</p></section>';
 }
-function buCicloPage(){pageWrap('','Cronograma de estudo',buCicloPanel(true)+'<button class="btn ghost" data-go="meu-cronograma">Abrir aulas e cronograma detalhado anterior</button>')}
+function buCicloPage(){
+ const radar='<div class="bu-hybrid-exam" role="group" aria-label="Distribuição de questões"><button type="button" data-radar-peso="2" aria-pressed="'+(buRadarPeso===2)+'">40 específicas · Peso 2</button><button type="button" data-radar-peso="1" aria-pressed="'+(buRadarPeso===1)+'">20 gerais · Peso 1</button></div><div id="bu-radar-edital-rows">'+buRadarEditalHTML(buRadarPeso)+'</div>';
+ pageWrap('','Planejamento',buCicloPanel(true)+buUiFold('Radar do edital · estimativa por assunto',radar)+buPreparacaoIntensivaHTML(LS.get(P+'trilha-dpe-v1',{}))+buUiFold('Outras atividades em andamento',retomaHTML())+'<button class="btn ghost" data-go="meu-cronograma">Abrir meu cronograma detalhado</button>');
+}
 
 function buGuideNext(preferred='',review=true){return buCicloNext(LS.get(P+'trilha-dpe-v1',{}),review);}
 function buGuideOpen(next){
@@ -5273,7 +5353,7 @@ function buTrilhaPage(){
  if(opened)buTemaBind(opened);
 }
 
-const PAGES={home,'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
+const PAGES={home,'material-especifico':()=>buMaterialPage(2),'material-basico':()=>buMaterialPage(1),'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
   // Não deixe uma sessão temática antiga continuar ao reabrir ou sair da tela.
   buTemaDispose();window.BUPosSim?.dispose();
@@ -5298,14 +5378,16 @@ function render(){
 }
 
 /* ---------- cabeçalho ---------- */
-const TABS=[['home','Início','home'],['questoes','Questões','qs'],['simulados','Simulados','sim'],['lei-seca','Lei seca','book'],['desempenho','Painel','des']];
-const MENU=[['ciclo-estudos','Cronograma estratégico','list'],['trilha','Minha trilha de estudos','list'],['radar','Radar de vulnerabilidades','target'],['inteligencia','Central de inteligência','des'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['meu-cronograma','Meu Cronograma','list'],['videos','Vídeos','yt'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
+const TABS=[['home','Início','home'],['material-especifico','Material Específico','scale','Específico'],['material-basico','Material Básico','book','Básico'],['questoes','Questões','qs'],['simulados','Simulados','sim']];
+const MENU=[['lei-seca','Lei seca','book'],['videos','Videoaulas','yt'],['ciclo-estudos','Planejamento e escada','list'],['desempenho','Meu desempenho','des'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['radar','Radar de vulnerabilidades','target'],['meu-cronograma','Meu Cronograma','list'],['trilha','Minha trilha de estudos','list'],['dpe-am-gerais','Treino de conhecimentos gerais','book'],['inteligencia','Central de inteligência','des'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
 function top(on){const nav=avisos().length,qn=pool().length,hs=location.hash.slice(1);
-  const tabOn=t=>t[0]==='lei-seca'?hs.startsWith('lei-seca'):t[0]==='home'?(hs===''||hs==='home'):t[0]===on&&!hs.startsWith('lei-seca');
+  const subject=hs.startsWith('trilha/')?hs.split('/')[1]:'';
+  const activeMaterial=/^(aulas-basicas|dpe-am-gerais)(\/|$)/.test(hs)?'material-basico':subject&&BU_PRIORIDADE_DPE[subject]?'material-'+(BU_PRIORIDADE_DPE[subject].peso===1?'basico':'especifico'):'';
+  const tabOn=t=>t[0]==='home'?(hs===''||hs==='home'):activeMaterial?t[0]===activeMaterial:t[0]===on&&!hs.startsWith('lei-seca');
   const menuOn=!TABS.some(tabOn);
   return`<header class="top"><div class="tin">
   <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button><button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}<span class="bu-omega">Ω</span></span><span>Banco Unificado<small><span class="bu-edition-label-standard">Intelligence Edition</span><span class="bu-edition-label-deus">DEUS · Supreme Intelligence</span></small></span></button><div class="bu-edition-switch" role="group" aria-label="Aparência">${['pro','max','deus'].map(v=>'<button type="button" data-bu-edition="'+v+'" aria-pressed="'+(document.documentElement.dataset.edition===v)+'">'+v.toUpperCase()+'</button>').join('')}</div><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
-  <nav class="nav" id="bu-main-nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}${[['trilha','Minha trilha','list'],['aulas-basicas','Aulas','book'],['meu-cronograma','Cronograma','list'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['redacao','Redação','red']].map(t=>`<button class="bu-desktop-nav ${hs===t[0]||hs.startsWith(t[0]+'/')?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[1]}</span></button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
+  <nav class="nav" id="bu-main-nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[3]||t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
   <div class="mnu" id="mnu" hidden>${MENU.map(t=>`<button class="${t[0]===on&&!TABS.some(x=>x[0]===on)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</div></div></header>`}
 /* Appearance is local to each device; toggling never rerenders study or audio. */
 document.addEventListener('click',e=>{
@@ -8302,45 +8384,25 @@ function home(){
 }
 function buHomeRender(){
  const state=LS.get(P+'trilha-dpe-v1',{}),action=buGuideNext(),pendingGuide=buGuidePending(),f=(pendingGuide&&buGuideBlockFor(pendingGuide))||buGuideFind(action.block);
- const g=f?.g||BU_TRILHA.find(x=>x.id===LS.get(P+'trilha-materia-v1','cf'))||BU_TRILHA[0],next=f?.b||null;
- const rows=g.blocos.map(b=>({b,x:buTrilhaStatus(b,state)})),current=rows.find(o=>o.b[0]===next?.[0]),passed=rows.filter(o=>o.x.pass),allPending=rows.filter(o=>!o.x.pass&&o!==current);
- const total=rows.length,dominio=rows.filter(o=>o.x.v.lido&&o.x.treino.ready).length;
+ const g=f?.g||BU_TRILHA.find(x=>x.id===LS.get(P+'trilha-materia-v1','cf'))||BU_TRILHA[0],next=f?.b||null,current=next?{b:next,x:buTrilhaStatus(next,state)}:null;
  const dd=Math.max(0,Math.round((new Date('2027-03-07T12:00')-new Date(today()+'T12:00'))/864e5));
- const resume=retomaHTML(),pending=pendingErr().length,due=srsDue().length,lg=logEscopo(),latest=new Map(lg.filter(x=>x.q).map(x=>[x.q,x])),resolved=latest.size,acc=resolved?Math.round([...latest.values()].filter(x=>x.ok).length*100/resolved):null,weak=buRadar();
+ const due=srsDue().length,latest=new Map(logEscopo().filter(x=>x.q).map(x=>[x.q,x])),resolved=latest.size,acc=resolved?Math.round([...latest.values()].filter(x=>x.ok).length*100/resolved):null;
  const nextTitle=next?next[1]:action.titulo,sub=next?g.nome+' · '+buTrilhaLabel(next):action.sub||'',heroTop=pendingGuide?'Onde parei':'Próximo passo';
- const meterQuestion=current?'<div class="bu-hybrid-meter-label"><span>Questões do bloco</span><b>'+current.x.sc.done+'/'+current.x.sc.n+'</b></div><span class="bu-hybrid-track" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(current.x.sc.n?Math.round(current.x.sc.done*100/current.x.sc.n):0)+'"><i style="width:'+(current.x.sc.n?Math.round(current.x.sc.done*100/current.x.sc.n):0)+'%"></i></span><small class="bu-hybrid-meter-note">'+(current.x.sc.n?'Nesta bateria · '+(current.x.sc.done?'acertos '+current.x.sc.pct+'%':'aguardando respostas'):'Sem questões liberadas')+'</small>':'';
-
- const listing=rows.map(o=>'<button type="button" class="bu-cycle-row" data-go="trilha/'+g.id+'/'+o.b[0]+'"><span class="bu-cycle-dot '+(o.x.pass?'done':o===current?'':'blocked')+'">'+(o.x.pass?'✓':o===current?'›':'○')+'</span><span><b>'+esc(o.b[1])+'</b><small>'+esc(buTrilhaLabel(o.b))+'</small></span><span class="bu-cycle-row-state">'+esc(o.x.pass?'Primeira passagem concluída':o===current?'Em andamento':buEscadaStatus(o.x))+'</span></button>').join('');
- const board=(klass,symbol,label,descr,n,route)=>'<button type="button" class="'+klass+'" data-go="'+route+'"><span class="bu-hybrid-board-icon">'+symbol+'</span><span class="bu-hybrid-board-text"><b>'+label+'</b><small>'+esc(descr)+'</small></span><span class="bu-hybrid-board-count">'+n+'</span>'+ic('cr')+'</button>';
- const subjectRow=m=>{
-  const st=m.blocos.map(b=>buTrilhaStatus(b,state)),n=st.length,l=st.filter(x=>x.v.lido).length,d=st.filter(x=>x.done).length;
-  return '<button class="bu-subject-row '+(m.id===g.id?'selected':'')+'" data-go="trilha/'+m.id+'"><span class="bu-subject-icon">'+ic(m.id==='port'?'book':m.id==='adm'||m.id==='cf'?'scale':'list')+'</span><span class="bu-subject-content"><span class="bu-subject-heading"><b>'+esc(m.nome)+'</b><span class="bu-subject-right"><strong class="bu-subject-pct">'+Math.round(d/n*100)+'%</strong><small class="bu-subject-deadline">Até '+buPrazo(m.id)+'</small></span></span><small class="bu-priority-label">'+esc(buPrioridadeInfo(m.id))+'</small><small class="bu-priority-history">'+(BU_PRIORIDADE_DPE[m.id].hist?'DPE-AM 2022/2023: '+BU_PRIORIDADE_DPE[m.id].hist.join(' · ')+' questões':'Distribuição oficial do edital atual')+'</small><small>'+l+'/'+n+' lidos ('+Math.round(l/n*100)+'%) · '+d+'/'+n+' consolidados</small><span class="bu-subject-bar"><i style="width:'+Math.round(l/n*100)+'%"></i><em style="width:'+Math.round(d/n*100)+'%"></em></span></span>'+ic('cr')+'</button>';
- };
- const subjects=buMapaEditalHTML(subjectRow);
- $('app').innerHTML=top('home')+`<main class="hm h2 bu-study-home bu-hybrid-home">
-  <section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Olá, ${esc(NOME())}!</b><small class="mut" style="display:block;font-size:12px">Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>${dd}</strong><small>DIAS PARA A PROVA</small></div><button id="bu-home-sync" type="button" class="bu-home-sync" data-act="sync-quick" aria-label="Sincronizar tablet e celular" title="Sincronizar tablet e celular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.8-1L20 9M4 15l2.1 3A7 7 0 0 0 18 17"/></svg><span aria-live="polite">Sincronizar</span></button><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>
-  <section class="card bu-hybrid-hero"><div class="bu-hybrid-hero-line"><div><div class="bu-hybrid-eyebrow">${ic('book')} ${heroTop}</div><h2 class="bu-hybrid-title">${esc(nextTitle)}</h2><p class="bu-hybrid-hero-sub">${esc(sub)}${next?' · '+esc(action.sub||''):''}</p></div><button class="btn bu-hybrid-continue" data-act="ciclo-continuar">Continuar estudando ${ic('cr')}</button></div>${current?'<div class="bu-hybrid-meter-grid"><div id="bu-hybrid-theory">'+buHybridTheoryMeter(f,state,current.x)+'</div><div>'+meterQuestion+'</div></div>':''}</section>
-  ${buPilotOfferHTML()}
-  ${LOADERR?'<p class="mut" role="status">Acervo de questões indisponível. Seu progresso foi mantido. <button class="sm" data-act="trilha-atualizar-acervo">Tentar novamente</button></p>':BANK_SAVED?'<p class="mut sm" role="status">Acervo salvo no aparelho · a versão publicada será conferida quando houver conexão. <button class="sm" data-act="trilha-atualizar-acervo">Conferir agora</button></p>':''}
-  <nav class="bu-hybrid-quick" aria-label="Acesso rápido"><button data-go="lei-seca">${ic('book')}<span>Lei seca</span></button><button data-go="questoes">${ic('qs')}<span>Questões</span></button><button data-go="simulados">${ic('sim')}<span>Simulados</span></button><button data-go="erros">${ic('cap')}<span>Meus erros</span></button></nav>
-  <button type="button" class="btn ghost bu-vtrail-home" data-go="videos">${ic('yt')} <span><b>Videoaulas</b> · trilhas e playlists</span> ${ic('cr')}</button>
-  <section class="card bu-hybrid-panel bu-edital-map"><div class="bu-hybrid-panel-head"><div><h2>Mapa do edital</h2><small>60 questões · abra a matéria para ver as leis, artigos e assuntos</small></div></div>${subjects}${buPrioridadeFonte()}</section>
-  <div class="bu-hybrid-panels">
-    <section class="card bu-hybrid-panel"><div class="bu-hybrid-panel-head"><div><h2>Meu ciclo de estudos</h2><small>${esc(g.nome)} · ${passed.length}/${total} primeira passagem</small></div><button class="sm" data-go="ciclo-estudos">Ver ciclo ${ic('cr')}</button></div>
-      <div class="bu-hybrid-steps" style="--n:${Math.max(1,total)}" role="img" aria-label="${passed.length} concluídos, ${current?1:0} em andamento, ${allPending.length} pendentes">${rows.map(o=>'<span class="'+(o.x.pass?'done':o===current?'current':'')+'" title="'+esc(o.b[1])+'"></span>').join('')}</div>
-      <div class="bu-hybrid-board">${board('done','✓','Concluídos',passed.length?passed.at(-1).b[1]:'Nenhuma primeira passagem',passed.length,'trilha/'+g.id)}${board('current','▶','Em andamento',current?current.b[1]:'Nenhum bloco ativo',current?1:0,current?'trilha/'+g.id+'/'+current.b[0]:'trilha/'+g.id)}${board('pending','○','Pendentes',allPending.length?'Próximo: '+allPending[0].b[1]:'Sem pendências nesta disciplina',allPending.length,'trilha/'+g.id)}</div>
-      <p class="bu-hybrid-note">Meta de domínio atingida em ${dominio}/${total} blocos. Primeira passagem não equivale a domínio.</p>
-      <details class="bu-hybrid-radar-detail"><summary>Ver todos os blocos desta matéria</summary>${listing}</details>
-    </section>
-    <section class="card bu-hybrid-panel"><div class="bu-hybrid-panel-head"><div><h2>Radar do edital</h2><small>Expectativa de cobrança FCC</small></div></div><div class="bu-hybrid-exam" role="group" aria-label="Distribuição de questões"><button type="button" data-radar-peso="2" aria-pressed="${buRadarPeso===2}">40 específicas · Peso 2</button><button type="button" data-radar-peso="1" aria-pressed="${buRadarPeso===1}">20 gerais · Peso 1</button></div><div id="bu-radar-edital-rows">${buRadarEditalHTML(buRadarPeso)}</div><details class="bu-hybrid-radar-detail"><summary>Ver todas as disciplinas e pesos</summary><section class="bu-pred-mini" aria-label="Distribuição principal dos simulados preditivos">${buPredDistribuicao()}</section>${buPrioridadeFonte()}</details></section>
-  </div>
-  <section class="card bu-hybrid-panel"><div class="bu-hybrid-panel-head"><div><h2>Meu desempenho</h2><small>Questões distintas · acertos na última resposta</small></div><button class="sm" data-go="desempenho">Ver evolução ${ic('cr')}</button></div><div class="bu-hybrid-statgrid"><button data-go="desempenho"><strong>${resolved.toLocaleString('pt-BR')}</strong><small>Resolvidas</small></button><button data-go="desempenho"><strong>${acc==null?'—':acc+'%'}</strong><small>Acertos</small></button><button data-go="erros"><strong>${pending}</strong><small>Erros a reforçar</small></button></div><div class="row" style="margin-top:9px;justify-content:space-between"><span class="mut" style="font-size:12px">${due} revisões vencidas</span><button class="sm" data-go="revisoes">Abrir revisões</button></div></section>
-  <details class="card bu-hybrid-more"><summary>Cronograma estratégico e escada de aprendizagem</summary><button class="btn" style="width:100%" data-go="ciclo-estudos">Abrir cronograma completo e escada ${ic('cr')}</button><button class="btn ghost" style="width:100%;margin-top:8px" data-go="meu-cronograma">Abrir meu cronograma</button></details>
-  <details class="card bu-hybrid-more"><summary>Radar de vulnerabilidades e central de revisão</summary><div class="bu-home-aside"><section class="card"><div class="bu-home-section-title"><h2>Radar de vulnerabilidades</h2><span class="mut">${weak.length} tema(s)</span></div><p class="bu-radar-recommend"><b>Próximo movimento:</b> ${due?'Faça a revisão espaçada vencida.':weak.length?'Reforce '+esc(weak[0].t)+'.':'Continue o próximo tópico da trilha.'}</p>${weak.length?buRadarRows(weak.slice(0,3)):'<p class="bu-radar-empty">Sem pontos fracos identificados na amostra elegível. Continue praticando.</p>'}<button class="btn ghost" data-go="radar" style="width:100%;margin-top:10px">Abrir radar completo</button></section><section class="card"><div class="bu-home-section-title"><h2>Central de revisão</h2><span class="mut">${due} vencidas</span></div><div class="bu-max-line"><span>Revisão espaçada</span><b>${due}</b></div><div class="bu-max-line"><span>Erros a reforçar</span><b>${pending}</b></div><button class="btn" data-go="revisoes" style="width:100%;margin-top:10px">Revisar conteúdos</button></section></div></details>
-  <details class="card bu-hybrid-more"><summary>Mais ferramentas e preparação intensiva</summary><div class="bu-hybrid-extra-links"><button data-go="aulas-basicas">${ic('book')} Aulas</button><button data-go="meu-cronograma">${ic('list')} Cronograma</button><button data-go="redacao">${ic('red')} Redação</button><button data-go="dpe-am-gerais">${ic('book')} Matérias comuns</button><button data-act="estudo-sabado">${ic('clock')} Simulado de sábado</button><button data-go="videos">${ic('yt')} Vídeos</button><button data-go="inteligencia">${ic('des')} Central de inteligência</button><a href="#escolher/autoral-q-all">${ic('qs')} Treino intensivo · ${buAutoralTotal()||'Ver'} autorais</a></div>${buPreparacaoIntensivaHTML(state)}</details>
-  ${resume?`<details class="card bu-hybrid-more bu-other-resume"><summary>Outras atividades em andamento</summary>${resume}</details>`:''}
-  <details class="card bu-hybrid-more bu-home-scope"><summary>Recorte do banco <span class="mut">Só DPE-AM</span></summary>${seletorEstudo()}</details>
- </main>`;
+ const meterQuestion=current?'<div class="bu-hybrid-meter-label"><span>Questões do bloco</span><b>'+current.x.sc.done+'/'+current.x.sc.n+'</b></div><span class="bu-hybrid-track" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(current.x.sc.n?Math.round(current.x.sc.done*100/current.x.sc.n):0)+'"><i style="width:'+(current.x.sc.n?Math.round(current.x.sc.done*100/current.x.sc.n):0)+'%"></i></span>':'';
+ const tiles=[
+  ['material-especifico','scale','Material Específico','40 questões · Peso 2'],
+  ['material-basico','book','Material Básico','20 questões · Peso 1'],
+  ['questoes','qs','Questões','Treino por matéria e assunto'],
+  ['simulados','sim','Simulados','Provas completas e resultados']
+ ];
+ const mainTabs='<nav class="bu-central-grid" aria-label="Central de estudos">'+tiles.map((t,i)=>'<button type="button" class="bu-central-tile'+(i<2?' bu-central-material':'')+'" data-go="'+t[0]+'"><span class="bu-central-icon">'+ic(t[1])+'</span><span class="bu-central-copy"><b>'+t[2]+'</b><small>'+t[3]+'</small></span><span class="bu-central-arrow">'+ic('cr')+'</span></button>').join('')+'</nav>';
+ const status=LOADERR?'<div class="bu-central-status" role="status">Acervo de questões indisponível. Seu progresso foi mantido. <button class="sm" data-act="trilha-atualizar-acervo">Tentar novamente</button></div>':BANK_SAVED?'<div class="bu-central-status" role="status">Acervo salvo no aparelho <button class="sm" data-act="trilha-atualizar-acervo">Conferir agora</button></div>':'';
+ $('app').innerHTML=top('home')+'<main class="hm h2 bu-study-home bu-hybrid-home bu-central-home">'+
+  '<section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Olá, '+esc(NOME())+'!</b><small class="mut" style="display:block;font-size:12px">Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>'+dd+'</strong><small>DIAS PARA A PROVA</small></div><button id="bu-home-sync" type="button" class="bu-home-sync" data-act="sync-quick" aria-label="Sincronizar tablet e celular" title="Sincronizar tablet e celular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.8-1L20 9M4 15l2.1 3A7 7 0 0 0 18 17"/></svg><span aria-live="polite">Sincronizar</span></button><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>'+
+  mainTabs+
+  '<section class="card bu-hybrid-hero bu-central-resume"><div class="bu-hybrid-hero-line"><div><div class="bu-hybrid-eyebrow">'+ic('book')+' '+heroTop+'</div><h2 class="bu-hybrid-title">'+esc(nextTitle)+'</h2><p class="bu-hybrid-hero-sub">'+esc(sub)+(next?' · '+esc(action.sub||''):'')+'</p></div><button class="btn bu-hybrid-continue" data-act="ciclo-continuar">Continuar estudando '+ic('cr')+'</button></div>'+(current?'<div class="bu-hybrid-meter-grid"><div id="bu-hybrid-theory">'+buHybridTheoryMeter(f,state,current.x)+'</div><div>'+meterQuestion+'</div></div>':'')+'</section>'+
+  '<nav class="bu-central-secondary" aria-label="Acompanhamento"><button data-go="ciclo-estudos">'+ic('list')+'<span>Planejamento</span></button><button data-go="revisoes">'+ic('rev')+'<span>Revisões'+(due?' · '+due:'')+'</span></button><button class="bu-vtrail-home" data-go="videos">'+ic('yt')+'<span>Videoaulas</span></button><button data-go="desempenho">'+ic('des')+'<span>Desempenho'+(acc===null?'':' · '+acc+'%')+'</span></button></nav>'+
+  status+'</main>';
  window.BUSync?.paintShortcut?.();
  if(current)buHybridRefreshTheory(f);
 }
@@ -8449,16 +8511,30 @@ function basicLessonsPage(r='aulas-basicas'){
 
 
 /* ---------- questões ---------- */
-function matBlock(list,title,icon,grupo){const wm=weakMats();return`<div class="card"><div class="sh" style="margin-top:0">${ic(icon)}${title}</div>${list.length?list.map(m=>{const r='mt-'+slug(m)+'/'+grupo,s=getSet(r),t=matStatus(slug(m)+'-'+grupo)||matStatus(slug(m)),ass=[...new Set(pool().filter(q=>q.m===m&&buGrupoDpe(q)===grupo).map(q=>q.t||'Geral'))],b=wm[m],p=b&&b.n?Math.round(b.ok*100/b.n):null;
-  return srow(r,s,`<span class="b80" title="% de acerto (linha = 80%)"><i style="width:${p||0}%;background:${p==null?'transparent':p<80?'var(--bad)':'var(--okb)'}"></i><em></em></span>`+(t?`<span class="tag ${t[0]}">${t[1]}</span>`:'')+(ass.length>1?`<details class="ant"><summary>Assuntos (${ass.length})</summary>${ass.map(a=>srow('as-'+slug(m)+'--'+slug(a)+'/'+grupo,getSet('as-'+slug(m)+'--'+slug(a)+'/'+grupo))).join('')}</details>`:''))}).join(''):'<div class="empty">Nenhuma questão importada ainda.</div>'}</div>`}
-function questoesPage(){const porGrupo=g=>[...new Set(pool().filter(q=>buGrupoDpe(q)===g).map(q=>q.m))],bas=porGrupo('basicas'),esp=porGrupo('especificas');
-  const lg0=logEscopo(),feitas0=new Set(lg0.map(x=>x.q)),novas0=treinoPool().filter(q=>simOk(q)&&canCorrect(q)&&!feitas0.has(q.id)).length,err0=new Set(errosEscopo().filter(e=>!e.res&&simOk(QB[e.q])&&(!estudoSoLidos()||estudoLido(QB[e.q]))).map(e=>e.q)).size;
-  pageWrap('questoes','Banco de questões',`<button class="bu-search-link" data-go="busca">${ic('search')}<span>Buscar matéria, assunto ou prova</span>${ic('cr')}</button>`+seletorEstudo()+retomaHTML('questoes')+estudoMarcacoes()+`<div class="card"><div class="row"><button class="btn" data-go="escolher/todas-fcc">Fazer todas · FCC (${getSet('todas-fcc').qs.length})</button><button class="btn ghost" data-go="escolher/autoral-q-all">Fazer todas · Autorais (${buAutoralTotal()})</button></div><small class="mut">Progresso salvo automaticamente. As autorais ficam separadas das questões oficiais.</small></div><div class="qchips"><button data-act="quick" data-k="new" data-n="20">${ic('play')}Só não feitas <b>${novas0}</b></button><button data-act="quick" data-k="err" data-n="30">${ic('cap')}Só erradas <b>${err0}</b></button><button data-go="favs">${ic('bm')}Favoritas <b>${getSet('favs').qs.length}</b></button><button data-go="montar">${ic('con')}Banca e ano</button></div>
-  <div class="card"><b>Treino direcionado</b><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="quick" data-k="distrator" data-n="20">Distratores FCC (${treinoPool().filter(q=>simOk(q)&&!q.anulada&&distratorTags(q).length).length})</button><button class="btn ghost" data-act="quick" data-k="inseguro" data-n="20">Acertos inseguros (${treinoPool().filter(q=>simOk(q)&&!q.anulada&&acertosInseguros(logEscopo()).includes(q.id)).length})</button></div><p class="mut">Distratores: seleção de questões reais por sinais no enunciado ou alternativas, não por classificação oficial. Acertos inseguros continuam valendo pontos.</p></div>
-   <p class="mut">${pool().length} questões neste modo · regra dos 80%: abaixo disso, a matéria volta para “refazer em até 48h”.</p>
-  <div class="card"><button class="btn gold" data-go="aulas-basicas">Estudar matérias básicas com a lousa</button></div><div class="bu-mat-grid">${matBlock(bas,'Conhecimentos Gerais · Peso 1','books','basicas')}${matBlock(esp,'Conhecimentos Específicos · Peso 2','scale','especificas')}</div>
-  <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Por concurso</div>${PL().some(p=>pool().some(q=>q.prova===p.id))?PL().filter(p=>pool().some(q=>q.prova===p.id)).map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
-  <div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="montar">Montar simulado</button><button class="btn ghost" data-go="favs">${ic('bm')}Favoritas (${getSet('favs').qs.length})</button><button class="btn ghost" data-go="busca">${ic('search')}Buscar</button><button class="btn ghost" data-go="importar">Importar questões</button></div>`)}
+function matBlock(list,title,icon,grupo){
+ const wm=weakMats(),count=pool().filter(q=>buGrupoDpe(q)===grupo).length;
+ const rows=list.length?list.map(m=>{
+  const r='mt-'+slug(m)+'/'+grupo,s=getSet(r),t=matStatus(slug(m)+'-'+grupo)||matStatus(slug(m)),ass=[...new Set(pool().filter(q=>q.m===m&&buGrupoDpe(q)===grupo).map(q=>q.t||'Geral'))],b=wm[m],p=b&&b.n?Math.round(b.ok*100/b.n):null;
+  return srow(r,s,'<span class="b80" title="% de acerto (linha = 80%)"><i style="width:'+(p||0)+'%;background:'+(p==null?'transparent':p<80?'var(--bad)':'var(--okb)')+'"></i><em></em></span>'+(t?'<span class="tag '+t[0]+'">'+t[1]+'</span>':'')+(ass.length>1?'<details class="ant"><summary>Assuntos ('+ass.length+')</summary>'+ass.map(a=>srow('as-'+slug(m)+'--'+slug(a)+'/'+grupo,getSet('as-'+slug(m)+'--'+slug(a)+'/'+grupo))).join('')+'</details>':''));
+ }).join(''):'<div class="empty">Nenhuma questão importada ainda.</div>';
+ return '<details class="card bu-clean-fold bu-question-group"><summary><span class="bu-question-group-title">'+ic(icon)+'<b>'+esc(title)+'</b><small>'+count+' no acervo</small></span></summary><div class="bu-clean-fold-body">'+rows+'</div></details>';
+}
+function questoesPage(){
+ const porGrupo=g=>[...new Set(pool().filter(q=>buGrupoDpe(q)===g).map(q=>q.m))],bas=porGrupo('basicas'),esp=porGrupo('especificas');
+ const lg0=logEscopo(),feitas0=new Set(lg0.map(x=>x.q)),novas0=treinoPool().filter(q=>simOk(q)&&canCorrect(q)&&!feitas0.has(q.id)).length,err0=new Set(errosEscopo().filter(e=>!e.res&&simOk(QB[e.q])&&(!estudoSoLidos()||estudoLido(QB[e.q]))).map(e=>e.q)).size;
+ const resume=retomaHTML('questoes',2);
+ const focused='<div class="bu-question-actions"><button class="btn ghost" data-act="quick" data-k="distrator" data-n="20">Distratores FCC ('+treinoPool().filter(q=>simOk(q)&&!q.anulada&&distratorTags(q).length).length+')</button><button class="btn ghost" data-act="quick" data-k="inseguro" data-n="20">Acertos inseguros ('+treinoPool().filter(q=>simOk(q)&&!q.anulada&&acertosInseguros(lg0).includes(q.id)).length+')</button></div><p class="mut">Distratores são selecionados por sinais no enunciado ou alternativas; acertos inseguros continuam valendo pontos.</p>';
+ const filters=seletorEstudo()+estudoMarcacoes()+'<div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="importar">Importar questões</button></div>';
+ pageWrap('questoes','Questões',
+  '<button class="bu-search-link" data-go="busca">'+ic('search')+'<span>Buscar matéria, assunto ou prova</span>'+ic('cr')+'</button>'+
+  '<div class="card bu-question-actions"><button class="btn" data-go="escolher/todas-fcc">Fazer todas · FCC ('+getSet('todas-fcc').qs.length+')</button><button class="btn ghost" data-go="escolher/autoral-q-all">Fazer todas · Autorais ('+buAutoralTotal()+')</button></div>'+
+  '<div class="qchips"><button data-act="quick" data-k="new" data-n="20">'+ic('play')+'Só não feitas <b>'+novas0+'</b></button><button data-act="quick" data-k="err" data-n="30">'+ic('cap')+'Só erradas <b>'+err0+'</b></button><button data-go="favs">'+ic('bm')+'Favoritas <b>'+getSet('favs').qs.length+'</b></button><button data-go="montar">'+ic('con')+'Banca e ano</button></div>'+
+  resume+
+  '<div class="bu-mat-grid">'+matBlock(esp,'Conhecimentos Específicos · Peso 2','scale','especificas')+matBlock(bas,'Conhecimentos Gerais · Peso 1','books','basicas')+'</div>'+
+  buUiFold('Treino direcionado',focused)+
+  buUiFold('Filtros e acervo',filters)+
+  '<div class="row"><button class="sm" data-go="dpe-am-gerais">Treino de conhecimentos gerais '+ic('cr')+'</button><button class="sm" data-go="simulados">Provas por concurso e simulados '+ic('cr')+'</button></div>');
+}
 
 /* ---------- simulados ---------- */
 
@@ -8540,23 +8616,38 @@ function dpeAtualizaTempo() {
   return true;
 }
 
-function simPage(){const td=today().replace(/-/g,''),st=stats(),og=getSet('opgab-'+td),ad=getSet('adapt-'+td);
-  const rrs=[...new Set(['rr-'+td].concat(LS.get(P+'rrlist',[])))].map(r=>[r,getSet(r)]).filter(x=>x[1]&&x[1].qs.length).sort((x,y)=>y[0].localeCompare(x[0]));
-  const rk={};st.t.forEach(x=>{if(!x.m)return;const b=rk[x.m]=rk[x.m]||{ok:0,n:0};b.n++;if(x.ok)b.ok++});
-  const rank=Object.entries(rk).map(([m,b])=>[m,b,Math.round(b.ok*100/b.n)]).sort((a,b)=>b[2]-a[2]||b[1].n-a[1].n);
-  const cs=Object.entries(LS.get(P+'cust',{})).filter(([k])=>getSet('cust-'+k)?.qs.length).sort((a,b)=>b[0]-a[0]);
-  const pp=proximaProva();
-  pageWrap('simulados','Simulados',seletorEstudo()+retomaHTML('simulado')+buPreditivoCard()+(window.BUPosSim?.card()||'')+`<div class="pre3"><button ${pp?`data-go="escolher/prova-${pp.id}"`:'data-go="montar"'}>${ic('sim')}<b>Prova por recorte</b><small>${pp?esc(pp.concurso+' '+pp.ano):'escolher prova'}</small></button><button data-act="quick" data-k="rand" data-n="20">${ic('clock')}<b>20 rápidas</b><small>sorteio · 1h</small></button><button data-go="rev-erros">${ic('cap')}<b>Só meus erros</b><small>${pendingErr().length} pendente(s)</small></button></div>${modoEstudo()==='dpe'?dpeSabadoCard():''}${QL.some(q=>q.status_legislativo==='pendente_revisao')||BLOQ?`<p class="mut">🔒 Fora dos simulados até a validação: <b>${QL.filter(q=>q.status_legislativo==='pendente_revisao').length}</b> questão(ões) pendente(s) de revisão legislativa${BLOQ?` · <b>${BLOQ}</b> bloqueada(s) por legislação desatualizada`:''}. Usam-se aqui só as ${QL.filter(simOk).length} validadas.</p>`:''}<div class="card"><div class="sh" style="margin-top:0">${ic('list')}Meus simulados</div><button class="btn ghost" data-go="montar">⚙ Personalizar (matéria, assunto, quantidade)</button>${cs.length?cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?`<details class="ant"><summary>Anteriores (${cs.length-6})</summary>${cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')}</details>`:''):''}</div>
-  <div class="card"><div class="sh" style="margin-top:0">${ic('rocket')}Operação Gabarito</div><p class="mut">Até 60 questões sorteadas do modo selecionado, conforme a cobertura do banco. O “domínio” na tela inicial é o seu % de acerto nela.</p>${og&&og.qs.length?srow('opgab-'+td,og):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
-  <div class="card"><div class="sh" style="margin-top:0">${ic('target')}Simulado adaptativo</div><p class="mut">Até 20 questões, puxando primeiro as matérias em que você mais erra e as questões que já errou.</p>${ad&&ad.qs.length?srow('adapt-'+td,ad):'<div class="empty">Precisa de questões com gabarito no banco.</div>'}</div>
-  <div class="card"><div class="sh" style="margin-top:0">${ic('con')}Simulados por concurso</div>${PL().some(p=>pool().some(q=>q.prova===p.id))?PL().filter(p=>pool().some(q=>q.prova===p.id)).map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>'}</div>
-  <div class="card"><div class="sh" style="margin-top:0">${ic('clock')}Revisões Relâmpago</div>${rrs.length?rrs.slice(0,3).map(x=>srow(x[0],x[1])).join('')+(rrs.length>3?`<details class="ant"><summary>Anteriores (${rrs.length-3})</summary>${rrs.slice(3).map(x=>srow(x[0],x[1])).join('')}</details>`:''):'<div class="empty">Aparecem quando houver questões reais com gabarito.</div>'}</div>
-  <div class="card"><div class="sh" style="margin-top:0">${ic('des')}Ranking do meu desempenho hoje</div><p class="mut">Só o seu histórico neste aparelho, por matéria.</p>${rank.length?rank.map((x,i)=>`<div class="rk"><span class="n">${i+1}º</span><span style="width:9em">${esc(x[0])}</span><span class="bar"><i style="width:${x[2]}%"></i></span><b>${x[2]}%</b></div>`).join(''):'<div class="empty">Responda questões hoje para montar o ranking.</div>'}</div>`)}
+function buRankingHojeHTML(st=stats()){
+ const rk={};st.t.forEach(x=>{if(!x.m)return;const b=rk[x.m]=rk[x.m]||{ok:0,n:0};b.n++;if(x.ok)b.ok++});
+ const rank=Object.entries(rk).map(([m,b])=>[m,b,Math.round(b.ok*100/b.n)]).sort((a,b)=>b[2]-a[2]||b[1].n-a[1].n);
+ return '<p class="mut">Só o seu histórico de hoje, por matéria.</p>'+(rank.length?rank.map((x,i)=>'<div class="rk"><span class="n">'+(i+1)+'º</span><span style="width:9em">'+esc(x[0])+'</span><span class="bar"><i style="width:'+x[2]+'%"></i></span><b>'+x[2]+'%</b></div>').join(''):'<div class="empty">Responda questões hoje para montar o ranking.</div>');
+}
+function simPage(){
+ const td=today().replace(/-/g,''),og=getSet('opgab-'+td),ad=getSet('adapt-'+td);
+ const rrs=[...new Set(['rr-'+td].concat(LS.get(P+'rrlist',[])))].map(r=>[r,getSet(r)]).filter(x=>x[1]&&x[1].qs.length).sort((x,y)=>y[0].localeCompare(x[0]));
+ const cs=Object.entries(LS.get(P+'cust',{})).filter(([k])=>getSet('cust-'+k)?.qs.length).sort((a,b)=>b[0].localeCompare(a[0]));
+ const pp=proximaProva(),pred=buPreditivoCard(),post=window.BUPosSim?.card()||'',sat=modoEstudo()==='dpe'?dpeSabadoCard():'';
+ const oficiais=PL().filter(p=>pool().some(q=>q.prova===p.id));
+ const liveFilter='<label class="row mut" style="gap:8px"><input type="checkbox" id="estudo-lidos" '+(estudoSoLidos()?'checked':'')+'> Sortear somente assuntos já estudados</label>';
+ const blocked=QL.filter(q=>q.status_legislativo==='pendente_revisao').length;
+ const avisos=(blocked||BLOQ)?'<p class="mut">Fora dos simulados: '+blocked+' pendentes de revisão legislativa'+(BLOQ?' · '+BLOQ+' bloqueadas por desatualização':'')+'. São usadas somente questões validadas.</p>':'';
+ const mine='<section class="card"><button class="btn" data-go="montar">Personalizar simulado '+ic('cr')+'</button>'+liveFilter+cs.slice(0,6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+(cs.length>6?'<details class="ant"><summary>Anteriores ('+(cs.length-6)+')</summary>'+cs.slice(6).map(([k])=>srow('cust-'+k,getSet('cust-'+k))).join('')+'</details>':'')+'</section>';
+ const quick='<div class="pre3"><button '+(pp?'data-go="escolher/prova-'+pp.id+'"':'data-go="montar"')+'>'+ic('sim')+'<b>Prova por recorte</b><small>'+(pp?esc(pp.concurso+' '+pp.ano):'escolher prova')+'</small></button><button data-act="quick" data-k="rand" data-n="20">'+ic('clock')+'<b>20 rápidas</b><small>sorteio · 1h</small></button><button data-go="rev-erros">'+ic('cap')+'<b>Só meus erros</b><small>'+pendingErr().length+' pendente(s)</small></button></div>'+
+  '<div class="card"><b>Operação Gabarito</b><p class="mut">Até 60 questões sorteadas, conforme a cobertura do banco.</p>'+(og&&og.qs.length?srow('opgab-'+td,og):'<div class="empty">Precisa de questões com gabarito no banco.</div>')+'</div>'+
+  '<div class="card"><b>Simulado adaptativo</b><p class="mut">Até 20 questões, priorizando seus erros.</p>'+(ad&&ad.qs.length?srow('adapt-'+td,ad):'<div class="empty">Precisa de questões com gabarito no banco.</div>')+'</div>'+
+  '<div class="card"><b>Revisões Relâmpago</b>'+(rrs.length?rrs.slice(0,3).map(x=>srow(x[0],x[1])).join('')+(rrs.length>3?'<details class="ant"><summary>Anteriores ('+(rrs.length-3)+')</summary>'+rrs.slice(3).map(x=>srow(x[0],x[1])).join('')+'</details>':''):'<div class="empty">Aparecem quando houver questões reais com gabarito.</div>')+'</div>';
+ pageWrap('simulados','Simulados',retomaHTML('simulado',2)+mine+
+  (sat?buUiFold('Simulado de sábado · DPE-AM',sat):'')+
+  (pred?buUiFold('Simulados preditivos',pred):'')+
+  buUiFold('Cadernos e provas por concurso · '+oficiais.length,oficiais.length?oficiais.map(provaRow).join(''):'<div class="empty">Nenhuma prova cadastrada.</div>')+
+  (post?buUiFold('Minha aula pós-simulado',post):'')+
+  buUiFold('Treinos rápidos e revisões',quick)+
+  avisos);
+}
 
 /* ---------- revisões ---------- */
 function revPage(){const d=srsDue().length,p=pendingErr().length,srs=LS.get(P+'srs',{});const lv=[0,0,0,0,0];Object.entries(srs).filter(([id])=>noEscopo(QB[id])).map(([,x])=>x).forEach(x=>lv[Math.min(4,x.l)]++);
   const tdr=today().replace(/-/g,''),rr=getSet('rr-'+tdr);
-  pageWrap('revisoes','Revisões',seletorEstudo()+`${rr&&rr.qs.length?`<button class="relbig" data-go="rr-${tdr}">${ic('rocket')}<span><b>Revisão Relâmpago</b><small>${rr.qs.length} questões rápidas para o intervalo do trabalho</small></span>${arw}</button>`:''}
+  pageWrap('revisoes','Revisões',buUiFold('Filtro e acervo',seletorEstudo())+`${rr&&rr.qs.length?`<button class="relbig" data-go="rr-${tdr}">${ic('rocket')}<span><b>Revisão Relâmpago</b><small>${rr.qs.length} questões rápidas para o intervalo do trabalho</small></span>${arw}</button>`:''}
   <div class="card"><div class="sh" style="margin-top:0">${ic('rev')}Revisões da semana</div>${semanaRev()}</div><div class="g2"><div class="card"><div class="sh" style="margin-top:0">${ic('cap')}Revisão dos erros</div><p class="mut">Refaz até 30 questões que você errou e ainda não acertou de novo.</p><button class="btn gold" data-go="rev-erros" ${p?'':'disabled'}>Revisar ${p} erro(s)</button></div>
   <div class="card"><div class="sh" style="margin-top:0">${ic('rev')}Revisão espaçada</div><p class="mut">Cada erro volta em 1, 3, 7, 15 e 30 dias. Acertou: vai para o próximo prazo. Errou: volta para amanhã.</p><button class="btn" data-go="rev-esp" ${d?'':'disabled'}>Revisar ${d} de hoje</button><p class="mut">Na fila: ${lv.map((n,i)=>INT[i]+'d: '+n).join(' · ')}</p></div></div>
   <div class="row"><button class="btn ghost" data-go="erros">📒 Caderno de erros (${errAll().filter(e=>QB[e.q]).length})</button><button class="btn ghost" data-go="simulados">Revisões Relâmpago</button><button class="btn ghost" data-go="marcadas">${ic('bm')}Marcadas e favoritas</button></div>`)}
@@ -8566,14 +8657,14 @@ function desPage(){const st=stats(),lg=st.lg,byT={};lg.forEach(x=>{if(!x.m)retur
   const weak=Object.entries(byT).filter(([,b])=>b.n>=3).map(([k,b])=>[k,b,Math.round(b.ok*100/b.n)]).sort((a,b)=>a[2]-b[2]).slice(0,8);
   const mot={};errosEscopo().forEach(e=>{if(e.why)mot[e.why]=(mot[e.why]||0)+1});const tm=LS.get(P+'time',{});
   const days=[...new Set(lg.map(x=>x.d).concat(Object.keys(tm)))].sort().reverse().slice(0,30);
-  pageWrap('desempenho','Painel de evolução',seletorEstudo()+`<div class="kp"><div><b>${st.an}</b><span>respondidas</span></div><div><b style="color:var(--ok)">${st.aok}</b><span>acertos</span></div><div><b style="color:var(--bad)">${st.abad}</b><span>erros</span></div><div><b>${st.an?st.ap+'%':'—'}</b><span>aproveitamento</span></div><div><b>${durTxt(st.ta)}</b><span>tempo total (ambos os modos)</span></div><div><b>${(t=>t==null?'—':Math.floor(t/60)+'min'+String(t%60).padStart(2,'0')+'s')(tempoMedio())}</b><span>tempo médio por questão (FCC: ~3 min)</span></div></div>
+  pageWrap('desempenho','Painel de evolução',buUiFold('Acervo e questões distintas',seletorEstudo())+`<div class="kp"><div><b>${st.an}</b><span>respondidas</span></div><div><b style="color:var(--ok)">${st.aok}</b><span>acertos</span></div><div><b style="color:var(--bad)">${st.abad}</b><span>erros</span></div><div><b>${st.an?st.ap+'%':'—'}</b><span>aproveitamento</span></div><div><b>${durTxt(st.ta)}</b><span>tempo total (ambos os modos)</span></div><div><b>${(t=>t==null?'—':Math.floor(t/60)+'min'+String(t%60).padStart(2,'0')+'s')(tempoMedio())}</b><span>tempo médio por questão (FCC: ~3 min)</span></div></div>
   <div class="card" style="margin-top:14px"><b>Acerto por matéria</b><div class="mut">Vermelho = abaixo dos 80%</div>${barras80()}</div>
   <div class="card" style="margin-top:14px"><b>Evolução: últimos 30 dias</b><div class="fig" id="evo"></div></div>
   <div class="g2"><div class="card"><b>Diagnóstico dos pontos fracos</b><div class="mut">Assuntos com pelo menos 3 respostas, do pior para o melhor</div>${weak.length?weak.map(([k,b,p])=>`<div class="mb"><span>${esc(k)}</span><span class="bar"><i style="width:${p}%;background:${p<80?'var(--bad)':'var(--okb)'}"></i></span><span class="n">${b.ok}/${b.n} · ${p}%</span></div>`).join(''):'<div class="empty">Ainda não há dados suficientes.</div>'}
   ${Object.keys(mot).length?'<p><b>Por que você erra</b></p>'+Object.entries(mot).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="mb"><span>${esc(k)}</span><span></span><span class="n">${n}×</span></div>`).join(''):''}</div>
   <div class="card"><b>Progresso por matéria</b>${progMat(mats().length?mats():BAS)}</div></div>
   <div class="card"><b>Histórico de estudos</b><table class="pv"><tr><th>Dia</th><th class="n">Questões</th><th class="n">Acerto</th><th class="n">Tempo</th></tr>${days.length?days.map(d=>{const a=lg.filter(x=>x.d===d),ok=a.filter(x=>x.ok).length;return`<tr><td>${br(d)}</td><td class="n">${a.length}</td><td class="n">${a.length?Math.round(ok*100/a.length)+'%':'—'}</td><td class="n">${durTxt(tm[d]||0)}</td></tr>`}).join(''):'<tr><td colspan="4" class="mut">Nada registrado ainda.</td></tr>'}</table></div>`);
-  drawEvo($('evo'),30)}
+  $('app')?.querySelector('main')?.insertAdjacentHTML('beforeend',buUiFold('Ranking do desempenho de hoje',buRankingHojeHTML(st)));drawEvo($('evo'),30)}
 
 /* ---------- concursos e cronograma ---------- */
 function concPage(){const cs=LS.get(P+'conc',[]),td=today();
