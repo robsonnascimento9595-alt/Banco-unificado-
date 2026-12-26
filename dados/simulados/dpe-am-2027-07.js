@@ -6,7 +6,7 @@ window.BU_PREDITIVO_DPE_2027_07={
   "autoria": "ChatGPT",
   "origem": "autoral",
   "corte_legislativo": "2026-10-30",
-  "status": "pendente_auditoria",
+  "status": "validado",
   "matriz": {
     "Língua Portuguesa": 12,
     "Legislação da Defensoria": 4,
@@ -16,15 +16,24 @@ window.BU_PREDITIVO_DPE_2027_07={
     "Administração": 10
   },
   "auditoria": {
-    "revisor": null,
-    "parecer": null,
-    "data": null,
+    "revisor": "Claude",
+    "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
+    "data": "2026-12-26",
     "pendencias": "auditoria/simulados/dpe-am-2027-07/PENDENCIAS.md",
     "revisor_previsto": "Claude",
     "parecer_preliminar": "auditoria/simulados/PARECER-RECONSOLIDACAO-03-08.md",
-    "versao_final_pendente": true,
+    "versao_final_pendente": false,
     "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
-    "base_parecer": "9866cc5"
+    "base_parecer": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e",
+    "conferencia_final": {
+      "revisor": "ChatGPT",
+      "status": "aprovada",
+      "parecer": "auditoria/simulados/PARECER-CHATGPT-LIBERACAO-03-08.md",
+      "data": "2026-12-26",
+      "questoes": [
+        "dpe27-preditivo07-040"
+      ]
+    }
   },
   "textos": {
     "dpe27-preditivo07-t1": {
@@ -77,12 +86,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -112,6 +122,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ],
       "txt": "dpe27-preditivo07-t1"
@@ -159,12 +177,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -194,6 +213,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ],
       "txt": "dpe27-preditivo07-t1"
@@ -241,12 +268,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -276,6 +304,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ],
       "txt": "dpe27-preditivo07-t1"
@@ -323,12 +359,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -358,6 +395,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ],
       "txt": "dpe27-preditivo07-t1"
@@ -405,12 +450,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -450,6 +496,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "s"
           ],
           "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -496,12 +550,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -541,6 +596,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "s"
           ],
           "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -587,12 +650,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -632,6 +696,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "s"
           ],
           "resumo": "Comentários da seção 4 do parecer final Claude de 26/12/2026; aplicação literal antes da diversificação."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -678,12 +750,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -713,6 +786,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -759,12 +840,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -794,6 +876,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ],
       "txt": "dpe27-preditivo07-t1"
@@ -841,12 +931,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -876,6 +967,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ],
       "txt": "dpe27-preditivo07-t1"
@@ -923,12 +1022,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -958,6 +1058,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Nova redação para cobertura e dificuldade FCC; requer resolução externa da versão final. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -1004,12 +1112,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1039,6 +1148,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ],
       "txt": "dpe27-preditivo07-t1"
@@ -1084,16 +1201,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1123,6 +1241,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -1167,16 +1302,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1206,6 +1342,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -1250,16 +1403,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1289,6 +1443,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -1333,16 +1504,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1372,6 +1544,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -1416,16 +1605,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1466,6 +1656,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -1510,16 +1717,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1560,6 +1768,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -1604,16 +1829,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1654,6 +1880,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -1698,16 +1941,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1748,6 +1992,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -1796,12 +2057,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1849,6 +2111,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -1897,12 +2167,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -1950,6 +2221,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -1998,12 +2277,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2051,6 +2331,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -2099,12 +2387,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2152,6 +2441,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -2200,12 +2497,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2253,6 +2551,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -2302,12 +2608,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2359,6 +2666,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "s"
           ],
           "resumo": "Explicitada a ressalva do art. 131, § 2º, da Lei 9.472/1997."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -2403,16 +2718,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2460,6 +2776,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -2504,16 +2837,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2561,6 +2895,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -2609,12 +2960,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2656,6 +3008,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "status_legislativo"
           ],
           "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -2705,12 +3065,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2752,6 +3113,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "status_legislativo"
           ],
           "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -2796,16 +3165,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2835,6 +3205,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -2879,16 +3266,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -2918,6 +3306,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -2962,16 +3367,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3001,6 +3407,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3046,16 +3469,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3124,6 +3548,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3169,16 +3610,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3226,6 +3668,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3271,16 +3730,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3328,6 +3788,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3373,16 +3850,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3430,6 +3908,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3475,16 +3970,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3532,6 +4028,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3577,16 +4090,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3642,6 +4156,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3687,16 +4218,24 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e",
+        "conferencia_final": {
+          "revisor": "ChatGPT",
+          "status": "aprovada",
+          "parecer": "auditoria/simulados/PARECER-CHATGPT-LIBERACAO-03-08.md",
+          "data": "2026-12-26",
+          "resposta_independente": "A"
+        }
       },
       "historico_revisoes": [
         {
@@ -3754,6 +4293,31 @@ window.BU_PREDITIVO_DPE_2027_07={
             "err"
           ],
           "resumo": "Redação corrigida conforme PARECER-CLAUDE-REVALIDACAO-03-08.md; aguarda conferência do ChatGPT."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação corrigida pelo Claude e submetida à conferência do ChatGPT."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Conferência cega da redação do Claude: resposta A, única defensável; comparada com gabarito após resolução. Parecer final documentado; nenhum conteúdo nem letra alterados."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3799,16 +4363,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3864,6 +4429,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -3908,16 +4490,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -3958,6 +4541,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -4002,16 +4602,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4052,6 +4653,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Nova redação para cobertura e dificuldade FCC; requer resolução externa da versão final. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -4096,16 +4714,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4146,6 +4765,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Aprimoramento de precisão e dificuldade, aguardando revisão independente da redação final. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -4191,16 +4827,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4248,6 +4885,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -4293,16 +4947,17 @@ window.BU_PREDITIVO_DPE_2027_07={
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4350,6 +5005,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -4394,16 +5066,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4433,6 +5106,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -4477,16 +5167,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4516,6 +5207,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -4560,16 +5268,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4599,6 +5308,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -4647,12 +5373,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4700,6 +5427,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -4748,12 +5483,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4801,6 +5537,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -4850,12 +5594,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -4903,6 +5648,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -4952,12 +5705,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -5016,6 +5770,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -5064,12 +5826,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -5110,6 +5873,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -5159,12 +5930,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -5212,6 +5984,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -5260,12 +6040,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -5313,6 +6094,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -5363,12 +6152,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": true
+        "redacao_alterada": true,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -5439,6 +6229,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "x"
           ],
           "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -5487,12 +6285,13 @@ window.BU_PREDITIVO_DPE_2027_07={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -5522,6 +6321,14 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Comentários dos quatro distratores reescritos individualmente. Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
         }
       ]
     },
@@ -5566,16 +6373,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -5616,6 +6424,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "fontes_de_revisao"
           ],
           "resumo": "Correção/substituição Claude, conferida pelo ChatGPT (parecer de 101 itens). Gabarito e ID mantidos. Auditoria final pendente."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     },
@@ -5660,16 +6485,17 @@ window.BU_PREDITIVO_DPE_2027_07={
       "fontes_de_revisao": [
         "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2026-12-26",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": null,
-        "parecer": null,
+        "status": "aprovada",
+        "revisor": "Claude",
+        "parecer": "auditoria/simulados/PARECER-CLAUDE-REVALIDACAO-03-08.md",
         "parecer_anterior": "auditoria/simulados/PARECER-CLAUDE-FINAL-03-08.md",
         "versao_anterior": "9866cc5",
-        "redacao_alterada": false
+        "redacao_alterada": false,
+        "versao_validada": "123be77b85b7f4f70f6d5fdc97f0f031e1164c9e"
       },
       "historico_revisoes": [
         {
@@ -5707,6 +6533,23 @@ window.BU_PREDITIVO_DPE_2027_07={
             "m"
           ],
           "resumo": "Reclassificada conforme o conteúdo jurídico-administrativo indicado no parecer Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "revisao_cruzada"
+          ],
+          "resumo": "Revisão documentada dos 360 itens no PARECER-CLAUDE-REVALIDACAO-03-08.md; redação aprovada pelo Claude."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "ChatGPT",
+          "campos": [
+            "status_legislativo",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Regularização após parecer cruzado do Claude e conferência dos fundamentos decisivos no acervo do corte 30/10/2026 e fontes primárias complementares; status atualizado para o corte, ID, gabarito e redação mantidos."
         }
       ]
     }

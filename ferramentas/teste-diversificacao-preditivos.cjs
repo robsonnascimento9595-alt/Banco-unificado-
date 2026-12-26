@@ -11,12 +11,13 @@ for(let i=3;i<=8;i++){
  assert.equal(expected.length,60);
  assert.equal(d.questoes.map(q=>'ABCDE'[q.a]).join(''),expected,'gabarito alterado no caderno '+n);
  assert.equal(d.questoes.length,60);
- assert.equal(d.status,'pendente_auditoria');
- assert.equal(d.auditoria.versao_final_pendente,true);
+ assert.equal(d.status,'validado');
+ assert.equal(d.auditoria.versao_final_pendente,false);
+ assert.equal(d.auditoria.conferencia_final.status,'aprovada');
  if(i>=5)assert.equal(d.questoes[59].m,'Direito Administrativo');
  for(const q of d.questoes){
-  assert.equal(q.revisao_cruzada.status,'pendente');
-  assert.equal(q.revisao_cruzada.revisor,null);
+  assert.equal(q.revisao_cruzada.status,'aprovada');
+  assert.equal(q.revisao_cruzada.revisor,'Claude');
   assert.ok(q.revisao_cruzada.parecer_anterior.endsWith('PARECER-CLAUDE-FINAL-03-08.md'));
   assert.ok(q.x.every(x=>x.trim()));
   qs.push(q);
@@ -28,4 +29,4 @@ for(let i=0;i<qs.length;i++)for(let j=i+1;j<qs.length;j++){
  const matches=[...options[i]].filter(o=>options[j].has(o)).length;
  assert.ok(matches<4,qs[i].id+' / '+qs[j].id+' compartilham '+matches+' alternativas');
 }
-console.log('OK: 360 gabaritos iguais ao parecer, 4 disciplinas corrigidas e nenhuma dupla com quatro alternativas em comum; revisão independente final ainda pendente.');
+console.log('OK: 360 gabaritos iguais ao parecer, 4 disciplinas corrigidas e nenhuma dupla com quatro alternativas em comum; revisão independente final documentada.');

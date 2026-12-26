@@ -1,6 +1,6 @@
 # DPE-AM 2027 — Gabarito comentado 08
 
-Versão de trabalho; não disponibilizar ao candidato antes da prova. Revisão cruzada final pendente.
+Revisão cruzada concluída. Não mostrar o gabarito ao candidato antes de confirmar a resposta no app. [Parecer final](../PARECER-CHATGPT-LIBERACAO-03-08.md).
 
 **01. D — interpretação** · `dpe27-preditivo08-001`
 

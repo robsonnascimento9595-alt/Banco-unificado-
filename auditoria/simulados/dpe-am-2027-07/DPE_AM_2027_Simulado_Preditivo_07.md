@@ -1,7 +1,7 @@
 # DPE-AM 2027 — Simulado preditivo 07
 
 Questões autorais (não oficiais FCC) · 60 questões · 3 horas · versão para revisão cega.
-Corte legal: 30/10/2026. Estudo e auditoria: não liberado para resolução no Banco Unificado.
+Corte legal: 30/10/2026. Revisão cruzada concluída; liberado para resolução no Banco Unificado. [Parecer final](../PARECER-CHATGPT-LIBERACAO-03-08.md).
 
 ## Língua Portuguesa
 
