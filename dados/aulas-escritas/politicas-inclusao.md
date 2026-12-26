@@ -6,8 +6,10 @@
 Este bloco aplica os conceitos de igualdade às políticas públicas para equidade racial e de gênero, população LGBTQIAPN+ e pessoas com deficiência. Também cobre participação, justiça social e desenvolvimento sustentável. Os exemplos são próprios e estão relacionados à rotina de um órgão público, não a políticas específicas que o edital não tenha nomeado.
 
 ## Inclusão, acessibilidade e participação
+!p alta
 !s Integração costuma exigir adaptação do indivíduo; inclusão muda o ambiente para remover obstáculos.
 !l Em vez de obrigar a pessoa a se encaixar num atendimento inacessível, adapte o atendimento.
+!m
 | Conceito | Característica | Exemplo |
 |---|---|---|
 | Exclusão | Sem acesso ao serviço | Não disponibilizar atendimento a certo grupo |
@@ -20,24 +22,31 @@ Participação social fortalece políticas por meio de conselhos, audiências, c
 >peg Universalizar o acesso não exige oferecer a todos exatamente o mesmo recurso. O objetivo é integrar o direito ao cotidiano, sem barreiras.
 
 ## Equidade racial e de gênero
+!p media
 !s Equidade racial e de gênero enfrenta padrões históricos de exclusão e obstáculos específicos, sem reforçar estereótipos.
 !l Não presuma que todas as pessoas têm as mesmas condições de acesso ou as mesmas experiências.
+!m
 A desigualdade racial pode se manifestar em estigma, discriminação, representação insuficiente e diferenças de acesso a serviços, trabalho e educação. Respostas institucionais incluem critérios transparentes, formação antidiscriminatória, acolhimento adequado, atendimento em territórios vulneráveis e monitoramento de desigualdades. Não atribua características pessoais a alguém por sua raça ou origem.
 Equidade de gênero considera desigualdades e violências relacionadas a papéis sociais, responsabilidades desiguais, discriminação no trabalho e no atendimento. Políticas podem envolver prevenção de violência, acolhimento, acesso a orientação e oportunidades. Sexo, identidade de gênero e orientação sexual são conceitos distintos. Interseccionalidade considera a combinação de gênero, raça, classe, deficiência, território e outros fatores.
 >ex A instituição percebe que horários e canais de atendimento prejudicam principalmente pessoas responsáveis por cuidados. Oferece alternativas e avalia o efeito da medida.
 >peg Uma política aparentemente neutra não é suficiente se mantém barreiras injustificadas. Medidas de equidade não autorizam presunções sobre a capacidade das pessoas.
 
 ## Diversidade sexual e de gênero
+!p media
 !s Orientação sexual diz respeito à atração; identidade de gênero, à identificação da pessoa; expressão de gênero, à forma de apresentação.
 !l Não confunda quem a pessoa é com por quem sente atração ou como se veste.
+!m
 A sigla LGBTQIAPN+ reúne diferentes identidades e orientações. Não é necessário presumir ou exigir que alguém informe informações íntimas para receber atendimento. A conduta institucional adequada é respeito, acolhimento sem discriminação, proteção da privacidade e uso da forma de identificação respeitosa conforme os procedimentos aplicáveis. O reconhecimento da diversidade não substitui os demais critérios legais de acesso ao serviço.
 Políticas de equidade podem incluir canais de denúncia, conscientização, prevenção de violência, formação de servidores e atendimento livre de estigma. É importante não reduzir toda a população a um único problema ou perfil.
 >ex Em atendimento, a pessoa utiliza um nome diferente do que aparece em determinado cadastro. O servidor deve acolher com respeito e seguir os procedimentos de identificação aplicáveis, sem exposição desnecessária.
 
 ## Pessoas com deficiência: modelo social e barreiras
+!p alta
 !s Deficiência deve ser compreendida considerando a interação entre impedimentos e barreiras que limitam participação.
 !l Uma escada sem alternativa acessível pode impedir a participação de alguém; o problema não é apenas individual.
+!m
 A perspectiva social de deficiência valoriza a remoção das barreiras e a garantia de autonomia. Acessibilidade envolve espaços, comunicação, informação, transporte, tecnologia e serviços. Exemplos de barreiras são degraus sem alternativa acessível, formulários incompatíveis com tecnologias assistivas, mensagens incompreensíveis e atitudes preconceituosas.
+!m
 | Instrumento | Função | Exemplo |
 |---|---|---|
 | Desenho universal | Projetar para uso pelo maior número de pessoas desde o início | Portal compatível com teclado e leitores de tela |
@@ -48,8 +57,10 @@ A perspectiva social de deficiência valoriza a remoção das barreiras e a gara
 >peg Inclusão não é tutela automática nem substituição da autonomia. Ofereça meios adequados e respeite as escolhas da pessoa.
 
 ## Políticas públicas e desenvolvimento sustentável
+!p media
 !s Identificar problema, planejar, implementar, monitorar e avaliar: o ciclo das políticas busca resultados e correções.
 !l Primeiro descubra o obstáculo; depois proponha uma solução e veja se realmente funcionou.
+!m
 | Etapa | Pergunta | Exemplo |
 |---|---|---|
 | Diagnóstico e agenda | Qual desigualdade e quem é afetado? | Falta de acesso em região distante |

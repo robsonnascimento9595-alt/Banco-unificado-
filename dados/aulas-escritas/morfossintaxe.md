@@ -6,8 +6,10 @@
 Classe gramatical não é função sintática. A FCC pode perguntar o que uma palavra é ou o que ela faz. Para analisar uma oração, comece pelo verbo, encontre seu sujeito e procure os termos que completam ou caracterizam o sentido.
 
 ## Classes e formação de palavras
+!p media
 !s Substantivo nomeia; adjetivo caracteriza; advérbio modifica; pronome representa ou acompanha.
 !l Em "a equipe eficiente trabalha bem", equipe é o nome; eficiente é a característica; bem indica como trabalha.
+!m
 | Classe ou processo | Gatilho | Exemplo | Armadilha |
 |---|---|---|---|
 | Substantivo | Nomeia algo | a análise | Pode aparecer substantivado: o belo |
@@ -25,8 +27,10 @@ Radical é o núcleo significativo; afixos modificam a base; desinências indica
 >peg "Bastantes pedidos" admite plural (pronome indefinido/adjetivo em certas classificações); "estavam bastante cansados" não varia (advérbio de intensidade).
 
 ## Sintaxe da oração
+!p alta
 !s Sujeito é aquilo de que se declara algo. Objeto completa verbo. Adjunto acrescenta circunstância ou caracteriza.
 !l A ordem da frase pode mudar: "Chegaram os documentos" continua tendo documentos como sujeito.
+!m
 | Termo | Pergunta ou teste | Exemplo | Armadilha |
 |---|---|---|---|
 | Sujeito | Quem/o que concorda com o verbo? | Chegaram os pedidos | Pode vir depois do verbo |
@@ -43,8 +47,10 @@ Identifique predicado verbal (núcleo verbo de ação), nominal (núcleo predica
 >fcc DPE-AM 2023, q. 10, e 2022, q. 4: equivalência de função sintática. Encontre o verbo e seu sujeito, mesmo em ordem invertida.
 
 ## Concordância verbal
+!p alta
 !s O verbo concorda com o núcleo do sujeito, salvo regras próprias dos impessoais.
 !l Não conte a última palavra: descubra quem pratica ou recebe a ação.
+!m
 | Regra | Gatilho | Exemplo | Armadilha |
 |---|---|---|---|
 | Sujeito simples | Núcleo | A lista de pedidos chegou | Não concordar com pedidos |
@@ -61,8 +67,10 @@ Com sujeito composto posposto, em regra admite-se concordância plural ou com n�
 >mnem HAVER = EXISTIR? Haver fica parado; existir varia. FAZER tempo também fica parado.
 
 ## Concordância nominal e pronomes
+!p alta
 !s Nomes concordam em gênero e número; advérbios ficam invariáveis.
 !l "Meia hora" é metade; "meio cansada" significa um pouco.
+!m
 | Regra | Gatilho | Exemplo | Armadilha |
 |---|---|---|---|
 | Anexo | Adjetivo | Seguem anexas as cópias | Em anexo é invariável |
@@ -71,6 +79,7 @@ Com sujeito composto posposto, em regra admite-se concordância plural ou com n�
 | Meio | Metade/adjetivo ou advérbio | meia folha; meio cansadas | Não "meias cansadas" |
 | Menos | Advérbio/pronome | menos faltas | Nunca "menas" |
 | Proibido | Nome determinado | É proibida a entrada | Sem determinação: É proibido entrada |
+!m
 Na colocação pronominal, palavras atrativas como não, que relativo, certos advérbios sem pausa e conjunções subordinativas favorecem/exigem próclise: "não me avisou", "o pedido que me enviou". A ênclise ocorre em "entregou-me". Com futuro do indicativo sem fator atrativo, a mesóclise é a forma tradicional: "enviar-lhe-ei". Evite iniciar oração formal com pronome oblíquo átono. Pronomes relativos: onde para lugar; em que/no qual para relações com a preposição em; cujo indica posse e não admite artigo imediatamente depois.
 >peg "O setor onde trabalho" é adequado; "o assunto onde conversamos", em norma-padrão, pede outra relação: o assunto sobre o qual conversamos.
 

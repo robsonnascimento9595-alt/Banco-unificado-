@@ -7,9 +7,11 @@
 O edital pede **conceito, tipos e formas de controle; interno e externo; prévio, concomitante e posterior; parlamentar; pelos tribunais de contas; jurisdicional; e os meios de controle jurisdicional**.
 
 ## Conceito e finalidade
+!p media
 !s Verificar se tudo está dentro da lei e do interesse público, e corrigir o que não está.
 !l Não é só punir: é evitar e consertar o erro.
 
+!m
 **Controle da Administração** é o poder de **fiscalização e correção** exercido por ela mesma, pelo Legislativo e pelo Judiciário, para garantir atuação conforme a **lei** e o **interesse público**.
 
 É um **poder-dever**: quem tem a competência não pode renunciar a ela.
@@ -17,9 +19,11 @@ O edital pede **conceito, tipos e formas de controle; interno e externo; prévio
 >fcc **DPE-AM/2023**: o controle dos atos da Administração pode ser feito pelo **Judiciário**, pelo **Legislativo** ou pelo **próprio Executivo**.
 
 ## Classificação do controle
+!p alta
 !s Separe por quem controla, quando controla, o que analisa e qual a relação.
 !l Quem? Quando? O quê? Com que poder?
 
+!m
 | Critério | Tipos |
 |---|---|
 | **Origem** | **interno** × **externo** × **popular** |
@@ -29,15 +33,18 @@ O edital pede **conceito, tipos e formas de controle; interno e externo; prévio
 | **Iniciativa** | **de ofício** × **provocado** |
 
 ## Quanto à origem: interno, externo e popular
+!p alta
 !s Interno é dentro do mesmo Poder. Externo é de um Poder sobre outro. Popular é do cidadão.
 !l Interno: a própria família confere. Externo: o vizinho confere. Popular: o dono do dinheiro confere.
 
+!m
 | Tipo | Quem | Exemplo |
 |---|---|---|
 | **Interno** | o **mesmo Poder** | controladoria do Executivo sobre um órgão do Executivo |
 | **Externo** | **outro Poder** | Legislativo, com o Tribunal de Contas; Judiciário |
 | **Popular** (social) | o **cidadão** | ação popular, denúncia ao Tribunal de Contas |
 
+!m
 >lei CF, art. 74: os Poderes Legislativo, Executivo e Judiciário manterão, de forma **integrada**, sistema de **controle interno**. Finalidades: **avaliar** metas do plano plurianual e a execução de programas e orçamentos; **comprovar** a legalidade e **avaliar** os resultados quanto à **eficácia e eficiência**; **controlar operações de crédito, avais e garantias**, direitos e haveres da União; e **apoiar o controle externo**.
 
 >fcc MPE-AP/2026: controlar **operações de crédito, avais e garantias**, bem como direitos e haveres da União, é finalidade do controle **interno**.
@@ -47,9 +54,11 @@ O edital pede **conceito, tipos e formas de controle; interno e externo; prévio
 >peg Controle interno **não** é subordinado ao externo. Ele o **apoia**.
 
 ## Quanto ao momento: prévio, concomitante e posterior
+!p media
 !s Antes, durante ou depois.
 !l Conferir a moto antes de sair, olhar o painel no caminho e revisar no fim do dia.
 
+!m
 | Momento | Quando | Exemplo |
 |---|---|---|
 | **Prévio** (*a priori*, preventivo) | **antes** do ato | Senado aprovar a escolha de um dirigente |
@@ -59,9 +68,11 @@ O edital pede **conceito, tipos e formas de controle; interno e externo; prévio
 >peg O Judiciário atua, em regra, **depois**. Mas pode agir **antes**, no mandado de segurança **preventivo**.
 
 ## Quanto ao aspecto: legalidade e mérito
+!p alta
 !s Legalidade: está na lei? Mérito: é conveniente?
 !l "Pode?" é legalidade. "Vale a pena?" é mérito.
 
+!m
 | **Legalidade** | **Mérito** |
 |---|---|
 | conformidade com o **ordenamento** | **conveniência e oportunidade** |
@@ -73,9 +84,11 @@ O edital pede **conceito, tipos e formas de controle; interno e externo; prévio
 >peg O Judiciário **não revoga** ato do Executivo. Ele **anula**.
 
 ## Quanto à amplitude: hierárquico e finalístico
+!p alta
 !s Hierárquico é chefe sobre subordinado. Finalístico é ente sobre a entidade da indireta.
 !l Chefe manda. Tutor só confere se o combinado está sendo cumprido.
 
+!m
 | **Hierárquico** | **Finalístico** (tutela, supervisão ministerial) |
 |---|---|
 | há **subordinação** | há só **vinculação** |
@@ -86,11 +99,14 @@ O edital pede **conceito, tipos e formas de controle; interno e externo; prévio
 >peg Não existe **hierarquia** entre a administração direta e a indireta.
 
 ## Controle administrativo
+!p alta
 !s É a Administração revendo os próprios atos, sozinha ou porque alguém pediu.
 !l Você recorre, e o próprio órgão corrige.
 
+!m
 Baseia-se na **autotutela**: anular os ilegais e revogar os inconvenientes (Súmula 473 do STF). Pode ser **de ofício** ou por **provocação**.
 
+!m
 | Meio | O que é |
 |---|---|
 | **Direito de petição** | pedido a qualquer autoridade, **sem taxa** (CF, art. 5º, XXXIV, "a") |
@@ -106,11 +122,13 @@ Baseia-se na **autotutela**: anular os ilegais e revogar os inconvenientes (Súm
 >dout Jurisprudência: é **inconstitucional** exigir **depósito ou arrolamento prévio** de dinheiro ou bens para recorrer administrativamente (**Súmula Vinculante 21**).
 
 ## Controle parlamentar (legislativo)
+!p alta
 !s O Legislativo fiscaliza o Executivo, mas só nos casos previstos na Constituição.
 !l Os representantes do povo podem chamar o ministro para explicar, investigar e barrar excessos.
 
 Divide-se em **político** (feito pelas Casas) e **financeiro** (com o Tribunal de Contas).
 
+!m
 | Instrumento | Base |
 |---|---|
 | **Sustar** atos normativos que **exorbitem** do poder regulamentar ou da delegação | CF, art. 49, V |
@@ -124,11 +142,13 @@ Divide-se em **político** (feito pelas Casas) e **financeiro** (com o Tribunal 
 
 >peg O Congresso **susta** o ato normativo. **Não revoga nem anula.**
 
+!m
 **CPI** exige requerimento de **1/3** dos membros, **fato determinado** e **prazo certo**. As conclusões vão ao **Ministério Público**, se for o caso.
 
 >peg CPI **não** condena, **não** decreta prisão preventiva e **não** determina **interceptação telefônica**. Pode quebrar sigilo bancário, fiscal e de **registros** telefônicos, com fundamentação.
 
 ## Controle pelos tribunais de contas
+!p alta
 !s O Tribunal de Contas ajuda o Legislativo a fiscalizar o dinheiro público.
 !l É o contador do povo: confere, julga contas e aplica multa.
 
@@ -140,6 +160,7 @@ Divide-se em **político** (feito pelas Casas) e **financeiro** (com o Tribunal 
 
 **Competências que mais caem** (art. 71):
 
+!m
 | Verbo | O que faz | Inciso |
 |---|---|---|
 | **Apreciar** | contas do **chefe do Executivo**, com **parecer prévio** em **60 dias** | inciso 1 |
@@ -153,9 +174,11 @@ Divide-se em **político** (feito pelas Casas) e **financeiro** (com o Tribunal 
 
 **Ato e contrato têm regras diferentes:**
 
+!m
 - **Ato**: o Tribunal de Contas **susta** diretamente e comunica à Câmara e ao Senado.
 - **Contrato**: quem susta é o **Congresso**. Se Congresso ou Executivo não agirem em **90 dias**, o Tribunal **decide** (art. 71, §§ 1º e 2º).
 
+!m
 >lei CF, art. 71, § 3º: a decisão que imputa **débito ou multa** tem eficácia de **título executivo** (extrajudicial).
 
 >fcc AL-MS/2026: o Legislativo, com auxílio dos Tribunais de Contas, aprecia a **legalidade e a economicidade** de licitações e contratos.
@@ -169,11 +192,13 @@ Divide-se em **político** (feito pelas Casas) e **financeiro** (com o Tribunal 
 >dout Jurisprudência: **Súmula Vinculante 3** garante contraditório nos processos do TCU que possam anular ou revogar ato benéfico, **exceto** na apreciação inicial de aposentadoria, reforma e pensão. No **Tema 445**, o STF fixou **5 anos** para o Tribunal julgar a legalidade da concessão inicial, contados da **chegada** do processo.
 
 ## Controle jurisdicional
+!p media
 !s O juiz verifica se o ato é legal, quando alguém pede.
 !l O juiz não escolhe no lugar do prefeito. Ele diz se a escolha está dentro da lei.
 
 >lei CF, art. 5º, XXXV: a lei não excluirá da apreciação do Poder Judiciário **lesão ou ameaça** a direito.
 
+!m
 - O Brasil adota a **unidade de jurisdição** (sistema **inglês**): só o Judiciário decide com **definitividade**.
 - O sistema **francês** (contencioso administrativo) tem tribunais administrativos próprios. **Não** é o nosso.
 - Atua **por provocação**, nunca de ofício.
@@ -182,9 +207,11 @@ Divide-se em **político** (feito pelas Casas) e **financeiro** (com o Tribunal 
 >peg Em regra, **não** é preciso esgotar a via administrativa para ir à Justiça. Exceções citadas: **justiça desportiva** (CF, art. 217, § 1º), **habeas data** (prova da recusa) e **reclamação** contra ato que contraria súmula vinculante.
 
 ## Meios de controle jurisdicional
+!p alta
 !s Cada ação tem um objetivo: liberdade, informação, direito certo, falta de norma ou patrimônio público.
 !l Preso ilegalmente? HC. Quer seus dados? HD. Direito provado e negado? MS.
 
+!m
 | Ação | Protege | Quem propõe | Detalhe |
 |---|---|---|---|
 | **Habeas corpus** | **locomoção** | qualquer pessoa | gratuito |

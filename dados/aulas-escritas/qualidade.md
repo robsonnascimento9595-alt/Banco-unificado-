@@ -7,6 +7,7 @@
 O edital fala em **qualidade na Administração Pública**. A FCC cobra **princípios**, **autores** e, principalmente, **ferramentas**: dá um problema e pergunta qual usar.
 
 ## Conceito e evolução
+!p alta
 !s Primeiro se inspecionava no fim. Depois se controlava o processo. Hoje todos cuidam da qualidade, o tempo todo.
 !l Antes: ver o prato pronto. Depois: cuidar da cozinha. Hoje: todo mundo cuida, do estoque ao garçom.
 
@@ -17,18 +18,22 @@ O edital fala em **qualidade na Administração Pública**. A FCC cobra **princ�
 | **Garantia da qualidade** | **sistema** | prevenir falhas |
 | **Qualidade total** | **toda a organização** e o cliente | melhoria contínua |
 
+!m
 **Gestão da Qualidade Total (TQM)** traz: foco no **cliente**, **melhoria contínua** (*kaizen*), participação de **todos**, liderança da cúpula, decisão com base em **fatos**, prevenção em vez de correção e padronização.
 
 >fcc AL-MS/2026: sistema de gestão da qualidade tem como característica **a padronização e a melhoria contínua**.
 
 >peg Qualidade total **não** é tarefa só do "setor de qualidade". É de **todos**.
 
+!m
 >dout **Kaizen** é melhoria **gradual e contínua**. **Reengenharia** é mudança **radical**, que redesenha o processo do zero. A banca opõe as duas.
 
 ## Os autores da qualidade
+!p media
 !s Deming: 14 pontos e PDCA. Juran: trilogia. Crosby: zero defeito. Ishikawa: espinha de peixe.
 !l Associe cada nome a uma palavra só.
 
+!m
 | Autor | Ideia-chave |
 |---|---|
 | **Shewhart** | controle estatístico; criou o ciclo que virou PDCA |
@@ -44,9 +49,11 @@ O edital fala em **qualidade na Administração Pública**. A FCC cobra **princ�
 >comp Outros pontos de Deming que caem: eliminar a dependência da **inspeção em massa**, eliminar o **medo**, derrubar barreiras entre setores e eliminar **cotas numéricas**.
 
 ## Ciclo PDCA
+!p alta
 !s Planeje, faça, confira e aja. Depois recomece melhor.
 !l Planejou a rota, fez, viu que atrasou e ajustou para amanhã.
 
+!m
 | Fase | Inglês | O que faz |
 |---|---|---|
 | **P** | *Plan* | define metas e o método |
@@ -54,14 +61,17 @@ O edital fala em **qualidade na Administração Pública**. A FCC cobra **princ�
 | **C** | *Check* | compara resultado com meta |
 | **A** | *Act* | corrige desvios ou **padroniza** o que deu certo |
 
+!m
 >peg Treinar pessoas fica no **D**, não no P. **Padronizar** o que funcionou fica no **A**.
 
 >dout **PDCA** melhora; **SDCA** mantém. No SDCA, o S é de *standardize* (padronizar).
 
 ## Ferramentas da qualidade
+!p alta
 !s Cada ferramenta responde a uma pergunta: qual causa? o que priorizar? como é o fluxo?
 !l É a caixa de ferramentas: não se aperta parafuso com martelo.
 
+!m
 | Ferramenta | Serve para | Gatilho |
 |---|---|---|
 | **Diagrama de Ishikawa** (espinha de peixe, causa e efeito, 6M) | achar **causas** de um problema | causa e efeito |
@@ -84,6 +94,7 @@ Essas são as **sete ferramentas básicas**.
 
 **Outras muito cobradas:**
 
+!m
 - **Brainstorming**: gerar muitas ideias, sem crítica na hora.
 - **5W2H**: plano de ação.
 - **GUT**: prioridade por gravidade, urgência e tendência.
@@ -91,6 +102,7 @@ Essas são as **sete ferramentas básicas**.
 - **Benchmarking**: comparar-se com os **melhores** e aprender com eles.
 - **Seis Sigma**: reduzir a **variação** e os defeitos com estatística (DMAIC: definir, medir, analisar, melhorar, controlar).
 
+!m
 | 5S | Senso de |
 |---|---|
 | **Seiri** | **utilização** (descarte) |
@@ -102,6 +114,7 @@ Essas são as **sete ferramentas básicas**.
 >peg **Benchmarking** não é copiar às cegas nem espionar. É aprender com a referência e **adaptar**.
 
 ## Qualidade em serviços
+!p media
 !s Serviço não se guarda nem se vê antes. Por isso, a qualidade depende de quem atende.
 !l Não dá para estocar um bom atendimento.
 
@@ -114,6 +127,7 @@ Características do serviço:
 
 O modelo **SERVQUAL** avalia a diferença entre o que o usuário **espera** e o que **percebe**, em cinco dimensões:
 
+!m
 | Dimensão | O que é |
 |---|---|
 | **Confiabilidade** | cumprir o prometido, sem erro |
@@ -129,11 +143,13 @@ O modelo **SERVQUAL** avalia a diferença entre o que o usuário **espera** e o 
 >comp SERVQUAL não está no edital com esse nome, mas ajuda no tema.
 
 ## Qualidade no setor público
+!p alta
 !s No serviço público, o usuário é cidadão. Qualidade é direito, não estratégia de venda.
 !l O assistido não escolheu a loja. Ele tem direito ao serviço.
 
 Diferenças em relação à empresa privada:
 
+!m
 | Setor privado | Setor público |
 |---|---|
 | busca **lucro** e competição | busca o **interesse público** |
@@ -146,6 +162,7 @@ Diferenças em relação à empresa privada:
 >peg "O setor público não pode usar ferramentas da iniciativa privada" está errado. Pode, com **adaptação**.
 
 ## Programas de qualidade no Brasil
+!p baixa
 !s Uma linha do tempo de programas federais: 1990, 1995, 1999 e 2005, quando nasceu o GesPública.
 !l Mudou o nome, mas a ideia ficou: atender melhor o cidadão com menos burocracia.
 
@@ -165,6 +182,7 @@ O **GesPública** uniu o PQSP ao programa de desburocratização. Foi **revogado
 >comp Decore a ideia, não a lista inteira. O edital fala em qualidade, não cita o GesPública.
 
 ## Atendimento e simplificação
+!p baixa
 !s Pedir menos papel, confiar no cidadão e não exigir documento que o governo já tem.
 !l Se o órgão já tem seu dado, não pode mandar você buscar de novo.
 

@@ -85,6 +85,7 @@ Cada questão tem os campos:
 
 - Teoria completa como alternativa à videoaula. **Concluir pela leitura vale igual a concluir pelo vídeo**: as duas gravam `bu3-vtrilhaDone` (`1` = vídeo, `'leitura'` = leitura). Não crie outro progresso paralelo.
 - Texto em `dados/aulas-escritas/<id>.md`; o `<id>` é o da etapa em `videos.json` (trilha principal). Metadados (edital, questões, materiais, referências) em `catalogo.json`.
+- Prioridade de estudo (26/12/2026): em cada seção substantiva, use `!p alta`, `!p media` ou `!p baixa` logo após o título. Use `!m` imediatamente antes do trecho original que merece memorização (regra, tabela, lista ou macete), sem reescrever o parágrafo. Classificação didática conforme o edital, importância conceitual e questões reais já documentadas; nunca garantir cobrança ou inventar incidência. Não confundir apoio com matéria obrigatória.
 - Sintaxe: `## Seção`; `!s` (explicar simples) e `!l` (explicar para leigo) logo abaixo; tabelas com `|`; caixas `>ex`, `>fcc`, `>peg`, `>mnem`, `>dout`, `>lei`, `>comp` (complementar), `>nc` (NÃO CONFIRMADO).
 - Depois de editar: suba `versao` no catálogo, rode `node ferramentas/aulas-escritas.cjs` (valida e gera `indice.js`) e aumente o `?v=` de `indice.js` em `index.html` e `lei-offline.js`.
 - Mudar um parágrafo apaga só as marcas de caneta e marca-texto daquele parágrafo. Evite reescrever texto sem necessidade.

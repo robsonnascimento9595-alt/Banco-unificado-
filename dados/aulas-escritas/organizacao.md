@@ -9,11 +9,13 @@ O edital pede **princípios, centralização, descentralização, concentração
 Três perguntas resolvem quase tudo: **tem personalidade jurídica própria? é de direito público ou privado? é criada ou autorizada por lei?**
 
 ## Princípios expressos: LIMPE
+!p alta
 !s Legalidade, impessoalidade, moralidade, publicidade e eficiência.
 !l Seguir a lei, não favorecer ninguém, agir com honestidade, mostrar o que faz e fazer bem.
 
 >lei CF, art. 37, caput: a administração pública **direta e indireta** de **qualquer dos Poderes** da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de **legalidade, impessoalidade, moralidade, publicidade e eficiência**.
 
+!m
 | Princípio | Ideia | Gatilho |
 |---|---|---|
 | **Legalidade** | só faz o que a lei **autoriza** | lei |
@@ -29,9 +31,11 @@ Três perguntas resolvem quase tudo: **tem personalidade jurídica própria? é 
 >peg Proibir nome e imagem do governante em propaganda (CF, art. 37, § 1º) é **impessoalidade**.
 
 ## Princípios implícitos
+!p alta
 !s Não estão no caput do art. 37, mas valem do mesmo jeito.
 !l Eles são as regras que todo mundo segue, mesmo sem placa.
 
+!m
 | Princípio | Ideia |
 |---|---|
 | **Supremacia do interesse público** | o interesse coletivo prevalece sobre o particular |
@@ -51,9 +55,11 @@ Três perguntas resolvem quase tudo: **tem personalidade jurídica própria? é 
 >peg **Autotutela** é sobre os **próprios** atos. **Tutela** é sobre **outra** pessoa jurídica. A banca troca.
 
 ## Centralização, descentralização e desconcentração
+!p alta
 !s Centralizar é fazer direto. Descentralizar é passar para outra pessoa. Desconcentrar é dividir em setores.
 !l Fazer a entrega você mesmo, contratar outra empresa ou dividir a sua equipe em duplas.
 
+!m
 | | O que é | Pessoas envolvidas |
 |---|---|---|
 | **Centralização** | o ente faz **diretamente**, por seus órgãos | **uma** |
@@ -61,6 +67,7 @@ Três perguntas resolvem quase tudo: **tem personalidade jurídica própria? é 
 | **Concentração** | sem divisão interna: **um só** órgão | uma |
 | **Desconcentração** | divide a competência **internamente**, entre **órgãos** | **uma** |
 
+!m
 | **Desconcentração** | **Descentralização** |
 |---|---|
 | mesma pessoa jurídica | outra pessoa |
@@ -74,6 +81,7 @@ Três perguntas resolvem quase tudo: **tem personalidade jurídica própria? é 
 
 **Tipos de descentralização:**
 
+!m
 | Tipo | O que passa | Como | Exemplo |
 |---|---|---|---|
 | Por **serviços** (outorga) | **titularidade e execução** | **lei** | autarquia |
@@ -83,6 +91,7 @@ Três perguntas resolvem quase tudo: **tem personalidade jurídica própria? é 
 >peg Uma autarquia também pode se **desconcentrar**, criando seus próprios departamentos.
 
 ## Administração direta e órgãos públicos
+!p media
 !s Direta são os entes e seus órgãos. Órgão não tem personalidade jurídica.
 !l A secretaria não tem CNPJ de dona: quem responde é o Estado.
 
@@ -90,6 +99,7 @@ Três perguntas resolvem quase tudo: **tem personalidade jurídica própria? é 
 
 >fcc **DPE-AM/2022**: integram a administração direta as **secretarias**.
 
+!m
 **Órgão** é centro de competência **sem personalidade jurídica**. Pela **teoria do órgão** (Otto Gierke), a vontade do agente é **imputada** à pessoa jurídica.
 
 | Órgão | Posição | Exemplo |
@@ -106,11 +116,13 @@ Três perguntas resolvem quase tudo: **tem personalidade jurídica própria? é 
 >comp Criar e extinguir órgão depende de **lei** (CF, arts. 48, XI, e 61, § 1º, II, "e"). Por decreto, o chefe do Executivo só organiza, sem aumentar despesa nem criar ou extinguir órgão (art. 84, VI, "a").
 
 ## Administração indireta: características comuns
+!p alta
 !s São pessoas jurídicas separadas, com patrimônio próprio, criadas ou autorizadas por lei.
 !l Têm CNPJ, dinheiro e chefia próprios, mas continuam vinculadas ao governo.
 
 Todas têm:
 
+!m
 - **personalidade jurídica** própria;
 - **autonomia** administrativa e financeira (não política);
 - criação **por lei** ou **autorizada** em lei;
@@ -118,6 +130,7 @@ Todas têm:
 - **vinculação** ao ente, com **controle finalístico**, sem subordinação;
 - exigência de **concurso** e, em regra, de **licitação**.
 
+!m
 >lei CF, art. 37, XIX: somente por **lei específica** poderá ser **criada autarquia** e **autorizada** a instituição de empresa pública, de sociedade de economia mista e de fundação, cabendo à **lei complementar**, neste último caso, definir as áreas de sua atuação.
 
 >mnem **FASE**: **F**undações, **A**utarquias, **S**ociedades de economia mista, **E**mpresas públicas.
@@ -125,11 +138,14 @@ Todas têm:
 >peg Autarquia: a lei **cria**. Estatais: a lei **autoriza**, e o nascimento vem com o **registro**. Essa troca é clássica.
 
 ## Autarquias
+!p alta
 !s Pessoa jurídica de direito público, criada por lei, para atividade típica do Estado.
 !l É um pedaço do Estado que ganhou vida própria: INSS, Detran em muitos Estados.
 
+!m
 **Autarquia** é pessoa jurídica de **direito público**, **criada por lei específica**, para exercer **atividade típica** da Administração.
 
+!m
 - bens **públicos**: impenhoráveis, imprescritíveis;
 - **imunidade** tributária recíproca, nas finalidades essenciais (CF, art. 150, § 2º);
 - pagamento por **precatórios**;
@@ -141,9 +157,11 @@ Todas têm:
 >peg **Autoadministração** não é autonomia **política**. Autarquia **não** cria leis.
 
 ## Agências reguladoras e executivas
+!p media
 !s Reguladora é autarquia especial que fiscaliza um setor. Executiva é título dado a quem assina contrato de gestão.
 !l A reguladora é o juiz do jogo. A executiva é um "selo" de gestão.
 
+!m
 | **Agência reguladora** | **Agência executiva** |
 |---|---|
 | **autarquia** de regime **especial** | **qualificação** dada a autarquia ou fundação |
@@ -158,11 +176,13 @@ Na esfera federal, os dirigentes das reguladoras são indicados pelo Presidente,
 >lei Lei 13.848/2019 (reguladoras federais); Lei 9.649/1998, arts. 51 e 52 (executivas).
 
 ## Fundações públicas
+!p media
 !s É um patrimônio destinado a um fim social, como pesquisa, saúde ou cultura.
 !l O foco não é uma equipe nem um lucro: é o dinheiro e os bens a serviço de uma causa.
 
 **Fundação** é patrimônio **personalizado**, voltado a **fim social**, sem lucro.
 
+!m
 | De direito **público** | De direito **privado** |
 |---|---|
 | **criada** por lei, como autarquia ("autarquia fundacional") | **autorizada** por lei e registrada |
@@ -173,9 +193,11 @@ Na esfera federal, os dirigentes das reguladoras são indicados pelo Presidente,
 >ex Funai e IBGE são fundações federais.
 
 ## Empresas públicas e sociedades de economia mista
+!p alta
 !s As duas são de direito privado. Muda o dinheiro, a forma e onde são julgadas.
 !l Empresa pública: só dinheiro público (Correios, Caixa). Economia mista: tem sócio particular (Banco do Brasil, Petrobras).
 
+!m
 | | **Empresa pública** | **Sociedade de economia mista** |
 |---|---|---|
 | Personalidade | direito **privado** | direito **privado** |
@@ -197,9 +219,11 @@ Em comum: criação **autorizada** por lei, **concurso**, **empregados** regidos
 >dout Jurisprudência: no Tema 1022, o STF decidiu que a estatal deve **motivar**, em ato formal, a demissão de empregado admitido por **concurso**. Não se exige processo administrativo.
 
 ## Quadro geral da administração indireta
+!p alta
 !s Quatro entidades, quatro linhas.
 !l Tape as colunas e refaça de memória.
 
+!m
 | Entidade | Personalidade | Lei | Pessoal | Bens |
 |---|---|---|---|---|
 | **Autarquia** | pública | **cria** | servidores | públicos |
@@ -211,11 +235,13 @@ Em comum: criação **autorizada** por lei, **concurso**, **empregados** regidos
 *Bens usados diretamente no serviço público têm proteção especial.
 
 ## Consórcio público
+!p media
 !s Entes se juntam para fazer algo em conjunto, como tratar lixo ou saúde regional.
 !l Três prefeituras dividem o custo de um hospital.
 
 >lei Lei 11.107/2005: contrata-se entre **entes federados**, para objetivos comuns, após **protocolo de intenções** ratificado por **lei**.
 
+!m
 | Forma | Personalidade |
 |---|---|
 | **Associação pública** | direito **público**; integra a indireta de **todos** os entes consorciados |
@@ -226,11 +252,13 @@ Em comum: criação **autorizada** por lei, **concurso**, **empregados** regidos
 >peg A União só participa de consórcio com Municípios se também participar o **Estado** em cujo território eles estejam (art. 1º, § 2º).
 
 ## Entidades paraestatais: o terceiro setor
+!p media
 !s São particulares sem fins lucrativos que ajudam o Estado. Não fazem parte da Administração.
 !l A ONG que faz o bem com apoio do governo não vira governo.
 
 Caminham **ao lado** do Estado. **Não integram** a administração direta nem a indireta.
 
+!m
 | Entidade | Vínculo com o Estado | Detalhe |
 |---|---|---|
 | **Serviços sociais autônomos** (Sistema S) | lei; contribuições | Sesc, Senai, Sebrae |

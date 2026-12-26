@@ -1634,6 +1634,23 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .ae-art{max-width:780px;margin:0 auto;font-family:var(--rd);font-size:var(--aefs,18px);line-height:1.7;color:var(--ink)}
 .ae-sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px}
 .ae-sec h3{font:800 1.28em/1.3 "Nunito Sans",sans-serif;margin:0 0 10px;text-wrap:balance}.ae-sec h4{font:800 1.05em/1.3 "Nunito Sans",sans-serif;margin:6px 0}
+
+/* Prioridade de estudo da teoria escrita: preserva o texto e os offsets das anotações. */
+.ae-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 10px;margin:0 0 10px}
+.ae-sec-head h3{margin:0;min-width:0;flex:0 1 auto;text-wrap:pretty}
+.ae-prio{display:inline-block;flex:none;border:1px solid currentColor;border-radius:5px;padding:3px 7px;font:800 11px/1.2 "Nunito Sans",sans-serif;vertical-align:middle;white-space:nowrap;letter-spacing:.02em}
+.ae-prio-alta{background:#fff0ed;color:#a22c25}.ae-prio-media{background:#fff5d9;color:#79500b}.ae-prio-baixa{background:#eff1f5;color:#485568}
+.ae-idx .ae-prio{margin-left:8px}
+.ae-prio-help{margin:0 auto 13px;max-width:780px;color:var(--mut);font:600 12px/1.5 "Nunito Sans",sans-serif}
+.ae-b.ae-memorizar{outline:2px solid #bb682d;outline-offset:4px;border-radius:4px;margin-top:1.8em;margin-bottom:1.2em;background:var(--card)}
+.ae-b.ae-memorizar::before{content:"MEMORIZAR";position:absolute;left:0;top:-1.7em;font:800 11px/1.2 "Nunito Sans",sans-serif;letter-spacing:.06em;color:#994815;pointer-events:none}
+.ae-b.ae-memorizar.ae-fala{outline:3px solid #7aa7ff}
+:root[data-theme=dark] .ae-prio-alta{background:#402223;color:#ffc0bb}
+:root[data-theme=dark] .ae-prio-media{background:#3b301c;color:#ffe0a0}
+:root[data-theme=dark] .ae-prio-baixa{background:#303646;color:#d6dfed}
+:root[data-theme=dark] .ae-b.ae-memorizar{outline-color:#e7a66c}
+:root[data-theme=dark] .ae-b.ae-memorizar::before{color:#ffc89d}
+
 .ae-exb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .ae-expl{background:var(--gold2);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .ae-nota textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);font:400 .95em/1.5 "Nunito Sans",sans-serif;margin-bottom:12px;box-sizing:border-box}
@@ -1904,8 +1921,8 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
 <script src="professor-lei.js?v=148-tematica-todos"></script>
 <script src="pos-simulado.js?v=3"></script>
-<script src="dados/aulas-escritas/indice.js?v=5"></script>
-<script src="aula-escrita.js?v=7"></script>
+<script src="dados/aulas-escritas/indice.js?v=6"></script>
+<script src="aula-escrita.js?v=8"></script>
 <script src="sync-privado.js?v=merge14-leitura"></script>
 <script type="application/json" id="cronogramas-dados">
 [

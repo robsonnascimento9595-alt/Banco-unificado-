@@ -6,8 +6,10 @@
 Primeiro descubra quais palavras se relacionam. Depois aplique a norma-padrão. A FCC normalmente pede a frase correta ou a justificativa do sinal no contexto.
 
 ## Regência verbal e nominal
+!p alta
 !s Cada verbo ou nome pode exigir determinada preposição, às vezes conforme o sentido.
 !l Quem obedece, obedece a alguém; quem prefere uma coisa, prefere a outra.
+!m
 | Regra | Gatilho | Exemplo | Armadilha |
 |---|---|---|---|
 | Assistir = ver | a | Assistiu ao curso | Assistir = prestar assistência pode ser direto |
@@ -24,8 +26,10 @@ Com relativas, leve a preposição exigida para antes do pronome: "o setor a que
 >fcc DPE-AM 2022, q. 13, exigiu equivalência de "em que" e "nos quais"; TRT-6 2025, q. 2, tratou de "de cujo uso". Reconheça a regência antes de trocar o relativo.
 
 ## Crase
+!p alta
 !s Crase: preposição a mais artigo a/as ou demonstrativo iniciado por a.
 !l Faça o teste masculino: se vira "ao", geralmente há "à" no feminino.
+!m
 | Regra | Gatilho | Exemplo | Armadilha |
 |---|---|---|---|
 | Obrigatória | a + artigo feminino | Referiu-se à lei | Teste: ao regulamento |
@@ -38,11 +42,14 @@ Com relativas, leve a preposição exigida para antes do pronome: "o setor a que
 | Após até | Até a/à entrada | Foi até a/à sede | Pode haver preposição facultativa |
 Para lugares: "vou à Bahia, volto da Bahia"; "vou a Manaus, volto de Manaus". Se determinado, pode admitir artigo: "à Manaus de antigamente". Casa sem especificação (própria residência) e terra em oposição a bordo frequentemente não admitem artigo: "voltei a casa"; "os marinheiros foram a terra". Com determinação: "à casa da irmã".
 >ex "Entreguei a ficha a candidata." Quem entrega algo entrega a alguém; se a candidata está determinada, escreva "Entreguei a ficha à candidata".
+!m
 >mnem Vou A, volto DA → crase há; volto DE → crase pra quê? Confirme sempre o contexto.
 
 ## Pontuação
+!p alta
 !s Vírgula separa elementos deslocados, intercalados, enumerados ou orações conforme a construção; não rompe a estrutura básica.
 !l Nunca separe o sujeito do seu verbo só porque o sujeito é longo.
+!m
 | Caso | Exemplo | Armadilha |
 |---|---|---|
 | Vocativo | Robson, revise o texto. | Não é sujeito |
@@ -54,13 +61,16 @@ Para lugares: "vou à Bahia, volto da Bahia"; "vou a Manaus, volto de Manaus". S
 | Relativa explicativa | Os candidatos, que estudaram, passaram. | Sugere todos no grupo |
 | Relativa restritiva | Os candidatos que estudaram passaram. | Seleciona apenas parte |
 | Orações com e | A equipe saiu, e a chefia ficou. | Sujeitos diferentes podem justificar vírgula; não sempre obrigatória |
+!m
 Não separe sujeito e predicado, verbo e complemento, nome e complemento sem motivo de intercalação. Orações adverbiais antecipadas geralmente vêm isoladas. Dois-pontos introduzem explicação, fala ou enumeração; ponto e vírgula separa itens complexos ou orações relacionadas; travessões e parênteses isolam inserções com efeitos próprios.
 >fcc DPE-AM 2023, q. 3 e 13, cobrou vírgula antes de e com sujeitos distintos e enumeração. AL-MS 2026, q. 7, e MPE-SE 2026, q. 9, cobraram vocativo; CPU-PE 2026, q. 10, elipse verbal.
 >peg Uma vírgula pode mudar o sentido: "Não, espere" é diferente de "Não espere".
 
 ## Ortografia e acentuação
+!p media
 !s Separe sílabas, identifique a tônica e aplique a regra; em grafia, use o significado.
 !l Acento depende de como a palavra é pronunciada e termina, não do tamanho.
+!m
 | Regra | Exemplo | Armadilha |
 |---|---|---|
 | Proparoxítona | público, jurídico | Todas acentuadas |

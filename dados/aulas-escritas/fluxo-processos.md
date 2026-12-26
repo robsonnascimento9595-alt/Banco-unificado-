@@ -7,13 +7,16 @@
 O edital cobra **administração e fluxo de processos** e também **administração direta, indireta e fundacional**. Aqui você estuda processos e estrutura. **Atos administrativos** ficam na trilha de Direito Administrativo.
 
 ## Conceito de processo
+!p alta
 !s Tem começo, meio e fim: entrada, transformação e saída.
 !l Ingrediente, preparo e prato pronto.
 
+!m
 **Processo** é um conjunto de **atividades inter-relacionadas** que transforma **entradas** (insumos) em **saídas** (produtos ou serviços) que têm **valor** para um cliente.
 
 **Fornecedor → entrada → transformação → saída → cliente**
 
+!m
 | Processo | Projeto |
 |---|---|
 | **contínuo** e repetitivo | **temporário**, com início e fim |
@@ -25,9 +28,11 @@ O edital cobra **administração e fluxo de processos** e também **administraç
 **Hierarquia do processo**, do maior ao menor: **macroprocesso → processo → subprocesso → atividade → tarefa**.
 
 ## Tipos de processo
+!p alta
 !s Primário entrega ao cidadão. De apoio ajuda os outros. Gerencial controla.
 !l Entregar é primário. Consertar a moto é apoio. Conferir as metas é gerencial.
 
+!m
 | Tipo | O que faz | Exemplo na Defensoria |
 |---|---|---|
 | **Primário** (finalístico, essencial) | entrega valor **direto** ao usuário | atendimento ao assistido |
@@ -39,15 +44,18 @@ O edital cobra **administração e fluxo de processos** e também **administraç
 >peg Processo de **suporte** é importante, mas não entrega valor **direto** ao cidadão.
 
 ## Gestão de processos e gestão por processos
+!p alta
 !s Uma cuida de alguns processos. A outra organiza a instituição toda em volta deles.
 !l Arrumar uma rota é uma coisa. Organizar a empresa inteira pela jornada do pedido é outra.
 
+!m
 | Gestão **de** processos | Gestão **por** processos |
 |---|---|
 | gerencia processos **específicos** | organiza **toda a organização** por processos |
 | visão mais **departamental** | visão **horizontal**, ponta a ponta |
 | melhoria pontual | foco no cliente e na integração |
 
+!m
 | Visão funcional (vertical) | Visão por processos (horizontal) |
 |---|---|
 | foco no **setor** e no chefe | foco no **cliente** e no resultado |
@@ -58,11 +66,13 @@ O edital cobra **administração e fluxo de processos** e também **administraç
 >peg A gestão por processos **não elimina** os departamentos. Ela **integra** o trabalho entre eles.
 
 ## Ciclo BPM
+!p alta
 !s Planejar, analisar, desenhar, implementar, monitorar e melhorar. Depois recomeça.
 !l É o PDCA aplicado ao caminho do trabalho.
 
 **BPM** (*Business Process Management*, gerenciamento de processos de negócio) trabalha em **ciclo contínuo**:
 
+!m
 1. **Planejamento**
 2. **Análise** do processo atual
 3. **Desenho** do processo futuro
@@ -72,6 +82,7 @@ O edital cobra **administração e fluxo de processos** e também **administraç
 
 >fcc CPU-PE/2026: o uso de **KPIs** (indicadores-chave de desempenho) é próprio da etapa de **monitoramento**.
 
+!m
 | **AS-IS** | **TO-BE** |
 |---|---|
 | como o processo **é** hoje | como ele **deve ser** |
@@ -80,6 +91,7 @@ O edital cobra **administração e fluxo de processos** e também **administraç
 >mnem **AS-IS** = "assim é". **TO-BE** = "vai ser".
 
 ## Mapeamento e fluxograma
+!p alta
 !s Mapear é desenhar o caminho do trabalho para enxergar gargalos.
 !l Você desenha a rota e vê onde sempre trava.
 
@@ -87,6 +99,7 @@ O edital cobra **administração e fluxo de processos** e também **administraç
 
 O **fluxograma** é a representação **gráfica** da **sequência** do processo.
 
+!m
 | Símbolo | Significado |
 |---|---|
 | Oval (terminal) | **início ou fim** |
@@ -105,9 +118,11 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 >ex Atendimento: chega o assistido (oval) → triagem (retângulo) → "tem os documentos?" (losango) → sim: agenda; não: orienta e volta. O desenho mostra que metade volta por falta de documento. Melhoria: avisar a lista antes.
 
 ## Melhoria de processos
+!p media
 !s Melhorar aos poucos é kaizen. Redesenhar tudo é reengenharia.
 !l Ajustar a rota todo dia ou jogar o mapa fora e fazer outro.
 
+!m
 | Melhoria contínua (kaizen) | Reengenharia |
 |---|---|
 | **gradual** | **radical** |
@@ -122,9 +137,11 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 >comp **Capacidade**: aumentar a capacidade de atendimento **reduz a espera** e **aumenta o custo operacional**. A CPU-PE/2026 cobrou essa relação.
 
 ## Processo decisório
+!p media
 !s Decisão programada é de rotina. Não programada é de situação nova.
 !l Trocar óleo é programada. Decidir o que fazer com a ponte caída é não programada.
 
+!m
 | **Decisão programada** | **Decisão não programada** |
 |---|---|
 | rotineira, repetitiva | nova, única |
@@ -136,9 +153,11 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 >comp Tema de apoio, não listado no edital.
 
 ## Controle interno no processo
+!p media
 !s É o conjunto de cuidados dentro do próprio órgão para reduzir riscos.
 !l Uma pessoa pede, outra autoriza, outra paga. Assim ninguém faz tudo sozinho.
 
+!m
 **Controle interno** é um processo integrado, feito pela direção e pelos servidores, para tratar **riscos** e dar **segurança razoável** de que os objetivos serão atingidos: **operacionais**, de **divulgação** e de **conformidade**.
 
 >fcc MPE-AP/2026: objetivo de **conformidade** = cumprimento de **leis e regulamentos**.
@@ -146,9 +165,11 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 >peg Garantia **razoável**, nunca **absoluta**.
 
 ## Estrutura organizacional
+!p alta
 !s É o desenho de quem faz o quê e quem responde a quem.
 !l Tem empresa dividida por função, por região, por projeto ou misturada.
 
+!m
 | Tipo | Como é | Vantagem | Problema |
 |---|---|---|---|
 | **Linear** | autoridade única e direta | simples, clara | rígida |
@@ -162,6 +183,7 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 
 >peg A matricial **quebra a unidade de comando**: a pessoa responde ao gerente funcional **e** ao do projeto.
 
+!m
 **Departamentalização** é o critério de agrupamento: funcional, por produto ou serviço, geográfica, por clientela, por processo e por projeto.
 
 >fcc AL-MS/2026: quem executa não deve ser do mesmo departamento de quem fiscaliza → princípio da **separação do controle**.
@@ -175,6 +197,7 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 >fcc MPE-PI/2025: **cadeia escalar** é a linha de comando **do mais alto executivo aos níveis inferiores**.
 
 ## Administração direta, indireta e fundacional
+!p alta
 !s Direta são os órgãos do próprio ente. Indireta são entidades com personalidade própria. Fundacional são as fundações.
 !l A Secretaria é a própria casa. A autarquia é um filho que mora sozinho, com CPF próprio.
 
@@ -184,6 +207,7 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 | Personalidade | o **órgão não tem** | **têm** personalidade própria |
 | Exemplo | ministérios, secretarias | autarquias, fundações, empresas públicas, sociedades de economia mista |
 
+!m
 | Entidade | Personalidade | Criação | Ideia |
 |---|---|---|---|
 | **Autarquia** | direito **público** | **criada** por lei específica | atividade típica de Estado |
@@ -193,6 +217,7 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 
 >lei CF, art. 37, XIX: somente por **lei específica** poderá ser **criada autarquia** e **autorizada** a instituição de empresa pública, de sociedade de economia mista e de fundação, cabendo à **lei complementar**, no caso da fundação, definir as áreas de atuação.
 
+!m
 | **Desconcentração** | **Descentralização** |
 |---|---|
 | divide dentro da **mesma** pessoa jurídica | passa para **outra** pessoa |
@@ -206,6 +231,7 @@ O **fluxograma** é a representação **gráfica** da **sequência** do processo
 >comp O aprofundamento está na trilha de **Direito Administrativo → Organização administrativa**.
 
 ## Redes e cadeia logística
+!p baixa
 !s Redes são órgãos cooperando. Logística é fazer o material certo chegar na hora certa.
 !l Ninguém resolve tudo sozinho: cada um faz uma parte.
 

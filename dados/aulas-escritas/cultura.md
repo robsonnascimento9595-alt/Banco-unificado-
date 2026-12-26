@@ -7,9 +7,11 @@
 O edital cobra **cultura organizacional**. A FCC costuma perguntar os **níveis** (Schein), os **elementos** (ritos, heróis, artefatos) e a diferença entre **cultura e clima**.
 
 ## Conceito e características
+!p alta
 !s A cultura é aprendida, compartilhada e passada adiante. Dá identidade ao grupo.
 !l O novato chega, observa e aprende a se comportar como os outros.
 
+!m
 **Cultura organizacional** é o sistema de **valores, crenças, normas e hábitos compartilhados** que distingue uma organização da outra e orienta o comportamento das pessoas.
 
 - é **aprendida** e transmitida aos novos (**socialização**);
@@ -20,6 +22,7 @@ O edital cobra **cultura organizacional**. A FCC costuma perguntar os **níveis*
 
 >fcc TRT-15/2025: para **fortalecer a cultura**, é preciso agir de forma alinhada com os **valores organizacionais**.
 
+!m
 **Funções da cultura:** dar identidade, gerar comprometimento, trazer estabilidade e servir de **controle informal** do comportamento.
 
 >peg Cultura forte não é sempre boa. Ela pode dificultar mudanças, a diversidade e a fusão com outra organização.
@@ -27,11 +30,13 @@ O edital cobra **cultura organizacional**. A FCC costuma perguntar os **níveis*
 >peg "A cultura é imutável" está errado. "Muda com facilidade" também. Ela **muda, mas com dificuldade**.
 
 ## Os três níveis de Schein
+!p alta
 !s De fora para dentro: o que se vê, o que se diz e o que se sente sem perceber.
 !l A farda você vê. "Respeite o cliente" está no cartaz. "Aqui ninguém contesta o chefe" ninguém fala, mas todos seguem.
 
 Para **Edgar Schein**, a cultura tem três níveis:
 
+!m
 | Nível | O que é | Visível? | Exemplo |
 |---|---|---|---|
 | 1. **Artefatos** | o que se vê, ouve e sente | **visível**, mas difícil de interpretar | prédio, uniforme, linguagem, cerimônias |
@@ -45,9 +50,11 @@ Para **Edgar Schein**, a cultura tem três níveis:
 >dout A imagem do **iceberg** resume: na ponta, os aspectos **formais** e visíveis (estrutura, normas, objetivos). Embaixo da água, os **informais** (sentimentos, percepções, relações).
 
 ## Elementos da cultura
+!p media
 !s São as peças que mostram e mantêm a cultura: ritos, heróis, histórias, tabus, normas.
 !l Festa de fim de ano é rito. O servidor lendário é herói. "Não se fala disso aqui" é tabu.
 
+!m
 | Elemento | O que é | Exemplo |
 |---|---|---|
 | **Valores** | o que é considerado importante | "o assistido vem primeiro" |
@@ -69,9 +76,11 @@ Para **Edgar Schein**, a cultura tem três níveis:
 **Tipos de ritos** que podem aparecer: **passagem** (entrada em novo papel), **degradação** (perda de poder), **reforço** (premiação), **renovação** (treinamentos), **redução de conflitos** (negociação) e **integração** (confraternização).
 
 ## Cultura e clima: não confunda
+!p alta
 !s Cultura é o jeito de ser, dura anos. Clima é o humor do momento, muda rápido.
 !l Cultura é o clima de Manaus: quente o ano todo. Clima organizacional é a chuva de hoje.
 
+!m
 | | **Cultura** | **Clima** |
 |---|---|---|
 | O que é | valores e pressupostos compartilhados | **percepção** das pessoas sobre o ambiente |
@@ -87,6 +96,7 @@ O clima tem ligação direta com **motivação** e **satisfação**. Clima bom n
 >mnem **CuL**tura = **L**onga. **CliMa** = **M**omento.
 
 ## Tipos de cultura
+!p baixa
 !s Handy classificou em quatro: poder, papéis, tarefa e pessoas.
 !l Tudo passa pelo dono; tudo segue o manual; tudo gira no projeto; tudo gira em quem trabalha.
 
@@ -107,11 +117,13 @@ Outra divisão que cai:
 >comp A tipologia de Handy é aprofundamento. Priorize Schein e cultura × clima.
 
 ## Como a cultura se mantém e como muda
+!p media
 !s Mantém-se pela seleção, pelo exemplo dos chefes e pela socialização. Muda com liderança e tempo.
 !l O exemplo do chefe ensina mais que o cartaz na parede.
 
 **Mantém-se** por:
 
+!m
 1. **seleção** de pessoas que combinam com os valores;
 2. ações da **alta administração** (exemplo);
 3. **socialização** dos novos.
@@ -123,6 +135,7 @@ Outra divisão que cai:
 >peg A mudança cultural **não** acontece por decreto. Só trocar o uniforme muda o **artefato**, não os pressupostos.
 
 ## Cultura no serviço público
+!p media
 !s No setor público, é comum ver apego a regras, estabilidade e influência política.
 !l Por isso é difícil mudar "do dia para a noite": troca-se o chefe, mas os hábitos ficam.
 

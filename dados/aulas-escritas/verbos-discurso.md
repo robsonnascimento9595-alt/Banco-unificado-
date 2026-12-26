@@ -6,8 +6,10 @@
 Esta aula cobre flexões verbais, correlação de tempos, vozes, formas nominais e discurso. Sempre localize o verbo antes de escolher uma alternativa.
 
 ## Tempos e modos
+!p alta
 !s Indicativo apresenta fatos; subjuntivo, possibilidades e hipóteses; imperativo, ordens e pedidos.
 !l "Já terminou", "talvez termine" e "termine agora" expressam atitudes diferentes.
+!m
 | Tempo ou modo | Uso típico | Exemplo | Armadilha |
 |---|---|---|---|
 | Presente do indicativo | Hábito, fato atual ou geral | Atendo diariamente | Pode ser presente histórico |
@@ -24,8 +26,10 @@ Esta aula cobre flexões verbais, correlação de tempos, vozes, formas nominais
 >ex "Quando ele vier, conversaremos"; "se ele viesse, conversaríamos". Vir no futuro do subjuntivo é vier, e ver é vir: "quando eu vir o processo".
 
 ## Correlação e formas nominais
+!p media
 !s Mantenha a coerência temporal, inclusive na transformação de discurso.
 !l Se a situação depende de uma condição hipotética, combine os verbos do mesmo cenário.
+!m
 - Se estudar, passará (futuro do subjuntivo + futuro do presente).
 - Se estudasse, passaria (imperfeito do subjuntivo + futuro do pretérito).
 - Se tivesse estudado, teria passado (mais-que-perfeito composto do subjuntivo + futuro do pretérito composto).
@@ -34,8 +38,10 @@ Infinitivo (estudar) exprime ação sem marcar por si só tempo definido; gerún
 >peg "Se ele ver" é erro para o verbo ver em condição futura: "se ele vir". "Se ele vir aqui", quando a intenção é vir (deslocar-se), pede "se ele vier".
 
 ## Voz ativa, passiva e reflexiva
+!p alta
 !s Objeto direto vira sujeito paciente; mantenha o tempo no auxiliar ser.
 !l Quem recebe a ação vira o centro da frase, mas a ação continua sendo a mesma.
+!m
 | Ativa | Passiva analítica | Verificação |
 |---|---|---|
 | A equipe analisa o pedido | O pedido é analisado pela equipe | Presente |
@@ -43,13 +49,16 @@ Infinitivo (estudar) exprime ação sem marcar por si só tempo definido; gerún
 | A equipe analisava o pedido | O pedido era analisado pela equipe | Imperfeito |
 | A equipe analisaria o pedido | O pedido seria analisado pela equipe | Futuro do pretérito |
 | É preciso que a equipe analise o pedido | É preciso que o pedido seja analisado | Subjuntivo |
+!m
 Na passiva sintética, "Analisam-se os pedidos" equivale a "Os pedidos são analisados". Na reflexiva, o sujeito age sobre si: "Ela se feriu"; na recíproca: "Eles se cumprimentaram". Não transforme automaticamente verbo transitivo indireto em passiva: "Necessita-se de apoio" tem sujeito indeterminado.
 >fcc DPE-AM 2023, q. 4: transformação da passiva para ativa conservando o pretérito imperfeito. CPU-PE 2026, q. 4: transformação para passiva no futuro do pretérito. MPE-AL 2026, q. 17: perfeito na passiva.
 >mnem TROCA: objeto direto → sujeito paciente; auxiliar no mesmo tempo; particípio concorda com o novo sujeito.
 
 ## Discurso direto, indireto e indireto livre
+!p alta
 !s Transformar fala exige ajustar pessoa, tempos, pronomes e referências de tempo e lugar.
 !l No direto ouvimos a fala; no indireto alguém conta o que foi dito.
+!m
 | Tipo | Exemplo | Indício |
 |---|---|---|
 | Direto | Ana disse: "Eu entregarei amanhã." | Fala reproduzida |

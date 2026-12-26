@@ -7,9 +7,11 @@
 O edital cobra **materiais e patrimônio**, **dimensionamento e controle de estoques**, **classificação** e **localização** de materiais. É um tópico pouco cobrado em quantidade, mas muito direto. Na **DPE-AM/2023** caíram duas questões seguidas sobre classificação.
 
 ## Conceito e objetivo
+!p media
 !s Comprar, guardar, controlar e distribuir, sem faltar e sem sobrar.
 !l É cuidar da despensa da casa.
 
+!m
 **Administração de materiais** planeja, compra, recebe, armazena, controla e distribui os materiais.
 
 Os objetivos **conflitam** entre si:
@@ -22,15 +24,18 @@ Os objetivos **conflitam** entre si:
 O administrador de materiais busca o **equilíbrio**.
 
 ## Material de consumo e material permanente
+!p alta
 !s Consumo acaba com o uso ou dura pouco. Permanente dura mais de dois anos.
 !l Papel e caneta: consumo. Mesa e computador: permanente.
 
+!m
 | **Material de consumo** | **Material permanente** |
 |---|---|
 | perde a identidade com o uso ou dura até **2 anos** | mantém a identidade e dura **mais de 2 anos** |
 | papel, tinta, café | mesa, computador, veículo |
 | fica no **almoxarifado** | fica no **patrimônio**, com tombamento |
 
+!m
 **Critérios** para dizer que um bem é de **consumo** (basta um): **durabilidade**, **fragilidade**, **perecibilidade**, **incorporabilidade** e **transformabilidade**.
 
 >lei Lei 4.320/1964, art. 15, § 2º: material permanente é o de duração **superior a dois anos**.
@@ -42,6 +47,7 @@ O administrador de materiais busca o **equilíbrio**.
 >peg Pen drive dura mais de dois anos, mas costuma ser tratado como **consumo** por outros critérios. Durabilidade **não** é o único.
 
 ## Classificação de materiais
+!p alta
 !s É agrupar materiais por características parecidas, com nome e código.
 !l É organizar a caixa de ferramentas: parafuso com parafuso, cada um com etiqueta.
 
@@ -51,6 +57,7 @@ O administrador de materiais busca o **equilíbrio**.
 
 **Quatro etapas**, na forma cobrada pela DPE-AM:
 
+!m
 1. **Identificação**: descrever o material.
 2. **Codificação**: dar um código.
 3. **Cadastramento**: registrar no sistema.
@@ -67,11 +74,13 @@ Uma boa classificação é **abrangente** (várias características), **flexíve
 **Sistemas de codificação:** alfabético, **alfanumérico** e **numérico** (decimal). O **código de barras** agiliza o registro.
 
 ## Curva ABC
+!p alta
 !s Poucos itens representam a maior parte do valor. Eles são a classe A e merecem mais controle.
 !l Na sua despensa, a carne é cara e pouca: controle de perto. O sal é barato: não perca tempo.
 
 A **curva ABC** aplica o **princípio de Pareto** aos estoques. Classifica pelo **valor de consumo** (quantidade consumida × custo unitário).
 
+!m
 | Classe | Quantidade de itens | Valor | Controle |
 |---|---|---|---|
 | **A** | **poucos** (cerca de 20%) | **alto** (cerca de 80%) | **rigoroso**, estoque baixo |
@@ -82,6 +91,7 @@ Os percentuais **variam** conforme o autor.
 
 **Como calcular, passo a passo:**
 
+!m
 1. multiplique quantidade consumida × preço de cada item;
 2. ponha em ordem, do maior para o menor;
 3. some e veja quanto cada um pesa no total.
@@ -93,6 +103,7 @@ Os percentuais **variam** conforme o autor.
 >peg O preço unitário alto **não basta**. Vale o preço **multiplicado** pelo consumo.
 
 ## Classificação XYZ
+!p alta
 !s Mede o quanto o item faz falta. Z é o que não pode faltar.
 !l Remédio de urgência é Z. Copinho descartável é X.
 
@@ -104,6 +115,7 @@ Os percentuais **variam** conforme o autor.
 
 >mnem **Z** = **Z**ero falta.
 
+!m
 | Curva **ABC** | Classificação **XYZ** |
 |---|---|
 | **valor** | **criticidade** |
@@ -112,9 +124,11 @@ Os percentuais **variam** conforme o autor.
 >peg As letras não andam juntas: o mais relevante na ABC é o **A** (primeira letra); na XYZ é o **Z** (última).
 
 ## Dimensionamento de estoques
+!p alta
 !s É calcular quanto ter e quando comprar.
 !l Se o papel dura 10 dias e a entrega leva 4, não espere acabar para pedir.
 
+!m
 | Conceito | O que é |
 |---|---|
 | **Estoque de segurança** (mínimo) | reserva para imprevistos |
@@ -126,6 +140,7 @@ Os percentuais **variam** conforme o autor.
 
 **Ponto de pedido**, do jeito simples:
 
+!m
 1. quanto gasta por dia × dias que a entrega demora;
 2. some o estoque de segurança.
 
@@ -144,9 +159,11 @@ Os percentuais **variam** conforme o autor.
 >peg No **lote econômico**, os custos de **pedido** e de **armazenagem** se **igualam**, e o custo total é o **menor**.
 
 ## Indicadores de estoque
+!p alta
 !s Giro diz quantas vezes o estoque se renovou. Cobertura diz por quanto tempo ele dura.
 !l Se a caixa de água encheu e esvaziou 6 vezes no ano, o giro é 6 e cada caixa dura 2 meses.
 
+!m
 - **Giro (rotatividade)** = consumo no período ÷ estoque médio.
 - **Cobertura** = tempo do período ÷ giro.
 - **Acurácia** = itens com registro **correto** ÷ itens conferidos × 100.
@@ -157,9 +174,11 @@ Os percentuais **variam** conforme o autor.
 >peg Giro **alto** = material parado por **menos** tempo.
 
 ## Controle e avaliação de estoques
+!p media
 !s PEPS: sai primeiro o que entrou primeiro. UEPS: sai primeiro o último. Custo médio: faz a média.
 !l No mercado, o leite mais antigo vai para a frente. Isso é PEPS.
 
+!m
 | Método | Como funciona | Com preços subindo |
 |---|---|---|
 | **PEPS** (FIFO) | primeiro que entra, primeiro que sai | estoque final **mais alto** |
@@ -177,9 +196,11 @@ Os percentuais **variam** conforme o autor.
 **Just in time**: receber no momento do uso, com estoque **mínimo**.
 
 ## Recebimento e armazenagem
+!p media
 !s Primeiro recebe e confere; depois aceita e guarda.
 !l Assinar que chegou não é o mesmo que dizer que está certo.
 
+!m
 **Etapas do recebimento:** entrada → conferência **quantitativa** → conferência **qualitativa** → **regularização**.
 
 | **Recebimento provisório** | **Aceitação (definitivo)** |
@@ -194,11 +215,13 @@ Os percentuais **variam** conforme o autor.
 >dout O **PEPS** também ajuda na arrumação: o mais antigo fica na frente. Para produto com validade, a regra é sair primeiro o que **vence** primeiro.
 
 ## Localização de materiais
+!p media
 !s Fixa: cada item tem seu lugar. Livre: ocupa a vaga disponível.
 !l Fixa é vaga marcada. Livre é vaga de shopping.
 
 O objetivo é achar o material **sem dúvida**. Usa-se um **endereço**: prédio, rua, estante, prateleira e posição.
 
+!m
 | **Localização fixa** | **Localização livre** (aleatória) |
 |---|---|
 | cada item tem **lugar próprio** | ocupa **qualquer** espaço vazio |
@@ -208,9 +231,11 @@ O objetivo é achar o material **sem dúvida**. Usa-se um **endereço**: prédio
 >peg "Melhor aproveitamento do espaço" é da localização **livre**. "Mais espaço ocioso" é da **fixa**.
 
 ## Patrimônio: tombamento, inventário e baixa
+!p alta
 !s Todo bem permanente ganha número, é conferido todo ano e só sai com registro.
 !l É o RG do bem: nasce com número, é contado e, um dia, tem a baixa.
 
+!m
 - **Incorporação**: entrada no patrimônio (compra, doação, permuta, produção).
 - **Tombamento**: registro com **número** e plaqueta.
 - **Carga**: responsabilidade do servidor pelo bem, por **termo de responsabilidade**.
@@ -218,6 +243,7 @@ O objetivo é achar o material **sem dúvida**. Usa-se um **endereço**: prédio
 - **Inventário**: conferência **física** × registros.
 - **Baixa**: retirada do patrimônio (venda, doação, perda, inutilização).
 
+!m
 | Tipo de inventário | Quando |
 |---|---|
 | **Anual** | fim do exercício |

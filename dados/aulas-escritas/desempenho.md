@@ -7,9 +7,11 @@
 O edital cita **avaliação de desempenho** junto das funções administrativas. A FCC cobra três coisas: **objetivo**, **métodos** e **erros do avaliador**.
 
 ## Conceito e finalidades
+!p media
 !s É um processo contínuo que mede e desenvolve pessoas. Não serve só para punir ou dar aumento.
 !l Quem só avalia para dar bronca perde a melhor parte: ajudar a pessoa a crescer.
 
+!m
 **Avaliação de desempenho** é a apreciação **sistemática** do desempenho de cada pessoa no cargo, das metas que ela deve alcançar e do seu **potencial de desenvolvimento**.
 
 Serve para:
@@ -32,9 +34,11 @@ Serve para:
 | olha mais para trás | olha para trás e para frente |
 
 ## Quem avalia
+!p alta
 !s Pode ser o chefe, a própria pessoa, os colegas, os subordinados ou todos juntos.
 !l Na 360 graus, todo mundo em volta dá sua visão.
 
+!m
 | Avaliador | Como é | Cuidado |
 |---|---|---|
 | **Chefia direta** | a forma mais tradicional | visão única |
@@ -51,9 +55,11 @@ Serve para:
 >peg Na 360º entram fontes **internas e externas**, como o usuário do serviço. "Só o chefe e os colegas" não é 360º.
 
 ## Métodos tradicionais
+!p alta
 !s Cada método é um jeito de registrar a nota: tabela, frases, fatos marcantes ou entrevista.
 !l Tabela com notas, "marque a frase que combina", "anote o que foi excepcional" ou conversa com especialista.
 
+!m
 | Método | Como funciona | Vantagem | Problema |
 |---|---|---|---|
 | **Escalas gráficas** | tabela: fatores nas linhas, graus nas colunas | **simples** e fácil de comparar | subjetivo; favorece o efeito halo |
@@ -70,14 +76,17 @@ Serve para:
 >fcc CPU-PE/2026 cobrou uma desvantagem das **escalas gráficas**. O gabarito do caderno é: atribuir aos avaliadores **toda a responsabilidade** pela avaliação.
 
 ## Métodos modernos
+!p alta
 !s Combinam metas com participação: a pessoa ajuda a definir e a avaliar.
 !l Em vez de só receber nota, você combina a meta e acompanha junto.
 
+!m
 - **Avaliação participativa por objetivos (APPO)**: gestor e avaliado **combinam** metas, recursos e acompanhamento. Depois avaliam juntos e recomeçam o ciclo.
 - **Avaliação por competências**: compara as competências **existentes** com as **necessárias**. A diferença é a **lacuna (gap)**.
 - **Avaliação 360 graus**: múltiplas fontes.
 - **Escala BARS**: escala gráfica com **exemplos de comportamento** em cada grau, para diminuir a subjetividade.
 
+!m
 >mnem Competência = **CHA**: **C**onhecimento (saber), **H**abilidade (saber fazer), **A**titude (querer fazer).
 
 >fcc MPE-SE/2026: mapear competências é identificar as **técnicas e comportamentais** requeridas. AL-MS/2026: gestão por competências identifica **conhecimentos, habilidades e atitudes** de cada função.
@@ -85,9 +94,11 @@ Serve para:
 **Gestão por competências**, na ordem que a FCC cobrou no MPE-AP/2026, começa pela **formulação da estratégia** da organização e segue com o **mapeamento das competências**. Depois vêm captação e desenvolvimento, acompanhamento e avaliação, e retribuição.
 
 ## Erros e vieses do avaliador
+!p alta
 !s São armadilhas da cabeça que estragam a nota: exagerar uma qualidade, dar tudo na média, lembrar só da última semana.
 !l O cliente dá uma estrela por causa da chuva, não da sua entrega. Isso é viés.
 
+!m
 | Viés | O que acontece | Gatilho |
 |---|---|---|
 | **Efeito halo** | um aspecto **positivo** contamina toda a avaliação | "como é pontual, é ótimo em tudo" |
@@ -110,9 +121,11 @@ Serve para:
 Como reduzir os vieses: treinar avaliadores, usar critérios claros e observáveis, registrar fatos ao longo do ano e ter mais de uma fonte.
 
 ## Indicadores de desempenho
+!p alta
 !s Indicador é a régua: um critério definido antes, para medir e acompanhar resultados.
 !l "80% das entregas no prazo" é um indicador com meta.
 
+!m
 **Indicador** é parâmetro **previamente estabelecido** que permite analisar a realização e a **evolução** dos resultados.
 
 >fcc DPE-AM/2023 e AL-MS/2026 trouxeram quase a mesma definição. Na DPE-AM, a resposta foi **indicador de avaliação**. Guarde o texto: "parâmetro e critério previamente estabelecido".
@@ -120,17 +133,20 @@ Como reduzir os vieses: treinar avaliadores, usar critérios claros e observáve
 Um bom indicador é claro, mensurável, confiável, de baixo custo e útil para decidir.
 
 ## Feedback
+!p media
 !s É o retorno sobre o desempenho: específico, respeitoso e voltado à melhora.
 !l "Você é desorganizado" não ajuda. "Faltou anexar o comprovante em três processos; vamos usar uma lista" ajuda.
 
 Um bom feedback é:
 
+!m
 - **descritivo**, e não um julgamento da pessoa;
 - **específico**, com fatos;
 - **oportuno**, perto do acontecimento;
 - voltado ao que a pessoa **pode mudar**.
 
 ## Avaliação na Constituição: estabilidade
+!p media
 !s A Constituição usa avaliação em dois momentos: para ganhar a estabilidade e como hipótese de perda do cargo.
 !l Para ficar estável, passa por avaliação especial. Depois, há avaliação periódica.
 
@@ -138,6 +154,7 @@ Um bom feedback é:
 
 >lei CF, art. 41, § 1º, III: o servidor estável pode perder o cargo mediante procedimento de avaliação **periódica** de desempenho, na forma de **lei complementar**, assegurada **ampla defesa**.
 
+!m
 >peg Avaliação **especial** = aquisição da estabilidade. Avaliação **periódica** = possível perda do cargo.
 
 >comp Isso é Direito Constitucional, mas ajuda a ligar os temas.

@@ -6,8 +6,10 @@
 O foco deste bloco é entender os conceitos de igualdade, discriminação, diferença, reconhecimento, distribuição, justiça e solidariedade. A Constituição é estudada separadamente na lei seca (especialmente arts. 1º, 3º e 5º). Aqui a finalidade é compreender e aplicar a teoria a situações de atendimento público.
 
 ## Igualdade formal, material e direito à diferença
+!p alta
 !s Igualdade formal exige a aplicação imparcial da regra. Igualdade material busca condições reais de acesso a direitos.
 !l Todos podem ter direito a entrar na sala, mas quem usa cadeira de rodas precisa que a entrada seja acessível.
+!m
 | Conceito | O que significa | Exemplo | Armadilha |
 |---|---|---|---|
 | Igualdade formal | Igualdade perante a norma | Mesmo critério de inscrição para todos | Não garante acesso efetivo por si só |
@@ -19,8 +21,10 @@ O direito à diferença rejeita a ideia de que todas as pessoas devam se adaptar
 >peg Igualdade material não é garantir resultados idênticos a todas as pessoas nem dar privilégios sem fundamento. É remover obstáculos e promover oportunidades reais.
 
 ## Discriminação e seus mecanismos
+!p alta
 !s Discriminação direta usa tratamento desfavorável pela característica da pessoa; indireta resulta de uma regra aparentemente neutra com impacto desigual injustificado.
 !l Há preconceito quando a pessoa é julgada por um estereótipo; há discriminação quando isso se transforma em exclusão.
+!m
 | Conceito | Exemplo próprio |
 |---|---|
 | Preconceito | Presumir que uma pessoa não é capaz por sua origem |
@@ -34,16 +38,20 @@ A ausência de intenção discriminatória não elimina automaticamente os efeit
 >peg Não confunda discriminação indireta com uma ofensa explícita. O ponto central é o efeito desigual produzido por uma prática aparentemente neutra.
 
 ## Discriminação positiva e ações afirmativas
+!p alta
 !s Medidas especiais podem corrigir desigualdades reais para promover inclusão e igualdade.
 !l Tratar de modo diferente quem enfrenta obstáculos específicos pode permitir que todos participem de forma justa.
+!m
 Ações afirmativas são medidas destinadas a superar exclusão ou sub-representação de grupos historicamente discriminados. Exemplos gerais: reserva de oportunidades segundo critérios legais, programas de permanência, busca ativa, formação e apoio a grupos sub-representados. Não são sinônimo de toda política social: uma política universal atende a população geral, enquanto uma ação focalizada considera obstáculos específicos.
 A expressão discriminação positiva designa diferenciação justificável voltada à igualdade substantiva; não deve ser confundida com discriminação negativa. A legitimidade das medidas exige critérios pertinentes, fundamento e avaliação de proporcionalidade; sua manutenção e revisão dependem do desenho normativo e da persistência das desigualdades. Evite decorar percentuais ou prazos de programas que não constam do edital.
 >ex Um órgão identifica sub-representação de determinada população em seus programas. Cria apoio de permanência e acesso com critérios públicos, acompanhamento e avaliação periódica.
 >peg Afirmar que toda diferenciação é proibida é errado. Também é errado defender qualquer diferenciação, mesmo sem finalidade legítima.
 
 ## Redistribuição, reconhecimento e representação
+!p media
 !s Distribuição trata das condições materiais; reconhecimento trata da dignidade e do status social; participação dá voz às pessoas.
 !l Entregar recursos sem enfrentar preconceito pode ser insuficiente; respeitar identidades sem combater pobreza também pode ser insuficiente.
+!m
 | Dimensão da justiça | Foco | Exemplo |
 |---|---|---|
 | Redistribuição | Recursos, oportunidades, acesso a serviços | Apoio a deslocamento para obter atendimento |
@@ -53,8 +61,10 @@ Na teoria social de Nancy Fraser, desigualdade econômica e desvalorização cul
 >mnem D-R-P: distribuir recursos, reconhecer diferenças, promover participação.
 
 ## Justiça, solidariedade e desenvolvimento sustentável
+!p media
 !s Justiça envolve direitos, oportunidades e procedimentos justos; solidariedade envolve responsabilidade coletiva.
 !l Não basta um atendimento eficiente se parte da população continua excluída.
+!m
 Justiça social enfrenta condições que impedem participação igualitária. Justiça distributiva analisa a repartição de recursos e oportunidades; justiça procedimental olha a imparcialidade e transparência do processo; reconhecimento considera o respeito e a condição social das pessoas. Solidariedade não substitui direitos por caridade: orienta cooperação, inclusão e redução de vulnerabilidades.
 O desenvolvimento sustentável articula dimensões sociais, econômicas e ambientais, considerando presentes e futuras gerações. Na perspectiva antidiscriminatória, observe quem recebe os benefícios e quem suporta os custos de políticas, como obras ou serviços que afetam territórios vulneráveis. Na Defensoria, orientação acessível e combate a barreiras favorecem acesso efetivo à justiça.
 >ex Uma política de atendimento itinerante leva orientação a comunidades distantes, combinando redução de desigualdade territorial e acesso ao serviço.

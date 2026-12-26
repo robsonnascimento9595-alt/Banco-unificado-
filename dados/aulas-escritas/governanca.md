@@ -7,9 +7,11 @@
 O edital cobra **governança** e **accountability**. A FCC costuma misturar as duas com **governabilidade**. Quem domina a diferença entre as três acerta quase tudo.
 
 ## Governabilidade, governança e accountability
+!p alta
 !s Poder político, capacidade de gestão e responsabilização.
 !l Ter o apoio, ter a competência e prestar contas.
 
+!m
 | | **Governabilidade** | **Governança** | **Accountability** |
 |---|---|---|---|
 | Ideia | condições **políticas** para governar | **capacidade** de formular e implementar políticas | **prestação de contas** e responsabilização |
@@ -26,6 +28,7 @@ O edital cobra **governança** e **accountability**. A FCC costuma misturar as d
 >ex Um governo tem ampla maioria no Legislativo, mas não consegue entregar obras. Tem **governabilidade** e falta **governança**.
 
 ## Governança pública: conceito
+!p alta
 !s É o conjunto de mecanismos para avaliar, direcionar e monitorar a gestão, em favor da sociedade.
 !l É o conselho do condomínio que define o rumo e cobra o síndico. O síndico executa.
 
@@ -35,12 +38,14 @@ O edital cobra **governança** e **accountability**. A FCC costuma misturar as d
 
 **Três mecanismos** (o mesmo trio aparece no Referencial do TCU):
 
+!m
 | Mecanismo | O que garante |
 |---|---|
 | **Liderança** | pessoas íntegras, capazes, responsáveis e motivadas no comando |
 | **Estratégia** | diretrizes, objetivos, planos e alinhamento entre organizações |
 | **Controle** | processos para tratar **riscos** e garantir execução ética, econômica, eficiente e eficaz |
 
+!m
 >mnem **LEC**: **L**iderança, **E**stratégia, **C**ontrole.
 
 >fcc DPE-AM/2022: a governança em organizações públicas busca, prioritariamente, o **aumento da eficácia, da eficiência e da efetividade** da gestão pública.
@@ -48,9 +53,11 @@ O edital cobra **governança** e **accountability**. A FCC costuma misturar as d
 >fcc DPE-AM/2023: a banca tratou a governança como continuidade do modelo **gerencial**, focada em **eficácia**.
 
 ## Governança não é gestão
+!p alta
 !s Governança decide o rumo e cobra. Gestão executa.
 !l Governança: "vamos por ali". Gestão: "vou levar vocês até lá".
 
+!m
 | **Governança** | **Gestão** |
 |---|---|
 | **avaliar, direcionar, monitorar** | **planejar, executar, controlar, agir** |
@@ -63,9 +70,11 @@ O edital cobra **governança** e **accountability**. A FCC costuma misturar as d
 >peg "Planejar e executar os serviços do dia a dia" é **gestão**. A banca coloca isso como governança.
 
 ## Princípios da governança pública
+!p media
 !s Responder à sociedade, agir com integridade, ser confiável, melhorar regras, prestar contas e ser transparente.
 !l É o que se espera de quem cuida do dinheiro dos outros.
 
+!m
 >lei Decreto 9.203/2017, art. 3º: **capacidade de resposta; integridade; confiabilidade; melhoria regulatória; prestação de contas e responsabilidade; transparência**.
 
 >mnem **CIC-MPT**: **C**apacidade de resposta, **I**ntegridade, **C**onfiabilidade, **M**elhoria regulatória, **P**restação de contas, **T**ransparência.
@@ -79,11 +88,13 @@ O edital cobra **governança** e **accountability**. A FCC costuma misturar as d
 **Teoria da agência**, a origem do tema: o **principal** (dono, sociedade) delega poder ao **agente** (gestor). Como os interesses podem divergir e o agente tem mais informação, surgem a **assimetria de informação** e o **conflito de agência**. A governança reduz esse problema.
 
 ## Accountability
+!p alta
 !s É a obrigação de prestar contas e responder pelos atos.
 !l Quem recebeu o troco tem de mostrar a nota e responder se faltar.
 
 **Accountability** não tem tradução exata. Reúne três ideias:
 
+!m
 1. **Prestação de contas** (*answerability*): informar e justificar.
 2. **Transparência**: dar acesso à informação.
 3. **Responsabilização** (*enforcement*): sofrer consequências.
@@ -93,9 +104,11 @@ O edital cobra **governança** e **accountability**. A FCC costuma misturar as d
 >peg Só publicar dados não esgota a accountability. Sem **justificativa** e possibilidade de **sanção**, ela fica incompleta.
 
 ## Tipos de accountability (O'Donnell)
+!p alta
 !s Vertical é o povo controlando pelo voto. Horizontal é um órgão controlando outro. Societal é a sociedade organizada cobrando.
 !l Voto é de baixo para cima. Tribunal de Contas fiscaliza ao lado. Imprensa e ONG gritam da rua.
 
+!m
 | Tipo | Quem controla quem | Exemplo |
 |---|---|---|
 | **Vertical** | o **cidadão** controla o governante | **eleições**, plebiscito, referendo |
@@ -107,9 +120,11 @@ O edital cobra **governança** e **accountability**. A FCC costuma misturar as d
 >dout O modelo vertical/horizontal é de **Guillermo O'Donnell**. O societal foi acrescentado por Smulovitz e Peruzzotti. Parte da doutrina brasileira inclui o controle social na vertical.
 
 ## Transparência
+!p alta
 !s Ativa: o órgão publica sem ninguém pedir. Passiva: responde a quem pediu.
 !l Cardápio na parede é ativa. Responder "tem suco?" é passiva.
 
+!m
 | **Transparência ativa** | **Transparência passiva** |
 |---|---|
 | o órgão divulga **por iniciativa própria** | o órgão responde a um **pedido** |
@@ -122,9 +137,11 @@ O edital cobra **governança** e **accountability**. A FCC costuma misturar as d
 >comp A LAI não aparece como tópico autônomo no edital. Estude só o necessário para entender transparência.
 
 ## Controle social
+!p media
 !s É a sociedade participando e fiscalizando o governo.
 !l Conselho de saúde do bairro é controle social.
 
+!m
 **Controle social** é a participação da sociedade na **formulação, no acompanhamento e na fiscalização** das políticas públicas.
 
 Instrumentos: **conselhos** de políticas públicas, **audiências públicas**, **ouvidorias**, **orçamento participativo**, **conferências** e a denúncia ao Tribunal de Contas (CF, art. 74, § 2º).

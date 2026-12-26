@@ -9,9 +9,11 @@ O edital cobra **conceitos, princípios, PPA, LDO e LOA na Constituição**. Aqu
 Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 165 a 169 da Constituição.
 
 ## Conceito e natureza
+!p alta
 !s É uma lei temporária que estima receita e fixa despesa.
 !l Receita é estimativa (o que deve entrar). Despesa é teto (o que pode sair).
 
+!m
 **Orçamento público** é o instrumento pelo qual o Estado **prevê (estima) a receita** e **fixa a despesa** para um período.
 
 - É lei **ordinária**, temporária e de iniciativa do **Poder Executivo**.
@@ -24,6 +26,7 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 
 **Funções do orçamento** (Musgrave):
 
+!m
 | Função | O que faz | Exemplo |
 |---|---|---|
 | **Alocativa** | oferece bens e serviços que o mercado não supre | iluminação, segurança |
@@ -31,9 +34,11 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 | **Estabilizadora** | busca emprego, preços e crescimento estáveis | mudar gasto e tributos na crise |
 
 ## Tipos de orçamento
+!p media
 !s O tradicional olhava só o gasto. O orçamento-programa liga o gasto ao objetivo.
 !l Tradicional: "gastei 50 em papel". Programa: "gastei 50 para atender 200 pessoas".
 
+!m
 | Tipo | Foco |
 |---|---|
 | **Tradicional** (clássico) | o que se **compra**; sem planejamento |
@@ -49,11 +54,13 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >peg No orçamento **participativo**, a iniciativa da lei **continua** sendo do Executivo. A população opina.
 
 ## As três leis: PPA, LDO e LOA
+!p alta
 !s PPA planeja 4 anos. LDO escolhe as prioridades do ano. LOA traz os números.
 !l PPA: "em quatro anos quero reformar a casa". LDO: "este ano é a cozinha". LOA: "piso, 800; pia, 300".
 
 >lei CF, art. 165, caput: leis de iniciativa do **Poder Executivo** estabelecerão: o **plano plurianual**, as **diretrizes orçamentárias** e os **orçamentos anuais**.
 
+!m
 | | **PPA** | **LDO** | **LOA** |
 |---|---|---|---|
 | Nível | estratégico, médio prazo | elo entre PPA e LOA | operacional |
@@ -66,11 +73,14 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >mnem PPA = **DOM** (diretrizes, objetivos e metas). LDO = **MP** (metas e prioridades).
 
 ## PPA: plano plurianual
+!p alta
 !s Diretrizes, objetivos e metas, por região, para investimentos e programas de longa duração.
 !l É o planejamento de quatro anos do governo.
 
+!m
 >lei CF, art. 165, § 1º: a lei do PPA estabelecerá, de forma **regionalizada**, as **diretrizes, objetivos e metas** da administração pública federal para as despesas de **capital** e outras delas decorrentes e para as relativas aos programas de **duração continuada**.
 
+!m
 - Vai do **segundo ano** de um mandato ao **primeiro ano** do seguinte. Não coincide com o mandato.
 - Investimento que passe de um exercício só começa se estiver no PPA ou em **lei que autorize a inclusão**, sob pena de **crime de responsabilidade** (CF, art. 167, § 1º).
 
@@ -79,9 +89,11 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >peg Metas aparecem no PPA **e** na LDO. O que diferencia é o par: **diretrizes e objetivos** → PPA; **prioridades** → LDO.
 
 ## LDO: lei de diretrizes orçamentárias
+!p alta
 !s Escolhe do PPA o que é prioridade no ano e orienta a LOA.
 !l É a ponte: pega o plano grande e diz o que vem primeiro.
 
+!m
 >lei CF, art. 165, § 2º: a LDO compreenderá as **metas e prioridades** da administração pública federal, estabelecerá as diretrizes de **política fiscal** e respectivas metas, em consonância com trajetória sustentável da **dívida pública**, **orientará a elaboração da LOA**, disporá sobre as **alterações na legislação tributária** e estabelecerá a política de aplicação das **agências financeiras oficiais de fomento**. (Redação da EC 109/2021.)
 
 >peg A redação **antiga** dizia "incluindo as despesas de capital para o exercício financeiro subsequente". A EC 109/2021 **mudou** o texto. Cuidado com material velho.
@@ -89,11 +101,13 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >peg "**Alterações** na legislação tributária" está na LDO, mas ela apenas **dispõe sobre** elas. A LDO não cria tributo.
 
 ## LOA: lei orçamentária anual
+!p alta
 !s É uma lei só, com três orçamentos: fiscal, de investimento e da seguridade social.
 !l Uma pasta com três folhas dentro.
 
 >lei CF, art. 165, § 5º: a LOA compreenderá o orçamento **fiscal**, o orçamento de **investimento** das empresas em que a União detenha, direta ou indiretamente, a **maioria do capital social com direito a voto**, e o orçamento da **seguridade social**.
 
+!m
 | Orçamento | O que abrange |
 |---|---|
 | **Fiscal** | os Poderes, fundos, órgãos e entidades da administração direta e indireta |
@@ -107,9 +121,11 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >peg Os orçamentos **fiscal e de investimento**, compatíveis com o PPA, têm entre suas funções **reduzir desigualdades inter-regionais**, segundo critério populacional (art. 165, § 7º). O da **seguridade não** está nessa regra.
 
 ## Prazos: quando vai e quando volta
+!p media
 !s LDO vai em abril. PPA e LOA vão em agosto.
 !l LDO é a primeira do ano, porque orienta a LOA.
 
+!m
 | Lei | Envio ao Congresso | Data usual | Devolução para sanção |
 |---|---|---|---|
 | **LDO** | até **8 meses e meio** antes do fim do exercício | 15 de abril | até o fim do **primeiro período** da sessão legislativa (17 de julho) |
@@ -123,6 +139,7 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >peg Se a **LDO** não for aprovada, a sessão legislativa **não é interrompida** (CF, art. 57, § 2º).
 
 ## Tramitação e emendas
+!p media
 !s O Executivo propõe. Uma comissão mista analisa. As duas Casas votam.
 !l O governo faz o rascunho, os parlamentares mexem dentro de limites, e vira lei.
 
@@ -132,6 +149,7 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 
 **Emenda à LOA** só pode ser aprovada se (art. 166, § 3º):
 
+!m
 1. for compatível com o **PPA e a LDO**;
 2. indicar os **recursos**, vindos só de **anulação de despesa**, sem mexer em **pessoal e encargos, serviço da dívida e transferências tributárias constitucionais**;
 3. ou corrigir erros e omissões ou tratar do texto do projeto.
@@ -148,9 +166,11 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >peg O limite antigo das individuais era **1,2%**. A **EC 126/2022** mudou para **2%**.
 
 ## Créditos adicionais
+!p media
 !s São autorizações para gastar além do previsto. Há três tipos.
 !l Faltou dinheiro numa conta: suplementar. Surgiu conta nova: especial. Enchente: extraordinário.
 
+!m
 | Crédito | Quando | Autorização |
 |---|---|---|
 | **Suplementar** | **reforçar** dotação que já existe | lei; pode vir **na própria LOA** |
@@ -166,9 +186,11 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >peg A LOA pode autorizar previamente crédito **suplementar**. **Especial, não.**
 
 ## Vedações do art. 167 que mais caem
+!p media
 !s São proibições para não gastar sem lei, sem limite ou desviando o destino.
 !l Sem estar na lista, não compra. Sem autorização, não troca o dinheiro de gaveta.
 
+!m
 - iniciar programa ou projeto **fora da LOA**;
 - gastar acima dos créditos autorizados;
 - operações de crédito maiores que as **despesas de capital**, salvo créditos suplementares ou especiais aprovados por **maioria absoluta** (**regra de ouro**);
@@ -180,9 +202,11 @@ Neste assunto, a lei importa. Depois da leitura, faça a **lei seca** dos arts. 
 >comp Exceção ao remanejamento: atividades de **ciência, tecnologia e inovação**, por ato do Executivo (art. 167, § 5º).
 
 ## Ciclo orçamentário
+!p media
 !s Elaborar, aprovar, executar e controlar.
 !l Escrever a lista, a família aprovar, comprar e conferir as notas.
 
+!m
 1. **Elaboração**: proposta do Executivo.
 2. **Discussão, votação e aprovação**: Legislativo.
 3. **Execução**: gastar conforme a lei.

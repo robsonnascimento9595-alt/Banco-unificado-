@@ -7,9 +7,11 @@
 O edital pede **conceito, classificação, regulamentação e controle; concessão, permissão e autorização; e parcerias público-privadas**.
 
 ## Conceito
+!p media
 !s Atividade prevista em lei, de interesse coletivo, com regras de direito público.
 !l O que torna o serviço "público" é a lei dizer que ele é dever do Estado.
 
+!m
 >lei CF, art. 175: incumbe ao **Poder Público**, na forma da lei, **diretamente** ou sob regime de **concessão ou permissão**, sempre através de **licitação**, a prestação de serviços públicos.
 
 Três elementos clássicos:
@@ -25,11 +27,13 @@ Três elementos clássicos:
 >peg **Titularidade** e **execução** são diferentes. Na concessão, o Estado transfere só a **execução**. Continua **titular**.
 
 ## Princípios do serviço adequado
+!p alta
 !s Não pode parar, tem de chegar a todos, ser seguro, moderno, educado e com tarifa justa.
 !l É o que você cobra do ônibus: passar sempre, para todo mundo, com preço que dê para pagar.
 
 >lei Lei 8.987/1995, art. 6º, § 1º: serviço adequado é o que satisfaz as condições de **regularidade, continuidade, eficiência, segurança, atualidade, generalidade, cortesia** na sua prestação e **modicidade** das tarifas.
 
+!m
 | Princípio | O que quer dizer |
 |---|---|
 | **Continuidade** | não interromper |
@@ -43,6 +47,7 @@ Três elementos clássicos:
 
 **Quando a interrupção é permitida** (art. 6º, § 3º):
 
+!m
 - **emergência** (sem aviso);
 - com **aviso prévio**, por razões **técnicas** ou de segurança;
 - com **aviso prévio**, por **inadimplência** do usuário, considerado o interesse da coletividade.
@@ -50,9 +55,11 @@ Três elementos clássicos:
 >peg A interrupção por inadimplência **não** pode começar na **sexta, no sábado, no domingo, em feriado nem na véspera de feriado** (art. 6º, § 4º).
 
 ## Classificação
+!p alta
 !s A mais cobrada: individual (dá para medir) ou geral (todos usam junto).
 !l Conta de luz da sua casa: individual. Poste da rua: geral.
 
+!m
 | Critério | Tipos |
 |---|---|
 | **Destinatário** | **gerais** (*uti universi*) × **individuais** (*uti singuli*) |
@@ -61,6 +68,7 @@ Três elementos clássicos:
 | **Titular** | **próprios** × **impróprios** |
 | **Exclusividade** | **exclusivos** × **não exclusivos** |
 
+!m
 | **Gerais** (*uti universi*) | **Individuais** (*uti singuli*) |
 |---|---|
 | **indivisíveis**; não se mede por pessoa | **divisíveis**; mede-se por pessoa |
@@ -82,9 +90,11 @@ Três elementos clássicos:
 >dout **Próprios**: o Estado assume e presta, direta ou indiretamente. **Impróprios**: atividade privada de interesse coletivo, apenas **autorizada e fiscalizada** pelo Estado. A classificação varia conforme o autor.
 
 ## Formas de prestação
+!p alta
 !s Direta: o próprio ente. Indireta: outra pessoa presta.
 !l Fazer com a própria equipe ou passar para outro.
 
+!m
 | Forma | Transfere | Instrumento | Exemplo |
 |---|---|---|---|
 | **Outorga** (por serviços) | **titularidade e execução** | **lei** | autarquia |
@@ -93,9 +103,11 @@ Três elementos clássicos:
 >peg "Delegação transfere a titularidade" está **errado**.
 
 ## Concessão, permissão e autorização
+!p alta
 !s Concessão é contrato firme com empresa. Permissão é mais frágil e aceita pessoa física. Autorização é a mais precária.
 !l Concessão: grande empresa de energia. Permissão: o permissionário da van. Autorização: situação pontual.
 
+!m
 | | **Concessão** | **Permissão** | **Autorização** |
 |---|---|---|---|
 | Natureza | **contrato** administrativo | **contrato de adesão**, precário | **ato** unilateral |
@@ -115,6 +127,7 @@ Três elementos clássicos:
 >mnem Con**ce**ssão = **CE**: **C**oncorrência (ou diálogo) e **E**mpresa.
 
 ## Direitos, deveres e tarifa
+!p media
 !s O Estado fiscaliza e pode mudar regras; a empresa tem direito ao equilíbrio do contrato.
 !l Se o governo exige mais ônibus, precisa compensar o custo.
 
@@ -126,6 +139,7 @@ Três elementos clássicos:
 - Podem existir **receitas alternativas** (publicidade), para baratear a tarifa.
 - Há direito ao **equilíbrio econômico-financeiro**.
 
+!m
 | **Reajuste** | **Revisão** |
 |---|---|
 | atualiza pela **inflação** | corrige **desequilíbrio** por fato novo |
@@ -140,9 +154,11 @@ Três elementos clássicos:
 **Intervenção:** feita por **decreto**, para garantir a adequação do serviço. O procedimento deve começar em **30 dias** e terminar em até **180 dias** (arts. 32 e 33).
 
 ## Extinção da concessão
+!p alta
 !s Encampação é interesse público. Caducidade é culpa da empresa. Rescisão é culpa do Estado.
 !l Estado quer de volta: encampação. Empresa falhou: caducidade. Estado falhou: rescisão.
 
+!m
 | Forma | Causa | Requisito |
 |---|---|---|
 | **Termo contratual** | acabou o prazo | reversão dos bens |
@@ -165,9 +181,11 @@ Três elementos clássicos:
 **Reversão**: no fim, os bens essenciais ao serviço **voltam** ao poder concedente, com indenização do que ainda não foi amortizado.
 
 ## Parcerias público-privadas (PPP)
+!p media
 !s São concessões em que o governo também paga.
 !l Se só a tarifa não paga a obra, o governo completa. Isso é a patrocinada.
 
+!m
 | | **Concessão comum** | **PPP patrocinada** | **PPP administrativa** |
 |---|---|---|---|
 | Quem paga | **usuário** (tarifa) | **usuário + governo** | **governo** |
@@ -191,9 +209,11 @@ Três elementos clássicos:
 >peg Concessão **comum** não é PPP: nela não há contraprestação em **dinheiro** do parceiro público.
 
 ## Regulamentação e controle
+!p media
 !s O Estado faz as regras, fiscaliza e ouve o usuário.
 !l Você reclama na ouvidoria e na agência; elas têm de responder.
 
+!m
 A **regulamentação** e o **controle** cabem **sempre** ao Poder Público, mesmo com serviço delegado. O controle é feito pelo poder concedente, por **agências reguladoras**, pelos **usuários**, pelo **Tribunal de Contas** e pelo **Judiciário**.
 
 >lei CF, art. 37, § 3º: a lei disciplinará a **participação do usuário**: reclamações, avaliação da qualidade, acesso a registros e representação contra o exercício negligente ou abusivo.

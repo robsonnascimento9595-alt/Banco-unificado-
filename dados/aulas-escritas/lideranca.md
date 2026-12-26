@@ -17,6 +17,7 @@ Por isso, o segredo é ligar **autor → ideia central → palavra-gatilho**.
 >comp O edital diz "motivação" e "liderança", sem listar autores. Os autores abaixo são os que a doutrina e as provas usam para cobrar esses temas. Onde houver o selo "Complementar", é aprofundamento: leia, mas não gaste revisão com isso antes do principal.
 
 ## Direção: conceito e finalidade
+!p media
 !s Direção é orientar e estimular as pessoas para que façam o que foi planejado.
 !l O plano no papel não trabalha sozinho. Alguém precisa explicar, animar, tirar dúvida e resolver briga. Isso é dirigir.
 
@@ -24,6 +25,7 @@ Por isso, o segredo é ligar **autor → ideia central → palavra-gatilho**.
 
 A finalidade é aproximar dois lados: os **objetivos da organização** e as **necessidades das pessoas**.
 
+!m
 | Função | Pergunta que responde | Palavras-gatilho |
 |---|---|---|
 | Planejamento | Aonde ir e como? | objetivos, metas, planos, futuro |
@@ -44,6 +46,7 @@ A direção também existe nos três níveis:
 >peg A banca troca **organização** por **direção**. "Distribuir tarefas e recursos entre os setores" é organização. "Orientar e estimular as pessoas a executar" é direção.
 
 ## Motivação: conceito, intrínseca e extrínseca
+!p media
 !s Motivação é a força que faz a pessoa agir e continuar. Pode vir de dentro (gosto, sentido) ou de fora (prêmio, medo de punição).
 !l Estudar porque quer mudar de vida é motivação de dentro. Estudar porque alguém prometeu um presente é motivação de fora.
 
@@ -51,6 +54,7 @@ A direção também existe nos três níveis:
 
 A visão mais aceita diz que a motivação é **interna**. O gestor não "injeta" motivação: ele cria **condições e estímulos** para que ela apareça.
 
+!m
 | | Intrínseca | Extrínseca |
 |---|---|---|
 | De onde vem | De dentro: do próprio trabalho | De fora: do ambiente ou de outra pessoa |
@@ -60,11 +64,13 @@ A visão mais aceita diz que a motivação é **interna**. O gestor não "injeta
 >ex O servidor que se realiza ao ver um assistido conseguir o remédio tem motivação intrínseca. O que se esforça só pela gratificação tem motivação extrínseca.
 
 ## Teorias de conteúdo e teorias de processo
+!p alta
 !s Conteúdo diz O QUE motiva. Processo diz COMO a motivação acontece.
 !l Conteúdo é a lista de ingredientes. Processo é o modo de preparo.
 
 Esta é a divisão mais importante do assunto.
 
+!m
 | | Teorias de **conteúdo** | Teorias de **processo** |
 |---|---|---|
 | Pergunta | **O que** motiva? | **Como** a pessoa se motiva? |
@@ -76,11 +82,13 @@ Esta é a divisão mais importante do assunto.
 >peg Os dois com asterisco variam na doutrina. **McGregor** aparece muitas vezes junto das teorias de conteúdo, mas fala das **suposições do gestor** sobre as pessoas. **Skinner** aparece junto das de processo, mas parte dos autores a trata como teoria à parte, porque olha só o **comportamento e suas consequências**. Se a questão não tocar nisso, não brigue com ela.
 
 ## Maslow: hierarquia das necessidades
+!p alta
 !s São cinco necessidades em pirâmide. A de baixo pesa primeiro; quando está razoavelmente atendida, a de cima passa a motivar.
 !l Com fome, ninguém pensa em medalha. Primeiro comida, depois segurança, depois amigos, depois respeito e, por fim, realizar um sonho.
 
 Para **Abraham Maslow**, as necessidades humanas têm uma **hierarquia**:
 
+!m
 | Ordem | Necessidade | Exemplo no trabalho | Grupo |
 |---|---|---|---|
 | 5 (topo) | **Autorrealização** | desafio, crescimento, usar todo o potencial | Secundária |
@@ -91,6 +99,7 @@ Para **Abraham Maslow**, as necessidades humanas têm uma **hierarquia**:
 
 Três regras para guardar:
 
+!m
 - a necessidade **satisfeita deixa de motivar**;
 - em regra, a de cima só ganha força quando a de baixo está **relativamente** satisfeita;
 - a autorrealização é a mais alta e **nunca se esgota por completo**.
@@ -102,11 +111,13 @@ Três regras para guardar:
 >dout A divisão mais comum em prova é: **primárias** = fisiológicas e segurança; **secundárias** = sociais, estima e autorrealização.
 
 ## Herzberg: teoria dos dois fatores
+!p alta
 !s Fator higiênico evita insatisfação, mas não motiva. Fator motivacional está no próprio trabalho e gera satisfação.
 !l Moto com pneu bom não faz você amar o trabalho; pneu careca faz você odiar. O pneu é higiênico. O orgulho de ser o melhor entregador é motivacional.
 
 **Frederick Herzberg** separou os fatores em dois grupos:
 
+!m
 | | **Higiênicos** (extrínsecos) | **Motivacionais** (intrínsecos) |
 |---|---|---|
 | Ligados a | **Contexto/ambiente** do trabalho | **Conteúdo** do trabalho |
@@ -116,6 +127,7 @@ Três regras para guardar:
 
 A grande sacada é que são **duas réguas diferentes**:
 
+!m
 - o contrário de **satisfação** é **nenhuma satisfação**;
 - o contrário de **insatisfação** é **nenhuma insatisfação**.
 
@@ -128,11 +140,13 @@ O remédio que ele propõe é o **enriquecimento do cargo**: dar tarefas mais de
 >comp **Enriquecimento** é diferente de **alargamento**. Enriquecer (vertical) aumenta responsabilidade e autonomia. Alargar (horizontal) só aumenta a quantidade de tarefas do mesmo nível.
 
 ## McGregor: Teoria X e Teoria Y
+!p alta
 !s X é a visão pessimista: a pessoa foge do trabalho e precisa de controle. Y é a otimista: trabalhar é natural e a pessoa busca responsabilidade.
 !l Chefe X fica em cima, vigiando. Chefe Y combina o resultado e confia.
 
 **Douglas McGregor** descreveu **duas visões do gestor sobre as pessoas**:
 
+!m
 | **Teoria X** (negativa) | **Teoria Y** (positiva) |
 |---|---|
 | Pessoas evitam o trabalho | Trabalhar é tão natural quanto descansar |
@@ -145,11 +159,13 @@ O remédio que ele propõe é o **enriquecimento do cargo**: dar tarefas mais de
 >fcc Já caiu no TRT-1/2025 e no TRT-6/2025: as duas teorias têm **pressupostos opostos**. Se a alternativa disser que são "complementares", ou que uma é "evolução" da outra, está errada.
 
 ## McClelland: necessidades adquiridas
+!p media
 !s São três necessidades aprendidas na vida: realização, afiliação e poder.
 !l Um quer bater a meta, outro quer que todo mundo se dê bem, outro quer comandar.
 
 **David McClelland** disse que as necessidades são **aprendidas** ao longo da vida, pela cultura e pela experiência. São três:
 
+!m
 - **Realização**: fazer melhor, vencer desafios, atingir padrão de excelência.
 - **Afiliação**: ter relações próximas, ser querido, cooperar.
 - **Poder**: influenciar, controlar, ter impacto sobre os outros.
@@ -161,11 +177,13 @@ Todos têm as três, mas **uma costuma predominar**. **Não há hierarquia** ent
 >peg "Necessidades **inatas** e hierarquizadas" não é McClelland. As dele são **adquiridas** e **sem hierarquia**.
 
 ## Alderfer: teoria ERC (ERG)
+!p media
 !s Alderfer resumiu Maslow em três níveis e disse que dá para sentir mais de uma necessidade ao mesmo tempo.
 !l Se a promoção não sai, você passa a dar mais valor à amizade dos colegas. Isso é a "regressão".
 
 **Clayton Alderfer** enxugou a pirâmide de Maslow em três grupos:
 
+!m
 | ERC | O que é | Equivale em Maslow |
 |---|---|---|
 | **E**xistência | sobrevivência e segurança material | fisiológicas e segurança |
@@ -181,17 +199,20 @@ Diferenças em relação a Maslow:
 >peg "Frustração-regressão" é gatilho de **Alderfer**, não de Maslow.
 
 ## Vroom: teoria da expectativa
+!p alta
 !s A pessoa se esforça se acha que consegue, se acredita que vai receber a recompensa e se dá valor a ela.
 !l Você só aceita a corrida se: dá para chegar a tempo, o aplicativo paga mesmo, e o valor compensa. Falhou uma, você recusa.
 
 Para **Victor Vroom**, a motivação depende de **três ligações**:
 
+!m
 | Elemento | Pergunta da pessoa | Ligação |
 |---|---|---|
 | **Expectativa** (expectância) | "Se eu me esforçar, consigo?" | esforço → desempenho |
 | **Instrumentalidade** | "Se eu conseguir, recebo?" | desempenho → recompensa |
 | **Valência** | "Essa recompensa vale para mim?" | valor da recompensa |
 
+!m
 A relação é de **multiplicação**: se **um deles for zero, a motivação é zero**.
 
 >ex O setor promete folga a quem zerar a fila. Se a servidora acha impossível zerar (expectativa), se não acredita que a chefia cumpre (instrumentalidade) ou se não liga para folga (valência), ela não se motiva.
@@ -201,9 +222,11 @@ A relação é de **multiplicação**: se **um deles for zero, a motivação é 
 >peg A banca troca **instrumentalidade** por **expectativa**. Expectativa liga **esforço a desempenho**. Instrumentalidade liga **desempenho a recompensa**.
 
 ## Adams: teoria da equidade
+!p alta
 !s A pessoa compara o que dá e o que recebe com o que os outros dão e recebem. Se achar injusto, muda o comportamento.
 !l Dois entregadores fazem a mesma rota e um ganha mais. O outro logo diminui o ritmo.
 
+!m
 Para **J. Stacy Adams**, cada um compara sua relação entre **contribuições** (esforço, tempo, experiência) e **recompensas** (salário, reconhecimento) com a de outras pessoas.
 
 - Relação parecida → sensação de **equidade** (justiça).
@@ -214,11 +237,13 @@ Para reduzir a tensão, a pessoa pode baixar o esforço, pedir aumento, mudar a 
 >peg O gatilho é **comparação** e **justiça percebida**. É percepção: não importa se a diferença é real.
 
 ## Skinner: teoria do reforço
+!p media
 !s O comportamento depende das consequências. O que é reforçado se repete; o que é punido ou ignorado diminui.
 !l Avaliação boa do cliente faz você repetir o capricho. Multa faz você parar de furar o sinal.
 
 Para **B. F. Skinner**, o comportamento é **moldado pelas consequências**. São quatro estratégias:
 
+!m
 | Estratégia | O que faz | Efeito | Exemplo |
 |---|---|---|---|
 | **Reforço positivo** | dá algo agradável | **aumenta** o comportamento | elogiar quem cumpre o prazo |
@@ -229,11 +254,13 @@ Para **B. F. Skinner**, o comportamento é **moldado pelas consequências**. Sã
 >peg **Reforço negativo não é punição.** Todo reforço, positivo ou negativo, **aumenta** o comportamento.
 
 ## Locke: estabelecimento de metas
+!p media
 !s Metas claras e desafiadoras, aceitas pela pessoa e com retorno sobre o progresso, aumentam o desempenho.
 !l "Faça o seu melhor" não ajuda. "Dez questões por dia, com 80% de acerto" ajuda.
 
 Para **Edwin Locke**, a própria **meta** é fonte de motivação. Ela funciona melhor quando é:
 
+!m
 - **específica**, e não "faça o melhor possível";
 - **difícil, mas aceita** e alcançável;
 - acompanhada de **feedback**;
@@ -242,9 +269,11 @@ Para **Edwin Locke**, a própria **meta** é fonte de motivação. Ela funciona 
 >peg Meta **fácil** não motiva mais. Para Locke, metas **difíceis e aceitas** geram desempenho melhor que metas fáceis ou vagas.
 
 ## Quadro geral das teorias de motivação
+!p alta
 !s Use este quadro para revisar em dois minutos.
 !l Cubra a coluna da direita e tente lembrar a palavra-gatilho de cada autor.
 
+!m
 | Autor | Tipo | Ideia central | Gatilho na prova |
 |---|---|---|---|
 | Maslow | Conteúdo | cinco necessidades em hierarquia | pirâmide, autorrealização |
@@ -258,11 +287,13 @@ Para **Edwin Locke**, a própria **meta** é fonte de motivação. Ela funciona 
 | Skinner | Reforço | consequência molda o comportamento | reforço, punição, extinção |
 
 ## Liderança: conceito e diferença para chefia
+!p media
 !s Chefia vem do cargo. Liderança vem da influência: as pessoas seguem porque aceitam.
 !l O encarregado manda porque está no cargo. O colega que todo mundo escuta na hora do problema é o líder.
 
 **Liderança** é a capacidade de **influenciar pessoas** para alcançar objetivos. É um fenômeno **social**: só existe na relação entre líder, liderados e situação.
 
+!m
 | Chefe (autoridade formal) | Líder |
 |---|---|
 | Poder vem do **cargo** | Poder vem da **influência** |
@@ -283,9 +314,11 @@ A evolução das teorias segue uma ordem que ajuda muito:
 | 4. **Contemporâneas** | Como inspira? | transformacional, carismática, servidora |
 
 ## Teoria dos traços
+!p alta
 !s O líder nasceria com qualidades especiais, como inteligência e autoconfiança.
 !l É a ideia de que "fulano nasceu para mandar".
 
+!m
 Diz que o líder tem **características inatas** que o distinguem: físicas, intelectuais, sociais e ligadas à tarefa. Fala em **quem o líder é**.
 
 A crítica é que nenhuma lista de traços garantiu boa liderança em todas as situações, porque a teoria **ignora os liderados e o contexto**.
@@ -293,11 +326,13 @@ A crítica é que nenhuma lista de traços garantiu boa liderança em todas as s
 >fcc DPE-AM/2022 cobrou exatamente a virada: a teoria voltada ao **treinamento de habilidades**, e não só a características inatas, é a **comportamental**.
 
 ## Teorias comportamentais: os três estilos clássicos
+!p alta
 !s Autocrático: o líder decide. Democrático: decide com o grupo. Liberal: o grupo decide quase sozinho.
 !l Autocrático: "vai por essa rua". Democrático: "qual rua vocês acham melhor?". Liberal: "se virem".
 
 Se liderança é **comportamento**, ela pode ser **aprendida e treinada**. O estudo clássico é o de Lewin, **White e Lippitt**:
 
+!m
 | Critério | **Autocrática** | **Democrática** | **Liberal** (laissez-faire) |
 |---|---|---|---|
 | Quem decide | só o **líder** | o **grupo**, com apoio do líder | o **grupo**, com participação mínima do líder |
@@ -310,9 +345,11 @@ Se liderança é **comportamento**, ela pode ser **aprendida e treinada**. O est
 >peg Democrático **não** é "o líder não decide nada". Quem quase não interfere é o **liberal**.
 
 ## Estudos de Ohio e de Michigan
+!p media
 !s Os dois acharam duas dimensões: uma ligada à tarefa e outra ligada às pessoas.
 !l É a mesma ideia com nomes diferentes: cuidar do serviço e cuidar da equipe.
 
+!m
 | Universidade | Foco na tarefa | Foco nas pessoas |
 |---|---|---|
 | **Ohio** | **Estrutura de iniciação** | **Consideração** |
@@ -323,6 +360,7 @@ Diferença fina: em **Ohio**, as dimensões são **independentes**; o líder pod
 >mnem Ohio = **IC**: **I**niciação (tarefa) e **C**onsideração (pessoas).
 
 ## Grid gerencial de Blake e Mouton
+!p alta
 !s É uma tabela de 1 a 9 com dois eixos: preocupação com a produção (horizontal) e com as pessoas (vertical).
 !l Imagine duas notas de 1 a 9: uma pelo serviço, outra pela equipe. O 9.9 tirou nota máxima nas duas.
 
@@ -333,6 +371,7 @@ A grade tem dois eixos, de 1 a 9:
 
 O primeiro número é a **produção**; o segundo, as **pessoas**.
 
+!m
 | Posição | Estilo | Resumo |
 |---|---|---|
 | **1.1** | Empobrecido (laissez-faire) | mínimo esforço em tudo |
@@ -346,6 +385,7 @@ O primeiro número é a **produção**; o segundo, as **pessoas**.
 >peg Não inverta **9.1** e **1.9**. Leia sempre **produção.pessoas**. Clube de campo é agradável, mas produz pouco: **1**.9.
 
 ## Fiedler: modelo contingencial
+!p alta
 !s O estilo do líder é quase fixo. O resultado depende de combinar o estilo com a situação.
 !l Não se troca o motorista no meio da rota: escolhe-se o motorista certo para cada rota.
 
@@ -353,10 +393,12 @@ O primeiro número é a **produção**; o segundo, as **pessoas**.
 
 A situação depende de **três variáveis**:
 
+!m
 - **relação líder-liderados**: confiança e respeito;
 - **estrutura da tarefa**: o quanto o trabalho é claro e padronizado;
 - **poder de posição**: autoridade formal do cargo.
 
+!m
 | Situação | Estilo mais eficaz |
 |---|---|
 | **Muito favorável** ou **muito desfavorável** | orientado para a **tarefa** |
@@ -369,11 +411,13 @@ Como o estilo é relativamente **fixo**, a saída é **mudar a situação** ou *
 >mnem **REP**: **R**elação líder-liderados, **E**strutura da tarefa, **P**oder de posição.
 
 ## Hersey e Blanchard: liderança situacional
+!p alta
 !s O líder muda de estilo conforme a maturidade do liderado: determinar, persuadir, compartilhar, delegar.
 !l Novato: explique tudo. Já aprendeu e está inseguro: converse. Já domina: deixe com ele.
 
 Para **Paul Hersey e Ken Blanchard**, o estilo deve mudar conforme a **maturidade (prontidão)** do liderado para a tarefa, isto é, **capacidade** e **disposição**.
 
+!m
 | Maturidade | Liderado | Estilo | Tarefa | Relacionamento |
 |---|---|---|---|---|
 | M1 | não sabe e não quer ou está inseguro | **Determinar** (direcionar) | alta | baixo |
@@ -381,6 +425,7 @@ Para **Paul Hersey e Ken Blanchard**, o estilo deve mudar conforme a **maturidad
 | M3 | sabe, mas não quer ou está inseguro | **Compartilhar** (participar) | baixa | alto |
 | M4 | sabe e quer | **Delegar** | baixa | baixo |
 
+!m
 | | Fiedler | Hersey e Blanchard |
 |---|---|---|
 | Estilo do líder | relativamente **fixo** | **flexível** |
@@ -392,11 +437,13 @@ Para **Paul Hersey e Ken Blanchard**, o estilo deve mudar conforme a **maturidad
 >peg Quanto **maior** a maturidade, **menos** direção. Delegar para M1 é erro de prova.
 
 ## Teoria caminho-meta (House)
+!p media
 !s O líder ajuda a equipe a chegar à meta, mostrando o caminho e tirando os obstáculos.
 !l É o colega que manda a localização, avisa da rua fechada e espera você no destino.
 
 Para **Robert House**, o líder deve **esclarecer o caminho** e **remover obstáculos** para a equipe alcançar as metas. O **mesmo líder** pode usar quatro estilos:
 
+!m
 - **Diretivo**: diz o que fazer e como; útil em tarefa confusa.
 - **Apoiador**: é próximo e atento ao bem-estar; útil em tarefa repetitiva ou cansativa.
 - **Participativo**: consulta a equipe antes de decidir.
@@ -405,9 +452,11 @@ Para **Robert House**, o líder deve **esclarecer o caminho** e **remover obstá
 >peg House, ao contrário de Fiedler, aceita que o líder **mude** de estilo.
 
 ## Lideranças contemporâneas: transacional, transformacional, carismática e servidora
+!p alta
 !s Transacional troca desempenho por recompensa. Transformacional inspira e muda a visão das pessoas.
 !l Transacional: "entregou, recebeu". Transformacional: "vamos juntos mudar este atendimento".
 
+!m
 | Tipo | Como influencia | Gatilho |
 |---|---|---|
 | **Transacional** | troca: metas, recompensas e correção de desvios | recompensa contingente, administração por exceção |
@@ -427,11 +476,13 @@ A liderança **transformacional** costuma ser descrita por **quatro I's**:
 >ex O chefe que promete folga a quem cumprir a meta é transacional. A gestora que mostra como o atendimento muda a vida do assistido e ajuda cada servidor a crescer é transformacional.
 
 ## Comunicação organizacional
+!p media
 !s Comunicar é fazer a mensagem ser entendida. Desce, sobe, vai para o lado ou cruza setores.
 !l Ordem do chefe desce. Relato do balcão sobe. Combinar com o colega vai para o lado.
 
 **Elementos:** emissor → **codificação** → mensagem → **canal** → **decodificação** → receptor → **retorno (feedback)**. O **ruído** é o que atrapalha em qualquer ponto.
 
+!m
 | Fluxo | Sentido | Exemplo |
 |---|---|---|
 | **Descendente** | do superior para o subordinado | **instruções, normas**, ordens |
@@ -448,9 +499,11 @@ A liderança **transformacional** costuma ser descrita por **quatro I's**:
 >peg Comunicação só se completa quando é **entendida**. Mandar o e-mail não garante que houve comunicação.
 
 ## Autoridade, responsabilidade e delegação
+!p media
 !s Delega-se a tarefa e a autoridade para fazê-la. Quem delega continua respondendo pelo resultado.
 !l Você pede ao primo para fazer a entrega. Se atrasar, o cliente reclama com você.
 
+!m
 - **Autoridade**: direito formal de decidir, dar ordens e usar recursos.
 - **Responsabilidade**: dever de executar a tarefa e responder por ela.
 - **Delegação**: transferir a alguém tarefa **com autoridade** para cumpri-la.
@@ -467,11 +520,13 @@ Regras de uma boa delegação:
 >comp Aqui tratamos da delegação como técnica de **gestão**. Em Direito Administrativo, a delegação de **competência** tem regras próprias. No processo federal, por exemplo, a Lei 9.784/1999 proíbe delegar a edição de atos normativos, a decisão de recursos administrativos e as matérias de competência exclusiva (art. 13).
 
 ## Coordenação
+!p media
 !s Coordenar é sincronizar o trabalho de pessoas e setores para ninguém remar para lados diferentes.
 !l Cozinha, balcão e entregador precisam estar no mesmo ritmo. Se um atrasa, todo mundo atrasa.
 
 **Coordenação** é **harmonizar e sincronizar** esforços. Os mecanismos citados com mais frequência são os de **Mintzberg**:
 
+!m
 | Mecanismo | Como funciona |
 |---|---|
 | **Ajuste mútuo** (ajuste espontâneo) | comunicação **informal e voluntária** entre quem executa |
@@ -481,11 +536,13 @@ Regras de uma boa delegação:
 >fcc O **ajuste espontâneo** caiu no MPE-PI/2025, no TRT-6/2025 e no MPE-SE/2026. Gatilho: contribuição **voluntária**, comunicação direta entre os responsáveis, **sem subordinação**.
 
 ## Relações interpessoais e conflitos
+!p media
 !s Conflito não é sempre ruim. A visão mais atual aceita um nível baixo de conflito para o grupo não ficar parado.
 !l Discordar da rota pode achar um caminho melhor. Brigar por pessoal só atrapalha.
 
 A visão sobre conflito mudou com o tempo:
 
+!m
 | Abordagem | O que pensa do conflito |
 |---|---|
 | **Tradicional** | é sempre ruim; deve ser **evitado** |
@@ -501,9 +558,11 @@ Conflito **funcional** melhora o desempenho; **disfuncional** atrapalha.
 >comp Conflitos não estão escritos no edital. Entram porque a FCC os cobra junto com liderança e equipes.
 
 ## Trabalho em equipe
+!p media
 !s No grupo, cada um faz a sua parte. Na equipe, o resultado depende de todos juntos.
 !l Entregadores do mesmo ponto são um grupo. Cozinha, caixa e entrega trabalhando juntos num pedido são uma equipe.
 
+!m
 | Grupo | Equipe |
 |---|---|
 | Compartilha informações | Busca **desempenho coletivo** |

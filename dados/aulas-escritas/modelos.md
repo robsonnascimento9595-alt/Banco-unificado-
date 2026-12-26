@@ -9,11 +9,14 @@ O edital cobra os modelos **patrimonialista, burocrático e gerencial**. A quest
 A ordem histórica ajuda, mas cuidado: **um modelo não apagou o outro**. Traços dos três convivem até hoje.
 
 ## Modelo patrimonialista
+!p alta
 !s O governante trata o patrimônio público como se fosse dele.
 !l O prefeito que usa o carro oficial para passear e dá cargo ao primo está agindo de forma patrimonialista.
 
+!m
 No **patrimonialismo**, típico dos Estados absolutistas, o aparelho do Estado funciona como **extensão do poder do soberano**. **Não há separação** entre o patrimônio público e o particular.
 
+!m
 - Cargos são prêmios ou favores (**prebendas** e **sinecuras**).
 - **Nepotismo** e **corrupção** são consequências.
 - Não há carreira nem profissionalismo.
@@ -28,6 +31,7 @@ No Brasil, marcou o período colonial, o Império e a República Velha, junto do
 >peg O patrimonialismo **perdeu força**, mas suas práticas ainda aparecem. Dizer que "foi totalmente eliminado" está errado.
 
 ## Modelo burocrático
+!p alta
 !s Criado para combater a corrupção e o nepotismo com regras, mérito e hierarquia.
 !l É o concurso público, o processo com número e a regra igual para todos.
 
@@ -35,6 +39,7 @@ A **administração burocrática** surge na segunda metade do século XIX para *
 
 Características:
 
+!m
 - **impessoalidade**;
 - **formalismo**: regras e documentos escritos;
 - **hierarquia** funcional;
@@ -55,16 +60,19 @@ A lógica é de **desconfiança prévia**: por isso o controle vem antes.
 - resistência a mudanças;
 - foco no próprio órgão (**autorreferência**) e não no cidadão.
 
+!m
 >peg Para Weber, burocracia é um modelo **racional e eficiente**. Lentidão e papelada são **disfunções**, não características do modelo ideal.
 
 >peg "Controle **a priori** dos **processos**" = burocrático. "Controle **a posteriori** dos **resultados**" = gerencial.
 
 ## Modelo gerencial (Nova Gestão Pública)
+!p alta
 !s Mantém o que a burocracia tem de bom e muda o foco: do processo para o resultado e o cidadão.
 !l Em vez de contar carimbos, pergunta: o assistido foi bem atendido?
 
 A **administração gerencial** aparece na segunda metade do século XX, com a expansão das funções do Estado, a globalização e a crise fiscal. É ligada à **Nova Gestão Pública** (*New Public Management*).
 
+!m
 - foco em **resultados** e em **eficiência**;
 - cidadão como beneficiário do serviço;
 - **descentralização** e mais autonomia para o gestor;
@@ -79,11 +87,13 @@ A **administração gerencial** aparece na segunda metade do século XX, com a e
 >fcc AL-MS/2026: o burocrático foca na **legalidade e no controle por processos**; o gerencial enfatiza **resultados**. MPE-AL/2026: a nova gestão pública traz práticas gerenciais com foco em **eficiência, resultados e melhoria do serviço**.
 
 ## As três fases do gerencialismo
+!p alta
 !s Primeiro cortar custo, depois agradar o cliente, depois respeitar o cidadão.
 !l Fase 1: gastar menos. Fase 2: atender melhor. Fase 3: ouvir e prestar contas.
 
 A experiência britânica costuma ser dividida em três visões:
 
+!m
 | Fase | Nome em inglês | Foco | Público |
 |---|---|---|---|
 | 1. Gerencialismo **puro** | *managerialism* | **economia** e eficiência; fazer mais com menos | contribuinte |
@@ -97,9 +107,11 @@ A experiência britânica costuma ser dividida em três visões:
 >peg Cliente e cidadão são diferentes. O **cidadão** tem direitos e **deveres** e participa das decisões. Essa é a terceira fase.
 
 ## Reformas no Brasil
+!p media
 !s 1938 burocrática, 1967 primeira tentativa gerencial, 1995 reforma gerencial.
 !l Três datas: 38, 67 e 95.
 
+!m
 | Marco | O que foi |
 |---|---|
 | **1930–1938** (Vargas, **DASP**) | implanta a administração **burocrática**; concurso, mérito, padronização |
@@ -115,6 +127,7 @@ O **Plano Diretor da Reforma do Aparelho do Estado (PDRAE)** buscou passar de um
 >peg Quem criou o **DASP** foi Vargas (burocracia), não Bresser-Pereira.
 
 ## Os quatro setores do Estado no PDRAE
+!p baixa
 !s O plano dividiu o Estado em quatro partes, cada uma com um jeito de gerir.
 !l Quem decide, quem fiscaliza, quem atende e quem produz para vender.
 
@@ -133,9 +146,11 @@ O **Plano Diretor da Reforma do Aparelho do Estado (PDRAE)** buscou passar de um
 >comp Os quatro setores são aprofundamento. O edital pede os três modelos.
 
 ## Quadro comparativo dos três modelos
+!p alta
 !s Se for revisar só uma coisa, revise este quadro.
 !l Cubra as colunas e tente lembrar.
 
+!m
 | Critério | **Patrimonialista** | **Burocrático** | **Gerencial** |
 |---|---|---|---|
 | Ideia central | o Estado é do governante | regras contra o abuso | resultado para o cidadão |
@@ -147,6 +162,7 @@ O **Plano Diretor da Reforma do Aparelho do Estado (PDRAE)** buscou passar de um
 | Marco no Brasil | Colônia, Império, República Velha | DASP, 1938 | PDRAE, 1995 |
 
 ## Governo eletrônico e transparência
+!p baixa
 !s Usar tecnologia para atender melhor, com menos papel e mais acesso.
 !l Marcar atendimento pelo celular em vez de enfrentar fila.
 

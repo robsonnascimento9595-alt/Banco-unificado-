@@ -6,8 +6,10 @@
 Coerência é a lógica geral do texto. Coesão é a ligação linguística entre suas partes: pronomes, conectivos, elipses, substituições e repetições. Não confunda o tema do texto com a função de uma expressão.
 
 ## Referenciação e coesão lexical
+!p alta
 !s Descubra o que cada pronome, expressão ou palavra retoma.
 !l Se aparece "ele", procure quem é ele; se aparece "isso", procure a ideia inteira.
+!m
 | Recurso | Exemplo | Armadilha |
 |---|---|---|
 | Anáfora | Recebi o pedido. Ele estava correto. | Retoma elemento anterior |
@@ -21,8 +23,10 @@ Pronomes oblíquos o/a/os/as geralmente exercem objeto direto. Lhe/lhes usualmen
 >ex "Ana explicou a regra a Paulo e lhe entregou a ficha." Lhe retoma Paulo: entregou a ficha a Paulo.
 
 ## Coordenação e subordinação
+!p alta
 !s Coordenadas são sintaticamente independentes; subordinadas exercem função ou estabelecem relação com outra oração.
 !l Uma oração pode acrescentar uma ideia, completar um verbo ou explicar uma condição.
+!m
 | Relação | Conectivos típicos | Exemplo | Cuidado |
 |---|---|---|---|
 | Adição | e, nem, não só... mas também | Leu e revisou | Nem = e não |
@@ -43,8 +47,10 @@ Conjunções podem assumir diferentes sentidos: como pode indicar causa, compara
 >fcc DPE-AM 2023, q. 11, e 2022, q. 14, cobraram concessão; DPE-AM 2022, q. 10, e MPE-AL 2026, q. 3, cobraram finalidade.
 
 ## Orações substantivas, adjetivas e adverbiais
+!p media
 !s Substantiva funciona como nome; adjetiva caracteriza um termo; adverbial traz circunstância.
 !l Se a oração pode virar "isso", pode ser substantiva; se explica um nome, pode ser adjetiva.
+!m
 - Substantiva subjetiva: "É necessário que estudemos" (isso é necessário).
 - Objetiva direta: "Espero que você venha" (espero isso).
 - Objetiva indireta: "Insisto em que venha" (insisto nisso).
@@ -57,9 +63,12 @@ Conjunções podem assumir diferentes sentidos: como pode indicar causa, compara
 >peg Uma oração reduzida não tem conjunção explícita, mas tem sentido. "Estudando, passará" pode valer por "se estudar"; não confunda gerúndio com relação necessariamente temporal.
 
 ## Reescrita e transformação
+!p alta
 !s Confira simultaneamente correção, sentido, referentes, tempos verbais e relação lógica.
 !l A alternativa precisa conservar a mensagem original e a gramática.
+!m
 Use quatro etapas: identifique a ideia original; circule mentalmente o conectivo e seus referentes; veja os ajustes de sintaxe e flexão; rejeite acréscimos ou mudanças de intensidade, negação, condição e quantificadores.
+!m
 | Original | Reescrita equivalente | Não equivalente |
 |---|---|---|
 | Embora estivesse cansado, estudou | Ainda que estivesse cansado, estudou | Porque estava cansado, estudou |

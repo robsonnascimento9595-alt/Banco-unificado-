@@ -62,15 +62,19 @@ function inline(t){
  return esc(t).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+|#[^)\s]+)\)/g,(m,a,u)=>'<a href="'+u+'"'+(u[0]==='#'?'':' target="_blank" rel="noopener noreferrer"')+'>'+a+'</a>')
   .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
 }
+const PRIO={alta:'Alta',media:'Média',baixa:'Baixa'};
+function prioridadeHTML(p){return PRIO[p]?'<span class="ae-prio ae-prio-'+p+'">Prioridade '+PRIO[p]+'</span>':''}
 const BOX={ex:['Exemplo','ae-ex'],fcc:['Como a FCC cobra','ae-fcc'],peg:['Pegadinha','ae-peg'],mnem:['Macete','ae-mn'],comp:['Complementar','ae-comp'],lei:['Lei','ae-lei'],dout:['Doutrina','ae-comp'],nc:['Não confirmado','ae-comp']};
 function hash(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h^t.charCodeAt(i))>>>0;return h.toString(36)}
 function parse(md){
- const L=md.replace(/\r/g,'').split('\n'),secs=[];let s=null,i=0,used={};
- const push=(html,raw,cls='')=>{if(!s)return;let k='b'+hash(raw);if(used[k]!==undefined)k+='-'+(++used[k]);else used[k]=0;s.html+='<div class="ae-b '+cls+'" data-b="'+k+'">'+html+'</div>';s.words+=raw.split(/\s+/).length};
+ const L=md.replace(/\r/g,'').split('\n'),secs=[];let s=null,i=0,used={},mem=false;
+ const push=(html,raw,cls='')=>{if(!s)return;if(mem){cls+=' ae-memorizar';mem=false}let k='b'+hash(raw);if(used[k]!==undefined)k+='-'+(++used[k]);else used[k]=0;s.html+='<div class="ae-b '+cls+'" data-b="'+k+'">'+html+'</div>';s.words+=raw.split(/\s+/).length};
  while(i<L.length){
   const l=L[i];
   if(/^# /.test(l)||!l.trim()){i++;continue}
-  if(/^## /.test(l)){s={t:l.slice(3).trim(),html:'',s:'',l:'',words:0};secs.push(s);i++;continue}
+  if(/^## /.test(l)){mem=false;s={t:l.slice(3).trim(),html:'',s:'',l:'',p:'',words:0};secs.push(s);i++;continue}
+  if(/^!p (alta|media|baixa)$/.test(l)){if(s)s.p=l.slice(3);i++;continue}
+  if(l==='!m'){mem=true;i++;continue}
   if(l.startsWith('!s ')){s.s=l.slice(3);i++;continue}
   if(l.startsWith('!l ')){s.l=l.slice(3);i++;continue}
   if(l.startsWith('### ')){push('<h4>'+inline(l.slice(4))+'</h4>',l);i++;continue}
@@ -82,7 +86,7 @@ function parse(md){
   if(bx&&BOX[bx[1]]){push('<p><b class="ae-tag">'+BOX[bx[1]][0]+'</b> '+inline(bx[2])+'</p>',l,'ae-box '+BOX[bx[1]][1]);i++;continue}
   if(/^- /.test(l)||/^\d+\. /.test(l)){const ol=/^\d/.test(l),it=[];while(i<L.length&&(ol?/^\d+\. /:/^- /).test(L[i]))it.push(L[i++].replace(/^(- |\d+\. )/,''));
    push((ol?'<ol>':'<ul>')+it.map(x=>'<li>'+inline(x)+'</li>').join('')+(ol?'</ol>':'</ul>'),it.join('\n'));continue}
-  const par=[];while(i<L.length&&L[i].trim()&&!/^(#|>|\||- |\d+\. |!s |!l )/.test(L[i]))par.push(L[i++]);
+  const par=[];while(i<L.length&&L[i].trim()&&!/^(#|>|\||- |\d+\. |!s |!l |!p |!m$)/.test(L[i]))par.push(L[i++]);
   if(!par.length){i++;continue}
   push('<p>'+inline(par.join(' '))+'</p>',par.join(' '));
  }
@@ -150,8 +154,8 @@ async function ler(id,alvo){
  '<button data-ae="tema" aria-label="Alternar modo claro e escuro">◐ Tema</button>'+
  (voz?'<button data-ae="voz" aria-pressed="false">🔊 Ouvir</button>':'')+
  (resumo?'':'<button data-ae="marcador">🔖 Marcar aqui</button><button data-ae="parei">Onde parei</button>')+'</div>'+
- '<nav class="ae-idx" hidden aria-label="Índice da aula">'+secs.map((s,i)=>'<button data-ae="sec" data-i="'+i+'">'+(i+1)+'. '+esc(s.t)+'</button>').join('')+'</nav></div>'+
- '<article class="ae-art" style="--aefs:'+pf.fs+'px">'+secs.map((s,i)=>'<section class="ae-sec" id="ae-s'+i+'"><h3>'+esc(s.t)+'</h3>'+
+ '<nav class="ae-idx" hidden aria-label="Índice da aula">'+secs.map((s,i)=>'<button data-ae="sec" data-i="'+i+'">'+(i+1)+'. '+esc(s.t)+prioridadeHTML(s.p)+'</button>').join('')+'</nav></div>'+
+ '<p class="ae-prio-help"><b>Prioridade de estudo:</b> alta primeiro, média depois, baixa como apoio. As caixas indicam o que memorizar; não são garantia de cobrança.</p><article class="ae-art" style="--aefs:'+pf.fs+'px">'+secs.map((s,i)=>'<section class="ae-sec" id="ae-s'+i+'"><div class="ae-sec-head"><h3>'+esc(s.t)+'</h3>'+prioridadeHTML(s.p)+'</div>'+
   (s.s||s.l?'<div class="ae-exb">'+(s.s?'<button class="sm" data-ae="ex" data-k="s" aria-expanded="false">Explicar simples</button>':'')+(s.l?'<button class="sm" data-ae="ex" data-k="l" aria-expanded="false">Explicar para leigo</button>':'')+'<button class="sm" data-ae="nota" aria-expanded="false">Anotar</button></div>':'')+
   (s.s?'<div class="ae-expl" data-x="s" hidden><b>Simples:</b> '+inline(s.s)+'</div>':'')+(s.l?'<div class="ae-expl" data-x="l" hidden><b>Para leigo:</b> '+inline(s.l)+'</div>':'')+
   '<div class="ae-nota" hidden><textarea aria-label="Anotação desta parte" placeholder="Sua anotação sobre esta parte"></textarea></div>'+s.html+'</section>').join('')+

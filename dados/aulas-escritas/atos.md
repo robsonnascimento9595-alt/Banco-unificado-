@@ -9,9 +9,11 @@ O edital pede **conceito, requisitos, mérito, atributos, classificação, motiv
 O caminho é este: decore os **cinco requisitos** e os **quatro atributos**. Quase tudo sai daí.
 
 ## Conceito
+!p media
 !s É a manifestação unilateral da Administração, com poder público, que cria, muda ou extingue direitos.
 !l "Unilateral" quer dizer que ela decide sozinha. Contrato precisa de dois.
 
+!m
 **Ato administrativo** é a **declaração unilateral** do Estado, ou de quem o represente, que produz **efeitos jurídicos**, sob regime de **direito público**, sujeita à **lei** e ao **controle do Judiciário**.
 
 | Não confunda | Diferença |
@@ -25,9 +27,11 @@ O caminho é este: decore os **cinco requisitos** e os **quatro atributos**. Qua
 >peg Legislativo e Judiciário também praticam atos administrativos, na função **atípica** de administrar.
 
 ## Requisitos ou elementos
+!p alta
 !s Quem, para quê, como, por quê e o quê.
 !l Multa: o guarda (quem), para dar segurança (para quê), por escrito (como), porque furou o sinal (por quê), a multa em si (o quê).
 
+!m
 | Requisito | Pergunta | O que é | Regra |
 |---|---|---|---|
 | **Competência** (sujeito) | **quem?** | poder que a lei dá ao agente | **vinculado** |
@@ -42,6 +46,7 @@ O caminho é este: decore os **cinco requisitos** e os **quatro atributos**. Qua
 
 **Competência** é irrenunciável, mas admite **delegação** e **avocação**.
 
+!m
 | **Delegação** | **Avocação** |
 |---|---|
 | passa **parte** da competência a outro | **chama** para si a competência do inferior |
@@ -53,9 +58,11 @@ O caminho é este: decore os **cinco requisitos** e os **quatro atributos**. Qua
 >mnem Não delega: **CENORA** → **C**ompetência **E**xclusiva, atos **NO**rmativos, **R**ecursos **A**dministrativos.
 
 ## Vícios de cada requisito
+!p alta
 !s Cada requisito tem o seu defeito típico.
 !l Remover o servidor por vingança, dizendo que é "necessidade do serviço", é desvio de finalidade.
 
+!m
 | Requisito | Vício comum |
 |---|---|
 | Competência | **excesso de poder**; usurpação; função de fato |
@@ -64,6 +71,7 @@ O caminho é este: decore os **cinco requisitos** e os **quatro atributos**. Qua
 | Motivo | fato **falso** ou inexistente |
 | Objeto | ilícito, impossível ou não previsto |
 
+!m
 **Abuso de poder** é o gênero: **excesso** (vai além da competência) e **desvio** (busca outro fim).
 
 >mnem **Excesso** passa do limite da **competência**. **Desvio** muda o destino, a **finalidade**.
@@ -71,9 +79,11 @@ O caminho é este: decore os **cinco requisitos** e os **quatro atributos**. Qua
 >fcc TRT-6/2025: afastamento deferido para um curso que **não existia**. O ato deve ser **anulado por vício de motivo**, que **não admite convalidação**.
 
 ## Motivo e motivação
+!p alta
 !s Motivo é a causa. Motivação é escrever a causa.
 !l Motivo: você faltou. Motivação: o papel explicando que você faltou.
 
+!m
 | **Motivo** | **Motivação** |
 |---|---|
 | situação de fato e de direito que leva ao ato | **exposição escrita** dos motivos |
@@ -87,9 +97,11 @@ O caminho é este: decore os **cinco requisitos** e os **quatro atributos**. Qua
 >ex A exoneração de cargo em comissão **dispensa** motivação. É livre.
 
 ## Teoria dos motivos determinantes
+!p media
 !s Se a Administração disse o motivo, fica presa a ele. Motivo falso anula o ato.
 !l Não precisava explicar, mas explicou e mentiu? O ato cai.
 
+!m
 Os motivos **declarados** vinculam a validade do ato. Se forem **falsos ou inexistentes**, o ato é **nulo**, mesmo que a motivação não fosse obrigatória.
 
 >ex O chefe exonera um comissionado, sem precisar justificar, mas escreve "por excesso de faltas". Prova-se que não houve falta. O ato é **inválido**.
@@ -97,15 +109,18 @@ Os motivos **declarados** vinculam a validade do ato. Se forem **falsos ou inexi
 >peg A teoria **não** torna obrigatória a motivação. Ela vincula o motivo **que foi dado**.
 
 ## Mérito, vinculação e discricionariedade
+!p alta
 !s Ato vinculado: a lei já decidiu tudo. Discricionário: a lei deixa escolher dentro do limite.
 !l Vinculado: cumpriu os requisitos, tem direito. Discricionário: "podemos conceder ou não, conforme for melhor".
 
+!m
 | **Vinculado** | **Discricionário** |
 |---|---|
 | a lei prevê **uma** conduta | a lei deixa **margem de escolha** |
 | sem juízo de conveniência | **conveniência e oportunidade** |
 | exemplo: licença, aposentadoria compulsória | exemplo: autorização, escolha do local da obra |
 
+!m
 **Mérito administrativo** é o juízo de **conveniência e oportunidade**. Mora no **motivo** e no **objeto** dos atos discricionários.
 
 >fcc DPE-AM/2023: preso à lei, mas sem **um único** comportamento definido = **discricionário**. TRT-1/2025: reconhecer que a pessoa preenche os requisitos legais e deferir o pedido = ato **vinculado**.
@@ -115,9 +130,11 @@ Os motivos **declarados** vinculam a validade do ato. Se forem **falsos ou inexi
 >peg O Judiciário **pode** analisar ato discricionário, mas só a **legalidade** (inclusive razoabilidade e proporcionalidade). **Não** substitui o mérito.
 
 ## Atributos
+!p alta
 !s São as forças do ato: presume-se correto, obriga, executa sozinho e só vale o previsto em lei.
 !l O guincho leva o carro parado na calçada sem pedir ordem ao juiz: autoexecutoriedade.
 
+!m
 | Atributo | O que é | Está em todos? |
 |---|---|---|
 | **Presunção de legitimidade** (e veracidade) | presume-se conforme a lei e com fatos verdadeiros, até prova em contrário | **sim** |
@@ -134,9 +151,11 @@ Os motivos **declarados** vinculam a validade do ato. Se forem **falsos ou inexi
 >dout A autoexecutoriedade costuma ser dividida em **exigibilidade** (meio indireto: multa) e **executoriedade** (meio direto: demolir). A **cobrança** da multa não paga **não** é autoexecutória: exige processo judicial.
 
 ## Classificação
+!p media
 !s É separar os atos por critério: a quem se destina, quantas vontades, qual margem.
 !l Portaria para todos é geral. Nomeação do João é individual.
 
+!m
 | Critério | Tipos |
 |---|---|
 | **Destinatário** | **gerais** (todos) × **individuais** (pessoas certas, uma ou várias) |
@@ -169,9 +188,11 @@ Os motivos **declarados** vinculam a validade do ato. Se forem **falsos ou inexi
 >peg Um ato pode ser **perfeito, inválido e eficaz**: foi concluído, é ilegal, mas produz efeitos até ser anulado.
 
 ## Efeitos do ato
+!p media
 !s Efeito típico é o desejado. Efeito reflexo atinge quem não estava na relação.
 !l Desapropriaram a casa: o dono perde o imóvel (típico) e o inquilino perde o aluguel (reflexo).
 
+!m
 | Efeito | O que é |
 |---|---|
 | **Típico** (próprio) | o que o ato busca |
@@ -181,9 +202,11 @@ Os motivos **declarados** vinculam a validade do ato. Se forem **falsos ou inexi
 >fcc MPE-PI/2025: efeito reflexo é o que **atinge terceiros estranhos à relação jurídica principal**.
 
 ## Espécies de atos
+!p alta
 !s Normativos, ordinatórios, negociais, enunciativos e punitivos.
 !l Regra geral, ordem interna, "sim" ao pedido, opinião ou certidão, e castigo.
 
+!m
 | Espécie | O que faz | Exemplos |
 |---|---|---|
 | **Normativos** | regra **geral** para cumprir a lei | decreto, regimento, resolução |
@@ -194,6 +217,7 @@ Os motivos **declarados** vinculam a validade do ato. Se forem **falsos ou inexi
 
 >mnem **NONEP**: **N**ormativos, **O**rdinatórios, **N**egociais, **E**nunciativos, **P**unitivos.
 
+!m
 | | **Licença** | **Autorização** | **Permissão** (de uso) |
 |---|---|---|---|
 | Natureza | **vinculada** | **discricionária** | **discricionária** |
@@ -206,11 +230,13 @@ Os motivos **declarados** vinculam a validade do ato. Se forem **falsos ou inexi
 >peg Permissão de **uso** de bem público é **ato**. Permissão de **serviço** público é formalizada por **contrato de adesão** (Lei 8.987/1995, art. 40).
 
 ## Anulação e revogação
+!p alta
 !s Anular é tirar ato ilegal. Revogar é tirar ato legal que não convém mais.
 !l Anular: a carteira era falsa. Revogar: a festa podia, mas não é mais conveniente.
 
 Este é o ponto mais cobrado do assunto.
 
+!m
 | | **Anulação** | **Revogação** |
 |---|---|---|
 | Motivo | **ilegalidade** | **conveniência e oportunidade** |
@@ -234,6 +260,7 @@ Este é o ponto mais cobrado do assunto.
 
 **Não podem ser revogados:**
 
+!m
 - atos **vinculados**;
 - atos **consumados** (já produziram efeitos);
 - atos que geraram **direito adquirido**;
@@ -243,6 +270,7 @@ Este é o ponto mais cobrado do assunto.
 >mnem Não revoga: **VC PEDA** → **V**inculados, **C**onsumados, **P**rocedimento, **E**nunciativos, **D**ireito **A**dquirido.
 
 ## Convalidação
+!p alta
 !s É consertar um defeito pequeno e manter o ato, desde o começo.
 !l Assinou a pessoa errada? A certa confirma, e o ato vale desde o início.
 
@@ -250,20 +278,24 @@ Este é o ponto mais cobrado do assunto.
 
 >fcc **DPE-AM/2023**: convalidar é tornar válido o ato que não era, **com efeito retroativo**. **DPE-AM/2022**: podem ser convalidados os vícios relativos à **forma não essencial**.
 
+!m
 | **Sanável** (convalida) | **Insanável** (anula) |
 |---|---|
 | **Forma**, se **não essencial** | **Finalidade** |
 | **Competência**, se **não exclusiva** | **Motivo** |
 | | **Objeto** |
 
+!m
 >mnem Convalida o **FOCO**: **FO**rma e **CO**mpetência.
 
 >lei Lei 9.784/1999, art. 55: exige que não haja **lesão ao interesse público** nem **prejuízo a terceiros**.
 
 ## Outras formas de extinção
+!p media
 !s Cassação é culpa do beneficiário. Caducidade é lei nova. Contraposição é ato oposto.
 !l Perdeu a licença porque descumpriu: cassação. Mudou a lei: caducidade. Foi exonerado: contraposição à nomeação.
 
+!m
 | Forma | Causa |
 |---|---|
 | **Cassação** | o **beneficiário** descumpriu condição |
@@ -275,6 +307,7 @@ Este é o ponto mais cobrado do assunto.
 >peg **Caducidade do ato** = lei nova. **Caducidade da concessão** de serviço público = culpa da concessionária. Mesma palavra, sentidos diferentes.
 
 ## Poder de polícia em uma linha
+!p baixa
 !s É limitar direitos individuais em favor de todos.
 !l A vigilância sanitária apreende remédio irregular na hora; a defesa vem depois.
 

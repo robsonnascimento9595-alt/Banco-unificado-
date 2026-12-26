@@ -18,9 +18,11 @@ Nas provas de 2025 e 2026 do banco, os mesmos pedidos se repetem:
 | "**o título** justifica-se" | a ideia que atravessa o texto todo |
 
 ## Compreender e interpretar
+!p alta
 !s Compreender é achar o que está escrito. Interpretar é concluir algo a partir do que está escrito.
 !l Está escrito "ele chegou molhado". Compreensão: chegou molhado. Interpretação: provavelmente pegou chuva.
 
+!m
 | | **Compreensão** | **Interpretação** (inferência) |
 |---|---|---|
 | Onde está | **na superfície** do texto | **nas entrelinhas**, com pista |
@@ -32,9 +34,11 @@ Nas provas de 2025 e 2026 do banco, os mesmos pedidos se repetem:
 >mnem Sem pista, sem resposta. Se você não consegue pôr o dedo na linha, a alternativa é invenção.
 
 ## Os quatro erros das alternativas
+!p alta
 !s Alternativa errada quase sempre exagera, encolhe, contradiz ou inventa.
 !l O texto diz "alguns clientes reclamam". Dizer "todos reclamam" é exagero.
 
+!m
 | Erro | O que faz | Sinal de alerta |
 |---|---|---|
 | **Extrapolação** | diz **mais** do que o texto | *todos, sempre, nunca, somente, qualquer* |
@@ -47,9 +51,11 @@ Nas provas de 2025 e 2026 do banco, os mesmos pedidos se repetem:
 >mnem **ERCI**: **E**xtrapola, **R**eduz, **C**ontradiz, **I**nventa.
 
 ## Método de resolução em quatro passos
+!p alta
 !s Leia o pedido, volte ao texto, responda com suas palavras e só depois veja as alternativas.
 !l Olhe o endereço antes de sair. Não rode a cidade procurando.
 
+!m
 1. **Leia o enunciado** e sublinhe o que ele pede.
 2. **Volte ao trecho** indicado e leia uma frase antes e uma depois.
 3. **Responda com suas palavras**, sem olhar as alternativas.
@@ -60,9 +66,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >fcc TRT-6/2025: perguntas sobre comparação entre violências pediam o que se **"deve deduzir"**. A resposta era a que o argumento do autor sustentava, não a opinião mais bonita.
 
 ## Tema, tese, título e intenção
+!p alta
 !s Tema é o assunto. Tese é a opinião sobre ele. Intenção é o que o autor quer causar.
 !l Tema: trânsito. Tese: falta educação no trânsito. Intenção: convencer você.
 
+!m
 | | Pergunta | Exemplo |
 |---|---|---|
 | **Tema** | sobre o quê? | leitura |
@@ -77,11 +85,13 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >peg Em "ideia central", elimine a alternativa que fala só do **exemplo** usado pelo autor. Exemplo serve à tese; não é a tese.
 
 ## Narrador, autor e leitor
+!p media
 !s A FCC adora perguntar onde o autor conversa com o leitor.
 !l É quando ele vira para você e diz: "imagine só".
 
 **Narrador** conta a história. **Autor** é quem escreveu. Em crônica, os dois podem se confundir.
 
+!m
 | Narrador | Pessoa | Sabe tudo? |
 |---|---|---|
 | **Personagem** | 1ª (eu, nós) | só o que viveu |
@@ -99,9 +109,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >peg Fala de um personagem com outro **não** é conversa com o leitor. Veja quem está falando com quem.
 
 ## Discurso direto, indireto e indireto livre
+!p alta
 !s Direto: a fala exata. Indireto: alguém conta a fala. Indireto livre: a fala se mistura com a narração.
 !l Direto: "Estou cansado". Indireto: ele disse que estava cansado. Livre: Sentou-se. Que dia cansativo!
 
+!m
 | Tipo | Gatilho | Exemplo |
 |---|---|---|
 | **Direto** | travessão ou aspas; fala exata | Ela perguntou: — Você vem **amanhã**? |
@@ -110,6 +122,7 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 
 **Passar do direto para o indireto:**
 
+!m
 | No direto | No indireto |
 |---|---|
 | presente (*vou*) | imperfeito (*ia*) |
@@ -127,9 +140,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >mnem Viu "?" ou "!" dentro da narração, sem travessão? Desconfie de **indireto livre**.
 
 ## Texto e contexto histórico
+!p media
 !s O mesmo texto muda de sentido conforme a época e quem escreve.
 !l "Mandar um telegrama" era normal; hoje soa antigo. A palavra entrega o tempo.
 
+!m
 **Contexto** é a situação que cerca o texto: **quem** escreve, **para quem**, **quando**, **onde** e **por quê**.
 
 | Pista de época | Exemplo |
@@ -148,9 +163,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >ex Bilhete achado no chão: "Volto **amanhã**." Que dia? Sem saber a data, não dá para responder. *Amanhã* é dêitico.
 
 ## Intertextualidade
+!p media
 !s É um texto conversando com outro texto.
 !l Camiseta com um ditado famoso mudado de propósito: você ri porque conhece o original.
 
+!m
 | Tipo | O que faz | Gatilho |
 |---|---|---|
 | **Citação** | repete as palavras do outro, com **aspas** e fonte | "como disse fulano" |
@@ -166,9 +183,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >fcc CPU-PE/2026 usou crônica que brinca com a frase famosa sobre o **pequeno passo** e o **grande salto** na Lua. Quem percebe a alusão entende o jogo com a palavra **passo**.
 
 ## Denotação e conotação
+!p media
 !s Denotação é o sentido do dicionário. Conotação é o sentido figurado.
 !l "Quebrei o braço" é real. "Quebrei a cara" é figurado.
 
+!m
 | | **Denotação** | **Conotação** |
 |---|---|---|
 | Sentido | **real**, literal | **figurado** |
@@ -182,9 +201,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >peg Uma expressão pode ser figurada mesmo sendo muito comum: *pé da mesa, cair a ficha, abrir mão*.
 
 ## Sinônimos, antônimos e troca de palavras
+!p alta
 !s Sinônimo serve se mantiver o sentido naquela frase.
 !l "Pesado" pode ser difícil, cansativo ou de muitos quilos. Quem decide é a frase.
 
+!m
 | Conceito | O que é | Exemplo |
 |---|---|---|
 | **Sinonímia** | sentido **parecido** | casa / moradia |
@@ -195,6 +216,7 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 
 **"Traduz-se adequadamente o segmento": como fazer**
 
+!m
 1. divida o segmento em **pedaços**;
 2. compare **pedaço com pedaço**;
 3. basta **um** pedaço errado para eliminar.
@@ -214,9 +236,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >mnem **RE**tificar = **RE**fazer, corrigir. R**A**tificar = **A**firmar de novo.
 
 ## Figuras de linguagem
+!p alta
 !s São jeitos de dizer algo com mais força. A FCC dá a definição e pede o exemplo.
 !l "Morri de rir" é exagero. "Li Machado" é o autor no lugar do livro.
 
+!m
 | Figura | Gatilho | Exemplo |
 |---|---|---|
 | **Comparação** | tem **como, tal qual** | ele é **como** um leão |
@@ -240,6 +264,7 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 
 **As duplas que mais confundem:**
 
+!m
 | Dúvida | Pergunta que resolve |
 |---|---|
 | **Metáfora × comparação** | tem "como"? Se tem, é **comparação** |
@@ -250,9 +275,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >peg MPE-SE/2026 pediu um **enunciado paradoxal**: "não cabia nem o pessoal que já estava lá dentro". Se estão dentro, couberam. A ideia **se choca** com ela mesma.
 
 ## Ironia, humor e tom do texto
+!p media
 !s Tom é o jeito como o autor fala: sério, irônico, saudoso, crítico.
 !l "Parabéns, chegou só duas horas atrasado!" Não é elogio.
 
+!m
 | Tom | Pistas |
 |---|---|
 | **Irônico ou sarcástico** | elogio que não combina com a situação, aspas, exagero |
@@ -265,9 +292,11 @@ Ficou entre duas? Compare **palavra por palavra**. A errada tem um termo que o t
 >peg Ironia não tem marca fixa. A pista é o **choque** entre o que foi dito e a situação.
 
 ## Conectivos que mudam a resposta
+!p alta
 !s A palavrinha de ligação mostra se é causa, condição, oposição ou consequência.
 !l "Se chover, não saio" é condição. "Choveu tanto que não saí" é consequência.
 
+!m
 | Relação | Gatilho | Exemplo |
 |---|---|---|
 | **Condição** | *se, caso, desde que* | **se** eu disser, me criticam |
