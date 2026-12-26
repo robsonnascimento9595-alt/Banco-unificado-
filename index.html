@@ -274,6 +274,24 @@ body.bu-qfocus:not(.bu-qfocus-corrected) #bu-professor-float,body.bu-qfocus:not(
 body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 @media(max-width:480px){body.bu-qfocus #app .qm{padding-inline:8px}body.bu-qfocus #app .qcard{padding:6px!important}body.bu-qfocus #app .alt .lt{width:28px;height:28px}body.bu-qfocus #app .alt .cutb{width:30px}}
 </style>
+<style>
+
+/* Central de estudo v2: visual original do Banco Unificado; layout responsivo */
+.bu-studyhub{display:grid;gap:16px}.bu-hub-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 20px;border:1px solid var(--line);background:var(--card);border-radius:14px;border-left:5px solid var(--gold)}
+.bu-hub-summary h3{margin:0 0 3px;font-size:1.16rem}.bu-hub-summary p{margin:0;color:var(--mut);font-size:.82rem}.bu-hub-weight{text-align:right;white-space:nowrap;font-size:.78rem;color:var(--mut)}.bu-hub-weight b{display:block;color:var(--ink);font-size:1.4rem}
+.bu-hub-actions{display:flex;flex-wrap:wrap;gap:8px}.bu-hub-actions>button{flex:1 1 130px;min-height:42px}
+.bu-hub-subjects{display:grid;gap:10px}.bu-hub-subject{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.bu-hub-subject>summary{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:15px;cursor:pointer;list-style:none}.bu-hub-subject>summary::-webkit-details-marker{display:none}.bu-hub-subject>summary:after{content:'⌄';color:var(--mut);font-size:1.2rem;grid-column:3;grid-row:1;align-self:start}.bu-hub-subject[open]>summary:after{content:'⌃'}.bu-hub-subject-icon{display:grid;place-items:center;width:42px;height:42px;background:var(--g1);color:var(--g7);border-radius:10px;font-weight:850}.bu-hub-subject-title{display:grid;gap:4px}.bu-hub-subject-title b{font-size:1rem;line-height:1.3;padding-right:20px}.bu-hub-subject-title small{font-size:.76rem;color:var(--mut)}.bu-hub-track{height:5px;max-width:300px;background:var(--line);overflow:hidden;border-radius:3px}.bu-hub-track i{display:block;height:100%;background:var(--gold)}.bu-hub-subject-inner{padding:0 15px 14px}.bu-hub-subject-inner .bu-material-sub-actions{margin:0 0 10px}
+.bu-hub-topics{display:grid;margin-top:10px;border-top:1px solid var(--line)}.bu-hub-topic{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.bu-hub-topic b,.bu-hub-topic small{display:block}.bu-hub-topic small{color:var(--mut);font-size:.76rem}.bu-hub-topic .sm{white-space:nowrap;margin:0}.bu-hub-topic .bu-hub-topic-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.bu-hub-topic:last-child{border-bottom:none}
+.bu-hub-filters{display:grid;gap:12px;padding:16px;border:1px solid var(--line);background:var(--card);border-radius:12px}.bu-hub-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.bu-hub-filter-grid label{display:grid;gap:5px;color:var(--mut);font-size:.8rem;font-weight:700}.bu-hub-filter-grid select,.bu-hub-filter-grid input{margin:0;min-height:44px;font-size:.9rem}.bu-hub-filter-wide{grid-column:1/-1}.bu-hub-filter-footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}.bu-hub-filter-footer b{font-size:.9rem}.bu-hub-filter-footer .row{margin:0;gap:7px}
+.bu-hub-results{display:grid;gap:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px}.bu-hub-result{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}.bu-hub-result:last-child{border:0}.bu-hub-result b,.bu-hub-result small{display:block}.bu-hub-result small{font-size:.77rem;color:var(--mut)}
+.bu-video-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:14px;align-items:start}.bu-video-primary{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.bu-video-player{aspect-ratio:16/9;background:#231d18;display:grid;place-items:center;position:relative;overflow:hidden}.bu-video-player img,.bu-video-player iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}.bu-video-play{display:grid;place-items:center;border:0;position:absolute;inset:0;padding:0;background:transparent;color:white}.bu-video-play>span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#a9572a;color:#fff;font-size:27px;box-shadow:0 3px 18px #0005}.bu-video-info{padding:16px}.bu-video-info h3{margin:0 0 6px;line-height:1.35}.bu-video-info p{font-size:.86rem}.bu-video-info .bu-vtrail-check{margin-top:12px}.bu-video-reading{padding:22px;background:var(--g1)}.bu-video-sidebar{border:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden}.bu-video-sidebar-head{padding:13px 14px;border-bottom:1px solid var(--line)}.bu-video-sidebar-head h3{margin:0;font-size:1rem}.bu-video-sidebar-head small{color:var(--mut);font-size:.76rem}.bu-video-sidebar-head select{margin:9px 0 0}.bu-video-list{max-height:68vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}.bu-video-list details{border-bottom:1px solid var(--line)}.bu-video-list details:last-child{border-bottom:0}.bu-video-list summary{padding:11px 13px;cursor:pointer;font-size:.82rem;font-weight:800;color:var(--ink);background:var(--bg)}.bu-video-row{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:10px 12px;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line);background:transparent;text-align:left;min-height:50px}.bu-video-row:last-child{border-bottom:0}.bu-video-row[aria-current="true"]{background:var(--g1);border-left-color:var(--gold)}.bu-video-row .buv-index{color:var(--mut);font-size:.78rem;font-weight:800}.bu-video-row b{font-weight:750;font-size:.83rem;line-height:1.3;display:block}.bu-video-row small{display:block;font-size:.72rem;color:var(--mut);margin-top:3px}.bu-video-row .buv-done{color:var(--ok);font-weight:900}.bu-video-navrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}.bu-video-navrow .sm{min-height:36px}.bu-video-note{padding:12px 14px;font-size:.8rem;color:var(--mut)}
+#app .bu-hub-video-title{margin-top:0}
+#app .bu-hub-question-view .bu-mat-grid{align-items:start}
+body:not(.bu-qfocus) #app .qm .qcard{border-radius:14px;padding:clamp(14px,2vw,24px)}body:not(.bu-qfocus) #app .qm .alt{border-radius:10px;min-height:48px;margin:8px 0}body:not(.bu-qfocus) #app .qm .stem{line-height:1.65}body:not(.bu-qfocus) #app .qm .qtext{line-height:1.6}
+@media(max-width:920px){.bu-hub-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bu-video-workspace{grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr)}}
+@media(max-width:650px){.bu-video-workspace{grid-template-columns:1fr}.bu-video-list{max-height:48vh}.bu-hub-filter-grid{grid-template-columns:1fr 1fr;gap:9px}.bu-hub-subject>summary{gap:8px;padding:12px;grid-template-columns:35px 1fr auto}.bu-hub-subject-icon{width:35px;height:35px}.bu-hub-topic{grid-template-columns:1fr}.bu-hub-topic .bu-hub-topic-links{justify-content:flex-start}.bu-hub-filter-footer{align-items:flex-start}.bu-hub-summary{padding:13px 12px}.bu-hub-weight b{font-size:1.1rem}.bu-hub-actions>button{flex:1 1 110px;font-size:.8rem}}
+
+</style>
 </head>
 <body>
 <style>
@@ -4434,7 +4452,51 @@ function vidStudyRender(){
    const y=window.scrollY;vidRender();window.scrollTo(0,y)
  }))
 }
-function vidRender(){if(vidMode==='acervo')return vidLibraryRender();return vidStudyRender()}
+let buHubVideoSelection='',buHubVideoMode='',buHubLegacyVideos=false;
+function buHubYouTube(url){
+ try{const u=new URL(url);if(u.hostname!=='www.youtube.com'||u.pathname!=='/watch')return null;const id=u.searchParams.get('v');if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return null;const t=u.searchParams.get('t')||u.searchParams.get('start')||'',seconds=/^\d+$/.test(t)?Number(t):/^(\d+)s$/.test(t)?Number(t.slice(0,-1)):0;return {id,seconds}}catch(_){return null}
+}
+function buHubVideoRender(){
+ const mode=vidMode,pb=mode==='paraiba',library=mode==='acervo',seen=LS.get(P+'vseen',{}),done=vidStudyDone(),all=VIDS?.videos||[],filter=LS.get(P+'vfil','');
+ const watched=e=>library?!!seen[e.key]:!!done[e.key];
+ let groups;
+ if(library){
+  const subjects=[...new Set(all.map(v=>v.materia||'Outros'))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  groups=subjects.filter(m=>!filter||!subjects.includes(filter)||m===filter).map(m=>({title:m,reason:'',entries:all.filter(v=>(v.materia||'Outros')===m).map(v=>({key:v.id,title:v.titulo||'Videoaula',url:'https://www.youtube.com/watch?v='+v.id,meta:[v.assunto,v.canal,v.duracao].filter(Boolean).join(' · '),note:v.obs||'',extra:[],v}))}));
+ }else groups=vidTrailGroups(mode).map((g,k)=>({title:g.title,reason:g.reason,entries:(g.items||[]).map(i=>({key:vidTrailId(mode,i),title:i.title,url:i.url,meta:pb?'Vídeo '+i.n+' · '+i.duration:i.kind==='r'?'Leitura oficial':i.label||'Videoaula',note:pb?i.note:i.description,extra:i.extra||[],skip:pb&&k===3,i}))}));
+ const flat=groups.flatMap(g=>g.entries);
+ if(!flat.length){if(library)return vidLibraryRender();return vidStudyRender()}
+ if(buHubVideoMode!==mode||!flat.some(e=>e.key===buHubVideoSelection)){buHubVideoSelection=(flat.find(e=>!e.skip&&!watched(e))||flat[0]).key;buHubVideoMode=mode}
+ const e=flat.find(v=>v.key===buHubVideoSelection),current=flat.indexOf(e),activeGroup=groups.find(g=>g.entries.includes(e)),yt=buHubYouTube(e.url),doneCount=flat.filter(v=>!v.skip&&watched(v)).length,n=flat.filter(v=>!v.skip).length;
+ const player=yt?'<div class="bu-video-player" id="bu-hub-player"><img src="https://i.ytimg.com/vi/'+yt.id+'/hqdefault.jpg" alt="" loading="lazy"><button class="bu-video-play" id="bu-hub-play" aria-label="Reproduzir '+esc(e.title)+'"><span>▶</span></button></div>':'<div class="bu-video-reading"><b>'+(e.i?.kind==='r'?'Leitura oficial':'Material externo')+'</b><p class="mut">Abra o material no link abaixo.</p></div>';
+ const check=e.skip?'':'<label class="bu-vtrail-check"><input type="checkbox" id="bu-hub-video-done" '+(watched(e)?'checked':'')+'> '+(library?'Já assisti':pb?'Já assisti aos trechos recomendados':'Concluí esta etapa')+'</label>';
+ const extra=e.extra.length?'<details class="bu-vtrail-extra"><summary>Materiais complementares ('+e.extra.length+')</summary><div class="bu-vtrail-links">'+e.extra.map(([t,u])=>vidTrailLink(u,t)).join('')+'</div></details>':'';
+ const metadata=e.v?(e.v.revisao_legislativa==='pendente'?'<p class="mut"><b>⚠ Conferência legislativa pendente.</b></p>':'')+(e.v.validacao?'<p class="mut">'+esc(e.v.validacao)+'</p>':''):'';
+ const select=library?'<label class="mut sm" for="bu-hub-vmat">Disciplina</label><select class="inp" id="bu-hub-vmat"><option value="">Todas</option>'+[...new Set(all.map(v=>v.materia||'Outros'))].sort().map(m=>'<option value="'+esc(m)+'" '+(filter===m?'selected':'')+'>'+esc(m)+'</option>').join('')+'</select>':'';
+ let num=0;
+ const list=groups.map(g=>'<details '+(g===activeGroup?'open':'')+'><summary>'+esc(g.title)+' <small class="mut">('+g.entries.length+')</small></summary>'+g.entries.map(v=>'<button class="bu-video-row" type="button" data-hub-video-pick="'+esc(v.key)+'" aria-current="'+(v===e)+'"><span class="buv-index">'+(++num)+'</span><span><b>'+esc(v.title)+'</b><small>'+esc(v.meta)+'</small></span><span class="buv-done" data-hub-video-mark="'+esc(v.key)+'">'+(watched(v)?'✓':'')+'</span></button>').join('')+'</details>').join('');
+ const warn=pb?'Playlist da Paraíba: aproveite somente as normas nacionais e os assuntos comuns. Não estude a legislação estadual da PB. A classificação é pelo tema e título, não uma auditoria completa da aula.':'Apoio ao edital DPE-AM · confira a legislação no corte de 30/10/2026. Aulas incorporadas abrem no YouTube apenas quando você toca em reproduzir.';
+ const pbInfo=pb?'<p class="mut">Primeira passada: até 1h54min (9 prioritárias, 5 complementares, 9 parciais; 16 de referência).</p>'+vidTrailLink(VIDS.trilhas.paraiba.url,'Abrir playlist original'):'';
+ const next=flat.find(v=>!v.skip&&!watched(v));
+ const nav='<div class="bu-video-navrow"><button class="sm" id="bu-hub-vprev" '+(current===0?'disabled':'')+'>‹ Anterior</button><button class="sm" id="bu-hub-vcontinue" '+(!next?'disabled':'')+'>'+(doneCount?'Continuar de onde parei':'Comece por aqui')+'</button><button class="sm" id="bu-hub-vnext" '+(current===flat.length-1?'disabled':'')+'>Próxima ›</button></div>';
+ pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+'<div class="bu-video-info"><h3>'+esc(e.title)+'</h3><small class="mut">'+esc(e.meta)+'</small><p>'+esc(e.note)+'</p>'+metadata+vidTrailLink(e.url,yt?'Abrir no YouTube':e.i?.kind==='r'?'Consultar fonte oficial':'Abrir material')+extra+check+'<div class="bu-hub-actions" style="margin-top:12px"><button class="btn ghost" data-go="material-especifico">Material específico</button><button class="btn ghost" data-go="material-basico">Material básico</button><button class="btn" data-go="questoes">Praticar questões</button></div></div></section><aside class="bu-video-sidebar"><div class="bu-video-sidebar-head"><h3>Lista de aulas</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
+ vidWireNav();
+ const pick=key=>{buHubVideoSelection=key;buHubVideoRender();if(innerWidth<650)document.querySelector('.bu-video-primary')?.scrollIntoView({block:'start'});};
+ document.querySelectorAll('[data-hub-video-pick]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.hubVideoPick)));
+ $('bu-hub-vprev').onclick=()=>{if(current>0)pick(flat[current-1].key)};
+ $('bu-hub-vnext').onclick=()=>{if(current+1<flat.length)pick(flat[current+1].key)};
+ $('bu-hub-vcontinue').onclick=()=>{const currentNext=flat.find(v=>!v.skip&&!watched(v));if(currentNext)pick(currentNext.key)};
+ $('bu-hub-vmat')?.addEventListener('change',ev=>{LS.set(P+'vfil',ev.target.value);buHubVideoRender()});
+ $('bu-hub-play')?.addEventListener('click',()=>{const player=$('bu-hub-player');player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt.id+'?autoplay=1&rel=0'+(yt.seconds?'&start='+yt.seconds:'')+'" title="'+esc(e.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'});
+ $('bu-hub-video-done')?.addEventListener('change',ev=>{
+  const map=library?seen:done,key=library?P+'vseen':vidStudyKey(),old=map[e.key];
+  if(ev.target.checked)map[e.key]=1;else delete map[e.key];
+  if(!LS.set(key,map)){if(old)map[e.key]=old;else delete map[e.key];ev.target.checked=!!old;return toast('Não foi possível salvar o progresso')}
+  const marker=[...document.querySelectorAll('[data-hub-video-mark]')].find(b=>b.dataset.hubVideoMark===e.key);if(marker)marker.textContent=ev.target.checked?'✓':'';
+  const count=flat.filter(v=>!v.skip&&watched(v)).length;$('bu-hub-video-progress').textContent=count+'/'+n+' concluídas';const b=$('bu-hub-vcontinue');b.disabled=!flat.some(v=>!v.skip&&!watched(v));b.textContent=count?'Continuar de onde parei':'Comece por aqui';
+ });
+}
+function vidRender(){return buHubVideoRender()}
 
 /* ---------- vídeos (YouTube) ---------- */
 let VIDS=null;
@@ -4591,7 +4653,25 @@ function buMapaEditalHTML(subjectRow,peso,subjectStats){
   return '<details class="bu-edital-materia"><summary><span><b>'+esc(m.nome)+'</b>'+(subjectStats?'<small class="bu-edital-progress">'+esc(subjectStats(m))+'</small>':'')+'</span><small>'+(p.atual==null?'≈ ':'')+n+' questões</small></summary>'+subjectRow(m)+buEditalBlocos(m)+'</details>';
  }).join('')+'</section>').join('')+'</div><p class="mut bu-edital-extra">'+(peso===2?'Os 40 itens específicos estão confirmados; a divisão por disciplina é estimada.':'As quantidades por disciplina dos conhecimentos gerais são oficiais.')+' Corte legislativo: 30/10/2026.</p><a class="sm" href="'+DPE_AM_EDITAL+'" target="_blank" rel="noopener">Consultar edital oficial</a>';
 }
-function buMaterialPage(peso){
+function buHubMaterialPage(peso){
+ const grupo=BU_EDITAL_GRUPOS.find(g=>g.peso===peso),state=LS.get(P+'trilha-dpe-v1',{}),basico=peso===1,route=basico?'material-basico':'material-especifico';
+ const shortcuts={adm:'DA',cf:'DC',gest:'AG',port:'LP',inst:'LD',jur:'KJ'};
+ const videoNames={adm:'Direito Administrativo',cf:'Direito Constitucional',gest:'Administração',port:'Língua Portuguesa',inst:'Legislação da Defensoria',jur:'Conhecimentos Jurídicos e Institucionais'};
+ const rows=grupo.ids.map(id=>{
+  const m=BU_TRILHA.find(x=>x.id===id),p=BU_PRIORIDADE_DPE[id],xs=m.blocos.map(b=>buTrilhaStatus(b,state)),pass=xs.filter(x=>x.pass).length,read=xs.filter(x=>x.v.lido).length,total=m.blocos.length,pct=total?Math.round(100*pass/total):0;
+  const text=buEditalBlocos(m);
+  const suffix=text.slice(text.indexOf('</ul>')+5);
+  const topics=m.blocos.map((b,i)=>{
+   const x=xs[i],set=x.set;
+   return '<div class="bu-hub-topic"><div><b>'+esc(b[1])+'</b><small>'+esc(buEditalBase(b))+' · '+set.qs.length+' questões liberadas'+(x.pass?' · ✓ Consolidado':x.v.lido?' · Leitura concluída':'')+'</small></div><div class="bu-hub-topic-links"><button class="sm" data-go="trilha/'+m.id+'/'+b[0]+'">Estudar ›</button>'+(set.qs.length?'<button class="sm" data-go="'+esc(x.r)+'">Questões</button>':'')+'</div></div>';
+  }).join('');
+  return '<details class="bu-hub-subject"><summary><span class="bu-hub-subject-icon">'+shortcuts[id]+'</span><span class="bu-hub-subject-title"><b>'+esc(m.nome)+'</b><small>'+read+'/'+total+' lidos · '+pass+'/'+total+' consolidados · '+(p.atual==null?'≈ ':'')+(p.atual??p.estimativa)+' questões na prova</small><span class="bu-hub-track" role="progressbar" aria-label="Consolidação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></span></span></summary><div class="bu-hub-subject-inner"><div class="bu-hub-actions"><button class="btn" data-go="trilha/'+id+'">Abrir trilha</button><button class="btn ghost" data-hub-video="'+esc(videoNames[id])+'">Videoaulas</button>'+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Aulas com a professora</button>':'')+'</div><div class="bu-hub-topics">'+topics+'</div>'+suffix+'</div></details>';
+ }).join('');
+ pageWrap(route,basico?'Material Básico':'Material Específico','<div class="bu-studyhub"><section class="bu-hub-summary"><div><h3>'+esc(grupo.titulo)+'</h3><p>Selecione uma matéria para abrir seus tópicos.</p></div><div class="bu-hub-weight"><b>'+grupo.total+' questões</b>Peso '+peso+' · '+esc(grupo.nota)+'</div></section><div class="bu-hub-actions"><button class="btn ghost" data-go="lei-seca">'+ic('book')+' Lei seca</button><button class="btn ghost" data-go="videos">'+ic('yt')+' Todas as videoaulas</button>'+(basico?'<button class="btn ghost" data-go="aulas-basicas">Aulas com a professora</button>':'')+'</div><div class="bu-hub-subjects">'+rows+'</div><details class="bu-clean-fold card"><summary><b>Detalhes do edital</b></summary><p class="mut">'+(peso===2?'Os 40 itens específicos estão confirmados; a divisão por disciplina é estimada.':'As quantidades por disciplina dos conhecimentos gerais são oficiais.')+' Corte legislativo: 30/10/2026.</p><a href="'+DPE_AM_EDITAL+'" target="_blank" rel="noopener">Consultar edital oficial</a>'+buPrioridadeFonte()+'</details></div>');
+ document.querySelectorAll('[data-hub-video]').forEach(b=>b.addEventListener('click',()=>{vidMode='acervo';LS.set(P+'vfil',b.dataset.hubVideo);go('videos')}));
+}
+function buMaterialPage(peso){return buHubMaterialPage(peso)}
+function buMaterialPageLegacy(peso){
  const grupo=BU_EDITAL_GRUPOS.find(g=>g.peso===peso),state=LS.get(P+'trilha-dpe-v1',{}),basico=peso===1,route=basico?'material-basico':'material-especifico';
  const counts=new Map(grupo.ids.map(id=>{
   const m=BU_TRILHA.find(x=>x.id===id),xs=m.blocos.map(b=>buTrilhaStatus(b,state));
@@ -5387,8 +5467,8 @@ function render(){
 }
 
 /* ---------- cabeçalho ---------- */
-const TABS=[['home','Início','home'],['material-especifico','Material Específico','scale','Específico'],['material-basico','Material Básico','book','Básico'],['questoes','Questões','qs'],['simulados','Simulados','sim']];
-const MENU=[['lei-seca','Lei seca','book'],['videos','Videoaulas','yt'],['ciclo-estudos','Planejamento e escada','list'],['desempenho','Meu desempenho','des'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['radar','Radar de vulnerabilidades','target'],['meu-cronograma','Meu Cronograma','list'],['trilha','Minha trilha de estudos','list'],['dpe-am-gerais','Treino de conhecimentos gerais','book'],['inteligencia','Central de inteligência','des'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
+const TABS=[['home','Início','home'],['material-especifico','Material Específico','scale','Específico'],['material-basico','Material Básico','book','Básico'],['videos','Videoaulas','yt','Vídeos'],['questoes','Questões','qs'],['simulados','Simulados','sim']];
+const MENU=[['lei-seca','Lei seca','book'],['ciclo-estudos','Planejamento e escada','list'],['desempenho','Meu desempenho','des'],['revisoes','Revisões','rev'],['erros','Caderno de erros','cap'],['radar','Radar de vulnerabilidades','target'],['meu-cronograma','Meu Cronograma','list'],['trilha','Minha trilha de estudos','list'],['dpe-am-gerais','Treino de conhecimentos gerais','book'],['inteligencia','Central de inteligência','des'],['redacao','Redação','red'],['concursos','Concursos','con'],['busca','Buscar','search'],['avisos','Avisos','bell'],['perfil','Perfil e backup','user']];
 function top(on){const nav=avisos().length,qn=pool().length,hs=location.hash.slice(1);
   const subject=hs.startsWith('trilha/')?hs.split('/')[1]:'';
   const activeMaterial=/^(aulas-basicas|dpe-am-gerais)(\/|$)/.test(hs)?'material-basico':subject&&BU_PRIORIDADE_DPE[subject]?'material-'+(BU_PRIORIDADE_DPE[subject].peso===1?'basico':'especifico'):'';
@@ -8528,6 +8608,48 @@ function matBlock(list,title,icon,grupo){
  }).join(''):'<div class="empty">Nenhuma questão importada ainda.</div>';
  return '<details class="card bu-clean-fold bu-question-group"><summary><span class="bu-question-group-title">'+ic(icon)+'<b>'+esc(title)+'</b><small>'+count+' no acervo</small></span></summary><div class="bu-clean-fold-body">'+rows+'</div></details>';
 }
+function buHubQuestionFilters(){
+ const select=(id,label)=>'<label>'+label+'<select class="inp" id="'+id+'"></select></label>';
+ return '<section class="bu-hub-filters"><div class="bu-hub-filter-grid"><label class="bu-hub-filter-wide">Pesquisar questões<input class="inp" id="bu-hub-qsearch" type="search" placeholder="Palavra do enunciado, prova ou assunto"></label>'+select('bu-hub-qgroup','Bloco')+select('bu-hub-qmat','Disciplina')+select('bu-hub-qtopic','Assunto')+select('bu-hub-qyear','Ano')+select('bu-hub-qproof','Prova / órgão')+select('bu-hub-qstatus','Resolução')+'</div><div class="bu-hub-filter-footer"><div><b id="bu-hub-qcount" role="status">0 questões</b><div class="mut sm">FCC · gabarito e legislação liberados</div></div><div class="row"><button id="bu-hub-qclear" class="btn ghost" type="button">Limpar</button><button id="bu-hub-qstart" class="btn" type="button">Resolver questões</button></div></div><div id="bu-hub-qresults"></div></section>';
+}
+function buHubBindQuestionFilters(){
+ const fields=['group','mat','topic','year','proof','status'].map(k=>$('bu-hub-q'+k)),[group,mat,topic,year,proof,status]=fields,search=$('bu-hub-qsearch'),start=$('bu-hub-qstart');
+ if(!start)return;
+ const setOpts=(el,opts,label)=>{const old=el.value;el.innerHTML='<option value="">'+esc(label)+'</option>'+opts.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');if(opts.some(([v])=>String(v)===old))el.value=old};
+ const unique=values=>[...new Set(values.filter(v=>v!==undefined&&v!==null&&v!==''))].sort((a,b)=>String(a).localeCompare(String(b),'pt-BR')).map(v=>[v,v]);
+ const questions=treinoPool().filter(q=>simOk(q)&&canCorrect(q)&&!q.anulada&&PROVAS[q.prova]?.banca==='FCC'&&q.origem!=='autoral'&&!['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo));
+ const last=new Map(logEscopo().filter(x=>x.q).map(x=>[x.q,x]));
+ const favorites=new Set(LS.get(P+'fav',[]).map(x=>x.q));
+ setOpts(group,[['especificas','Específicos · Peso 2'],['basicas','Gerais · Peso 1']],'Todos os blocos');
+ setOpts(status,[['new','Não respondidas'],['wrong','Última resposta errada'],['right','Última resposta certa'],['fav','Favoritas']],'Todas as situações');
+ let matches=[];
+ const update=()=>{
+  const byGroup=questions.filter(q=>!group.value||buGrupoDpe(q)===group.value);
+  setOpts(mat,unique(byGroup.map(q=>q.m)),'Todas as disciplinas');
+  const byMat=byGroup.filter(q=>!mat.value||q.m===mat.value);
+  setOpts(topic,unique(byMat.map(q=>q.t||'Geral')),'Todos os assuntos');
+  const byTopic=byMat.filter(q=>!topic.value||(q.t||'Geral')===topic.value);
+  setOpts(year,unique(byTopic.map(q=>PROVAS[q.prova]?.ano)).reverse(),'Todos os anos');
+  const byYear=byTopic.filter(q=>!year.value||String(PROVAS[q.prova]?.ano)===year.value);
+  const proofs=[...new Set(byYear.map(q=>q.prova))].map(id=>{const p=PROVAS[id]||{};return [id,[p.orgao||p.concurso,p.ano,p.cargo,p.tipo?'Tipo '+p.tipo:''].filter(Boolean).join(' · ')]}).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
+  setOpts(proof,proofs,'Todas as provas');
+  const k=norm(search.value.trim());
+  matches=byYear.filter(q=>(!proof.value||q.prova===proof.value)&&(!status.value||status.value==='new'&&!last.has(q.id)||status.value==='wrong'&&last.get(q.id)?.ok===false||status.value==='right'&&last.get(q.id)?.ok===true||status.value==='fav'&&favorites.has(q.id))&&(!k||norm([q.e,q.m,q.t,fonte(q)].join(' ')).includes(k)));
+  $('bu-hub-qcount').textContent=matches.length.toLocaleString('pt-BR')+' questões encontradas';start.disabled=!matches.length;
+  const sampled=matches.slice(0,5);
+  $('bu-hub-qresults').innerHTML=sampled.length?'<details class="bu-hub-results"><summary class="sm" style="padding:8px 0;cursor:pointer">Ver '+sampled.length+' primeiras questões</summary>'+sampled.map(q=>'<div class="bu-hub-result"><div><b>'+esc(q.t||q.m)+'</b><small>'+esc(fonte(q))+'</small></div><button class="sm" data-go="q-'+slug(q.id)+'">Abrir</button></div>').join('')+'</details>':'<p class="mut">Nenhuma questão disponível com estes filtros.</p>';
+ };
+ for(const field of fields)field.addEventListener('change',update);search.addEventListener('input',update);
+ $('bu-hub-qclear').onclick=()=>{fields.forEach(f=>f.value='');search.value='';update()};
+ start.onclick=()=>{
+  if(!matches.length)return;
+  const qs=matches.map(q=>q.id), title='Treino FCC · '+[mat.value,topic.value,year.value].filter(Boolean).join(' · ')+(mat.value?'':' Questões filtradas');
+  const saved=LS.get(P+'cust',{}),existing=Object.keys(saved).find(id=>saved[id].title===title&&JSON.stringify(saved[id].qs)===JSON.stringify(qs));
+  if(existing)return go('cust-'+existing);
+  const id=String(Date.now());saved[id]={title,qs,dur:Math.max(600,qs.length*180)};if(!LS.set(P+'cust',saved))return toast('Não foi possível salvar o treino');go('cust-'+id);
+ };
+ update();
+}
 function questoesPage(){
  const porGrupo=g=>[...new Set(pool().filter(q=>buGrupoDpe(q)===g).map(q=>q.m))],bas=porGrupo('basicas'),esp=porGrupo('especificas');
  const lg0=logEscopo(),feitas0=new Set(lg0.map(x=>x.q)),novas0=treinoPool().filter(q=>simOk(q)&&canCorrect(q)&&!feitas0.has(q.id)).length,err0=new Set(errosEscopo().filter(e=>!e.res&&simOk(QB[e.q])&&(!estudoSoLidos()||estudoLido(QB[e.q]))).map(e=>e.q)).size;
@@ -8535,14 +8657,15 @@ function questoesPage(){
  const focused='<div class="bu-question-actions"><button class="btn ghost" data-act="quick" data-k="distrator" data-n="20">Distratores FCC ('+treinoPool().filter(q=>simOk(q)&&!q.anulada&&distratorTags(q).length).length+')</button><button class="btn ghost" data-act="quick" data-k="inseguro" data-n="20">Acertos inseguros ('+treinoPool().filter(q=>simOk(q)&&!q.anulada&&acertosInseguros(lg0).includes(q.id)).length+')</button></div><p class="mut">Distratores são selecionados por sinais no enunciado ou alternativas; acertos inseguros continuam valendo pontos.</p>';
  const filters=seletorEstudo()+estudoMarcacoes()+'<div class="row"><button class="btn ghost" data-go="relatorio">Relatório da importação</button><button class="btn ghost" data-go="importar">Importar questões</button></div>';
  pageWrap('questoes','Questões',
-  '<button class="bu-search-link" data-go="busca">'+ic('search')+'<span>Buscar matéria, assunto ou prova</span>'+ic('cr')+'</button>'+
+  '<div class="bu-studyhub bu-hub-question-view">'+buHubQuestionFilters()+'<button class="bu-search-link" data-go="busca">'+ic('search')+'<span>Buscar matéria, assunto ou prova</span>'+ic('cr')+'</button>'+
   '<div class="card bu-question-actions"><button class="btn" data-go="escolher/todas-fcc">Fazer todas · FCC ('+getSet('todas-fcc').qs.length+')</button><button class="btn ghost" data-go="escolher/autoral-q-all">Fazer todas · Autorais ('+buAutoralTotal()+')</button></div>'+
   '<div class="qchips"><button data-act="quick" data-k="new" data-n="20">'+ic('play')+'Só não feitas <b>'+novas0+'</b></button><button data-act="quick" data-k="err" data-n="30">'+ic('cap')+'Só erradas <b>'+err0+'</b></button><button data-go="favs">'+ic('bm')+'Favoritas <b>'+getSet('favs').qs.length+'</b></button><button data-go="montar">'+ic('con')+'Banca e ano</button></div>'+
   resume+
   '<div class="bu-mat-grid">'+matBlock(esp,'Conhecimentos Específicos · Peso 2','scale','especificas')+matBlock(bas,'Conhecimentos Gerais · Peso 1','books','basicas')+'</div>'+
   buUiFold('Treino direcionado',focused)+
   buUiFold('Filtros e acervo',filters)+
-  '<div class="row"><button class="sm" data-go="dpe-am-gerais">Treino de conhecimentos gerais '+ic('cr')+'</button><button class="sm" data-go="simulados">Provas por concurso e simulados '+ic('cr')+'</button></div>');
+  '<div class="row"><button class="sm" data-go="dpe-am-gerais">Treino de conhecimentos gerais '+ic('cr')+'</button><button class="sm" data-go="simulados">Provas por concurso e simulados '+ic('cr')+'</button></div></div>');
+ buHubBindQuestionFilters();
 }
 
 /* ---------- simulados ---------- */
