@@ -386,7 +386,7 @@ ID: `dpe27-preditivo08-040`
 (A) região metropolitana
 (B) Território Federal
 (C) Estado-membro da Federação
-(D) autarquia territorial
+(D) Distrito Federal
 (E) União
 ID: `dpe27-preditivo08-041`
 

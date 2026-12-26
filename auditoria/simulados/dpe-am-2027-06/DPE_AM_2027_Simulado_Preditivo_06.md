@@ -417,7 +417,7 @@ ID: `dpe27-preditivo06-043`
 (E) ao Superior Tribunal de Justiça.
 ID: `dpe27-preditivo06-044`
 
-**45.** Em matéria não reservada a lei complementar, a espécie legislativa aprovada por maioria de votos, presente a maioria absoluta dos membros da Casa, em regra, é:
+**45.** Submetida à sanção ou ao veto do Presidente da República, a espécie legislativa que, em matéria não reservada a lei complementar, é aprovada por maioria de votos, presente a maioria absoluta dos membros de cada Casa, é:
 
 (A) decreto legislativo
 (B) resolução do Congresso Nacional

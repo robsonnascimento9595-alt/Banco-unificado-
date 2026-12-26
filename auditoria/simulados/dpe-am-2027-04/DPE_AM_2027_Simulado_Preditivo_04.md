@@ -511,7 +511,7 @@ ID: `dpe27-preditivo04-054`
 
 **55.** O chefe centraliza decisões sobre o trabalho e estabelece unilateralmente métodos e prioridades, com pouca participação dos subordinados. O estilo é:
 
-(A) liderança liberal sem supervisão
+(A) liderança carismática
 (B) liderança democrática ou participativa
 (C) liderança autocrática
 (D) liderança situacional adaptativa

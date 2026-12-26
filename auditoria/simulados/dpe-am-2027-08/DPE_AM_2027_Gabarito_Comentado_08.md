@@ -213,8 +213,8 @@ Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leico
 **21. A — Administração indireta e entidades paraestatais** · `dpe27-preditivo08-021`
 
 - (A) Correta: Autarquia é criada diretamente por lei e tem personalidade de direito público.
-- (B) Errada: Entidade privada paraestatal de cooperação; não se caracteriza pela forma societária, patrimônio ou qualificação específica apresentados. Em contraste: Autarquia é criada diretamente por lei e tem personalidade de direito público.
-- (C) Errada: Executa serviço por contrato de concessão; tal contrato não constitui uma entidade da administração indireta. Em contraste: Autarquia é criada diretamente por lei e tem personalidade de direito público.
+- (B) Errada: Entidade privada paraestatal de cooperação.
+- (C) Errada: Executa serviço por contrato de concessão; tal contrato não constitui uma entidade da administração indireta.
 - (D) Errada: Empresa pública: capital integralmente público, qualquer forma societária admitida.
 - (E) Errada: Fundação pública de direito privado é autorizada por lei e adquire personalidade com registro.
 
@@ -223,8 +223,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **22. D — Elementos do ato administrativo** · `dpe27-preditivo08-022`
 
-- (A) Errada: Atributo de execução direta em hipóteses admitidas, distinto do elemento viciado. Em contraste: Finalidade é o fim público legal; desvio implica uso para propósito alheio.
-- (B) Errada: Atributo que admite presunção relativa de conformidade jurídica; não é elemento do ato. Em contraste: Finalidade é o fim público legal; desvio implica uso para propósito alheio.
+- (A) Errada: Atributo de execução direta em hipóteses admitidas.
+- (B) Errada: Atributo que admite presunção relativa de conformidade jurídica; não é elemento do ato.
 - (C) Errada: Motivo é o pressuposto de fato e de direito que justifica o ato.
 - (D) Correta: Finalidade é o fim público legal; desvio implica uso para propósito alheio.
 - (E) Errada: Forma é o modo de exteriorização legalmente exigido para a manifestação.
@@ -234,11 +234,11 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **23. C — Atributos dos atos** · `dpe27-preditivo08-023`
 
-- (A) Errada: Diz respeito à margem de escolha autorizada por lei, não ao atributo descrito. Em contraste: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes.
+- (A) Errada: Diz respeito à margem de escolha autorizada por lei.
 - (B) Errada: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.
 - (C) Correta: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes.
 - (D) Errada: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.
-- (E) Errada: Refere-se ao dever de atuar dentro da atribuição dada ao agente, não à característica perguntada. Em contraste: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes.
+- (E) Errada: Refere-se ao dever de atuar dentro da atribuição dada ao agente.
 
 Fundamento: Doutrina administrativa — Atributos dos atos.
 Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
@@ -246,10 +246,10 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 **24. D — Extinção e saneamento de atos** · `dpe27-preditivo08-024`
 
 - (A) Errada: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais.
-- (B) Errada: Ocorre quando se exaurem os efeitos previstos, não pela hipótese narrada. Em contraste: Cassação decorre do descumprimento superveniente das condições pelo beneficiário.
+- (B) Errada: Ocorre quando se exaurem os efeitos previstos.
 - (C) Errada: Caducidade do ato advém de norma superveniente incompatível.
 - (D) Correta: Cassação decorre do descumprimento superveniente das condições pelo beneficiário.
-- (E) Errada: Decorre do término do prazo do ato, não do fundamento indicado. Em contraste: Cassação decorre do descumprimento superveniente das condições pelo beneficiário.
+- (E) Errada: Decorre do término do prazo do ato.
 
 Fundamento: Doutrina: Extinção e saneamento de atos.
 Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
@@ -258,8 +258,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 - (A) Errada: Ato composto possui vontade principal e ato acessório de aprovação ou verificação.
 - (B) Errada: Ato vinculado não admite escolha quanto à prática se preenchidas condições legais.
-- (C) Errada: Classificação pelo conteúdo sancionador, não pela margem decisória ou pela formação da vontade. Em contraste: Ato simples resulta de uma só vontade de órgão, ainda que colegiado.
-- (D) Errada: Classificação pelo conteúdo declaratório ou certificador, não pelo critério solicitado. Em contraste: Ato simples resulta de uma só vontade de órgão, ainda que colegiado.
+- (C) Errada: Classificação pelo conteúdo sancionador, não pela margem decisória ou pela formação da vontade.
+- (D) Errada: Classificação pelo conteúdo declaratório ou certificador.
 - (E) Correta: Ato simples resulta de uma só vontade de órgão, ainda que colegiado.
 
 Fundamento: Doutrina: Classificação e controle de atos.
@@ -267,9 +267,9 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **26. E — Controle administrativo** · `dpe27-preditivo08-026`
 
-- (A) Errada: Supervisiona entidade vinculada nos limites legais; não é a categoria pedida. Em contraste: Controle prévio antecede o ato controlado.
+- (A) Errada: Supervisiona entidade vinculada nos limites legais.
 - (B) Errada: Controle concomitante acompanha a execução do ato ou atividade.
-- (C) Errada: Exercido pelo tribunal de contas no âmbito de suas atribuições; não define o momento nem se confunde com o controle direto do Legislativo ou do Judiciário. Em contraste: Controle prévio antecede o ato controlado.
+- (C) Errada: Exercido pelo tribunal de contas no âmbito de suas atribuições; não define o momento nem se confunde com o controle direto do Legislativo ou do Judiciário.
 - (D) Errada: Controle jurisdicional é exercido pelo Judiciário, mediante provocação.
 - (E) Correta: Controle prévio antecede o ato controlado.
 
@@ -278,8 +278,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **27. C — Licitações e contratos** · `dpe27-preditivo08-027`
 
-- (A) Errada: Procedimento auxiliar, não modalidade de licitação (Lei 14.133/2021, art. 78). Em contraste: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.
-- (B) Errada: Procedimento auxiliar destinado ao registro de preços, não modalidade licitatória (art. 78). Em contraste: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.
+- (A) Errada: Procedimento auxiliar, não modalidade de licitação (Lei 14.133/2021, art. 78).
+- (B) Errada: Procedimento auxiliar destinado ao registro de preços, não modalidade licitatória (art. 78).
 - (C) Correta: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.
 - (D) Errada: Diálogo competitivo desenvolve alternativas em diálogos e solicita propostas finais após seu encerramento.
 - (E) Errada: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.
@@ -291,8 +291,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/20
 
 - (A) Errada: Reabilitação não é sanção: é a superação dela, cumpridos os requisitos do art. 163.
 - (B) Correta: Impedimento alcança o ente sancionador e dura no máximo três anos.
-- (C) Errada: Medida de cautela, não uma das sanções do art. 156. Em contraste: Impedimento alcança o ente sancionador e dura no máximo três anos.
-- (D) Errada: Encerramento por conveniência e oportunidade nos termos legais (art. 71), não penalidade do art. 156. Em contraste: Impedimento alcança o ente sancionador e dura no máximo três anos.
+- (C) Errada: Medida de cautela, não uma das sanções do art. 156.
+- (D) Errada: Encerramento por conveniência e oportunidade nos termos legais (art. 71), não penalidade do art. 156.
 - (E) Errada: Inidoneidade: vale em todos os entes, de três a seis anos (art. 156, § 5º).
 
 Fundamento: Lei 14.133/2021, art. 156, § 4º.
@@ -356,9 +356,9 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/20
 **34. A — Princípios fundamentais** · `dpe27-preditivo08-034`
 
 - (A) Correta: A dignidade reconhece o valor inerente de cada pessoa.
-- (B) Errada: Objetivo fundamental da República (CF, art. 3º, II), não fundamento do art. 1º. Em contraste: A dignidade reconhece o valor inerente de cada pessoa.
+- (B) Errada: Objetivo fundamental da República (CF, art. 3º, II), não fundamento do art. 1º.
 - (C) Errada: O pluralismo político protege a diversidade de ideias e projetos políticos.
-- (D) Errada: Princípio das relações internacionais (CF, art. 4º, III). Em contraste: A dignidade reconhece o valor inerente de cada pessoa.
+- (D) Errada: Princípio das relações internacionais (CF, art. 4º, III).
 - (E) Errada: O art. 1º, IV, reúne os valores sociais do trabalho e da livre iniciativa.
 
 Fundamento: Constituição Federal, art. 1.
@@ -366,8 +366,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **35. C — Relações internacionais** · `dpe27-preditivo08-035`
 
-- (A) Errada: CF, art. 4º, IV: abstenção de ingerência externa, distinta da atuação indicada. Em contraste: Solução pacífica: resolver controvérsias sem uso da força (art. 4º, VII).
-- (B) Errada: CF, art. 4º, X: proteção a perseguidos políticos, não o princípio solicitado. Em contraste: Solução pacífica: resolver controvérsias sem uso da força (art. 4º, VII).
+- (A) Errada: CF, art. 4º, IV: abstenção de ingerência externa.
+- (B) Errada: CF, art. 4º, X: proteção a perseguidos políticos.
 - (C) Correta: Solução pacífica: resolver controvérsias sem uso da força (art. 4º, VII).
 - (D) Errada: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
 - (E) Errada: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).
@@ -377,9 +377,9 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **36. D — Remédios constitucionais** · `dpe27-preditivo08-036`
 
-- (A) Errada: Controle abstrato de constitucionalidade por legitimados do art. 103 da CF, não tutela individual descrita. Em contraste: A ação popular permite ao cidadão pleitear anulação dos atos lesivos previstos no inciso LXXIII.
+- (A) Errada: Controle abstrato de constitucionalidade por legitimados do art. 103 da CF.
 - (B) Errada: HC protege liberdade de locomoção contra ilegalidade ou abuso de poder.
-- (C) Errada: Preserva competência ou autoridade das decisões nos casos constitucionais e legais; não é a via específica narrada. Em contraste: A ação popular permite ao cidadão pleitear anulação dos atos lesivos previstos no inciso LXXIII.
+- (C) Errada: Preserva competência ou autoridade das decisões nos casos constitucionais e legais.
 - (D) Correta: A ação popular permite ao cidadão pleitear anulação dos atos lesivos previstos no inciso LXXIII.
 - (E) Errada: MI enfrenta falta de norma regulamentadora que inviabiliza direitos e prerrogativas constitucionais.
 
@@ -388,10 +388,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **37. C — Garantias processuais** · `dpe27-preditivo08-037`
 
-- (A) Errada: CF, art. 5º, LVI: inadmissibilidade de prova obtida ilicitamente. Em contraste: O inciso LV protege litigantes e acusados em processos judiciais e administrativos.
+- (A) Errada: CF, art. 5º, LVI: inadmissibilidade de prova obtida ilicitamente.
 - (B) Errada: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.
 - (C) Correta: O inciso LV protege litigantes e acusados em processos judiciais e administrativos.
-- (D) Errada: CF, art. 5º, LX: regra de publicidade com exceções legais, distinta da garantia perguntada. Em contraste: O inciso LV protege litigantes e acusados em processos judiciais e administrativos.
+- (D) Errada: CF, art. 5º, LX: regra de publicidade com exceções legais.
 - (E) Errada: A regra do inciso LVII estabelece a presunção de não culpabilidade.
 
 Fundamento: CF, art. 5º, LV.
@@ -421,10 +421,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **40. B — Competências federativas** · `dpe27-preditivo08-040`
 
-- (A) Errada: CF, art. 22, parágrafo único: depende de lei complementar sobre questões específicas; não é competência originária descrita. Em contraste: Direito financeiro é tema de competência legislativa concorrente do art. 24, I.
+- (A) Errada: CF, art. 22, parágrafo único: depende de lei complementar sobre questões específicas.
 - (B) Correta: Direito financeiro é tema de competência legislativa concorrente do art. 24, I.
 - (C) Errada: Comum: atuação material de todos os entes (art. 23).
-- (D) Errada: CF, art. 24, § 3º: situação excepcional de ausência de norma geral federal, não a regra narrada. Em contraste: Direito financeiro é tema de competência legislativa concorrente do art. 24, I.
+- (D) Errada: CF, art. 24, § 3º: situação excepcional de ausência de norma geral federal.
 - (E) Errada: Municípios legislam sobre assuntos de interesse local (art. 30, I).
 
 Fundamento: CF, art. 24, I.
@@ -432,10 +432,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **41. B — Intervenção e organização estatal** · `dpe27-preditivo08-041`
 
-- (A) Errada: CF, art. 25, § 3º: agrupamento de Municípios instituído por lei complementar estadual, não o ente indicado. Em contraste: Os Territórios Federais integram a União; criação, transformação em Estado e reintegração ao Estado de origem são reguladas em lei complementar (art. 18, § 2º).
+- (A) Errada: CF, art. 25, § 3º: agrupamento de Municípios instituído por lei complementar estadual.
 - (B) Correta: Os Territórios Federais integram a União; criação, transformação em Estado e reintegração ao Estado de origem são reguladas em lei complementar (art. 18, § 2º).
 - (C) Errada: O Estado já é ente autônomo; “transformação em Estado” é hipótese prevista para o Território (art. 18, § 2º).
-- (D) Errada: Entidade administrativa com personalidade própria, não unidade territorial federal ou ente federativo solicitado. Em contraste: Os Territórios Federais integram a União; criação, transformação em Estado e reintegração ao Estado de origem são reguladas em lei complementar (art. 18, § 2º).
+- (D) Errada: O DF é ente federativo autônomo (art. 18, caput); não integra a União como parte dela.
 - (E) Errada: A União é o ente a que o Território pertence, não a unidade criada.
 
 Fundamento: Constituição Federal, art. 18,§2º.
@@ -454,9 +454,9 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **43. B — Poder Legislativo** · `dpe27-preditivo08-043`
 
-- (A) Errada: CF, art. 102: guarda da Constituição e competências jurisdicionais; não exerce a atribuição política perguntada. Em contraste: O art. 52, I, atribui ao Senado julgamento de crimes de responsabilidade do Presidente.
+- (A) Errada: CF, art. 102: guarda da Constituição e competências jurisdicionais.
 - (B) Correta: O art. 52, I, atribui ao Senado julgamento de crimes de responsabilidade do Presidente.
-- (C) Errada: CF, art. 89: órgão superior de consulta do Presidente, não exerce a competência indicada. Em contraste: O art. 52, I, atribui ao Senado julgamento de crimes de responsabilidade do Presidente.
+- (C) Errada: CF, art. 89: órgão superior de consulta do Presidente.
 - (D) Errada: Ao Congresso cabem as matérias do art. 49, como sustar atos normativos exorbitantes e julgar as contas do Presidente.
 - (E) Errada: À Câmara cabem as matérias do art. 51, como autorizar, por dois terços, a instauração de processo contra o Presidente.
 
@@ -465,8 +465,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **44. E — Poder Executivo e Judiciário** · `dpe27-preditivo08-044`
 
-- (A) Errada: Integra a Justiça do Trabalho, sem a competência originária indicada. Em contraste: O art. 105, I, i, atribui ao STJ.
-- (B) Errada: Representa juridicamente a União; não exerce a atribuição originária descrita. Em contraste: O art. 105, I, i, atribui ao STJ.
+- (A) Errada: Integra a Justiça do Trabalho, sem a competência originária indicada.
+- (B) Errada: Representa juridicamente a União.
 - (C) Errada: O CNJ controla a atuação administrativa e financeira do Judiciário e os deveres funcionais dos juízes (art. 103-B, § 4º).
 - (D) Errada: O TCU auxilia o Congresso no controle externo: emite parecer sobre as contas do Presidente e julga as dos administradores (art. 71).
 - (E) Correta: O art. 105, I, i, atribui ao STJ.
@@ -477,9 +477,9 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **45. A — Processo Legislativo** · `dpe27-preditivo08-045`
 
 - (A) Correta: A medida provisória tem força de lei e deve observar art. 62.
-- (B) Errada: CF, art. 84, IV: voltado à fiel execução da lei, não é espécie legislativa em exame. Em contraste: A medida provisória tem força de lei e deve observar art. 62.
+- (B) Errada: CF, art. 84, IV: voltado à fiel execução da lei.
 - (C) Errada: PEC aprovada por 3/5 em dois turnos em cada Casa é promulgada pelas Mesas.
-- (D) Errada: Disciplina organização e procedimentos internos, não o ato normativo federal descrito. Em contraste: A medida provisória tem força de lei e deve observar art. 62.
+- (D) Errada: Disciplina organização e procedimentos internos.
 - (E) Errada: Leis complementares exigem maioria absoluta.
 
 Fundamento: Constituição Federal, art. 62.
@@ -488,10 +488,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **46. D — Tributação** · `dpe27-preditivo08-046`
 
 - (A) Errada: Art. 145, II, autoriza taxa de serviço específico e divisível.
-- (B) Errada: CF, arts. 149 e 195: financiamento da seguridade, não o tributo descrito. Em contraste: Art. 148, I: a União, por lei complementar, pode instituí-lo para despesas extraordinárias de calamidade pública, guerra externa ou sua iminência.
+- (B) Errada: CF, arts. 149 e 195: financiamento da seguridade.
 - (C) Errada: Imposto é tributo não vinculado a atividade estatal específica.
 - (D) Correta: Art. 148, I: a União, por lei complementar, pode instituí-lo para despesas extraordinárias de calamidade pública, guerra externa ou sua iminência.
-- (E) Errada: CF, art. 149-A: contribuição municipal ou distrital com destinação própria, não a hipótese em questão. Em contraste: Art. 148, I: a União, por lei complementar, pode instituí-lo para despesas extraordinárias de calamidade pública, guerra externa ou sua iminência.
+- (E) Errada: CF, art. 149-A: contribuição municipal ou distrital com destinação própria.
 
 Fundamento: Constituição Federal, art. 148.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
@@ -543,8 +543,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **51. A — Planejamento organizacional** · `dpe27-preditivo08-051`
 
 - (A) Correta: Tático desdobra estratégia em planos das áreas organizacionais.
-- (B) Errada: Distribui disponibilidade financeira e pagamentos; não constitui nível de planejamento organizacional. Em contraste: Tático desdobra estratégia em planos das áreas organizacionais.
-- (C) Errada: Define diretrizes de ação estatal; não é um nível de planejamento no modelo apresentado. Em contraste: Tático desdobra estratégia em planos das áreas organizacionais.
+- (B) Errada: Distribui disponibilidade financeira e pagamentos; não constitui nível de planejamento organizacional.
+- (C) Errada: Define diretrizes de ação estatal.
 - (D) Errada: Operacional detalha atividades e procedimentos de curto prazo.
 - (E) Errada: Análise externa identifica oportunidades e ameaças fora da organização.
 
@@ -553,9 +553,9 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **52. E — Qualidade e desempenho** · `dpe27-preditivo08-052`
 
-- (A) Errada: Relaciona entregas a recursos de uma pessoa; não expressa a dimensão organizacional específica pedida. Em contraste: Eficiência relaciona recursos utilizados e resultados entregues.
+- (A) Errada: Relaciona entregas a recursos de uma pessoa.
 - (B) Errada: Conformidade mede aderência a requisitos, não necessariamente alcance de metas ou impactos.
-- (C) Errada: Refere-se à percepção do serviço; não é, por si, a relação entre metas, efeitos ou custos indicada. Em contraste: Eficiência relaciona recursos utilizados e resultados entregues.
+- (C) Errada: Refere-se à percepção do serviço.
 - (D) Errada: Economicidade considera custo dos recursos preservada a qualidade necessária.
 - (E) Correta: Eficiência relaciona recursos utilizados e resultados entregues.
 
@@ -565,10 +565,10 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 **53. A — Ferramentas de qualidade e processos** · `dpe27-preditivo08-053`
 
 - (A) Correta: Pareto ordena categorias, permitindo priorização das causas mais relevantes.
-- (B) Errada: Examina forças, fraquezas, oportunidades e ameaças; não é a ferramenta pedida. Em contraste: Pareto ordena categorias, permitindo priorização das causas mais relevantes.
+- (B) Errada: Examina forças, fraquezas, oportunidades e ameaças.
 - (C) Errada: Ishikawa organiza causas potenciais de um efeito.
 - (D) Errada: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
-- (E) Errada: Mostra distribuição de frequências em classes, distinto do instrumento descrito. Em contraste: Pareto ordena categorias, permitindo priorização das causas mais relevantes.
+- (E) Errada: Mostra distribuição de frequências em classes.
 
 Fundamento: Doutrina administrativa — Ferramentas de qualidade e processos.
 Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf, https://www.manaus.am.gov.br/semed/wp-content/uploads/sites/3/2025/11/Manual-de-Melhoria-dos-Processos.pdf
@@ -576,8 +576,8 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 **54. A — Motivação** · `dpe27-preditivo08-054`
 
 - (A) Correta: Ligados ao contexto: evitam insatisfação, mas não motivam sozinhos.
-- (B) Errada: Categoria de McClelland, distinta da classificação de Herzberg. Em contraste: Ligados ao contexto: evitam insatisfação, mas não motivam sozinhos.
-- (C) Errada: Relacionam esforço, desempenho e resultado em teorias de expectativa, não à classificação de Herzberg. Em contraste: Ligados ao contexto: evitam insatisfação, mas não motivam sozinhos.
+- (B) Errada: Categoria de McClelland.
+- (C) Errada: Relacionam esforço, desempenho e resultado em teorias de expectativa.
 - (D) Errada: Motivacionais são os do conteúdo do trabalho (realização, reconhecimento).
 - (E) Errada: Instrumentalidade é conceito de Vroom.
 
@@ -586,8 +586,8 @@ Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf
 
 **55. E — Liderança** · `dpe27-preditivo08-055`
 
-- (A) Errada: Caracteriza ampla liberdade decisória da equipe, distinta da conduta indicada. Em contraste: Transacional baseia-se em trocas, recompensas contingentes e gestão por exceção.
-- (B) Errada: Descreve fonte de poder, e não necessariamente o estilo comportamental apresentado. Em contraste: Transacional baseia-se em trocas, recompensas contingentes e gestão por exceção.
+- (A) Errada: Caracteriza ampla liberdade decisória da equipe.
+- (B) Errada: Descreve fonte de poder.
 - (C) Errada: Transformacional inspira, estimula e considera individualmente seguidores.
 - (D) Errada: Autocrática concentra decisões no líder.
 - (E) Correta: Transacional baseia-se em trocas, recompensas contingentes e gestão por exceção.
@@ -598,9 +598,9 @@ Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf
 **56. C — Materiais e patrimônio** · `dpe27-preditivo08-056`
 
 - (A) Errada: Inventário físico confere existência e quantidades reais com registros.
-- (B) Errada: Quantidade de aquisição que busca equilibrar custos de pedido e manutenção; não o procedimento descrito. Em contraste: ABC classifica itens segundo relevância econômica acumulada.
+- (B) Errada: Quantidade de aquisição que busca equilibrar custos de pedido e manutenção.
 - (C) Correta: ABC classifica itens segundo relevância econômica acumulada.
-- (D) Errada: Mede renovação do estoque num período; não define o parâmetro ou procedimento indicado. Em contraste: ABC classifica itens segundo relevância econômica acumulada.
+- (D) Errada: Mede renovação do estoque num período.
 - (E) Errada: Ponto de pedido indica quando iniciar nova aquisição.
 
 Fundamento: Doutrina administrativa — Materiais e patrimônio.
@@ -608,22 +608,22 @@ Referências de consulta: https://www.ba.gov.br/administracao/sites/site-saeb/fi
 
 **57. D — Governança e accountability** · `dpe27-preditivo08-057`
 
-- (A) Errada: Avalia processos e resultados de programas; não denomina a relação de responsabilização ou divulgação indicada. Em contraste: Transparência ativa corresponde à divulgação proativa de informações.
+- (A) Errada: Avalia processos e resultados de programas.
 - (B) Errada: Gestão de riscos trata incertezas que afetam objetivos.
 - (C) Errada: Transparência passiva ocorre mediante resposta a pedido de informação.
 - (D) Correta: Transparência ativa corresponde à divulgação proativa de informações.
-- (E) Errada: Examina aderência às normas antes do ato, não equivale à responsabilização ou à transparência descrita. Em contraste: Transparência ativa corresponde à divulgação proativa de informações.
+- (E) Errada: Examina aderência às normas antes do ato.
 
 Fundamento: Doutrina: Governança e accountability.
 Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf
 
 **58. C — Orçamento público** · `dpe27-preditivo08-058`
 
-- (A) Errada: Lei 4.320/1964, arts. 5º e 15: discriminação das dotações, diferente da regra indicada. Em contraste: Orçamento bruto exige registro por valores totais, sem deduções.
+- (A) Errada: Lei 4.320/1964, arts. 5º e 15: discriminação das dotações.
 - (B) Errada: Universalidade exige inclusão das receitas e despesas orçamentárias.
 - (C) Correta: Orçamento bruto exige registro por valores totais, sem deduções.
 - (D) Errada: Anualidade delimita vigência ao exercício financeiro.
-- (E) Errada: Exige autorização e observância legal para o orçamento; não corresponde ao princípio específico narrado. Em contraste: Orçamento bruto exige registro por valores totais, sem deduções.
+- (E) Errada: Exige autorização e observância legal para o orçamento.
 
 Fundamento: Lei 4.320/1964, art. 6º, caput.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/leis/l4320.htm, https://planalto.gov.br/ccivil_03/leis/l4320compilado.htm

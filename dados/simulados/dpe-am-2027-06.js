@@ -1798,8 +1798,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       "a": 0,
       "x": [
         "Correta: Desconcentração distribui competências dentro da mesma pessoa jurídica.",
-        "Errada: Chamada excepcional de atribuição de subordinado por superior, não mudança estrutural. Em contraste: Desconcentração distribui competências dentro da mesma pessoa jurídica.",
-        "Errada: Articulação entre estruturas sem definir a forma de distribuição das competências. Em contraste: Desconcentração distribui competências dentro da mesma pessoa jurídica.",
+        "Errada: Chamada excepcional de atribuição de subordinado por superior, não mudança estrutural.",
+        "Errada: Articulação entre estruturas sem definir a forma de distribuição das competências.",
         "Errada: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.",
         "Errada: Delegação transfere execução sem tirar a titularidade do poder concedente."
       ],
@@ -1865,6 +1865,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -1890,9 +1898,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 4,
       "x": [
-        "Errada: O órgão não possui personalidade jurídica própria. Em contraste: OS é entidade privada qualificada, vinculada por contrato de gestão, não integrante da Administração indireta.",
+        "Errada: O órgão não possui personalidade jurídica própria.",
         "Errada: Fundação pública de direito privado é autorizada por lei e adquire personalidade com registro.",
-        "Errada: Entidade privada paraestatal de cooperação; não se caracteriza pela forma societária, patrimônio ou qualificação específica apresentados. Em contraste: OS é entidade privada qualificada, vinculada por contrato de gestão, não integrante da Administração indireta.",
+        "Errada: Entidade privada paraestatal de cooperação.",
         "Errada: Economia mista: sociedade anônima, com maioria do capital votante público.",
         "Correta: OS é entidade privada qualificada, vinculada por contrato de gestão, não integrante da Administração indireta."
       ],
@@ -1982,6 +1990,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "status_legislativo"
           ],
           "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2008,9 +2024,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       "a": 2,
       "x": [
         "Errada: Tipicidade exige correspondência a figuras previstas no direito.",
-        "Errada: Diz respeito à margem de escolha autorizada por lei, não ao atributo descrito. Em contraste: Presunção relativa de conformidade com o direito.",
+        "Errada: Diz respeito à margem de escolha autorizada por lei.",
         "Correta: Presunção relativa de conformidade com o direito.",
-        "Errada: É a exposição dos fundamentos da decisão, e não o atributo em questão. Em contraste: Presunção relativa de conformidade com o direito.",
+        "Errada: É a exposição dos fundamentos da decisão.",
         "Errada: Imperatividade: impor obrigação sem concordância do destinatário."
       ],
       "err": [
@@ -2086,6 +2102,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2111,9 +2135,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 1,
       "x": [
-        "Errada: Ocorre quando se exaurem os efeitos previstos, não pela hipótese narrada. Em contraste: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade.",
+        "Errada: Ocorre quando se exaurem os efeitos previstos.",
         "Correta: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade.",
-        "Errada: Decorre do término do prazo do ato, não do fundamento indicado. Em contraste: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade.",
+        "Errada: Decorre do término do prazo do ato.",
         "Errada: Convalidação sana vício corrigível, em condições legais, com preservação do ato.",
         "Errada: Caducidade do ato advém de norma superveniente incompatível."
       ],
@@ -2180,6 +2204,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2205,9 +2237,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 4,
       "x": [
-        "Errada: Classificação pelo conteúdo declaratório ou certificador, não pelo critério solicitado. Em contraste: Ato composto possui vontade principal e ato acessório de aprovação ou verificação.",
+        "Errada: Classificação pelo conteúdo declaratório ou certificador.",
         "Errada: Ato simples resulta de uma só vontade de órgão, ainda que colegiado.",
-        "Errada: Categoria associada a pretensão do particular; não identifica a formação da vontade ou a margem decisória. Em contraste: Ato composto possui vontade principal e ato acessório de aprovação ou verificação.",
+        "Errada: Categoria associada a pretensão do particular; não identifica a formação da vontade ou a margem decisória.",
         "Errada: Discricionariedade é margem de escolha legalmente admitida, não arbitrariedade.",
         "Correta: Ato composto possui vontade principal e ato acessório de aprovação ou verificação."
       ],
@@ -2273,6 +2305,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2298,8 +2338,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 2,
       "x": [
-        "Errada: Permite uso privativo de bem, não constitui modalidade do contrato de serviço descrito. Em contraste: Concessão administrativa é contrato de prestação de serviços a Administração usuária direta ou indireta.",
-        "Errada: Pressupõe cooperação de interesses comuns; não é modalidade de concessão ou permissão. Em contraste: Concessão administrativa é contrato de prestação de serviços a Administração usuária direta ou indireta.",
+        "Errada: Permite uso privativo de bem.",
+        "Errada: Pressupõe cooperação de interesses comuns; não é modalidade de concessão ou permissão.",
         "Correta: Concessão administrativa é contrato de prestação de serviços a Administração usuária direta ou indireta.",
         "Errada: Prestação centralizada ocorre pela própria pessoa política e seus órgãos.",
         "Errada: Concessão comum tem delegação contratual nos termos da Lei 8.987."
@@ -2379,6 +2419,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "status_legislativo"
           ],
           "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2405,9 +2453,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       "a": 0,
       "x": [
         "Correta: Controle parlamentar é exercido pelo Poder Legislativo, diretamente ou com auxílio do Tribunal de Contas.",
-        "Errada: Exercido pelos cidadãos e sociedade; não corresponde ao critério específico do momento ou órgão descrito. Em contraste: Controle parlamentar é exercido pelo Poder Legislativo, diretamente ou com auxílio do Tribunal de Contas.",
+        "Errada: Exercido pelos cidadãos e sociedade.",
         "Errada: Controle jurisdicional é exercido pelo Judiciário, mediante provocação.",
-        "Errada: Decorre de relação de subordinação dentro da mesma estrutura, e não da classificação solicitada. Em contraste: Controle parlamentar é exercido pelo Poder Legislativo, diretamente ou com auxílio do Tribunal de Contas.",
+        "Errada: Decorre de relação de subordinação dentro da mesma estrutura.",
         "Errada: Controle prévio antecede o ato controlado."
       ],
       "err": [
@@ -2483,6 +2531,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2508,8 +2564,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 3,
       "x": [
-        "Errada: Consequência de desconformidade da proposta (Lei 14.133, art. 59), e não sanção do art. 156. Em contraste: Advertência restringe-se à infração do art. 155, I, se não couber penalidade mais grave (art. 156, § 2º).",
-        "Errada: Decorre do não atendimento a requisitos de habilitação, não é a sanção perguntada. Em contraste: Advertência restringe-se à infração do art. 155, I, se não couber penalidade mais grave (art. 156, § 2º).",
+        "Errada: Consequência de desconformidade da proposta (Lei 14.133, art. 59), e não sanção do art. 156.",
+        "Errada: Decorre do não atendimento a requisitos de habilitação.",
         "Errada: Reabilitação é mecanismo posterior à sanção, não penalidade (art. 163).",
         "Correta: Advertência restringe-se à infração do art. 155, I, se não couber penalidade mais grave (art. 156, § 2º).",
         "Errada: Inidoneidade abrange art. 155, VIII–XII, e II–VII se justificada sanção mais grave (§ 5º)."
@@ -2587,6 +2643,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3056,8 +3120,8 @@ window.BU_PREDITIVO_DPE_2027_06={
         "Errada: O pluralismo político protege a diversidade de ideias e projetos políticos.",
         "Correta: A cidadania relaciona-se à participação na vida política e à condição de titular de direitos.",
         "Errada: O art. 1º, IV, reúne os valores sociais do trabalho e da livre iniciativa.",
-        "Errada: Objetivo fundamental (CF, art. 3º, III), não o fundamento descrito. Em contraste: A cidadania relaciona-se à participação na vida política e à condição de titular de direitos.",
-        "Errada: Princípio das relações internacionais (CF, art. 4º, VII), distinto dos fundamentos. Em contraste: A cidadania relaciona-se à participação na vida política e à condição de titular de direitos."
+        "Errada: Objetivo fundamental (CF, art. 3º, III).",
+        "Errada: Princípio das relações internacionais (CF, art. 4º, VII)."
       ],
       "err": [
         "pluralismo político",
@@ -3122,6 +3186,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3148,10 +3220,10 @@ window.BU_PREDITIVO_DPE_2027_06={
       "a": 0,
       "x": [
         "Correta: Autodeterminação: cada povo decide seu destino político (art. 4º, III).",
-        "Errada: CF, art. 4º, V: igualdade jurídica dos Estados, não o princípio descrito. Em contraste: Autodeterminação: cada povo decide seu destino político (art. 4º, III).",
+        "Errada: CF, art. 4º, V: igualdade jurídica dos Estados.",
         "Errada: Solução pacífica: resolver controvérsias sem uso da força (art. 4º, VII).",
         "Errada: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).",
-        "Errada: CF, art. 4º, X: proteção a perseguidos políticos, não o princípio solicitado. Em contraste: Autodeterminação: cada povo decide seu destino político (art. 4º, III)."
+        "Errada: CF, art. 4º, X: proteção a perseguidos políticos."
       ],
       "err": [
         "",
@@ -3226,6 +3298,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3251,10 +3331,10 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 2,
       "x": [
-        "Errada: Controle abstrato de constitucionalidade por legitimados do art. 103 da CF, não tutela individual descrita. Em contraste: MI enfrenta falta de norma regulamentadora que inviabiliza direitos e prerrogativas constitucionais.",
+        "Errada: Controle abstrato de constitucionalidade por legitimados do art. 103 da CF.",
         "Errada: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.",
         "Correta: MI enfrenta falta de norma regulamentadora que inviabiliza direitos e prerrogativas constitucionais.",
-        "Errada: CF, art. 5º, LXX: legitimados coletivos; não corresponde à iniciativa individual do caso. Em contraste: MI enfrenta falta de norma regulamentadora que inviabiliza direitos e prerrogativas constitucionais.",
+        "Errada: CF, art. 5º, LXX: legitimados coletivos.",
         "Errada: MS protege direito líquido e certo não amparado por HC ou HD."
       ],
       "err": [
@@ -3320,6 +3400,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3627,8 +3715,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 3,
       "x": [
-        "Errada: CF, art. 30, II: suplementar legislação federal e estadual no que couber, não a competência específica do caso. Em contraste: O art. 23, VI, atribui a todos os entes competência comum.",
-        "Errada: CF, art. 24, § 3º: situação excepcional de ausência de norma geral federal, não a regra narrada. Em contraste: O art. 23, VI, atribui a todos os entes competência comum.",
+        "Errada: CF, art. 30, II: suplementar legislação federal e estadual no que couber.",
+        "Errada: CF, art. 24, § 3º: situação excepcional de ausência de norma geral federal.",
         "Errada: Exclusiva: só a União atua (art. 21); proteger o meio ambiente cabe a todos os entes.",
         "Correta: O art. 23, VI, atribui a todos os entes competência comum.",
         "Errada: O art. 30, I, trata de fazer lei de interesse local; o enunciado trata de atuação material de todos os entes."
@@ -3704,6 +3792,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3729,9 +3825,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 1,
       "x": [
-        "Errada: CF, art. 25, § 3º: agrupamento de Municípios instituído por lei complementar estadual, não o ente indicado. Em contraste: O art. 32 veda divisão do DF em Municípios e lhe confere competências legislativas estaduais e municipais.",
+        "Errada: CF, art. 25, § 3º: agrupamento de Municípios instituído por lei complementar estadual.",
         "Correta: O art. 32 veda divisão do DF em Municípios e lhe confere competências legislativas estaduais e municipais.",
-        "Errada: Divisão interna administrativa sem a competência federativa ou natureza descrita. Em contraste: O art. 32 veda divisão do DF em Municípios e lhe confere competências legislativas estaduais e municipais.",
+        "Errada: Divisão interna do Distrito Federal, sem autonomia política.",
         "Errada: A União tem competências próprias (arts. 21 e 22); não acumula as de Estados e Municípios.",
         "Errada: O Estado se divide em Municípios e exerce as competências que a Constituição não lhe veda (art. 25, § 1º)."
       ],
@@ -3806,6 +3902,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3834,8 +3938,8 @@ window.BU_PREDITIVO_DPE_2027_06={
         "Correta: Eficiência orienta o melhor uso dos recursos e resultados do serviço.",
         "Errada: A Administração está vinculada à ordem jurídica.",
         "Errada: Impessoalidade: tratar sem favorecer nem perseguir e sem promoção pessoal.",
-        "Errada: Exige adequação e necessidade da medida; não identifica diretamente a conduta indicada. Em contraste: Eficiência orienta o melhor uso dos recursos e resultados do serviço.",
-        "Errada: Permite controle dos próprios atos pela Administração; não é o princípio diretamente apontado. Em contraste: Eficiência orienta o melhor uso dos recursos e resultados do serviço."
+        "Errada: Exige adequação e necessidade da medida.",
+        "Errada: Permite controle dos próprios atos pela Administração."
       ],
       "err": [
         "",
@@ -3908,6 +4012,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3933,8 +4045,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 2,
       "x": [
-        "Errada: Exerce funções institucionais do Ministério Público; não tem a competência de autorização político-legislativa indicada. Em contraste: A Câmara autoriza a instauração nos termos do art. 51, I.",
-        "Errada: CF, art. 89: órgão de consulta presidencial, não tem a atribuição de instaurar o processo. Em contraste: A Câmara autoriza a instauração nos termos do art. 51, I.",
+        "Errada: Exerce funções institucionais do Ministério Público.",
+        "Errada: CF, art. 89: órgão de consulta presidencial, não tem a atribuição de instaurar o processo.",
         "Correta: A Câmara autoriza a instauração nos termos do art. 51, I.",
         "Errada: A CPI investiga fato determinado, por prazo certo, a pedido de um terço dos membros (art. 58, § 3º).",
         "Errada: Ao Senado cabem as matérias do art. 52, como processar e julgar o Presidente nos crimes de responsabilidade."
@@ -4013,6 +4125,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4038,9 +4158,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 3,
       "x": [
-        "Errada: CF, art. 130-A: controle administrativo e financeiro do Ministério Público, não a atribuição indicada. Em contraste: O STF é o guardião da Constituição.",
+        "Errada: CF, art. 130-A: controle administrativo e financeiro do Ministério Público.",
         "Errada: O CNJ controla a atuação administrativa e financeira do Judiciário e os deveres funcionais dos juízes (art. 103-B, § 4º).",
-        "Errada: Exerce competências legislativas e fiscalizatórias próprias; não exerce a atribuição específica perguntada. Em contraste: O STF é o guardião da Constituição.",
+        "Errada: Exerce competências legislativas e fiscalizatórias próprias.",
         "Correta: O STF é o guardião da Constituição.",
         "Errada: Ao STJ cabem as matérias do art. 105, como homologar sentenças estrangeiras e conceder exequatur."
       ],
@@ -4118,6 +4238,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4133,7 +4261,7 @@ window.BU_PREDITIVO_DPE_2027_06={
       "t": "Processo Legislativo",
       "grupo": "especificas",
       "dificuldade": "intermediaria (estimada)",
-      "e": "Em matéria não reservada a lei complementar, a espécie legislativa aprovada por maioria de votos, presente a maioria absoluta dos membros da Casa, em regra, é:",
+      "e": "Submetida à sanção ou ao veto do Presidente da República, a espécie legislativa que, em matéria não reservada a lei complementar, é aprovada por maioria de votos, presente a maioria absoluta dos membros de cada Casa, é:",
       "o": [
         "decreto legislativo",
         "resolução do Congresso Nacional",
@@ -4143,11 +4271,11 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 4,
       "x": [
-        "Errada: CF, art. 59, VI: espécie distinta, não corresponde ao ato descrito. Em contraste: Lei ordinária segue em regra maioria simples com quórum de presença.",
-        "Errada: CF, art. 59, VII: espécie normativa distinta da solicitada. Em contraste: Lei ordinária segue em regra maioria simples com quórum de presença.",
+        "Errada: Trata de matéria de competência exclusiva do Congresso (art. 49) e não vai à sanção do Presidente.",
+        "Errada: Trata de matéria interna ou de competência própria do Congresso e não vai à sanção do Presidente.",
         "Errada: Leis delegadas são elaboradas pelo Presidente por delegação legislativa.",
         "Errada: Leis complementares exigem maioria absoluta.",
-        "Correta: Lei ordinária segue em regra maioria simples com quórum de presença."
+        "Correta: É aprovada por maioria simples, presente a maioria absoluta (art. 47), e segue para sanção ou veto (art. 66)."
       ],
       "err": [
         "decreto legislativo",
@@ -4156,9 +4284,9 @@ window.BU_PREDITIVO_DPE_2027_06={
         "complementar",
         ""
       ],
-      "r": "Lei ordinária segue em regra maioria simples com quórum de presença.\nFundamento: Constituição Federal, art. 47; Constituição Federal, art. 59,III.",
-      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Processo Legislativo</td><td>Lei ordinária segue em regra maioria simples com quórum de presença.</td></tr></table>",
-      "fundamentacao_legal": "Constituição Federal, art. 47; Constituição Federal, art. 59,III.",
+      "r": "É aprovada por maioria simples, presente a maioria absoluta (art. 47), e segue para sanção ou veto (art. 66).\nFundamento: CF, arts. 47, 49, 59, III, e 66.",
+      "s": "<table><tr><th>Regra ou conceito</th><th>Justificativa</th></tr><tr><td>Processo Legislativo</td><td>É aprovada por maioria simples, presente a maioria absoluta (art. 47), e segue para sanção ou veto (art. 66).</td></tr></table>",
+      "fundamentacao_legal": "CF, arts. 47, 49, 59, III, e 66.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
         "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
@@ -4212,6 +4340,18 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "e",
+            "x",
+            "r",
+            "s",
+            "fundamentacao_legal"
+          ],
+          "resumo": "Redação corrigida conforme PARECER-CLAUDE-REVALIDACAO-03-08.md; aguarda conferência do ChatGPT."
         }
       ]
     },
@@ -4237,8 +4377,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 3,
       "x": [
-        "Errada: CF, arts. 149 e 195: financiamento da seguridade, não o tributo descrito. Em contraste: A contribuição de melhoria decorre de obra pública com valorização imobiliária.",
-        "Errada: CF, art. 149-A: contribuição municipal ou distrital com destinação própria, não a hipótese em questão. Em contraste: A contribuição de melhoria decorre de obra pública com valorização imobiliária.",
+        "Errada: CF, arts. 149 e 195: financiamento da seguridade.",
+        "Errada: CF, art. 149-A: contribuição municipal ou distrital com destinação própria.",
         "Errada: O empréstimo compulsório está previsto no art. 148 e é de competência da União.",
         "Correta: A contribuição de melhoria decorre de obra pública com valorização imobiliária.",
         "Errada: Taxa pode decorrer do exercício regular do poder de polícia."
@@ -4306,6 +4446,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4332,9 +4480,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       "a": 2,
       "x": [
         "Errada: Trata de diferenças entre pessoas e regiões (inciso VII).",
-        "Errada: CF, art. 170, VI: condiciona a atividade econômica à proteção ambiental; não é o princípio específico descrito. Em contraste: Art. 170, III: o uso do bem deve atender também à coletividade.",
+        "Errada: CF, art. 170, VI: condiciona a atividade econômica à proteção ambiental.",
         "Correta: Art. 170, III: o uso do bem deve atender também à coletividade.",
-        "Errada: CF, art. 170, II: reconhecimento da propriedade privada; não se confunde com a exigência de sua função social. Em contraste: Art. 170, III: o uso do bem deve atender também à coletividade.",
+        "Errada: CF, art. 170, II: reconhecimento da propriedade privada; não se confunde com a exigência de sua função social.",
         "Errada: Trata de oportunidades de trabalho (inciso VIII)."
       ],
       "err": [
@@ -4411,6 +4559,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4685,8 +4841,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 3,
       "x": [
-        "Errada: Mede resultados por indicadores, não classifica o nível de planejamento. Em contraste: Estratégico abrange a organização e ambiente em horizonte amplo.",
-        "Errada: Representa fluxos de trabalho existentes, não define o nível de planejamento perguntado. Em contraste: Estratégico abrange a organização e ambiente em horizonte amplo.",
+        "Errada: Mede resultados por indicadores, não classifica o nível de planejamento.",
+        "Errada: Representa fluxos de trabalho existentes.",
         "Errada: Controle estratégico acompanha e ajusta a execução da estratégia.",
         "Correta: Estratégico abrange a organização e ambiente em horizonte amplo.",
         "Errada: Tático desdobra estratégia em planos das áreas organizacionais."
@@ -4753,6 +4909,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4781,8 +4945,8 @@ window.BU_PREDITIVO_DPE_2027_06={
         "Errada: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.",
         "Errada: Gestão implementa e controla atividades e recursos para cumprir objetivos.",
         "Correta: Governança envolve avaliar, direcionar e monitorar a gestão.",
-        "Errada: Formula prioridades; não designa por si só o modelo de Administração ou a função de governança. Em contraste: Governança envolve avaliar, direcionar e monitorar a gestão.",
-        "Errada: Verifica conformidade normativa, não define o modelo ou conceito apresentado. Em contraste: Governança envolve avaliar, direcionar e monitorar a gestão."
+        "Errada: Formula prioridades; não designa por si só o modelo de Administração ou a função de governança.",
+        "Errada: Verifica conformidade normativa."
       ],
       "err": [
         "modelo burocrático",
@@ -4846,6 +5010,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4871,9 +5043,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 4,
       "x": [
-        "Errada: Ordena problemas por gravidade, urgência e tendência; não executa a análise descrita. Em contraste: Ishikawa organiza causas potenciais de um efeito.",
+        "Errada: Ordena problemas por gravidade, urgência e tendência.",
         "Errada: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.",
-        "Errada: Registra dados de ocorrências; não é a ferramenta de análise ou planejamento solicitada. Em contraste: Ishikawa organiza causas potenciais de um efeito.",
+        "Errada: Registra dados de ocorrências.",
         "Errada: Pareto ordena categorias, permitindo priorização das causas mais relevantes.",
         "Correta: Ishikawa organiza causas potenciais de um efeito."
       ],
@@ -4948,6 +5120,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4973,8 +5153,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 3,
       "x": [
-        "Errada: Distribuição explícita de cargos e responsabilidades, distinta dos níveis de cultura de Schein ou do clima. Em contraste: Clima: como as pessoas avaliam o ambiente de trabalho no momento.",
-        "Errada: Regras expressas de funcionamento; não definem por si o fenômeno específico. Em contraste: Clima: como as pessoas avaliam o ambiente de trabalho no momento.",
+        "Errada: Distribuição explícita de cargos e responsabilidades.",
+        "Errada: Regras expressas de funcionamento.",
         "Errada: Artefatos são manifestações perceptíveis da cultura organizacional.",
         "Correta: Clima: como as pessoas avaliam o ambiente de trabalho no momento.",
         "Errada: Valores declarados são estratégias, objetivos e princípios explicitados."
@@ -5053,6 +5233,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -5078,9 +5266,9 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 1,
       "x": [
-        "Errada: Privilegia execução e estrutura da tarefa, não o estilo específico revelado pela relação com a equipe. Em contraste: Democrática: a equipe discute e participa da decisão.",
+        "Errada: Privilegia execução e estrutura da tarefa.",
         "Correta: Democrática: a equipe discute e participa da decisão.",
-        "Errada: Descreve fonte de poder, e não necessariamente o estilo comportamental apresentado. Em contraste: Democrática: a equipe discute e participa da decisão.",
+        "Errada: Descreve fonte de poder.",
         "Errada: Liberal atribui elevada liberdade de decisão à equipe e mínima intervenção.",
         "Errada: Transacional baseia-se em trocas, recompensas contingentes e gestão por exceção."
       ],
@@ -5157,6 +5345,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -5182,8 +5378,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 4,
       "x": [
-        "Errada: Tendência a atribuir notas excessivamente baixas, não o método ou viés descrito. Em contraste: Avaliação 360 graus agrega informações de múltiplas perspectivas.",
-        "Errada: Favorece quem possui características semelhantes às do avaliador, não a técnica ou erro especificamente apresentado. Em contraste: Avaliação 360 graus agrega informações de múltiplas perspectivas.",
+        "Errada: Tendência a atribuir notas excessivamente baixas.",
+        "Errada: Favorece quem possui características semelhantes às do avaliador.",
         "Errada: Efeito halo generaliza impressão sobre uma dimensão para as demais.",
         "Errada: Leniência é a tendência de avaliar de forma excessivamente benevolente.",
         "Correta: Avaliação 360 graus agrega informações de múltiplas perspectivas."
@@ -5251,6 +5447,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -5276,11 +5480,11 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 1,
       "x": [
-        "Errada: Define diretrizes e metas da organização, não corresponde à prática específica descrita. Em contraste: Horizontal é controle e responsabilização entre instituições estatais.",
+        "Errada: Define diretrizes e metas da organização.",
         "Correta: Horizontal é controle e responsabilização entre instituições estatais.",
         "Errada: Transparência ativa corresponde à divulgação proativa de informações.",
         "Errada: Gestão de riscos trata incertezas que afetam objetivos.",
-        "Errada: Permite colher opiniões do público; não é a forma específica de accountability ou transparência perguntada. Em contraste: Horizontal é controle e responsabilização entre instituições estatais."
+        "Errada: Permite colher opiniões do público."
       ],
       "err": [
         "planejamento estratégico institucional",
@@ -5344,6 +5548,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -5369,8 +5581,8 @@ window.BU_PREDITIVO_DPE_2027_06={
       ],
       "a": 2,
       "x": [
-        "Errada: Lei 4.320/1964, arts. 5º e 15: discriminação das dotações, diferente da regra indicada. Em contraste: Não vinculação proíbe afetação de receitas de impostos em regra.",
-        "Errada: Refere-se à divulgação do orçamento e sua execução; não é a regra específica do enunciado. Em contraste: Não vinculação proíbe afetação de receitas de impostos em regra.",
+        "Errada: Lei 4.320/1964, arts. 5º e 15: discriminação das dotações.",
+        "Errada: Refere-se à divulgação do orçamento e sua execução.",
         "Correta: Não vinculação proíbe afetação de receitas de impostos em regra.",
         "Errada: Exclusividade veda matéria estranha, exceto autorização para créditos suplementares e operações de crédito.",
         "Errada: Orçamento bruto exige registro por valores totais, sem deduções."
@@ -5448,6 +5660,14 @@ window.BU_PREDITIVO_DPE_2027_06={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },

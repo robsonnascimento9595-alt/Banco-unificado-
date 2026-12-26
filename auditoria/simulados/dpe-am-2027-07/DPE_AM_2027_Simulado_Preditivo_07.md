@@ -377,7 +377,7 @@ ID: `dpe27-preditivo07-039`
 (A) Estado-membro
 (B) consórcio público interfederativo
 (C) Município
-(D) autarquia territorial
+(D) região metropolitana
 (E) Território Federal
 ID: `dpe27-preditivo07-040`
 

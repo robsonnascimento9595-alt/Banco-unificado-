@@ -212,8 +212,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **21. E — Organização administrativa** · `dpe27-preditivo04-021`
 
-- (A) Errada: Chamada excepcional de atribuição de subordinado por superior, não mudança estrutural. Em contraste: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.
-- (B) Errada: Articulação entre estruturas sem definir a forma de distribuição das competências. Em contraste: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.
+- (A) Errada: Chamada excepcional de atribuição de subordinado por superior, não mudança estrutural.
+- (B) Errada: Articulação entre estruturas sem definir a forma de distribuição das competências.
 - (C) Errada: Centralização é execução pela própria pessoa política.
 - (D) Errada: Concentração reúne atribuições em órgão único dentro da mesma pessoa.
 - (E) Correta: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.
@@ -223,10 +223,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **22. C — Administração indireta e entidades paraestatais** · `dpe27-preditivo04-022`
 
-- (A) Errada: O órgão não possui personalidade jurídica própria. Em contraste: Sociedade de economia mista deve ser S.A. com maioria pública de votos.
+- (A) Errada: O órgão não possui personalidade jurídica própria.
 - (B) Errada: Autarquia é criada diretamente por lei e tem personalidade de direito público.
 - (C) Correta: Sociedade de economia mista deve ser S.A. com maioria pública de votos.
-- (D) Errada: Entidade privada paraestatal de cooperação; não se caracteriza pela forma societária, patrimônio ou qualificação específica apresentados. Em contraste: Sociedade de economia mista deve ser S.A. com maioria pública de votos.
+- (D) Errada: Entidade privada paraestatal de cooperação.
 - (E) Errada: Empresa pública tem capital integralmente público e pode assumir formas societárias admitidas.
 
 Fundamento: Constituição Federal, art. 37,XIX; Decreto-Lei 200/1967, art. 5.
@@ -235,8 +235,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **23. A — Elementos do ato administrativo** · `dpe27-preditivo04-023`
 
 - (A) Correta: Motivo é o pressuposto de fato e de direito que justifica o ato.
-- (B) Errada: Atributo ligado à imposição unilateral de obrigações; não é requisito de validade. Em contraste: Motivo é o pressuposto de fato e de direito que justifica o ato.
-- (C) Errada: Atributo que vincula o ato à figura prevista no ordenamento, e não o elemento indicado no caso. Em contraste: Motivo é o pressuposto de fato e de direito que justifica o ato.
+- (B) Errada: Atributo ligado à imposição unilateral de obrigações; não é requisito de validade.
+- (C) Errada: Atributo que vincula o ato à figura prevista no ordenamento.
 - (D) Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.
 - (E) Errada: Finalidade é o fim público legal; desvio implica uso para propósito alheio.
 
@@ -245,9 +245,9 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **24. E — Atributos dos atos** · `dpe27-preditivo04-024`
 
-- (A) Errada: Refere-se ao dever de atuar dentro da atribuição dada ao agente, não à característica perguntada. Em contraste: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.
+- (A) Errada: Refere-se ao dever de atuar dentro da atribuição dada ao agente.
 - (B) Errada: Tipicidade exige correspondência a figuras previstas no direito.
-- (C) Errada: Refere-se à divulgação dos atos, não à característica indicada. Em contraste: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.
+- (C) Errada: Refere-se à divulgação dos atos.
 - (D) Errada: Presunção relativa de conformidade com o direito.
 - (E) Correta: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.
 
@@ -267,8 +267,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **26. E — Serviços públicos e delegação** · `dpe27-preditivo04-026`
 
-- (A) Errada: Permite uso privativo de bem, não constitui modalidade do contrato de serviço descrito. Em contraste: Permissão é delegação precária formalizada por contrato de adesão.
-- (B) Errada: Pressupõe cooperação de interesses comuns; não é modalidade de concessão ou permissão. Em contraste: Permissão é delegação precária formalizada por contrato de adesão.
+- (A) Errada: Permite uso privativo de bem.
+- (B) Errada: Pressupõe cooperação de interesses comuns; não é modalidade de concessão ou permissão.
 - (C) Errada: Concessão administrativa é contrato de prestação de serviços a Administração usuária direta ou indireta.
 - (D) Errada: Concessão patrocinada combina tarifa e contraprestação pública.
 - (E) Correta: Permissão é delegação precária formalizada por contrato de adesão.
@@ -278,8 +278,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **27. D — Controle administrativo** · `dpe27-preditivo04-027`
 
-- (A) Errada: Exercido pelos cidadãos e sociedade; não corresponde ao critério específico do momento ou órgão descrito. Em contraste: Controle posterior examina atos consumados.
-- (B) Errada: Decorre de relação de subordinação dentro da mesma estrutura, e não da classificação solicitada. Em contraste: Controle posterior examina atos consumados.
+- (A) Errada: Exercido pelos cidadãos e sociedade.
+- (B) Errada: Decorre de relação de subordinação dentro da mesma estrutura.
 - (C) Errada: Controle concomitante acompanha a execução do ato ou atividade.
 - (D) Correta: Controle posterior examina atos consumados.
 - (E) Errada: Controle prévio antecede o ato controlado.
@@ -289,9 +289,9 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **28. B — Licitações e contratos** · `dpe27-preditivo04-028`
 
-- (A) Errada: Procedimento auxiliar, não modalidade de licitação (Lei 14.133/2021, art. 78). Em contraste: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.
+- (A) Errada: Procedimento auxiliar, não modalidade de licitação (Lei 14.133/2021, art. 78).
 - (B) Correta: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.
-- (C) Errada: Procedimento auxiliar destinado ao registro de preços, não modalidade licitatória (art. 78). Em contraste: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.
+- (C) Errada: Procedimento auxiliar destinado ao registro de preços, não modalidade licitatória (art. 78).
 - (D) Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.
 - (E) Errada: Concurso destina-se à escolha de trabalho técnico, científico ou artístico.
 
@@ -355,8 +355,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **34. E — Princípios fundamentais** · `dpe27-preditivo04-034`
 
-- (A) Errada: Objetivo fundamental da República (CF, art. 3º, II), não fundamento do art. 1º. Em contraste: A soberania diz respeito à autoridade própria do Estado.
-- (B) Errada: Princípio das relações internacionais (CF, art. 4º, III). Em contraste: A soberania diz respeito à autoridade própria do Estado.
+- (A) Errada: Objetivo fundamental da República (CF, art. 3º, II), não fundamento do art. 1º.
+- (B) Errada: Princípio das relações internacionais (CF, art. 4º, III).
 - (C) Errada: A cidadania relaciona-se à participação na vida política e à condição de titular de direitos.
 - (D) Errada: A dignidade reconhece o valor inerente de cada pessoa.
 - (E) Correta: A soberania diz respeito à autoridade própria do Estado.
@@ -367,9 +367,9 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **35. C — Relações internacionais** · `dpe27-preditivo04-035`
 
 - (A) Errada: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).
-- (B) Errada: CF, art. 4º, IV: abstenção de ingerência externa, distinta da atuação indicada. Em contraste: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
+- (B) Errada: CF, art. 4º, IV: abstenção de ingerência externa.
 - (C) Correta: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
-- (D) Errada: CF, art. 4º, VIII: rejeição dessas práticas, não a diretriz narrada. Em contraste: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
+- (D) Errada: CF, art. 4º, VIII: rejeição dessas práticas.
 - (E) Errada: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).
 
 Fundamento: Constituição Federal, art. 4.
@@ -389,8 +389,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **37. A — Direitos e garantias** · `dpe27-preditivo04-037`
 
 - (A) Correta: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.
-- (B) Errada: CF, art. 5º, IV: manifestação de pensamento, que não é a garantia específica da situação. Em contraste: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.
-- (C) Errada: CF, art. 5º, XIII: exercício de profissão observadas qualificações legais. Em contraste: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.
+- (B) Errada: CF, art. 5º, IV: manifestação de pensamento.
+- (C) Errada: CF, art. 5º, XIII: exercício de profissão observadas qualificações legais.
 - (D) Errada: A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.
 - (E) Errada: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal.
 
@@ -399,8 +399,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **38. D — Garantias processuais** · `dpe27-preditivo04-038`
 
-- (A) Errada: CF, art. 5º, XXXIX: anterioridade da lei penal, não a garantia descrita. Em contraste: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.
-- (B) Errada: CF, art. 5º, LVI: inadmissibilidade de prova obtida ilicitamente. Em contraste: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.
+- (A) Errada: CF, art. 5º, XXXIX: anterioridade da lei penal.
+- (B) Errada: CF, art. 5º, LVI: inadmissibilidade de prova obtida ilicitamente.
 - (C) Errada: O juiz natural impede tribunais de exceção e exige autoridade competente.
 - (D) Correta: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.
 - (E) Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos.
@@ -421,10 +421,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **40. C — Competências federativas** · `dpe27-preditivo04-040`
 
-- (A) Errada: CF, art. 25, § 1º: competências não vedadas aos Estados, diferente da atribuição expressa descrita. Em contraste: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.
+- (A) Errada: CF, art. 25, § 1º: competências não vedadas aos Estados.
 - (B) Errada: Municípios legislam sobre assuntos de interesse local (art. 30, I).
 - (C) Correta: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.
-- (D) Errada: CF, art. 22, parágrafo único: depende de lei complementar sobre questões específicas; não é competência originária descrita. Em contraste: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.
+- (D) Errada: CF, art. 22, parágrafo único: depende de lei complementar sobre questões específicas.
 - (E) Errada: Concorrente: União, Estados e DF legislam, cabendo à União as normas gerais (art. 24).
 
 Fundamento: CF, art. 22, I.
@@ -444,8 +444,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **42. A — Administração pública** · `dpe27-preditivo04-042`
 
 - (A) Correta: Publicidade promove transparência e conhecimento dos atos.
-- (B) Errada: Exige adequação e necessidade da medida; não identifica diretamente a conduta indicada. Em contraste: Publicidade promove transparência e conhecimento dos atos.
-- (C) Errada: Permite controle dos próprios atos pela Administração; não é o princípio diretamente apontado. Em contraste: Publicidade promove transparência e conhecimento dos atos.
+- (B) Errada: Exige adequação e necessidade da medida.
+- (C) Errada: Permite controle dos próprios atos pela Administração.
 - (D) Errada: Moralidade: agir com probidade, lealdade e boa-fé.
 - (E) Errada: Eficiência: melhor resultado com o uso adequado dos recursos.
 
@@ -454,10 +454,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **43. B — Servidores públicos** · `dpe27-preditivo04-043`
 
-- (A) Errada: Sujeita-se ao regime trabalhista; não se confunde com vínculo efetivo estatutário nem atribuição de chefia. Em contraste: O art. 41 prevê estabilidade após três anos e avaliação especial.
+- (A) Errada: Sujeita-se ao regime trabalhista; não se confunde com vínculo efetivo estatutário nem atribuição de chefia.
 - (B) Correta: O art. 41 prevê estabilidade após três anos e avaliação especial.
 - (C) Errada: O inciso IX autoriza contratação temporária na hipótese legal.
-- (D) Errada: Decorre de eleição; não corresponde a provimento, atribuição ou garantia do servidor descrito. Em contraste: O art. 41 prevê estabilidade após três anos e avaliação especial.
+- (D) Errada: Decorre de eleição.
 - (E) Errada: Funções de confiança são exclusivas de ocupantes de cargo efetivo.
 
 Fundamento: Constituição Federal, art. 41.
@@ -543,8 +543,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **51. A — Funções administrativas** · `dpe27-preditivo04-051`
 
 - (A) Correta: Controle mede resultados, compara padrões e corrige desvios.
-- (B) Errada: Investiga situação e problemas, sem equivaler à função administrativa perguntada. Em contraste: Controle mede resultados, compara padrões e corrige desvios.
-- (C) Errada: Estabelece padrões para execução; não define, por si, a função solicitada. Em contraste: Controle mede resultados, compara padrões e corrige desvios.
+- (B) Errada: Investiga situação e problemas.
+- (C) Errada: Estabelece padrões para execução.
 - (D) Errada: Planejar é definir objetivos e caminhos antes da execução.
 - (E) Errada: Direção envolve liderança, comunicação e motivação para execução.
 
@@ -564,8 +564,8 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 
 **53. D — Ferramentas de qualidade e processos** · `dpe27-preditivo04-053`
 
-- (A) Errada: Ordena problemas por gravidade, urgência e tendência; não executa a análise descrita. Em contraste: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
-- (B) Errada: Mostra distribuição de frequências em classes, distinto do instrumento descrito. Em contraste: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
+- (A) Errada: Ordena problemas por gravidade, urgência e tendência.
+- (B) Errada: Mostra distribuição de frequências em classes.
 - (C) Errada: Ishikawa organiza causas potenciais de um efeito.
 - (D) Correta: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
 - (E) Errada: 5W2H estrutura ações mediante sete perguntas.
@@ -586,10 +586,10 @@ Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf,
 
 **55. C — Liderança** · `dpe27-preditivo04-055`
 
-- (A) Errada: Caracteriza ampla liberdade decisória da equipe, distinta da conduta indicada. Em contraste: Autocrática concentra decisões no líder.
+- (A) Errada: Apoia-se na admiração que o líder desperta; o enunciado descreve decisão unilateral, não carisma.
 - (B) Errada: Democrática envolve participação e diálogo com a equipe.
 - (C) Correta: Autocrática concentra decisões no líder.
-- (D) Errada: Ajusta estilo conforme contexto e maturidade da equipe; não é o estilo específico do caso. Em contraste: Autocrática concentra decisões no líder.
+- (D) Errada: Ajusta estilo conforme contexto e maturidade da equipe.
 - (E) Errada: Liberal atribui elevada liberdade de decisão à equipe e mínima intervenção.
 
 Fundamento: Doutrina administrativa — Liderança.
@@ -609,8 +609,8 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 **57. D — Governança e accountability** · `dpe27-preditivo04-057`
 
 - (A) Errada: Gestão de riscos trata incertezas que afetam objetivos.
-- (B) Errada: Avalia processos e resultados de programas; não denomina a relação de responsabilização ou divulgação indicada. Em contraste: Vertical descreve responsabilização dos governantes pelos cidadãos.
-- (C) Errada: Examina aderência às normas antes do ato, não equivale à responsabilização ou à transparência descrita. Em contraste: Vertical descreve responsabilização dos governantes pelos cidadãos.
+- (B) Errada: Avalia processos e resultados de programas.
+- (C) Errada: Examina aderência às normas antes do ato.
 - (D) Correta: Vertical descreve responsabilização dos governantes pelos cidadãos.
 - (E) Errada: Horizontal é controle e responsabilização entre instituições estatais.
 

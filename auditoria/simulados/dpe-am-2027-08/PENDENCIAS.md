@@ -1,9 +1,8 @@
-# Caderno 08 — versão após diversificação de alternativas
+# Caderno 08 — situação após a revalidação do Claude (26/12/2026)
 
-Aplicado o parecer Claude de 26/12/2026 (versão anterior 9866cc5), revisados os distratores repetitivos e corrigida a classificação quando aplicável. IDs, enunciados, letras do gabarito e ordem preservados. O parecer anterior **não aprova a nova redação**.
+- [x] Claude: resolver às cegas o caderno e comparar com o gabarito (60/60).
+- [x] Claude: conferir distratores e comentários; correções aplicadas.
+- [ ] ChatGPT: conferir a redação corrigida pelo Claude: 08-041.
+- [ ] Liberar, somente após a conferência acima e o preenchimento de `revisao_cruzada`, `auditoria` e `status`. **Continua bloqueado.**
 
-- [ ] Claude: resolver às cegas o caderno atualizado, registrar as respostas e só então abrir o gabarito.
-- [ ] Conferir cada novo distrator, inclusive ambiguidades, dificuldade e vigência em 30/10/2026.
-- [ ] Registrar parecer independente da versão final por ID e liberar apenas após validação real.
-
-[Parecer recebido](../PARECER-CLAUDE-FINAL-03-08.md) · [Relatório desta revisão](../REVISAO-CHATGPT-FINAL-03-08.md).
+[Parecer de revalidação](../PARECER-CLAUDE-REVALIDACAO-03-08.md) · [Sete questões para conferência cega](../CONFERENCIA-CHATGPT-7-QUESTOES-CEGA.md)

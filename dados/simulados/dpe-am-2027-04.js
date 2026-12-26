@@ -1754,8 +1754,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 4,
       "x": [
-        "Errada: Chamada excepcional de atribuição de subordinado por superior, não mudança estrutural. Em contraste: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.",
-        "Errada: Articulação entre estruturas sem definir a forma de distribuição das competências. Em contraste: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.",
+        "Errada: Chamada excepcional de atribuição de subordinado por superior, não mudança estrutural.",
+        "Errada: Articulação entre estruturas sem definir a forma de distribuição das competências.",
         "Errada: Centralização é execução pela própria pessoa política.",
         "Errada: Concentração reúne atribuições em órgão único dentro da mesma pessoa.",
         "Correta: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta."
@@ -1823,6 +1823,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -1848,10 +1856,10 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 2,
       "x": [
-        "Errada: O órgão não possui personalidade jurídica própria. Em contraste: Sociedade de economia mista deve ser S.A. com maioria pública de votos.",
+        "Errada: O órgão não possui personalidade jurídica própria.",
         "Errada: Autarquia é criada diretamente por lei e tem personalidade de direito público.",
         "Correta: Sociedade de economia mista deve ser S.A. com maioria pública de votos.",
-        "Errada: Entidade privada paraestatal de cooperação; não se caracteriza pela forma societária, patrimônio ou qualificação específica apresentados. Em contraste: Sociedade de economia mista deve ser S.A. com maioria pública de votos.",
+        "Errada: Entidade privada paraestatal de cooperação.",
         "Errada: Empresa pública tem capital integralmente público e pode assumir formas societárias admitidas."
       ],
       "err": [
@@ -1917,6 +1925,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -1943,8 +1959,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       "a": 0,
       "x": [
         "Correta: Motivo é o pressuposto de fato e de direito que justifica o ato.",
-        "Errada: Atributo ligado à imposição unilateral de obrigações; não é requisito de validade. Em contraste: Motivo é o pressuposto de fato e de direito que justifica o ato.",
-        "Errada: Atributo que vincula o ato à figura prevista no ordenamento, e não o elemento indicado no caso. Em contraste: Motivo é o pressuposto de fato e de direito que justifica o ato.",
+        "Errada: Atributo ligado à imposição unilateral de obrigações; não é requisito de validade.",
+        "Errada: Atributo que vincula o ato à figura prevista no ordenamento.",
         "Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.",
         "Errada: Finalidade é o fim público legal; desvio implica uso para propósito alheio."
       ],
@@ -2010,6 +2026,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2035,9 +2059,9 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 4,
       "x": [
-        "Errada: Refere-se ao dever de atuar dentro da atribuição dada ao agente, não à característica perguntada. Em contraste: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.",
+        "Errada: Refere-se ao dever de atuar dentro da atribuição dada ao agente.",
         "Errada: Tipicidade exige correspondência a figuras previstas no direito.",
-        "Errada: Refere-se à divulgação dos atos, não à característica indicada. Em contraste: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração.",
+        "Errada: Refere-se à divulgação dos atos.",
         "Errada: Presunção relativa de conformidade com o direito.",
         "Correta: Veracidade é presunção relativa de verdade dos fatos declarados pela Administração."
       ],
@@ -2103,6 +2127,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2222,8 +2254,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 4,
       "x": [
-        "Errada: Permite uso privativo de bem, não constitui modalidade do contrato de serviço descrito. Em contraste: Permissão é delegação precária formalizada por contrato de adesão.",
-        "Errada: Pressupõe cooperação de interesses comuns; não é modalidade de concessão ou permissão. Em contraste: Permissão é delegação precária formalizada por contrato de adesão.",
+        "Errada: Permite uso privativo de bem.",
+        "Errada: Pressupõe cooperação de interesses comuns; não é modalidade de concessão ou permissão.",
         "Errada: Concessão administrativa é contrato de prestação de serviços a Administração usuária direta ou indireta.",
         "Errada: Concessão patrocinada combina tarifa e contraprestação pública.",
         "Correta: Permissão é delegação precária formalizada por contrato de adesão."
@@ -2304,6 +2336,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "status_legislativo"
           ],
           "resumo": "Conferência do dispositivo na publicação oficial compilada do Planalto, com atenção à data de corte; gabarito mantido."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2329,8 +2369,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 3,
       "x": [
-        "Errada: Exercido pelos cidadãos e sociedade; não corresponde ao critério específico do momento ou órgão descrito. Em contraste: Controle posterior examina atos consumados.",
-        "Errada: Decorre de relação de subordinação dentro da mesma estrutura, e não da classificação solicitada. Em contraste: Controle posterior examina atos consumados.",
+        "Errada: Exercido pelos cidadãos e sociedade.",
+        "Errada: Decorre de relação de subordinação dentro da mesma estrutura.",
         "Errada: Controle concomitante acompanha a execução do ato ou atividade.",
         "Correta: Controle posterior examina atos consumados.",
         "Errada: Controle prévio antecede o ato controlado."
@@ -2397,6 +2437,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2422,9 +2470,9 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 1,
       "x": [
-        "Errada: Procedimento auxiliar, não modalidade de licitação (Lei 14.133/2021, art. 78). Em contraste: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.",
+        "Errada: Procedimento auxiliar, não modalidade de licitação (Lei 14.133/2021, art. 78).",
         "Correta: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.",
-        "Errada: Procedimento auxiliar destinado ao registro de preços, não modalidade licitatória (art. 78). Em contraste: Leilão aliena bens imóveis ou móveis inservíveis ou legalmente apreendidos, nos termos legais.",
+        "Errada: Procedimento auxiliar destinado ao registro de preços, não modalidade licitatória (art. 78).",
         "Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.",
         "Errada: Concurso destina-se à escolha de trabalho técnico, científico ou artístico."
       ],
@@ -2490,6 +2538,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -2931,8 +2987,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 4,
       "x": [
-        "Errada: Objetivo fundamental da República (CF, art. 3º, II), não fundamento do art. 1º. Em contraste: A soberania diz respeito à autoridade própria do Estado.",
-        "Errada: Princípio das relações internacionais (CF, art. 4º, III). Em contraste: A soberania diz respeito à autoridade própria do Estado.",
+        "Errada: Objetivo fundamental da República (CF, art. 3º, II), não fundamento do art. 1º.",
+        "Errada: Princípio das relações internacionais (CF, art. 4º, III).",
         "Errada: A cidadania relaciona-se à participação na vida política e à condição de titular de direitos.",
         "Errada: A dignidade reconhece o valor inerente de cada pessoa.",
         "Correta: A soberania diz respeito à autoridade própria do Estado."
@@ -3000,6 +3056,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3026,9 +3090,9 @@ window.BU_PREDITIVO_DPE_2027_04={
       "a": 2,
       "x": [
         "Errada: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).",
-        "Errada: CF, art. 4º, IV: abstenção de ingerência externa, distinta da atuação indicada. Em contraste: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).",
+        "Errada: CF, art. 4º, IV: abstenção de ingerência externa.",
         "Correta: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).",
-        "Errada: CF, art. 4º, VIII: rejeição dessas práticas, não a diretriz narrada. Em contraste: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).",
+        "Errada: CF, art. 4º, VIII: rejeição dessas práticas.",
         "Errada: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I)."
       ],
       "err": [
@@ -3104,6 +3168,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3213,8 +3285,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       "a": 0,
       "x": [
         "Correta: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.",
-        "Errada: CF, art. 5º, IV: manifestação de pensamento, que não é a garantia específica da situação. Em contraste: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.",
-        "Errada: CF, art. 5º, XIII: exercício de profissão observadas qualificações legais. Em contraste: A liberdade de associação para fins lícitos é plena, vedada associação paramilitar; criação independe de autorização.",
+        "Errada: CF, art. 5º, IV: manifestação de pensamento.",
+        "Errada: CF, art. 5º, XIII: exercício de profissão observadas qualificações legais.",
         "Errada: A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.",
         "Errada: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal."
       ],
@@ -3281,6 +3353,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3306,8 +3386,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 3,
       "x": [
-        "Errada: CF, art. 5º, XXXIX: anterioridade da lei penal, não a garantia descrita. Em contraste: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.",
-        "Errada: CF, art. 5º, LVI: inadmissibilidade de prova obtida ilicitamente. Em contraste: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.",
+        "Errada: CF, art. 5º, XXXIX: anterioridade da lei penal.",
+        "Errada: CF, art. 5º, LVI: inadmissibilidade de prova obtida ilicitamente.",
         "Errada: O juiz natural impede tribunais de exceção e exige autoridade competente.",
         "Correta: O inciso LXXVIII prevê duração razoável e meios de assegurar celeridade.",
         "Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos."
@@ -3375,6 +3455,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3494,10 +3582,10 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 2,
       "x": [
-        "Errada: CF, art. 25, § 1º: competências não vedadas aos Estados, diferente da atribuição expressa descrita. Em contraste: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.",
+        "Errada: CF, art. 25, § 1º: competências não vedadas aos Estados.",
         "Errada: Municípios legislam sobre assuntos de interesse local (art. 30, I).",
         "Correta: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.",
-        "Errada: CF, art. 22, parágrafo único: depende de lei complementar sobre questões específicas; não é competência originária descrita. Em contraste: O art. 22, I, confere à União competência privativa para legislar sobre direito civil.",
+        "Errada: CF, art. 22, parágrafo único: depende de lei complementar sobre questões específicas.",
         "Errada: Concorrente: União, Estados e DF legislam, cabendo à União as normas gerais (art. 24)."
       ],
       "err": [
@@ -3574,6 +3662,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3694,8 +3790,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       "a": 0,
       "x": [
         "Correta: Publicidade promove transparência e conhecimento dos atos.",
-        "Errada: Exige adequação e necessidade da medida; não identifica diretamente a conduta indicada. Em contraste: Publicidade promove transparência e conhecimento dos atos.",
-        "Errada: Permite controle dos próprios atos pela Administração; não é o princípio diretamente apontado. Em contraste: Publicidade promove transparência e conhecimento dos atos.",
+        "Errada: Exige adequação e necessidade da medida.",
+        "Errada: Permite controle dos próprios atos pela Administração.",
         "Errada: Moralidade: agir com probidade, lealdade e boa-fé.",
         "Errada: Eficiência: melhor resultado com o uso adequado dos recursos."
       ],
@@ -3773,6 +3869,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -3798,10 +3902,10 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 1,
       "x": [
-        "Errada: Sujeita-se ao regime trabalhista; não se confunde com vínculo efetivo estatutário nem atribuição de chefia. Em contraste: O art. 41 prevê estabilidade após três anos e avaliação especial.",
+        "Errada: Sujeita-se ao regime trabalhista; não se confunde com vínculo efetivo estatutário nem atribuição de chefia.",
         "Correta: O art. 41 prevê estabilidade após três anos e avaliação especial.",
         "Errada: O inciso IX autoriza contratação temporária na hipótese legal.",
-        "Errada: Decorre de eleição; não corresponde a provimento, atribuição ou garantia do servidor descrito. Em contraste: O art. 41 prevê estabilidade após três anos e avaliação especial.",
+        "Errada: Decorre de eleição.",
         "Errada: Funções de confiança são exclusivas de ocupantes de cargo efetivo."
       ],
       "err": [
@@ -3867,6 +3971,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4507,8 +4619,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       "a": 0,
       "x": [
         "Correta: Controle mede resultados, compara padrões e corrige desvios.",
-        "Errada: Investiga situação e problemas, sem equivaler à função administrativa perguntada. Em contraste: Controle mede resultados, compara padrões e corrige desvios.",
-        "Errada: Estabelece padrões para execução; não define, por si, a função solicitada. Em contraste: Controle mede resultados, compara padrões e corrige desvios.",
+        "Errada: Investiga situação e problemas.",
+        "Errada: Estabelece padrões para execução.",
         "Errada: Planejar é definir objetivos e caminhos antes da execução.",
         "Errada: Direção envolve liderança, comunicação e motivação para execução."
       ],
@@ -4574,6 +4686,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4693,8 +4813,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 3,
       "x": [
-        "Errada: Ordena problemas por gravidade, urgência e tendência; não executa a análise descrita. Em contraste: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.",
-        "Errada: Mostra distribuição de frequências em classes, distinto do instrumento descrito. Em contraste: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.",
+        "Errada: Ordena problemas por gravidade, urgência e tendência.",
+        "Errada: Mostra distribuição de frequências em classes.",
         "Errada: Ishikawa organiza causas potenciais de um efeito.",
         "Correta: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.",
         "Errada: 5W2H estrutura ações mediante sete perguntas."
@@ -4783,6 +4903,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },
@@ -4895,7 +5023,7 @@ window.BU_PREDITIVO_DPE_2027_04={
       "dificuldade": "intermediaria (estimada)",
       "e": "O chefe centraliza decisões sobre o trabalho e estabelece unilateralmente métodos e prioridades, com pouca participação dos subordinados. O estilo é:",
       "o": [
-        "liderança liberal sem supervisão",
+        "liderança carismática",
         "liderança democrática ou participativa",
         "liderança autocrática",
         "liderança situacional adaptativa",
@@ -4903,14 +5031,14 @@ window.BU_PREDITIVO_DPE_2027_04={
       ],
       "a": 2,
       "x": [
-        "Errada: Caracteriza ampla liberdade decisória da equipe, distinta da conduta indicada. Em contraste: Autocrática concentra decisões no líder.",
+        "Errada: Apoia-se na admiração que o líder desperta; o enunciado descreve decisão unilateral, não carisma.",
         "Errada: Democrática envolve participação e diálogo com a equipe.",
         "Correta: Autocrática concentra decisões no líder.",
-        "Errada: Ajusta estilo conforme contexto e maturidade da equipe; não é o estilo específico do caso. Em contraste: Autocrática concentra decisões no líder.",
+        "Errada: Ajusta estilo conforme contexto e maturidade da equipe.",
         "Errada: Liberal atribui elevada liberdade de decisão à equipe e mínima intervenção."
       ],
       "err": [
-        "liderança liberal sem supervisão",
+        "liderança carismática",
         "democrática ou participativa",
         "",
         "liderança situacional adaptativa",
@@ -4971,6 +5099,16 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "o",
+            "x",
+            "err"
+          ],
+          "resumo": "Redação corrigida conforme PARECER-CLAUDE-REVALIDACAO-03-08.md; aguarda conferência do ChatGPT."
         }
       ]
     },
@@ -5081,8 +5219,8 @@ window.BU_PREDITIVO_DPE_2027_04={
       "a": 3,
       "x": [
         "Errada: Gestão de riscos trata incertezas que afetam objetivos.",
-        "Errada: Avalia processos e resultados de programas; não denomina a relação de responsabilização ou divulgação indicada. Em contraste: Vertical descreve responsabilização dos governantes pelos cidadãos.",
-        "Errada: Examina aderência às normas antes do ato, não equivale à responsabilização ou à transparência descrita. Em contraste: Vertical descreve responsabilização dos governantes pelos cidadãos.",
+        "Errada: Avalia processos e resultados de programas.",
+        "Errada: Examina aderência às normas antes do ato.",
         "Correta: Vertical descreve responsabilização dos governantes pelos cidadãos.",
         "Errada: Horizontal é controle e responsabilização entre instituições estatais."
       ],
@@ -5148,6 +5286,14 @@ window.BU_PREDITIVO_DPE_2027_04={
             "err"
           ],
           "resumo": "Diversificação de alternativas com novos distratores conceituais e justificativas; correta, comando e ID preservados. Redação exige nova revisão cruzada."
+        },
+        {
+          "data": "2026-12-26",
+          "autor": "Claude",
+          "campos": [
+            "x"
+          ],
+          "resumo": "Comentários enxugados; enunciado, alternativas e gabarito mantidos."
         }
       ]
     },

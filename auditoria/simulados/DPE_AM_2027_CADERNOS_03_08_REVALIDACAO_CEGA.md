@@ -1082,7 +1082,7 @@ ID: `dpe27-preditivo04-054`
 
 **55.** O chefe centraliza decisões sobre o trabalho e estabelece unilateralmente métodos e prioridades, com pouca participação dos subordinados. O estilo é:
 
-(A) liderança liberal sem supervisão
+(A) liderança carismática
 (B) liderança democrática ou participativa
 (C) liderança autocrática
 (D) liderança situacional adaptativa
@@ -1532,9 +1532,9 @@ ID: `dpe27-preditivo05-041`
 
 (A) concurso público
 (B) estágio probatório
-(C) designação temporária por necessidade administrativa
+(C) cargo efetivo
 (D) cargo em comissão
-(E) contratação temporária por excepcional interesse público
+(E) função de confiança
 ID: `dpe27-preditivo05-042`
 
 **43.** Apreciar as contas prestadas anualmente pelo Presidente da República, mediante parecer prévio, compete
@@ -1555,7 +1555,7 @@ ID: `dpe27-preditivo05-043`
 (E) ao Conselho Nacional de Justiça.
 ID: `dpe27-preditivo05-044`
 
-**45.** O tributo cuja cobrança não depende de prestação estatal específica em relação ao contribuinte, na classificação tributária, é:
+**45.** O tributo cuja cobrança não depende de atividade estatal específica em relação ao contribuinte e cuja receita, em regra, não pode ser vinculada a órgão, fundo ou despesa é:
 
 (A) taxa de serviço público específico e divisível
 (B) taxa pelo exercício do poder de polícia
@@ -1665,7 +1665,7 @@ ID: `dpe27-preditivo05-055`
 (E) tombamento de bem permanente
 ID: `dpe27-preditivo05-056`
 
-**57.** A peça orçamentária reúne todas as receitas e despesas dos orçamentos abrangidos, segundo a exigência de integralidade. O princípio é:
+**57.** A exigência de que a lei orçamentária contenha todas as receitas e todas as despesas, sem omitir nenhuma delas, corresponde ao:
 
 (A) princípio da unidade orçamentária
 (B) princípio da legalidade orçamentária
@@ -2124,7 +2124,7 @@ ID: `dpe27-preditivo06-043`
 (E) ao Superior Tribunal de Justiça.
 ID: `dpe27-preditivo06-044`
 
-**45.** Em matéria não reservada a lei complementar, a espécie legislativa aprovada por maioria de votos, presente a maioria absoluta dos membros da Casa, em regra, é:
+**45.** Submetida à sanção ou ao veto do Presidente da República, a espécie legislativa que, em matéria não reservada a lei complementar, é aprovada por maioria de votos, presente a maioria absoluta dos membros de cada Casa, é:
 
 (A) decreto legislativo
 (B) resolução do Congresso Nacional
@@ -2653,7 +2653,7 @@ ID: `dpe27-preditivo07-039`
 (A) Estado-membro
 (B) consórcio público interfederativo
 (C) Município
-(D) autarquia territorial
+(D) região metropolitana
 (E) Território Federal
 ID: `dpe27-preditivo07-040`
 
@@ -3231,7 +3231,7 @@ ID: `dpe27-preditivo08-040`
 (A) região metropolitana
 (B) Território Federal
 (C) Estado-membro da Federação
-(D) autarquia territorial
+(D) Distrito Federal
 (E) União
 ID: `dpe27-preditivo08-041`
 

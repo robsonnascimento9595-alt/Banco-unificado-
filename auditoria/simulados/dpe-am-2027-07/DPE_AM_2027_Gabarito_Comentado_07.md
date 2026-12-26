@@ -215,8 +215,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 - (A) Errada: A outorga legal transfere atividade a pessoa jurídica distinta da Administração indireta.
 - (B) Errada: Centralização é execução pela própria pessoa política.
 - (C) Correta: Concentração reúne atribuições em órgão único dentro da mesma pessoa.
-- (D) Errada: Apenas desloca o exercício de atribuição, não a titularidade de serviço nem cria entidade. Em contraste: Concentração reúne atribuições em órgão único dentro da mesma pessoa.
-- (E) Errada: Relação de supervisão da administração indireta, e não distribuição ou transferência descrita. Em contraste: Concentração reúne atribuições em órgão único dentro da mesma pessoa.
+- (D) Errada: Apenas desloca o exercício de atribuição, não a titularidade de serviço nem cria entidade.
+- (E) Errada: Relação de supervisão da administração indireta.
 
 Fundamento: Doutrina administrativa — Organização administrativa.
 Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
@@ -225,18 +225,18 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 - (A) Correta: Competência é a atribuição legal do agente ou órgão para praticar o ato.
 - (B) Errada: Forma é o modo de exteriorização legalmente exigido para a manifestação.
-- (C) Errada: Atributo ligado à imposição unilateral de obrigações; não é requisito de validade. Em contraste: Competência é a atribuição legal do agente ou órgão para praticar o ato.
+- (C) Errada: Atributo ligado à imposição unilateral de obrigações; não é requisito de validade.
 - (D) Errada: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.
-- (E) Errada: Atributo que vincula o ato à figura prevista no ordenamento, e não o elemento indicado no caso. Em contraste: Competência é a atribuição legal do agente ou órgão para praticar o ato.
+- (E) Errada: Atributo que vincula o ato à figura prevista no ordenamento.
 
 Fundamento: Doutrina administrativa — Elementos do ato administrativo.
 Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstreams/d0e579a3-0c82-4fe4-afe3-4c7da857f1b9/content
 
 **23. E — Atributos dos atos** · `dpe27-preditivo07-023`
 
-- (A) Errada: É a exposição dos fundamentos da decisão, e não o atributo em questão. Em contraste: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.
+- (A) Errada: É a exposição dos fundamentos da decisão.
 - (B) Errada: Tipicidade exige correspondência a figuras previstas no direito.
-- (C) Errada: Refere-se à divulgação dos atos, não à característica indicada. Em contraste: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.
+- (C) Errada: Refere-se à divulgação dos atos.
 - (D) Errada: Autoexecutoriedade permite execução administrativa direta nas hipóteses legais ou urgentes.
 - (E) Correta: Imperatividade traduz imposição unilateral de obrigações quando inerente ao ato.
 
@@ -246,8 +246,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 **24. A — Extinção e saneamento de atos** · `dpe27-preditivo07-024`
 
 - (A) Correta: Convalidação sana vício corrigível, em condições legais, com preservação do ato.
-- (B) Errada: Pressupõe manifestação do beneficiário, distinta do fato determinante apresentado. Em contraste: Convalidação sana vício corrigível, em condições legais, com preservação do ato.
-- (C) Errada: Decorre de ato posterior com efeitos incompatíveis, não da causa identificada. Em contraste: Convalidação sana vício corrigível, em condições legais, com preservação do ato.
+- (B) Errada: Pressupõe manifestação do beneficiário.
+- (C) Errada: Decorre de ato posterior com efeitos incompatíveis, não da causa identificada.
 - (D) Errada: Revogação baseia-se em conveniência e oportunidade; não corrige ilegalidade.
 - (E) Errada: Cassação decorre do descumprimento superveniente das condições pelo beneficiário.
 
@@ -256,9 +256,9 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **25. B — Classificação e controle de atos** · `dpe27-preditivo07-025`
 
-- (A) Errada: Classificação pelo conteúdo de comando geral, não pelo critério perguntado. Em contraste: Ato complexo resulta da reunião de vontades para formar um ato único.
+- (A) Errada: Classificação pelo conteúdo de comando geral.
 - (B) Correta: Ato complexo resulta da reunião de vontades para formar um ato único.
-- (C) Errada: Categoria associada a pretensão do particular; não identifica a formação da vontade ou a margem decisória. Em contraste: Ato complexo resulta da reunião de vontades para formar um ato único.
+- (C) Errada: Categoria associada a pretensão do particular; não identifica a formação da vontade ou a margem decisória.
 - (D) Errada: Ato simples resulta de uma só vontade de órgão, ainda que colegiado.
 - (E) Errada: Ato vinculado não admite escolha quanto à prática se preenchidas condições legais.
 
@@ -279,8 +279,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **27. A — Licitações e contratos** · `dpe27-preditivo07-027`
 
 - (A) Correta: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.
-- (B) Errada: Procedimento auxiliar (art. 78), não modalidade que se escolhe para licitar o objeto. Em contraste: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.
-- (C) Errada: Procedimento auxiliar para estudos e projetos (art. 78), não modalidade de licitação. Em contraste: Pregão é obrigatório para bens e serviços comuns, com as ressalvas legais.
+- (B) Errada: Procedimento auxiliar (art. 78), não modalidade que se escolhe para licitar o objeto.
+- (C) Errada: Procedimento auxiliar para estudos e projetos (art. 78), não modalidade de licitação.
 - (D) Errada: Concorrência abrange obras e serviços de engenharia e bens e serviços especiais.
 - (E) Errada: Diálogo competitivo desenvolve alternativas em diálogos e solicita propostas finais após seu encerramento.
 
@@ -289,8 +289,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/20
 
 **28. D — Sanções e procedimentos da Lei 14.133** · `dpe27-preditivo07-028`
 
-- (A) Errada: Medida de cautela, não uma das sanções do art. 156. Em contraste: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.
-- (B) Errada: Encerramento por conveniência e oportunidade nos termos legais (art. 71), não penalidade do art. 156. Em contraste: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.
+- (A) Errada: Medida de cautela, não uma das sanções do art. 156.
+- (B) Errada: Encerramento por conveniência e oportunidade nos termos legais (art. 71), não penalidade do art. 156.
 - (C) Errada: Impedimento alcança o ente sancionador e dura no máximo três anos.
 - (D) Correta: Multa tem limites de 0,5% a 30%, aplicável na forma do §3º.
 - (E) Errada: Advertência aplica-se exclusivamente à infração do art. 155, I, quando não couber sanção mais grave.
@@ -355,8 +355,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/20
 
 **34. C — Relações internacionais** · `dpe27-preditivo07-034`
 
-- (A) Errada: CF, art. 4º, V: igualdade jurídica dos Estados, não o princípio descrito. Em contraste: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).
-- (B) Errada: CF, art. 4º, X: proteção a perseguidos políticos, não o princípio solicitado. Em contraste: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).
+- (A) Errada: CF, art. 4º, V: igualdade jurídica dos Estados.
+- (B) Errada: CF, art. 4º, X: proteção a perseguidos políticos.
 - (C) Correta: Independência nacional: decidir sem subordinação a outra nação (art. 4º, I).
 - (D) Errada: Prevalência dos direitos humanos: prioridade à proteção da pessoa (art. 4º, II).
 - (E) Errada: Cooperação: atuação conjunta entre países para o progresso comum (art. 4º, IX).
@@ -366,9 +366,9 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **35. B — Remédios constitucionais** · `dpe27-preditivo07-035`
 
-- (A) Errada: Tutela interesses transindividuais por legitimados legais; não é remédio individual específico da hipótese. Em contraste: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.
+- (A) Errada: Tutela interesses transindividuais por legitimados legais.
 - (B) Correta: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.
-- (C) Errada: CF, art. 5º, LXX: legitimados coletivos; não corresponde à iniciativa individual do caso. Em contraste: HD assegura conhecimento ou retificação de informações pessoais nas hipóteses constitucionais.
+- (C) Errada: CF, art. 5º, LXX: legitimados coletivos.
 - (D) Errada: HC protege liberdade de locomoção contra ilegalidade ou abuso de poder.
 - (E) Errada: A ação popular permite ao cidadão pleitear anulação dos atos lesivos previstos no inciso LXXIII.
 
@@ -378,18 +378,18 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **36. A — Direitos e garantias** · `dpe27-preditivo07-036`
 
 - (A) Correta: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.
-- (B) Errada: CF, art. 5º, IV: manifestação de pensamento, que não é a garantia específica da situação. Em contraste: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.
+- (B) Errada: CF, art. 5º, IV: manifestação de pensamento.
 - (C) Errada: É inviolável a liberdade de consciência e crença, assegurado o exercício dos cultos.
 - (D) Errada: A alínea a assegura petição em defesa de direitos ou contra ilegalidade ou abuso.
-- (E) Errada: CF, art. 5º, XIII: exercício de profissão observadas qualificações legais. Em contraste: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.
+- (E) Errada: CF, art. 5º, XIII: exercício de profissão observadas qualificações legais.
 
 Fundamento: Constituição Federal, art. 5,XVI.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **37. D — Garantias processuais** · `dpe27-preditivo07-037`
 
-- (A) Errada: CF, art. 5º, XXXIX: anterioridade da lei penal, não a garantia descrita. Em contraste: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.
-- (B) Errada: CF, art. 5º, XL: a lei penal não retroage, salvo para beneficiar o réu. Em contraste: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.
+- (A) Errada: CF, art. 5º, XXXIX: anterioridade da lei penal.
+- (B) Errada: CF, art. 5º, XL: a lei penal não retroage, salvo para beneficiar o réu.
 - (C) Errada: A regra do inciso LVII estabelece a presunção de não culpabilidade.
 - (D) Correta: A lei não excluirá da apreciação judicial lesão ou ameaça a direito.
 - (E) Errada: O inciso LV protege litigantes e acusados em processos judiciais e administrativos.
@@ -399,8 +399,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **38. D — Direitos sociais** · `dpe27-preditivo07-038`
 
-- (A) Errada: CF, art. 7º, IX: remuneração superior do trabalho noturno, não o direito anual perguntado. Em contraste: O inciso VIII disciplina o décimo terceiro salário.
-- (B) Errada: CF, art. 7º, XII: benefício em razão de dependente, não a verba anual solicitada. Em contraste: O inciso VIII disciplina o décimo terceiro salário.
+- (A) Errada: CF, art. 7º, IX: remuneração superior do trabalho noturno.
+- (B) Errada: CF, art. 7º, XII: benefício em razão de dependente.
 - (C) Errada: O inciso XV assegura repouso semanal remunerado.
 - (D) Correta: O inciso VIII disciplina o décimo terceiro salário.
 - (E) Errada: O art. 7º, II, prevê seguro-desemprego em caso de desemprego involuntário.
@@ -411,8 +411,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **39. A — Competências federativas** · `dpe27-preditivo07-039`
 
 - (A) Correta: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.
-- (B) Errada: CF, art. 25, § 1º: competências não vedadas aos Estados, diferente da atribuição expressa descrita. Em contraste: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.
-- (C) Errada: CF, art. 30, II: suplementar legislação federal e estadual no que couber, não a competência específica do caso. Em contraste: O art. 21 enumera atribuições materiais da União; inciso XXIII trata do setor nuclear.
+- (B) Errada: CF, art. 25, § 1º: competências não vedadas aos Estados.
+- (C) Errada: CF, art. 30, II: suplementar legislação federal e estadual no que couber.
 - (D) Errada: Privativa é competência para legislar (art. 22); explorar serviço é competência material.
 - (E) Errada: O art. 30, I, trata de fazer lei de interesse local, não de explorar serviço nuclear.
 
@@ -422,9 +422,9 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **40. A — Intervenção e organização estatal** · `dpe27-preditivo07-040`
 
 - (A) Correta: O art. 35 regula intervenção dos Estados nos Municípios.
-- (B) Errada: Instrumento de cooperação entre entes, não unidade político-administrativa ou ente com a atribuição descrita. Em contraste: O art. 35 regula intervenção dos Estados nos Municípios.
+- (B) Errada: Instrumento de cooperação entre entes.
 - (C) Errada: Município não intervém em outro Município.
-- (D) Errada: Entidade administrativa com personalidade própria, não unidade territorial federal ou ente federativo solicitado. Em contraste: O art. 35 regula intervenção dos Estados nos Municípios.
+- (D) Errada: É agrupamento de Municípios instituído por lei complementar estadual (art. 25, § 3º); não é ente federativo e não decreta intervenção.
 - (E) Errada: Território não decreta intervenção; no Município situado nele, quem intervém é a União (art. 35).
 
 Fundamento: Constituição Federal, art. 35.
@@ -435,8 +435,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 - (A) Errada: Eficiência orienta o melhor uso dos recursos e resultados do serviço.
 - (B) Correta: Moralidade exige atuação proba, ética e leal, além da mera forma.
 - (C) Errada: Impessoalidade: tratar sem favorecer nem perseguir e sem promoção pessoal.
-- (D) Errada: Relaciona-se à adequada continuidade do serviço, não ao princípio específico do art. 37 em exame. Em contraste: Moralidade exige atuação proba, ética e leal, além da mera forma.
-- (E) Errada: Vincula a atuação da entidade aos fins para os quais foi instituída; não é o princípio diretamente evidenciado. Em contraste: Moralidade exige atuação proba, ética e leal, além da mera forma.
+- (D) Errada: Relaciona-se à adequada continuidade do serviço.
+- (E) Errada: Vincula a atuação da entidade aos fins para os quais foi instituída.
 
 Fundamento: Constituição Federal, art. 37.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
@@ -478,17 +478,17 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 - (A) Errada: Imposto é tributo não vinculado a atividade estatal específica.
 - (B) Correta: Taxa pode decorrer do exercício regular do poder de polícia.
-- (C) Errada: CF, art. 149: contribuição federal de finalidade interventiva, distinta da espécie específica do caso. Em contraste: Taxa pode decorrer do exercício regular do poder de polícia.
+- (C) Errada: CF, art. 149: contribuição federal de finalidade interventiva.
 - (D) Errada: Art. 145, II, autoriza taxa de serviço específico e divisível.
-- (E) Errada: CF, art. 149: contribuição de finalidade ligada a categorias, não a espécie tributária solicitada. Em contraste: Taxa pode decorrer do exercício regular do poder de polícia.
+- (E) Errada: CF, art. 149: contribuição de finalidade ligada a categorias.
 
 Fundamento: Constituição Federal, art. 145,II.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
 
 **46. D — Finanças Públicas e Ordem Econômica** · `dpe27-preditivo07-046`
 
-- (A) Errada: Demonstra execução do orçamento (CF, art. 165, § 3º); não é uma das três leis orçamentárias. Em contraste: A LOA compreende os três orçamentos referidos no § 5º.
-- (B) Errada: Instrumento de acompanhamento fiscal, não uma das leis de planejamento previstas no art. 165. Em contraste: A LOA compreende os três orçamentos referidos no § 5º.
+- (A) Errada: Demonstra execução do orçamento (CF, art. 165, § 3º); não é uma das três leis orçamentárias.
+- (B) Errada: Instrumento de acompanhamento fiscal, não uma das leis de planejamento previstas no art. 165.
 - (C) Errada: LDO orienta a elaboração da LOA.
 - (D) Correta: A LOA compreende os três orçamentos referidos no § 5º.
 - (E) Errada: Crédito especial destina-se a despesa sem dotação orçamentária específica.
@@ -532,8 +532,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **50. D — Funções administrativas** · `dpe27-preditivo07-050`
 
 - (A) Errada: Coordenação integra esforços de unidades para que atuem de maneira articulada.
-- (B) Errada: Investiga situação e problemas, sem equivaler à função administrativa perguntada. Em contraste: Direção envolve liderança, comunicação e motivação para execução.
-- (C) Errada: Estabelece padrões para execução; não define, por si, a função solicitada. Em contraste: Direção envolve liderança, comunicação e motivação para execução.
+- (B) Errada: Investiga situação e problemas.
+- (C) Errada: Estabelece padrões para execução.
 - (D) Correta: Direção envolve liderança, comunicação e motivação para execução.
 - (E) Errada: Organizar é estruturar recursos, tarefas e responsabilidades.
 
@@ -543,8 +543,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 **51. D — Modelos da Administração Pública** · `dpe27-preditivo07-051`
 
 - (A) Errada: Gestão implementa e controla atividades e recursos para cumprir objetivos.
-- (B) Errada: Técnica gerencial de fixação e acompanhamento de objetivos, distinta do modelo ou função dirigente solicitada. Em contraste: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.
-- (C) Errada: Melhora fluxos de trabalho; não corresponde ao modelo histórico ou governança descritos. Em contraste: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.
+- (B) Errada: Técnica gerencial de fixação e acompanhamento de objetivos.
+- (C) Errada: Melhora fluxos de trabalho.
 - (D) Correta: Burocracia weberiana enfatiza racionalidade legal, impessoalidade e profissionalização.
 - (E) Errada: Patrimonialismo confunde patrimônio e interesses públicos e privados.
 
@@ -554,9 +554,9 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 **52. C — Qualidade e desempenho** · `dpe27-preditivo07-052`
 
 - (A) Errada: Eficiência relaciona recursos utilizados e resultados entregues.
-- (B) Errada: Diz respeito à consistência da medida, não à dimensão que se quer medir. Em contraste: Economicidade considera custo dos recursos preservada a qualidade necessária.
+- (B) Errada: Diz respeito à consistência da medida.
 - (C) Correta: Economicidade considera custo dos recursos preservada a qualidade necessária.
-- (D) Errada: Compara a execução do procedimento com o plano; não designa a dimensão de desempenho específica em exame. Em contraste: Economicidade considera custo dos recursos preservada a qualidade necessária.
+- (D) Errada: Compara a execução do procedimento com o plano.
 - (E) Errada: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade.
 
 Fundamento: Doutrina administrativa — Qualidade e desempenho.
@@ -564,9 +564,9 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 
 **53. E — Cultura organizacional** · `dpe27-preditivo07-053`
 
-- (A) Errada: Instrumentos de incentivo; não constituem o nível cultural ou fenômeno descrito. Em contraste: Artefatos são manifestações perceptíveis da cultura organizacional.
+- (A) Errada: Instrumentos de incentivo.
 - (B) Errada: Socialização é a aprendizagem e integração às práticas e valores organizacionais.
-- (C) Errada: Refere-se ao modo como membros compreendem a instituição; não é a categoria específica solicitada. Em contraste: Artefatos são manifestações perceptíveis da cultura organizacional.
+- (C) Errada: Refere-se ao modo como membros compreendem a instituição.
 - (D) Errada: Pressupostos básicos são crenças profundas e naturalizadas.
 - (E) Correta: Artefatos são manifestações perceptíveis da cultura organizacional.
 
@@ -588,18 +588,18 @@ Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf
 
 - (A) Errada: Leniência é a tendência de avaliar de forma excessivamente benevolente.
 - (B) Correta: Recência supervaloriza acontecimentos mais recentes.
-- (C) Errada: Tendência a atribuir notas excessivamente baixas, não o método ou viés descrito. Em contraste: Recência supervaloriza acontecimentos mais recentes.
+- (C) Errada: Tendência a atribuir notas excessivamente baixas.
 - (D) Errada: Tendência central concentra notas no meio e reduz capacidade discriminatória.
-- (E) Errada: Instrumento que atribui notas em escalas por fatores, não designa o erro ou a coleta multilateral descritos. Em contraste: Recência supervaloriza acontecimentos mais recentes.
+- (E) Errada: Instrumento que atribui notas em escalas por fatores.
 
 Fundamento: Doutrina administrativa — Avaliação de desempenho.
 Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD4671023455957E18818A8/Referencial_basico_governanca_organizacional_3_edicao.pdf, https://www.toledo.pr.gov.br/sites/default/files/2022-08/manual_de_conduta_de_avaliacao_rh_final_2021.pdf
 
 **56. B — Materiais e patrimônio** · `dpe27-preditivo07-056`
 
-- (A) Errada: Registra evolução do consumo ao longo do tempo, diferente do conceito solicitado. Em contraste: Inventário físico confere existência e quantidades reais com registros.
+- (A) Errada: Registra evolução do consumo ao longo do tempo.
 - (B) Correta: Inventário físico confere existência e quantidades reais com registros.
-- (C) Errada: Acompanha prazo de utilização dos itens; não corresponde diretamente à técnica narrada. Em contraste: Inventário físico confere existência e quantidades reais com registros.
+- (C) Errada: Acompanha prazo de utilização dos itens.
 - (D) Errada: Tombamento identifica e registra bem permanente no controle patrimonial.
 - (E) Errada: ABC classifica itens segundo relevância econômica acumulada.
 
@@ -609,10 +609,10 @@ Referências de consulta: https://www.ba.gov.br/administracao/sites/site-saeb/fi
 **57. C — Orçamento público** · `dpe27-preditivo07-057`
 
 - (A) Errada: Exclusividade veda matéria estranha, exceto autorização para créditos suplementares e operações de crédito.
-- (B) Errada: Lei 4.320/1964, art. 2º: organização unitária do orçamento, distinta da regra descrita. Em contraste: Anualidade delimita vigência ao exercício financeiro.
+- (B) Errada: Lei 4.320/1964, art. 2º: organização unitária do orçamento.
 - (C) Correta: Anualidade delimita vigência ao exercício financeiro.
 - (D) Errada: Não vinculação: receita de imposto não se prende a órgão, fundo ou despesa.
-- (E) Errada: Refere-se à divulgação do orçamento e sua execução; não é a regra específica do enunciado. Em contraste: Anualidade delimita vigência ao exercício financeiro.
+- (E) Errada: Refere-se à divulgação do orçamento e sua execução.
 
 Fundamento: Lei 4.320/1964, art. 2º; CF, art. 165, III.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://www.planalto.gov.br/ccivil_03/leis/l4320.htm, https://planalto.gov.br/ccivil_03/leis/l4320compilado.htm

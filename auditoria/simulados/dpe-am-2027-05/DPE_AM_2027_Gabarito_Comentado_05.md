@@ -201,9 +201,9 @@ Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leico
 
 **20. B — Princípios** · `dpe27-preditivo05-020`
 
-- (A) Errada: Diz respeito à capacidade de administrar a instituição, não ao princípio institucional do art. 3º da LC 80. Em contraste: Os membros integram uma só instituição.
+- (A) Errada: Diz respeito à capacidade de administrar a instituição, não ao princípio institucional do art. 3º da LC 80.
 - (B) Correta: Os membros integram uma só instituição.
-- (C) Errada: Garantia processual, não princípio orgânico da Defensoria. Em contraste: Os membros integram uma só instituição.
+- (C) Errada: Garantia processual, não princípio orgânico da Defensoria.
 - (D) Errada: Veda favorecimento pessoal.
 - (E) Errada: Protege a permanência no cargo; é garantia do membro.
 
@@ -213,9 +213,9 @@ Referências de consulta: https://www2.camara.leg.br/legin/fed/leicom/1994/leico
 **21. C — Organização administrativa** · `dpe27-preditivo05-021`
 
 - (A) Errada: Concentração reúne atribuições em órgão único dentro da mesma pessoa.
-- (B) Errada: Apenas desloca o exercício de atribuição, não a titularidade de serviço nem cria entidade. Em contraste: Delegação transfere execução sem tirar a titularidade do poder concedente.
+- (B) Errada: Apenas desloca o exercício de atribuição, não a titularidade de serviço nem cria entidade.
 - (C) Correta: Delegação transfere execução sem tirar a titularidade do poder concedente.
-- (D) Errada: Relação de supervisão da administração indireta, e não distribuição ou transferência descrita. Em contraste: Delegação transfere execução sem tirar a titularidade do poder concedente.
+- (D) Errada: Relação de supervisão da administração indireta.
 - (E) Errada: Desconcentração distribui competências dentro da mesma pessoa jurídica.
 
 Fundamento: Doutrina administrativa — Organização administrativa; Constituição Federal, art. 175.
@@ -225,8 +225,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 - (A) Correta: Fundação pública de direito privado é autorizada por lei e adquire personalidade com registro.
 - (B) Errada: Autarquia é criada diretamente por lei e tem personalidade de direito público.
-- (C) Errada: Associação pública formada por entes federativos para cooperação; não corresponde à constituição descrita. Em contraste: Fundação pública de direito privado é autorizada por lei e adquire personalidade com registro.
-- (D) Errada: Executa serviço por contrato de concessão; tal contrato não constitui uma entidade da administração indireta. Em contraste: Fundação pública de direito privado é autorizada por lei e adquire personalidade com registro.
+- (C) Errada: Associação pública formada por entes federativos para cooperação.
+- (D) Errada: Executa serviço por contrato de concessão; tal contrato não constitui uma entidade da administração indireta.
 - (E) Errada: OS é entidade privada qualificada, vinculada por contrato de gestão, não integrante da Administração indireta.
 
 Fundamento: Constituição Federal, art. 37,XIX; Decreto-Lei 200/1967, art. 5.
@@ -234,8 +234,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **23. D — Elementos do ato administrativo** · `dpe27-preditivo05-023`
 
-- (A) Errada: Atributo de execução direta em hipóteses admitidas, distinto do elemento viciado. Em contraste: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.
-- (B) Errada: Atributo que admite presunção relativa de conformidade jurídica; não é elemento do ato. Em contraste: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.
+- (A) Errada: Atributo de execução direta em hipóteses admitidas.
+- (B) Errada: Atributo que admite presunção relativa de conformidade jurídica; não é elemento do ato.
 - (C) Errada: Forma: modo de exteriorização exigido em lei.
 - (D) Correta: Objeto é o conteúdo ou efeito jurídico imediato do ato, que deve ser lícito.
 - (E) Errada: Competência é a atribuição legal do agente ou órgão para praticar o ato.
@@ -245,8 +245,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **24. E — Extinção e saneamento de atos** · `dpe27-preditivo05-024`
 
-- (A) Errada: Pressupõe manifestação do beneficiário, distinta do fato determinante apresentado. Em contraste: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais.
-- (B) Errada: Decorre de ato posterior com efeitos incompatíveis, não da causa identificada. Em contraste: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais.
+- (A) Errada: Pressupõe manifestação do beneficiário.
+- (B) Errada: Decorre de ato posterior com efeitos incompatíveis, não da causa identificada.
 - (C) Errada: Caducidade do ato advém de norma superveniente incompatível.
 - (D) Errada: Cassação decorre do descumprimento superveniente das condições pelo beneficiário.
 - (E) Correta: Anulação é retirada por ilegalidade, com efeitos geralmente retroativos, observadas limitações legais.
@@ -256,9 +256,9 @@ Referências de consulta: https://portal.stf.jus.br/jurisprudencia/sumariosumula
 
 **25. B — Classificação e controle de atos** · `dpe27-preditivo05-025`
 
-- (A) Errada: Classificação pelo conteúdo sancionador, não pela margem decisória ou pela formação da vontade. Em contraste: Discricionariedade é margem de escolha legalmente admitida, não arbitrariedade.
+- (A) Errada: Classificação pelo conteúdo sancionador, não pela margem decisória ou pela formação da vontade.
 - (B) Correta: Discricionariedade é margem de escolha legalmente admitida, não arbitrariedade.
-- (C) Errada: Classificação pelo conteúdo de comando geral, não pelo critério perguntado. Em contraste: Discricionariedade é margem de escolha legalmente admitida, não arbitrariedade.
+- (C) Errada: Classificação pelo conteúdo de comando geral.
 - (D) Errada: Ato complexo resulta da reunião de vontades para formar um ato único.
 - (E) Errada: Ato vinculado não admite escolha quanto à prática se preenchidas condições legais.
 
@@ -267,8 +267,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **26. C — Serviços públicos e delegação** · `dpe27-preditivo05-026`
 
-- (A) Errada: Instrumento de parceria para fomento de atividades sociais, diferente da delegação ou PPP descrita. Em contraste: Concessão patrocinada combina tarifa e contraprestação pública.
-- (B) Errada: Tem por objeto fornecimento de bens, não a forma de prestação de serviço prevista no enunciado. Em contraste: Concessão patrocinada combina tarifa e contraprestação pública.
+- (A) Errada: Instrumento de parceria para fomento de atividades sociais.
+- (B) Errada: Tem por objeto fornecimento de bens, não a forma de prestação de serviço prevista no enunciado.
 - (C) Correta: Concessão patrocinada combina tarifa e contraprestação pública.
 - (D) Errada: Concessão comum tem delegação contratual nos termos da Lei 8.987.
 - (E) Errada: Prestação centralizada ocorre pela própria pessoa política e seus órgãos.
@@ -278,8 +278,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/20
 
 **27. D — Controle administrativo** · `dpe27-preditivo05-027`
 
-- (A) Errada: Supervisiona entidade vinculada nos limites legais; não é a categoria pedida. Em contraste: Controle jurisdicional é exercido pelo Judiciário, mediante provocação.
-- (B) Errada: Exercido pelo tribunal de contas no âmbito de suas atribuições; não define o momento nem se confunde com o controle direto do Legislativo ou do Judiciário. Em contraste: Controle jurisdicional é exercido pelo Judiciário, mediante provocação.
+- (A) Errada: Supervisiona entidade vinculada nos limites legais.
+- (B) Errada: Exercido pelo tribunal de contas no âmbito de suas atribuições; não define o momento nem se confunde com o controle direto do Legislativo ou do Judiciário.
 - (C) Errada: Controle posterior examina atos consumados.
 - (D) Correta: Controle jurisdicional é exercido pelo Judiciário, mediante provocação.
 - (E) Errada: Controle parlamentar é exercido pelo Poder Legislativo, diretamente ou com auxílio do Tribunal de Contas.
@@ -366,8 +366,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **35. D — Remédios constitucionais** · `dpe27-preditivo05-035`
 
-- (A) Errada: Tutela interesses transindividuais por legitimados legais; não é remédio individual específico da hipótese. Em contraste: HC protege liberdade de locomoção contra ilegalidade ou abuso de poder.
-- (B) Errada: Preserva competência ou autoridade das decisões nos casos constitucionais e legais; não é a via específica narrada. Em contraste: HC protege liberdade de locomoção contra ilegalidade ou abuso de poder.
+- (A) Errada: Tutela interesses transindividuais por legitimados legais.
+- (B) Errada: Preserva competência ou autoridade das decisões nos casos constitucionais e legais.
 - (C) Errada: MI enfrenta falta de norma regulamentadora que inviabiliza direitos e prerrogativas constitucionais.
 - (D) Correta: HC protege liberdade de locomoção contra ilegalidade ou abuso de poder.
 - (E) Errada: MS protege direito líquido e certo não amparado por HC ou HD.
@@ -379,8 +379,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 - (A) Correta: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal.
 - (B) Errada: É inviolável a liberdade de consciência e crença, assegurado o exercício dos cultos.
-- (C) Errada: CF, art. 5º, XIV e XXXIII: acesso a informações, distinto do instrumento específico apresentado. Em contraste: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal.
-- (D) Errada: CF, art. 5º, XI: proteção da casa, que não é a situação descrita. Em contraste: A alínea b garante certidões para defesa de direitos e esclarecimento de situações de interesse pessoal.
+- (C) Errada: CF, art. 5º, XIV e XXXIII: acesso a informações.
+- (D) Errada: CF, art. 5º, XI: proteção da casa.
 - (E) Errada: Reunião independe de autorização, mas exige prévio aviso e respeito às condições do inciso XVI.
 
 Fundamento: CF, art. 5º, XXXIV, b.
@@ -388,8 +388,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **37. E — Garantias processuais** · `dpe27-preditivo05-037`
 
-- (A) Errada: CF, art. 5º, XLVI: adequação da resposta penal, não a garantia específica do enunciado. Em contraste: O juiz natural impede tribunais de exceção e exige autoridade competente.
-- (B) Errada: CF, art. 5º, LX: regra de publicidade com exceções legais, distinta da garantia perguntada. Em contraste: O juiz natural impede tribunais de exceção e exige autoridade competente.
+- (A) Errada: CF, art. 5º, XLVI: adequação da resposta penal.
+- (B) Errada: CF, art. 5º, LX: regra de publicidade com exceções legais.
 - (C) Errada: A regra do inciso LVII estabelece a presunção de não culpabilidade.
 - (D) Errada: Inafastabilidade: a lei não excluirá do Judiciário lesão ou ameaça a direito.
 - (E) Correta: O juiz natural impede tribunais de exceção e exige autoridade competente.
@@ -433,10 +433,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **41. C — Administração pública** · `dpe27-preditivo05-041`
 
 - (A) Errada: Moralidade: agir com probidade, lealdade e boa-fé.
-- (B) Errada: Relaciona-se à adequada continuidade do serviço, não ao princípio específico do art. 37 em exame. Em contraste: Publicidade institucional não pode caracterizar promoção pessoal de autoridades.
+- (B) Errada: Relaciona-se à adequada continuidade do serviço.
 - (C) Correta: Publicidade institucional não pode caracterizar promoção pessoal de autoridades.
 - (D) Errada: Legalidade: a Administração só age com base no ordenamento.
-- (E) Errada: Vincula a atuação da entidade aos fins para os quais foi instituída; não é o princípio diretamente evidenciado. Em contraste: Publicidade institucional não pode caracterizar promoção pessoal de autoridades.
+- (E) Errada: Vincula a atuação da entidade aos fins para os quais foi instituída.
 
 Fundamento: CF, art. 37, § 1º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
@@ -444,10 +444,10 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 **42. D — Servidores públicos** · `dpe27-preditivo05-042`
 
 - (A) Errada: Investidura exige concurso de provas ou provas e títulos, exceto cargo em comissão de livre nomeação e exoneração.
-- (B) Errada: É o período de avaliação para fins de estabilidade, e não a garantia ou atribuição descrita. Em contraste: Cargo em comissão é de livre nomeação e exoneração, conforme requisitos constitucionais, com percentual de carreira nos casos previstos em lei.
-- (C) Errada: Liga-se à necessidade transitória (CF, art. 37, IX), não ao instituto específico narrado. Em contraste: Cargo em comissão é de livre nomeação e exoneração, conforme requisitos constitucionais, com percentual de carreira nos casos previstos em lei.
+- (B) Errada: É o período de avaliação para fins de estabilidade.
+- (C) Errada: Depende de concurso público e dá acesso à estabilidade; não é de livre exoneração.
 - (D) Correta: Cargo em comissão é de livre nomeação e exoneração, conforme requisitos constitucionais, com percentual de carreira nos casos previstos em lei.
-- (E) Errada: O inciso IX autoriza contratação temporária na hipótese legal.
+- (E) Errada: Também serve a direção, chefia e assessoramento, mas só pode ser exercida por servidor de cargo efetivo (art. 37, V).
 
 Fundamento: CF, art. 37, II e V.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm, https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm
@@ -465,8 +465,8 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **44. D — Poder Executivo e Judiciário** · `dpe27-preditivo05-044`
 
-- (A) Errada: Exerce competências da Justiça Eleitoral, distintas da função constitucional descrita. Em contraste: TCU julga contas de administradores, na forma do art. 71, II.
-- (B) Errada: CF, art. 131: representação da União e consultoria jurídica do Executivo, não a atribuição do caso. Em contraste: TCU julga contas de administradores, na forma do art. 71, II.
+- (A) Errada: Exerce competências da Justiça Eleitoral.
+- (B) Errada: CF, art. 131: representação da União e consultoria jurídica do Executivo.
 - (C) Errada: Ao Presidente cabem as matérias do art. 84, como sancionar leis e expedir decretos.
 - (D) Correta: TCU julga contas de administradores, na forma do art. 71, II.
 - (E) Errada: O CNJ controla a atuação administrativa e financeira do Judiciário e os deveres funcionais dos juízes (art. 103-B, § 4º).
@@ -478,17 +478,17 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 - (A) Errada: Art. 145, II, autoriza taxa de serviço específico e divisível.
 - (B) Errada: Taxa pode decorrer do exercício regular do poder de polícia.
-- (C) Errada: O empréstimo compulsório está previsto no art. 148 e é de competência da União.
-- (D) Correta: Imposto é tributo não vinculado a atividade estatal específica.
+- (C) Errada: A receita do empréstimo compulsório é vinculada à despesa que o justificou (art. 148, parágrafo único).
+- (D) Correta: Imposto não depende de atividade estatal voltada ao contribuinte (CTN, art. 16), e sua receita, em regra, não é vinculada (CF, art. 167, IV).
 - (E) Errada: A contribuição de melhoria decorre de obra pública com valorização imobiliária.
 
-Fundamento: Constituição Federal, art. 145,I.
+Fundamento: Constituição Federal, art. 145,I; CF, arts. 148, parágrafo único, e 167, IV; CTN, art. 16.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
 **46. E — Finanças Públicas e Ordem Econômica** · `dpe27-preditivo05-046`
 
-- (A) Errada: Reforça dotação existente (Lei 4.320/1964, art. 41, I), não substitui instrumento de planejamento. Em contraste: A LDO orienta a LOA e trata de alterações na legislação tributária, entre outros aspectos.
-- (B) Errada: Destinado a despesas urgentes e imprevisíveis (CF, art. 167, § 3º), distinto da lei descrita. Em contraste: A LDO orienta a LOA e trata de alterações na legislação tributária, entre outros aspectos.
+- (A) Errada: Reforça dotação existente (Lei 4.320/1964, art. 41, I), não substitui instrumento de planejamento.
+- (B) Errada: Destinado a despesas urgentes e imprevisíveis (CF, art. 167, § 3º).
 - (C) Errada: PPA estabelece diretrizes, objetivos e metas regionalizados.
 - (D) Errada: Programação financeira organiza execução e fluxo de desembolsos.
 - (E) Correta: A LDO orienta a LOA e trata de alterações na legislação tributária, entre outros aspectos.
@@ -531,9 +531,9 @@ Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/con
 
 **50. B — Funções administrativas** · `dpe27-preditivo05-050`
 
-- (A) Errada: Examina resultados de pessoas; não define a função administrativa global indicada. Em contraste: Organizar é estruturar recursos, tarefas e responsabilidades.
+- (A) Errada: Examina resultados de pessoas.
 - (B) Correta: Organizar é estruturar recursos, tarefas e responsabilidades.
-- (C) Errada: Identifica eventos e respostas a riscos, distinta da função específica narrada. Em contraste: Organizar é estruturar recursos, tarefas e responsabilidades.
+- (C) Errada: Identifica eventos e respostas a riscos.
 - (D) Errada: Coordenação integra esforços de unidades para que atuem de maneira articulada.
 - (E) Errada: Planejar é definir objetivos e caminhos antes da execução.
 
@@ -542,8 +542,8 @@ Referências de consulta: https://repositorio.enap.gov.br/server/api/core/bitstr
 
 **51. E — Modelos da Administração Pública** · `dpe27-preditivo05-051`
 
-- (A) Errada: Técnica gerencial de fixação e acompanhamento de objetivos, distinta do modelo ou função dirigente solicitada. Em contraste: Patrimonialismo confunde patrimônio e interesses públicos e privados.
-- (B) Errada: Melhora fluxos de trabalho; não corresponde ao modelo histórico ou governança descritos. Em contraste: Patrimonialismo confunde patrimônio e interesses públicos e privados.
+- (A) Errada: Técnica gerencial de fixação e acompanhamento de objetivos.
+- (B) Errada: Melhora fluxos de trabalho.
 - (C) Errada: Gerencialismo orienta a atuação a resultados e qualidade do serviço.
 - (D) Errada: Governança envolve avaliar, direcionar e monitorar a gestão.
 - (E) Correta: Patrimonialismo confunde patrimônio e interesses públicos e privados.
@@ -553,8 +553,8 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 
 **52. E — Qualidade e desempenho** · `dpe27-preditivo05-052`
 
-- (A) Errada: Relaciona entregas a recursos de uma pessoa; não expressa a dimensão organizacional específica pedida. Em contraste: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade.
-- (B) Errada: Refere-se à percepção do serviço; não é, por si, a relação entre metas, efeitos ou custos indicada. Em contraste: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade.
+- (A) Errada: Relaciona entregas a recursos de uma pessoa.
+- (B) Errada: Refere-se à percepção do serviço.
 - (C) Errada: Eficácia é o alcance dos objetivos ou metas.
 - (D) Errada: Conformidade mede aderência a requisitos, não necessariamente alcance de metas ou impactos.
 - (E) Correta: Efetividade analisa efeitos e impactos concretos sobre público ou sociedade.
@@ -565,9 +565,9 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 **53. C — Ferramentas de qualidade e processos** · `dpe27-preditivo05-053`
 
 - (A) Errada: PDCA é o ciclo planejar, executar, verificar e agir, repetido para melhorar o processo.
-- (B) Errada: Examina forças, fraquezas, oportunidades e ameaças; não é a ferramenta pedida. Em contraste: 5W2H estrutura ações mediante sete perguntas.
+- (B) Errada: Examina forças, fraquezas, oportunidades e ameaças.
 - (C) Correta: 5W2H estrutura ações mediante sete perguntas.
-- (D) Errada: Avalia variação de processo ao longo do tempo com limites de controle; não é a técnica descrita. Em contraste: 5W2H estrutura ações mediante sete perguntas.
+- (D) Errada: Avalia variação de processo ao longo do tempo com limites de controle.
 - (E) Errada: Fluxograma representa etapas, conexões e decisões de um fluxo.
 
 Fundamento: Doutrina administrativa — Ferramentas de qualidade e processos.
@@ -587,8 +587,8 @@ Referências de consulta: https://editora.ifb.edu.br/documents/67/107-43-PB.pdf
 **55. D — Avaliação de desempenho** · `dpe27-preditivo05-055`
 
 - (A) Errada: Avaliação 360 graus agrega informações de múltiplas perspectivas.
-- (B) Errada: Julga uma pessoa em comparação com outra, em vez dos critérios estabelecidos; distinto do caso. Em contraste: Efeito halo generaliza impressão sobre uma dimensão para as demais.
-- (C) Errada: Instrumento que atribui notas em escalas por fatores, não designa o erro ou a coleta multilateral descritos. Em contraste: Efeito halo generaliza impressão sobre uma dimensão para as demais.
+- (B) Errada: Julga uma pessoa em comparação com outra, em vez dos critérios estabelecidos.
+- (C) Errada: Instrumento que atribui notas em escalas por fatores.
 - (D) Correta: Efeito halo generaliza impressão sobre uma dimensão para as demais.
 - (E) Errada: Tendência central concentra notas no meio e reduz capacidade discriminatória.
 
@@ -597,8 +597,8 @@ Referências de consulta: https://portal.tcu.gov.br/data/files/FB/B6/FB/85/1CD46
 
 **56. C — Materiais e patrimônio** · `dpe27-preditivo05-056`
 
-- (A) Errada: Quantidade de aquisição que busca equilibrar custos de pedido e manutenção; não o procedimento descrito. Em contraste: Ponto de pedido indica quando iniciar nova aquisição.
-- (B) Errada: Mede renovação do estoque num período; não define o parâmetro ou procedimento indicado. Em contraste: Ponto de pedido indica quando iniciar nova aquisição.
+- (A) Errada: Quantidade de aquisição que busca equilibrar custos de pedido e manutenção.
+- (B) Errada: Mede renovação do estoque num período.
 - (C) Correta: Ponto de pedido indica quando iniciar nova aquisição.
 - (D) Errada: Estoque de segurança protege contra incerteza de consumo ou suprimento.
 - (E) Errada: Tombamento identifica e registra bem permanente no controle patrimonial.
@@ -608,13 +608,13 @@ Referências de consulta: https://www.ba.gov.br/administracao/sites/site-saeb/fi
 
 **57. D — Orçamento público** · `dpe27-preditivo05-057`
 
-- (A) Errada: Lei 4.320/1964, art. 2º: organização unitária do orçamento, distinta da regra descrita. Em contraste: Universalidade exige inclusão das receitas e despesas orçamentárias.
-- (B) Errada: Exige autorização e observância legal para o orçamento; não corresponde ao princípio específico narrado. Em contraste: Universalidade exige inclusão das receitas e despesas orçamentárias.
-- (C) Errada: Orçamento bruto exige registro por valores totais, sem deduções.
-- (D) Correta: Universalidade exige inclusão das receitas e despesas orçamentárias.
+- (A) Errada: Unidade: um só orçamento para cada ente em cada exercício. Não diz que nada pode ficar de fora.
+- (B) Errada: Exige autorização e observância legal para o orçamento.
+- (C) Errada: Orçamento bruto: lançar os valores totais, sem descontos. Aqui se exige não omitir receita nem despesa.
+- (D) Correta: Universalidade: todas as receitas e todas as despesas entram no orçamento (Lei 4.320/1964, arts. 2º a 4º).
 - (E) Errada: Não vinculação proíbe afetação de receitas de impostos em regra.
 
-Fundamento: Constituição Federal, art. 165; Doutrina administrativa — Orçamento público.
+Fundamento: Lei 4.320/1964, arts. 2º a 4º; CF, art. 165, § 5º.
 Referências de consulta: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
 **58. A — Planejamento** · `dpe27-preditivo05-058`
