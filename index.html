@@ -4289,13 +4289,20 @@ function buAutoralRegister(){
 /* Cadernos preditivos isolados: pendências nunca entram nas questões oficiais nem são resolvíveis. */
 const BU_PREDITIVOS=[
  {id:'preditivo-dpe-am-2027-01',dado:'BU_PREDITIVO_DPE_2027_01',rotulo:'DPE-AM 2027 · Caderno 01',autoria:'ChatGPT',revisor:'Claude',esperadas:{'Língua Portuguesa':12,'Legislação da Defensoria':4,'Conhecimentos Jurídicos e Institucionais':4,'Direito Administrativo':13,'Direito Constitucional':16,'Administração':11}},
- {id:'preditivo-dpe-am-2027-02',dado:'BU_PREDITIVO_DPE_2027_02',rotulo:'DPE-AM 2027 · Caderno 02',autoria:'Claude',revisor:'ChatGPT',esperadas:{'Língua Portuguesa':12,'Legislação da Defensoria':4,'Conhecimentos Jurídicos e Institucionais':4,'Direito Administrativo':13,'Direito Constitucional':17,'Administração':10}}
+ {id:'preditivo-dpe-am-2027-02',dado:'BU_PREDITIVO_DPE_2027_02',rotulo:'DPE-AM 2027 · Caderno 02',autoria:'Claude',revisor:'ChatGPT',esperadas:{'Língua Portuguesa':12,'Legislação da Defensoria':4,'Conhecimentos Jurídicos e Institucionais':4,'Direito Administrativo':13,'Direito Constitucional':17,'Administração':10}},
+ {id:'preditivo-dpe-am-2027-03',dado:'BU_PREDITIVO_DPE_2027_03',rotulo:'DPE-AM 2027 · Caderno 03',autoria:'ChatGPT',revisor:'Claude',pendente:true,arquivo:'dados/simulados/dpe-am-2027-03.js',esperadas:{"Língua Portuguesa":12,"Legislação da Defensoria":4,"Conhecimentos Jurídicos e Institucionais":4,"Direito Administrativo":13,"Direito Constitucional":16,"Administração":11}},
+ {id:'preditivo-dpe-am-2027-04',dado:'BU_PREDITIVO_DPE_2027_04',rotulo:'DPE-AM 2027 · Caderno 04',autoria:'ChatGPT',revisor:'Claude',pendente:true,arquivo:'dados/simulados/dpe-am-2027-04.js',esperadas:{"Língua Portuguesa":12,"Legislação da Defensoria":4,"Conhecimentos Jurídicos e Institucionais":4,"Direito Administrativo":13,"Direito Constitucional":17,"Administração":10}},
+ {id:'preditivo-dpe-am-2027-05',dado:'BU_PREDITIVO_DPE_2027_05',rotulo:'DPE-AM 2027 · Caderno 05',autoria:'ChatGPT',revisor:'Claude',pendente:true,arquivo:'dados/simulados/dpe-am-2027-05.js',esperadas:{"Língua Portuguesa":12,"Legislação da Defensoria":4,"Conhecimentos Jurídicos e Institucionais":4,"Direito Administrativo":13,"Direito Constitucional":16,"Administração":11}},
+ {id:'preditivo-dpe-am-2027-06',dado:'BU_PREDITIVO_DPE_2027_06',rotulo:'DPE-AM 2027 · Caderno 06',autoria:'ChatGPT',revisor:'Claude',pendente:true,arquivo:'dados/simulados/dpe-am-2027-06.js',esperadas:{"Língua Portuguesa":12,"Legislação da Defensoria":4,"Conhecimentos Jurídicos e Institucionais":4,"Direito Administrativo":13,"Direito Constitucional":17,"Administração":10}},
+ {id:'preditivo-dpe-am-2027-07',dado:'BU_PREDITIVO_DPE_2027_07',rotulo:'DPE-AM 2027 · Caderno 07',autoria:'ChatGPT',revisor:'Claude',pendente:true,arquivo:'dados/simulados/dpe-am-2027-07.js',esperadas:{"Língua Portuguesa":12,"Legislação da Defensoria":4,"Conhecimentos Jurídicos e Institucionais":4,"Direito Administrativo":13,"Direito Constitucional":16,"Administração":11}},
+ {id:'preditivo-dpe-am-2027-08',dado:'BU_PREDITIVO_DPE_2027_08',rotulo:'DPE-AM 2027 · Caderno 08',autoria:'ChatGPT',revisor:'Claude',pendente:true,arquivo:'dados/simulados/dpe-am-2027-08.js',esperadas:{"Língua Portuguesa":12,"Legislação da Defensoria":4,"Conhecimentos Jurídicos e Institucionais":4,"Direito Administrativo":13,"Direito Constitucional":17,"Administração":10}}
 ];
 const BU_PREDITIVO_ID=BU_PREDITIVOS[0].id;
 function buPredCfg(id){return BU_PREDITIVOS.find(c=>c.id===id)||null;}
 function buPredDe(r){const m=/^(preditivo-[a-z0-9-]+?)(-erros)?$/.exec(r||'');return m&&buPredCfg(m[1])?m[1]:null;}
 function buPreditivoDados(cfg=BU_PREDITIVOS[0]){return window[cfg.dado];}
 function buPreditivoValidado(d,cfg=BU_PREDITIVOS[0]){
+ if(cfg.pendente)return false;
  if(d===undefined)d=buPreditivoDados(cfg);
  if(!d||d.id!==cfg.id||d.status!=='validado'||d.auditoria?.revisor!==cfg.revisor||!d.auditoria?.parecer||!d.auditoria?.data||d.dur!==10800||!Array.isArray(d.questoes)||d.questoes.length!==60)return false;
  const ids=new Set(),mat={},esperadas=cfg.esperadas;
@@ -4327,9 +4334,9 @@ function buPreditivoSet(r){
 function buPreditivoCard(){
  return '<section class="card" id="bu-preditivo-card"><div class="sh" style="margin-top:0">'+ic('sim')+'Simulados preditivos</div>'+BU_PREDITIVOS.map(cfg=>{
   const d=buPreditivoDados(cfg),set=buPreditivoSet(cfg.id);
-  if(!d)return '';
+  if(!d&&!cfg.pendente)return '';
   return set?srow(cfg.id,set,'<small class="mut">Autoral · '+esc(cfg.autoria)+' · Não oficial FCC · revisão cruzada documentada</small>'):
-  '<div class="bu-pred-lock"><b>'+esc(cfg.rotulo)+'</b><p class="mut">'+(d.questoes?.length===60?'60 questões inéditas · 20 gerais (peso 1) + 40 específicas (peso 2) · 3h · autoria '+esc(cfg.autoria):'Caderno temporariamente indisponível')+'</p><p><b>🔒 Aguardando '+(cfg.revisor==='Claude'?'auditoria do Claude':'revisão cruzada do '+esc(cfg.revisor))+'</b></p><p class="mut">Caderno salvo, com gabarito e referências. Será liberado após revisão independente documentada das 60 questões. Não entra no acervo FCC.</p></div>';
+  '<div class="bu-pred-lock"><b>'+esc(cfg.rotulo)+'</b><p class="mut">'+((d?.questoes?.length===60||cfg.pendente)?'60 questões inéditas · 20 gerais (peso 1) + 40 específicas (peso 2) · 3h · autoria '+esc(cfg.autoria):'Caderno temporariamente indisponível')+'</p><p><b>🔒 Aguardando '+(cfg.revisor==='Claude'?'auditoria do Claude':'revisão cruzada do '+esc(cfg.revisor))+'</b></p><p class="mut">Caderno salvo, com gabarito e referências. Será liberado após revisão independente documentada das 60 questões. Não entra no acervo FCC.</p></div>';
  }).join('')+'</section>';
 }
 const BU_GRUPOS_DPE={basicas:{nome:'Conhecimentos Gerais · Peso 1',descricao:'Português · Legislação da Defensoria · Conhecimentos Jurídicos e Institucionais'},especificas:{nome:'Conhecimentos Específicos · Peso 2',descricao:'Direito Constitucional · Direito Administrativo · Noções de Administração'}};
