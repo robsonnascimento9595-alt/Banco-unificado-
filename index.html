@@ -1759,6 +1759,136 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 #app .bu-law-hub details.card.pmh,#app .bu-law-hub details.card.lp-mais{padding:10px 12px;border-radius:10px;margin:0;min-height:44px;font-size:13px}
 #app .bu-law-hub details.card.pmh>summary .mut{display:none}
 @media(max-width:480px){#app .bu-law-hub .lp-info{min-height:60px;gap:7px}#app .bu-law-hub .lp-row{padding-right:3px;padding-left:8px}#app .bu-law-hub .lp-row.on{padding-left:5px}#app .bu-law-hub .lp-desc b{font-size:13px}#app .bu-law-hub .lp-desc small{font-size:11px}#app .bu-law-hub .lp-n{width:23px;height:23px}#app .bu-law-hub .lp-go{min-width:20px}#app .bu-law-focus #lei-foco-retomar{padding:7px 9px}}
+
+/* Trilha de estudos: área de curso responsiva e compacta. Escopo local; mantém os temas e controles existentes. */
+#app main:has(>.bu-course)>h2{font-size:clamp(18px,2.5vw,23px);margin:0 0 10px;line-height:1.28}
+.bu-course{container-type:inline-size;display:grid;gap:10px;min-width:0}
+.bu-course h3,.bu-course p{margin:0}
+.bu-course h3{font-family:"Nunito Sans",system-ui,sans-serif}
+.bu-course small{font-size:12px;line-height:1.35;color:var(--mut)}
+.bu-course-course,.bu-course-panel,.bu-course-sidebar,.bu-course-mobile-list{background:var(--card);border:1px solid var(--line);border-radius:11px;min-width:0}
+.bu-course-course>summary,.bu-course-mobile-list>summary,.bu-course-fold>summary,.bu-course-foot>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+.bu-course-course summary::-webkit-details-marker,.bu-course-mobile-list summary::-webkit-details-marker,.bu-course-fold summary::-webkit-details-marker,.bu-course-foot summary::-webkit-details-marker{display:none}
+.bu-course-course>summary{padding:12px 14px;min-height:64px}
+.bu-course-course-title{flex:1;min-width:0;display:grid;gap:3px}
+.bu-course-course-title>b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.bu-course-total{display:grid;gap:4px;width:68px;text-align:right;flex:none}
+.bu-course-total b{font-size:13px;line-height:1;color:var(--g7);font-variant-numeric:tabular-nums}
+.bu-course-meter{height:5px;width:100%;display:block;background:var(--line);border-radius:10px;overflow:hidden}
+.bu-course-meter i{display:block;height:100%;border-radius:10px;background:var(--bu-accent,var(--g7))}
+.bu-course-change{border-left:1px solid var(--line);padding-left:10px;font-size:12px;font-weight:750;color:var(--g7);white-space:nowrap}
+.bu-course-course[open] .bu-course-change span{display:inline-block;transform:rotate(180deg)}
+.bu-course-course-body{padding:4px 14px 13px;border-top:1px solid var(--line)}
+.bu-course-course-body p{font-size:12px;line-height:1.45;margin:4px 0}
+.bu-course-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.bu-course-sidebar{display:none}
+.bu-course-mobile-list{overflow:hidden}
+.bu-course-mobile-list>summary{padding:10px 12px;min-height:44px}
+.bu-course-mobile-list>summary>b{font-size:13px;flex:1}
+.bu-course-mobile-list>summary>span{font-size:12px;color:var(--mut)}
+.bu-course-mobile-list>summary:after,.bu-course-fold>summary:after,.bu-course-foot>summary:after{content:'⌄';color:var(--mut);font-size:18px;line-height:1;flex:none;margin-left:auto}
+.bu-course-mobile-list[open]>summary:after,.bu-course-fold[open]>summary:after,.bu-course-foot[open]>summary:after{transform:rotate(180deg)}
+.bu-course-nav-head{display:flex;align-items:center;gap:5px;justify-content:space-between;padding:12px}
+.bu-course-nav-head h3{font-size:14px}
+.bu-course-list{display:flex;flex-direction:column;padding:0 6px 6px;gap:2px}
+.bu-course-topic{display:flex;align-items:center;text-align:left;width:100%;gap:8px;min-height:56px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);padding:8px 7px;font-family:inherit}
+.bu-course-topic:hover{background:var(--bg)}
+.bu-course-topic[aria-current=page]{border-color:var(--bu-accent,var(--g7));background:var(--g1)}
+.bu-course-topic-num{width:25px;height:25px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;flex:none;font-size:12px;font-weight:800;color:var(--mut);background:var(--card)}
+.bu-course-topic[aria-current=page] .bu-course-topic-num{color:var(--bu-on-accent,#fff);background:var(--bu-accent,var(--g7));border-color:var(--bu-accent,var(--g7))}
+.bu-course-topic.is-complete .bu-course-topic-num{color:var(--ok);background:var(--card);border-color:var(--ok)}
+.bu-course-topic-info{flex:1;display:grid;gap:3px;min-width:0}
+.bu-course-topic-info>b{font-size:13px;line-height:1.32;overflow-wrap:anywhere}
+.bu-course-topic-info>small{font-size:11px;line-height:1.32;overflow-wrap:anywhere}
+.bu-course-topic.is-next .bu-course-topic-info>small{color:var(--g7);font-weight:700}
+.bu-course-chevron{color:var(--mut);font-size:18px;line-height:1;flex:none}
+.bu-course-panel{min-width:0;padding:14px}
+.bu-course-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.bu-course-panel-title{flex:1;min-width:180px}
+.bu-course-crumb{font-size:11px;line-height:1.4;color:var(--mut);font-weight:650;margin:0 0 4px!important}
+.bu-course-panel-head h3,.bu-course-empty h3{font-size:clamp(17px,2.8vw,21px);line-height:1.25;overflow-wrap:anywhere;font-weight:800}
+.bu-course-badge{font-size:11px;line-height:1.35;font-weight:750;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--mut);padding:4px 7px;align-self:flex-start}
+.bu-course-badge.is-next{color:var(--g7);border-color:var(--bu-accent,var(--g7));background:var(--g1)}
+.bu-course-badge.is-complete{color:var(--ok);border-color:var(--ok)}
+.bu-course-scope{font-size:13px;line-height:1.48;color:var(--mut);padding:7px 0 11px}
+.bu-course-section{border-top:1px solid var(--line);padding:11px 0 0}
+.bu-course-section-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}
+.bu-course-section-title>h3{font-size:15px;line-height:1.3;font-weight:800}
+.bu-course-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#app .bu-course .bu-course-actions>.btn,#app .bu-course .bu-course-actions>.sm,#app .bu-course .bu-course-mark>.sm,#app .bu-course .bu-course-empty>.btn,#app .bu-course .bu-course-empty>.sm{margin:0;line-height:1.25;min-height:40px;padding:8px 11px;font-size:13px;border-radius:7px;max-width:100%;white-space:normal;text-align:center;box-shadow:none}
+#app .bu-course .bu-course-actions>.sm,#app .bu-course .bu-course-mark>.sm,#app .bu-course .bu-course-empty>.sm{border:1px solid var(--line);background:var(--card);color:var(--g7);font-weight:750}
+.bu-course-actions>.btn{flex:0 1 auto}
+.bu-course-lessons{display:grid;gap:6px}
+.bu-course-lesson,.bu-course-theme{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0;display:grid;gap:7px}
+.bu-course-lesson-info{min-width:0;display:grid;gap:2px}
+.bu-course-lesson-info b{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.bu-course-lesson-info small{font-size:11px}
+.bu-course-theme{margin-top:6px;background:var(--card);display:block}
+.bu-course-theme .bu-course-theme-actions{margin-top:8px}
+.bu-course-theme #bu-tematica-outline:not(:empty){margin-top:8px;font-size:13px}
+.bu-course-theme #bu-tematica-outline details{margin:4px 0}
+.bu-course-resources{margin:7px 0 0;display:grid;gap:5px}
+.bu-course-resources>b{font-size:12px}
+.bu-course-mark{display:flex;justify-content:flex-end;margin:8px 0 10px}
+.bu-course-practice{padding-top:11px}
+.bu-course-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.bu-course-metrics>div{display:grid;align-content:center;gap:3px;padding:9px 7px;text-align:center}
+.bu-course-metrics>div+div{border-left:1px solid var(--line)}
+.bu-course-metrics b{font-size:20px;font-weight:800;line-height:1.05;color:var(--g7);font-variant-numeric:tabular-nums}
+.bu-course-metrics small{font-size:10px;line-height:1.3;text-transform:none;overflow-wrap:anywhere}
+.bu-course-practice-actions{margin-top:9px}
+.bu-course-practice-actions>#bu-tematica-pratica{flex:1 1 155px}
+.bu-course .bu-autoral-chip{margin:0;align-self:center;white-space:normal}
+.bu-course-help{margin:7px 0!important;color:var(--mut);font-size:12px;line-height:1.45}
+.bu-course-fold{margin:9px 0 0;border-top:1px solid var(--line)}
+.bu-course-fold>summary{padding:9px 0 1px}
+.bu-course-fold>summary>span{display:grid;gap:2px;flex:1}
+.bu-course-fold>summary b{font-size:12px}
+.bu-course-fold>summary small{font-size:11px}
+.bu-course-fold-body{padding:8px 0 0}
+.bu-course-fold-body .bu-stair-meta>div{padding:7px 6px}
+.bu-course-fold-body .bu-stair-meta small{font-size:10px}
+.bu-course-fold-body .bu-stair-meta b{font-size:16px}
+.bu-course-fold-body .bu-stair-progress,.bu-course-fold-body .bu-stair-note{font-size:11px;line-height:1.4;margin:5px 0}
+.bu-course .bu-trilha-extra{padding:9px 10px;margin:8px 0 0!important;font-size:12px}
+.bu-course .bu-trilha-extra p{margin:6px 0}
+.bu-course-foot{padding:0 3px;margin:0;color:var(--mut);font-size:12px}
+.bu-course-foot>summary{min-height:36px;justify-content:space-between}
+.bu-course-foot p{margin:3px 0 8px;line-height:1.5}
+.bu-course-empty .mut{margin:7px 0 12px;font-size:13px}
+@container (min-width:720px){
+ .bu-course-layout{grid-template-columns:minmax(214px,29%) minmax(0,1fr);gap:12px}
+ .bu-course-sidebar{display:block;overflow:hidden}
+ .bu-course-mobile-list{display:none}
+ .bu-course-panel{padding:16px}
+ .bu-course-lesson{grid-template-columns:minmax(115px,1fr) minmax(0,1.4fr);align-items:center}
+ .bu-course-lesson .bu-course-actions{justify-content:flex-end}
+ .bu-course-course-title>b{font-size:16px}
+ .bu-course-topic{min-height:60px}
+ .bu-course-metrics small{font-size:11px}
+}
+@container (min-width:920px){
+ .bu-course-layout{grid-template-columns:minmax(230px,27%) minmax(0,1fr)}
+ .bu-course-topic-info>b{font-size:14px}
+ .bu-course-panel{padding:18px}
+ .bu-course-theme{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);align-items:center;gap:6px}
+ .bu-course-theme .bu-course-theme-actions{margin:0;justify-content:flex-end}
+ .bu-course-theme #bu-tematica-outline,.bu-course-theme #bu-basic-board-host,.bu-course-theme #bu-basic-board-slot{grid-column:1/-1}
+}
+@container (max-width:420px){
+ .bu-course-course>summary{padding:10px;gap:6px}
+ .bu-course-course-title>b{font-size:14px}
+ .bu-course-course-title>small{font-size:10px}
+ .bu-course-total{width:45px}
+ .bu-course-change{font-size:11px;padding-left:6px}
+ .bu-course-panel{padding:11px}
+ .bu-course-panel-head{gap:5px}
+ .bu-course-panel-title{flex-basis:100%}
+ .bu-course-scope{font-size:12px}
+ .bu-course-actions{gap:5px}
+ #app .bu-course .bu-course-actions>.btn,#app .bu-course .bu-course-actions>.sm,#app .bu-course .bu-course-mark>.sm{padding:7px 9px;font-size:12px;min-height:40px}
+ .bu-course-theme-actions>#bu-tematica-start{flex-basis:100%}
+}
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -1769,7 +1899,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="professor-lei.js?v=148-tematica-todos"></script>
 <script src="pos-simulado.js?v=3"></script>
 <script src="dados/aulas-escritas/indice.js?v=5"></script>
-<script src="aula-escrita.js?v=6"></script>
+<script src="aula-escrita.js?v=7"></script>
 <script src="sync-privado.js?v=merge14-leitura"></script>
 <script type="application/json" id="cronogramas-dados">
 [
@@ -5312,10 +5442,12 @@ function buTemaDispose(){
  const session=buTemaSession;buTemaSession=null;
  if(session){session.controller?.abort();window.BUProfessor?.close();}
 }
-function buTemaHTML(b){
+function buTemaHTML(b,{estudo='',pratica='',rodape='',temQuestoes=true,rotuloPratica='Resolver questões'}={}){
  const id=b[0],v=LS.get(P+'trilha-dpe-v1',{})[id]||{},p=buTemaProgress(id,v);
- const status=p.total&&p.next===p.total?'Aula temática concluída · revisão disponível.':p.next?'Retomada: '+p.next+'/'+p.total+' temas concluídos.':'Pronta para iniciar a nova aula.'+(v.lido?' A teoria anterior permanece registrada.':'');
- return '<section class="card" id="bu-tematica-aula" data-tema-block="'+esc(id)+'"><h3>Aula única · '+esc(b[1])+'</h3><p class="mut">Explicação por temas, exemplos e pegadinhas FCC. Os recursos da aula só são carregados quando você solicitar.</p><p id="bu-tematica-status" class="mut" role="status">'+esc(status)+'</p><div class="row"><button type="button" id="bu-tematica-start" class="btn gold" style="flex:1;min-width:0;white-space:normal">'+(p.next&&p.next<p.total?'▶ Continuar aula temática':p.total&&p.next===p.total?'▶ Revisar aula temática':'▶ Iniciar aula temática')+'</button><button type="button" id="bu-tematica-restart" class="btn ghost">⏮ Início</button></div><div class="row"><button type="button" id="bu-tematica-board" class="sm">▤ Lousa da aula</button><button type="button" id="bu-tematica-notes" class="sm">Anotações</button></div><div id="bu-tematica-outline"></div><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div><button id="bu-tematica-pratica" class="btn ghost">Resolver questões do bloco</button><p class="mut">A leitura integral permanece disponível em Ler lei seca. A prioridade FCC é pedagógica; o domínio é verificado nas questões.</p></section>';
+ const status=p.total&&p.next===p.total?'Concluída · revisão disponível':p.next?'Retomada: '+p.next+'/'+p.total+' temas concluídos':'Pronta para iniciar'+(v.lido?' · teoria já registrada':'');
+ return '<div id="bu-tematica-aula" data-tema-block="'+esc(id)+'"><section class="bu-course-section" aria-labelledby="bu-course-estudo"><div class="bu-course-section-title"><h3 id="bu-course-estudo">Estudar</h3></div>'+estudo+
+ '<div class="bu-course-theme"><div class="bu-course-lesson-info"><b>Aula temática única</b><small id="bu-tematica-status" role="status">'+esc(status)+'</small></div><div class="bu-course-actions bu-course-theme-actions"><button type="button" id="bu-tematica-start" class="btn gold">'+(p.next&&p.next<p.total?'▶ Continuar aula temática':p.total&&p.next===p.total?'▶ Revisar aula temática':'▶ Iniciar aula temática')+'</button><button type="button" id="bu-tematica-restart" class="sm ghost">⏮ Início</button><button type="button" id="bu-tematica-board" class="sm ghost">▤ Lousa</button><button type="button" id="bu-tematica-notes" class="sm ghost">Anotações</button></div><div id="bu-tematica-outline"></div><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div></div>'+rodape+'</section>'+
+ '<section class="bu-course-section bu-course-practice" aria-labelledby="bu-course-questoes"><div class="bu-course-section-title"><h3 id="bu-course-questoes">Questões FCC</h3></div>'+pratica.replace('<!--BU_PRACTICE-->', '<button type="button" id="bu-tematica-pratica" class="btn"'+(temQuestoes?'':' hidden')+'>'+esc(rotuloPratica)+'</button>')+'</section></div>';
 }
 function buTemaValidate(m,id){
  return m?.id===id&&m.schema===1&&m.cut==='2026-10-30'&&typeof m.version==='string'&&Array.isArray(m.themes)&&m.themes.length>0&&m.themes.length<=50&&m.themes.every(t=>typeof t.title==='string'&&typeof t.focus==='string'&&typeof t.trap==='string'&&Array.isArray(t.devices)&&Array.isArray(t.cards)&&t.cards.length&&t.devices.every(d=>typeof d.ref==='string'&&Array.isArray(d.linhas)&&d.linhas.every(s=>typeof s==='string')));
@@ -5755,24 +5887,46 @@ async function buTrilhaShortcut(id,button){
  }
  return buGuideOpen({r:'trilha/'+f.g.id+'/'+id,block:id});
 }
+function buCourseBlockState(b,x,next){
+ const {v,sc,pass,done,treino}=x,complete=pass||done,isNext=!complete&&next?.[0]===b[0];
+ return {complete,isNext,label:complete?(treino.ready?'Concluído · meta atingida':done?'Consolidado (80%)':'Concluído · reforço pendente'):isNext?'Próximo passo'+(v.lido?' · questões':''):buTrilhaBateriaFinalizada({sc})?'Bateria feita · reforçar':v.lido?'Teoria feita':'Pendente'};
+}
+function buCourseTopicList(g,rows,opened,next){
+ return '<div class="bu-course-list" role="navigation" aria-label="Tópicos de '+esc(g.nome)+'">'+rows.map(({b,x},i)=>{
+ const {complete,isNext,label}=buCourseBlockState(b,x,next),selected=opened?.[0]===b[0];
+ return '<button type="button" class="bu-course-topic'+(complete?' is-complete':'')+(isNext?' is-next':'')+'" data-go="trilha/'+g.id+'/'+b[0]+'"'+(selected?' aria-current="page"':'')+'><span class="bu-course-topic-num">'+(complete?'✓':i+1)+'</span><span class="bu-course-topic-info"><b>'+esc(b[1])+'</b><small>'+esc(label)+(x.set.qs.length?' · '+x.sc.done+'/'+x.set.qs.length+' questões':' · Sem questões')+'</small></span><span class="bu-course-chevron" aria-hidden="true">›</span></button>';
+ }).join('')+'</div>';
+}
+function buCoursePanel(g,b,x,next,pend){
+ const [key,t,prio,lei,ini,fim,nota]=b,{v,r,set,sc,treino}=x,{complete,isNext,label}=buCourseBlockState(b,x,next),artLink=lei?'lei-seca/ler/'+lei+'/art-'+ini+'/prova/consulta':'',aulaEscrita=window.BUAulaEscrita;
+ const status='<span class="bu-course-badge'+(complete?' is-complete':isNext?' is-next':'')+'">'+esc(label)+'</span>';
+ const linked=aulaEscrita?.blocoHTML(key,{compact:true,topic:t})||'';
+ const vids=(BU_CICLO_AULAS[key]||[]).filter(k=>!aulaEscrita?.has(k)).map(k=>'<button type="button" class="sm ghost" data-act="ciclo-etapa" data-id="'+key+'" data-etapa="video" data-video="'+esc(k)+'">▶ '+esc(BU_CICLO_AULA_NOME[k]||'Videoaula')+'</button>').join('');
+ const leis=(artLink?'<button type="button" class="sm ghost" data-guide-block="'+key+'" data-go="'+artLink+'">§ Ler lei seca · '+esc(buTrilhaLabel(b))+'</button>':'')+(BU_CICLO_LEI_APOIO[key]||[]).map(([label,r])=>'<button class="sm ghost" type="button" data-act="ciclo-etapa" data-id="'+key+'" data-etapa="apoio" data-r="'+esc(r)+'">§ '+esc(label)+'</button>').join('');
+ const estudo=linked+(vids?'<div class="bu-course-resources"><b>Videoaulas</b><div class="bu-course-actions">'+vids+'</div></div>':'');
+ const rodape=(leis||g.id==='port'?'<div class="bu-course-resources"><div class="bu-course-actions">'+leis+(g.id==='port'?'<button class="sm ghost" data-go="aulas-basicas/port">Abrir aulas de Português</button>':'')+'</div></div>':'')+'<div class="bu-course-mark"><button type="button" class="sm ghost" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Teoria concluída · desfazer':'Marcar teoria concluída')+'</button></div>';
+ const pratica='<div class="bu-course-metrics"><div><b>'+set.qs.length+'</b><small>Disponíveis</small></div><div><b>'+sc.done+'</b><small>Respondidas</small></div><div><b>'+(sc.done?sc.pct+'%':'—')+'</b><small>Aproveitamento</small></div></div>'+
+ (pend?'<p class="bu-course-help">'+pend+' questão(ões) pendente(s) de revisão.</p>':'')+
+ (set.qs.length?'<div class="bu-course-actions bu-course-practice-actions"><!--BU_PRACTICE-->'+buAutoralLink(key)+(sc.done===sc.n&&!treino.ready?'<button class="sm ghost" data-act="trilha-rever" data-id="'+key+'">Refazer nova rodada</button>':'')+'</div>':'<div class="bu-course-help">Sem questões FCC liberadas. O tópico não será considerado dominado automaticamente.</div><div class="bu-course-actions"><!--BU_PRACTICE-->'+buAutoralLink(key)+(v.lido?'<button class="sm ghost" data-act="trilha-sem-questoes" data-id="'+key+'">Avançar com questões pendentes</button>':'')+'</div>')+
+ (set.qs.length>0&&set.qs.length<5?'<p class="bu-course-help">Amostra pequena: reforce antes de considerar domínio consolidado.</p>':'')+
+ '<details class="bu-course-fold"><summary><span><b>Metas de treino e acervo</b><small>Mínimo: '+treino.nMeta+' questões · '+treino.min+' acertos</small></span></summary><div class="bu-course-fold-body">'+buEscadaDetalhe(treino)+buTreinoAlvoHTML(key,set)+'</div></details>'+
+ (key==='cf1'?buCf1Complementos():'')+buCfFontesHTML(b,set);
+ const header='<header class="bu-course-panel-head"><div class="bu-course-panel-title"><div class="bu-course-crumb">'+esc(buTrilhaLabel(b))+' · Prioridade '+esc(prio.toLowerCase())+'</div><h3>'+esc(t)+'</h3></div>'+status+'</header><p class="bu-course-scope">'+esc(nota)+'</p>';
+ return '<article class="bu-course-panel" aria-label="'+esc(t)+'">'+header+buTemaHTML(b,{estudo,pratica,rodape,temQuestoes:!!set.qs.length,rotuloPratica:sc.done?'Retomar questões':'Resolver questões'})+'</article>';
+}
 function buTrilhaPage(){
  const parts=location.hash.slice(1).split('/'),id=parts[1]||LS.get(P+'trilha-materia-v1','cf'),g=BU_TRILHA.find(x=>x.id===id)||BU_TRILHA[0];
  LS.set(P+'trilha-materia-v1',g.id);
- const state=LS.get(P+'trilha-dpe-v1',{});
- const get=b=>buTrilhaStatus(b,state);
- const total=g.blocos.filter(b=>get(b).done).length,finalizados=g.blocos.filter(b=>buTrilhaBateriaFinalizada(get(b))).length;
- const next=buTrilhaNext(g,state),opened=g.blocos.find(b=>b[0]===parts[2]);
- if(parts[2]&&opened?.[0]===parts[2]){LS.set(BU_GUIDE_BLOCK,opened[0]);buGuideRemember('trilha','trilha/'+g.id+'/'+opened[0],g.nome+' · '+opened[1]);}
- const cards=g.blocos.map((b,i)=>{
- const [key,t,prio,lei,ini,fim,nota,match]=b,x=get(b),{v,r,set,sc,done,pass,treino}=x,pend=buTrilhaSet(r,true).qs.length-set.qs.length;
- const label=lei?(fim===ini?'Art. '+ini:fim?'Arts. '+ini+'–'+fim:'A partir do art. '+ini+' · por capítulos'):'Teoria dirigida';
- const artLink=lei?'lei-seca/ler/'+lei+'/art-'+ini+'/prova/consulta':'';
- const complete=pass||done,isNext=!complete&&next?.[0]===key;
- const stateLabel=complete?(treino.ready?'Concluído · meta atingida':done?'Concluído · consolidado (80%)':'Concluído · reforço pendente'):isNext?'Próximo passo'+(v.lido?' · questões':''):buTrilhaBateriaFinalizada({sc})?'Bateria feita · reforçar':v.lido?'Leitura feita':'Pendente';
- return '<details class="card bu-trilha-step'+(complete?' bu-trilha-complete':isNext?' bu-trilha-next':'')+'" '+(opened&&key===opened[0]?'open':'')+'><summary><span class="bu-trilha-num">'+(complete?'✓':i+1)+'</span><span class="bu-trilha-title"><b>'+esc(t)+'</b><small>'+esc(label)+' · '+esc(prio)+'</small></span><span class="mut bu-trilha-state">'+stateLabel+(isNext?'<button type="button" class="bu-trilha-shortcut" data-act="trilha-atalho" data-id="'+key+'" aria-label="'+buTrilhaShortcutLabel(b,x)+' '+esc(t)+'">'+buTrilhaShortcutLabel(b,x)+' ›</button>':'')+'</span></summary><p>'+esc(nota)+'</p><div class="row">'+('<button class="btn gold" data-go="trilha/'+g.id+'/'+key+'">Aula temática única</button>')+(artLink?'<button class="btn ghost" data-guide-block="'+key+'" data-go="'+artLink+'">Ler lei seca</button>':'')+(id==='port'?'<button class="btn ghost" data-go="aulas-basicas/port">Abrir aulas</button>':'')+(BU_CICLO_LEI_APOIO[key]||[]).map(([label,r])=>'<button class="btn ghost" type="button" data-act="ciclo-etapa" data-id="'+key+'" data-etapa="apoio" data-r="'+esc(r)+'">'+esc(label)+'</button>').join('')+'<button class="sm" data-act="trilha-ler" data-id="'+key+'">'+(v.lido?'✓ Leitura/teoria concluída (desmarcar)':'Marcar leitura/teoria concluída')+'</button></div><div class="bu-trilha-qs"><b>'+set.qs.length+' questões FCC liberadas'+(pend?' · '+pend+' pendentes de revisão':'')+'</b><span class="mut">'+(sc.done?sc.ok+'/'+sc.done+' acertos · '+sc.pct+'%':'Ainda não respondidas')+'</span></div>'+buEscadaDetalhe(treino)+buTreinoAlvoHTML(key,set)+buAutoralLink(key)+(set.qs.length?'<div class="row"><button class="btn" data-go="'+r+'">'+(sc.done?'Retomar questões':'Resolver questões do tópico')+'</button>'+(sc.done===sc.n&&!treino.ready?'<button class="sm" data-act="trilha-rever" data-id="'+key+'">Refazer em nova rodada</button>':'')+'</div>':'<p class="mut">Sem questões liberadas para este tópico. Não será considerado dominado automaticamente; revisar gabaritos/legislação ou complementar o acervo.</p>'+(v.lido?'<button class="btn ghost" data-act="trilha-sem-questoes" data-id="'+key+'">Avançar com questões pendentes</button>':''))+(set.qs.length>0&&set.qs.length<5?'<p class="mut">Amostra pequena: reforce com mais questões antes de considerar domínio consolidado.</p>':'')+(key==='cf1'?buCf1Complementos():'')+buCfFontesHTML(b,set)+'</details>';
- }).join('');
+ const state=LS.get(P+'trilha-dpe-v1',{}),rows=g.blocos.map(b=>({b,x:buTrilhaStatus(b,state)}));
+ const total=rows.filter(({x})=>x.done).length,finalizados=rows.filter(({x})=>buTrilhaBateriaFinalizada(x)).length,next=buTrilhaNext(g,state),opened=g.blocos.find(b=>b[0]===parts[2]),pct=Math.round(total/g.blocos.length*100);
+ if(opened){LS.set(BU_GUIDE_BLOCK,opened[0]);buGuideRemember('trilha','trilha/'+g.id+'/'+opened[0],g.nome+' · '+opened[1]);}
  const selector=buEditalSeletor(g.id,'trilha');
- pageWrap('trilha','Minha trilha de estudos','<details class="card bu-trilha-hero"><summary class="bu-trilha-hero-summary"><span class="bu-trilha-hero-title"><b>'+esc(g.nome)+'</b><small>'+finalizados+'/'+g.blocos.length+' baterias finalizadas · '+Math.round(total/g.blocos.length*100)+'% consolidado</small></span><span class="bu-trilha-hero-toggle">Detalhes</span></summary><div class="bu-trilha-hero-content"><b>DPE-AM · Assistente Técnico Administrativo</b><p>Um tópico por vez: leitura → questões FCC → correção → avanço. Prioridades são pedagógicas, não percentuais de cobrança.</p>'+selector+'<p class="mut">'+esc(buPrioridadeInfo(g.id))+'</p><p class="mut">'+esc(buPrioridadeDetalhe(g.id))+'</p><p><b>'+finalizados+'/'+g.blocos.length+' baterias finalizadas</b> · '+(g.blocos.length-finalizados)+' ainda não finalizadas</p><p>'+Math.round(total/g.blocos.length*100)+'% consolidado · '+total+'/'+g.blocos.length+' tópicos com leitura e aproveitamento mínimo de 80% (primeira passagem; meta da escada é separada)</p><div class="bar"><i style="width:'+Math.round(total/g.blocos.length*100)+'%"></i></div>'+(next?'<p><b>Próximo passo:</b> '+esc(next[1])+'</p>':'<p>Primeira passagem concluída. Faça revisão e simulado da matéria.</p>')+'</div></details>'+(g.id==='cf'?buPilotOfferHTML():'')+(opened?(window.BUAulaEscrita?.blocoHTML(opened[0])||'')+buTemaHTML(opened):'')+cards+'<p class="mut">Roteiro baseado no Anexo II do Edital 01/2026. Questões selecionadas por fundamento legal principal ou classificação temática; não representam cobertura integral do edital. Leia somente o intervalo indicado e volte à trilha.</p>');
+ const top='<details class="bu-course-course"><summary><span class="bu-course-course-title"><b>'+esc(g.nome)+'</b><small>'+finalizados+'/'+g.blocos.length+' baterias finalizadas · '+total+'/'+g.blocos.length+' tópicos consolidados</small></span><span class="bu-course-total"><b>'+pct+'%</b><span class="bu-course-meter" role="progressbar" aria-label="Progresso consolidado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></span></span><span class="bu-course-change">Disciplinas <span aria-hidden="true">⌄</span></span></summary><div class="bu-course-course-body">'+selector+'<p class="mut">'+esc(buPrioridadeInfo(g.id))+'</p><p class="mut">'+esc(buPrioridadeDetalhe(g.id))+'</p><p class="mut">Primeira passagem: leitura, questões e aproveitamento mínimo de 80%. A meta da escada é separada. Prioridades são pedagógicas, não percentuais de cobrança.</p></div></details>';
+ const list=buCourseTopicList(g,rows,opened,next);
+ const nav='<aside class="bu-course-sidebar"><div class="bu-course-nav-head"><h3>Tópicos</h3><small>'+g.blocos.length+' assuntos</small></div>'+list+'</aside><details class="bu-course-mobile-list"'+(!opened?' open':'')+'><summary><b>Tópicos da disciplina</b><span>'+g.blocos.length+' assuntos</span></summary>'+list+'</details>';
+ const selected=opened?rows.find(({b})=>b[0]===opened[0]):null;
+ const panel=selected?buCoursePanel(g,opened,selected.x,next,buTrilhaSet(selected.x.r,true).qs.length-selected.x.set.qs.length):'<article class="bu-course-panel bu-course-empty">'+(next?'<p class="bu-course-crumb">Próximo passo</p><h3>'+esc(next[1])+'</h3><p class="mut">'+esc(next[6])+'</p><button class="btn" type="button" data-act="trilha-atalho" data-id="'+next[0]+'">'+buTrilhaShortcutLabel(next,rows.find(({b})=>b[0]===next[0]).x)+' ›</button> <button class="sm ghost" type="button" data-go="trilha/'+g.id+'/'+next[0]+'">Abrir tópico</button>':'<h3>Primeira passagem concluída</h3><p class="mut">Escolha um tópico para revisar a teoria e refazer questões.</p>')+'</article>';
+ pageWrap('trilha','Minha trilha de estudos','<div class="bu-course">'+top+(g.id==='cf'?buPilotOfferHTML():'')+'<div class="bu-course-layout">'+nav+panel+'</div><details class="bu-course-foot"><summary>Sobre a trilha e as questões</summary><p class="mut">Roteiro baseado no Anexo II do Edital 01/2026. As questões são selecionadas por fundamento legal principal ou classificação temática; não representam cobertura integral do edital. Leia somente o intervalo indicado. O domínio é verificado nas questões.</p></details></div>');
  if(opened)buTemaBind(opened);
 }
 

@@ -309,8 +309,13 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- blocos usados na trilha, nos vídeos e na tela inicial ---------- */
-function blocoHTML(bid){
+function blocoHTML(bid,{compact=false,topic=''}={}){
  const l=CAT().filter(a=>a.bloco===bid);if(!l.length)return '';
+ if(compact)return '<div class="bu-course-lessons">'+l.map(a=>{const d=feita(a.id),s=st(a.id),q=stats(a),same=l.length===1&&a.titulo===topic;
+  const label=s.pct&&!d?'Continuar leitura':'Ler teoria';
+  const status=d?(d==='leitura'?'Concluída pela leitura':'Concluída pela videoaula'):s.pct?'Leitura em '+s.pct+'%':'Leitura · cerca de '+min(a.min);
+  return '<div class="bu-course-lesson"><div class="bu-course-lesson-info"><b>'+(d?'✓ ':'')+esc(same?(a.somenteLeitura?'Teoria escrita':'Teoria escrita e vídeo'):a.titulo)+'</b><small>'+esc(status)+(q.n?' · '+plural(q.n,'questão vinculada','questões vinculadas'):'')+'</small></div><div class="bu-course-actions"><button type="button" class="btn" data-go="teoria/'+a.id+'">'+label+'</button>'+(!a.somenteLeitura?'<button type="button" class="sm ghost" data-ae="video" data-id="'+a.id+'">▶ Videoaula</button>':'')+'<button type="button" class="sm ghost" data-go="teoria/'+a.id+'/resumo">Resumo</button></div></div>';
+ }).join('')+'</div>';
  return '<section class="card ae-bloco"><h3>Vídeo ou leitura: você escolhe</h3><p class="mut">Os dois valem igual para concluir a etapa.</p>'+l.map(a=>{const d=feita(a.id),s=st(a.id),q=stats(a);
   return '<div class="ae-li"><div><b>'+(d?'✓ ':'')+esc(a.titulo)+'</b><small>'+(d?(d==='leitura'?'Concluído pela leitura':'Concluído pela videoaula'):s.pct?'Leitura em '+s.pct+'%':'Leitura de cerca de '+min(a.min))+(q.n?' · '+plural(q.n,'questão','questões'):'')+'</small></div><button type="button" class="btn" data-go="teoria/'+a.id+(s.pct&&!d?'/ler':'')+'">'+(s.pct&&!d?'Continuar leitura':'Estudar pela teoria')+'</button>' +(!a.somenteLeitura?'<button type="button" class="btn ghost" data-ae="video" data-id="'+a.id+'">Assistir à aula</button>':'')+'</div>'}).join('')+'</section>';
 }
