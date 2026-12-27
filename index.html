@@ -324,6 +324,16 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-video-stage.bu-video-capturing>.bu-video-speed{visibility:hidden}
 .bu-video-print-help{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px;font-size:.78rem;background:var(--card);color:var(--ink);border-top:1px solid var(--line)}
 .bu-video-print-help button{min-height:40px}
+.bu-video-print-gallery{padding:10px 12px;border-top:1px solid var(--line);background:var(--card);color:var(--ink)}
+.bu-video-print-gallery summary{font-weight:800;cursor:pointer;padding:6px 0}
+.bu-video-print-gallery .bu-print-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bu-video-print-gallery .bu-print-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.bu-video-print-gallery .bu-print-item{border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0;padding:7px;display:grid;gap:6px}
+.bu-video-print-gallery .bu-print-item img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#111;display:block;border-radius:5px;cursor:zoom-in}
+.bu-video-print-gallery .bu-print-item .row{flex-wrap:wrap;gap:4px}
+.bu-video-print-gallery .bu-print-item button{min-height:40px;padding:6px 9px;font-size:.76rem}
+.bu-video-print-gallery .bu-print-empty{grid-column:1/-1;font-size:.82rem;color:var(--mut)}
+
 .bu-video-speed .bu-video-layout-toggle{min-height:40px;padding:4px 3px;white-space:normal;line-height:1.15;font-size:.72rem}
 .bu-video-stage.bu-video-controls-floating{grid-template-columns:minmax(0,1fr)}
 .bu-video-stage.bu-video-controls-floating>.bu-video-speed{position:absolute;z-index:5;width:min(284px,100%);max-height:100%;overflow:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 16px #0005;grid-column:1;grid-row:1;display:grid;grid-template-columns:1fr 1fr}
@@ -4991,21 +5001,97 @@ function buWireVideoDrag(bar){
  handle.addEventListener('click',e=>{if(e.detail===0)toggle()});
  handle.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();snap(e.key==='ArrowLeft'?'left':'right',true)});
 }
+// Arquivos de print ficam em IndexedDB, não nas chaves de progresso/sincronização.
+let buVideoPrintDBPromise=null;
+function buVideoPrintDB(){
+ if(buVideoPrintDBPromise)return buVideoPrintDBPromise;
+ buVideoPrintDBPromise=new Promise((resolve,reject)=>{
+  let req;try{req=indexedDB.open('bu-video-prints-v1',1)}catch(err){reject(err);return}
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('prints'))db.createObjectStore('prints',{keyPath:'id'}).createIndex('video','video')};
+  req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();buVideoPrintDBPromise=null};resolve(db)};
+  req.onerror=()=>reject(req.error||new Error('Armazenamento indisponível'));
+  req.onblocked=()=>reject(new Error('Armazenamento ocupado'));
+ }).catch(err=>{buVideoPrintDBPromise=null;throw err});
+ return buVideoPrintDBPromise;
+}
+async function buVideoPrintStore(mode,operation){
+ const db=await buVideoPrintDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('prints',mode),store=tx.objectStore('prints');let req;
+  tx.oncomplete=()=>resolve(req?.result);tx.onabort=()=>reject(tx.error||new Error('Não foi possível salvar o print'));tx.onerror=()=>reject(tx.error||new Error('Erro no armazenamento'));
+  try{req=operation(store)}catch(err){try{tx.abort()}catch(_){}reject(err)}
+ });
+}
+function buVideoPrintDownload(blob,name){
+ const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function buVideoPrintGallery(stage,yt,title){
+ if(stage.buPrintGallery)return stage.buPrintGallery;
+ const key=buVideoResumeKey(yt),gallery=document.createElement('details');gallery.className='bu-video-print-gallery';
+ gallery.innerHTML='<summary>Prints salvos</summary><div class="bu-print-toolbar"><button type="button" class="btn ghost" data-print-import>＋ Importar print</button><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden><small class="mut">Salvos neste aparelho</small></div><div class="bu-print-list"></div>';
+ stage.after(gallery);
+ const summary=gallery.querySelector('summary'),list=gallery.querySelector('.bu-print-list'),input=gallery.querySelector('input'),importButton=gallery.querySelector('[data-print-import]');
+ let captureTime=null,refreshVersion=0;
+ const empty=text=>{const el=document.createElement('div');el.className='bu-print-empty';el.textContent=text;list.replaceChildren(el)};
+ const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=text;b.onclick=action;return b};
+ const refresh=async()=>{
+  const version=++refreshVersion;
+  try{
+   const entries=await buVideoPrintStore('readonly',s=>s.index('video').getAll(key));
+   if(version!==refreshVersion||!gallery.isConnected)return;
+   entries.sort((a,b)=>b.created-a.created);
+   summary.textContent='Prints salvos ('+entries.length+')';
+   if(!gallery.open){list.replaceChildren();return}
+   if(!entries.length){empty('Nenhum print salvo nesta aula.');return}
+   const cards=entries.map(item=>{
+    const card=document.createElement('div');card.className='bu-print-item';
+    const img=document.createElement('img'),url=URL.createObjectURL(item.blob);img.alt='Print da aula';img.onload=img.onerror=()=>URL.revokeObjectURL(url);img.src=url;
+    const open=()=>{const src=URL.createObjectURL(item.blob);const tab=window.open(src,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(src),60000)};
+    img.onclick=open;
+    const label=document.createElement('small');label.textContent=(Number.isFinite(item.time)?buVideoResumeLabel(item.time)+' · ':'')+new Date(item.created).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+    const row=document.createElement('div');row.className='row';row.append(button('Abrir',open),button('Baixar',()=>buVideoPrintDownload(item.blob,item.filename)),button('Excluir',async()=>{if(!confirm('Excluir este print do Banco Unificado?'))return;try{await buVideoPrintStore('readwrite',s=>s.delete(item.id));refresh()}catch(_){toast('Não foi possível excluir o print.')}}));
+    card.append(img,label,row);return card;
+   });
+   list.replaceChildren(...cards);
+  }catch(_){if(version===refreshVersion&&gallery.isConnected){summary.textContent='Prints salvos';empty('Armazenamento indisponível neste navegador.')}}
+ };
+ const save=async(blob,filename,time)=>{
+  if(!blob||!/^image\/(png|jpeg|webp|gif)$/.test(blob.type))throw new Error('Formato de imagem não aceito');
+  const created=Date.now(),id=globalThis.crypto?.randomUUID?.()||created+'-'+Math.random().toString(36).slice(2);
+  await buVideoPrintStore('readwrite',s=>s.add({id,video:key,title,time:Number.isFinite(time)?Math.floor(time):null,created,filename:filename||'print-'+created+'.png',blob}));
+  gallery.open=true;refresh();
+ };
+ const openImport=()=>{input.value='';input.click()};
+ importButton.onclick=openImport;
+ input.onchange=async()=>{
+  const files=[...input.files||[]];if(!files.length)return;
+  let count=0;
+  for(const file of files){try{await save(file,file.name,captureTime);count++}catch(_){}}
+  captureTime=null;input.value='';
+  if(count===files.length)toast(count===1?'Print salvo no Banco Unificado!':count+' prints salvos!',true);
+  else toast(count?count+' print(s) salvo(s). Algumas imagens não foram salvas.':'Não foi possível salvar o print.');
+ };
+ gallery.addEventListener('toggle',refresh);
+ const api={save,openImport,setTime:t=>{captureTime=Number.isFinite(t)?Math.floor(t):null}};
+ stage.buPrintGallery=api;refresh();return api;
+}
 // Captura somente mediante escolha de superfície pelo usuário, sem enviar arquivos.
-async function buVideoScreenshot(box,bar,player,active){
+async function buVideoScreenshot(box,bar,player,active,gallery){
  if(!active()||bar.dataset.printing)return;
  const stage=bar.parentElement;bar.dataset.printing='1';
+ let time=null;try{time=player.getCurrentTime()}catch(_){}gallery.setTime(time);
  try{player.pauseVideo()}catch(_){}
  stage.classList.add('bu-video-capturing');
  const restore=()=>{stage.classList.remove('bu-video-capturing');delete bar.dataset.printing};
  const nativePrint=()=>{
   if(!active()){restore();return}
   const help=document.createElement('div');help.className='bu-video-print-help';help.setAttribute('role','status');
-  const msg=document.createElement('span');msg.textContent='Faça o print do aparelho (Android: ligar/desligar + volume para baixo).';
+  const msg=document.createElement('span');msg.textContent='Faça o print do aparelho (ligar/desligar + volume para baixo), depois importe a imagem.';
   const back=document.createElement('button');back.type='button';back.className='btn ghost';back.textContent='Mostrar controles';
-  help.append(msg,back);stage.after(help);
+  const add=document.createElement('button');add.type='button';add.className='btn';add.textContent='Importar print';
+  help.append(msg,add,back);stage.after(help);
   let timer;const done=()=>{clearTimeout(timer);help.remove();restore()};
-  back.onclick=done;timer=setTimeout(done,12000);
+  back.onclick=done;add.onclick=()=>{done();gallery.openImport()};timer=setTimeout(done,12000);
   toast('Faça o print do aparelho. O painel voltará em 12 segundos.');
  };
  if(typeof navigator.mediaDevices?.getDisplayMedia!=='function'){nativePrint();return}
@@ -5025,7 +5111,11 @@ async function buVideoScreenshot(box,bar,player,active){
   canvas.getContext('2d').drawImage(preview,0,0,canvas.width,canvas.height);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob||!active())throw new Error('Não foi possível gerar a imagem');
-  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='videoaula-print-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);saved=true;
+  const filename='videoaula-print-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';saved=true;
+  preview.pause();preview.srcObject=null;preview=null;stream.getTracks().forEach(t=>t.stop());stream=null;
+  let stored=false;try{await gallery.save(blob,filename,time);stored=true}catch(_){}gallery.setTime(null);
+  try{buVideoPrintDownload(blob,filename)}catch(_){}
+  toast(stored?'Print salvo no Banco Unificado!':'Não foi possível salvar no Banco; confira o download.',stored);
  }catch(_){/* A captura nativa continua disponível. */}
  finally{clearTimeout(timer);if(preview){preview.pause();preview.srcObject=null}if(stream)stream.getTracks().forEach(t=>t.stop());if(saved||!active())restore();else nativePrint()}
 }
@@ -5043,6 +5133,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=false){
  let bar=box.previousElementSibling;
  if(!bar?.classList.contains('bu-video-speed')){const stage=document.createElement('div');stage.className='bu-video-stage';box.before(stage);stage.innerHTML=buVideoSpeedBar(false,yt);stage.appendChild(box);bar=box.previousElementSibling}
  buWireVideoDrag(bar);
+ const printGallery=buVideoPrintGallery(bar.parentElement,yt,title);
  const minus=bar.querySelector('[data-speed-step="-1"]'),plus=bar.querySelector('[data-speed-step="1"]'),out=bar.querySelector('[data-speed-output]'),status=bar.querySelector('[role="status"]'),seeks=[...bar.querySelectorAll('[data-seek-step]')],volOut=bar.querySelector('[data-volume-output]'),volMinus=bar.querySelector('[data-volume-step="-10"]'),volPlus=bar.querySelector('[data-volume-step="10"]'),print=bar.querySelector('.bu-video-print'),resumeButton=bar.querySelector('.bu-video-resume');
  status.textContent='Conectando…';
  let player=null,rates=[],rate=1,ready=false,failed=false,timeout,volumeTimer=null,volume=null,muted=false;
@@ -5072,7 +5163,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=false){
  minus.onclick=()=>step(-1);plus.onclick=()=>step(1);
  const seek=delta=>{if(!active()||!ready||failed)return;try{const at=player.getCurrentTime(),duration=player.getDuration();if(!Number.isFinite(at)||!Number.isFinite(duration)||duration<=0)return;player.seekTo(Math.max(0,Math.min(duration,at+delta)),true)}catch(_){fail()}};
  seeks.forEach(b=>b.onclick=()=>seek(Number(b.dataset.seekStep)));
- print.onclick=()=>{if(ready&&!failed&&active()){flush();buVideoScreenshot(box,bar,player,active)}};
+ print.onclick=()=>{if(ready&&!failed&&active()){flush();buVideoScreenshot(box,bar,player,active,printGallery)}};
  resumeButton.onclick=()=>{if(!previous||!ready||failed||!active())return;try{const duration=player.getDuration();const target=Number.isFinite(duration)&&duration>0?Math.min(previous.time,Math.max(0,duration-1)):previous.time;player.seekTo(target,true);player.playVideo();played=true;advanced=true;ended=false;lastSample=Math.floor(target);persist()}catch(_){toast('Não foi possível retomar o vídeo.')}};
  timeout=setTimeout(fail,20000);
  buVideoApi().then(YT=>{if(!active()||failed){cleanup();return}try{
@@ -5121,7 +5212,7 @@ function buHubVideoRender(){
  $('bu-hub-vcontinue').onclick=()=>{const currentNext=flat.find(v=>!v.skip&&!watched(v));if(currentNext)pick(currentNext.key)};
  $('bu-hub-vmat')?.addEventListener('change',ev=>{LS.set(P+'vfil',ev.target.value);buHubVideoRender()});
  const workspace=document.querySelector('.bu-video-workspace'),layoutToggle=workspace?.querySelector('.bu-video-layout-toggle');
- const controls=workspace?.querySelector('.bu-video-speed');if(controls)buWireVideoDrag(controls);
+ const controls=workspace?.querySelector('.bu-video-speed');if(controls){buWireVideoDrag(controls);if(yt)buVideoPrintGallery(controls.parentElement,yt,e.title)}
  layoutToggle?.addEventListener('click',()=>buVideoLayout(workspace,!workspace.classList.contains('bu-video-expanded')));
  const playVideo=resume=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume);workspace?.querySelector('.bu-video-stage')?.scrollIntoView({block:'start',behavior:'instant'})};
  $('bu-hub-play')?.addEventListener('click',()=>playVideo(false));
