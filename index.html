@@ -285,6 +285,14 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-hub-filters{display:grid;gap:12px;padding:16px;border:1px solid var(--line);background:var(--card);border-radius:12px}.bu-hub-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.bu-hub-filter-grid label{display:grid;gap:5px;color:var(--mut);font-size:.8rem;font-weight:700}.bu-hub-filter-grid select,.bu-hub-filter-grid input{margin:0;min-height:44px;font-size:.9rem}.bu-hub-filter-wide{grid-column:1/-1}.bu-hub-filter-footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}.bu-hub-filter-footer b{font-size:.9rem}.bu-hub-filter-footer .row{margin:0;gap:7px}
 .bu-hub-results{display:grid;gap:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px}.bu-hub-result{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}.bu-hub-result:last-child{border:0}.bu-hub-result b,.bu-hub-result small{display:block}.bu-hub-result small{font-size:.77rem;color:var(--mut)}
 .bu-video-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:14px;align-items:start}.bu-video-primary{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.bu-video-player{aspect-ratio:16/9;background:#231d18;display:grid;place-items:center;position:relative;overflow:hidden}.bu-video-player img,.bu-video-player iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}.bu-video-play{display:grid;place-items:center;border:0;position:absolute;inset:0;padding:0;background:transparent;color:white}.bu-video-play>span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#a9572a;color:#fff;font-size:27px;box-shadow:0 3px 18px #0005}.bu-video-info{padding:16px}.bu-video-info h3{margin:0 0 6px;line-height:1.35}.bu-video-info p{font-size:.86rem}.bu-video-info .bu-vtrail-check{margin-top:12px}.bu-video-reading{padding:22px;background:var(--g1)}.bu-video-sidebar{border:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden}.bu-video-sidebar-head{padding:13px 14px;border-bottom:1px solid var(--line)}.bu-video-sidebar-head h3{margin:0;font-size:1rem}.bu-video-sidebar-head small{color:var(--mut);font-size:.76rem}.bu-video-sidebar-head select{margin:9px 0 0}.bu-video-list{max-height:68vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}.bu-video-list details{border-bottom:1px solid var(--line)}.bu-video-list details:last-child{border-bottom:0}.bu-video-list summary{padding:11px 13px;cursor:pointer;font-size:.82rem;font-weight:800;color:var(--ink);background:var(--bg)}.bu-video-row{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:10px 12px;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line);background:transparent;text-align:left;min-height:50px}.bu-video-row:last-child{border-bottom:0}.bu-video-row[aria-current="true"]{background:var(--g1);border-left-color:var(--gold)}.bu-video-row .buv-index{color:var(--mut);font-size:.78rem;font-weight:800}.bu-video-row b{font-weight:750;font-size:.83rem;line-height:1.3;display:block}.bu-video-row small{display:block;font-size:.72rem;color:var(--mut);margin-top:3px}.bu-video-row .buv-done{color:var(--ok);font-weight:900}.bu-video-navrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}.bu-video-navrow .sm{min-height:36px}.bu-video-note{padding:12px 14px;font-size:.8rem;color:var(--mut)}
+
+.bu-video-cycle>summary{padding:13px 12px;background:var(--bg);font-size:.86rem}
+.bu-video-list .bu-video-block{margin:0 8px 6px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.bu-video-block>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px;background:var(--card)}
+.bu-video-block>summary:before{content:'›';color:var(--mut);font-size:1rem;flex:0 0 9px}.bu-video-block[open]>summary:before{content:'⌄'}.bu-video-block>summary span{min-width:0;flex:1}.bu-video-block>summary b{display:block;line-height:1.35}.bu-video-block>summary small{display:block;color:var(--mut);font-size:.72rem;line-height:1.3;font-weight:600;margin-top:3px}
+.bu-video-block-row{grid-template-columns:53px minmax(0,1fr) auto;padding:10px 8px;gap:6px}.bu-video-block-row .buv-index{font-size:.7rem;white-space:nowrap}.bu-video-block-row .buv-done{font-size:.68rem;text-align:right;max-width:42px}
+.bu-video-list .bu-video-optional summary{background:var(--bg);font-size:.74rem;color:var(--mut)}.bu-video-optional>div{display:grid;gap:6px;padding:9px 10px}.bu-video-optional>div>b{font-size:.74rem;color:var(--mut)}.bu-video-optional a{white-space:normal;text-align:left}
+.bu-video-info .bu-video-block-caption{margin:0 0 7px;font-size:.78rem;font-weight:800;color:var(--g7)}.bu-video-list-help{display:block;margin-top:4px}
 .bu-video-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 108px;align-items:stretch;scroll-margin-top:calc(var(--bu-header,60px) + 4px)}
 .bu-video-stage>.bu-video-player,.bu-video-stage>.vfr{grid-column:1;grid-row:1;min-width:0;align-self:center;width:100%}
 .bu-video-speed{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;padding:5px;background:var(--card);box-sizing:border-box}
@@ -5311,7 +5319,67 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true){
   }});
  }catch(_){fail()}}).catch(fail);
 }
-let buHubVideoSelection='',buHubVideoMode='',buHubLegacyVideos=false;
+let buHubVideoSelection='',buHubVideoMode='',buHubLegacyVideos=false,buHubVideoStageRequested='';
+/* A numeração é a do cronograma (ciclo.posição); as aulas reiniciam em cada bloco.
+   Não duplicamos etapas compartilhadas, nem confundimos revisão opcional com sequência. */
+function buPrincipalVideoGroups(){
+ const items=vidTrailGroups('principal').flatMap(g=>(g.items||[]).map(i=>({i,reason:g.reason,subject:g.title}))),byId=new Map(items.map(o=>[o.i.id,o])),used=new Set(),groups=[];
+ const extraBlocks={inst4077:['carreiras'],instce:['const-am']};
+ const stepBlocks=id=>[...BU_CICLO_TOPICOS.keys()].filter(b=>[...(BU_CICLO_AULAS[b]||[]),...(extraBlocks[b]||[])].includes(id));
+ function stageEntries(o,block){
+  const i=o.i,stageKey=vidTrailId('principal',i),links=Array.isArray(i.extra)?i.extra:[],sequence=Array.isArray(i.sequencia)?i.sequencia:[],parts=links.filter(a=>sequence.includes(a[1])&&buHubYouTube(a[1])),optional=links.filter(a=>!parts.includes(a)),series=parts.length>0;
+  const lessons=[[i.label||i.title,i.url],...parts];
+  return lessons.map(([label,url],n)=>{
+   const yt=buHubYouTube(url),key=n?stageKey+':aula:'+yt.id:stageKey,progressKey=series?stageKey+':parte:'+yt.id:stageKey;
+   const title=series?label.replace(/^Rafael Barbosa — /,'').replace(/ \(comece aqui\)$/,'').replace(/ — complemento$/,''):i.title;
+   const meta=series?('Rafael Barbosa · Parte '+(n+1)+' de '+lessons.length):i.kind==='r'?'Leitura oficial':i.kind==='t'?'Teoria escrita':i.label||'Videoaula';
+   return {key,progressKey,stageKey,series,title,url,meta,note:n?'Continuação de '+i.title+'.':i.description,extra:n?[]:optional,i,block,stageTitle:i.title,related:stepBlocks(i.id).map(buCicloNumero).filter(n=>n&&n!==block.number)};
+  });
+ }
+ for(const [c,week] of BU_CICLO_SEMANAS.entries()){
+  const group={title:'Ciclo '+(c+1),reason:'Sequência do cronograma de estudos. Aulas de um mesmo assunto ficam juntas.',entries:[],blocks:[]};
+  for(const id of week.ids){
+   const f=buGuideFind(id),block={id,number:buCicloNumero(id),title:f?.b[1]||id,subject:f?.g.nome||'',entries:[]};
+   for(const stage of [...(BU_CICLO_AULAS[id]||[]),...(extraBlocks[id]||[])]){
+    if(used.has(stage)||!byId.has(stage))continue;
+    used.add(stage);block.entries.push(...stageEntries(byId.get(stage),block));
+   }
+   if(block.entries.length){group.blocks.push(block);group.entries.push(...block.entries)}
+  }
+  if(group.entries.length)groups.push(group);
+ }
+ const others={title:'Revisão complementar',reason:'Materiais adicionais sem posição exclusiva no cronograma.',entries:[],blocks:[]};
+ for(const o of items){if(used.has(o.i.id))continue;const block={id:o.i.id,number:'',title:o.i.title,subject:o.subject,entries:[]};block.entries=stageEntries(o,block);others.blocks.push(block);others.entries.push(...block.entries)}
+ if(others.entries.length)groups.push(others);
+ return groups;
+}
+function buPrincipalVideoWatched(e,done){return !!(done[e.stageKey]||done[e.progressKey]);}
+function buPrincipalVideoSet(e,checked,done,entries){
+ if(!e.series){if(checked)done[e.stageKey]=1;else delete done[e.stageKey];return;}
+ if(checked)done[e.progressKey]=1;else delete done[e.progressKey];
+ if(done[e.stageKey]!=='leitura'){
+  if(checked&&entries.filter(v=>v.stageKey===e.stageKey).every(v=>!!done[v.progressKey]))done[e.stageKey]=1;
+  else if(!checked)delete done[e.stageKey];
+ }
+}
+function buPrincipalVideoMarker(e,done){
+ if(done[e.stageKey]==='leitura')return '✓ leitura';
+ if(e.series&&done[e.stageKey]&&!done[e.progressKey])return '✓ etapa';
+ return buPrincipalVideoWatched(e,done)?'✓':'';
+}
+function buVideoBlockCaption(block){return (block.number?'Bloco '+block.number+' · ':'')+block.title;}
+function buPrincipalVideoList(groups,activeGroup,e,done){
+ return groups.map(g=>'<details class="bu-video-cycle" '+(g===activeGroup?'open':'')+'><summary>'+esc(g.title)+' <small class="mut">('+g.blocks.length+' blocos)</small></summary>'+g.blocks.map(b=>{
+  let n=0;
+  const rows=b.entries.map(v=>{
+   const type=v.i.kind==='r'?'Leitura':v.i.kind==='t'?'Teoria':'Aula '+String(++n).padStart(2,'0');
+   return '<button class="bu-video-row bu-video-block-row" type="button" data-hub-video-pick="'+esc(v.key)+'" aria-current="'+(v===e)+'"><span class="buv-index">'+esc(type)+'</span><span><b>'+esc(v.title)+'</b><small>'+esc(v.meta)+(v.related.length?' · Também nos blocos '+esc(v.related.join(', ')):'')+'</small></span><span class="buv-done" data-hub-video-mark="'+esc(v.key)+'">'+esc(buPrincipalVideoMarker(v,done))+'</span></button>';
+  }).join('');
+  const optional=b.entries.filter(v=>v.extra.length);
+  const extras=optional.length?'<details class="bu-video-optional"><summary>Materiais de apoio / opcionais ('+optional.reduce((n,v)=>n+v.extra.length,0)+')</summary>'+optional.map(v=>'<div><b>'+esc(v.stageTitle)+'</b>'+v.extra.map(([t,u])=>vidTrailLink(u,t,'sm ghost')).join('')+'</div>').join('')+'</details>':'';
+  return '<details class="bu-video-block" '+(b.entries.includes(e)?'open':'')+'><summary><span><b>'+esc(buVideoBlockCaption(b))+'</b><small>'+esc(b.subject)+'</small></span><small data-bu-video-block-count="'+esc(b.id)+'">'+b.entries.filter(v=>buPrincipalVideoWatched(v,done)).length+'/'+b.entries.length+'</small></summary>'+rows+extras+'</details>';
+ }).join('')+'</details>').join('');
+}
 function buHubYouTube(url){
  try{const u=new URL(url);if(u.hostname!=='www.youtube.com'||u.pathname!=='/watch')return null;const id=u.searchParams.get('v');if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return null;const t=u.searchParams.get('t')||u.searchParams.get('start')||'',seconds=/^\d+$/.test(t)?Number(t):/^(\d+)s$/.test(t)?Number(t.slice(0,-1)):0;return {id,seconds}}catch(_){return null}
 }
@@ -5319,30 +5387,34 @@ function buHubVideoRender(restore=false){
  buVideoFlushActive();
  const mode=vidMode,pb=mode==='paraiba',library=mode==='acervo',seen=LS.get(P+'vseen',{}),done=vidStudyDone(),all=VIDS?.videos||[],filter=LS.get(P+'vfil','');
  LS.set(P+'videoMode',mode);
- const watched=e=>library?!!seen[e.key]:!!done[e.key];
+ const principal=mode==='principal',watched=e=>library?!!seen[e.key]:principal?buPrincipalVideoWatched(e,done):!!done[e.key];
  let groups;
  if(library){
   const subjects=[...new Set(all.map(v=>v.materia||'Outros'))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   groups=subjects.filter(m=>!filter||!subjects.includes(filter)||m===filter).map(m=>({title:m,reason:'',entries:all.filter(v=>(v.materia||'Outros')===m).map(v=>({key:v.id,title:v.titulo||'Videoaula',url:'https://www.youtube.com/watch?v='+v.id,meta:[v.assunto,v.canal,v.duracao].filter(Boolean).join(' · '),note:v.obs||'',extra:[],v}))}));
- }else groups=vidTrailGroups(mode).map((g,k)=>({title:g.title,reason:g.reason,entries:(g.items||[]).map(i=>({key:vidTrailId(mode,i),title:i.title,url:i.url,meta:pb?'Vídeo '+i.n+' · '+i.duration:i.kind==='r'?'Leitura oficial':i.kind==='t'?'Teoria escrita':i.label||'Videoaula',note:pb?i.note:i.description,extra:i.extra||[],skip:pb&&k===3,i}))}));
+ }else if(principal)groups=buPrincipalVideoGroups();
+ else groups=vidTrailGroups(mode).map((g,k)=>({title:g.title,reason:g.reason,entries:(g.items||[]).map(i=>({key:vidTrailId(mode,i),title:i.title,url:i.url,meta:pb?'Vídeo '+i.n+' · '+i.duration:i.kind==='r'?'Leitura oficial':i.kind==='t'?'Teoria escrita':i.label||'Videoaula',note:pb?i.note:i.description,extra:i.extra||[],skip:pb&&k===3,i}))}));
  const flat=groups.flatMap(g=>g.entries);
  if(!flat.length){if(library)return vidLibraryRender();return vidStudyRender()}
  const selectionKey=P+'videoSelection:'+mode;
+ if(principal&&buHubVideoStageRequested){const requested=flat.filter(v=>v.stageKey===buHubVideoStageRequested);const pending=requested.find(v=>!watched(v))||requested[0];if(pending)buHubVideoSelection=pending.key;buHubVideoStageRequested='';}
  if(buHubVideoMode!==mode||!flat.some(e=>e.key===buHubVideoSelection)){buHubVideoSelection=(flat.find(e=>e.key===LS.get(selectionKey,''))||flat.find(e=>!e.skip&&!watched(e))||flat[0]).key;buHubVideoMode=mode}
  LS.set(selectionKey,buHubVideoSelection);
  const e=flat.find(v=>v.key===buHubVideoSelection),current=flat.indexOf(e),activeGroup=groups.find(g=>g.entries.includes(e)),yt=buHubYouTube(e.url),doneCount=flat.filter(v=>!v.skip&&watched(v)).length,n=flat.filter(v=>!v.skip).length;
  const player=yt?'<div class="bu-video-stage">'+buVideoSpeedBar(true,yt)+'<div class="bu-video-player" id="bu-hub-player"><img src="https://i.ytimg.com/vi/'+yt.id+'/hqdefault.jpg" alt="" loading="lazy"><button class="bu-video-play" id="bu-hub-play" aria-label="Reproduzir '+esc(e.title)+'"><span>▶</span></button></div></div>':'<div class="bu-video-reading"><b>'+(e.i?.kind==='r'?'Leitura oficial':e.i?.kind==='t'?'Teoria escrita':'Material externo')+'</b><p class="mut">'+(e.i?.kind==='t'?'Leia o conteúdo completo pelo botão abaixo, dentro do Banco Unificado.':'Abra o material no link abaixo.')+'</p></div>';
- const check=e.skip||e.i?.kind==='t'?'':'<label class="bu-vtrail-check"><input type="checkbox" id="bu-hub-video-done" '+(watched(e)?'checked':'')+'> '+(library?'Já assisti':pb?'Já assisti aos trechos recomendados':'Concluí esta etapa')+'</label>';
- const extra=e.extra.length?'<details class="bu-vtrail-extra"><summary>Materiais complementares ('+e.extra.length+')</summary><div class="bu-vtrail-links">'+e.extra.map(([t,u])=>vidTrailLink(u,t)).join('')+'</div></details>':'';
+ const check=e.skip||e.i?.kind==='t'?'':principal&&done[e.stageKey]==='leitura'?'<p class="mut">✓ Etapa concluída pela teoria escrita.</p>':'<label class="bu-vtrail-check"><input type="checkbox" id="bu-hub-video-done" '+(watched(e)?'checked':'')+'> '+(library?'Já assisti':pb?'Já assisti aos trechos recomendados':principal&&e.series?'Concluí esta aula':'Concluí esta etapa')+'</label>';
+ const extra=e.extra.length?'<details class="bu-vtrail-extra"><summary>'+(principal?'Materiais de apoio / opcionais':'Materiais complementares')+' ('+e.extra.length+')</summary><div class="bu-vtrail-links">'+e.extra.map(([t,u])=>vidTrailLink(u,t)).join('')+'</div></details>':'';
+ const legacyNote=principal&&e.series&&done[e.stageKey]===1&&!done[e.progressKey]?'<p class="mut">Etapa já concluída na organização anterior; as partes ainda não tinham marcação individual.</p>':'';
  const metadata=e.v?(e.v.revisao_legislativa==='pendente'?'<p class="mut"><b>⚠ Conferência legislativa pendente.</b></p>':'')+(e.v.validacao?'<p class="mut">'+esc(e.v.validacao)+'</p>':''):'';
  const select=library?'<label class="mut sm" for="bu-hub-vmat">Disciplina</label><select class="inp" id="bu-hub-vmat"><option value="">Todas</option>'+[...new Set(all.map(v=>v.materia||'Outros'))].sort().map(m=>'<option value="'+esc(m)+'" '+(filter===m?'selected':'')+'>'+esc(m)+'</option>').join('')+'</select>':'';
  let num=0;
- const list=groups.map(g=>'<details '+(g===activeGroup?'open':'')+'><summary>'+esc(g.title)+' <small class="mut">('+g.entries.length+')</small></summary>'+g.entries.map(v=>'<button class="bu-video-row" type="button" data-hub-video-pick="'+esc(v.key)+'" aria-current="'+(v===e)+'"><span class="buv-index">'+(++num)+'</span><span><b>'+esc(v.title)+'</b><small>'+esc(v.meta)+'</small></span><span class="buv-done" data-hub-video-mark="'+esc(v.key)+'">'+(watched(v)?'✓':'')+'</span></button>').join('')+'</details>').join('');
+ const list=principal?buPrincipalVideoList(groups,activeGroup,e,done):groups.map(g=>'<details '+(g===activeGroup?'open':'')+'><summary>'+esc(g.title)+' <small class="mut">('+g.entries.length+')</small></summary>'+g.entries.map(v=>'<button class="bu-video-row" type="button" data-hub-video-pick="'+esc(v.key)+'" aria-current="'+(v===e)+'"><span class="buv-index">'+(++num)+'</span><span><b>'+esc(v.title)+'</b><small>'+esc(v.meta)+'</small></span><span class="buv-done" data-hub-video-mark="'+esc(v.key)+'">'+(watched(v)?'✓':'')+'</span></button>').join('')+'</details>').join('');
  const warn=pb?'Playlist da Paraíba: aproveite somente as normas nacionais e os assuntos comuns. Não estude a legislação estadual da PB. A classificação é pelo tema e título, não uma auditoria completa da aula.':'Apoio ao edital DPE-AM · confira a legislação no corte de 30/10/2026. Priorize 20% de teoria e 80% de questões, correção e revisão. Títulos e descrições conferidos; o conteúdo integral não foi auditado. Aulas incorporadas abrem no YouTube apenas quando você toca em reproduzir.';
  const pbInfo=pb?'<p class="mut">Primeira passada: até 1h54min (9 prioritárias, 5 complementares, 9 parciais; 16 de referência).</p>'+vidTrailLink(VIDS.trilhas.paraiba.url,'Abrir playlist original'):'';
  const next=flat.find(v=>!v.skip&&!watched(v)),lastVideo=buVideoLatestResume(flat);
- const nav='<div class="bu-video-navrow"><button class="sm" id="bu-hub-vprev" '+(current===0?'disabled':'')+'>‹ Anterior</button><button class="sm" id="bu-hub-vcontinue" '+(!next?'disabled':'')+'>'+(doneCount?'Continuar de onde parei':'Comece por aqui')+'</button><button class="sm" id="bu-hub-last-video" '+(!lastVideo?'disabled':'')+'>Último vídeo'+(lastVideo?' · '+buVideoResumeLabel(lastVideo.resume.time):'')+'</button><button class="sm" id="bu-hub-vnext" '+(current===flat.length-1?'disabled':'')+'>Próxima ›</button></div>';
- pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+'<div class="bu-video-info"><h3>'+esc(e.title)+'</h3><small class="mut">'+esc(e.meta)+'</small><p>'+esc(e.note)+'</p>'+metadata+(!library&&!pb&&e.i&&window.BUAulaEscrita?.has(e.i.id)?'<button type="button" class="btn" data-go="teoria/'+esc(e.i.id)+'">≡ Estudar pela teoria</button> ':'')+vidTrailLink(e.url,yt?'Abrir no YouTube':e.i?.kind==='r'?'Consultar fonte oficial':'Abrir material')+extra+vidTrailApoios(e.i)+check+(buGuideFind(LS.get(BU_GUIDE_BLOCK,''))&&mode==='principal'?'<div class="row" style="margin-top:10px"><button class="btn ghost" data-go="home">Voltar aos ciclos</button><button class="btn" data-act="ciclo-retomar-topico">Continuar tópico ›</button></div>':'')+'<div class="bu-hub-actions" style="margin-top:12px"><button class="btn ghost" data-go="material-especifico">Material específico</button><button class="btn ghost" data-go="material-basico">Material básico</button><button class="btn" data-go="questoes">Praticar questões</button></div></div></section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>Lista de aulas</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
+ const nextLabel=principal&&flat[current+1]?.block!==e.block&&flat[current+1]?'Próximo bloco ›':'Próxima ›';
+ const nav='<div class="bu-video-navrow"><button class="sm" id="bu-hub-vprev" '+(current===0?'disabled':'')+'>‹ Anterior</button><button class="sm" id="bu-hub-vcontinue" '+(!next?'disabled':'')+'>'+(doneCount?'Continuar de onde parei':'Comece por aqui')+'</button><button class="sm" id="bu-hub-last-video" '+(!lastVideo?'disabled':'')+'>Último vídeo'+(lastVideo?' · '+buVideoResumeLabel(lastVideo.resume.time):'')+'</button><button class="sm" id="bu-hub-vnext" '+(current===flat.length-1?'disabled':'')+'>'+nextLabel+'</button></div>';
+ pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+'<div class="bu-video-info">'+(principal?'<p class="bu-video-block-caption">'+esc(buVideoBlockCaption(e.block))+'</p>':'')+'<h3>'+esc(e.title)+'</h3><small class="mut">'+esc(e.meta)+'</small><p>'+esc(e.note)+'</p>'+metadata+(!library&&!pb&&e.i&&window.BUAulaEscrita?.has(e.i.id)?'<button type="button" class="btn" data-go="teoria/'+esc(e.i.id)+'">≡ Estudar pela teoria</button> ':'')+vidTrailLink(e.url,yt?'Abrir no YouTube':e.i?.kind==='r'?'Consultar fonte oficial':'Abrir material')+extra+vidTrailApoios(e.i)+legacyNote+check+(buGuideFind(LS.get(BU_GUIDE_BLOCK,''))&&mode==='principal'?'<div class="row" style="margin-top:10px"><button class="btn ghost" data-go="home">Voltar aos ciclos</button><button class="btn" data-act="ciclo-retomar-topico">Continuar tópico ›</button></div>':'')+'<div class="bu-hub-actions" style="margin-top:12px"><button class="btn ghost" data-go="material-especifico">Material específico</button><button class="btn ghost" data-go="material-basico">Material básico</button><button class="btn" data-go="questoes">Praticar questões</button></div></div></section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>'+(principal?'Aulas por bloco':'Lista de aulas')+'</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+(principal?'<small class="bu-video-list-help">Ordem do cronograma · numeração reinicia em cada bloco</small>':'')+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
  vidWireNav();
  const pick=key=>{buHubVideoSelection=key;buHubVideoRender();if(innerWidth<650)document.querySelector('.bu-video-primary')?.scrollIntoView({block:'start'});};
  document.querySelectorAll('[data-hub-video-pick]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.hubVideoPick)));
@@ -5360,10 +5432,12 @@ function buHubVideoRender(restore=false){
  const lastButton=$('bu-hub-last-video');lastButton.buRefresh=()=>{const latest=buVideoLatestResume(flat);lastButton.disabled=!latest;lastButton.textContent='Último vídeo'+(latest?' · '+buVideoResumeLabel(latest.resume.time):'')};
  lastButton.onclick=()=>{buVideoFlushActive();const latest=buVideoLatestResume(flat);if(!latest)return;buHubVideoSelection=latest.entry.key;buHubVideoRender();document.querySelector('.bu-video-resume')?.click()};
  $('bu-hub-video-done')?.addEventListener('change',ev=>{
-  const map=library?seen:done,key=library?P+'vseen':vidStudyKey(),old=map[e.key];
-  if(ev.target.checked)map[e.key]=1;else delete map[e.key];
-  if(!LS.set(key,map)){if(old)map[e.key]=old;else delete map[e.key];ev.target.checked=!!old;return toast('Não foi possível salvar o progresso')}
-  const marker=[...document.querySelectorAll('[data-hub-video-mark]')].find(b=>b.dataset.hubVideoMark===e.key);if(marker)marker.textContent=ev.target.checked?'✓':'';
+  const map=library?seen:done,key=library?P+'vseen':vidStudyKey(),old=Object.assign({},map);
+  if(principal)buPrincipalVideoSet(e,ev.target.checked,map,flat);
+  else if(ev.target.checked)map[e.key]=1;else delete map[e.key];
+  if(!LS.set(key,map)){for(const k of Object.keys(map))delete map[k];Object.assign(map,old);ev.target.checked=watched(e);return toast('Não foi possível salvar o progresso')}
+  for(const marker of document.querySelectorAll('[data-hub-video-mark]')){const row=flat.find(v=>v.key===marker.dataset.hubVideoMark);if(row)marker.textContent=principal?buPrincipalVideoMarker(row,done):watched(row)?'✓':''}
+  if(principal)for(const counter of document.querySelectorAll('[data-bu-video-block-count]')){const b=groups.flatMap(g=>g.blocks).find(b=>b.id===counter.dataset.buVideoBlockCount);if(b)counter.textContent=b.entries.filter(watched).length+'/'+b.entries.length}
   const count=flat.filter(v=>!v.skip&&watched(v)).length;$('bu-hub-video-progress').textContent=count+'/'+n+' concluídas';const b=$('bu-hub-vcontinue');b.disabled=!flat.some(v=>!v.skip&&!watched(v));b.textContent=count?'Continuar de onde parei':'Comece por aqui';
  });
  if(restore&&yt&&buVideoResumeRead(yt))buMountVideoPlayer($('bu-hub-player'),yt,e.title,true,false);
@@ -5372,7 +5446,7 @@ function vidRender(restore=false){return buHubVideoRender(restore)}
 
 /* ---------- vídeos (YouTube) ---------- */
 let VIDS=null;
-async function loadVids(){if(VIDS)return VIDS;try{const r=await fetch('dados/videos.json?conferencia=videos4',{cache:'no-cache'});VIDS=r.ok?await r.json():{videos:[]}}catch(e){VIDS={videos:[]}}VIDS.videos=(VIDS.videos||[]).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id||''));return VIDS}
+async function loadVids(){if(VIDS)return VIDS;try{const r=await fetch('dados/videos.json?conferencia=videos8',{cache:'no-cache'});VIDS=r.ok?await r.json():{videos:[]}}catch(e){VIDS={videos:[]}}VIDS.videos=(VIDS.videos||[]).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id||''));return VIDS}
 function videosPage(){pageWrap('','Vídeos','<p class="mut">Carregando…</p>');loadVids().then(()=>{if(location.hash==='#videos')vidRender(true)}).catch(e=>{console.error('videos',e);pageWrap('','Vídeos','<p class="mut">Não consegui carregar os vídeos agora.</p>')})}
 function vidLibraryRender(){const vs=VIDS.videos,seen=LS.get(P+'vseen',{}),f=LS.get(P+'vfil','');
   const ms=[...new Set(vs.map(v=>v.materia||'Outros'))].sort(),l=vs.filter(v=>!f||(v.materia||'Outros')===f);
@@ -6102,7 +6176,7 @@ function buCicloStageButton(o,type,label,sub,opts={}){
 }
 function buCicloHomeRow(o,state,watched){
  const id=o.b[0],v=o.x.v,aulas=buCicloAulas(o.b),law=o.b[3],base='trilha/'+o.g.id+'/'+id,complete=o.x.pass,qs=o.x.set.qs.length;
- const vids=aulas.map((k,i)=>(['morfossintaxe','verbos-discurso'].includes(k)?'':buCicloStageButton(o,'video','Videoaula'+(aulas.length>1?' '+(i+1):''),BU_CICLO_AULA_NOME[k],{video:k,done:!!watched['principal:'+k]}))+(window.BUAulaEscrita?.has(k)?'<button type="button" class="bu-home-stage teoria'+(watched['principal:'+k]?' stage-done':'')+'" data-go="teoria/'+k+'"><span class="bu-stage-icon">'+(watched['principal:'+k]?'✓':'≡')+'</span><span><b>Teoria escrita</b><small>'+esc(BU_CICLO_AULA_NOME[k])+'</small></span></button>':'')).join('');
+ const vids=aulas.map((k,i)=>(['morfossintaxe','verbos-discurso'].includes(k)?'':buCicloStageButton(o,'video','Videoaulas',BU_CICLO_AULA_NOME[k],{video:k,done:!!watched['principal:'+k]}))+(window.BUAulaEscrita?.has(k)?'<button type="button" class="bu-home-stage teoria'+(watched['principal:'+k]?' stage-done':'')+'" data-go="teoria/'+k+'"><span class="bu-stage-icon">'+(watched['principal:'+k]?'✓':'≡')+'</span><span><b>Teoria escrita</b><small>'+esc(BU_CICLO_AULA_NOME[k])+'</small></span></button>':'')).join('');
  const main=law?buCicloStageButton(o,'lei',aulas.length?'Complementar · lei seca':'Lei seca',BU_CICLO_LEI_NOME[law]+' · '+buTrilhaLabel(o.b),{done:!!v.lido||!!v.leiComplementarConcluida}):(aulas.length&&aulas.every(k=>watched['principal:'+k]==='leitura'||window.BUAulaEscrita?.get(k)?.somenteLeitura)?'':buCicloStageButton(o,'teoria',aulas.length?'Complemento teórico':'Teoria dirigida',aulas.length?'Pontos que a aula não cobrir':'Sem aula específica confirmada',{done:!!v.lido}));
  const extra=(BU_CICLO_LEI_APOIO[id]||[]).map(([label,r])=>buCicloStageButton(o,'apoio','Lei seca · apoio',label,{route:r})).join('');
  const theoryExtra=BU_CICLO_MISTOS.includes(id)?buCicloStageButton(o,'teoria','Complemento teórico','Conteúdo não exclusivamente legal',{done:!!v.lido}):'';
@@ -6211,7 +6285,7 @@ function buCicloPage(){
 function buGuideNext(preferred='',review=true){return buCicloNext(LS.get(P+'trilha-dpe-v1',{}),review);}
 function buGuideOpen(next){
  if(!next?.r)return;
- if(next.video){vidMode='principal';buHubVideoMode='principal';buHubVideoSelection='principal:'+next.video;}
+ if(next.video){vidMode='principal';buHubVideoMode='principal';buHubVideoSelection='principal:'+next.video;buHubVideoStageRequested=next.r==='videos'?'principal:'+next.video:'';}
  if(next.block){const f=buGuideFind(next.block);if(f){LS.set(P+'trilha-materia-v1',f.g.id);LS.set(P+'escada-materia-v1',f.g.id);}LS.set(BU_GUIDE_BLOCK,next.block)}else LS.del(BU_GUIDE_BLOCK);
  go(next.r);
 }

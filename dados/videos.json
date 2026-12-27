@@ -1,5 +1,5 @@
 {
-  "versao": 7,
+  "versao": 8,
   "videos": [
     {
       "id": "F-LxP4u5xe4",
@@ -1052,7 +1052,7 @@
             {
               "id": "planejamento",
               "title": "Funções administrativas e planejamento",
-              "description": "PODC, níveis estratégico, tático e operacional, metas, SWOT e BSC. Rafael: comece por PODC parte 1; continue a sequência em Materiais complementares. As aulas FGV e a aula discursiva são alternativas opcionais. Use as tabelas MEMORIZAR e faça questões FCC.",
+              "description": "PODC, níveis estratégico, tático e operacional, metas, SWOT e BSC. Rafael: comece por PODC parte 1; continue pelas aulas seguintes do mesmo bloco. As aulas FGV e a aula discursiva são alternativas opcionais. Use as tabelas MEMORIZAR e faça questões FCC.",
               "page": 38,
               "block": "",
               "kind": "v",
@@ -1101,6 +1101,11 @@
                   "Aula própria do Banco",
                   "trilha/gest/gpodc"
                 ]
+              ],
+              "sequencia": [
+                "https://www.youtube.com/watch?v=9KrLsj8eM-A",
+                "https://www.youtube.com/watch?v=lUP66GyFVqQ",
+                "https://www.youtube.com/watch?v=xCNjpGu0iPk"
               ]
             },
             {
@@ -1140,7 +1145,7 @@
             {
               "id": "lideranca",
               "title": "Motivação, liderança e direção",
-              "description": "Motivação e estilos de liderança. Rafael: motivação primeiro; as duas partes de liderança estão em Materiais complementares. Depois resolva questões FCC e consulte a teoria escrita nas dúvidas.",
+              "description": "Motivação e estilos de liderança. Rafael: motivação primeiro; as duas partes de liderança vêm logo em seguida. Depois resolva questões FCC e consulte a teoria escrita nas dúvidas.",
               "page": 41,
               "block": 3,
               "kind": "v",
@@ -1169,6 +1174,10 @@
                   "Pessoas, cultura e liderança",
                   "trilha/gest/gpess"
                 ]
+              ],
+              "sequencia": [
+                "https://www.youtube.com/watch?v=TN_61qOFBnU",
+                "https://www.youtube.com/watch?v=Zm6hS-yFArQ"
               ]
             },
             {
@@ -1218,7 +1227,7 @@
             {
               "id": "governanca",
               "title": "Governança e accountability",
-              "description": "Rafael: governabilidade e governança, depois accountability (complemento). A revisão de Gestão Pública da FCC do Gran é opcional, preferencialmente depois das questões do Banco.",
+              "description": "Rafael: governabilidade e governança, depois accountability, na sequência. A revisão de Gestão Pública da FCC do Gran é opcional, preferencialmente depois das questões do Banco.",
               "page": 45,
               "block": "",
               "kind": "v",
@@ -1243,6 +1252,9 @@
                   "Alternativa anterior: Governança e accountability",
                   "https://www.youtube.com/watch?v=8DWhpmq6hzI"
                 ]
+              ],
+              "sequencia": [
+                "https://www.youtube.com/watch?v=e9m6Z-Pakrk"
               ]
             },
             {
@@ -1277,6 +1289,11 @@
                   "Alternativa anterior: Gestão da qualidade",
                   "https://www.youtube.com/watch?v=Mzf4DyNfI5M"
                 ]
+              ],
+              "sequencia": [
+                "https://www.youtube.com/watch?v=r72-8vgDY7k",
+                "https://www.youtube.com/watch?v=rIhtn2nl4qE",
+                "https://www.youtube.com/watch?v=tdbeH_l0YNU"
               ]
             },
             {
@@ -1403,6 +1420,12 @@
                   "Aula própria: materiais e patrimônio",
                   "trilha/gest/gmat"
                 ]
+              ],
+              "sequencia": [
+                "https://www.youtube.com/watch?v=Q_BAhCHDEQM",
+                "https://www.youtube.com/watch?v=nq2ps7o4N40",
+                "https://www.youtube.com/watch?v=UWJMjKHokjI",
+                "https://www.youtube.com/watch?v=b1amc7RfWZA"
               ]
             }
           ]
