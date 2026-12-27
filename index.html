@@ -345,6 +345,29 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-video-controls-floating .bu-video-layout-toggle{min-height:32px}
 .bu-video-workspace.bu-video-expanded{grid-template-columns:minmax(0,1fr)}.bu-video-workspace.bu-video-expanded .bu-video-sidebar{display:none}.bu-video-workspace.bu-video-expanded .bu-video-player{width:100%;aspect-ratio:16/9;max-height:max(180px,calc(100dvh - var(--bu-header,60px) - 24px));min-height:0}.bu-video-player iframe{position:absolute;inset:0}.bu-video-workspace.bu-video-expanded .bu-video-primary{min-width:0}#app:has(>header.top):has(.bu-video-workspace.bu-video-expanded)>main{max-width:none}
 @media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right){grid-template-columns:minmax(0,1fr)}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right)>.bu-video-speed{grid-column:1;grid-row:2;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-drag,.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed>small,.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-layout-toggle{grid-column:1/-1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed-controls{grid-template-columns:1fr 1fr 1fr;align-items:center}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed-controls output{grid-column:2;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed-controls [data-speed-step="-1"]{grid-column:1;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed-controls [data-speed-step="1"]{grid-column:3;grid-row:1}}
+/* Modo cinema: vídeo usa toda a área disponível, painel lateral sobreposto. */
+.bu-video-workspace.bu-video-expanded{position:fixed;inset:0;z-index:2147483000;display:block;width:100%;height:100%;height:100dvh;background:#000;overflow:hidden}
+.bu-video-workspace.bu-video-expanded .bu-video-primary{position:relative;width:100%;height:100%;border:0;border-radius:0;background:#000;overflow:hidden}
+.bu-video-workspace.bu-video-expanded .bu-video-info{display:none}
+.bu-video-workspace.bu-video-expanded .bu-video-stage{position:absolute;inset:0;display:block;background:#000;overflow:hidden}
+.bu-video-workspace.bu-video-expanded .bu-video-stage>.bu-video-player{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;min-height:0;background:#000}
+.bu-video-workspace.bu-video-expanded .bu-video-player img{object-fit:contain}
+.bu-video-workspace.bu-video-expanded .bu-video-stage>.bu-video-speed{position:absolute;z-index:6;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));left:auto;display:flex;flex-direction:column;width:78px;max-height:calc(100% - 44px);overflow:auto;gap:3px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:0 2px 10px #0005}
+.bu-video-workspace.bu-video-expanded .bu-video-stage.bu-video-docked-left>.bu-video-speed{left:max(6px,env(safe-area-inset-left));right:auto}
+.bu-video-workspace.bu-video-expanded .bu-video-stage.bu-video-controls-floating>.bu-video-speed{right:auto}
+.bu-video-workspace.bu-video-expanded .bu-video-speed button{font-size:.72rem;min-height:32px;padding:2px;line-height:1.1;border-radius:6px}
+.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-video-drag{min-height:25px;font-size:.65rem}
+.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-speed-step,.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-volume-step{font-size:1rem}
+.bu-video-workspace.bu-video-expanded .bu-video-speed output{font-size:.75rem;grid-column:1/-1!important;grid-row:1!important}
+.bu-video-workspace.bu-video-expanded .bu-video-speed-controls,.bu-video-workspace.bu-video-expanded .bu-video-volume-controls,.bu-video-workspace.bu-video-expanded .bu-video-seek-controls{grid-template-columns:1fr 1fr!important;gap:2px}
+.bu-video-workspace.bu-video-expanded .bu-video-speed-controls button,.bu-video-workspace.bu-video-expanded .bu-video-volume-controls button{grid-column:auto!important;grid-row:2!important}
+.bu-video-workspace.bu-video-expanded .bu-video-speed small{font-size:.62rem}
+.bu-video-workspace.bu-video-expanded .bu-video-print-gallery{position:absolute;z-index:7;left:max(6px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));max-width:calc(100% - 12px);max-height:60%;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:.75rem}
+.bu-video-workspace.bu-video-expanded .bu-video-print-gallery[open]{width:min(580px,calc(100% - 12px));padding:8px 12px}
+.bu-video-workspace.bu-video-expanded .bu-video-print-gallery summary{padding:5px 0}
+.bu-video-workspace.bu-video-expanded .bu-video-stage.bu-video-capturing+.bu-video-print-gallery{visibility:hidden}
+.bu-video-notice{position:absolute;z-index:20;left:50%;bottom:48px;transform:translateX(-50%);width:max-content;max-width:80%;padding:8px 12px;background:#1b1b1b;color:#fff;font-size:.82rem;text-align:center;border-radius:8px;pointer-events:none;box-shadow:0 2px 8px #0005}
+body:has(.bu-video-workspace.bu-video-expanded){overflow:hidden}
 #app .bu-hub-video-title{margin-top:0}
 #app .bu-hub-question-view .bu-mat-grid{align-items:start}
 body:not(.bu-qfocus) #app .qm .qcard{border-radius:14px;padding:clamp(14px,2vw,24px)}body:not(.bu-qfocus) #app .qm .alt{border-radius:10px;min-height:48px;margin:8px 0}body:not(.bu-qfocus) #app .qm .stem{line-height:1.65}body:not(.bu-qfocus) #app .qm .qtext{line-height:1.6}
@@ -4937,7 +4960,8 @@ function buVideoLayout(workspace,expanded){
  if(!workspace)return;
  workspace.classList.toggle('bu-video-expanded',expanded);
  const toggle=workspace.querySelector('.bu-video-layout-toggle');
- if(toggle){toggle.textContent=expanded?'Mostrar lista de aulas':'Ampliar vídeo';toggle.setAttribute('aria-expanded',String(!expanded))}
+ if(toggle){toggle.textContent=expanded?'Sair da tela cheia':'Ampliar vídeo';toggle.setAttribute('aria-expanded',String(!expanded))}
+ if(!expanded&&document.fullscreenElement===workspace)document.exitFullscreen?.().catch(()=>{});
 }
 function buVideoApi(){
  if(window.YT?.Player)return Promise.resolve(window.YT);
@@ -5055,11 +5079,11 @@ function buVideoPrintGallery(stage,yt,title){
    list.replaceChildren(...cards);
   }catch(_){if(version===refreshVersion&&gallery.isConnected){summary.textContent='Prints salvos';empty('Armazenamento indisponível neste navegador.')}}
  };
- const save=async(blob,filename,time)=>{
+ const save=async(blob,filename,time,open=true)=>{
   if(!blob||!/^image\/(png|jpeg|webp|gif)$/.test(blob.type))throw new Error('Formato de imagem não aceito');
   const created=Date.now(),id=globalThis.crypto?.randomUUID?.()||created+'-'+Math.random().toString(36).slice(2);
   await buVideoPrintStore('readwrite',s=>s.add({id,video:key,title,time:Number.isFinite(time)?Math.floor(time):null,created,filename:filename||'print-'+created+'.png',blob}));
-  gallery.open=true;refresh();
+  if(open)gallery.open=true;await refresh();
  };
  const openImport=()=>{input.value='';input.click()};
  importButton.onclick=openImport;
@@ -5075,32 +5099,28 @@ function buVideoPrintGallery(stage,yt,title){
  const api={save,openImport,setTime:t=>{captureTime=Number.isFinite(t)?Math.floor(t):null}};
  stage.buPrintGallery=api;refresh();return api;
 }
-// Captura somente mediante escolha de superfície pelo usuário, sem enviar arquivos.
+function buVideoNotice(stage,message){
+ stage.querySelector('.bu-video-notice')?.remove();
+ const notice=document.createElement('div');notice.className='bu-video-notice';notice.setAttribute('role','status');notice.textContent=message;stage.append(notice);setTimeout(()=>notice.remove(),5000);
+}
+// Captura da aba com consentimento, sem upload nem download obrigatório.
 async function buVideoScreenshot(box,bar,player,active,gallery){
  if(!active()||bar.dataset.printing)return;
- const stage=bar.parentElement;bar.dataset.printing='1';
- let time=null;try{time=player.getCurrentTime()}catch(_){}gallery.setTime(time);
- try{player.pauseVideo()}catch(_){}
- stage.classList.add('bu-video-capturing');
- const restore=()=>{stage.classList.remove('bu-video-capturing');delete bar.dataset.printing};
- const nativePrint=()=>{
-  if(!active()){restore();return}
-  const help=document.createElement('div');help.className='bu-video-print-help';help.setAttribute('role','status');
-  const msg=document.createElement('span');msg.textContent='Faça o print do aparelho (ligar/desligar + volume para baixo), depois importe a imagem.';
-  const back=document.createElement('button');back.type='button';back.className='btn ghost';back.textContent='Mostrar controles';
-  const add=document.createElement('button');add.type='button';add.className='btn';add.textContent='Importar print';
-  help.append(msg,add,back);stage.after(help);
-  let timer;const done=()=>{clearTimeout(timer);help.remove();restore()};
-  back.onclick=done;add.onclick=()=>{done();gallery.openImport()};timer=setTimeout(done,12000);
-  toast('Faça o print do aparelho. O painel voltará em 12 segundos.');
- };
- if(typeof navigator.mediaDevices?.getDisplayMedia!=='function'){nativePrint();return}
- let stream=null,preview=null,timer=null,saved=false;
+ const stage=bar.parentElement,notify=message=>buVideoNotice(stage,message);
+ if(typeof navigator.mediaDevices?.getDisplayMedia!=='function'){
+  notify('O navegador deste aparelho não permite capturar a videoaula pelo site. Seus prints anteriores continuam salvos.');return;
+ }
+ bar.dataset.printing='1';
+ let time=null;try{time=player.getCurrentTime()}catch(_){}
+ let stream=null,preview=null,timer=null;
  try{
   stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser'},audio:false,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'});
   if(!active())return;
   const track=stream.getVideoTracks()[0];if(!track)throw new Error('Captura indisponível');
-  const surface=track.getSettings?.().displaySurface;if(surface&&surface!=='browser')throw new Error('Selecione a aba do Banco Unificado');
+  const surface=track.getSettings?.().displaySurface;if(surface&&surface!=='browser')throw new Error('Selecione somente a aba do Banco Unificado.');
+  const handle=track.getCaptureHandle?.();if(handle?.origin&&handle.origin!==location.origin)throw new Error('Selecione a aba do Banco Unificado.');
+  stage.classList.add('bu-video-capturing');
+  try{player.pauseVideo();time=player.getCurrentTime()}catch(_){}
   preview=document.createElement('video');preview.muted=true;preview.playsInline=true;preview.srcObject=stream;
   await Promise.race([preview.play(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Tempo de captura excedido')),5000)})]);
   clearTimeout(timer);
@@ -5111,13 +5131,17 @@ async function buVideoScreenshot(box,bar,player,active,gallery){
   canvas.getContext('2d').drawImage(preview,0,0,canvas.width,canvas.height);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob||!active())throw new Error('Não foi possível gerar a imagem');
-  const filename='videoaula-print-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';saved=true;
+  const filename='videoaula-print-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';
   preview.pause();preview.srcObject=null;preview=null;stream.getTracks().forEach(t=>t.stop());stream=null;
-  let stored=false;try{await gallery.save(blob,filename,time);stored=true}catch(_){}gallery.setTime(null);
-  try{buVideoPrintDownload(blob,filename)}catch(_){}
-  toast(stored?'Print salvo no Banco Unificado!':'Não foi possível salvar no Banco; confira o download.',stored);
- }catch(_){/* A captura nativa continua disponível. */}
- finally{clearTimeout(timer);if(preview){preview.pause();preview.srcObject=null}if(stream)stream.getTracks().forEach(t=>t.stop());if(saved||!active())restore();else nativePrint()}
+  stage.classList.remove('bu-video-capturing');
+  await gallery.save(blob,filename,time,false);
+  notify('Print salvo automaticamente em Prints salvos!');
+ }catch(err){
+  if(active())notify(err?.name==='NotAllowedError'?'Captura não autorizada. Nenhum print foi salvo.':(err?.message?.startsWith('Selecione')?err.message:'Não foi possível capturar ou salvar o print neste navegador.'));
+ }finally{
+  clearTimeout(timer);if(preview){preview.pause();preview.srcObject=null}if(stream)stream.getTracks().forEach(t=>t.stop());
+  stage.classList.remove('bu-video-capturing');delete bar.dataset.printing;
+ }
 }
 function buMountVideoPlayer(box,yt,title,resumePlayback=false){
  if(!box||!yt||!/^[A-Za-z0-9_-]{11}$/.test(yt.id))return;
@@ -5214,7 +5238,8 @@ function buHubVideoRender(){
  const workspace=document.querySelector('.bu-video-workspace'),layoutToggle=workspace?.querySelector('.bu-video-layout-toggle');
  const controls=workspace?.querySelector('.bu-video-speed');if(controls){buWireVideoDrag(controls);if(yt)buVideoPrintGallery(controls.parentElement,yt,e.title)}
  layoutToggle?.addEventListener('click',()=>buVideoLayout(workspace,!workspace.classList.contains('bu-video-expanded')));
- const playVideo=resume=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume);workspace?.querySelector('.bu-video-stage')?.scrollIntoView({block:'start',behavior:'instant'})};
+  let enteredFullscreen=false;workspace?.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===workspace)enteredFullscreen=true;else if(enteredFullscreen&&!document.fullscreenElement){enteredFullscreen=false;buVideoLayout(workspace,false)}});
+ const playVideo=resume=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume);if(workspace?.requestFullscreen&&!document.fullscreenElement)workspace.requestFullscreen().catch(()=>{});};
  $('bu-hub-play')?.addEventListener('click',()=>playVideo(false));
  workspace?.querySelector('.bu-video-resume')?.addEventListener('click',()=>{if(!$('bu-hub-player')?.querySelector('iframe'))playVideo(true)},{once:true});
  const lastButton=$('bu-hub-last-video');lastButton.buRefresh=()=>{const latest=buVideoLatestResume(flat);lastButton.disabled=!latest;lastButton.textContent='Último vídeo'+(latest?' · '+buVideoResumeLabel(latest.resume.time):'')};
