@@ -375,7 +375,19 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-video-workspace.bu-video-expanded .bu-video-speed .bu-video-panel-toggle{display:grid;place-items:center;min-height:34px;font-size:19px;line-height:1;flex:none;touch-action:manipulation}
 .bu-video-workspace.bu-video-expanded .bu-video-stage>.bu-video-speed:not([data-panel-open="true"]){width:38px;min-width:38px;padding:2px;overflow:hidden;background:rgba(20,20,20,.10)}
 .bu-video-workspace.bu-video-expanded .bu-video-speed:not([data-panel-open="true"])>:not(.bu-video-panel-toggle){display:none!important}
-.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-video-gestures-toggle{display:block}
+/* Cinema: engrenagem sempre no centro esquerdo; menu de toque enxuto à direita dela. */
+.bu-video-workspace.bu-video-expanded .bu-video-stage>.bu-video-speed,.bu-video-workspace.bu-video-expanded .bu-video-stage.bu-video-docked-left>.bu-video-speed,.bu-video-workspace.bu-video-expanded .bu-video-stage.bu-video-controls-floating>.bu-video-speed{top:50%;left:max(8px,env(safe-area-inset-left));right:auto;transform:translateY(-50%);width:52px;min-width:52px;max-height:none;padding:0;gap:8px;overflow:visible;background:transparent;border:0;box-shadow:none}
+.bu-video-workspace.bu-video-expanded .bu-video-stage>.bu-video-speed:not([data-panel-open="true"]){width:52px;min-width:52px;padding:0;overflow:visible;background:transparent}
+.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-video-panel-toggle{width:52px;min-height:52px;font-size:27px;border-radius:12px;opacity:.75}
+.bu-video-workspace.bu-video-expanded .bu-video-stage>.bu-video-speed[data-panel-open="true"],.bu-video-workspace.bu-video-expanded .bu-video-stage.bu-video-docked-left>.bu-video-speed[data-panel-open="true"],.bu-video-workspace.bu-video-expanded .bu-video-stage.bu-video-controls-floating>.bu-video-speed[data-panel-open="true"]{left:calc(max(8px,env(safe-area-inset-left)) + 62px);width:clamp(156px,25vw,272px);padding:12px;gap:10px;background:rgba(15,15,15,.82);border:1px solid #ffffff40;border-radius:15px;box-shadow:0 6px 24px #0006}
+.bu-video-workspace.bu-video-expanded .bu-video-speed[data-panel-open="true"]>.bu-video-panel-toggle{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);opacity:1}
+.bu-video-workspace.bu-video-expanded .bu-video-speed>:not(.bu-video-panel-toggle):not(.bu-video-speed-controls):not(.bu-video-layout-toggle){display:none!important}
+.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-video-speed-controls{gap:8px}
+.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-video-speed-controls output{font-size:1.25rem;padding:3px}
+.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-speed-step{min-height:60px;font-size:2rem;background:#ffffff20;border-color:#ffffff38;border-radius:10px}
+.bu-video-workspace.bu-video-expanded .bu-video-speed .bu-video-layout-toggle{min-height:54px;font-size:.95rem;background:#ffffff20;border-color:#ffffff38;border-radius:10px;padding:6px}
+.bu-video-workspace.bu-video-expanded .bu-video-speed button:disabled{opacity:.4}
+
 .bu-video-workspace.bu-video-expanded .bu-video-stage.bu-video-gestures-ready:not(.bu-video-gestures-off)>.bu-video-gesture-surface{display:block;position:absolute;z-index:4;inset:13% 4% 21%;background:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:default}
 .bu-video-gesture-hud{position:absolute;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;background:#111b;color:#fff;border-radius:10px;padding:9px 15px;font-weight:800;font-size:1rem;text-align:center;white-space:nowrap}
 .bu-video-workspace.bu-video-expanded .bu-video-print-gallery:not([open]){background:rgba(20,20,20,.18);color:#fff;border-color:#fff3;text-shadow:0 1px 3px #000,0 0 2px #000}
@@ -4880,7 +4892,7 @@ function avisos(){const a=[],d=srsDue().length,p=pendingErr().length,ms=LS.get(P
 
 
 /* ---------- Videoaulas: trilhas salvas e acervo ---------- */
-let vidMode='principal';
+let vidMode=LS.get(P+'videoMode','principal');if(!['principal','paraiba','acervo'].includes(vidMode))vidMode='principal';
 const vidStudyKey=()=>P+'vtrilhaDone';
 const vidStudyDone=()=>{const v=LS.get(vidStudyKey(),{});return v&&typeof v==='object'&&!Array.isArray(v)?v:{}};
 const vidTrailGroups=mode=>Array.isArray(VIDS?.trilhas?.[mode]?.grupos)?VIDS.trilhas[mode].grupos:[];
@@ -4972,6 +4984,7 @@ function buVideoSpeedBar(layout=false,yt=null){
 function buSetVideoPanel(bar,open){
  if(!bar)return;
  bar.dataset.panelOpen=String(open);
+ if(open)bar.buPauseForMenu?.();
  const button=bar.querySelector('.bu-video-panel-toggle');
  if(button){button.textContent=open?'×':'⚙';button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Recolher controles da videoaula':'Abrir controles da videoaula');button.title=open?'Recolher controles':'Abrir controles'}
 }
@@ -5079,13 +5092,13 @@ function buWireVideoGestures(stage,bar,actions){
  const measure=e=>{
   if(!drag||drag.id!==e.pointerId)return null;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=30){const ax=Math.abs(dx),ay=Math.abs(dy);drag.axis=ax>=18&&ay>=18&&Math.min(ax,ay)/Math.max(ax,ay)>=.60?'speed':ax>=ay?'seek':'volume'}
-  if(!drag.axis)return null;
+  if(!drag.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=30){const ax=Math.abs(dx),ay=Math.abs(dy);drag.axis=ax>=18&&ay>=18&&Math.min(ax,ay)/Math.max(ax,ay)>=.60?'ignore':ax>=ay?'seek':'volume'}
+  if(!drag.axis||drag.axis==='ignore')return null;
   const distance=drag.axis==='seek'?dx:-dy;
   if(Math.abs(distance)<30)return {axis:drag.axis,delta:0};
-  return {axis:drag.axis,delta:drag.axis==='speed'?Math.sign(distance):buVideoGestureDelta(distance,drag.axis==='seek'?120:100)};
+  return {axis:drag.axis,delta:buVideoGestureDelta(distance,drag.axis==='seek'?120:100)};
  };
- const label=({axis,delta})=>axis==='speed'?(delta>0?'Aumentar velocidade':'Diminuir velocidade'):axis==='seek'?(delta>0?'Avançar +':'Voltar −')+Math.abs(delta)+'s':(delta>0?'Volume +':'Volume −')+Math.abs(delta)+'%';
+ const label=({axis,delta})=>axis==='seek'?(delta>0?'Avançar +':'Voltar −')+Math.abs(delta)+'s':(delta>0?'Volume +':'Volume −')+Math.abs(delta)+'%';
  surface.addEventListener('pointermove',e=>{const move=measure(e);if(!move)return;if(move.delta)show(label(move));else clear()});
  surface.addEventListener('pointerup',e=>{
   if(!drag||drag.id!==e.pointerId)return;
@@ -5093,8 +5106,8 @@ function buWireVideoGestures(stage,bar,actions){
   drag=null;
   if(!enabled||!actions.ready()){clear();return}
   if(move?.delta){
-   const result=move.axis==='speed'?actions.speed(move.delta):move.axis==='seek'?actions.seek(move.delta):actions.volume(move.delta);
-   if(Number.isFinite(result))show(move.axis==='speed'?'Velocidade '+result.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×':move.axis==='seek'?'Posição '+buVideoResumeLabel(result):'Volume '+result+'%');
+   const result=move.axis==='seek'?actions.seek(move.delta):actions.volume(move.delta);
+   if(Number.isFinite(result))show(move.axis==='seek'?'Posição '+buVideoResumeLabel(result):'Volume '+result+'%');
    else show('Controle indisponível');
    hideLater();
   }else if(tap){const result=actions.tap();if(result){show(result);hideLater()}else clear()}
@@ -5222,11 +5235,11 @@ async function buVideoScreenshot(box,bar,player,active,gallery){
   stage.classList.remove('bu-video-capturing');delete bar.dataset.printing;
  }
 }
-function buMountVideoPlayer(box,yt,title,resumePlayback=false){
+function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true){
  if(!box||!yt||!/^[A-Za-z0-9_-]{11}$/.test(yt.id))return;
  buVideoFlushActive();
  const previous=buVideoResumeRead(yt),start=Math.max(0,Math.floor(resumePlayback&&previous?previous.time:Number(yt.seconds)||0));
- const iframe=document.createElement('iframe'),params=new URLSearchParams({autoplay:'1',rel:'0',enablejsapi:'1'});
+ const iframe=document.createElement('iframe'),params=new URLSearchParams({autoplay:autoplay?'1':'0',rel:'0',enablejsapi:'1'});
  if(/^https?:$/.test(location.protocol))params.set('origin',location.origin);
  if(start)params.set('start',String(start));
  iframe.src='https://www.youtube-nocookie.com/embed/'+yt.id+'?'+params;
@@ -5249,6 +5262,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=false){
  const persist=()=>{if(lastSample===null||lastSaved===lastSample&&lastSavedEnded===ended)return;if(LS.set(resumeKey,{time:lastSample,ended,updatedAt:Date.now()})){lastSaved=lastSample;lastSavedEnded=ended;lastSaveAt=Date.now();document.getElementById('bu-hub-last-video')?.buRefresh?.()}else if(!saveWarned){saveWarned=true;toast('Não foi possível salvar a posição do vídeo.')}};
  const sample=(force=false)=>{if(ready&&active()&&player&&played){try{const time=player.getCurrentTime();if(Number.isFinite(time)&&time>=0){if(Math.abs(time-start)>=1||advanced||ended){advanced=true;lastSample=Math.floor(time)}}}catch(_){}}if(force||Date.now()-lastSaveAt>=5000)persist()};
  const flush=()=>sample(true);
+ bar.buPauseForMenu=()=>{if(ready&&!failed&&active()){try{player.pauseVideo();flush()}catch(_){}}};
  buVideoActiveCheckpoint=flush;
  const onVisibility=()=>{if(document.hidden)flush()};
  const cleanup=()=>{if(cleaned)return;cleaned=true;flush();clearTimeout(timeout);clearInterval(volumeTimer);document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',flush);if(buVideoActiveCheckpoint===flush)buVideoActiveCheckpoint=null};
@@ -5277,13 +5291,13 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=false){
  minus.onclick=()=>step(-1);plus.onclick=()=>step(1);
  const seek=delta=>{if(!active()||!ready||failed)return;try{const at=player.getCurrentTime(),duration=player.getDuration();if(!Number.isFinite(at)||!Number.isFinite(duration)||duration<=0)return;const target=Math.max(0,Math.min(duration,at+delta));player.seekTo(target,true);return target}catch(_){fail()}};
  seeks.forEach(b=>b.onclick=()=>seek(Number(b.dataset.seekStep)));
- const gestures=buWireVideoGestures(bar.parentElement,bar,{ready:()=>ready&&!failed&&active(),seek,volume:volumeStep,speed:step,tap:()=>{try{const state=player.getPlayerState();if(state===1||state===3){player.pauseVideo();return 'Pausado'}player.playVideo();return 'Reproduzindo'}catch(_){return null}}});gestures.ready(false);
+ const gestures=buWireVideoGestures(bar.parentElement,bar,{ready:()=>ready&&!failed&&active()&&bar.dataset.panelOpen!=='true',seek,volume:volumeStep,tap:()=>{try{const state=player.getPlayerState();if(state===1||state===3){player.pauseVideo();return 'Pausado'}player.playVideo();return 'Reproduzindo'}catch(_){return null}}});gestures.ready(false);
  print.onclick=()=>{if(ready&&!failed&&active()){flush();buVideoScreenshot(box,bar,player,active,printGallery)}};
  resumeButton.onclick=()=>{if(!previous||!ready||failed||!active())return;try{const duration=player.getDuration();const target=Number.isFinite(duration)&&duration>0?Math.min(previous.time,Math.max(0,duration-1)):previous.time;player.seekTo(target,true);player.playVideo();played=true;advanced=true;ended=false;lastSample=Math.floor(target);persist()}catch(_){toast('Não foi possível retomar o vídeo.')}};
  timeout=setTimeout(fail,20000);
  buVideoApi().then(YT=>{if(!active()||failed){cleanup();return}try{
   player=new YT.Player(iframe,{events:{
-   onReady:e=>{if(!active()||failed){cleanup();return}player=e.target;ready=true;clearTimeout(timeout);sync(player);if(!failed){gestures.ready(true);syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000)}},
+   onReady:e=>{if(!active()||failed){cleanup();return}player=e.target;ready=true;clearTimeout(timeout);if(bar.dataset.panelOpen==='true'&&bar.closest('.bu-video-expanded'))bar.buPauseForMenu();sync(player);if(!failed){gestures.ready(true);syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000)}},
    onPlaybackRateChange:e=>{if(ready&&!failed){
      const auto=restoredTarget!==null&&(e.data===restoredTarget||Date.now()<restoreUntil);
      if(restoredTarget!==null&&(e.data===restoredTarget||Date.now()>=restoreUntil))restoredTarget=null;
@@ -5292,7 +5306,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=false){
      else {requestedRate=null;if(!auto&&!waiting)rememberRate(e.data);}
      sync(e.target,e.data);
     }},
-   onStateChange:e=>{if(!ready||failed)return;if(e.data===1){played=true;ended=false}if(e.data===0){played=true;ended=true}if(e.data===0||e.data===2)sample(true);sync(e.target);syncVolume()},
+   onStateChange:e=>{if(!ready||failed)return;if(e.data===1){played=true;ended=false;if(bar.dataset.panelOpen==='true'&&bar.closest('.bu-video-expanded'))bar.buPauseForMenu()}if(e.data===0){played=true;ended=true}if(e.data===0||e.data===2)sample(true);sync(e.target);syncVolume()},
    onError:()=>fail()
   }});
  }catch(_){fail()}}).catch(fail);
@@ -5301,9 +5315,10 @@ let buHubVideoSelection='',buHubVideoMode='',buHubLegacyVideos=false;
 function buHubYouTube(url){
  try{const u=new URL(url);if(u.hostname!=='www.youtube.com'||u.pathname!=='/watch')return null;const id=u.searchParams.get('v');if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return null;const t=u.searchParams.get('t')||u.searchParams.get('start')||'',seconds=/^\d+$/.test(t)?Number(t):/^(\d+)s$/.test(t)?Number(t.slice(0,-1)):0;return {id,seconds}}catch(_){return null}
 }
-function buHubVideoRender(){
+function buHubVideoRender(restore=false){
  buVideoFlushActive();
  const mode=vidMode,pb=mode==='paraiba',library=mode==='acervo',seen=LS.get(P+'vseen',{}),done=vidStudyDone(),all=VIDS?.videos||[],filter=LS.get(P+'vfil','');
+ LS.set(P+'videoMode',mode);
  const watched=e=>library?!!seen[e.key]:!!done[e.key];
  let groups;
  if(library){
@@ -5312,7 +5327,9 @@ function buHubVideoRender(){
  }else groups=vidTrailGroups(mode).map((g,k)=>({title:g.title,reason:g.reason,entries:(g.items||[]).map(i=>({key:vidTrailId(mode,i),title:i.title,url:i.url,meta:pb?'Vídeo '+i.n+' · '+i.duration:i.kind==='r'?'Leitura oficial':i.kind==='t'?'Teoria escrita':i.label||'Videoaula',note:pb?i.note:i.description,extra:i.extra||[],skip:pb&&k===3,i}))}));
  const flat=groups.flatMap(g=>g.entries);
  if(!flat.length){if(library)return vidLibraryRender();return vidStudyRender()}
- if(buHubVideoMode!==mode||!flat.some(e=>e.key===buHubVideoSelection)){buHubVideoSelection=(flat.find(e=>!e.skip&&!watched(e))||flat[0]).key;buHubVideoMode=mode}
+ const selectionKey=P+'videoSelection:'+mode;
+ if(buHubVideoMode!==mode||!flat.some(e=>e.key===buHubVideoSelection)){buHubVideoSelection=(flat.find(e=>e.key===LS.get(selectionKey,''))||flat.find(e=>!e.skip&&!watched(e))||flat[0]).key;buHubVideoMode=mode}
+ LS.set(selectionKey,buHubVideoSelection);
  const e=flat.find(v=>v.key===buHubVideoSelection),current=flat.indexOf(e),activeGroup=groups.find(g=>g.entries.includes(e)),yt=buHubYouTube(e.url),doneCount=flat.filter(v=>!v.skip&&watched(v)).length,n=flat.filter(v=>!v.skip).length;
  const player=yt?'<div class="bu-video-stage">'+buVideoSpeedBar(true,yt)+'<div class="bu-video-player" id="bu-hub-player"><img src="https://i.ytimg.com/vi/'+yt.id+'/hqdefault.jpg" alt="" loading="lazy"><button class="bu-video-play" id="bu-hub-play" aria-label="Reproduzir '+esc(e.title)+'"><span>▶</span></button></div></div>':'<div class="bu-video-reading"><b>'+(e.i?.kind==='r'?'Leitura oficial':e.i?.kind==='t'?'Teoria escrita':'Material externo')+'</b><p class="mut">'+(e.i?.kind==='t'?'Leia o conteúdo completo pelo botão abaixo, dentro do Banco Unificado.':'Abra o material no link abaixo.')+'</p></div>';
  const check=e.skip||e.i?.kind==='t'?'':'<label class="bu-vtrail-check"><input type="checkbox" id="bu-hub-video-done" '+(watched(e)?'checked':'')+'> '+(library?'Já assisti':pb?'Já assisti aos trechos recomendados':'Concluí esta etapa')+'</label>';
@@ -5338,7 +5355,7 @@ function buHubVideoRender(){
  layoutToggle?.addEventListener('click',()=>buVideoLayout(workspace,!workspace.classList.contains('bu-video-expanded')));
   let enteredFullscreen=false;workspace?.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===workspace)enteredFullscreen=true;else if(enteredFullscreen&&!document.fullscreenElement){enteredFullscreen=false;buVideoLayout(workspace,false)}});
  const playVideo=resume=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume);if(workspace?.requestFullscreen&&!document.fullscreenElement)workspace.requestFullscreen().catch(()=>{});};
- $('bu-hub-play')?.addEventListener('click',()=>playVideo(false));
+ $('bu-hub-play')?.addEventListener('click',()=>playVideo(true));
  workspace?.querySelector('.bu-video-resume')?.addEventListener('click',()=>{if(!$('bu-hub-player')?.querySelector('iframe'))playVideo(true)},{once:true});
  const lastButton=$('bu-hub-last-video');lastButton.buRefresh=()=>{const latest=buVideoLatestResume(flat);lastButton.disabled=!latest;lastButton.textContent='Último vídeo'+(latest?' · '+buVideoResumeLabel(latest.resume.time):'')};
  lastButton.onclick=()=>{buVideoFlushActive();const latest=buVideoLatestResume(flat);if(!latest)return;buHubVideoSelection=latest.entry.key;buHubVideoRender();document.querySelector('.bu-video-resume')?.click()};
@@ -5349,13 +5366,14 @@ function buHubVideoRender(){
   const marker=[...document.querySelectorAll('[data-hub-video-mark]')].find(b=>b.dataset.hubVideoMark===e.key);if(marker)marker.textContent=ev.target.checked?'✓':'';
   const count=flat.filter(v=>!v.skip&&watched(v)).length;$('bu-hub-video-progress').textContent=count+'/'+n+' concluídas';const b=$('bu-hub-vcontinue');b.disabled=!flat.some(v=>!v.skip&&!watched(v));b.textContent=count?'Continuar de onde parei':'Comece por aqui';
  });
+ if(restore&&yt&&buVideoResumeRead(yt))buMountVideoPlayer($('bu-hub-player'),yt,e.title,true,false);
 }
-function vidRender(){return buHubVideoRender()}
+function vidRender(restore=false){return buHubVideoRender(restore)}
 
 /* ---------- vídeos (YouTube) ---------- */
 let VIDS=null;
 async function loadVids(){if(VIDS)return VIDS;try{const r=await fetch('dados/videos.json?conferencia=videos4',{cache:'no-cache'});VIDS=r.ok?await r.json():{videos:[]}}catch(e){VIDS={videos:[]}}VIDS.videos=(VIDS.videos||[]).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id||''));return VIDS}
-function videosPage(){pageWrap('','Vídeos','<p class="mut">Carregando…</p>');loadVids().then(()=>{if(location.hash==='#videos')vidRender()}).catch(e=>{console.error('videos',e);pageWrap('','Vídeos','<p class="mut">Não consegui carregar os vídeos agora.</p>')})}
+function videosPage(){pageWrap('','Vídeos','<p class="mut">Carregando…</p>');loadVids().then(()=>{if(location.hash==='#videos')vidRender(true)}).catch(e=>{console.error('videos',e);pageWrap('','Vídeos','<p class="mut">Não consegui carregar os vídeos agora.</p>')})}
 function vidLibraryRender(){const vs=VIDS.videos,seen=LS.get(P+'vseen',{}),f=LS.get(P+'vfil','');
   const ms=[...new Set(vs.map(v=>v.materia||'Outros'))].sort(),l=vs.filter(v=>!f||(v.materia||'Outros')===f);
   const body=!vs.length?`<div class="card"><p><b>Ainda não há vídeos.</b></p><p class="mut">O Claude ou o ChatGPT vão incluir aulas do YouTube aqui, separadas por matéria e assunto. É só pedir: "inclua um vídeo sobre … no Banco Unificado".</p></div>`
@@ -6426,6 +6444,7 @@ function buTrilhaPage(){
 
 const PAGES={home,'material-especifico':()=>buMaterialPage(2),'material-basico':()=>buMaterialPage(1),'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
+  buVideoFlushActive();
   // Não deixe uma sessão temática antiga continuar ao reabrir ou sair da tela.
   buTemaDispose();window.BUPosSim?.dispose();window.BUAulaEscrita?.dispose();
   BU_QFOCUS=false;document.body.classList.remove('bu-qfocus','bu-qfocus-corrected');
