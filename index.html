@@ -293,10 +293,17 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-video-speed button:disabled{opacity:.45;cursor:default}
 .bu-video-speed .bu-video-drag{min-height:30px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:.72rem;cursor:grab;touch-action:none;user-select:none}
 .bu-video-speed .bu-video-drag:active{cursor:grabbing}
-.bu-video-speed-controls,.bu-video-seek-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.bu-video-speed .bu-speed-step,.bu-video-speed .bu-video-seek{min-width:0;min-height:44px;touch-action:manipulation}
+.bu-video-speed-controls,.bu-video-seek-controls,.bu-video-volume-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.bu-video-speed .bu-speed-step,.bu-video-speed .bu-video-seek,.bu-video-speed .bu-volume-step{min-width:0;min-height:44px;touch-action:manipulation}
 .bu-video-speed .bu-speed-step{font-size:1.35rem}
 .bu-video-speed .bu-video-seek{font-size:.78rem}
+.bu-video-speed .bu-volume-step{font-size:1.15rem}
+.bu-video-speed [data-volume-output]{font-size:.8rem;white-space:nowrap}
+.bu-video-controls-floating .bu-video-volume-controls{grid-column:1/-1;grid-template-columns:1fr minmax(64px,1.4fr) 1fr;align-items:center}
+.bu-video-controls-floating .bu-video-volume-controls output{grid-column:2;grid-row:1}
+.bu-video-controls-floating [data-volume-step="-10"]{grid-column:1;grid-row:1}
+.bu-video-controls-floating [data-volume-step="10"]{grid-column:3;grid-row:1}
+@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating) .bu-video-volume-controls{grid-column:1/-1;grid-template-columns:1fr minmax(64px,1.4fr) 1fr;align-items:center}.bu-video-stage:not(.bu-video-controls-floating) .bu-video-volume-controls output{grid-column:2;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating) [data-volume-step="-10"]{grid-column:1;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating) [data-volume-step="10"]{grid-column:3;grid-row:1}}
 .bu-video-speed output{grid-column:1/-1;grid-row:1;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
 .bu-video-speed small{color:var(--mut);font-size:.72rem;text-align:center;overflow-wrap:break-word}
 .bu-video-speed small:empty{display:none}
@@ -4883,7 +4890,7 @@ function vidStudyRender(){
 // Controles externos ao iframe: usa exclusivamente a API oficial do YouTube.
 let buVideoApiPromise=null,buVideoFrameSeq=0;
 function buVideoSpeedBar(layout=false){
- return '<div class="bu-video-speed" role="group" aria-label="Controles da videoaula"><button type="button" class="bu-video-drag" aria-label="Arrastar controles; toque para voltar à posição inicial; setas para mover" title="Arraste para mover; toque para restaurar" disabled>⠿ Mover</button><div class="bu-video-speed-controls" role="group" aria-label="Velocidade"><output aria-live="polite">1×</output><button type="button" class="bu-speed-step" data-speed-step="-1" aria-label="Diminuir velocidade" disabled>−</button><button type="button" class="bu-speed-step" data-speed-step="1" aria-label="Aumentar velocidade" disabled>+</button></div><div class="bu-video-seek-controls" role="group" aria-label="Posição do vídeo"><button type="button" class="bu-video-seek" data-seek-step="-10" aria-label="Voltar 10 segundos" disabled>↶ 10s</button><button type="button" class="bu-video-seek" data-seek-step="10" aria-label="Avançar 10 segundos" disabled>10s ↷</button></div><small role="status">Dê play</small>'+(layout?'<button type="button" class="bu-video-layout-toggle" aria-expanded="true" aria-controls="bu-hub-video-list">Ampliar vídeo</button>':'')+'</div>';
+ return '<div class="bu-video-speed" role="group" aria-label="Controles da videoaula"><button type="button" class="bu-video-drag" aria-label="Arrastar controles; toque para voltar à posição inicial; setas para mover" title="Arraste para mover; toque para restaurar" disabled>⠿ Mover</button><div class="bu-video-speed-controls" role="group" aria-label="Velocidade"><output data-speed-output aria-live="polite">1×</output><button type="button" class="bu-speed-step" data-speed-step="-1" aria-label="Diminuir velocidade" disabled>−</button><button type="button" class="bu-speed-step" data-speed-step="1" aria-label="Aumentar velocidade" disabled>+</button></div><div class="bu-video-seek-controls" role="group" aria-label="Posição do vídeo"><button type="button" class="bu-video-seek" data-seek-step="-10" aria-label="Voltar 10 segundos" disabled>↶ 10s</button><button type="button" class="bu-video-seek" data-seek-step="10" aria-label="Avançar 10 segundos" disabled>10s ↷</button></div><div class="bu-video-volume-controls" role="group" aria-label="Volume"><output data-volume-output aria-label="Volume atual" aria-live="polite">🔊 —</output><button type="button" class="bu-volume-step" data-volume-step="-10" aria-label="Diminuir volume em 10 pontos percentuais" title="Diminuir volume" disabled>−</button><button type="button" class="bu-volume-step" data-volume-step="10" aria-label="Aumentar volume em 10 pontos percentuais" title="Aumentar volume" disabled>+</button></div><small role="status">Dê play</small>'+(layout?'<button type="button" class="bu-video-layout-toggle" aria-expanded="true" aria-controls="bu-hub-video-list">Ampliar vídeo</button>':'')+'</div>';
 }
 function buVideoLayout(workspace,expanded){
  if(!workspace)return;
@@ -4933,12 +4940,16 @@ function buMountVideoPlayer(box,yt,title){
  let bar=box.previousElementSibling;
  if(!bar?.classList.contains('bu-video-speed')){const stage=document.createElement('div');stage.className='bu-video-stage';box.before(stage);stage.innerHTML=buVideoSpeedBar();stage.appendChild(box);bar=box.previousElementSibling}
  buWireVideoDrag(bar);
- const minus=bar.querySelector('[data-speed-step="-1"]'),plus=bar.querySelector('[data-speed-step="1"]'),out=bar.querySelector('output'),status=bar.querySelector('[role="status"]'),seeks=[...bar.querySelectorAll('[data-seek-step]')];
+ const minus=bar.querySelector('[data-speed-step="-1"]'),plus=bar.querySelector('[data-speed-step="1"]'),out=bar.querySelector('[data-speed-output]'),status=bar.querySelector('[role="status"]'),seeks=[...bar.querySelectorAll('[data-seek-step]')],volOut=bar.querySelector('[data-volume-output]'),volMinus=bar.querySelector('[data-volume-step="-10"]'),volPlus=bar.querySelector('[data-volume-step="10"]');
  status.textContent='Conectando…';
- let player=null,rates=[],rate=1,ready=false,failed=false,timeout;
+ let player=null,rates=[],rate=1,ready=false,failed=false,timeout,volumeTimer=null,volume=null,muted=false;
  const active=()=>iframe.isConnected&&bar.isConnected;
  const buttons=()=>{out.textContent=rate.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×';minus.disabled=!ready||!rates.some(r=>r<rate);plus.disabled=!ready||!rates.some(r=>r>rate);seeks.forEach(b=>b.disabled=!ready)};
- const fail=()=>{if(!active()||failed)return;failed=true;ready=false;clearTimeout(timeout);status.textContent='Use os controles do YouTube';buttons()};
+ const volumeButtons=()=>{const value=muted?0:volume;const label=value===null?'🔊 —':(value===0?'🔇 ':'🔊 ')+Math.round(value)+'%';if(volOut.textContent!==label)volOut.textContent=label;volMinus.disabled=!ready||value===null||value<=0;volPlus.disabled=!ready||value===null||value>=100};
+ const syncVolume=()=>{if(!active()||!ready||failed)return;try{const value=player.getVolume();volume=Number.isFinite(value)?Math.max(0,Math.min(100,value)):null;muted=volume!==null&&typeof player.isMuted==='function'&&player.isMuted();}catch(_){volume=null;muted=false}volumeButtons()};
+ const volumeStep=delta=>{if(!active()||!ready||failed)return;syncVolume();if(volume===null)return;try{const target=Math.max(0,Math.min(100,(muted?0:volume)+delta));if(muted&&target===0)return;player.setVolume(target);if(muted&&target>0)player.unMute();syncVolume()}catch(_){volume=null;muted=false;volumeButtons()}};
+ volMinus.onclick=()=>volumeStep(-10);volPlus.onclick=()=>volumeStep(10);
+ const fail=()=>{if(!active()||failed)return;failed=true;ready=false;clearTimeout(timeout);clearInterval(volumeTimer);volume=null;muted=false;volumeButtons();status.textContent='Use os controles do YouTube';buttons()};
  const sync=(p,actual)=>{if(!active()||failed)return;try{
   const current=actual??p.getPlaybackRate();if(Number.isFinite(current)&&current>0)rate=current;
   rates=[...new Set(p.getAvailablePlaybackRates()||[])].filter(r=>Number.isFinite(r)&&r>0).sort((a,b)=>a-b);
@@ -4951,9 +4962,9 @@ function buMountVideoPlayer(box,yt,title){
  timeout=setTimeout(fail,20000);
  buVideoApi().then(YT=>{if(!active()||failed)return;try{
   player=new YT.Player(iframe,{events:{
-   onReady:e=>{if(!active()||failed)return;player=e.target;ready=true;clearTimeout(timeout);sync(player)},
+   onReady:e=>{if(!active()||failed)return;player=e.target;ready=true;clearTimeout(timeout);sync(player);if(!failed){syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){clearInterval(volumeTimer);return}syncVolume()},1000)}},
    onPlaybackRateChange:e=>{if(ready)sync(e.target,e.data)},
-   onStateChange:e=>{if(ready)sync(e.target)},
+   onStateChange:e=>{if(ready){sync(e.target);syncVolume()}},
    onError:()=>fail()
   }});
  }catch(_){fail()}}).catch(fail);
