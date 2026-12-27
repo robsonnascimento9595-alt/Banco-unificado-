@@ -2022,6 +2022,49 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
  #app .bu-course .bu-course-actions>.btn,#app .bu-course .bu-course-actions>.sm,#app .bu-course .bu-course-mark>.sm{padding:7px 9px;font-size:12px;min-height:40px}
  .bu-course-theme-actions>#bu-tematica-start{flex-basis:100%}
 }
+
+/* Blocos de estudo: a cor acompanha o conteúdo inteiro, não apenas a linha selecionada. */
+[data-bu-block-tone="1"]{--bu-block-color:#397bd6;--bu-block-soft:#edf4ff;--bu-block-strong:#dceaff;--bu-block-night:#26384d}
+[data-bu-block-tone="2"]{--bu-block-color:#9366d4;--bu-block-soft:#f5efff;--bu-block-strong:#e9dcfb;--bu-block-night:#342b48}
+[data-bu-block-tone="3"]{--bu-block-color:#168aa7;--bu-block-soft:#eaf7fb;--bu-block-strong:#d6edf4;--bu-block-night:#183b46}
+[data-bu-block-tone="4"]{--bu-block-color:#b97b16;--bu-block-soft:#fff6e6;--bu-block-strong:#f9e8c5;--bu-block-night:#41351f}
+[data-bu-block-tone="5"]{--bu-block-color:#bd5b89;--bu-block-soft:#fff0f6;--bu-block-strong:#f8dce9;--bu-block-night:#442a3a}
+:root[data-theme=dark] [data-bu-block-tone]{--bu-block-soft:var(--bu-block-night);--bu-block-strong:color-mix(in srgb,var(--bu-block-color) 25%,var(--card))}
+.bu-video-list .bu-video-block[data-bu-block-tone]{margin:4px 9px 9px;border:1px solid var(--bu-block-color);border-left:3px solid var(--bu-block-color);border-radius:9px;background:var(--bu-block-soft);background:color-mix(in srgb,var(--bu-block-color) 7%,var(--card));overflow:hidden}
+.bu-video-list .bu-video-block[data-bu-block-tone]>summary{background:var(--bu-block-soft);background:color-mix(in srgb,var(--bu-block-color) 13%,var(--card));padding:11px 10px;min-height:52px}
+.bu-video-block[data-bu-block-tone]>summary:before{color:var(--ink)}
+.bu-video-block[data-bu-block-tone] .bu-video-block-row{background:transparent;border-bottom:1px solid color-mix(in srgb,var(--bu-block-color) 22%,var(--line))}
+.bu-video-block[data-bu-block-tone] .bu-video-block-row[aria-current="true"]{background:var(--bu-block-strong);border-left-color:var(--bu-block-color)}
+.bu-video-block[data-bu-block-tone] .bu-video-block-row:hover{background:var(--bu-block-strong)}
+.bu-video-block[data-bu-block-tone] .bu-video-optional{background:var(--bu-block-soft);background:color-mix(in srgb,var(--bu-block-color) 10%,var(--card));border-top:1px solid color-mix(in srgb,var(--bu-block-color) 25%,var(--line))}
+.bu-video-list .bu-video-block[data-bu-block-tone] .bu-video-optional>summary{background:transparent;color:var(--ink)}
+.bu-video-compact-info{padding:14px 15px;display:grid;gap:8px}
+.bu-video-compact-info h3{margin:0;font-size:clamp(16px,2.05vw,19px);line-height:1.32;overflow-wrap:anywhere}
+.bu-video-compact-info .bu-video-block-caption{margin:0!important;line-height:1.35;font-size:.76rem}
+.bu-video-meta{font-size:.83rem;line-height:1.35;display:block}
+.bu-video-main-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+#app .bu-video-main-actions>.bu-video-main-action{display:flex;flex:1 1 100px;align-items:center;justify-content:center;margin:0;min-width:0;min-height:41px;padding:8px 8px;line-height:1.25;font-size:.83rem;font-weight:750;white-space:normal;text-decoration:none;text-align:center;border-radius:8px;box-shadow:none}
+.bu-video-completion{padding:1px 0 2px;min-width:0}
+.bu-video-compact-info .bu-video-completion .bu-vtrail-check{margin:0;padding:8px 0 2px;line-height:1.35;font-size:.84rem}
+.bu-video-compact-info .bu-video-completion p{margin:2px 0;font-size:.8rem}
+.bu-video-compact-footer{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+#app .bu-video-compact-footer>.sm{min-height:34px;margin:0;padding:6px 9px;border-radius:7px;background:var(--bg);color:var(--g7);border:1px solid var(--line);font-size:.77rem;font-weight:750}
+.bu-video-more{flex:1 1 140px;min-width:0}
+.bu-video-more>summary,.bu-video-more-note>summary{cursor:pointer;color:var(--g7);font-weight:750;font-size:.77rem;min-height:34px;padding:7px 9px;display:list-item;list-style-position:inside}
+.bu-video-more[open]{flex-basis:100%;border:1px solid var(--line);border-radius:8px;padding:3px;overflow:hidden}
+.bu-video-secondary-actions{display:flex;gap:6px;flex-wrap:wrap;padding:6px}
+#app .bu-video-secondary-actions .btn,#app .bu-video-secondary-actions .sm{font-size:.77rem;min-height:35px;margin:0;padding:6px 8px;white-space:normal;line-height:1.3;box-shadow:none}
+.bu-video-secondary-actions .bu-vtrail-links{display:flex;gap:6px;flex-wrap:wrap;width:100%;margin:0!important}
+.bu-video-more-note{border-top:1px solid var(--line)}
+.bu-video-more-note>div{padding:0 9px 9px}.bu-video-more-note p{font-size:.78rem;margin:5px 0;color:var(--mut)}
+.bu-video-alert{margin:0;font-size:.78rem;color:var(--bad);font-weight:700}
+@media(max-width:650px){.bu-video-compact-info{padding:12px}.bu-video-main-actions{gap:5px}#app .bu-video-main-actions>.bu-video-main-action{flex-basis:86px;padding:7px 6px;font-size:.79rem}}
+/* A mesma identificação de bloco na trilha, com o cabeçalho selecionado mais marcado. */
+#app .bu-course-topic[data-bu-block-tone]{margin-bottom:5px;border:1px solid color-mix(in srgb,var(--bu-block-color) 45%,var(--line));border-left:3px solid var(--bu-block-color);background:var(--bu-block-soft);background:color-mix(in srgb,var(--bu-block-color) 7%,var(--card))}
+#app .bu-course-topic[data-bu-block-tone][aria-current=page]{border-color:var(--bu-block-color);background:var(--bu-block-strong)}
+#app .bu-course-topic[data-bu-block-tone][aria-current=page] .bu-course-topic-num{background:var(--bu-block-color);border-color:var(--bu-block-color);color:white}
+#app .bu-course-panel[data-bu-block-tone]{border-top:3px solid var(--bu-block-color)}
+
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -5367,6 +5410,10 @@ function buPrincipalVideoMarker(e,done){
  if(e.series&&done[e.stageKey]&&!done[e.progressKey])return '✓ etapa';
  return buPrincipalVideoWatched(e,done)?'✓':'';
 }
+function buBlockTone(number){
+ const n=Number(String(number||'').split('.')[1])||1;
+ return 1+((Math.max(1,n)-1)%5);
+}
 function buVideoBlockCaption(block){return (block.number?'Bloco '+block.number+' · ':'')+block.title;}
 function buPrincipalVideoList(groups,activeGroup,e,done){
  return groups.map(g=>'<details class="bu-video-cycle" '+(g===activeGroup?'open':'')+'><summary>'+esc(g.title)+' <small class="mut">('+g.blocks.length+' blocos)</small></summary>'+g.blocks.map(b=>{
@@ -5377,11 +5424,24 @@ function buPrincipalVideoList(groups,activeGroup,e,done){
   }).join('');
   const optional=b.entries.filter(v=>v.extra.length);
   const extras=optional.length?'<details class="bu-video-optional"><summary>Materiais de apoio / opcionais ('+optional.reduce((n,v)=>n+v.extra.length,0)+')</summary>'+optional.map(v=>'<div><b>'+esc(v.stageTitle)+'</b>'+v.extra.map(([t,u])=>vidTrailLink(u,t,'sm ghost')).join('')+'</div>').join('')+'</details>':'';
-  return '<details class="bu-video-block" '+(b.entries.includes(e)?'open':'')+'><summary><span><b>'+esc(buVideoBlockCaption(b))+'</b><small>'+esc(b.subject)+'</small></span><small data-bu-video-block-count="'+esc(b.id)+'">'+b.entries.filter(v=>buPrincipalVideoWatched(v,done)).length+'/'+b.entries.length+'</small></summary>'+rows+extras+'</details>';
+  return '<details class="bu-video-block" data-bu-block-tone="'+buBlockTone(b.number)+'" '+(b.entries.includes(e)?'open':'')+'><summary><span><b>'+esc(buVideoBlockCaption(b))+'</b><small>'+esc(b.subject)+'</small></span><small data-bu-video-block-count="'+esc(b.id)+'">'+b.entries.filter(v=>buPrincipalVideoWatched(v,done)).length+'/'+b.entries.length+'</small></summary>'+rows+extras+'</details>';
  }).join('')+'</details>').join('');
 }
 function buHubYouTube(url){
  try{const u=new URL(url);if(u.hostname!=='www.youtube.com'||u.pathname!=='/watch')return null;const id=u.searchParams.get('v');if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return null;const t=u.searchParams.get('t')||u.searchParams.get('start')||'',seconds=/^\d+$/.test(t)?Number(t):/^(\d+)s$/.test(t)?Number(t.slice(0,-1)):0;return {id,seconds}}catch(_){return null}
+}
+function buVideoInfoHTML(e,{principal=false,library=false,pb=false,yt=null,check='',extra='',legacyNote='',metadata='',topic=null,guideTopic=null}={}){
+ const hasTheory=!library&&!pb&&e.i&&window.BUAulaEscrita?.has(e.i.id);
+ const theory=hasTheory?'<button type="button" class="btn bu-video-main-action" data-go="teoria/'+esc(e.i.id)+'">Teoria</button>':'';
+ const source=vidTrailLink(e.url,yt?'YouTube':e.i?.kind==='r'?'Fonte oficial':e.i?.kind==='t'?'Abrir material':'Abrir vídeo','btn ghost bu-video-main-action');
+ const questions=topic?'<button type="button" class="btn ghost bu-video-main-action" data-act="ciclo-etapa" data-id="'+esc(topic.b[0])+'" data-etapa="questoes" aria-label="Questões do bloco">Questões</button>':'<button type="button" class="btn ghost bu-video-main-action" data-go="questoes">Questões</button>';
+ const topicLink=topic?'<button type="button" class="sm ghost" data-act="ciclo-etapa" data-id="'+esc(topic.b[0])+'" data-etapa="teoria">Aula do Banco</button>':'';
+ const resumeTopic=guideTopic&&(!topic||guideTopic.b[0]===topic.b[0])&&principal?'<button type="button" class="sm ghost" data-act="ciclo-retomar-topico">Continuar tópico ›</button>':'';
+ const links=vidTrailApoios(e.i);
+ const important=e.v?.revisao_legislativa==='pendente'?'<p class="bu-video-alert">⚠ Conferência legislativa pendente.</p>':'';
+ const details=(e.note||metadata||legacyNote)?'<details class="bu-video-more-note"><summary>Sobre esta aula</summary><div>'+(e.note?'<p>'+esc(e.note)+'</p>':'')+metadata+legacyNote+'</div></details>':'';
+ const more='<details class="bu-video-more"><summary>Materiais e atalhos</summary><div class="bu-video-secondary-actions">'+resumeTopic+'<button type="button" class="sm ghost" data-go="material-especifico">Material específico</button><button type="button" class="sm ghost" data-go="material-basico">Material básico</button>'+(topic?'<button type="button" class="sm ghost" data-go="questoes">Banco de questões</button>':'')+links+'</div>'+(!principal?extra:'')+details+'</details>';
+ return '<div class="bu-video-info bu-video-compact-info">'+(principal?'<p class="bu-video-block-caption">'+esc(buVideoBlockCaption(e.block))+'</p>':'')+'<h3>'+esc(e.title)+'</h3>'+(e.meta?'<small class="bu-video-meta mut">'+esc(e.meta)+'</small>':'')+important+'<div class="bu-video-main-actions">'+theory+source+questions+'</div>'+(check?'<div class="bu-video-completion">'+check+'</div>':'')+'<div class="bu-video-compact-footer"><button type="button" class="sm ghost" data-go="home">Ciclos</button>'+topicLink+more+'</div></div>';
 }
 function buHubVideoRender(restore=false){
  buVideoFlushActive();
@@ -5414,7 +5474,7 @@ function buHubVideoRender(restore=false){
  const next=flat.find(v=>!v.skip&&!watched(v)),lastVideo=buVideoLatestResume(flat);
  const nextLabel=principal&&flat[current+1]?.block!==e.block&&flat[current+1]?'Próximo bloco ›':'Próxima ›';
  const nav='<div class="bu-video-navrow"><button class="sm" id="bu-hub-vprev" '+(current===0?'disabled':'')+'>‹ Anterior</button><button class="sm" id="bu-hub-vcontinue" '+(!next?'disabled':'')+'>'+(doneCount?'Continuar de onde parei':'Comece por aqui')+'</button><button class="sm" id="bu-hub-last-video" '+(!lastVideo?'disabled':'')+'>Último vídeo'+(lastVideo?' · '+buVideoResumeLabel(lastVideo.resume.time):'')+'</button><button class="sm" id="bu-hub-vnext" '+(current===flat.length-1?'disabled':'')+'>'+nextLabel+'</button></div>';
- pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+'<div class="bu-video-info">'+(principal?'<p class="bu-video-block-caption">'+esc(buVideoBlockCaption(e.block))+'</p>':'')+'<h3>'+esc(e.title)+'</h3><small class="mut">'+esc(e.meta)+'</small><p>'+esc(e.note)+'</p>'+metadata+(!library&&!pb&&e.i&&window.BUAulaEscrita?.has(e.i.id)?'<button type="button" class="btn" data-go="teoria/'+esc(e.i.id)+'">≡ Estudar pela teoria</button> ':'')+vidTrailLink(e.url,yt?'Abrir no YouTube':e.i?.kind==='r'?'Consultar fonte oficial':'Abrir material')+extra+vidTrailApoios(e.i)+legacyNote+check+(buGuideFind(LS.get(BU_GUIDE_BLOCK,''))&&mode==='principal'?'<div class="row" style="margin-top:10px"><button class="btn ghost" data-go="home">Voltar aos ciclos</button><button class="btn" data-act="ciclo-retomar-topico">Continuar tópico ›</button></div>':'')+'<div class="bu-hub-actions" style="margin-top:12px"><button class="btn ghost" data-go="material-especifico">Material específico</button><button class="btn ghost" data-go="material-basico">Material básico</button><button class="btn" data-go="questoes">Praticar questões</button></div></div></section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>'+(principal?'Aulas por bloco':'Lista de aulas')+'</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+(principal?'<small class="bu-video-list-help">Ordem do cronograma · numeração reinicia em cada bloco</small>':'')+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
+ pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+buVideoInfoHTML(e,{principal,library,pb,yt,check,extra,legacyNote,metadata,topic:principal?buGuideFind(e.block.id):null,guideTopic:buGuideFind(LS.get(BU_GUIDE_BLOCK,''))})+'</section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>'+(principal?'Aulas por bloco':'Lista de aulas')+'</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+(principal?'<small class="bu-video-list-help">Ordem do cronograma · numeração reinicia em cada bloco</small>':'')+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
  vidWireNav();
  const pick=key=>{buHubVideoSelection=key;buHubVideoRender();if(innerWidth<650)document.querySelector('.bu-video-primary')?.scrollIntoView({block:'start'});};
  document.querySelectorAll('[data-hub-video-pick]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.hubVideoPick)));
@@ -6023,11 +6083,11 @@ function buTemaDispose(){
  const session=buTemaSession;buTemaSession=null;
  if(session){session.controller?.abort();window.BUProfessor?.close();}
 }
-function buTemaHTML(b,{estudo='',pratica='',rodape='',temQuestoes=true,rotuloPratica='Resolver questões'}={}){
+function buTemaHTML(b,{estudo='',pratica='',rodape='',temQuestoes=true,rotuloPratica='Resolver questões',mostrarTematica=false}={}){
  const id=b[0],v=LS.get(P+'trilha-dpe-v1',{})[id]||{},p=buTemaProgress(id,v);
  const status=p.total&&p.next===p.total?'Concluída · revisão disponível':p.next?'Retomada: '+p.next+'/'+p.total+' temas concluídos':'Pronta para iniciar'+(v.lido?' · teoria já registrada':'');
  return '<div id="bu-tematica-aula" data-tema-block="'+esc(id)+'"><section class="bu-course-section" aria-labelledby="bu-course-estudo"><div class="bu-course-section-title"><h3 id="bu-course-estudo">Estudar</h3></div>'+estudo+
- '<div class="bu-course-theme"><div class="bu-course-lesson-info"><b>Aula temática única</b><small id="bu-tematica-status" role="status">'+esc(status)+'</small></div><div class="bu-course-actions bu-course-theme-actions"><button type="button" id="bu-tematica-start" class="btn gold">'+(p.next&&p.next<p.total?'▶ Continuar aula temática':p.total&&p.next===p.total?'▶ Revisar aula temática':'▶ Iniciar aula temática')+'</button><button type="button" id="bu-tematica-restart" class="sm ghost">⏮ Início</button><button type="button" id="bu-tematica-board" class="sm ghost">▤ Lousa</button><button type="button" id="bu-tematica-notes" class="sm ghost">Anotações</button></div><div id="bu-tematica-outline"></div><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div></div>'+rodape+'</section>'+
+ (mostrarTematica?'<div class="bu-course-theme"><div class="bu-course-lesson-info"><b>Aula temática única</b><small id="bu-tematica-status" role="status">'+esc(status)+'</small></div><div class="bu-course-actions bu-course-theme-actions"><button type="button" id="bu-tematica-start" class="btn gold">'+(p.next&&p.next<p.total?'▶ Continuar aula temática':p.total&&p.next===p.total?'▶ Revisar aula temática':'▶ Iniciar aula temática')+'</button><button type="button" id="bu-tematica-restart" class="sm ghost">⏮ Início</button><button type="button" id="bu-tematica-board" class="sm ghost">▤ Lousa</button><button type="button" id="bu-tematica-notes" class="sm ghost">Anotações</button></div><div id="bu-tematica-outline"></div><div id="bu-basic-board-host"></div><div id="bu-basic-board-slot"></div></div>':'')+rodape+'</section>'+
  '<section class="bu-course-section bu-course-practice" aria-labelledby="bu-course-questoes"><div class="bu-course-section-title"><h3 id="bu-course-questoes">Questões FCC</h3></div>'+pratica.replace('<!--BU_PRACTICE-->', '<button type="button" id="bu-tematica-pratica" class="btn"'+(temQuestoes?'':' hidden')+'>'+esc(rotuloPratica)+'</button>')+'</section></div>';
 }
 function buTemaValidate(m,id){
@@ -6037,6 +6097,8 @@ function buTemaBind(b){
  const root=document.getElementById('bu-tematica-aula');if(!root)return;
  const id=b[0],f=buGuideFind(id),qid=id+'-tematica',get=()=>LS.get(P+'trilha-dpe-v1',{});
  const start=root.querySelector('#bu-tematica-start'),restart=root.querySelector('#bu-tematica-restart'),board=root.querySelector('#bu-tematica-board'),notes=root.querySelector('#bu-tematica-notes'),status=root.querySelector('#bu-tematica-status'),practice=root.querySelector('#bu-tematica-pratica'),outline=root.querySelector('#bu-tematica-outline'),slot=root.querySelector('#bu-basic-board-slot');
+ if(practice)practice.onclick=()=>{const st=get(),pilot=buPilotStep(b,st);if(pilot&&pilot.r.startsWith('piloto-q-'))return buGuideOpen(pilot);const x=buTrilhaStatus(b,st);if(!x.set.qs.length){if(x.v.lido)return buGuideNoQuestions(f);return toast('Ainda não há questões FCC liberadas neste bloco.');}buGuideQuizEntry=x.r;buGuideOpen({r:x.r,block:id});};
+ if(!start||!restart||!board||!notes||!status||!outline||!slot)return;
  const session={root,controller:null,lesson:null,active:false,loading:false,run:'',next:0};buTemaSession=session;
  const alive=()=>buTemaSession===session&&root.isConnected&&location.hash==='#trilha/'+f.g.id+'/'+id;
  const current=()=>buTemaProgress(id,get()[id],session.lesson);
@@ -6113,7 +6175,7 @@ function buTemaBind(b){
  });
  slot.addEventListener('bu-block-lesson-closed',()=>{session.active=false;});
  start.onclick=()=>launch('start');restart.onclick=()=>launch('restart');board.onclick=()=>launch('board');notes.onclick=()=>launch('notes');
- practice.onclick=()=>{const st=get(),pilot=buPilotStep(b,st);if(pilot&&pilot.r.startsWith('piloto-q-'))return buGuideOpen(pilot);const x=buTrilhaStatus(b,st);if(!x.set.qs.length){if(x.v.lido)return buGuideNoQuestions(f);return toast('Ainda não há questões FCC liberadas neste bloco.');}buGuideQuizEntry=x.r;buGuideOpen({r:x.r,block:id});};
+
 }
 
 function buGuideStep(g,b,state){
@@ -6311,9 +6373,8 @@ function buGuideProgressHTML(f){
  const norma=leiAcervo?.normas.find(n=>n.id===f.b[3]),arts=norma?buGuideLawRange(f.b,norma.prova):[];
  const gp=arts.length?buGuideLawProgress({...f,arts},state):null;
  const faltamArts=gp?arts.filter(a=>!x.v.lido&&!x.v.artigosLidos?.[a.id]):[];
- const tp=buTemaProgress(f.b[0],x.v),temaEtapa=tp.total?tp.next:null;
- const teoria=x.v.lido?'100% concluída':temaEtapa!==null?temaEtapa+'/'+tp.total+' temas concluídos':gp?gp.pct+'% · '+gp.read+'/'+gp.total+' dispositivos lidos':f.b[3]&&f.b[5]&&!norma?'Consultando progresso dos artigos…':'Pendente de confirmação';
- const teoriaFalta=x.v.lido?'':temaEtapa!==null?'Concluir os temas restantes da aula única':gp?faltamArts.length?(faltamArts.length<=5?'Estudar '+faltamArts.map(a=>a.rotulo).join(', '):'Estudar mais '+faltamArts.length+' dispositivos'):'Confirmar conclusão da teoria e conferir eventuais lacunas':'Concluir a teoria do tópico';
+ const teoria=x.v.lido?'100% concluída':gp?gp.pct+'% · '+gp.read+'/'+gp.total+' dispositivos lidos':f.b[3]&&f.b[5]&&!norma?'Consultando progresso dos artigos…':'Pendente de confirmação';
+ const teoriaFalta=x.v.lido?'':gp?faltamArts.length?(faltamArts.length<=5?'Estudar '+faltamArts.map(a=>a.rotulo).join(', '):'Estudar mais '+faltamArts.length+' dispositivos'):'Confirmar conclusão da teoria e conferir eventuais lacunas':'Concluir a teoria do tópico';
  const faltamAcertos=Math.max(0,Math.max(t.min,Math.ceil(.9*Math.max(t.n,t.nMeta)))-t.ok);
  const disponiveis=Math.max(0,t.available-t.n),faltamBanco=t.lack;
  const meta=x.v.lido&&t.ready;
@@ -6322,7 +6383,7 @@ function buGuideProgressHTML(f){
  const pilot=buPilotStep(f.b,state);
  const next=pilot?pilot.sub:!x.v.lido?'Concluir a teoria e iniciar as questões':t.ready?'Meta atingida — avançar':x.pass?'Avançar no ciclo; reforço fica para revisão':disponiveis?'Resolver '+Math.min(disponiveis,Math.max(1,t.missing))+' questões ainda não respondidas':faltamBanco?'Complementar o acervo com questões validadas'+(faltamAcertos?' e corrigir os erros':''):'Reforçar os erros e acertos inseguros';
  const meter=(label,val,pct)=>'<div class="bu-guide-meter-label"><b>'+esc(label)+'</b><span>'+esc(val)+'</span></div><div class="bu-cycle-meter" role="progressbar" aria-label="'+esc(label)+'" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>';
- const done='<div class="bu-guide-meter-label"><b>Já feito</b><span>'+esc(t.pct==null?'Sem nota':t.pct+'% de acertos seguros')+'</span></div>'+meter('Teoria',teoria,x.v.lido?100:temaEtapa!==null?Math.round(temaEtapa*100/tp.total):gp?.pct||0)+meter('Questões distintas',t.n+'/'+t.nMeta,Math.min(100,Math.floor(t.n*100/t.nMeta)))+'<p>'+t.ok+' acerto(s) válidos · meta de '+t.min+' ('+t.nMeta+' questões)</p>';
+ const done='<div class="bu-guide-meter-label"><b>Já feito</b><span>'+esc(t.pct==null?'Sem nota':t.pct+'% de acertos seguros')+'</span></div>'+meter('Teoria',teoria,x.v.lido?100:gp?.pct||0)+meter('Questões distintas',t.n+'/'+t.nMeta,Math.min(100,Math.floor(t.n*100/t.nMeta)))+'<p>'+t.ok+' acerto(s) válidos · meta de '+t.min+' ('+t.nMeta+' questões)</p>';
  const missing='<div class="bu-guide-meter-label"><b>Falta para avançar com domínio</b></div>'+ (meta?'<p>✓ Teoria e meta de treino concluídas.</p>':'<p>'+[teoriaFalta,t.missing?'Responder mais '+t.missing+' questões diferentes':'',faltamAcertos?'Conseguir mais '+faltamAcertos+' acerto(s) válidos':'',t.insecure?t.insecure+' acerto(s) inseguros para reforçar':''].filter(Boolean).map(esc).join(' · ')+'</p>')+(faltamBanco?'<p class="bu-guide-gap">Acervo: '+t.available+' disponíveis; faltam '+faltamBanco+' questões validadas. Isso é uma lacuna do banco, não do seu esforço. O tópico não será considerado dominado.</p>':'');
  return '<section class="bu-guide-progress"><div class="bu-guide-topic"><b>'+esc(f.b[1])+'</b><small>'+esc(f.g.nome+' · '+buTrilhaLabel(f.b))+'</small></div>'+done+missing+'<div class="bu-guide-next"><b>Próxima ação</b><p>'+esc(next)+'</p>'+(prox?'<small>Próximo tópico do cronograma: '+esc(prox.b[1])+'</small>':'')+'</div></section>';
 }
@@ -6480,7 +6541,7 @@ function buCourseBlockState(b,x,next){
 function buCourseTopicList(g,rows,opened,next){
  return '<div class="bu-course-list" role="navigation" aria-label="Tópicos de '+esc(g.nome)+'">'+rows.map(({b,x},i)=>{
  const {complete,isNext,label}=buCourseBlockState(b,x,next),selected=opened?.[0]===b[0];
- return '<button type="button" class="bu-course-topic'+(complete?' is-complete':'')+(isNext?' is-next':'')+'" data-go="trilha/'+g.id+'/'+b[0]+'"'+(selected?' aria-current="page"':'')+'><span class="bu-course-topic-num">'+esc(buCicloNumero(b[0])||'—')+'</span><span class="bu-course-topic-info"><b>'+esc(b[1])+'</b><small>'+esc(label)+(x.set.qs.length?' · '+x.sc.done+'/'+x.set.qs.length+' questões':' · Sem questões')+'</small></span><span class="bu-course-chevron" aria-hidden="true">›</span></button>';
+ return '<button type="button" class="bu-course-topic'+(complete?' is-complete':'')+(isNext?' is-next':'')+'" data-bu-block-tone="'+buBlockTone(buCicloNumero(b[0]))+'" data-go="trilha/'+g.id+'/'+b[0]+'"'+(selected?' aria-current="page"':'')+'><span class="bu-course-topic-num">'+esc(buCicloNumero(b[0])||'—')+'</span><span class="bu-course-topic-info"><b>'+esc(b[1])+'</b><small>'+esc(label)+(x.set.qs.length?' · '+x.sc.done+'/'+x.set.qs.length+' questões':' · Sem questões')+'</small></span><span class="bu-course-chevron" aria-hidden="true">›</span></button>';
  }).join('')+'</div>';
 }
 function buCoursePanel(g,b,x,next,pend){
@@ -6498,7 +6559,7 @@ function buCoursePanel(g,b,x,next,pend){
  '<details class="bu-course-fold"><summary><span><b>Metas de treino e acervo</b><small>Mínimo: '+treino.nMeta+' questões · '+treino.min+' acertos</small></span></summary><div class="bu-course-fold-body">'+buEscadaDetalhe(treino)+buTreinoAlvoHTML(key,set)+'</div></details>'+
  (key==='cf1'?buCf1Complementos():'')+buCfFontesHTML(b,set);
  const header='<header class="bu-course-panel-head"><div class="bu-course-panel-title"><div class="bu-course-crumb">'+esc(buTrilhaLabel(b))+' · Prioridade '+esc(prio.toLowerCase())+'</div><h3>'+esc(buCicloTitulo(b))+'</h3></div>'+status+'</header><p class="bu-course-scope">'+esc(nota)+'</p>';
- return '<article class="bu-course-panel" aria-label="'+esc(t)+'">'+header+buTemaHTML(b,{estudo,pratica,rodape,temQuestoes:!!set.qs.length,rotuloPratica:sc.done?'Retomar questões':'Resolver questões'})+'</article>';
+ return '<article class="bu-course-panel" data-bu-block-tone="'+buBlockTone(buCicloNumero(key))+'" aria-label="'+esc(t)+'">'+header+buTemaHTML(b,{estudo,pratica,rodape,temQuestoes:!!set.qs.length,rotuloPratica:sc.done?'Retomar questões':'Resolver questões'})+'</article>';
 }
 function buTrilhaPage(){
  const parts=location.hash.slice(1).split('/'),id=parts[1]||LS.get(P+'trilha-materia-v1','cf'),g=BU_TRILHA.find(x=>x.id===id)||BU_TRILHA[0];

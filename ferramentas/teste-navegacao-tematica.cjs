@@ -1,4 +1,4 @@
-// Teste com Chromium/Playwright: simula a origem Pages sem efetuar chamadas reais à API de voz.
+// Regressão no Chromium/Playwright: o painel temático saiu da trilha, mas histórico e questões permanecem.
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
 const root=path.join(__dirname,'..'),origin='https://robsonnascimento9595-alt.github.io',base=origin+'/Banco-unificado-/',html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const groups=vm.runInNewContext(html.slice(html.indexOf('const BU_TRILHA='),html.indexOf('/* Prioridade DPE-AM:'))+'\nBU_TRILHA');
@@ -14,30 +14,32 @@ const groups=vm.runInNewContext(html.slice(html.indexOf('const BU_TRILHA='),html
   if(file.includes('/aulas-tematicas/'))requests.push(path.basename(file));
   return route.fulfill({path:file});
  });
- await page.goto(base+'#trilha/cf/cf18');await page.locator('#bu-tematica-start').waitFor();
- assert.equal(requests.length,0,'abrir bloco não baixa aula');
- // Seed actual historic progress and verify migration.
+ await page.goto(base+'#trilha/cf/cf18');
+ await page.locator('[data-tema-block=cf18]').waitFor();
  await page.evaluate(()=>{let s=JSON.parse(localStorage.getItem('bu3-trilha-dpe-v1')||'{}');s.cf18={...s.cf18,aulaTematicaEtapa:2,lido:true,artigosLidos:{'art-18':true}};localStorage.setItem('bu3-trilha-dpe-v1',JSON.stringify(s));});
- await page.reload();await page.locator('#bu-tematica-start').waitFor();assert.match(await page.locator('#bu-tematica-start').innerText(),/Continuar/);
- await page.locator('#bu-tematica-board').click();await page.locator('#bu-board').waitFor();assert.deepEqual(requests,['cf18.json']);assert.equal(await page.locator('#bu-professor-panel').count(),0);
- await page.locator('#bu-tematica-restart').click();await page.locator('#bu-professor-panel iframe').waitFor();
- const iframe=page.frames().find(f=>f.url().includes('teste-voz-professor.html'));assert(iframe);
- await iframe.waitForFunction(()=>typeof law!=='undefined'&&law?.blockThemes?.length===5);
- assert.equal(await iframe.evaluate(()=>law.blockStart),0);
- await iframe.evaluate(()=>parent.postMessage({type:'bu-professor-block-progress',key:law.key,lessonRun:law.lessonRun,next:1},location.origin));
- await page.waitForFunction(()=>JSON.parse(localStorage.getItem('bu3-trilha-dpe-v1')).cf18.aulaTematicaV2?.next===1);
- const past=await page.evaluate(()=>JSON.parse(localStorage.getItem('bu3-trilha-dpe-v1')).cf18);assert(past.lido&&past.artigosLidos['art-18']);
- await page.evaluate(()=>location.hash='trilha/adm/adatos');await page.locator('[data-tema-block=adatos]').waitFor();assert.equal(await page.locator('#bu-professor-panel').count(),0);assert.equal(await page.locator('#bu-board').count(),0);assert.deepEqual(requests,['cf18.json']);
- await page.locator('#bu-tematica-board').click();await page.locator('#bu-board').waitFor();assert.equal(requests.at(-1),'adatos.json');assert.match(await page.locator('#bu-board').innerText(),/Elementos e mérito/);
- // Iterate every block in the existing catalog. The outline is rendered only when requested.
+ await page.reload();await page.locator('[data-tema-block=cf18]').waitFor();
+ const historic=await page.evaluate(()=>JSON.parse(localStorage.getItem('bu3-trilha-dpe-v1')).cf18);
+ assert(historic.lido&&historic.artigosLidos['art-18']&&historic.aulaTematicaEtapa===2);
+ // All topics retain study and question sections without the removed thematic card.
  for(const g of groups)for(const b of g.blocos){
-  const before=requests.length;await page.evaluate(r=>location.hash=r,'trilha/'+g.id+'/'+b[0]);await page.locator('[data-tema-block="'+b[0]+'"]').waitFor();
-  assert.equal(requests.length,before);await page.locator('#bu-tematica-notes').click();await page.locator('#bu-board').waitFor();assert.match(await page.locator('#bu-board').innerText(),/Anotações/);
-  assert.equal(requests.at(-1),b[0]+'.json');
+  await page.evaluate(r=>location.hash=r,'trilha/'+g.id+'/'+b[0]);await page.locator('[data-tema-block="'+b[0]+'"]').waitFor();
+  assert.equal(await page.locator('.bu-course-theme').count(),0);assert.equal(await page.locator('#bu-tematica-start').count(),0);
+  assert.equal(await page.locator('#bu-tematica-pratica').count(),1);assert.equal(await page.locator('#bu-course-estudo').count(),1);
+  assert.equal(await page.locator('#bu-course-questoes').count(),1);
  }
+ assert.deepEqual(requests,[]);
  await page.setViewportSize({width:1024,height:768});
- await page.evaluate(()=>location.hash='trilha/cf/cf18');await page.locator('[data-tema-block=cf18]').waitFor();await page.locator('#bu-tematica-start').click();await page.locator('#bu-professor-panel iframe').waitFor();
- const f2=page.frames().find(f=>f.url().includes('teste-voz-professor.html'));await f2.waitForFunction(()=>typeof law!=='undefined'&&law?.blockThemes?.length===5);assert.equal(await f2.evaluate(()=>law.blockStart),1);
- assert.deepEqual(errors,[]);console.log('OK: 50 blocos com lousa/anotações, carregamento sob demanda, migração, reinício, retomada, limpeza ao navegar, celular e tablet; sem erros JS. Voz simulada, sem credenciais.');
+ await page.evaluate(()=>location.hash='trilha/gest/gpodc');
+ await page.locator('[data-tema-block=gpodc]').waitFor();
+ assert.equal(await page.locator('.bu-course-panel').getAttribute('data-bu-block-tone'),'1');
+ await page.evaluate(()=>location.hash='videos');await page.locator('.bu-video-block').first().waitFor();
+ const first=page.locator('.bu-video-block').nth(0),second=page.locator('.bu-video-block').nth(1);
+ assert.equal(await first.getAttribute('data-bu-block-tone'),'1');assert.equal(await second.getAttribute('data-bu-block-tone'),'2');
+ const backgrounds=await Promise.all([first,second].map(el=>el.evaluate(n=>getComputedStyle(n).backgroundColor)));assert.notEqual(backgrounds[0],backgrounds[1]);
+ assert.equal(await page.locator('.bu-video-more').getAttribute('open'),null);
+ assert.equal(await page.locator('.bu-video-main-actions [data-etapa=questoes]').getAttribute('data-id'),'gpodc');
+ assert.equal(await page.locator('#bu-hub-video-done').count(),1);
+ assert.deepEqual(errors,[]);
+ console.log('OK: 50 tópicos sem aula temática, histórico preservado, sem downloads desnecessários, cores e painel de vídeo no tablet.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
