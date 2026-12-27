@@ -289,6 +289,12 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-video-stage>.bu-video-player,.bu-video-stage>.vfr{grid-column:1;grid-row:1;min-width:0;align-self:center;width:100%}
 .bu-video-speed{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;padding:5px;background:var(--card);box-sizing:border-box}
 .bu-video-stage>.bu-video-speed{grid-column:2;grid-row:1;border-left:1px solid var(--line);min-width:0}
+.bu-video-stage.bu-video-docked-left{grid-template-columns:108px minmax(0,1fr)}
+.bu-video-stage.bu-video-docked-left>.bu-video-player,.bu-video-stage.bu-video-docked-left>.vfr{grid-column:2}
+.bu-video-stage.bu-video-docked-left>.bu-video-speed{grid-column:1;border-left:0;border-right:1px solid var(--line)}
+.bu-video-stage.bu-video-docked-right{grid-template-columns:minmax(0,1fr) 108px}
+@media(max-width:480px) and (orientation:portrait){.bu-video-stage.bu-video-docked-left{grid-template-columns:96px minmax(0,1fr)}.bu-video-stage.bu-video-docked-right{grid-template-columns:minmax(0,1fr) 96px}.bu-video-stage.bu-video-docked-left>.bu-video-speed,.bu-video-stage.bu-video-docked-right>.bu-video-speed{padding:4px;gap:4px}}
+
 .bu-video-speed button{border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--g1);font-weight:800;padding:0;line-height:1}
 .bu-video-speed button:disabled{opacity:.45;cursor:default}
 .bu-video-speed .bu-video-drag{min-height:30px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:.72rem;cursor:grab;touch-action:none;user-select:none}
@@ -303,18 +309,18 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-video-controls-floating .bu-video-volume-controls output{grid-column:2;grid-row:1}
 .bu-video-controls-floating [data-volume-step="-10"]{grid-column:1;grid-row:1}
 .bu-video-controls-floating [data-volume-step="10"]{grid-column:3;grid-row:1}
-@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating) .bu-video-volume-controls{grid-column:1/-1;grid-template-columns:1fr minmax(64px,1.4fr) 1fr;align-items:center}.bu-video-stage:not(.bu-video-controls-floating) .bu-video-volume-controls output{grid-column:2;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating) [data-volume-step="-10"]{grid-column:1;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating) [data-volume-step="10"]{grid-column:3;grid-row:1}}
+@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-volume-controls{grid-column:1/-1;grid-template-columns:1fr minmax(64px,1.4fr) 1fr;align-items:center}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-volume-controls output{grid-column:2;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) [data-volume-step="-10"]{grid-column:1;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) [data-volume-step="10"]{grid-column:3;grid-row:1}}
 .bu-video-speed output{grid-column:1/-1;grid-row:1;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
 .bu-video-speed small{color:var(--mut);font-size:.72rem;text-align:center;overflow-wrap:break-word}
 .bu-video-speed small:empty{display:none}
 .bu-video-speed .bu-video-resume{min-height:44px;padding:5px 3px;font-size:.78rem;line-height:1.2;touch-action:manipulation}
 .bu-video-controls-floating .bu-video-resume{grid-column:1/-1}
-@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating) .bu-video-resume{grid-column:1/-1}}
+@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-resume{grid-column:1/-1}}
 .bu-video-speed .bu-video-print{min-height:44px;padding:4px;font-size:.82rem;touch-action:manipulation}
 .bu-video-controls-floating .bu-video-print{grid-column:1/-1}
 .bu-video-controls-floating:has(.bu-video-layout-toggle) .bu-video-print{grid-column:1}
 .bu-video-controls-floating:has(.bu-video-print) .bu-video-layout-toggle{grid-column:2}
-@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating) .bu-video-print{grid-column:1/-1}.bu-video-stage:not(.bu-video-controls-floating):has(.bu-video-layout-toggle) .bu-video-print{grid-column:1}.bu-video-stage:not(.bu-video-controls-floating):has(.bu-video-print) .bu-video-layout-toggle{grid-column:2}}
+@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-print{grid-column:1/-1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right):has(.bu-video-layout-toggle) .bu-video-print{grid-column:1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right):has(.bu-video-print) .bu-video-layout-toggle{grid-column:2}}
 .bu-video-stage.bu-video-capturing>.bu-video-speed{visibility:hidden}
 .bu-video-print-help{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px;font-size:.78rem;background:var(--card);color:var(--ink);border-top:1px solid var(--line)}
 .bu-video-print-help button{min-height:40px}
@@ -328,7 +334,7 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-video-controls-floating .bu-video-speed-controls [data-speed-step="1"]{grid-column:3;grid-row:1}
 .bu-video-controls-floating .bu-video-layout-toggle{min-height:32px}
 .bu-video-workspace.bu-video-expanded{grid-template-columns:minmax(0,1fr)}.bu-video-workspace.bu-video-expanded .bu-video-sidebar{display:none}.bu-video-workspace.bu-video-expanded .bu-video-player{width:100%;aspect-ratio:16/9;max-height:max(180px,calc(100dvh - var(--bu-header,60px) - 24px));min-height:0}.bu-video-player iframe{position:absolute;inset:0}.bu-video-workspace.bu-video-expanded .bu-video-primary{min-width:0}#app:has(>header.top):has(.bu-video-workspace.bu-video-expanded)>main{max-width:none}
-@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating){grid-template-columns:minmax(0,1fr)}.bu-video-stage:not(.bu-video-controls-floating)>.bu-video-speed{grid-column:1;grid-row:2;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.bu-video-stage:not(.bu-video-controls-floating) .bu-video-drag,.bu-video-stage:not(.bu-video-controls-floating) .bu-video-speed>small,.bu-video-stage:not(.bu-video-controls-floating) .bu-video-layout-toggle{grid-column:1/-1}.bu-video-stage:not(.bu-video-controls-floating) .bu-video-speed-controls{grid-template-columns:1fr 1fr 1fr;align-items:center}.bu-video-stage:not(.bu-video-controls-floating) .bu-video-speed-controls output{grid-column:2;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating) .bu-video-speed-controls [data-speed-step="-1"]{grid-column:1;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating) .bu-video-speed-controls [data-speed-step="1"]{grid-column:3;grid-row:1}}
+@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right){grid-template-columns:minmax(0,1fr)}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right)>.bu-video-speed{grid-column:1;grid-row:2;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-drag,.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed>small,.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-layout-toggle{grid-column:1/-1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed-controls{grid-template-columns:1fr 1fr 1fr;align-items:center}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed-controls output{grid-column:2;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed-controls [data-speed-step="-1"]{grid-column:1;grid-row:1}.bu-video-stage:not(.bu-video-controls-floating):not(.bu-video-docked-left):not(.bu-video-docked-right) .bu-video-speed-controls [data-speed-step="1"]{grid-column:3;grid-row:1}}
 #app .bu-hub-video-title{margin-top:0}
 #app .bu-hub-question-view .bu-mat-grid{align-items:start}
 body:not(.bu-qfocus) #app .qm .qcard{border-radius:14px;padding:clamp(14px,2vw,24px)}body:not(.bu-qfocus) #app .qm .alt{border-radius:10px;min-height:48px;margin:8px 0}body:not(.bu-qfocus) #app .qm .stem{line-height:1.65}body:not(.bu-qfocus) #app .qm .qtext{line-height:1.6}
@@ -4915,7 +4921,7 @@ function buVideoLatestResume(entries){
 }
 function buVideoSpeedBar(layout=false,yt=null){
  const resume=buVideoResumeRead(yt),resumeText=resume?'Onde parei · '+buVideoResumeLabel(resume.time):'Onde parei';
- return '<div class="bu-video-speed" role="group" aria-label="Controles da videoaula"><button type="button" class="bu-video-drag" aria-label="Arrastar controles; toque para voltar à posição inicial; setas para mover" title="Arraste para mover; toque para restaurar" disabled>⠿ Mover</button><div class="bu-video-speed-controls" role="group" aria-label="Velocidade"><output data-speed-output aria-live="polite">1×</output><button type="button" class="bu-speed-step" data-speed-step="-1" aria-label="Diminuir velocidade" disabled>−</button><button type="button" class="bu-speed-step" data-speed-step="1" aria-label="Aumentar velocidade" disabled>+</button></div><div class="bu-video-seek-controls" role="group" aria-label="Posição do vídeo"><button type="button" class="bu-video-seek" data-seek-step="-10" aria-label="Voltar 10 segundos" disabled>↶ 10s</button><button type="button" class="bu-video-seek" data-seek-step="10" aria-label="Avançar 10 segundos" disabled>10s ↷</button></div><div class="bu-video-volume-controls" role="group" aria-label="Volume"><output data-volume-output aria-label="Volume atual" aria-live="polite">🔊 —</output><button type="button" class="bu-volume-step" data-volume-step="-10" aria-label="Diminuir volume em 10 pontos percentuais" title="Diminuir volume" disabled>−</button><button type="button" class="bu-volume-step" data-volume-step="10" aria-label="Aumentar volume em 10 pontos percentuais" title="Aumentar volume" disabled>+</button></div><small role="status">Dê play</small><button type="button" class="bu-video-resume" aria-label="Retomar vídeo do ponto salvo" '+(resume?'':'disabled')+'>'+resumeText+'</button><button type="button" class="bu-video-print" aria-label="Capturar a tela da videoaula" title="Print da aula" disabled>📸 Print</button>'+(layout?'<button type="button" class="bu-video-layout-toggle" aria-expanded="true" aria-controls="bu-hub-video-list">Ampliar vídeo</button>':'')+'</div>';
+ return '<div class="bu-video-speed" role="group" aria-label="Controles da videoaula"><button type="button" class="bu-video-drag" aria-label="Mover painel para a esquerda ou direita" title="Arraste para uma lateral ou toque para alternar" disabled>⠿ Mover</button><div class="bu-video-speed-controls" role="group" aria-label="Velocidade"><output data-speed-output aria-live="polite">1×</output><button type="button" class="bu-speed-step" data-speed-step="-1" aria-label="Diminuir velocidade" disabled>−</button><button type="button" class="bu-speed-step" data-speed-step="1" aria-label="Aumentar velocidade" disabled>+</button></div><div class="bu-video-seek-controls" role="group" aria-label="Posição do vídeo"><button type="button" class="bu-video-seek" data-seek-step="-10" aria-label="Voltar 10 segundos" disabled>↶ 10s</button><button type="button" class="bu-video-seek" data-seek-step="10" aria-label="Avançar 10 segundos" disabled>10s ↷</button></div><div class="bu-video-volume-controls" role="group" aria-label="Volume"><output data-volume-output aria-label="Volume atual" aria-live="polite">🔊 —</output><button type="button" class="bu-volume-step" data-volume-step="-10" aria-label="Diminuir volume em 10 pontos percentuais" title="Diminuir volume" disabled>−</button><button type="button" class="bu-volume-step" data-volume-step="10" aria-label="Aumentar volume em 10 pontos percentuais" title="Aumentar volume" disabled>+</button></div><small role="status">Dê play</small><button type="button" class="bu-video-resume" aria-label="Retomar vídeo do ponto salvo" '+(resume?'':'disabled')+'>'+resumeText+'</button><button type="button" class="bu-video-print" aria-label="Capturar a tela da videoaula" title="Print da aula" disabled>📸 Print</button>'+(layout?'<button type="button" class="bu-video-layout-toggle" aria-expanded="true" aria-controls="bu-hub-video-list">Ampliar vídeo</button>':'')+'</div>';
 }
 function buVideoLayout(workspace,expanded){
  if(!workspace)return;
@@ -4940,18 +4946,50 @@ function buWireVideoDrag(bar){
  const stage=bar.parentElement,handle=bar.querySelector('.bu-video-drag'),key=P+'videoControlsPosition';
  if(!handle||bar.dataset.dragReady)return;
  bar.dataset.dragReady='1';handle.disabled=false;
- let pos=LS.get(key,null),drag=null;
+ const saved=LS.get(key,null);
+ let side=saved?.side==='left'||saved?.side==='right'?saved.side:Number.isFinite(saved?.x)?(saved.x<.5?'left':'right'):null,drag=null;
  const clamp=n=>Math.max(0,Math.min(1,n));
- const place=(x,y)=>{pos={x:clamp(x),y:clamp(y)};stage.classList.add('bu-video-controls-floating');bar.style.left=(pos.x*100)+'%';bar.style.top=(pos.y*100)+'%';bar.style.transform='translate('+(-pos.x*100)+'%, '+(-pos.y*100)+'%)'};
- const reset=()=>{pos=null;stage.classList.remove('bu-video-controls-floating');bar.style.left=bar.style.top=bar.style.transform='';LS.set(key,null)};
- if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y))place(pos.x,pos.y);
- const move=(x,y)=>{if(!stage.classList.contains('bu-video-controls-floating'))place(1,0);const r=stage.getBoundingClientRect(),w=Math.max(0,stage.clientWidth-bar.offsetWidth),h=Math.max(0,stage.clientHeight-bar.offsetHeight);place(w?(x-r.left)/w:0,h?(y-r.top)/h:0)};
- handle.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;const r=bar.getBoundingClientRect(),a=handle.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:Math.min(1,Math.max(0,(e.clientX-a.left)/Math.max(1,a.width))),oy:e.clientY-r.top,moved:false};handle.setPointerCapture(e.pointerId)});
- handle.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;if(!pos)place(1,0);const a=handle.getBoundingClientRect(),r=bar.getBoundingClientRect();move(e.clientX-(a.left-r.left)-drag.ox*a.width,e.clientY-drag.oy);e.preventDefault()});
- const finish=(e,cancelled)=>{if(!drag||e.pointerId!==drag.id)return;const moved=drag.moved;drag=null;if(moved)LS.set(key,pos);else if(!cancelled)reset();if(handle.hasPointerCapture(e.pointerId))handle.releasePointerCapture(e.pointerId)};
- handle.addEventListener('pointerup',e=>finish(e,false));handle.addEventListener('pointercancel',e=>finish(e,true));handle.addEventListener('lostpointercapture',e=>finish(e,true));
- handle.addEventListener('click',e=>{if(e.detail===0)reset()});
- handle.addEventListener('keydown',e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!d)return;e.preventDefault();if(!pos)place(1,0);const r=bar.getBoundingClientRect();move(r.left+d[0],r.top+d[1]);LS.set(key,pos)});
+ const snap=(next,save=false)=>{
+  side=next;
+  stage.classList.remove('bu-video-controls-floating','bu-video-docked-left','bu-video-docked-right');
+  if(side)stage.classList.add('bu-video-docked-'+side);
+  bar.style.left=bar.style.top=bar.style.transform='';
+  handle.setAttribute('aria-label','Mover painel: '+(side==='left'?'esquerda':side==='right'?'direita':'posição inicial')+'. Arraste ou toque para alternar.');
+  if(save)LS.set(key,{side});
+ };
+ const toggle=()=>snap(side==='left'?'right':'left',true);
+ const beginPreview=()=>{stage.classList.remove('bu-video-docked-left','bu-video-docked-right');stage.classList.add('bu-video-controls-floating')};
+ const preview=(x,y)=>{
+  const r=stage.getBoundingClientRect(),w=Math.max(0,stage.clientWidth-bar.offsetWidth),h=Math.max(0,stage.clientHeight-bar.offsetHeight);
+  const px=w?clamp((x-r.left)/w):0,py=h?clamp((y-r.top)/h):0;
+  bar.style.left=(px*100)+'%';bar.style.top=(py*100)+'%';bar.style.transform='translate('+(-px*100)+'%, '+(-py*100)+'%)';
+ };
+ const nearest=x=>{const r=stage.getBoundingClientRect();return x<r.left+r.width/2?'left':'right'};
+ snap(side);
+ handle.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  const r=bar.getBoundingClientRect(),a=handle.getBoundingClientRect();
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:clamp((e.clientX-a.left)/Math.max(1,a.width)),oy:e.clientY-r.top,moved:false};
+  handle.setPointerCapture(e.pointerId);
+ });
+ handle.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+  if(!drag.moved){drag.moved=true;beginPreview()}
+  const a=handle.getBoundingClientRect(),r=bar.getBoundingClientRect();
+  preview(e.clientX-(a.left-r.left)-drag.ox*a.width,e.clientY-drag.oy);e.preventDefault();
+ });
+ const finish=(e,cancelled)=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const moved=drag.moved;drag=null;
+  if(cancelled)snap(side);else if(moved)snap(nearest(e.clientX),true);else toggle();
+  if(handle.hasPointerCapture(e.pointerId))handle.releasePointerCapture(e.pointerId);
+ };
+ handle.addEventListener('pointerup',e=>finish(e,false));
+ handle.addEventListener('pointercancel',e=>finish(e,true));
+ handle.addEventListener('lostpointercapture',e=>finish(e,true));
+ handle.addEventListener('click',e=>{if(e.detail===0)toggle()});
+ handle.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();snap(e.key==='ArrowLeft'?'left':'right',true)});
 }
 // Captura somente mediante escolha de superfície pelo usuário, sem enviar arquivos.
 async function buVideoScreenshot(box,bar,player,active){
@@ -5083,6 +5121,7 @@ function buHubVideoRender(){
  $('bu-hub-vcontinue').onclick=()=>{const currentNext=flat.find(v=>!v.skip&&!watched(v));if(currentNext)pick(currentNext.key)};
  $('bu-hub-vmat')?.addEventListener('change',ev=>{LS.set(P+'vfil',ev.target.value);buHubVideoRender()});
  const workspace=document.querySelector('.bu-video-workspace'),layoutToggle=workspace?.querySelector('.bu-video-layout-toggle');
+ const controls=workspace?.querySelector('.bu-video-speed');if(controls)buWireVideoDrag(controls);
  layoutToggle?.addEventListener('click',()=>buVideoLayout(workspace,!workspace.classList.contains('bu-video-expanded')));
  const playVideo=resume=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume);workspace?.querySelector('.bu-video-stage')?.scrollIntoView({block:'start',behavior:'instant'})};
  $('bu-hub-play')?.addEventListener('click',()=>playVideo(false));
