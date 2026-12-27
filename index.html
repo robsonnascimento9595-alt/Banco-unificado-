@@ -307,6 +307,9 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-video-speed output{grid-column:1/-1;grid-row:1;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
 .bu-video-speed small{color:var(--mut);font-size:.72rem;text-align:center;overflow-wrap:break-word}
 .bu-video-speed small:empty{display:none}
+.bu-video-speed .bu-video-resume{min-height:44px;padding:5px 3px;font-size:.78rem;line-height:1.2;touch-action:manipulation}
+.bu-video-controls-floating .bu-video-resume{grid-column:1/-1}
+@media(max-width:480px) and (orientation:portrait){.bu-video-stage:not(.bu-video-controls-floating) .bu-video-resume{grid-column:1/-1}}
 .bu-video-speed .bu-video-print{min-height:44px;padding:4px;font-size:.82rem;touch-action:manipulation}
 .bu-video-controls-floating .bu-video-print{grid-column:1/-1}
 .bu-video-controls-floating:has(.bu-video-layout-toggle) .bu-video-print{grid-column:1}
@@ -4896,9 +4899,23 @@ function vidStudyRender(){
  }))
 }
 // Controles externos ao iframe: usa exclusivamente a API oficial do YouTube.
-let buVideoApiPromise=null,buVideoFrameSeq=0;
-function buVideoSpeedBar(layout=false){
- return '<div class="bu-video-speed" role="group" aria-label="Controles da videoaula"><button type="button" class="bu-video-drag" aria-label="Arrastar controles; toque para voltar à posição inicial; setas para mover" title="Arraste para mover; toque para restaurar" disabled>⠿ Mover</button><div class="bu-video-speed-controls" role="group" aria-label="Velocidade"><output data-speed-output aria-live="polite">1×</output><button type="button" class="bu-speed-step" data-speed-step="-1" aria-label="Diminuir velocidade" disabled>−</button><button type="button" class="bu-speed-step" data-speed-step="1" aria-label="Aumentar velocidade" disabled>+</button></div><div class="bu-video-seek-controls" role="group" aria-label="Posição do vídeo"><button type="button" class="bu-video-seek" data-seek-step="-10" aria-label="Voltar 10 segundos" disabled>↶ 10s</button><button type="button" class="bu-video-seek" data-seek-step="10" aria-label="Avançar 10 segundos" disabled>10s ↷</button></div><div class="bu-video-volume-controls" role="group" aria-label="Volume"><output data-volume-output aria-label="Volume atual" aria-live="polite">🔊 —</output><button type="button" class="bu-volume-step" data-volume-step="-10" aria-label="Diminuir volume em 10 pontos percentuais" title="Diminuir volume" disabled>−</button><button type="button" class="bu-volume-step" data-volume-step="10" aria-label="Aumentar volume em 10 pontos percentuais" title="Aumentar volume" disabled>+</button></div><small role="status">Dê play</small><button type="button" class="bu-video-print" aria-label="Capturar a tela da videoaula" title="Print da aula" disabled>📸 Print</button>'+(layout?'<button type="button" class="bu-video-layout-toggle" aria-expanded="true" aria-controls="bu-hub-video-list">Ampliar vídeo</button>':'')+'</div>';
+let buVideoApiPromise=null,buVideoFrameSeq=0,buVideoActiveCheckpoint=null;
+function buVideoResumeKey(yt){return P+'videoResume-v1:'+yt.id+':'+Math.max(0,Math.floor(Number(yt.seconds)||0))}
+function buVideoResumeRead(yt){
+ if(!yt||!/^[A-Za-z0-9_-]{11}$/.test(yt.id||''))return null;
+ const r=LS.get(buVideoResumeKey(yt),null);
+ return r&&!r.ended&&Number.isFinite(r.time)&&r.time>0?r:null;
+}
+function buVideoResumeLabel(seconds){const n=Math.max(0,Math.floor(seconds)),h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=String(n%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s}
+function buVideoFlushActive(){buVideoActiveCheckpoint?.()}
+function buVideoLatestResume(entries){
+ let latest=null;
+ for(const entry of entries){const yt=buHubYouTube(entry.url),resume=buVideoResumeRead(yt);if(resume&&(!latest||Number(resume.updatedAt)>Number(latest.resume.updatedAt)))latest={entry,resume}}
+ return latest;
+}
+function buVideoSpeedBar(layout=false,yt=null){
+ const resume=buVideoResumeRead(yt),resumeText=resume?'Onde parei · '+buVideoResumeLabel(resume.time):'Onde parei';
+ return '<div class="bu-video-speed" role="group" aria-label="Controles da videoaula"><button type="button" class="bu-video-drag" aria-label="Arrastar controles; toque para voltar à posição inicial; setas para mover" title="Arraste para mover; toque para restaurar" disabled>⠿ Mover</button><div class="bu-video-speed-controls" role="group" aria-label="Velocidade"><output data-speed-output aria-live="polite">1×</output><button type="button" class="bu-speed-step" data-speed-step="-1" aria-label="Diminuir velocidade" disabled>−</button><button type="button" class="bu-speed-step" data-speed-step="1" aria-label="Aumentar velocidade" disabled>+</button></div><div class="bu-video-seek-controls" role="group" aria-label="Posição do vídeo"><button type="button" class="bu-video-seek" data-seek-step="-10" aria-label="Voltar 10 segundos" disabled>↶ 10s</button><button type="button" class="bu-video-seek" data-seek-step="10" aria-label="Avançar 10 segundos" disabled>10s ↷</button></div><div class="bu-video-volume-controls" role="group" aria-label="Volume"><output data-volume-output aria-label="Volume atual" aria-live="polite">🔊 —</output><button type="button" class="bu-volume-step" data-volume-step="-10" aria-label="Diminuir volume em 10 pontos percentuais" title="Diminuir volume" disabled>−</button><button type="button" class="bu-volume-step" data-volume-step="10" aria-label="Aumentar volume em 10 pontos percentuais" title="Aumentar volume" disabled>+</button></div><small role="status">Dê play</small><button type="button" class="bu-video-resume" aria-label="Retomar vídeo do ponto salvo" '+(resume?'':'disabled')+'>'+resumeText+'</button><button type="button" class="bu-video-print" aria-label="Capturar a tela da videoaula" title="Print da aula" disabled>📸 Print</button>'+(layout?'<button type="button" class="bu-video-layout-toggle" aria-expanded="true" aria-controls="bu-hub-video-list">Ampliar vídeo</button>':'')+'</div>';
 }
 function buVideoLayout(workspace,expanded){
  if(!workspace)return;
@@ -4974,28 +4991,40 @@ async function buVideoScreenshot(box,bar,player,active){
  }catch(_){/* A captura nativa continua disponível. */}
  finally{clearTimeout(timer);if(preview){preview.pause();preview.srcObject=null}if(stream)stream.getTracks().forEach(t=>t.stop());if(saved||!active())restore();else nativePrint()}
 }
-function buMountVideoPlayer(box,yt,title){
+function buMountVideoPlayer(box,yt,title,resumePlayback=false){
  if(!box||!yt||!/^[A-Za-z0-9_-]{11}$/.test(yt.id))return;
+ buVideoFlushActive();
+ const previous=buVideoResumeRead(yt),start=Math.max(0,Math.floor(resumePlayback&&previous?previous.time:Number(yt.seconds)||0));
  const iframe=document.createElement('iframe'),params=new URLSearchParams({autoplay:'1',rel:'0',enablejsapi:'1'});
  if(/^https?:$/.test(location.protocol))params.set('origin',location.origin);
- if(yt.seconds)params.set('start',String(yt.seconds));
+ if(start)params.set('start',String(start));
  iframe.src='https://www.youtube-nocookie.com/embed/'+yt.id+'?'+params;
  iframe.id='bu-youtube-frame-'+(++buVideoFrameSeq);
  iframe.title=title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
  box.replaceChildren(iframe);
  let bar=box.previousElementSibling;
- if(!bar?.classList.contains('bu-video-speed')){const stage=document.createElement('div');stage.className='bu-video-stage';box.before(stage);stage.innerHTML=buVideoSpeedBar();stage.appendChild(box);bar=box.previousElementSibling}
+ if(!bar?.classList.contains('bu-video-speed')){const stage=document.createElement('div');stage.className='bu-video-stage';box.before(stage);stage.innerHTML=buVideoSpeedBar(false,yt);stage.appendChild(box);bar=box.previousElementSibling}
  buWireVideoDrag(bar);
- const minus=bar.querySelector('[data-speed-step="-1"]'),plus=bar.querySelector('[data-speed-step="1"]'),out=bar.querySelector('[data-speed-output]'),status=bar.querySelector('[role="status"]'),seeks=[...bar.querySelectorAll('[data-seek-step]')],volOut=bar.querySelector('[data-volume-output]'),volMinus=bar.querySelector('[data-volume-step="-10"]'),volPlus=bar.querySelector('[data-volume-step="10"]'),print=bar.querySelector('.bu-video-print');
+ const minus=bar.querySelector('[data-speed-step="-1"]'),plus=bar.querySelector('[data-speed-step="1"]'),out=bar.querySelector('[data-speed-output]'),status=bar.querySelector('[role="status"]'),seeks=[...bar.querySelectorAll('[data-seek-step]')],volOut=bar.querySelector('[data-volume-output]'),volMinus=bar.querySelector('[data-volume-step="-10"]'),volPlus=bar.querySelector('[data-volume-step="10"]'),print=bar.querySelector('.bu-video-print'),resumeButton=bar.querySelector('.bu-video-resume');
  status.textContent='Conectando…';
  let player=null,rates=[],rate=1,ready=false,failed=false,timeout,volumeTimer=null,volume=null,muted=false;
  const active=()=>iframe.isConnected&&bar.isConnected;
- const buttons=()=>{out.textContent=rate.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×';minus.disabled=!ready||!rates.some(r=>r<rate);plus.disabled=!ready||!rates.some(r=>r>rate);seeks.forEach(b=>b.disabled=!ready);print.disabled=!ready};
+ let played=false,advanced=false,lastSample=null,lastSaved=null,lastSavedEnded=false,lastSaveAt=0,ended=false,saveWarned=false,cleaned=false;
+ const resumeKey=buVideoResumeKey(yt);
+ const persist=()=>{if(lastSample===null||lastSaved===lastSample&&lastSavedEnded===ended)return;if(LS.set(resumeKey,{time:lastSample,ended,updatedAt:Date.now()})){lastSaved=lastSample;lastSavedEnded=ended;lastSaveAt=Date.now();document.getElementById('bu-hub-last-video')?.buRefresh?.()}else if(!saveWarned){saveWarned=true;toast('Não foi possível salvar a posição do vídeo.')}};
+ const sample=(force=false)=>{if(ready&&active()&&player&&played){try{const time=player.getCurrentTime();if(Number.isFinite(time)&&time>=0){if(Math.abs(time-start)>=1||advanced||ended){advanced=true;lastSample=Math.floor(time)}}}catch(_){}}if(force||Date.now()-lastSaveAt>=5000)persist()};
+ const flush=()=>sample(true);
+ buVideoActiveCheckpoint=flush;
+ const onVisibility=()=>{if(document.hidden)flush()};
+ const cleanup=()=>{if(cleaned)return;cleaned=true;flush();clearTimeout(timeout);clearInterval(volumeTimer);document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',flush);if(buVideoActiveCheckpoint===flush)buVideoActiveCheckpoint=null};
+ document.addEventListener('visibilitychange',onVisibility);window.addEventListener('pagehide',flush);
+ resumeButton.textContent=previous?'Onde parei · '+buVideoResumeLabel(previous.time):'Onde parei';resumeButton.disabled=true;
+ const buttons=()=>{out.textContent=rate.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×';minus.disabled=!ready||!rates.some(r=>r<rate);plus.disabled=!ready||!rates.some(r=>r>rate);seeks.forEach(b=>b.disabled=!ready);print.disabled=!ready;resumeButton.disabled=!ready||!previous};
  const volumeButtons=()=>{const value=muted?0:volume;const label=value===null?'🔊 —':(value===0?'🔇 ':'🔊 ')+Math.round(value)+'%';if(volOut.textContent!==label)volOut.textContent=label;volMinus.disabled=!ready||value===null||value<=0;volPlus.disabled=!ready||value===null||value>=100};
  const syncVolume=()=>{if(!active()||!ready||failed)return;try{const value=player.getVolume();volume=Number.isFinite(value)?Math.max(0,Math.min(100,value)):null;muted=volume!==null&&typeof player.isMuted==='function'&&player.isMuted();}catch(_){volume=null;muted=false}volumeButtons()};
  const volumeStep=delta=>{if(!active()||!ready||failed)return;syncVolume();if(volume===null)return;try{const target=Math.max(0,Math.min(100,(muted?0:volume)+delta));if(muted&&target===0)return;player.setVolume(target);if(muted&&target>0)player.unMute();syncVolume()}catch(_){volume=null;muted=false;volumeButtons()}};
  volMinus.onclick=()=>volumeStep(-10);volPlus.onclick=()=>volumeStep(10);
- const fail=()=>{if(!active()||failed)return;failed=true;ready=false;clearTimeout(timeout);clearInterval(volumeTimer);volume=null;muted=false;volumeButtons();status.textContent='Use os controles do YouTube';buttons()};
+ const fail=()=>{if(failed)return;if(!active()){cleanup();return}flush();failed=true;ready=false;clearTimeout(timeout);cleanup();volume=null;muted=false;volumeButtons();status.textContent='Use os controles do YouTube';buttons()};
  const sync=(p,actual)=>{if(!active()||failed)return;try{
   const current=actual??p.getPlaybackRate();if(Number.isFinite(current)&&current>0)rate=current;
   rates=[...new Set(p.getAvailablePlaybackRates()||[])].filter(r=>Number.isFinite(r)&&r>0).sort((a,b)=>a-b);
@@ -5005,13 +5034,14 @@ function buMountVideoPlayer(box,yt,title){
  minus.onclick=()=>step(-1);plus.onclick=()=>step(1);
  const seek=delta=>{if(!active()||!ready||failed)return;try{const at=player.getCurrentTime(),duration=player.getDuration();if(!Number.isFinite(at)||!Number.isFinite(duration)||duration<=0)return;player.seekTo(Math.max(0,Math.min(duration,at+delta)),true)}catch(_){fail()}};
  seeks.forEach(b=>b.onclick=()=>seek(Number(b.dataset.seekStep)));
- print.onclick=()=>{if(ready&&!failed&&active())buVideoScreenshot(box,bar,player,active)};
+ print.onclick=()=>{if(ready&&!failed&&active()){flush();buVideoScreenshot(box,bar,player,active)}};
+ resumeButton.onclick=()=>{if(!previous||!ready||failed||!active())return;try{const duration=player.getDuration();const target=Number.isFinite(duration)&&duration>0?Math.min(previous.time,Math.max(0,duration-1)):previous.time;player.seekTo(target,true);player.playVideo();played=true;advanced=true;ended=false;lastSample=Math.floor(target);persist()}catch(_){toast('Não foi possível retomar o vídeo.')}};
  timeout=setTimeout(fail,20000);
- buVideoApi().then(YT=>{if(!active()||failed)return;try{
+ buVideoApi().then(YT=>{if(!active()||failed){cleanup();return}try{
   player=new YT.Player(iframe,{events:{
-   onReady:e=>{if(!active()||failed)return;player=e.target;ready=true;clearTimeout(timeout);sync(player);if(!failed){syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){clearInterval(volumeTimer);return}syncVolume()},1000)}},
+   onReady:e=>{if(!active()||failed){cleanup();return}player=e.target;ready=true;clearTimeout(timeout);sync(player);if(!failed){syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}syncVolume();sample()},1000)}},
    onPlaybackRateChange:e=>{if(ready)sync(e.target,e.data)},
-   onStateChange:e=>{if(ready){sync(e.target);syncVolume()}},
+   onStateChange:e=>{if(!ready||failed)return;if(e.data===1){played=true;ended=false}if(e.data===0){played=true;ended=true}if(e.data===0||e.data===2)sample(true);sync(e.target);syncVolume()},
    onError:()=>fail()
   }});
  }catch(_){fail()}}).catch(fail);
@@ -5021,6 +5051,7 @@ function buHubYouTube(url){
  try{const u=new URL(url);if(u.hostname!=='www.youtube.com'||u.pathname!=='/watch')return null;const id=u.searchParams.get('v');if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return null;const t=u.searchParams.get('t')||u.searchParams.get('start')||'',seconds=/^\d+$/.test(t)?Number(t):/^(\d+)s$/.test(t)?Number(t.slice(0,-1)):0;return {id,seconds}}catch(_){return null}
 }
 function buHubVideoRender(){
+ buVideoFlushActive();
  const mode=vidMode,pb=mode==='paraiba',library=mode==='acervo',seen=LS.get(P+'vseen',{}),done=vidStudyDone(),all=VIDS?.videos||[],filter=LS.get(P+'vfil','');
  const watched=e=>library?!!seen[e.key]:!!done[e.key];
  let groups;
@@ -5032,7 +5063,7 @@ function buHubVideoRender(){
  if(!flat.length){if(library)return vidLibraryRender();return vidStudyRender()}
  if(buHubVideoMode!==mode||!flat.some(e=>e.key===buHubVideoSelection)){buHubVideoSelection=(flat.find(e=>!e.skip&&!watched(e))||flat[0]).key;buHubVideoMode=mode}
  const e=flat.find(v=>v.key===buHubVideoSelection),current=flat.indexOf(e),activeGroup=groups.find(g=>g.entries.includes(e)),yt=buHubYouTube(e.url),doneCount=flat.filter(v=>!v.skip&&watched(v)).length,n=flat.filter(v=>!v.skip).length;
- const player=yt?'<div class="bu-video-stage">'+buVideoSpeedBar(true)+'<div class="bu-video-player" id="bu-hub-player"><img src="https://i.ytimg.com/vi/'+yt.id+'/hqdefault.jpg" alt="" loading="lazy"><button class="bu-video-play" id="bu-hub-play" aria-label="Reproduzir '+esc(e.title)+'"><span>▶</span></button></div></div>':'<div class="bu-video-reading"><b>'+(e.i?.kind==='r'?'Leitura oficial':e.i?.kind==='t'?'Teoria escrita':'Material externo')+'</b><p class="mut">'+(e.i?.kind==='t'?'Leia o conteúdo completo pelo botão abaixo, dentro do Banco Unificado.':'Abra o material no link abaixo.')+'</p></div>';
+ const player=yt?'<div class="bu-video-stage">'+buVideoSpeedBar(true,yt)+'<div class="bu-video-player" id="bu-hub-player"><img src="https://i.ytimg.com/vi/'+yt.id+'/hqdefault.jpg" alt="" loading="lazy"><button class="bu-video-play" id="bu-hub-play" aria-label="Reproduzir '+esc(e.title)+'"><span>▶</span></button></div></div>':'<div class="bu-video-reading"><b>'+(e.i?.kind==='r'?'Leitura oficial':e.i?.kind==='t'?'Teoria escrita':'Material externo')+'</b><p class="mut">'+(e.i?.kind==='t'?'Leia o conteúdo completo pelo botão abaixo, dentro do Banco Unificado.':'Abra o material no link abaixo.')+'</p></div>';
  const check=e.skip||e.i?.kind==='t'?'':'<label class="bu-vtrail-check"><input type="checkbox" id="bu-hub-video-done" '+(watched(e)?'checked':'')+'> '+(library?'Já assisti':pb?'Já assisti aos trechos recomendados':'Concluí esta etapa')+'</label>';
  const extra=e.extra.length?'<details class="bu-vtrail-extra"><summary>Materiais complementares ('+e.extra.length+')</summary><div class="bu-vtrail-links">'+e.extra.map(([t,u])=>vidTrailLink(u,t)).join('')+'</div></details>':'';
  const metadata=e.v?(e.v.revisao_legislativa==='pendente'?'<p class="mut"><b>⚠ Conferência legislativa pendente.</b></p>':'')+(e.v.validacao?'<p class="mut">'+esc(e.v.validacao)+'</p>':''):'';
@@ -5041,8 +5072,8 @@ function buHubVideoRender(){
  const list=groups.map(g=>'<details '+(g===activeGroup?'open':'')+'><summary>'+esc(g.title)+' <small class="mut">('+g.entries.length+')</small></summary>'+g.entries.map(v=>'<button class="bu-video-row" type="button" data-hub-video-pick="'+esc(v.key)+'" aria-current="'+(v===e)+'"><span class="buv-index">'+(++num)+'</span><span><b>'+esc(v.title)+'</b><small>'+esc(v.meta)+'</small></span><span class="buv-done" data-hub-video-mark="'+esc(v.key)+'">'+(watched(v)?'✓':'')+'</span></button>').join('')+'</details>').join('');
  const warn=pb?'Playlist da Paraíba: aproveite somente as normas nacionais e os assuntos comuns. Não estude a legislação estadual da PB. A classificação é pelo tema e título, não uma auditoria completa da aula.':'Apoio ao edital DPE-AM · confira a legislação no corte de 30/10/2026. Priorize 20% de teoria e 80% de questões, correção e revisão. Títulos e descrições conferidos; o conteúdo integral não foi auditado. Aulas incorporadas abrem no YouTube apenas quando você toca em reproduzir.';
  const pbInfo=pb?'<p class="mut">Primeira passada: até 1h54min (9 prioritárias, 5 complementares, 9 parciais; 16 de referência).</p>'+vidTrailLink(VIDS.trilhas.paraiba.url,'Abrir playlist original'):'';
- const next=flat.find(v=>!v.skip&&!watched(v));
- const nav='<div class="bu-video-navrow"><button class="sm" id="bu-hub-vprev" '+(current===0?'disabled':'')+'>‹ Anterior</button><button class="sm" id="bu-hub-vcontinue" '+(!next?'disabled':'')+'>'+(doneCount?'Continuar de onde parei':'Comece por aqui')+'</button><button class="sm" id="bu-hub-vnext" '+(current===flat.length-1?'disabled':'')+'>Próxima ›</button></div>';
+ const next=flat.find(v=>!v.skip&&!watched(v)),lastVideo=buVideoLatestResume(flat);
+ const nav='<div class="bu-video-navrow"><button class="sm" id="bu-hub-vprev" '+(current===0?'disabled':'')+'>‹ Anterior</button><button class="sm" id="bu-hub-vcontinue" '+(!next?'disabled':'')+'>'+(doneCount?'Continuar de onde parei':'Comece por aqui')+'</button><button class="sm" id="bu-hub-last-video" '+(!lastVideo?'disabled':'')+'>Último vídeo'+(lastVideo?' · '+buVideoResumeLabel(lastVideo.resume.time):'')+'</button><button class="sm" id="bu-hub-vnext" '+(current===flat.length-1?'disabled':'')+'>Próxima ›</button></div>';
  pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+'<div class="bu-video-info"><h3>'+esc(e.title)+'</h3><small class="mut">'+esc(e.meta)+'</small><p>'+esc(e.note)+'</p>'+metadata+(!library&&!pb&&e.i&&window.BUAulaEscrita?.has(e.i.id)?'<button type="button" class="btn" data-go="teoria/'+esc(e.i.id)+'">≡ Estudar pela teoria</button> ':'')+vidTrailLink(e.url,yt?'Abrir no YouTube':e.i?.kind==='r'?'Consultar fonte oficial':'Abrir material')+extra+vidTrailApoios(e.i)+check+(buGuideFind(LS.get(BU_GUIDE_BLOCK,''))&&mode==='principal'?'<div class="row" style="margin-top:10px"><button class="btn ghost" data-go="home">Voltar aos ciclos</button><button class="btn" data-act="ciclo-retomar-topico">Continuar tópico ›</button></div>':'')+'<div class="bu-hub-actions" style="margin-top:12px"><button class="btn ghost" data-go="material-especifico">Material específico</button><button class="btn ghost" data-go="material-basico">Material básico</button><button class="btn" data-go="questoes">Praticar questões</button></div></div></section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>Lista de aulas</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
  vidWireNav();
  const pick=key=>{buHubVideoSelection=key;buHubVideoRender();if(innerWidth<650)document.querySelector('.bu-video-primary')?.scrollIntoView({block:'start'});};
@@ -5053,11 +5084,11 @@ function buHubVideoRender(){
  $('bu-hub-vmat')?.addEventListener('change',ev=>{LS.set(P+'vfil',ev.target.value);buHubVideoRender()});
  const workspace=document.querySelector('.bu-video-workspace'),layoutToggle=workspace?.querySelector('.bu-video-layout-toggle');
  layoutToggle?.addEventListener('click',()=>buVideoLayout(workspace,!workspace.classList.contains('bu-video-expanded')));
- $('bu-hub-play')?.addEventListener('click',()=>{
-  buVideoLayout(workspace,true);
-  buMountVideoPlayer($('bu-hub-player'),yt,e.title);
-  workspace?.querySelector('.bu-video-stage')?.scrollIntoView({block:'start',behavior:'instant'});
- });
+ const playVideo=resume=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume);workspace?.querySelector('.bu-video-stage')?.scrollIntoView({block:'start',behavior:'instant'})};
+ $('bu-hub-play')?.addEventListener('click',()=>playVideo(false));
+ workspace?.querySelector('.bu-video-resume')?.addEventListener('click',()=>{if(!$('bu-hub-player')?.querySelector('iframe'))playVideo(true)},{once:true});
+ const lastButton=$('bu-hub-last-video');lastButton.buRefresh=()=>{const latest=buVideoLatestResume(flat);lastButton.disabled=!latest;lastButton.textContent='Último vídeo'+(latest?' · '+buVideoResumeLabel(latest.resume.time):'')};
+ lastButton.onclick=()=>{buVideoFlushActive();const latest=buVideoLatestResume(flat);if(!latest)return;buHubVideoSelection=latest.entry.key;buHubVideoRender();document.querySelector('.bu-video-resume')?.click()};
  $('bu-hub-video-done')?.addEventListener('change',ev=>{
   const map=library?seen:done,key=library?P+'vseen':vidStudyKey(),old=map[e.key];
   if(ev.target.checked)map[e.key]=1;else delete map[e.key];
