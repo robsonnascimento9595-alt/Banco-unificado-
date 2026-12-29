@@ -2479,7 +2479,14 @@
       placement(floating,r.left,y);positionQuickMenu();
     }
   }
+  // Nas questões a professora fica sempre encostada na lateral; na lei continua livre.
+  let floatDragging=false,floatSide='r';
   function placement(button,x,y){
+    if(!floatDragging&&current?.key?.startsWith('q:')&&typeof buBotaoLateral==='function'){
+      const p=buBotaoLateral(button,floatSide,y);
+      button.style.left=p.x+'px';button.style.top=p.y+'px';button.style.right='auto';button.style.bottom='auto';
+      positionQuickMenu();return p;
+    }
     const v=visibleRect(),margin=8,w=button.offsetWidth||46,h=button.offsetHeight||46;
     const left=Math.max(v.x+margin,Math.min(Math.max(v.x+margin,v.x+v.w-w-margin),x));
     const top=Math.max(v.y+margin,Math.min(Math.max(v.y+margin,v.y+v.h-h-margin),y));
@@ -2491,6 +2498,7 @@
   window.visualViewport?.addEventListener('resize',positionQuickMenu);window.visualViewport?.addEventListener('scroll',positionQuickMenu);
   function restorePosition(button){
     let p;try{p=JSON.parse(localStorage.getItem(posKey)||'null')}catch(_){}
+    floatSide=p?.lado==='l'?'l':'r';
     if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))placement(button,p.x,p.y);
     else placement(button,innerWidth-54,innerHeight*.62);
   }
@@ -2619,16 +2627,16 @@
       if(!drag||drag.id!==e.pointerId)return;
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
       if(Math.hypot(dx,dy)>7)drag.moved=true;
-      if(drag.moved){e.preventDefault();placement(button,drag.left+dx,drag.top+dy);}
+      if(drag.moved){floatDragging=true;e.preventDefault();placement(button,drag.left+dx,drag.top+dy);}
     });
     function end(e){
       if(!drag||drag.id!==e.pointerId)return;
-      const d=drag;drag=null;
-      if(d.moved){const r=button.getBoundingClientRect();try{localStorage.setItem(posKey,JSON.stringify({x:r.left,y:r.top}))}catch(_){}return;}
+      const d=drag;drag=null;floatDragging=false;
+      if(d.moved){let r=button.getBoundingClientRect();floatSide=r.left+r.width/2<innerWidth/2?'l':'r';placement(button,r.left,r.top);r=button.getBoundingClientRect();try{localStorage.setItem(posKey,JSON.stringify({x:r.left,y:r.top,lado:floatSide}))}catch(_){}return;}
       if(e.type==='pointerup')showQuickMenu(!!quickMenu?.hidden);
     }
     button.addEventListener('pointerup',end);button.addEventListener('pointercancel',end);
-    button.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null;});
+    button.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId){drag=null;floatDragging=false;}});
     button.addEventListener('contextmenu',e=>e.preventDefault());
     button.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)showQuickMenu(!!quickMenu?.hidden);});
     // Preload the same-origin player only; no session, microphone or API call until a deliberate touch.
