@@ -10,11 +10,12 @@
    - `id` nunca muda. Mudar o texto de um bloco descarta só os grifos e traços daquele bloco. */
 window.BU_CADERNOS_VIDEO={versao:1,aulas:{
 "DP01U65Gntk":{titulo:"PODC — Parte 1",assunto:"planejamento",secoes:[
- {id:"p1-formal",t:"Organizações formais e informais",i:828,f:994,st:"pendente"},
- {id:"p1-eficiencia",t:"Administração, eficiência e eficácia",i:994,f:1539,st:"pendente",p:"alta",theo:[
+ {id:"p1-formal",t:"Organizações formais modernas: o que cai",i:828,f:977,st:"pendente"},
+ {id:"p1-eficiencia",t:"Administração, eficiência e eficácia",i:977,f:1539,st:"pendente",p:"alta",theo:[
   {id:"p1-ef-t1",r:1,html:"<ul><li><b>Eficiência</b>: usar bem os recursos (meios, custo).</li><li><b>Eficácia</b>: atingir a meta (resultado).</li></ul>"},
   {id:"p1-ef-t2",html:"<p><b>Pegadinha FCC:</b> dá para ser eficaz sem ser eficiente. A meta foi batida, mas com desperdício.</p>"}]},
- {id:"p1-niveis",t:"Níveis, habilidades e estrutura da organização",i:1539,f:2418,st:"pendente"},
+ {id:"p1-niveis",t:"Níveis, habilidades e organização formal x informal",i:1539,f:2418,st:"pendente"},
+ {id:"p1-divisao",t:"Divisão do trabalho, departamentalização e integração",i:2765,f:3196,st:"pendente"},
  {id:"p1-podc",t:"PODC e as palavras-chave de cada função",i:3709,f:4105,st:"pendente",p:"alta",theo:[
   {id:"p1-podc-t1",r:1,html:"<ul><li><b>Planejar</b>: definir objetivos, prever, programar.</li><li><b>Organizar</b>: dividir o trabalho, alocar recursos, estruturar.</li><li><b>Dirigir</b>: liderar, motivar, comunicar.</li><li><b>Controlar</b>: medir, comparar com o padrão, corrigir.</li></ul>"},
   {id:"p1-podc-t2",html:"<p><b>Pegadinha FCC:</b> cinco funções, com <b>comandar</b> e <b>coordenar</b>, são de Fayol. Não é erro da questão.</p>"}]},
@@ -41,21 +42,21 @@ window.BU_CADERNOS_VIDEO={versao:1,aulas:{
    {id:"p2-niv-t2",html:"<p><b>Pegadinha FCC:</b> “desdobra a estratégia em planos por setor” é <b>tático</b>. “Cronogramas, procedimentos e rotinas” é <b>operacional</b>.</p>"}]}
 ]},
 "lUP66GyFVqQ":{titulo:"Planejamento — Parte 2",assunto:"planejamento",secoes:[
- {id:"p3-macro",t:"Macroambiente e análise PESTEL",i:480,f:757,st:"pendente"},
- {id:"p3-ambientes",t:"Ambiente interno, micro e macroambiente",i:3316,f:3730,st:"pendente"},
+ {id:"p3-macro",t:"Macroambiente e análise PESTEL",i:474,f:801,st:"pendente"},
+ {id:"p3-ambientes",t:"Ambiente interno, micro e macroambiente",i:3311,f:3730,st:"pendente"},
  {id:"p3-porter5",t:"As cinco forças de Porter",i:3730,f:4168,st:"pendente"},
- {id:"p3-porter3",t:"Estratégias competitivas de Porter",i:4168,f:4528,st:"pendente"},
- {id:"p3-swot",t:"Diagnóstico e matriz SWOT",i:4705,f:5149,st:"pendente",p:"alta",theo:[
+ {id:"p3-porter3",t:"Estratégias competitivas de Porter",i:4168,f:4566,st:"pendente"},
+ {id:"p3-swot",t:"Diagnóstico e matriz SWOT",i:4617,f:5149,st:"pendente",p:"alta",theo:[
   {id:"p3-swot-t1",r:1,html:"<ul><li><b>Dentro</b> da organização: forças e fraquezas.</li><li><b>Fora</b> dela: oportunidades e ameaças.</li></ul>"},
   {id:"p3-swot-t2",html:"<p><b>Pegadinha FCC:</b> servidores mal treinados são <b>fraqueza</b> (interna). Lei nova que corta verba é <b>ameaça</b> (externa).</p>"}]},
- {id:"p3-bcg",t:"Matriz BCG e ciclo de vida",i:5149,f:6074,st:"pendente"}
+ {id:"p3-bcg",t:"Matriz BCG e ciclo de vida",i:5149,f:6077,st:"pendente"}
 ]},
 "xCNjpGu0iPk":{titulo:"Planejamento — Parte 3",assunto:"planejamento",secoes:[
- {id:"p4-gut",t:"Priorização de problemas com a matriz GUT",i:262,f:864,st:"pendente",p:"media",theo:[
+ {id:"p4-gut",t:"Priorização de problemas com a matriz GUT",i:264,f:928,st:"pendente",p:"media",theo:[
   {id:"p4-gut-t1",r:1,html:"<p>Nota de 1 a 5 para <b>G</b>ravidade, <b>U</b>rgência e <b>T</b>endência. Multiplique: o maior resultado vem primeiro.</p>"},
   {id:"p4-gut-t2",html:"<p><b>Pegadinha FCC:</b> GUT <b>prioriza problemas</b>. SWOT faz <b>diagnóstico</b> interno e externo.</p>"}]},
  {id:"p4-5w2h",t:"Plano de ação com 5W2H",i:1673,f:2016,st:"pendente",p:"media"},
- {id:"p4-mapa",t:"Mapa estratégico, missão, visão e valores",i:2935,f:3220,st:"pendente",p:"alta",theo:[
+ {id:"p4-mapa",t:"Mapa estratégico, missão, visão e valores",i:2927,f:3220,st:"pendente",p:"alta",theo:[
   {id:"p4-mapa-t1",r:1,html:"<ul><li><b>Missão</b>: por que existimos (presente).</li><li><b>Visão</b>: o que queremos ser (futuro).</li><li><b>Valores</b>: em que acreditamos.</li></ul>"}]},
  {id:"p4-bsc",t:"Balanced Scorecard e perspectivas no setor público",i:3220,f:4288,st:"pendente",p:"alta",theo:[
   {id:"p4-bsc-t1",r:1,html:"<p>Quatro perspectivas: <b>financeira</b>, <b>clientes</b>, <b>processos internos</b>, <b>aprendizado e crescimento</b>.</p>"}]}
@@ -71,6 +72,7 @@ window.BU_CADERNOS_VIDEO={versao:1,aulas:{
   "p1-formal":["alta","<p><b>Formal:</b> estrutura planejada, cargos, hierarquia e divisão de responsabilidades. <b>Informal:</b> relações espontâneas entre pessoas, afinidades e lideranças não oficiais.</p><p><b>Exemplo:</b> chefia designada é formal; servidor que naturalmente influencia os colegas é informal. As duas coexistem.</p>"],
   "p1-eficiencia":["alta","<p><b>Recursos → resultado → impacto.</b> Eficiência avalia a relação entre meios e resultados; eficácia avalia o alcance da meta; efetividade avalia o efeito produzido na realidade.</p><p>Um mutirão que atende as 100 pessoas previstas é eficaz; se economiza recursos, eficiente; se resolve a necessidade da população, efetivo.</p>"],
   "p1-niveis":["alta","<p><b>Institucional:</b> visão global e decisões estratégicas. <b>Intermediário:</b> coordenação das áreas e tradução das diretrizes. <b>Operacional:</b> execução das tarefas.</p><p>Habilidade <b>conceitual</b> ganha peso na cúpula; <b>técnica</b>, na operação; <b>humana</b> é necessária em todos os níveis.</p>"],
+  "p1-divisao":["alta","<p><b>Dividir o trabalho</b> gera especialização: cada pessoa faz uma parte, com mais produtividade. O risco é a pessoa perder a visão do todo.</p><p><b>Diferenciar</b> é separar em áreas (RH, finanças, marketing). <b>Integrar</b> é coordenar essas áreas para o mesmo objetivo. Departamentalizar é dividir na <b>horizontal</b>, agrupando pessoas, recursos e atividades. Tudo isso é organização <b>formal</b>.</p>"],
   "p1-podc":["alta","<p>Identifique a <b>ação que o gestor realmente fez</b>, e não a finalidade declarada. Pergunte: decidiu o que alcançar? Planejamento. Distribuiu pessoas ou recursos? Organização. Orientou a equipe? Direção. Comparou resultado com padrão? Controle.</p><p><b>Treino mental:</b> “para aumentar a produtividade, o gestor redistribuiu servidores”. A ação é redistribuir: organização.</p>"],
   "p1-plan":["alta","<p>Planejar é escolher antecipadamente objetivos e caminhos. Uma sequência didática: definir objetivos → diagnosticar situação → avaliar alternativas → escolher ações → acompanhar e revisar.</p><p><b>Objetivo</b> é o resultado desejado; <b>meta</b> é o objetivo mensurável e com prazo. Planejamento é processo; plano é seu produto.</p>"],
   "p1-org":["alta","<p>Organização como <b>entidade</b> é o conjunto de pessoas e recursos destinado a uma finalidade. Como <b>função</b> do PODC, é a estruturação do trabalho: dividir tarefas, alocar recursos e definir autoridade.</p><p>Separar setores ou delegar atribuições é organizar; orientar, motivar e liderar é dirigir.</p>"],

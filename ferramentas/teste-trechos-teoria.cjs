@@ -32,7 +32,8 @@ const podc=ctx.map.DP01U65Gntk;
 let jumped;
 ctx.buTheoryWatch({getPlayerState:()=>1,getCurrentTime:()=>0,seekTo:s=>jumped=s},podc,()=>{},()=>{},3)();
 assert.equal(jumped,podc[3][0]);
-assert.equal(podc[ctx.buTheoryIndex(podc,40*60+30)][0],61*60+49);
+assert.equal(podc[ctx.buTheoryIndex(podc,40*60+30)][0],46*60+5);
+assert.equal(podc[ctx.buTheoryIndex(podc,53*60+30)][0],61*60+49);
 assert.match(html,/player\+\x27<div class="bu-video-notes">\x27\+buTheoryHTML\(yt\)/);
 assert.match(html,/playVideo\(false,Number\(btn.dataset.theoryIndex\)\)/);
 console.log('OK:',ids.length,'vídeos,',total,'trechos, avanço, pausa, horários e player normal.');
@@ -93,11 +94,11 @@ const fields={},links=Array.from(podc,()=>({
 }));
 const clock={querySelector:key=>fields[key]={textContent:''}};
 const show=ctx.buTheoryClock({querySelector:key=>key==='.bu-theory-clock'?clock:null,querySelectorAll:()=>links},podc);
-for(const [t,index] of [[2430,-1],[3709,3],[3750,3],[4105,4],[993,0],[994,1],[7265,-1]]){
+for(const [t,index] of [[3300,-1],[3709,4],[3750,4],[4105,5],[976,0],[977,1],[2800,3],[7265,-1]]){
  show(t);
  assert.equal(fields.b.textContent,ctx.buVideoResumeLabel(t));
  assert.deepEqual(links.flatMap((link,i)=>link['aria-current']==='time'?[i]:[]),index<0?[]:[index]);
- if(t===2430||t===3750)assert.equal(fields['[data-theory-range]'].textContent,'1:01:49 – 1:08:25');
+ if(t===3300||t===3750)assert.equal(fields['[data-theory-range]'].textContent,'1:01:49 – 1:08:25');
 }
 console.log('OK: relógio, destaque, etapas consecutivas, intervalos, retorno e fim.');
 
