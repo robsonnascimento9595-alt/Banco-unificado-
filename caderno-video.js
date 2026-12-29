@@ -9,17 +9,29 @@ const CORES={y:'Amarelo',g:'Verde',p:'Rosa',b:'Azul'},VISTAS={completo:'Caderno 
 const lim=(n,a,b)=>Math.max(a,Math.min(b,n)),hora=s=>H.hora(s);
 const pref=()=>({modo:'video',pct:55,fs:17,seguir:true,barra:false,cor:'y',empilhado:false,ritmo:'confortavel',...LS.get(PREF,{})});
 const setPref=o=>LS.set(PREF,{...pref(),...o,updatedAt:Date.now()});
-const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function hash(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h^t.charCodeAt(i))>>>0;return h.toString(36)}
+const AH=window.BUAnotHelpers||{
+ norm:t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),
+ hash:t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h^t.charCodeAt(i))>>>0;return h.toString(36)},
+ textOf:html=>String(html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),
+ svgInk:tr=>{const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('class','ae-ink');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('aria-hidden','true');tr.forEach((p,i)=>{const l=document.createElementNS(N,'polyline');l.setAttribute('points',p);l.dataset.i=i;s.append(l)});return s}
+};
+const norm=AH.norm,hash=AH.hash,hashTexto=AH.hashTexto||(html=>hash(norm(AH.textOf(html))));
 function secaoEm(a,t){return a.secoes.findIndex(s=>t>=s.i&&t<s.f)}
 let live=null;
 
 /* ---------- conteúdo ---------- */
+function chaveMarca(b,m){
+ const k=b.dataset.b,leg=b.dataset.bLegado;
+ if(m?.hl?.[k]||m?.ink?.[k])return k;
+ if(leg&&(m?.hl?.[leg]||m?.ink?.[leg]))return leg;
+ return k;
+}
 function esquema(e){return '<div class="bu-cad-niv n-'+esc(e.cor||'a')+'"><b>'+esc(e.titulo)+'</b><ul>'+e.itens.map(x=>'<li>'+esc(x)+'</li>').join('')+(e.exemplos?.length?'<li>Exemplos<ul>'+e.exemplos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></li>':'')+'</ul></div>'}
-function bloco(b){const html=b.esquema?esquema(b.esquema):b.html;return '<div class="ae-b" data-b="'+esc(b.id)+'~'+hash(html)+'"'+(b.r?' data-r="1"':'')+'>'+html+'</div>'+(b.seta?'<span class="bu-cad-seta" aria-hidden="true">↓</span>':'')}
+function bloco(b){const html=b.esquema?esquema(b.esquema):b.html;const k=esc(b.id)+'~t'+hashTexto(html),leg=esc(b.id)+'~'+hash(html);return '<div class="ae-b" data-b="'+k+'" data-b-legado="'+leg+'"'+(b.r?' data-r="1"':'')+'>'+html+'</div>'+(b.seta?'<span class="bu-cad-seta" aria-hidden="true">↓</span>':'')}
 function secao(s,n){
  const p={alta:'Alta',media:'Média',baixa:'Baixa'}[s.p];
  const conferido=s.st==='conferido';
+ const notaId='bu-cad-nota-'+esc(s.id);
  const selo=conferido?'<span class="bu-cad-status ok" title="Conferido com print ou anotação real da aula">✓ Lousa conferida</span>':'<span class="bu-cad-status pend" title="Paráfrase baseada em legendas automáticas ou tema pendente de conferência visual">Pendente de conferência</span>';
  const blocoConferido=s.b?.length?'<div class="bu-cad-conf-box"><strong>✓ Esquema conferido da aula'+(Number.isFinite(s.visto)?' <button type="button" data-cad-ir="'+s.visto+'">▶ Lousa em '+hora(s.visto)+'</button>':'')+'</strong>'+s.b.map(bloco).join('')+(s.fonte?'<p class="bu-cad-fonte">'+esc(s.fonte)+'</p>':'')+'</div>':'';
  const anterior=(!conferido&&s.b?.length?s.b.map(bloco).join(''):'')+
@@ -36,10 +48,12 @@ function secao(s,n){
  return '<section class="bu-cad-sec" id="bu-cad-'+esc(s.id)+'" data-s="'+esc(s.id)+'" data-st="'+esc(s.st||'pendente')+'"'+(s.p?' data-p="'+esc(s.p)+'"':'')+'>'+
   '<button type="button" class="bu-cad-ir" data-cad-ir="'+s.i+'" aria-label="Ir para '+hora(s.i)+' no vídeo: '+esc(s.t)+'"><span class="bu-cad-tit">'+n+'. '+esc(s.t)+'</span><span class="bu-cad-hora"><span>▶ '+hora(s.i)+' – '+hora(s.f)+' · aprox.</span>'+selo+(p?' <span class="ae-prio ae-prio-'+s.p+'">Prioridade '+p+'</span>':'')+'</span></button>'+
   conteudo+
-  '<button type="button" class="bu-cad-nota-btn" data-cad="nota" aria-expanded="false">✎ Anotar</button><textarea hidden aria-label="Minha anotação: '+esc(s.t)+'" placeholder="O que o professor escreveu ou falou aqui"></textarea></section>';
+  '<button type="button" class="bu-cad-nota-btn" data-cad="nota" aria-expanded="false" aria-controls="'+notaId+'">✎ Anotar</button><textarea id="'+notaId+'" hidden aria-label="Minha anotação: '+esc(s.t)+'" placeholder="O que o professor escreveu ou falou aqui"></textarea></section>';
 }
 function errosHTML(a){
- const E=window.BUAulaEscrita,q=E?.set?.('teoria-erros-'+a.assunto)?.qs||[];
+ const E=window.BUAulaEscrita;
+ if(typeof E?.set!=='function')return '<p class="bu-cad-vazio">O filtro de questões erradas não está disponível neste modo.</p>';
+ const q=E.set('teoria-erros-'+a.assunto)?.qs||[];
  if(!q.length)return '<p class="bu-cad-vazio">Nenhum erro pendente neste assunto.</p>';
  return '<p><button type="button" data-cad="refazer">↺ Refazer '+q.length+(q.length===1?' questão errada':' questões erradas')+'</button></p>'+q.map(id=>{const x=H.QB[id],d=document.createElement('div');d.innerHTML=x?.e||'';const t=d.textContent.trim();return '<div class="bu-cad-erro">'+esc(t.length>260?t.slice(0,260)+'…':t)+'</div>'}).join('');
 }
@@ -50,18 +64,18 @@ function montar({workspace,yt,play}){
  const a=yt&&aula(yt.id),primary=workspace?.querySelector('.bu-video-primary');if(!a||!primary)return;
  const pf=pref(),modos=document.createElement('div'),div=document.createElement('div'),cad=document.createElement('section');
  modos.className='bu-cad-modos';modos.setAttribute('role','group');modos.setAttribute('aria-label','Modo de visualização');
- modos.innerHTML='<button type="button" data-cad-modo="video">▶ Vídeo</button><button type="button" data-cad-modo="dividido">◧ Vídeo + texto</button><button type="button" data-cad-modo="texto">≡ Texto</button><button type="button" class="bu-cad-inv" data-cad="inverter" aria-label="Inverter a proporção entre vídeo e texto" title="Inverter proporção">⇄</button><button type="button" class="bu-cad-empilha" data-cad="empilhar" aria-pressed="'+!!pf.empilhado+'" title="Alternar entre lado a lado e vídeo acima do texto">'+(pf.empilhado?'◧ Lado a lado':'⇅ Empilhar')+'</button><button type="button" class="bu-cad-tela" data-cad="tela" aria-label="Entrar ou sair da tela cheia" title="Tela cheia">⛶</button>';
+ modos.innerHTML='<button type="button" data-cad-modo="video" aria-controls="bu-cad-painel">▶ Vídeo</button><button type="button" data-cad-modo="dividido" aria-controls="bu-cad-painel">◧ Vídeo + texto</button><button type="button" data-cad-modo="texto" aria-controls="bu-cad-painel">≡ Texto</button><button type="button" class="bu-cad-inv" data-cad="inverter" aria-label="Inverter a proporção entre vídeo e texto" title="Inverter proporção">⇄</button><button type="button" class="bu-cad-empilha" data-cad="empilhar" aria-pressed="'+!!pf.empilhado+'" title="Alternar entre lado a lado e vídeo acima do texto">'+(pf.empilhado?'◧ Lado a lado':'⇅ Empilhar')+'</button><button type="button" class="bu-cad-tela" data-cad="tela" aria-label="Entrar ou sair da tela cheia" title="Tela cheia">⛶</button>';
  div.className='bu-cad-div';div.tabIndex=0;div.setAttribute('role','separator');div.setAttribute('aria-orientation','vertical');div.setAttribute('aria-label','Divisória entre vídeo e texto');div.setAttribute('aria-valuemin','25');div.setAttribute('aria-valuemax','75');
- cad.className='bu-cad'+(a.pilotoLousa?' bu-cad-piloto':'');cad.setAttribute('aria-label','Caderno digital');
+ cad.id='bu-cad-painel';cad.className='bu-cad'+(a.pilotoLousa?' bu-cad-piloto':'');cad.setAttribute('aria-label','Caderno digital');
  cad.innerHTML='<div class="bu-cad-topo"><button type="button" data-cad="barra" aria-label="Ferramentas do caderno">🖊 Ferramentas</button><select data-cad-vista aria-label="O que revisar" hidden>'+Object.entries(VISTAS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button type="button" data-cad="tocar" hidden>▶ Ouvir aula</button><button type="button" class="bu-cad-fim" data-cad="seguir" title="Acompanhar o vídeo automaticamente">Seguir vídeo</button><button type="button" data-cad="atual" hidden>↧ Trecho atual</button></div>'+
-  '<div class="bu-cad-topo" data-cad-barra hidden><button type="button" data-ferr="caneta" aria-label="Caneta" title="Caneta">✏️</button><button type="button" data-ferr="marca">Marca-texto</button><button type="button" data-ferr="borracha">Borracha</button><button type="button" data-cad="desfazer" aria-label="Desfazer" title="Desfazer">↶</button><button type="button" data-cad="refazer-traco" aria-label="Refazer" title="Refazer">↷</button><button type="button" data-cad="menos" aria-label="Diminuir letra">A−</button><button type="button" data-cad="mais" aria-label="Aumentar letra">A+</button><button type="button" data-cad="marcador" aria-label="Marcar esta página" title="Marcar esta página">🔖</button><button type="button" data-cad="parei">Onde parei</button>'+
+  '<div class="bu-cad-topo" data-cad-barra hidden><button type="button" data-ferr="caneta" aria-label="Caneta" title="Caneta">✏️</button><button type="button" data-ferr="marca">Marca-texto</button><button type="button" data-ferr="borracha">Borracha</button><button type="button" data-cad="desfazer" aria-label="Desfazer" title="Desfazer">↶</button><button type="button" data-cad="refazer-traco" aria-label="Refazer" title="Refazer">↷</button><button type="button" data-cad="menos" aria-label="Diminuir letra">A−</button><span class="bu-cad-fs-val" data-cad-fs aria-live="polite">'+pf.fs+'px</span><button type="button" data-cad="mais" aria-label="Aumentar letra">A+</button><label class="bu-cad-ritmo">Ritmo<select data-cad-ritmo aria-label="Espaçamento e ritmo de leitura"><option value="compacto"'+(pf.ritmo==='compacto'?' selected':'')+'>Compacto</option><option value="confortavel"'+(pf.ritmo==='confortavel'||!pf.ritmo?' selected':'')+'>Confortável</option><option value="amplo"'+(pf.ritmo==='amplo'?' selected':'')+'>Amplo</option></select></label><button type="button" data-cad="marcador" aria-label="Marcar esta página" title="Marcar esta página">🔖</button><button type="button" data-cad="parei">Onde parei</button>'+
   Object.entries(CORES).map(([k,n])=>'<button type="button" class="bu-cad-cor c-'+k+'" data-cad-cor="'+k+'" aria-label="Marca-texto '+n+'" hidden></button>').join('')+
   '<input type="search" aria-label="Buscar no caderno" placeholder="Buscar"><small data-cad-n></small><button type="button" data-cad="prox" aria-label="Próximo resultado" hidden>↓</button></div>'+
   '<div class="bu-cad-aviso" role="status" hidden></div><div class="bu-cad-corpo" tabindex="0"><div class="bu-cad-art"></div></div>';
  primary.prepend(modos);primary.append(div,cad);
  // Recolhe a lista duplicada de horários em .bu-theory; mantém relógio e botão Só teoria visíveis.
  const td=workspace.querySelector('.bu-theory>details');if(td)td.open=false;
- workspace.classList.add('bu-cad-on');workspace.dataset.cadLayout=pf.empilhado?'empilhado':'lado';workspace.style.setProperty('--cad-pct',pf.pct);cad.style.setProperty('--cad-fs',pf.fs+'px');
+ workspace.classList.add('bu-cad-on');workspace.dataset.cadLayout=pf.empilhado?'empilhado':'lado';workspace.dataset.cadRitmo=pf.ritmo||'confortavel';workspace.style.setProperty('--cad-pct',pf.pct);cad.style.setProperty('--cad-fs',pf.fs+'px');
  const $=s=>cad.querySelector(s),corpo=$('.bu-cad-corpo'),art=$('.bu-cad-art');
  art.innerHTML='<div class="bu-cad-origem">'+(a.pilotoLousa?'Esquemas próprios baseados nas explicações e nas legendas automáticas desta aula, inclusive esclarecimentos durante exercícios. Não é transcrição literal. Minutagens aproximadas. Complementos do Theo separados.':'Resumo didático próprio do Banco; horários aproximados. As anotações do professor são identificadas pela fonte quando conferidas.')+'</div><div data-cad-lista>'+a.secoes.map((s,i)=>secao(s,i+1)).join('')+'</div><div class="bu-cad-extra"></div>';
  const L=live={id:yt.id,a,workspace,primary,modos,div,cad,corpo,art,$,play,modo:'',vista:'completo',ferr:'',cor:pf.cor,seguir:pf.seguir!==false,solto:false,atual:-1,tempo:null,orig:{},undo:[],redo:[],ancora:LS.get(POS(yt.id),null),pendente:null,achados:[],ix:-1};
@@ -69,10 +83,11 @@ function montar({workspace,yt,play}){
  pintarTudo();notas();barra(pf.barra);seguirUI();
  modos.addEventListener('click',clique);cad.addEventListener('click',clique);
  $('[data-cad-vista]').onchange=e=>vista(e.target.value);
+ $('[data-cad-ritmo]').onchange=e=>{const v=e.target.value;setPref({ritmo:v});workspace.dataset.cadRitmo=v;restaurar()};
  $('input').oninput=()=>buscar(true);$('input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();proximo()}};
  for(const ev of ['wheel','touchmove','pointerdown','keydown','focusin'])corpo.addEventListener(ev,e=>{if(e.target.closest?.('.bu-cad-ir'))return;soltar()},{passive:true});
  corpo.addEventListener('scroll',()=>{if(live!==L||L.restaurando||!corpo.clientHeight||L.vista!=='completo')return;const p=posicao();if(p){L.ancora={...L.ancora,...p};clearTimeout(L.tp);L.tp=setTimeout(salvarPos,600)}},{passive:true});
- L.ro=new ResizeObserver(()=>{if(live===L&&corpo.clientWidth!==L.larg){L.larg=corpo.clientWidth;restaurar()}});L.ro.observe(corpo);
+ L.ro=new ResizeObserver(()=>{if(live===L&&corpo.clientWidth!==L.larg){L.larg=corpo.clientWidth;checarReflowTinta();restaurar()}});L.ro.observe(corpo);
  arrastar();desenhar();modo(pf.modo,true);desfUI();
  const r=H.retomada(yt);if(r)tempo(yt.id,r.time,true);
 }
@@ -149,7 +164,7 @@ function vista(v){
  lista.hidden=v==='erros';let n=0,fora=0;
  for(const s of L.art.querySelectorAll('.bu-cad-sec')){
   const nota=!!m.notas?.[s.dataset.s],todos=v==='completo'||v==='prioridades'&&s.dataset.p==='alta';let ok=0;
-  for(const b of s.querySelectorAll('.ae-b')){const k=b.dataset.b,legacy=!!b.closest('.bu-cad-anterior'),x=legacy&&v!=='completo'?v==='grifos'&&!!(m.hl?.[k]||m.ink?.[k]):todos||v==='rapida'&&b.dataset.r==='1'||v==='grifos'&&(m.hl?.[k]||m.ink?.[k]);b.hidden=!x;if(x)ok++}
+  for(const b of s.querySelectorAll('.ae-b')){const k=chaveMarca(b,m),legacy=!!b.closest('.bu-cad-anterior'),x=legacy&&v!=='completo'?v==='grifos'&&!!(m.hl?.[k]||m.ink?.[k]):todos||v==='rapida'&&b.dataset.r==='1'||v==='grifos'&&(m.hl?.[k]||m.ink?.[k]);b.hidden=!x;if(x)ok++}
   for(const e of s.querySelectorAll('.bu-cad-seta,.bu-cad-pend,.bu-cad-fonte'))e.hidden=!todos;
   for(const e of s.querySelectorAll('.bu-cad-theo,.bu-cad-resumo,.bu-cad-lousa,.bu-cad-conf-box'))e.hidden=!e.querySelector('.ae-b:not([hidden])');
   for(const d of s.querySelectorAll('.bu-cad-anterior')){d.hidden=v!=='completo'&&!d.querySelector('.ae-b:not([hidden])');if(v==='grifos'&&!d.hidden)d.open=true;else if(v!=='completo')d.open=false}
@@ -173,27 +188,38 @@ function mudar(fn,meta){
 }
 function trocar(de,para){const x=live[de].pop();if(!x)return;const m=marcas(),antes=JSON.stringify([m.hl||{},m.ink||{}]),a=JSON.parse(antes),b=JSON.parse(x);[m.hl,m.ink]=b;const t=Date.now();m.porBloco=m.porBloco||{};for(const [i,tipo] of [[0,'hl'],[1,'ink']])for(const k of new Set([...Object.keys(a[i]||{}),...Object.keys(b[i]||{})]))if(JSON.stringify(a[i]?.[k])!==JSON.stringify(b[i]?.[k]))m.porBloco[tipo+':'+k]=t;if(!gravar(m)){live[de].push(x);return}live[para].push(antes);pintarTudo();desfUI()}
 function desfUI(){live.$('[data-cad=desfazer]').disabled=!live.undo.length;live.$('[data-cad=refazer-traco]').disabled=!live.redo.length}
-/* Traços medidos em "tamanho de letra" a partir do canto do bloco: acompanham o texto em qualquer largura. */
-function svg(tr){
- const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('class','ae-ink');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('aria-hidden','true');
- tr.forEach((p,i)=>{const l=document.createElementNS(N,'polyline');l.setAttribute('points',p);l.dataset.i=i;s.append(l)});return s;
+/* Traços SVG reutilizando BUAnotHelpers.svgInk, com aviso não-destrutivo quando a largura do bloco muda muito. */
+const svg=AH.svgInk;
+function checarReflowTinta(){
+ if(!live)return;
+ const m=marcas();
+ if(!m.inkMeta)return;
+ for(const b of live.art.querySelectorAll('.ae-b')){
+  const k=chaveMarca(b,m),meta=m.inkMeta?.[k];
+  const old=b.querySelector('.bu-cad-ink-aviso');
+  if(!m.ink?.[k]?.length||!meta?.w||!b.offsetParent){old?.remove();continue}
+  const atual=b.getBoundingClientRect().width;
+  if(atual>0&&Math.abs(atual-meta.w)/meta.w>0.18){
+   if(!old){const n=document.createElement('div');n.className='bu-cad-ink-aviso';n.textContent='Largura alterada: traços à mão livre preservados; ajuste a divisória se precisar alinhar.';b.append(n)}
+  }else old?.remove();
+ }
 }
 function pintar(b){
- const k=b.dataset.b,m=marcas();b.innerHTML=live.orig[k];
+ const m=marcas(),k=chaveMarca(b,m);b.innerHTML=live.orig[b.dataset.b];
  for(const r of m.hl?.[k]||[]){
   const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),ns=[];let n,p=0;while(n=w.nextNode()){ns.push([n,p]);p+=n.length}
   for(const [t,i] of ns){const s=Math.max(r[0]-i,0),e=Math.min(r[1]-i,t.length);if(s>=e)continue;
    const mid=t.splitText(s);mid.splitText(e-s);const h=document.createElement('mark');h.className='ae-h c-'+r[2];h.dataset.p=r[0];mid.replaceWith(h);h.append(mid)}
  }
- if(m.ink?.[k]?.length)b.append(svg(m.ink[k]));
+ if(m.ink?.[k]?.length){b.append(svg(m.ink[k]));checarReflowTinta()}
 }
 function pintarTudo(){live.art.querySelectorAll('.ae-b').forEach(pintar);buscar()}
 function grifar(b,i,f,c){
- const k=b.dataset.b,n=b.textContent.length;mudar(m=>{m.hl=m.hl||{};const a=Array(n).fill('');
+ const k=chaveMarca(b,marcas()),n=b.textContent.length;mudar(m=>{m.hl=m.hl||{};const a=Array(n).fill('');
   for(const r of m.hl[k]||[])for(let x=r[0];x<Math.min(r[1],n);x++)a[x]=r[2];
   for(let x=i;x<f;x++)a[x]=c;
   const out=[];for(let x=0;x<n;x++)if(a[x]){const u=out.at(-1);if(u&&u[1]===x&&u[2]===a[x])u[1]++;else out.push([x,x+1,a[x]])}
-  if(out.length)m.hl[k]=out;else delete m.hl[k]});pintar(b);
+  if(out.length)m.hl[k]=out;else delete m.hl[k]},{tipo:'hl',k});pintar(b);
 }
 function letra(x,y){
  let n,o;if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);n=p?.offsetNode;o=p?.offset}else{const r=document.caretRangeFromPoint?.(x,y);n=r?.startContainer;o=r?.startOffset}
@@ -210,9 +236,9 @@ function desenhar(){
  const L=live,art=L.art;let c=null,pan=null,stylus=false;
  const apagar=e=>{
   for(const [dx,dy] of [[0,0],[7,0],[-7,0],[0,7],[0,-7],[5,5],[-5,-5]])for(const x of document.elementsFromPoint(e.clientX+dx,e.clientY+dy)){
-   const b=x.closest?.('.bu-cad .ae-b');if(!b)continue;const k=b.dataset.b;
-   if(x.tagName==='polyline'){mudar(m=>{m.ink[k].splice(+x.dataset.i,1);if(!m.ink[k].length)delete m.ink[k]});return pintar(b)}
-   if(x.tagName==='MARK'&&!dx&&!dy){mudar(m=>{m.hl[k]=m.hl[k].filter(r=>r[0]!==+x.dataset.p);if(!m.hl[k].length)delete m.hl[k]});return pintar(b)}
+   const b=x.closest?.('.bu-cad .ae-b');if(!b)continue;const k=chaveMarca(b,marcas());
+   if(x.tagName==='polyline'){mudar(m=>{m.ink[k].splice(+x.dataset.i,1);if(!m.ink[k].length){delete m.ink[k];if(m.inkMeta)delete m.inkMeta[k]}},{tipo:'ink',k});return pintar(b)}
+   if(x.tagName==='MARK'&&!dx&&!dy){mudar(m=>{m.hl[k]=m.hl[k].filter(r=>r[0]!==+x.dataset.p);if(!m.hl[k].length)delete m.hl[k]},{tipo:'hl',k});return pintar(b)}
   }};
  art.addEventListener('mousedown',e=>{if(L.ferr&&!e.target.closest('button,textarea,a'))e.preventDefault()});
  art.addEventListener('contextmenu',e=>{if(L.ferr)e.preventDefault()});
@@ -240,8 +266,8 @@ function desenhar(){
   if(x.t==='m'){const t=x.b.textContent;let i=Math.min(x.i,x.f),f=Math.max(x.i,x.f);const w=/[\p{L}\p{N}-]/u,cortes=new Set(),tw=document.createTreeWalker(x.b,NodeFilter.SHOW_TEXT);let n,p=0;while(n=tw.nextNode()){cortes.add(p);p+=n.length}
    // Itens de lista vizinhos não têm espaço entre si: a palavra termina no fim do próprio item.
    while(i>0&&!cortes.has(i)&&w.test(t[i-1])&&w.test(t[i]||''))i--;while(f<t.length&&w.test(t[f])&&(f===i||!cortes.has(f)&&w.test(t[f-1])))f++;if(f>i)grifar(x.b,i,f,L.cor);return}
-  if(x.p.length<2)return;const p=x.p.filter((_,i,a)=>i===a.length-1||i%2===0||a.length<12),k=x.b.dataset.b;
-  mudar(m=>{m.ink=m.ink||{};(m.ink[k]=m.ink[k]||[]).push(p.join(' '))});pintar(x.b)};
+  if(x.p.length<2)return;const p=x.p.filter((_,i,a)=>i===a.length-1||i%2===0||a.length<12),k=chaveMarca(x.b,marcas()),larg=Math.round(x.r.width);
+  mudar(m=>{m.ink=m.ink||{};(m.ink[k]=m.ink[k]||[]).push(p.join(' '));m.inkMeta=m.inkMeta||{};m.inkMeta[k]={w:larg};carimbar(m,'inkMeta',k)},{tipo:'ink',k});pintar(x.b)};
  art.addEventListener('pointerup',fim(true));art.addEventListener('pointercancel',fim(false));
 }
 function notas(){
@@ -289,7 +315,7 @@ function clique(e){
   }
   case 'desfazer':trocar('undo','redo');break;
   case 'refazer-traco':trocar('redo','undo');break;
-  case 'mais':case 'menos':{const f=lim(pref().fs+(d.cad==='mais'?1:-1),13,30),p=posicao();setPref({fs:f});L.cad.style.setProperty('--cad-fs',f+'px');if(p)irPos(p);break}
+  case 'mais':case 'menos':{const f=lim(pref().fs+(d.cad==='mais'?1:-1),13,30),p=posicao();setPref({fs:f});L.cad.style.setProperty('--cad-fs',f+'px');const lbl=L.$('[data-cad-fs]');if(lbl)lbl.textContent=f+'px';if(p)irPos(p);checarReflowTinta();break}
   case 'marcador':{const p=posicao(),agora=Date.now();if(p&&LS.set(POS(L.id),{...L.ancora,marca:p,marcaAt:agora,updatedAt:agora})){L.ancora={...L.ancora,...p,marca:p,marcaAt:agora};aviso('Marcador salvo: '+esc(L.a.secoes.find(s=>s.id===p.s).t),3000)}break}
   case 'parei':{if(L.vista!=='completo')vista('completo');const o=LS.get(POS(L.id),{});soltar();if(!irPos(o.marca||(o.s?o:null)))aviso('Nada salvo ainda. Use 🔖 para marcar.',3000);else aviso(o.marca?'Marcador aberto.':'Última leitura aberta.',2500);break}
   case 'prox':proximo();break;

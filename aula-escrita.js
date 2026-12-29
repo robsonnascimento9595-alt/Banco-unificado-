@@ -332,5 +332,13 @@ function lista(){
  '<p class="mut">Aqui ficam os assuntos de teoria. Os que são só de lei continuam em Lei seca.</p>');
 }
 function page(r){salvarPos();dispose();const [,id,sub]=r.split('/');if(!id)return lista();return sub==='opcoes'?hub(id):ler(id,sub||'ler')}
+const normText=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const textOf=html=>String(html||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const hashTexto=html=>hash(normText(textOf(html)));
+function svgInk(tr){
+ const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('class','ae-ink');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('aria-hidden','true');
+ tr.forEach((p,i)=>{const l=document.createElementNS(N,'polyline');l.setAttribute('points',p);l.dataset.i=i;s.append(l)});return s;
+}
+window.BUAnotHelpers={hash,hashTexto,norm:normText,textOf,svgInk,prioridadeHTML};
 return {page,set,get,concluir,has:id=>!!get(id),blocoHTML,dispose,feita,st,stats,catalogo:CAT,flush:salvarPos,_parse:parse};
 };
