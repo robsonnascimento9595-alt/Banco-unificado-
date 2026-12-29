@@ -97,3 +97,89 @@ window.BU_CADERNOS_VIDEO={versao:1,aulas:{
   s.resumo=[{id:s.id+'-resumo-v2',r:1,html}];
  }
 })();
+
+/* Piloto: SOMENTE 9KrLsj8eM-A. Leitura das legendas automáticas da aula inteira
+   (2h02min) em 29/12/2026; os mapas são paráfrases didáticas, não transcrição
+   ou cópia da lousa. Inclui esclarecimentos conceituais feitos nas questões.
+   Os blocos anteriores, seus IDs e marcas continuam disponíveis. */
+(function(){
+ const a=window.BU_CADERNOS_VIDEO.aulas["9KrLsj8eM-A"];
+ a.pilotoLousa=true;
+ const card=(id,t,itens,tom="azul",r=1,nota="")=>({id,r,html:'<div class="bu-lousa-card" data-tom="'+tom+'"><h4>'+t+'</h4><ul>'+itens.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(nota?'<p class="bu-lousa-destaque">'+nota+'</p>':'')+'</div>'});
+ const fluxo=(id,t,passos)=>({id,r:1,html:'<div class="bu-lousa-card bu-lousa-flow" data-tom="azul"><h4>'+t+'</h4><ol>'+passos.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'});
+ const complemento=(id,html,r=0)=>({id,r,html:'<div class="bu-lousa-extra">'+html+'</div>'});
+ const sections=[
+  {id:"p2-direcao",p:"alta",lousa:[
+   card("p2-lousa-direcao","DIREÇÃO · 3ª função do PODC",["<b>Foco:</b> pessoas e relações interpessoais.","<b>Finalidade:</b> colocar o trabalho em execução, mobilizando a equipe em função dos objetivos.","<b>Meios:</b> liderança, motivação, comunicação, treinamento, orientação e condução de esforços.","Planejamento e organização preparam; direção põe o plano em funcionamento."],"azul"),
+   card("p2-lousa-podc1","P · PLANEJAR",["<b>Ideias e futuro</b> → objetivos, metas, estratégias.","Diagnosticar organização e ambiente; decidir o caminho."],"preto"),
+   card("p2-lousa-podc2","O · ORGANIZAR",["<b>Recursos e estrutura</b> → organizar a divisão do trabalho, repartir responsabilidades e autoridade, definir hierarquias.","Departamentos, organograma, cadeia de comando e amplitude administrativa."],"azul"),
+   card("p2-lousa-podc3","D · DIRIGIR",["<b>Pessoas e execução</b> → atuar sobre o trabalho por liderança, motivação e orientação.","Mobilizar recursos já organizados."],"roxo"),
+   card("p2-lousa-podc4","C · CONTROLAR",["<b>Resultados</b> → medir, comparar, corrigir.","Identificar desvio e realimentar o plano."],"preto"),
+   card("p2-lousa-lideranca","ATENÇÃO À AÇÃO DO GESTOR",["Alocar pessoas ou atribuir responsabilidades: organização.","Mobilizar a equipe para executar tarefas: direção.","Analisar o ambiente para definir a estratégia: planejamento.","Julgar resultados frente ao objetivo: controle.","A liderança situacional ajusta a condução às circunstâncias."],"roxo",1,"Esclarecimentos da aula: 15:10–34:56; o professor distingue a ação realizada da palavra isolada.")
+  ],complemento:[
+   complemento("p2-lousa-direcao-theo","<p><b>Macete FCC:</b> considere o verbo principal, não a intenção. “Para melhorar o atendimento, distribuiu servidores entre guichês” = <b>organização</b>; “orientou os servidores sobre a meta” = <b>direção</b>.</p>",1),
+   complemento("p2-lousa-direcao-ambiguo","<p><b>Cuidado:</b> delegar, treinar e mobilizar têm sobreposições conforme o contexto e a abordagem doutrinária. Distribuição formal de autoridade integra a organização; condução das pessoas durante a execução aponta para direção. Não use gatilhos de maneira automática.</p>")
+  ]},
+  {id:"p2-controle",p:"alta",lousa:[
+   card("p2-lousa-controle-formas","TRÊS SENTIDOS DE CONTROLE",["<b>Restritivo:</b> conter desvios indesejáveis.","<b>Autorregulação:</b> mecanismo que mantém uma condição dentro do limite.","<b>Administrativo:</b> relacionar o desempenho ao que a organização pretende alcançar."],"preto",1,"Para o PODC, o terceiro sentido é o principal."),
+   fluxo("p2-lousa-controle-etapas","PROCESSO DE CONTROLE · 4 ETAPAS",["<b>Fixar a referência:</b> padrões e indicadores.","<b>Observar:</b> mensurar o desempenho real.","<b>Confrontar:</b> comparar o realizado ao esperado.","<b>Intervir:</b> adotar a medida corretiva necessária."]),
+   card("p2-lousa-controle-usos","FINALIDADES E APLICAÇÕES",["Assegurar resultados coerentes com os objetivos.","Proteger patrimônio e reduzir desperdícios.","Manter padrões de qualidade e avaliar desempenho.","Prevenir ou corrigir desvios e limitar excessos.","O controle é feito nos níveis estratégico, tático e operacional."],"azul"),
+   card("p2-lousa-controle-indicadores","INDICADORES · INFORMAÇÃO, NÃO DECISÃO",["Medem a situação; evidenciam problemas e evolução.","Ajudam a estabelecer metas e embasam decisões.","Não escolhem nem executam uma solução por si mesmos.","Planejamento pode definir os indicadores; controle usa as referências e mede o resultado. A definição também é descrita como primeira etapa do controle."],"roxo",1,"Pontos aprofundados durante os exercícios: 40:27–56:27.")
+  ],complemento:[
+   complemento("p2-lousa-controle-theo","<p><b>Quadro FCC:</b> controle preventivo (antes) · concomitante (durante) · posterior (depois). As fases do processo não se confundem com o momento em que o controle ocorre.</p>",1),
+   complemento("p2-lousa-controle-ex","<p><b>Exemplo:</b> meta de 100 atendimentos → medição de 80 → diferença de 20 → redistribuição de recursos como ação corretiva. A comparação identifica o desvio; o ajuste executado pode mobilizar outra função administrativa.</p>")
+  ]},
+  {id:"p2-filosofias",p:"alta",lousa:[
+   card("p2-lousa-conservador","CONSERVADOR",["<b>Objetivo:</b> estabilidade e manutenção do estado atual.","Busca um desempenho satisfatório, sem alterações radicais.","Prioriza corrigir falhas internas e manter práticas existentes.","<b>Base:</b> retrospectiva; utiliza a experiência passada como referência."],"preto"),
+   card("p2-lousa-otimizante","OTIMIZANTE",["<b>Objetivo:</b> inovação, adaptabilidade e melhores resultados.","Melhora práticas e aproveita recursos de modo mais produtivo.","Pode reduzir insumos para manter o desempenho ou maximizar desempenho com os meios disponíveis.","<b>Base:</b> incremental; aperfeiçoamento contínuo."],"azul"),
+   card("p2-lousa-adaptativo","ADAPTATIVO",["<b>Objetivo:</b> preparar-se para o futuro e contingências.","Compatibiliza interesses de diferentes partes.","Ajusta-se às necessidades do ambiente e diminui a dependência exclusiva da experiência passada.","<b>Base:</b> aderente ao ambiente, com orientação prospectiva."],"roxo"),
+   card("p2-lousa-filosofias-compara","NÃO CONFUNDA A NOMENCLATURA",["Conservador: preservar e reparar.","Otimizante: melhorar e inovar.","Adaptativo: preparar para contingências e conciliar interesses."],"preto",1,"A aula apresenta as filosofias de Ackoff usando a nomenclatura atribuída a Chiavenato; outros autores podem empregar termos diferentes.")
+  ],complemento:[
+   complemento("p2-lousa-filosofias-theo","<p><b>Pegadinha:</b> a palavra “adaptar” não torna automaticamente o planejamento adaptativo. Se o contexto é aperfeiçoamento de práticas e inovação para obter desempenho melhor, é <b>otimizante</b>. Se trata de contingências futuras e interesses de várias partes, é <b>adaptativo</b>.</p>",1),
+   complemento("p2-lousa-filosofias-ex","<p><b>Exemplo:</b> corrigir um processo mantendo a estrutura (conservador); redesenhar a rotina para gastar menos (otimizante); preparar alternativas diante de mudanças futuras no atendimento (adaptativo).</p>")
+  ]},
+  {id:"p2-principios",p:"alta",lousa:[
+   card("p2-lousa-principios-gerais","PRINCÍPIOS GERAIS",["<b>Contribuição:</b> servir aos objetivos organizacionais.","<b>Precedência:</b> orientar as demais funções administrativas.","<b>Influência e abrangência:</b> repercutir na organização.","<b>Desempenho:</b> buscar eficiência, eficácia e efetividade."],"preto"),
+   card("p2-lousa-principios-especificos","PRINCÍPIOS ESPECÍFICOS",["<b>Participativo:</b> incorporar a colaboração dos envolvidos.","<b>Coordenado:</b> harmonizar as diferentes atividades.","<b>Integrado:</b> conectar os níveis organizacionais.","<b>Permanente:</b> processo contínuo, sujeito a revisões."],"azul",1,"Classificação apresentada na aula a partir de Djalma de P. R. de Oliveira."),
+   fluxo("p2-lousa-planejamento-etapas","ETAPAS DO PLANEJAMENTO · SEQUÊNCIA APRESENTADA",["Estabelecer objetivos.","Diagnosticar a situação em relação aos objetivos.","Construir premissas sobre cenários futuros.","Considerar alternativas para chegar ao resultado.","Escolher a alternativa.","Implementar e avaliar a ação."]),
+   card("p2-lousa-planejamento-premissas","PREMISSAS E CENÁRIOS",["Cenários são possibilidades futuras, não certezas.","Os passos e nomes podem variar entre autores.","Não confundir planejamento (processo) e plano (produto)."],"roxo",1,"Sequência atribuída pelo professor a Chiavenato; não é uma fórmula universal.")
+  ],complemento:[
+   complemento("p2-lousa-principios-theo","<p><b>Macete:</b> nos princípios específicos, pense em <b>PCIP</b>: participativo, coordenado, integrado e permanente. “Com participação dos colaboradores” indica o específico participativo.</p>",1),
+   complemento("p2-lousa-principios-efeitos","<p>Eficiência = relação entre resultado e recursos; eficácia = cumprimento da meta; efetividade = impacto produzido. Essas dimensões são diferentes e podem coexistir.</p>")
+  ]},
+  {id:"p2-niveis",p:"alta",lousa:[
+   card("p2-lousa-nivel-est","ESTRATÉGICO",["<b>Nível:</b> institucional ou cúpula.","<b>Quem:</b> direção / alta administração.","<b>Abrangência:</b> instituição inteira e sua relação com o ambiente externo.","<b>Orientação:</b> interna e externa; longo prazo.","<b>Forma:</b> global, sistêmica, transversal, abrangente e pouco detalhada.","<b>Risco:</b> maior incerteza e imprevisibilidade.","<b>Habilidade predominante:</b> conceitual (visão sistêmica, alternativas e decisões complexas)."],"preto",1,"Toda a organização → longo prazo → maior incerteza."),
+   card("p2-lousa-nivel-tat","TÁTICO",["<b>Nível:</b> intermediário, departamental ou funcional.","<b>Quem:</b> gerências de áreas.","<b>Abrangência:</b> unidade ou departamento (RH, finanças, marketing, produção).","<b>Orientação:</b> interna; médio prazo.","<b>Forma:</b> mais detalhada que a estratégica, menos que a operacional.","<b>Risco:</b> intermediário.","<b>Habilidade:</b> humana/interpessoal; ponte entre cúpula e execução."],"azul",1,"Setor → médio prazo → traduz diretrizes."),
+   card("p2-lousa-nivel-ope","OPERACIONAL",["<b>Nível:</b> operações e supervisão.","<b>Quem:</b> supervisores e responsáveis pela execução.","<b>Abrangência:</b> atividades, tarefas, métodos, procedimentos e rotina.","<b>Orientação:</b> interna e micro-orientada; curto prazo.","<b>Forma:</b> específica, analítica e detalhada.","<b>Risco:</b> menor incerteza; rotina mais previsível.","<b>Habilidade:</b> técnica; domínio de métodos, equipamentos e normas."],"roxo",1,"Tarefa → curto prazo → execução da rotina."),
+   card("p2-lousa-nivel-comparar","RELAÇÃO ENTRE OS NÍVEIS",["Da cúpula à operação: diminui a amplitude e aumenta o detalhamento.","Da cúpula à operação: encurta-se o prazo e tende a cair a incerteza.","Os três níveis têm objetivos e meios para alcançá-los; não é exclusividade da cúpula.","Todas as funções do PODC podem existir em todos os níveis."],"azul"),
+   card("p2-lousa-nivel-alertas","ANÁLISE DE QUESTÕES",["Estratégico não equivale a previsão certa: longo prazo e ambiente externo aumentam a incerteza.","Tática como meio de ação não é sinônimo do nível tático.","Na explicação da aula: projeção aproveita dados anteriores; predição pode apoiar-se na experiência e no juízo. A terminologia depende da referência."],"preto",1,"Esclarecimentos da aula: 1:35:21–1:46:11.")
+  ],complemento:[
+   complemento("p2-lousa-niveis-theo","<p><b>Regra de ouro FCC:</b> procure primeiro o <b>alcance do planejamento</b>. Instituição inteira = estratégico; departamento = tático; tarefa = operacional. Prazo e nível de detalhe confirmam a resposta.</p>",1),
+   complemento("p2-lousa-niveis-ex","<p><b>Exemplo da Defensoria:</b> expandir o acesso à justiça no interior → estratégico. A área de tecnologia estabelece um plano para apoiar a expansão → tático. A equipe define a agenda de instalação dos equipamentos → operacional.</p>"),
+   complemento("p2-lousa-niveis-hab","<p><b>Precisão doutrinária:</b> habilidades humanas são úteis nos três níveis; a comparação é de ênfase, não de exclusividade.</p>")
+  ]},
+  {id:"p2-identidade",t:"Missão, visão e valores",i:6400,f:6937,p:"alta",st:"pendente",lousa:[
+   card("p2-lousa-missao","MISSÃO",["<b>Por que existe?</b> delimita o propósito e o campo de atuação.","Expressa a contribuição da organização à sociedade e orienta sua atividade cotidiana.","Relaciona-se com a razão de ser, não com um destino futuro."],"preto",1,"Pergunta: para que existimos?"),
+   card("p2-lousa-visao","VISÃO",["<b>Aonde quer chegar?</b> representa o futuro desejado.","Deve ser inspiradora, alcançar o que se pretende construir e permanecer viável.","É diferente de mera descrição do presente."],"azul",1,"Pergunta: o que queremos nos tornar?"),
+   card("p2-lousa-valores","VALORES",["<b>Como agir?</b> princípios, convicções e padrões que guiam o comportamento.","Orientam decisões e a maneira de cumprir a missão.","São definidos no nível estratégico."],"roxo",1,"Pergunta: no que acreditamos?"),
+   card("p2-lousa-identidade-ex","APLICAÇÃO AO SETOR PÚBLICO",["A aula usa a Justiça Eleitoral para explicar finalidade institucional, futuro desejado e princípios.","Uma instituição pode ter como propósito garantir direitos, buscar reconhecimento pela qualidade e adotar ética e transparência como valores."],"azul")
+  ],complemento:[
+   complemento("p2-lousa-identidade-theo","<p><b>Macete FCC:</b> missão = propósito; visão = futuro; valores = princípios. Exemplo didático (não declaração oficial da DPE-AM): garantir assistência jurídica, tornar-se referência em atendimento, agir com ética e respeito.</p>",1)
+  ]},
+  {id:"p2-diagnostico",t:"Diagnóstico estratégico e ferramentas de análise",i:6937,f:7121,p:"alta",st:"pendente",lousa:[
+   card("p2-lousa-diagnostico-interno","AMBIENTE INTERNO",["O que a organização possui ou controla mais diretamente: recursos, capacidades e processos.","Na SWOT, observar forças e fraquezas."],"preto"),
+   card("p2-lousa-diagnostico-micro","MICROAMBIENTE · EXTERNO PRÓXIMO",["Atores e relações do setor em que a organização atua.","Ferramenta: cinco forças de Porter (análise da competição/setor)."],"azul"),
+   card("p2-lousa-diagnostico-macro","MACROAMBIENTE · EXTERNO AMPLO",["Mudanças e tendências que afetam várias organizações.","Ferramenta: PESTEL (política, economia, sociedade, tecnologia, ambiente e legislação)."],"roxo"),
+   card("p2-lousa-diagnostico-swot","SWOT / FOFA",["Interno: forças e fraquezas.","Externo: oportunidades e ameaças.","Ferramenta combina as duas perspectivas para apoiar decisões estratégicas."],"azul",1,"Diagnóstico é coleta e análise de informações; não é ainda a execução do plano.")
+  ],complemento:[
+   complemento("p2-lousa-diagnostico-theo","<p><b>Regra FCC:</b> PESTEL = macroambiente; Porter = ambiente competitivo; SWOT = interno + externo. Interno é mais gerenciável; o externo não está sob controle direto da organização.</p>",1),
+   complemento("p2-lousa-diagnostico-conclusao","<p><b>Conclusão:</b> planejamento estratégico reúne propósito, futuro, valores e diagnóstico para estabelecer objetivos e orientar ações. Controles posteriores verificam se os resultados se aproximaram dos objetivos.</p>",1)
+  ]}
+ ];
+ for(const novo of sections){
+  const existente=a.secoes.find(s=>s.id===novo.id);
+  if(existente)Object.assign(existente,{p:novo.p,lousa:novo.lousa,lousaComplemento:novo.complemento});
+  else {const {complemento,...s}=novo;a.secoes.push({...s,lousaComplemento:complemento});}
+ }
+ window.BU_CADERNOS_VIDEO.versao=3;
+})();

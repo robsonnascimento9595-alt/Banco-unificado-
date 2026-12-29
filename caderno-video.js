@@ -19,13 +19,18 @@ function esquema(e){return '<div class="bu-cad-niv n-'+esc(e.cor||'a')+'"><b>'+e
 function bloco(b){const html=b.esquema?esquema(b.esquema):b.html;return '<div class="ae-b" data-b="'+esc(b.id)+'~'+hash(html)+'"'+(b.r?' data-r="1"':'')+'>'+html+'</div>'+(b.seta?'<span class="bu-cad-seta" aria-hidden="true">↓</span>':'')}
 function secao(s,n){
  const p={alta:'Alta',media:'Média',baixa:'Baixa'}[s.p];
+ const anterior=(s.b||[]).map(bloco).join('')+
+  (s.resumo?.length?'<div class="bu-cad-resumo">'+s.resumo.map(bloco).join('')+'</div>':'')+
+  (s.st==='pendente'&&!s.resumo?.length&&!s.lousa?.length?'<p class="bu-cad-pend">Material deste trecho ainda não conferido.</p>':'')+
+  (s.fonte?'<p class="bu-cad-fonte">'+(Number.isFinite(s.visto)?'<button type="button" data-cad-ir="'+s.visto+'">▶ Lousa em '+hora(s.visto)+'</button> ':'')+esc(s.fonte)+'</p>':'')+
+  (s.theo?.length?'<div class="bu-cad-theo"><strong>Complemento do Theo</strong>'+s.theo.map(bloco).join('')+'</div>':'');
+ const conteudo=s.lousa?.length?
+  '<div class="bu-cad-lousa">'+s.lousa.map(bloco).join('')+'</div>'+
+  (s.lousaComplemento?.length?'<div class="bu-cad-theo bu-lousa-complemento"><strong>Complementos do Theo · FCC</strong>'+s.lousaComplemento.map(bloco).join('')+'</div>':'')+
+  (anterior?'<details class="bu-cad-anterior"><summary>Material anterior e suas marcações</summary>'+anterior+'</details>':''):anterior;
  return '<section class="bu-cad-sec" id="bu-cad-'+esc(s.id)+'" data-s="'+esc(s.id)+'"'+(s.p?' data-p="'+esc(s.p)+'"':'')+'>'+
   '<button type="button" class="bu-cad-ir" data-cad-ir="'+s.i+'" aria-label="Ir para '+hora(s.i)+' no vídeo: '+esc(s.t)+'"><span class="bu-cad-tit">'+n+'. '+esc(s.t)+'</span><span class="bu-cad-hora">▶ '+hora(s.i)+' – '+hora(s.f)+' · aprox.'+(p?' <span class="ae-prio ae-prio-'+s.p+'">Prioridade '+p+'</span>':'')+'</span></button>'+
-  (s.b||[]).map(bloco).join('')+
-  (s.resumo?.length?'<div class="bu-cad-resumo">'+s.resumo.map(bloco).join('')+'</div>':'')+
-  (s.st==='pendente'&&!s.resumo?.length?'<p class="bu-cad-pend">Material deste trecho ainda não conferido.</p>':'')+
-  (s.fonte?'<p class="bu-cad-fonte">'+(Number.isFinite(s.visto)?'<button type="button" data-cad-ir="'+s.visto+'">▶ Lousa em '+hora(s.visto)+'</button> ':'')+esc(s.fonte)+'</p>':'')+
-  (s.theo?.length?'<div class="bu-cad-theo"><strong>Complemento do Theo</strong>'+s.theo.map(bloco).join('')+'</div>':'')+
+  conteudo+
   '<button type="button" data-cad="nota" aria-expanded="false">✎ Anotar</button><textarea hidden aria-label="Minha anotação: '+esc(s.t)+'" placeholder="O que o professor escreveu ou falou aqui"></textarea></section>';
 }
 function errosHTML(a){
@@ -42,7 +47,7 @@ function montar({workspace,yt,play}){
  modos.className='bu-cad-modos';modos.setAttribute('role','group');modos.setAttribute('aria-label','Modo de visualização');
  modos.innerHTML='<button type="button" data-cad-modo="video">▶ Vídeo</button><button type="button" data-cad-modo="dividido">◧ Vídeo + texto</button><button type="button" data-cad-modo="texto">≡ Texto</button><button type="button" class="bu-cad-inv" data-cad="inverter" aria-label="Inverter a proporção entre vídeo e texto" title="Inverter proporção">⇄</button><button type="button" class="bu-cad-tela" data-cad="tela" aria-label="Entrar ou sair da tela cheia" title="Tela cheia">⛶</button>';
  div.className='bu-cad-div';div.tabIndex=0;div.setAttribute('role','separator');div.setAttribute('aria-orientation','vertical');div.setAttribute('aria-label','Divisória entre vídeo e texto');div.setAttribute('aria-valuemin','25');div.setAttribute('aria-valuemax','75');
- cad.className='bu-cad';cad.setAttribute('aria-label','Caderno digital');
+ cad.className='bu-cad'+(a.pilotoLousa?' bu-cad-piloto':'');cad.setAttribute('aria-label','Caderno digital');
  cad.innerHTML='<div class="bu-cad-topo"><button type="button" data-cad="barra" aria-label="Ferramentas do caderno">🖊 Ferramentas</button><select data-cad-vista aria-label="O que revisar" hidden>'+Object.entries(VISTAS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button type="button" data-cad="tocar" hidden>⏯ Áudio</button><button type="button" class="bu-cad-fim" data-cad="seguir" title="Acompanhar o vídeo automaticamente">Seguir vídeo</button><button type="button" data-cad="atual" hidden>↧ Trecho atual</button></div>'+
   '<div class="bu-cad-topo" data-cad-barra hidden><button type="button" data-ferr="caneta" aria-label="Caneta" title="Caneta">✏️</button><button type="button" data-ferr="marca">Marca-texto</button><button type="button" data-ferr="borracha">Borracha</button><button type="button" data-cad="desfazer" aria-label="Desfazer" title="Desfazer">↶</button><button type="button" data-cad="refazer-traco" aria-label="Refazer" title="Refazer">↷</button><button type="button" data-cad="menos" aria-label="Diminuir letra">A−</button><button type="button" data-cad="mais" aria-label="Aumentar letra">A+</button><button type="button" data-cad="marcador" aria-label="Marcar esta página" title="Marcar esta página">🔖</button><button type="button" data-cad="parei">Onde parei</button>'+
   Object.entries(CORES).map(([k,n])=>'<button type="button" class="bu-cad-cor c-'+k+'" data-cad-cor="'+k+'" aria-label="Marca-texto '+n+'" hidden></button>').join('')+
@@ -51,7 +56,7 @@ function montar({workspace,yt,play}){
  primary.prepend(modos);primary.append(div,cad);
  workspace.classList.add('bu-cad-on');workspace.style.setProperty('--cad-pct',pf.pct);cad.style.setProperty('--cad-fs',pf.fs+'px');
  const $=s=>cad.querySelector(s),corpo=$('.bu-cad-corpo'),art=$('.bu-cad-art');
- art.innerHTML='<div class="bu-cad-origem">Resumo didático próprio do Banco; horários aproximados. As anotações do professor são identificadas pela fonte quando conferidas.</div><div data-cad-lista>'+a.secoes.map((s,i)=>secao(s,i+1)).join('')+'</div><div class="bu-cad-extra"></div>';
+ art.innerHTML='<div class="bu-cad-origem">'+(a.pilotoLousa?'Esquemas próprios baseados nas explicações e nas legendas automáticas desta aula, inclusive esclarecimentos durante exercícios. Não é transcrição literal. Minutagens aproximadas. Complementos do Theo separados.':'Resumo didático próprio do Banco; horários aproximados. As anotações do professor são identificadas pela fonte quando conferidas.')+'</div><div data-cad-lista>'+a.secoes.map((s,i)=>secao(s,i+1)).join('')+'</div><div class="bu-cad-extra"></div>';
  const L=live={id:yt.id,a,workspace,primary,modos,div,cad,corpo,art,$,play,modo:'',vista:'completo',ferr:'',cor:pf.cor,seguir:pf.seguir!==false,solto:false,atual:-1,tempo:null,orig:{},undo:[],redo:[],ancora:LS.get(POS(yt.id),null),pendente:null,achados:[],ix:-1};
  art.querySelectorAll('.ae-b').forEach(b=>L.orig[b.dataset.b]=b.innerHTML);
  pintarTudo();notas();barra(pf.barra);seguirUI();
@@ -77,6 +82,7 @@ function modo(m,inicio){
  if(m!=='texto'&&L.vista!=='completo')vista('completo');
  if(!inicio){setPref({modo:m});if(!L.workspace.classList.contains('bu-video-expanded'))L.workspace.scrollIntoView({block:'start'})}
  pct(pref().pct);restaurar();
+ if(L.a.pilotoLousa&&!inicio&&m==='dividido'&&L.seguir){L.solto=false;const sec=L.art.querySelector('[aria-current=time]');if(sec&&L.corpo.clientHeight)focar(sec);seguirUI()}
 }
 function pct(v,salvar){v=lim(Math.round(v),25,75);live.workspace.style.setProperty('--cad-pct',v);live.div.setAttribute('aria-valuenow',v);if(salvar)setPref({pct:v});return v}
 function arrastar(){
@@ -111,11 +117,11 @@ function tempo(id,t,inicio){
  L.art.querySelector('[aria-current=time]')?.removeAttribute('aria-current');
  const s=i<0?null:L.art.querySelector('[data-s="'+L.a.secoes[i].id+'"]');s?.setAttribute('aria-current','time');
  seguirUI();
- if(s&&!inicio&&L.seguir&&!L.solto&&!L.ferr&&L.vista==='completo'&&L.corpo.clientHeight)focar(s);
+ if(s&&(!inicio||L.a.pilotoLousa)&&L.seguir&&!L.solto&&!L.ferr&&L.vista==='completo'&&L.corpo.clientHeight)focar(s);
 }
 function focar(s){rolar(s,-4);live.ancora={...live.ancora,s:s.dataset.s,b:'',dy:0};salvarPos()}
 function soltar(){if(!live.seguir||live.solto)return;live.solto=true;seguirUI()}
-function seguirUI(){const L=live;L.$('[data-cad=seguir]').setAttribute('aria-pressed',L.seguir);L.$('[data-cad=atual]').hidden=!(L.atual>=0&&(L.solto||!L.seguir))}
+function seguirUI(){const L=live;L.$('[data-cad=seguir]').setAttribute('aria-pressed',L.seguir);L.$('[data-cad=atual]').hidden=!(L.atual>=0&&(L.a.pilotoLousa||L.solto||!L.seguir))}
 function irPara(t){
  const L=live;L.solto=false;seguirUI();if(L.modo==='texto')modo('dividido');
  if(L.workspace.querySelector('.bu-video-player iframe')){
@@ -132,9 +138,10 @@ function vista(v){
  lista.hidden=v==='erros';let n=0,fora=0;
  for(const s of L.art.querySelectorAll('.bu-cad-sec')){
   const nota=!!m.notas?.[s.dataset.s],todos=v==='completo'||v==='prioridades'&&s.dataset.p==='alta';let ok=0;
-  for(const b of s.querySelectorAll('.ae-b')){const k=b.dataset.b,x=todos||v==='rapida'&&b.dataset.r==='1'||v==='grifos'&&(m.hl?.[k]||m.ink?.[k]);b.hidden=!x;if(x)ok++}
+  for(const b of s.querySelectorAll('.ae-b')){const k=b.dataset.b,legacy=!!b.closest('.bu-cad-anterior'),x=legacy&&v!=='completo'?v==='grifos'&&!!(m.hl?.[k]||m.ink?.[k]):todos||v==='rapida'&&b.dataset.r==='1'||v==='grifos'&&(m.hl?.[k]||m.ink?.[k]);b.hidden=!x;if(x)ok++}
   for(const e of s.querySelectorAll('.bu-cad-seta,.bu-cad-pend,.bu-cad-fonte'))e.hidden=!todos;
-  for(const e of s.querySelectorAll('.bu-cad-theo,.bu-cad-resumo'))e.hidden=!e.querySelector('.ae-b:not([hidden])');
+  for(const e of s.querySelectorAll('.bu-cad-theo,.bu-cad-resumo,.bu-cad-lousa'))e.hidden=!e.querySelector('.ae-b:not([hidden])');
+  for(const d of s.querySelectorAll('.bu-cad-anterior')){d.hidden=v!=='completo'&&!d.querySelector('.ae-b:not([hidden])');if(v==='grifos'&&!d.hidden)d.open=true;else if(v!=='completo')d.open=false}
   const mostra=todos||ok>0||nota&&v!=='prioridades';s.hidden=!mostra;if(mostra)n++;else fora++;
  }
  ex.innerHTML=v==='erros'?errosHTML(L.a):v==='grifos'&&!n?'<p class="bu-cad-vazio">Você ainda não grifou nem anotou nada nesta aula.</p>':v==='rapida'&&fora?'<p class="bu-cad-vazio">'+fora+(fora===1?' trecho ficou':' trechos ficaram')+' fora desta revisão rápida.</p>':'';
@@ -258,7 +265,7 @@ function clique(e){
   case 'inverter':pct(100-pref().pct,true);break;
   case 'tela':L.workspace.querySelector('.bu-video-layout-toggle')?.click();break;
   case 'barra':{const v=L.$('[data-cad-barra]').hidden;barra(v);setPref({barra:v});break}
-  case 'seguir':L.seguir=!L.seguir;L.solto=false;setPref({seguir:L.seguir});seguirUI();break;
+  case 'seguir':L.seguir=!L.seguir;L.solto=false;setPref({seguir:L.seguir});if(L.a.pilotoLousa&&L.seguir){const s=L.art.querySelector('[aria-current=time]');if(s&&L.corpo.clientHeight)focar(s)}seguirUI();break;
   case 'atual':{L.solto=false;if(L.vista!=='completo')vista('completo');const s=L.art.querySelector('[aria-current=time]');if(s)focar(s);seguirUI();break}
   case 'tocar':{const r=barraVideo()?.buAlternar?.();aviso(r?(r==='pausado'?'Áudio pausado.':'Áudio tocando.'):'O player ainda não está pronto.',2500);break}
   case 'desfazer':trocar('undo','redo');break;
