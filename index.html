@@ -378,15 +378,34 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-theory-link span{font-variant-numeric:tabular-nums;font-size:13px;min-width:118px}
 .bu-theory-link b{flex:1 1 160px;font-size:14px}
 .bu-theory [hidden]{display:none}
+/* Questão inteira na tela do tablet deitado (pedido do Robson, 29/12/2026): cabeçalho em linhas curtas,
+   alternativas próximas e "Confirmar" fixo na barra de baixo, no espaço livre à direita. */
+@media (min-width:1000px) and (max-height:900px) and (orientation:landscape){
+ body:not(.bu-qfocus) #app .qm{padding-top:4px;max-width:min(1180px,calc(100vw - 110px))!important;margin-inline:auto}
+ body:not(.bu-qfocus) #app .qb>*{padding-block:2px!important}
+ body:not(.bu-qfocus) #app .qm .q-anot-area>.fcc-selo{margin:0 10px 4px 0;padding-block:2px;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm .qcard{padding:4px 24px 12px!important}
+ body:not(.bu-qfocus) #app .qm .qcard>.meta:not([open]):not(.mais),body:not(.bu-qfocus) #app .qm .qcard>.bu-origem,body:not(.bu-qfocus) #app .qm .qcard>.lei-anotmsg{display:inline-flex;margin:0 14px 2px 0;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm .qcard>.lei-anotmsg{opacity:.75}
+ body:not(.bu-qfocus) #app .qm .prioridade-questao,body:not(.bu-qfocus) #app .qm .referencia-questao{display:inline-block;margin:0 12px 4px 0;font-size:13px;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm .stemwrap{margin:2px 0 8px}
+ body:not(.bu-qfocus) #app .qm .stem{line-height:1.5}
+ body:not(.bu-qfocus) #app .qm .alts{gap:9px}
+ body:not(.bu-qfocus) #app .qm .alts>.alt{margin:0!important;min-height:44px;padding-top:6px;padding-bottom:6px}
+ body:not(.bu-qfocus) #app .qm .qcard>.why{margin:6px 0;padding:6px 12px}
+ body:not(.bu-qfocus) #app .qm .qcard>.why>.row{display:inline-flex;margin:0 0 0 12px!important;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm .qcard>.actions>[data-act=send]{position:fixed;z-index:26;right:max(18px,calc(50vw - 479px));bottom:max(12px,calc(env(safe-area-inset-bottom) + 6px));width:182px;min-height:52px;margin:0;padding:6px 8px;font-size:15px;line-height:1.15}
+ body:not(.bu-qfocus) #app .qm{padding-bottom:86px}
+}
 /* Cronômetro lateral do modo Só teoria. */
 .bu-theory-side{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink);font-variant-numeric:tabular-nums;font-size:12px;line-height:1.15;pointer-events:none}
 .bu-theory-side[hidden],.bu-theory-count[hidden]{display:none!important}
 .bu-theory-side small{font-size:11px;color:var(--mut)}
 .bu-theory-side b{font-size:16px;color:var(--g7)}
 .bu-theory-side span{font-weight:700}
+.bu-theory-side strong{margin-top:7px;padding:3px 6px;border-radius:7px;background:var(--g7);color:var(--card);font-size:12px;font-weight:800;white-space:nowrap}
 .bu-theory-side i{position:relative;flex:1;width:14px;min-height:40px;border-radius:7px;background:var(--line);overflow:hidden}
 .bu-theory-side u{position:absolute;top:0;left:0;width:100%;height:var(--p,0%);background:var(--g7);transition:height .3s linear}
-.bu-theory-side [data-s-start]{margin-top:7px}
 .bu-theory-side.bu-side-fim b{color:#b3261e}.bu-theory-side.bu-side-fim u{background:#b3261e}
 .bu-video-workspace:not(.bu-video-expanded) .bu-video-stage.bu-side-gutter{overflow:visible}
 .bu-video-workspace:not(.bu-video-expanded) .bu-side-gutter>.bu-video-player{border-radius:10px 10px 0 0}
@@ -394,11 +413,11 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-side-faixa>.bu-theory-side{order:-1;flex-direction:row;gap:8px;height:34px;padding:0 10px;background:var(--card);border:1px solid var(--line);border-block:0}
 .bu-side-faixa>.bu-theory-side i{width:auto;height:10px;min-height:0}
 .bu-side-faixa>.bu-theory-side u{width:var(--p,0%);height:100%;transition:width .3s linear}
-.bu-side-faixa>.bu-theory-side [data-s-start]{margin-top:0}
+.bu-side-faixa>.bu-theory-side strong{margin-top:0}
 .bu-video-workspace:not(.bu-video-expanded) .bu-side-faixa>.bu-video-player{--bu-video-bar:98px}
 @media(max-width:950px){.bu-video-workspace:not(.bu-video-expanded) .bu-side-faixa>.bu-video-player{--bu-video-bar:146px}}
 .bu-video-player>.bu-theory-side{position:absolute;z-index:3;right:max(8px,env(safe-area-inset-right));top:20%;height:56%;width:62px;padding:8px 0;border-radius:12px;background:#111b;color:#fff}
-.bu-video-player>.bu-theory-side small{color:#ddd}.bu-video-player>.bu-theory-side b{color:#ffb280}.bu-video-player>.bu-theory-side i{background:#fff4}.bu-video-player>.bu-theory-side u{background:#ff9a5c}
+.bu-video-player>.bu-theory-side strong{background:#ffb280;color:#111}.bu-video-player>.bu-theory-side small{color:#ddd}.bu-video-player>.bu-theory-side b{color:#ffb280}.bu-video-player>.bu-theory-side i{background:#fff4}.bu-video-player>.bu-theory-side u{background:#ff9a5c}
 .bu-video-player>.bu-theory-count{position:absolute;z-index:3;left:50%;bottom:16%;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;max-width:80%;padding:10px 22px 12px;border-radius:16px;background:#111d;color:#fff;text-align:center;pointer-events:none}
 .bu-theory-count small{font-size:14px}.bu-theory-count b{font-size:64px;line-height:1;font-variant-numeric:tabular-nums;color:#ffb280}.bu-theory-count span{font-size:15px;font-weight:700}
 .bu-video-capturing :is(.bu-theory-side,.bu-theory-count){visibility:hidden}
@@ -5454,7 +5473,7 @@ const BU_VIDEO_TEORIA={
  "Mr4_9nlyngM":[[202,730,"Processo administrativo e interdependência das funções"],[730,1160,"O que caracteriza cada função"],[1160,1676,"Como distinguir planejar, organizar, dirigir e controlar"]],
  "gmdkDXKLGQM":[[287,1217,"Conceito de planejamento e tipos de planos"],[1438,2023,"Importância do planejamento e objetivos SMART"],[2191,2427,"Críticas ao planejamento formal"],[2654,3406,"Filosofias de planejamento"],[3940,4325,"Níveis e características dos planos"]],
  "1tsrlLFEs20":[[272,924,"Planejamento estratégico e níveis dos planos"],[1298,1710,"SWOT, diagnóstico e gestão estratégica"],[1710,1930,"BSC e indicadores"]],
- "GcrnrELMGww":[[72,439,"Evolução dos modelos e patrimonialismo"],[779,1145,"Origem e características da burocracia"],[1335,1823,"Controles e disfunções da burocracia"],[3778,4269,"Evolução do modelo gerencial"]],
+ "GcrnrELMGww":[[51,439,"Linha do tempo e modelo patrimonialista"],[774,1106,"Burocracia: origem, princípios e características"],[1178,1304,"Burocracia: síntese do que cai"],[1339,1823,"Controle a priori e disfunções da burocracia"],[2337,2588,"Modelo gerencial comparado à burocracia"],[3376,3480,"Gerencial: origem e inspiração no setor privado"],[3634,4134,"Gerencialismo puro, consumerism e PSO"],[4192,4265,"Cidadão-cliente e administração por objetivos"],[5078,5177,"Quadro-resumo: gerencialismo puro, consumerism e PSO"],[6234,6342,"As quatro reformas e o DASP"],[6426,6554,"Reforma de 1967: Decreto-Lei nº 200"],[6810,6890,"Retrocesso burocrático de 1988"],[7338,7415,"Os quatro setores do Plano Diretor de 1995"]],
  "XoyVlOOcFrw":[[332,688,"Motivação e comportamento"],[933,1776,"Motivação, desempenho e necessidades"],[2385,2835,"Hierarquia das necessidades de Maslow"],[2835,3308,"Teoria ERC de Alderfer"],[3308,4025,"Fatores higiênicos e motivacionais"],[4025,4490,"Necessidades adquiridas"],[4490,4865,"Teorias X e Y"],[4865,5638,"Equidade e percepção de justiça"],[5638,6160,"Expectativa, instrumentalidade e valência"],[6226,6768,"Reforço e punição"]],
  "TN_61qOFBnU":[[375,644,"Direção e gestão de pessoas"],[854,1659,"Liderança, chefia e influência"],[1659,2217,"Tipos de poder"],[2217,3225,"Traços e estilos de liderança"],[5085,5485,"Abordagem bidimensional"],[5485,6679,"Sistemas de liderança"],[6743,7407,"Grade gerencial"]],
  "Zm6hS-yFArQ":[[312,2234,"Teorias situacionais e modelo de Fiedler"],[2278,2962,"Caminho-meta de House"],[2962,4108,"Maturidade dos liderados e estilos de liderança"],[4193,4583,"Novas abordagens de liderança"]],
@@ -5475,6 +5494,8 @@ const BU_VIDEO_TEORIA={
  "UWJMjKHokjI":[[21,1175,"Avaliação de estoques, PEPS, UEPS e custo médio"]],
  "b1amc7RfWZA":[[6990,7116,"Armazenagem e arranjo físico posicional"],[7890,7949,"Inventário e acurácia"]],
 };
+/* Aulas com os cortes reconferidos frase a frase na transcrição do YouTube. */
+const BU_VIDEO_TEORIA_OK={"GcrnrELMGww":"29/12/2026"};
 function buTheoryIndex(cuts,time){return cuts.findIndex(([,end])=>time<end)}
 function buTheoryPosition(cuts,t){
  const i=buTheoryIndex(cuts,t);
@@ -5507,7 +5528,7 @@ function buTheoryHTML(yt){
   '<div class="row"><button type="button" class="btn" data-theory-index="0">▶ Só teoria · '+time(total)+'</button>'+
   '<button class="sm" type="button" data-theory-full hidden>Aula completa</button></div>'+
   '<small role="status" data-theory-status>Avança entre as explicações e pausa no fim.</small>'+
-  '<details open><summary>Etapas da teoria ('+cuts.length+')</summary><small>Horários aproximados pelas legendas. Toque para começar na etapa.</small>'+
+  '<details open><summary>Etapas da teoria ('+cuts.length+')</summary><small>'+(BU_VIDEO_TEORIA_OK[yt.id]?'✓ Cortes conferidos na transcrição em '+BU_VIDEO_TEORIA_OK[yt.id]+'.':'Horários aproximados pelas legendas, ainda não reconferidos.')+' Toque para começar na etapa.</small>'+
   cuts.map(([a,b,label],i)=>'<button class="bu-theory-link" type="button" data-theory-index="'+i+'"><span>'+(i+1)+'. '+time(a)+' – '+time(b)+'</span><b>'+esc(label)+'</b></button>').join('')+'</details></section>';
 }
 function buJumpToNextTheory(player,marks){
@@ -5553,8 +5574,8 @@ function buTheorySide(box,cuts){
  if(!cuts)return {update(){},remove(){}};
  const side=document.createElement('div'),count=document.createElement('div');
  side.className='bu-theory-side';side.setAttribute('role','group');side.setAttribute('aria-label','Tempo deste trecho de teoria');
- side.innerHTML='<small data-s-step></small><b data-s-left role="timer"></b><small>falta</small><span data-s-start title="Início do trecho"></span><i><u></u></i><span data-s-end title="Fim do trecho"></span>';
- count.className='bu-theory-count';count.hidden=true;count.innerHTML='<small>Próximo trecho em</small><b></b><span></span>';
+ side.innerHTML='<b data-s-left role="timer"></b><small>falta</small><strong data-s-step></strong><span data-s-start title="Início da etapa"></span><i><u></u></i><span data-s-end title="Fim da etapa"></span><small data-s-total></small>';
+ count.className='bu-theory-count';count.hidden=true;count.innerHTML='<small></small><b></b><span></span>';
  box.append(count);
  const $s=k=>side.querySelector('[data-s-'+k+']'),fill=side.querySelector('u'),set=(n,v)=>{if(n.textContent!==v)n.textContent=v};
  const place=()=>{
@@ -5568,9 +5589,9 @@ function buTheorySide(box,cuts){
   update(t,rate){
    place();const v=buTheorySideState(cuts,t,rate);side.hidden=!v;
    if(!v){count.hidden=true;return}
-   set($s('step'),(v.i+1)+'/'+v.total);set($s('left'),buVideoResumeLabel(v.left));set($s('start'),buVideoResumeLabel(v.start));set($s('end'),buVideoResumeLabel(v.end));
+   set($s('step'),'Etapa '+(v.i+1));set($s('total'),'de '+v.total);set($s('left'),buVideoResumeLabel(v.left));set($s('start'),buVideoResumeLabel(v.start));set($s('end'),buVideoResumeLabel(v.end));
    fill.style.setProperty('--p',v.pct.toFixed(2)+'%');side.classList.toggle('bu-side-fim',v.left<=30);
-   count.hidden=!v.count;if(v.count){set(count.querySelector('b'),String(v.count));set(count.querySelector('span'),v.next)}
+   count.hidden=!v.count;if(v.count){set(count.querySelector('b'),String(v.count));set(count.querySelector('small'),'Etapa '+(v.i+2)+' em');set(count.querySelector('span'),v.next)}
   },
   remove(){side.remove();count.remove();stage.classList.remove('bu-side-gutter','bu-side-faixa')}
  };
