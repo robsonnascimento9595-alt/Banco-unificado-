@@ -1,0 +1,7 @@
+Teste de conexão do Gemini com o GitHub.
+
+- Branch: teste-gemini-conexao
+- Base (main): 0191d2d71d5aaf2fc649fffcbcb2b36ee90dd016
+- Data: 2026-12-29
+- Autor: Gemini (Antigravity)
+- Observação: arquivo temporário criado apenas para validar criação de branch, commit e envio ao GitHub, sem alterar a main nem as questões.
