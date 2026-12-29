@@ -6,6 +6,7 @@ const line=a=>{const n=html.indexOf(a);assert(n>=0);return html.slice(n,html.ind
 let state={gpodc:{lido:true,aulaTematicaV2:{schema:1,version:'old',next:2,total:5},artigosLidos:{x:true}}},practice={onclick:null},opened=null,quizEntry='';
 const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const ctx=vm.createContext({VIDS:videos,URL,console,esc,P:'bu3-',LS:{get:()=>state},window:{BUAulaEscrita:{has:()=>true}},vidTrailLink:(u,t,cls)=>u?'<a class="'+cls+'" href="'+u+'">'+t+'</a>':'',vidTrailApoios:()=>'<button data-go="trilha/gest/gpodc">Aula própria do Banco</button>',document:{getElementById:()=>({querySelector:k=>k==='#bu-tematica-pratica'?practice:null})},buPilotStep:()=>null,buTrilhaStatus:()=>({set:{qs:[1]},r:'trilha-q-gpodc',v:state.gpodc}),buGuideOpen:next=>opened=next,buGuideQuizEntry:quizEntry});
+vm.runInContext("const buTreinoBlocosSet=()=>({qs:Array(40).fill('q')});"+line('const BU_TREINO_BLOCOS='),ctx);
 vm.runInContext([
  section('const BU_TRILHA=[','/* Prioridade DPE-AM:'),
  section('const BU_CICLO_SEMANAS=[','/* Ciclos da tela inicial.'),

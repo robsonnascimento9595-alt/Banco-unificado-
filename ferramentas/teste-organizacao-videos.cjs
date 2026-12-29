@@ -13,6 +13,7 @@ const ctx=vm.createContext({
  esc:v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),
  vidTrailLink:(u,t)=>'<a href="'+u+'">'+t+'</a>',
 });
+vm.runInContext("const buTreinoBlocosSet=()=>({qs:Array(40).fill('q')});"+line('const BU_TREINO_BLOCOS='),ctx);
 vm.runInContext([
  section('const BU_TRILHA=[','/* Prioridade DPE-AM:'),
  section('const BU_CICLO_SEMANAS=[','/* Ciclos da tela inicial.'),

@@ -2060,6 +2060,13 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .bu-video-list .bu-video-block[data-bu-block-tone]{margin:4px 9px 9px;border:1px solid var(--bu-block-color);border-left:3px solid var(--bu-block-color);border-radius:9px;background:var(--bu-block-soft);background:color-mix(in srgb,var(--bu-block-color) 7%,var(--card));overflow:hidden}
 .bu-video-list .bu-video-block[data-bu-block-tone]>summary{background:var(--bu-block-soft);background:color-mix(in srgb,var(--bu-block-color) 13%,var(--card));padding:11px 10px;min-height:52px}
 .bu-video-block[data-bu-block-tone]>summary:before{color:var(--ink)}
+.bu-video-unidos{display:grid;grid-template-columns:minmax(0,1fr) 50px}
+.bu-video-list .bu-video-unidos .bu-video-block[data-bu-block-tone]{margin-right:4px}
+.bu-video-colchete{position:relative;margin:22px 0 27px}
+.bu-video-colchete:before{content:'';position:absolute;top:0;bottom:0;left:0;width:22px;border:2px solid var(--g7);border-left:0;border-radius:0 9px 9px 0}
+.bu-video-colchete{display:flex;align-items:center}
+.bu-video-colchete button{position:sticky;top:calc(var(--bu-header,60px) + 8px);bottom:8px;z-index:1;width:44px;min-height:48px;margin-left:3px;padding:3px 0;display:grid;place-items:center;align-content:center;border:2px solid var(--g7);border-radius:10px;background:var(--card);color:var(--g7);font-weight:800;font-size:13px;line-height:1.15;touch-action:manipulation}
+.bu-video-colchete button b{font-size:15px}
 .bu-video-block[data-bu-block-tone] .bu-video-block-row{background:transparent;border-bottom:1px solid color-mix(in srgb,var(--bu-block-color) 22%,var(--line))}
 .bu-video-block[data-bu-block-tone] .bu-video-block-row[aria-current="true"]{background:var(--bu-block-strong);border-left-color:var(--bu-block-color)}
 .bu-video-block[data-bu-block-tone] .bu-video-block-row:hover{background:var(--bu-block-strong)}
@@ -2173,6 +2180,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="dados/simulados/dpe-am-2027-06.js?v=1"></script>
 <script src="dados/simulados/dpe-am-2027-07.js?v=1"></script>
 <script src="dados/simulados/dpe-am-2027-08.js?v=1"></script>
+<script src="dados/simulados/ciclo1-blocos-1-1-1-2.js?v=1"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
 <script src="professor-lei.js?v=148-tematica-todos"></script>
 <script src="pos-simulado.js?v=3"></script>
@@ -4610,6 +4618,22 @@ function buPreditivoRegistrar(){
   for(const q of d.questoes)if(!QB[q.id])QB[q.id]={...q,prova:'',origem:'autoral',preditivo:cfg.id};
  }
 }
+/* Treino que une blocos vizinhos do cronograma (pedido do Robson, 29/12/2026): questões reais da FCC
+   mais inéditas identificadas, que continuam fora do banco oficial. */
+const BU_TREINO_BLOCOS=[{id:'bloco-q-podc-modelos',dado:'BU_TREINO_CICLO1_1112',blocos:['gpodc','gmod']}];
+function buTreinoBlocosRegistrar(){
+ for(const cfg of BU_TREINO_BLOCOS)for(const q of window[cfg.dado]?.questoes||[]){
+  if(!q?.id||QB[q.id]||q.origem!=='autoral'||!Array.isArray(q.o)||q.o.length!==5||!Number.isInteger(q.a)||q.a<0||q.a>4)continue;
+  QB[q.id]={...q,prova:'',treinoBlocos:cfg.id};
+ }
+}
+function buTreinoBlocosSet(r){
+ const cfg=BU_TREINO_BLOCOS.find(c=>r===c.id||r===c.id+'-erros'),d=cfg&&window[cfg.dado];if(!d)return null;
+ let qs=d.ordem.flatMap(t=>t.ids).filter(id=>QB[id]&&simOk(QB[id])&&!QB[id].anulada&&!['desatualizada','alterada_por_lei'].includes(QB[id].status_legislativo));
+ const erros=r!==cfg.id;
+ if(erros){const sent=LS.get(P+'st-'+cfg.id,null)?.sent||{};qs=qs.filter(id=>sent[id]!==undefined&&Number(sent[id])!==QB[id].a)}
+ return {title:d.titulo+(erros?' · Reforço dos erros':''),kind:'autoral',preditivo:true,predId:cfg.id,dur:Math.max(600,qs.length*180),qs};
+}
 function buPreditivoSet(r){
  const id=buPredDe(r),cfg=buPredCfg(id);if(!cfg)return null;
  const d=buPreditivoDados(cfg);if(!buPreditivoValidado(d,cfg))return null;
@@ -4681,7 +4705,7 @@ function buildBank(){const bq={},bp={};BANK.questoes.concat(IMP.questoes||[]).fo
   }
   cleanUpd(QUPD,bq,'qupd');cleanUpd(PUPD,bp,'pupd');
   const tb=Object.assign({},BANK.textos||{},IMP.textos||{});Object.keys(TUPD).forEach(k=>{if(same(TUPD[k],tb[k]))delete TUPD[k]});
-  Object.assign(TEXTOS,tb,TUPD);BANK.provas.concat(IMP.provas||[]).forEach(p=>{if(p&&PUPD[p.id])p=Object.assign({},p,PUPD[p.id]);if(isReal(p)&&!PROVAS[p.id])PROVAS[p.id]=p});BANK.questoes.map(planoComentarioOficial).concat(IMP.questoes||[]).map(q=>q&&QUPD[q.id]?Object.assign({},q,QUPD[q.id]):q).forEach(addQ);buAutoralRegister();buPreditivoRegistrar()}
+  Object.assign(TEXTOS,tb,TUPD);BANK.provas.concat(IMP.provas||[]).forEach(p=>{if(p&&PUPD[p.id])p=Object.assign({},p,PUPD[p.id]);if(isReal(p)&&!PROVAS[p.id])PROVAS[p.id]=p});BANK.questoes.map(planoComentarioOficial).concat(IMP.questoes||[]).map(q=>q&&QUPD[q.id]?Object.assign({},q,QUPD[q.id]):q).forEach(addQ);buAutoralRegister();buPreditivoRegistrar();buTreinoBlocosRegistrar()}
 /* HTML vindo de arquivo externo: só tags de texto, sem scripts nem atributos */
 const OKTAG=new Set(['B','STRONG','I','EM','U','BR','P','DIV','SPAN','SMALL','MARK','SUB','SUP','UL','OL','LI','TABLE','THEAD','TBODY','TR','TD','TH','H4','H5','HR','CODE']);
 function safeHTML(h){try{const d=new DOMParser().parseFromString('<div>'+String(h||'')+'</div>','text/html'),root=d.body.firstChild;
@@ -4792,6 +4816,7 @@ function getSet(r,semRotulo=false){
     return buRotularRecorte({...s,title:s.title+' · '+BU_GRUPOS_DPE[split.grupo].nome,grupo:split.grupo,base:split.base,key:s.key?s.key+'-'+split.grupo:undefined,dur:s.kind==='prova'?Math.max(600,Math.round(s.dur*qs.length/Math.max(1,getSet(split.base).qs.length))):Math.max(600,qs.length*180),qs});
   }
   if(buPredDe(r))return buPreditivoSet(r);
+  if(r.startsWith('bloco-q-'))return buTreinoBlocosSet(r);
   if(r.startsWith('autoral-q-'))return buAutoralSet(r);
   if(r==='todas-fcc'){
     const qs=treinoPool().filter(q=>simOk(q)&&canCorrect(q)).map(q=>q.id);
@@ -5021,11 +5046,12 @@ const fonteLonga=q=>{if(q.origem==='autoral')return fonte(q);const p=PROVAS[q.pr
 
 // Selo visível em toda questão real da FCC: banca, ano e órgão da prova de origem.
 function buOrigemHTML(q){
+  if(q?.treinoBlocos)return '<div class="bu-origem bu-origem-ia"><b>Criada pelo '+esc(q.autoria)+' · padrão FCC</b><span>Inédita, não é questão da FCC · '+(q.revisao_cruzada?.status==='aprovada'?'revisão cruzada documentada':'revisão do '+esc(q.revisao_cruzada?.revisor||'ChatGPT')+' pendente')+'</span></div>';
   if(q?.origem==='autoral')return '<div class="bu-origem"><b>Autoral · '+esc(q.autoria||'Autoria não identificada')+'</b><span>Treino DPE-AM · Não oficial FCC · '+(q.preditivo&&buPredCfg(q.preditivo)&&q.revisao_cruzada?.status==='aprovada'?'revisão cruzada documentada':'revisão cruzada pendente')+'</span></div>';
   const p=PROVAS[q?.prova];if(!p||p.banca!=='FCC'||q.origem==='autoral'||q.autoria)return '';
   if(p.curadoria_acervo&&q.acervo_curado)return `<div class="bu-origem"><b>${esc(p.ano+' · '+(buFccAdaptada(q)?'FCC — corrigida para a legislação (adaptação não oficial)':'FCC conforme acervo fornecido · revisão individual'))}</b><span>${esc(q.fonte_oficial?.prova||p.orgao)} · Gabarito definitivo não confirmado</span></div>`;
   const org=p.orgao||p.concurso,nome=p.concurso&&p.concurso!==org?p.concurso:'';
-  return `<div class="bu-origem"><b>${esc([p.banca,p.ano,org].filter(Boolean).join(' · '))}</b>${nome?`<span>${esc(nome)}</span>`:''}</div>`;
+  return `<div class="bu-origem"><b>${route.startsWith('bloco-q-')?'Questão real · ':''}${esc([p.banca,p.ano,org].filter(Boolean).join(' · '))}</b>${nome?`<span>${esc(nome)}</span>`:''}</div>`;
 }
 
 /* ---------- números ---------- */
@@ -5667,8 +5693,20 @@ function buBlockTone(number){
  return 1+((Math.max(1,n)-1)%5);
 }
 function buVideoBlockCaption(block){return (block.number?'Bloco '+block.number+' · ':'')+block.title;}
+/* Colchete que liga blocos vizinhos ao treino só deles: "Q" e a quantidade de questões. */
+function buVideoBlocosUnidos(blocks,html){
+ let out='';
+ for(let i=0;i<blocks.length;i++){
+  const cfg=BU_TREINO_BLOCOS.find(c=>c.blocos.every((id,k)=>blocks[i+k]?.id===id)),n=cfg?buTreinoBlocosSet(cfg.id)?.qs.length||0:0;
+  if(!n){out+=html(blocks[i]);continue}
+  const nums=cfg.blocos.map((_,k)=>blocks[i+k].number).join(' e ');
+  out+='<div class="bu-video-unidos"><div>'+cfg.blocos.map((_,k)=>html(blocks[i+k])).join('')+'</div><div class="bu-video-colchete"><button type="button" data-go="'+cfg.id+'" aria-label="Fazer as '+n+' questões dos blocos '+esc(nums)+'" title="Questões dos blocos '+esc(nums)+'">Q<b>'+n+'</b></button></div></div>';
+  i+=cfg.blocos.length-1;
+ }
+ return out;
+}
 function buPrincipalVideoList(groups,activeGroup,e,done){
- return groups.map(g=>'<details class="bu-video-cycle" '+(g===activeGroup?'open':'')+'><summary>'+esc(g.title)+' <small class="mut">('+g.blocks.length+' blocos)</small></summary>'+g.blocks.map(b=>{
+ return groups.map(g=>'<details class="bu-video-cycle" '+(g===activeGroup?'open':'')+'><summary>'+esc(g.title)+' <small class="mut">('+g.blocks.length+' blocos)</small></summary>'+buVideoBlocosUnidos(g.blocks,b=>{
   let n=0;
   const rows=b.entries.map(v=>{
    const type=v.i.kind==='r'?'Leitura':v.i.kind==='t'?'Teoria':'Aula '+String(++n).padStart(2,'0');
@@ -5677,7 +5715,7 @@ function buPrincipalVideoList(groups,activeGroup,e,done){
   const optional=b.entries.filter(v=>v.extra.length);
   const extras=optional.length?'<details class="bu-video-optional"><summary>Materiais de apoio / opcionais ('+optional.reduce((n,v)=>n+v.extra.length,0)+')</summary>'+optional.map(v=>'<div><b>'+esc(v.stageTitle)+'</b>'+v.extra.map(([t,u])=>vidTrailLink(u,t,'sm ghost')).join('')+'</div>').join('')+'</details>':'';
   return '<details class="bu-video-block" data-bu-block-tone="'+buBlockTone(b.number)+'" '+(b.entries.includes(e)?'open':'')+'><summary><span><b>'+esc(buVideoBlockCaption(b))+'</b><small>'+esc(b.subject)+'</small></span><small data-bu-video-block-count="'+esc(b.id)+'">'+b.entries.filter(v=>buPrincipalVideoWatched(v,done)).length+'/'+b.entries.length+'</small></summary>'+rows+extras+'</details>';
- }).join('')+'</details>').join('');
+ })+'</details>').join('');
 }
 function buHubYouTube(url){
  try{const u=new URL(url);if(u.hostname!=='www.youtube.com'||u.pathname!=='/watch')return null;const id=u.searchParams.get('v');if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return null;const t=u.searchParams.get('t')||u.searchParams.get('start')||'',seconds=/^\d+$/.test(t)?Number(t):/^(\d+)s$/.test(t)?Number(t.slice(0,-1)):0;return {id,seconds}}catch(_){return null}
