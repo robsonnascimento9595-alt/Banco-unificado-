@@ -150,13 +150,17 @@ function vista(v){
 
 /* ---------- marcas ---------- */
 const marcas=()=>LS.get(MK(live.id),{});
-function gravar(m){if(LS.set(MK(live.id),m))return true;aviso('Sem espaço para salvar esta marca.');return false}
+function gravar(m){m.updatedAt=Date.now();if(LS.set(MK(live.id),m))return true;aviso('Sem espaço para salvar esta marca.');return false}
+function carimbar(m,tipo,k){m.porBloco=m.porBloco||{};m.porBloco[tipo+':'+k]=Date.now()}
 /* Anotações ficam fora do desfazer: o campo de texto já tem o dele. */
-function mudar(fn){
- const m=marcas(),antes=JSON.stringify([m.hl||{},m.ink||{}]);fn(m);if(JSON.stringify([m.hl||{},m.ink||{}])===antes)return;
+function mudar(fn,meta){
+ const m=marcas(),antes=JSON.stringify([m.hl||{},m.ink||{}]);fn(m);const depois=JSON.stringify([m.hl||{},m.ink||{}]);if(depois===antes)return;
+ const a=JSON.parse(antes),b=JSON.parse(depois),t=Date.now();m.porBloco=m.porBloco||{};
+ if(meta?.tipo&&meta?.k)m.porBloco[meta.tipo+':'+meta.k]=t;
+ else{for(const [i,tipo] of [[0,'hl'],[1,'ink']])for(const k of new Set([...Object.keys(a[i]||{}),...Object.keys(b[i]||{})]))if(JSON.stringify(a[i]?.[k])!==JSON.stringify(b[i]?.[k]))m.porBloco[tipo+':'+k]=t}
  if(!gravar(m))return pintarTudo();live.undo.push(antes);if(live.undo.length>50)live.undo.shift();live.redo=[];desfUI();
 }
-function trocar(de,para){const x=live[de].pop();if(!x)return;const m=marcas(),antes=JSON.stringify([m.hl||{},m.ink||{}]);[m.hl,m.ink]=JSON.parse(x);if(!gravar(m)){live[de].push(x);return}live[para].push(antes);pintarTudo();desfUI()}
+function trocar(de,para){const x=live[de].pop();if(!x)return;const m=marcas(),antes=JSON.stringify([m.hl||{},m.ink||{}]),a=JSON.parse(antes),b=JSON.parse(x);[m.hl,m.ink]=b;const t=Date.now();m.porBloco=m.porBloco||{};for(const [i,tipo] of [[0,'hl'],[1,'ink']])for(const k of new Set([...Object.keys(a[i]||{}),...Object.keys(b[i]||{})]))if(JSON.stringify(a[i]?.[k])!==JSON.stringify(b[i]?.[k]))m.porBloco[tipo+':'+k]=t;if(!gravar(m)){live[de].push(x);return}live[para].push(antes);pintarTudo();desfUI()}
 function desfUI(){live.$('[data-cad=desfazer]').disabled=!live.undo.length;live.$('[data-cad=refazer-traco]').disabled=!live.redo.length}
 /* Traços medidos em "tamanho de letra" a partir do canto do bloco: acompanham o texto em qualquer largura. */
 function svg(tr){
@@ -235,7 +239,7 @@ function notas(){
 }
 function flushNotas(){
  const l=[...live.art.querySelectorAll('textarea[data-sujo]')];if(!l.length)return;const m=marcas();m.notas=m.notas||{};
- for(const t of l){const k=t.closest('.bu-cad-sec').dataset.s;if(t.value.trim())m.notas[k]=t.value;else delete m.notas[k]}
+ for(const t of l){const k=t.closest('.bu-cad-sec').dataset.s;if(t.value.trim())m.notas[k]=t.value;else delete m.notas[k];carimbar(m,'nota',k)}
  if(gravar(m))l.forEach(t=>delete t.dataset.sujo);
 }
 
@@ -271,7 +275,7 @@ function clique(e){
   case 'desfazer':trocar('undo','redo');break;
   case 'refazer-traco':trocar('redo','undo');break;
   case 'mais':case 'menos':{const f=lim(pref().fs+(d.cad==='mais'?1:-1),13,30),p=posicao();setPref({fs:f});L.cad.style.setProperty('--cad-fs',f+'px');if(p)irPos(p);break}
-  case 'marcador':{const p=posicao();if(p&&LS.set(POS(L.id),{...L.ancora,marca:p,updatedAt:Date.now()})){L.ancora={...L.ancora,...p,marca:p};aviso('Marcador salvo: '+esc(L.a.secoes.find(s=>s.id===p.s).t),3000)}break}
+  case 'marcador':{const p=posicao(),agora=Date.now();if(p&&LS.set(POS(L.id),{...L.ancora,marca:p,marcaAt:agora,updatedAt:agora})){L.ancora={...L.ancora,...p,marca:p,marcaAt:agora};aviso('Marcador salvo: '+esc(L.a.secoes.find(s=>s.id===p.s).t),3000)}break}
   case 'parei':{if(L.vista!=='completo')vista('completo');const o=LS.get(POS(L.id),{});soltar();if(!irPos(o.marca||(o.s?o:null)))aviso('Nada salvo ainda. Use 🔖 para marcar.',3000);else aviso(o.marca?'Marcador aberto.':'Última leitura aberta.',2500);break}
   case 'prox':proximo();break;
   case 'nota':{const t=b.nextElementSibling;t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden);if(!t.hidden)t.focus({preventScroll:true});break}
