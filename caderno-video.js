@@ -69,7 +69,7 @@ function montar({workspace,yt,play}){
  arrastar();desenhar();modo(pf.modo,true);desfUI();
  const r=H.retomada(yt);if(r)tempo(yt.id,r.time,true);
 }
-function desmontar(){if(!live)return;salvarPos();flushNotas();live.ro?.disconnect();clearTimeout(live.tp);clearTimeout(live.ta);live=null}
+function desmontar(){if(!live)return;salvarPos();flushNotas();live.ro?.disconnect();clearTimeout(live.tp);clearTimeout(live.ta);clearTimeout(live.tw);globalThis.CSS?.highlights?.delete('bu-cad-busca');live=null}
 const barraVideo=()=>live?.workspace.querySelector('.bu-video-speed');
 function aviso(html,ms=5000){const e=live.$('.bu-cad-aviso');e.innerHTML=html;e.hidden=!html;clearTimeout(live.ta);const L=live;if(html)L.ta=setTimeout(()=>{if(live===L)e.hidden=true},ms)}
 

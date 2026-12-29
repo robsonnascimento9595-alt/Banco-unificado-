@@ -6825,7 +6825,7 @@ const PAGES={home,'meu-plano-diario':()=>buDailyPanel(true),'material-especifico
 function render(){
   buVideoFlushActive();
   // Não deixe uma sessão temática antiga continuar ao reabrir ou sair da tela.
-  buTemaDispose();window.BUPosSim?.dispose();window.BUAulaEscrita?.dispose();
+  buTemaDispose();window.BUPosSim?.dispose();window.BUAulaEscrita?.dispose();window.BUCadernoVideo?.desmontar();
   BU_QFOCUS=false;document.body.classList.remove('bu-qfocus','bu-qfocus-corrected');
   document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
