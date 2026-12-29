@@ -356,7 +356,14 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 /* Modo cinema: vídeo usa toda a área disponível, painel lateral sobreposto. */
 .bu-video-workspace.bu-video-expanded{position:fixed;inset:0;z-index:2147483000;display:block;width:100%;height:100%;height:100dvh;background:#000;overflow:hidden}
 .bu-video-workspace.bu-video-expanded .bu-video-primary{position:relative;width:100%;height:100%;border:0;border-radius:0;background:#000;overflow:hidden}
-.bu-video-workspace.bu-video-expanded .bu-video-info{display:none}
+.bu-video-workspace.bu-video-expanded .bu-video-info,.bu-video-workspace.bu-video-expanded .bu-theory{display:none}
+.bu-theory{padding:12px 14px;border-bottom:1px solid var(--line)}
+.bu-theory small{display:block;color:var(--mut);margin:7px 0;font-size:13px}
+.bu-theory summary{font-weight:800;cursor:pointer;padding:6px 0}
+.bu-theory .bu-theory-link{display:flex;flex-wrap:wrap;gap:4px 12px;text-align:left;width:100%;background:transparent;color:inherit;border:0;border-radius:0;border-top:1px solid var(--line);padding:10px 0;min-height:44px;align-items:center}
+.bu-theory-link span{font-variant-numeric:tabular-nums;font-size:13px;min-width:118px}
+.bu-theory-link b{flex:1 1 160px;font-size:14px}
+.bu-theory [hidden]{display:none}
 .bu-video-workspace.bu-video-expanded .bu-video-stage{position:absolute;inset:0;display:block;background:#000;overflow:hidden}
 .bu-video-workspace.bu-video-expanded .bu-video-stage>.bu-video-player{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;min-height:0;background:#000}
 .bu-video-workspace.bu-video-expanded .bu-video-player img{object-fit:contain}
@@ -5289,10 +5296,80 @@ async function buVideoScreenshot(box,bar,player,active,gallery){
   stage.classList.remove('bu-video-capturing');delete bar.dataset.printing;
  }
 }
-function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true){
+// Recortes didáticos de Rafael Barbosa, selecionados pelas legendas do YouTube
+// em 29/12/2026. Segundos absolutos [início, fim), sem alterar a trilha original.
+const BU_VIDEO_TEORIA={
+"DP01U65Gntk":[[828,994,"Organizações formais e informais"],[994,1539,"Administração, eficiência e eficácia"],[1539,2418,"Níveis, habilidades e estrutura da organização"],[3709,4105,"PODC e as palavras-chave de cada função"],[4105,4420,"Planejamento e suas etapas"],[6773,7265,"Organização como entidade e como função"]],
+ "9KrLsj8eM-A":[[749,910,"Direção e relações interpessoais"],[2096,2427,"As etapas do controle"],[3709,4211,"Filosofias do planejamento"],[4289,4610,"Princípios e etapas do planejamento"],[4610,5721,"Planejamento estratégico, tático e operacional"]],
+ "lUP66GyFVqQ":[[480,757,"Macroambiente e análise PESTEL"],[3316,3730,"Ambiente interno, micro e macroambiente"],[3730,4168,"As cinco forças de Porter"],[4168,4528,"Estratégias competitivas de Porter"],[4705,5149,"Diagnóstico e matriz SWOT"],[5149,6074,"Matriz BCG e ciclo de vida"]],
+ "xCNjpGu0iPk":[[262,864,"Priorização de problemas com a matriz GUT"],[1673,2016,"Plano de ação com 5W2H"],[2935,3220,"Mapa estratégico, missão, visão e valores"],[3220,4288,"Balanced Scorecard e perspectivas no setor público"]],
+ "Mr4_9nlyngM":[[202,730,"Processo administrativo e interdependência das funções"],[730,1160,"O que caracteriza cada função"],[1160,1676,"Como distinguir planejar, organizar, dirigir e controlar"]],
+ "gmdkDXKLGQM":[[287,1217,"Conceito de planejamento e tipos de planos"],[1438,2023,"Importância do planejamento e objetivos SMART"],[2191,2427,"Críticas ao planejamento formal"],[2654,3406,"Filosofias de planejamento"],[3940,4325,"Níveis e características dos planos"]],
+ "1tsrlLFEs20":[[272,924,"Planejamento estratégico e níveis dos planos"],[1298,1710,"SWOT, diagnóstico e gestão estratégica"],[1710,1930,"BSC e indicadores"]],
+ "GcrnrELMGww":[[72,439,"Evolução dos modelos e patrimonialismo"],[779,1145,"Origem e características da burocracia"],[1335,1823,"Controles e disfunções da burocracia"],[3778,4269,"Evolução do modelo gerencial"]],
+ "XoyVlOOcFrw":[[332,688,"Motivação e comportamento"],[933,1776,"Motivação, desempenho e necessidades"],[2385,2835,"Hierarquia das necessidades de Maslow"],[2835,3308,"Teoria ERC de Alderfer"],[3308,4025,"Fatores higiênicos e motivacionais"],[4025,4490,"Necessidades adquiridas"],[4490,4865,"Teorias X e Y"],[4865,5638,"Equidade e percepção de justiça"],[5638,6160,"Expectativa, instrumentalidade e valência"],[6226,6768,"Reforço e punição"]],
+ "TN_61qOFBnU":[[375,644,"Direção e gestão de pessoas"],[854,1659,"Liderança, chefia e influência"],[1659,2217,"Tipos de poder"],[2217,3225,"Traços e estilos de liderança"],[5085,5485,"Abordagem bidimensional"],[5485,6679,"Sistemas de liderança"],[6743,7407,"Grade gerencial"]],
+ "Zm6hS-yFArQ":[[312,2234,"Teorias situacionais e modelo de Fiedler"],[2278,2962,"Caminho-meta de House"],[2962,4108,"Maturidade dos liderados e estilos de liderança"],[4193,4583,"Novas abordagens de liderança"]],
+ "2RZhLaAIHqg":[[60,280,"Conceito e fatores do desempenho"],[411,745,"Gestão e avaliação de desempenho"],[1660,1872,"Erros e vieses de avaliação"],[2328,2591,"Escalas gráficas"],[2665,2857,"Escolha forçada"]],
+ "4L_iNAIsfPU":[[2470,2762,"Níveis da cultura organizacional em Schein"]],
+ "LORPekadpq0":[[90,896,"Governabilidade, legitimidade e governança"],[1650,2134,"Governança e relação entre principal e agente"],[2318,2582,"Governança pública"],[2905,4025,"Liderança, estratégia e controle"],[4315,4714,"Funções de governança e gestão"],[4950,5610,"Princípios de governança"]],
+ "e9m6Z-Pakrk":[[47,899,"Accountability, transparência e responsabilização"]],
+ "5Jkh74K6MrE":[[580,980,"Origem e fases do modelo gerencial"],[1376,1555,"Governança pública e o exemplo do condomínio"]],
+ "qrM8z353XUY":[[171,840,"Conceitos e eras da qualidade"],[840,1972,"Da inspeção à qualidade total"],[2618,3304,"Teóricos e melhoria contínua"],[3304,4923,"Princípios da qualidade e gestão de pessoas"]],
+ "r72-8vgDY7k":[[120,506,"Juran e a trilogia da qualidade"],[604,868,"Teóricos e ferramentas da qualidade"],[1214,2003,"Dimensões da qualidade"],[2445,2982,"Custos da qualidade"],[4038,4634,"Ciclo PDCA e melhoria contínua"]],
+ "rIhtn2nl4qE":[[370,653,"Gráfico de controle"],[771,1151,"Diagrama de Ishikawa"],[1328,2031,"Benchmarking"],[2633,3060,"Reengenharia"],[3384,3649,"Programa 5S"],[4512,4928,"Pareto e a regra 80/20"],[5995,6229,"Brainstorming"]],
+ "tdbeH_l0YNU":[[200,750,"Evolução da qualidade no setor público"],[750,3110,"Modelo de Excelência da Gestão"],[3110,3925,"Visão funcional e gestão por processos"],[4550,5984,"Excelência em gestão pública"]],
+ "fgV-9geoZ9M":[[242,1069,"Conceito e elementos de um processo"],[1069,3100,"Visão funcional e visão por processos"],[3128,3698,"Processos e projetos"],[3698,4623,"Hierarquia, representação e tipos de processos"]],
+ "FQxL86ggUpE":[[153,1685,"Fundamentos do BPM CBOK"],[1685,2505,"Cadeia de valor e tipos de processos"],[2505,4481,"Ciclo de vida e gerenciamento de processos"],[4481,5984,"Modelagem e notação BPMN"],[5984,7012,"Artefatos, transferências e desempenho"]],
+ "eggfb-dHrVA":[[173,653,"Classificação e atributos dos materiais"],[1100,1594,"Materiais permanentes e de consumo"],[1914,2317,"Classificação ABC"],[3290,3623,"Criticidade e classificação XYZ"],[4100,4623,"Estoques e suas funções"],[4623,5524,"Previsão de demanda e médias"],[6275,6774,"Sistemas de reposição de estoques"],[6972,7217,"Políticas de estoque e just in time"]],
+ "Q_BAhCHDEQM":[[30,639,"Níveis de estoque"],[774,1607,"Estoque de segurança e ponto de pedido"]],
+ "nq2ps7o4N40":[[79,460,"Giro e cobertura de estoque"]],
+ "UWJMjKHokjI":[[21,1175,"Avaliação de estoques, PEPS, UEPS e custo médio"]],
+ "b1amc7RfWZA":[[6990,7116,"Armazenagem e arranjo físico posicional"],[7890,7949,"Inventário e acurácia"]],
+};
+function buTheoryIndex(cuts,time){return cuts.findIndex(([,end])=>time<end)}
+function buTheoryHTML(yt){
+ const cuts=yt&&BU_VIDEO_TEORIA[yt.id];if(!cuts)return '';
+ const time=buVideoResumeLabel,total=cuts.reduce((sum,[a,b])=>sum+b-a,0);
+ return '<section class="bu-theory" aria-label="Trechos de teoria">'+
+  '<div class="row"><button type="button" class="btn" data-theory-index="0">▶ Só teoria · '+time(total)+'</button>'+
+  '<button class="sm" type="button" data-theory-full hidden>Aula completa</button></div>'+
+  '<small role="status" data-theory-status>Avança entre as explicações e pausa no fim. Horários aproximados pelas legendas.</small>'+
+  '<details><summary>Ver trechos de teoria ('+cuts.length+')</summary>'+
+  cuts.map(([a,b,label],i)=>'<button class="bu-theory-link" type="button" data-theory-index="'+i+'"><span>'+time(a)+' – '+time(b)+'</span><b>'+esc(label)+'</b></button>').join('')+'</details></section>';
+}
+function buTheoryWatch(player,cuts,notify,finish,initial=0){
+ // O YouTube pode iniciar um pouco antes do segundo solicitado.
+ let last=-1,pending=null;
+ return ()=>{
+  if(player.getPlayerState()!==1)return;
+  const t=player.getCurrentTime();if(!Number.isFinite(t))return;
+  if(last<0&&t<cuts[initial][0]){
+   last=initial;notify((initial+1)+'/'+cuts.length+' · '+cuts[initial][2]);
+   pending=cuts[initial][0];player.seekTo(pending,true);return;
+  }
+  const i=buTheoryIndex(cuts,t);
+  if(i<0){player.pauseVideo();finish();return}
+  const [start,,label]=cuts[i];
+  if(i!==last){notify((i+1)+'/'+cuts.length+' · '+label);last=i}
+  if(t<start){
+   if(pending!==start){pending=start;player.seekTo(start,true)}
+  }else pending=null;
+ };
+}
+function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theoryIndex=null){
  if(!box||!yt||!/^[A-Za-z0-9_-]{11}$/.test(yt.id))return;
  buVideoFlushActive();
- const previous=buVideoResumeRead(yt),start=Math.max(0,Math.floor(resumePlayback&&previous?previous.time:Number(yt.seconds)||0));
+ const previous=buVideoResumeRead(yt),cuts=Number.isInteger(theoryIndex)?BU_VIDEO_TEORIA[yt.id]:null;
+ const start=cuts?.[theoryIndex]?.[0]??Math.max(0,Math.floor(resumePlayback&&previous?previous.time:Number(yt.seconds)||0));
+ const panel=box.closest('.bu-video-primary')?.querySelector('.bu-theory');
+ const announce=text=>{if(panel)panel.querySelector('[data-theory-status]').textContent=text};
+ let theoryTimer;
+ if(panel){
+  panel.querySelector('[data-theory-full]').hidden=!cuts;
+  announce(cuts?'Só teoria · iniciando…':'Aula completa · use Só teoria para pular as resoluções.');
+ }
+ const stopTheory=message=>{clearInterval(theoryTimer);announce(message)};
  const iframe=document.createElement('iframe'),params=new URLSearchParams({autoplay:autoplay?'1':'0',rel:'0',enablejsapi:'1'});
  if(/^https?:$/.test(location.protocol))params.set('origin',location.origin);
  if(start)params.set('start',String(start));
@@ -5319,7 +5396,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true){
  bar.buPauseForMenu=()=>{if(ready&&!failed&&active()){try{player.pauseVideo();flush()}catch(_){}}};
  buVideoActiveCheckpoint=flush;
  const onVisibility=()=>{if(document.hidden)flush()};
- const cleanup=()=>{if(cleaned)return;cleaned=true;flush();clearTimeout(timeout);clearInterval(volumeTimer);document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',flush);if(buVideoActiveCheckpoint===flush)buVideoActiveCheckpoint=null};
+ const cleanup=()=>{if(cleaned)return;cleaned=true;flush();clearTimeout(timeout);clearInterval(volumeTimer);clearInterval(theoryTimer);document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',flush);if(buVideoActiveCheckpoint===flush)buVideoActiveCheckpoint=null};
  document.addEventListener('visibilitychange',onVisibility);window.addEventListener('pagehide',flush);
  resumeButton.textContent=previous?'Onde parei · '+buVideoResumeLabel(previous.time):'Onde parei';resumeButton.disabled=true;
  const buttons=()=>{out.textContent=rate.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×';minus.disabled=!ready||!rates.some(r=>r<rate);plus.disabled=!ready||!rates.some(r=>r>rate);seeks.forEach(b=>b.disabled=!ready);print.disabled=!ready;resumeButton.disabled=!ready||!previous};
@@ -5327,7 +5404,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true){
  const syncVolume=()=>{if(!active()||!ready||failed)return;try{const value=player.getVolume();volume=Number.isFinite(value)?Math.max(0,Math.min(100,value)):null;muted=volume!==null&&typeof player.isMuted==='function'&&player.isMuted();}catch(_){volume=null;muted=false}volumeButtons()};
  const volumeStep=delta=>{if(!active()||!ready||failed)return;syncVolume();if(volume===null)return;try{const target=Math.max(0,Math.min(100,(muted?0:volume)+delta));if(muted&&target===0)return 0;player.setVolume(target);if(muted&&target>0)player.unMute();syncVolume();return Math.round(target)}catch(_){volume=null;muted=false;volumeButtons()}};
  volMinus.onclick=()=>volumeStep(-10);volPlus.onclick=()=>volumeStep(10);
- const fail=()=>{if(failed)return;if(!active()){cleanup();return}flush();failed=true;ready=false;gestures.ready(false);clearTimeout(timeout);cleanup();volume=null;muted=false;volumeButtons();status.textContent='Use os controles do YouTube';buttons()};
+ const fail=()=>{if(failed)return;if(!active()){cleanup();return}flush();failed=true;ready=false;gestures.ready(false);clearTimeout(timeout);cleanup();if(cuts)announce('Controles indisponíveis. Use os horários da lista para avançar manualmente.');volume=null;muted=false;volumeButtons();status.textContent='Use os controles do YouTube';buttons()};
  const sync=(p,actual)=>{if(!active()||failed)return;try{
   const current=actual??p.getPlaybackRate();if(Number.isFinite(current)&&current>0)rate=current;
   rates=[...new Set(p.getAvailablePlaybackRates()||[])].filter(r=>Number.isFinite(r)&&r>0).sort((a,b)=>a-b);
@@ -5351,7 +5428,18 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true){
  timeout=setTimeout(fail,20000);
  buVideoApi().then(YT=>{if(!active()||failed){cleanup();return}try{
   player=new YT.Player(iframe,{events:{
-   onReady:e=>{if(!active()||failed){cleanup();return}player=e.target;ready=true;clearTimeout(timeout);if(bar.dataset.panelOpen==='true'&&bar.closest('.bu-video-expanded'))bar.buPauseForMenu();sync(player);if(!failed){gestures.ready(true);syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000)}},
+   onReady:e=>{if(!active()||failed){cleanup();return}player=e.target;ready=true;clearTimeout(timeout);if(bar.dataset.panelOpen==='true'&&bar.closest('.bu-video-expanded'))bar.buPauseForMenu();sync(player);if(!failed){
+    if(cuts){
+     const watch=buTheoryWatch(player,cuts,announce,()=>{
+      stopTheory('Fim dos trechos de teoria. Dê play para continuar a aula completa.');
+      buVideoLayout(box.closest('.bu-video-workspace'),false);
+     },theoryIndex);
+     theoryTimer=setInterval(()=>{
+      if(!active()||failed){clearInterval(theoryTimer);return}
+      try{watch()}catch(_){stopTheory('Avanço automático indisponível. Use os horários da lista.')}
+     },250);
+    }
+    gestures.ready(true);syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000)}},
    onPlaybackRateChange:e=>{if(ready&&!failed){
      const auto=restoredTarget!==null&&(e.data===restoredTarget||Date.now()<restoreUntil);
      if(restoredTarget!==null&&(e.data===restoredTarget||Date.now()>=restoreUntil))restoredTarget=null;
@@ -5477,7 +5565,7 @@ function buHubVideoRender(restore=false){
  const next=flat.find(v=>!v.skip&&!watched(v)),lastVideo=buVideoLatestResume(flat);
  const nextLabel=principal&&flat[current+1]?.block!==e.block&&flat[current+1]?'Próximo bloco ›':'Próxima ›';
  const nav='<div class="bu-video-navrow"><button class="sm" id="bu-hub-vprev" '+(current===0?'disabled':'')+'>‹ Anterior</button><button class="sm" id="bu-hub-vcontinue" '+(!next?'disabled':'')+'>'+(doneCount?'Continuar de onde parei':'Comece por aqui')+'</button><button class="sm" id="bu-hub-last-video" '+(!lastVideo?'disabled':'')+'>Último vídeo'+(lastVideo?' · '+buVideoResumeLabel(lastVideo.resume.time):'')+'</button><button class="sm" id="bu-hub-vnext" '+(current===flat.length-1?'disabled':'')+'>'+nextLabel+'</button></div>';
- pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+buVideoInfoHTML(e,{principal,library,pb,yt,check,extra,legacyNote,metadata,topic:principal?buGuideFind(e.block.id):null,guideTopic:buGuideFind(LS.get(BU_GUIDE_BLOCK,''))})+'</section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>'+(principal?'Aulas por bloco':'Lista de aulas')+'</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+(principal?'<small class="bu-video-list-help">Ordem do cronograma · numeração reinicia em cada bloco</small>':'')+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
+ pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+buTheoryHTML(yt)+buVideoInfoHTML(e,{principal,library,pb,yt,check,extra,legacyNote,metadata,topic:principal?buGuideFind(e.block.id):null,guideTopic:buGuideFind(LS.get(BU_GUIDE_BLOCK,''))})+'</section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>'+(principal?'Aulas por bloco':'Lista de aulas')+'</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+(principal?'<small class="bu-video-list-help">Ordem do cronograma · numeração reinicia em cada bloco</small>':'')+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
  vidWireNav();
  const pick=key=>{buHubVideoSelection=key;buHubVideoRender();if(innerWidth<650)document.querySelector('.bu-video-primary')?.scrollIntoView({block:'start'});};
  document.querySelectorAll('[data-hub-video-pick]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.hubVideoPick)));
@@ -5489,7 +5577,10 @@ function buHubVideoRender(restore=false){
  const controls=workspace?.querySelector('.bu-video-speed');if(controls){buWireVideoDrag(controls);if(yt)buVideoPrintGallery(controls.parentElement,yt,e.title)}
  layoutToggle?.addEventListener('click',()=>buVideoLayout(workspace,!workspace.classList.contains('bu-video-expanded')));
   let enteredFullscreen=false;workspace?.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===workspace)enteredFullscreen=true;else if(enteredFullscreen&&!document.fullscreenElement){enteredFullscreen=false;buVideoLayout(workspace,false)}});
- const playVideo=resume=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume);if(workspace?.requestFullscreen&&!document.fullscreenElement)workspace.requestFullscreen().catch(()=>{});};
+ const playVideo=(resume,index=null)=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume,true,index);if(workspace?.requestFullscreen&&!document.fullscreenElement)workspace.requestFullscreen().catch(()=>{});};
+ workspace?.querySelectorAll('[data-theory-index]').forEach(btn=>btn.onclick=()=>playVideo(false,Number(btn.dataset.theoryIndex)));
+ const full=workspace?.querySelector('[data-theory-full]');
+ if(full)full.onclick=()=>{buVideoFlushActive();playVideo(true)};
  $('bu-hub-play')?.addEventListener('click',()=>playVideo(true));
  workspace?.querySelector('.bu-video-resume')?.addEventListener('click',()=>{if(!$('bu-hub-player')?.querySelector('iframe'))playVideo(true)},{once:true});
  const lastButton=$('bu-hub-last-video');lastButton.buRefresh=()=>{const latest=buVideoLatestResume(flat);lastButton.disabled=!latest;lastButton.textContent='Último vídeo'+(latest?' · '+buVideoResumeLabel(latest.resume.time):'')};
