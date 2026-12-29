@@ -101,3 +101,18 @@ for(const [t,index] of [[2430,-1],[3709,3],[3750,3],[4105,4],[993,0],[994,1],[72
 }
 console.log('OK: relógio, destaque, etapas consecutivas, intervalos, retorno e fim.');
 
+
+// Cronômetro lateral: porcentagem, tempo que falta na velocidade atual e contagem 3-2-1.
+for(const id of ids){
+ const cuts=ctx.map[id];
+ for(const [i,[a,b]] of cuts.entries()){
+  const at=(t,v=1)=>ctx.buTheorySideState(cuts,t,v),last=i===cuts.length-1;
+  assert.deepEqual([at(a).i,at(a).pct,at(a).left,at(a).start,at(a).end],[i,0,b-a,a,b]);
+  assert.equal(Math.round(at((a+b)/2).pct),50);
+  assert.equal(at(a,2).left,Math.ceil((b-a)/2));
+  if(b-a>8)assert.deepEqual([3.5,2.5,1.5,.5].map(x=>at(b-x).count),last?[0,0,0,0]:[0,3,2,1]);
+  if(b-a>8&&!last)assert.equal(at(b-4,2).count,2);
+ }
+ assert.equal(ctx.buTheorySideState(cuts,cuts.at(-1)[1]),null);
+}
+console.log('OK: cronômetro lateral, velocidade e contagem 3-2-1 em todos os trechos, sem contagem no último.');
