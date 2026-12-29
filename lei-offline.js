@@ -2,7 +2,7 @@
 const cacheLei='bu-lei-offline-v1';
 const basicos=new Set(['','index.html','dados/banco.json','dados/lei-seca.json','mascote.webp','avatar.webp','manifest.webmanifest','icon-192.png','icon-512.png','professora-idle.svg','professora-speaking.svg','professora-listening.svg','professor-robo.svg','dados/videos.json','dados/auditoria.json']);
 const scripts=new Set(['dados/cf-autoral.js','dados/simulados/dpe-am-2027-01.js','dados/simulados/dpe-am-2027-02.js','dados/simulados/dpe-am-2027-03.js','dados/simulados/dpe-am-2027-04.js','dados/simulados/dpe-am-2027-05.js','dados/simulados/dpe-am-2027-06.js','dados/simulados/dpe-am-2027-07.js','dados/simulados/dpe-am-2027-08.js','professor-lei.js','pos-simulado.js','aula-escrita.js','dados/aulas-escritas/indice.js','sync-privado.js','plano-diario.js','plano-diario.css','caderno-video.js','caderno-video.css','dados/cadernos-video/podc.js']);
-const warmFiles=['index.html','dados/banco.json','dados/cf-autoral.js?v=9','dados/simulados/dpe-am-2027-01.js?v=1','dados/simulados/dpe-am-2027-02.js?v=1','dados/simulados/dpe-am-2027-03.js?v=1','dados/simulados/dpe-am-2027-04.js?v=1','dados/simulados/dpe-am-2027-05.js?v=1','dados/simulados/dpe-am-2027-06.js?v=1','dados/simulados/dpe-am-2027-07.js?v=1','dados/simulados/dpe-am-2027-08.js?v=1','professor-lei.js?v=148-tematica-todos','pos-simulado.js?v=3','aula-escrita.js?v=8','dados/aulas-escritas/indice.js?v=6','sync-privado.js?v=merge16-caderno','plano-diario.js?v=3','plano-diario.css?v=2','caderno-video.js?v=3','caderno-video.css?v=3','dados/cadernos-video/podc.js?v=3','mascote.webp','avatar.webp','professora-idle.svg'];
+const warmFiles=['index.html','dados/banco.json','dados/videos.json?conferencia=videos8','dados/cf-autoral.js?v=9','dados/simulados/dpe-am-2027-01.js?v=1','dados/simulados/dpe-am-2027-02.js?v=1','dados/simulados/dpe-am-2027-03.js?v=1','dados/simulados/dpe-am-2027-04.js?v=1','dados/simulados/dpe-am-2027-05.js?v=1','dados/simulados/dpe-am-2027-06.js?v=1','dados/simulados/dpe-am-2027-07.js?v=1','dados/simulados/dpe-am-2027-08.js?v=1','professor-lei.js?v=148-tematica-todos','pos-simulado.js?v=3','aula-escrita.js?v=8','dados/aulas-escritas/indice.js?v=6','sync-privado.js?v=merge16-caderno','plano-diario.js?v=3','plano-diario.css?v=2','caderno-video.js?v=3','caderno-video.css?v=3','dados/cadernos-video/podc.js?v=3','mascote.webp','avatar.webp','professora-idle.svg'];
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 function savedBank(response){const h=new Headers(response.headers);h.set('X-BU-Saved','1');return new Response(response.body,{status:response.status,statusText:response.statusText,headers:h});}
@@ -23,7 +23,7 @@ self.addEventListener('fetch',event=>{
  const relative=url.pathname.slice(scope.pathname.length),script=scripts.has(relative);
  if(!basicos.has(relative)&&!script)return;
  // A legislative verification must always consult the published server edition.
- if(url.searchParams.has('conferencia')&&relative!=='dados/banco.json')return;
+ if(url.searchParams.has('conferencia')&&relative!=='dados/banco.json'&&relative!=='dados/videos.json')return;
  const fresh=url.searchParams.has('conferencia');
  const key=script?url.href:new URL(relative||'index.html',scope).href;
  const request=event.request;
@@ -56,7 +56,7 @@ self.addEventListener('message',event=>{
  if(!warming)warming=(async()=>{
   const scope=new URL(self.registration.scope),cache=await caches.open(cacheLei);
   // Only fill missing resources; do not download the full legal library or pages on startup.
-  await Promise.allSettled(warmFiles.map(async path=>{const url=new URL(path,scope).href;if(await cache.match(url))return;const res=await network(url,cache,url,path);await res.done;}));
+  await Promise.allSettled(warmFiles.map(async path=>{const base=path.split('?')[0],url=new URL(path,scope).href,key=scripts.has(base)?url:new URL(base,scope).href;if(await cache.match(key))return;const res=await network(url,cache,key,base);await res.done;}));
  })().finally(()=>{warming=null});
  event.waitUntil(warming);
 });

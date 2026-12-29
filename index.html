@@ -5750,17 +5750,17 @@ function vidRender(restore=false){return buHubVideoRender(restore)}
 
 /* ---------- vídeos (YouTube) ---------- */
 let VIDS=null;
-async function loadVids(){if(VIDS)return VIDS;try{const r=await fetch('dados/videos.json?conferencia=videos8',{cache:'no-cache'});VIDS=r.ok?await r.json():{videos:[]}}catch(e){VIDS={videos:[]}}VIDS.videos=(VIDS.videos||[]).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id||''));return VIDS}
+async function loadVids(){if(VIDS)return VIDS;try{const r=await fetch('dados/videos.json?conferencia=videos8',{cache:'no-cache'});if(!r.ok)VIDS={videos:[],_erro:'HTTP '+r.status};else VIDS=await r.json()}catch(e){VIDS={videos:[],_erro:'rede'}}VIDS.videos=(VIDS.videos||[]).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id||''));return VIDS}
 function videosPage(){pageWrap('','Vídeos','<p class="mut">Carregando…</p>');loadVids().then(()=>{if(location.hash==='#videos')vidRender(true)}).catch(e=>{console.error('videos',e);pageWrap('','Vídeos','<p class="mut">Não consegui carregar os vídeos agora.</p>')})}
 function vidLibraryRender(){const vs=VIDS.videos,seen=LS.get(P+'vseen',{}),f=LS.get(P+'vfil','');
   const ms=[...new Set(vs.map(v=>v.materia||'Outros'))].sort(),l=vs.filter(v=>!f||(v.materia||'Outros')===f);
-  const body=!vs.length?`<div class="card"><p><b>Ainda não há vídeos.</b></p><p class="mut">O Claude ou o ChatGPT vão incluir aulas do YouTube aqui, separadas por matéria e assunto. É só pedir: "inclua um vídeo sobre … no Banco Unificado".</p></div>`
+  const body=!vs.length?(VIDS._erro?`<div class="card"><p><b>Não consegui carregar o acervo de vídeos</b> (${esc(VIDS._erro)}). Confirme a conexão e tente novamente.</p><button class="btn ghost" id="vlib-retry">Recarregar vídeos</button></div>`:`<div class="card"><p><b>Ainda não há vídeos.</b></p><p class="mut">O Claude ou o ChatGPT vão incluir aulas do YouTube aqui, separadas por matéria e assunto. É só pedir: "inclua um vídeo sobre … no Banco Unificado".</p></div>`)
   :`<div class="card"><label class="lb" for="vf">Matéria</label><select class="inp" id="vf"><option value="">Todas (${vs.length})</option>${ms.map(m=>`<option ${m===f?'selected':''}>${esc(m)}</option>`).join('')}</select>
    <p class="mut" style="margin-top:8px">${l.filter(v=>seen[v.id]).length} de ${l.length} assistidos</p></div>
    ${l.map(v=>`<div class="card vcard" data-vid="${esc(v.id)}"><div class="vth" data-act="vplay" data-v="${esc(v.id)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><span class="vpl">${ic('playf')}</span>${v.duracao?`<span class="vdu">${esc(v.duracao)}</span>`:''}</div>
    <div class="vin"><b>${esc(v.titulo||'Vídeo')}</b><small>${esc([v.materia,v.assunto].filter(Boolean).join(' · '))}${v.canal?' · '+esc(v.canal):''}</small>${v.revisao_legislativa==='pendente'?'<p class="mut"><b>⚠ Conferência legislativa pendente.</b></p>':''}${v.obs?`<p class="mut">${esc(v.obs)}</p>`:''}${v.validacao?`<p class="mut">${esc(v.validacao)}</p>`:''}
    <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-act="vseen" data-v="${esc(v.id)}" ${seen[v.id]?'checked':''} style="width:20px;height:20px"> Já assisti</label></div></div>`).join('')}`;
-  pageWrap('','Videoaulas',vidNav()+body);vidWireNav();const vf=$('vf');if(vf)vf.addEventListener('change',()=>{LS.set(P+'vfil',vf.value);vidRender()})}
+  pageWrap('','Videoaulas',vidNav()+body);vidWireNav();$('vlib-retry')?.addEventListener('click',()=>{VIDS=null;videosPage()});const vf=$('vf');if(vf)vf.addEventListener('change',()=>{LS.set(P+'vfil',vf.value);vidRender()})}
 function vidPlay(id){if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;const box=document.querySelector(`.vcard[data-vid="${id}"] .vth`);if(!box)return;
   box.classList.add('vfr');box.removeAttribute('data-act');buMountVideoPlayer(box,{id},'Vídeo do YouTube')}
 
