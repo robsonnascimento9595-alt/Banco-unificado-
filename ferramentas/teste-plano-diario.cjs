@@ -12,7 +12,7 @@ vm.runInContext(extract('const BU_TRILHA=','/* Prioridade DPE-AM:')+'\n'+extract
 const panel=vm.createContext({window,document:ctx.document,location:ctx.location,console});
 vm.runInContext(fs.readFileSync(path.join(root,'plano-diario.js'),'utf8'),panel);
 assert.equal(window.BUDaily,undefined);
-vm.runInContext('let buGuideQuizEntry; function go(){} function buGuideOpen(){} function buCicloLeiRota(){} function toast(){} function dlg(){} function closeDlg(){}',ctx);
+vm.runInContext('let buGuideQuizEntry; function go(r){this.lastRoute=r} function buGuideOpen(){} function buCicloLeiRota(){} function toast(){} function dlg(){} function closeDlg(){}',ctx);
 vm.runInContext(extract('function buDailyPanel(full)','window.BUPosSim=window.BUPosSimInit'),ctx);
 assert.match(ctx.buDailyPanel(false),/Meu Plano Diário/);
 const api=window.BUDaily,days=api.schedule(),ids=days.filter(d=>d.kind==='study').flatMap(d=>d.ids);
@@ -25,7 +25,8 @@ for(const q of [...pick.train,...pick.fix]){const v=ctx.QB[q];assert.ok(v&&!v.an
 for(let i=1;i<=3;i++)assert.ok(api.set('plano-q-gpodc-treino'+i).qs.length<=5);
 assert.ok(api.set('plano-q-gpodc-fix').qs.every(q=>!pick.train.includes(q)));assert.equal(api.set('plano-q-inexistente-fix'),null);
 const before=JSON.stringify(pick);store.set('bu3-log',pick.train.map(q=>({q})));assert.equal(JSON.stringify(api.selection('gpodc')),before);
-assert.match(api.home(),/Meu Plano Diário/);api.page();assert.match(ctx.page,/Calendário completo/);assert.match(ctx.page,/07\/03/);
+assert.match(api.home(),/Meu Plano Diário/);assert.match(api.home(),/Continuar estudo|Aprofundar com Theo/);assert.match(api.home(),/Ver todas as tarefas/);assert.equal(api.nextStage(days[0]).step.key,'theo');assert.match(html,/bu-daily-legacy/);api.page();assert.match(ctx.page,/Calendário completo/);assert.match(ctx.page,/07\/03/);
+listeners.click({target:{closest:()=>({dataset:{dailyOpen:'gpodc',dailyStage:'review'}})}});assert.equal(ctx.lastRoute,'revisoes');
 listeners.change({target:{dataset:{dailyCheck:'gpodc',dailyStage:'theo'},checked:true}});assert.equal(store.get('bu3-plano-diario-v1:gpodc:theo'),true);assert.deepEqual(store.get('bu3-st-unrelated'),{sent:{q:2}});assert.equal(store.get('bu3-trilha-dpe-v1').cf1.lido,true);
 const fix=api.set('plano-q-gpodc-fix');store.set('bu3-st-plano-q-gpodc-fix',{sent:Object.fromEntries(fix.qs.map(q=>[q,0])),fin:false});assert.equal(api.stages('gpodc').find(x=>x.key==='fix').done,false);store.get('bu3-st-plano-q-gpodc-fix').fin=true;assert.equal(api.stages('gpodc').find(x=>x.key==='fix').done,true);
 assert.match(html,/plano-q-.*fix.*S\.mode='final'/);assert.match(fs.readFileSync(path.join(root,'sync-privado.js'),'utf8'),/plano-diario-v1:\.\*/);

@@ -17,3 +17,21 @@
 .bu-daily-date[aria-current=date]{font-weight:bold;text-decoration:underline;color:var(--g7)}
 .bu-daily input[type=date]{max-width:100%;padding:7px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:7px}
 @media(max-width:480px){.bu-daily{padding:11px}.bu-daily-step{gap:5px}.bu-daily-actions label{font-size:11px}.bu-daily-actions .sm{max-width:105px;white-space:normal}}
+
+/* A home oferece uma próxima ação; o restante permanece disponível por expansão. */
+#app .bu-daily-home{grid-column:1/-1;padding:14px;margin:0}
+#app .bu-daily-home header{align-items:center;margin-bottom:8px}
+#app .bu-daily-home button{min-height:44px}
+.bu-daily-focus{background:var(--g1);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.bu-daily-focus h3{font-size:clamp(17px,2.8vw,22px);margin:4px 0}
+.bu-daily-focus p{font-size:14px;margin:4px 0 10px;overflow-wrap:anywhere}
+.bu-daily-focus .btn{width:100%;margin:8px 0 0}
+.bu-daily-meter{display:flex;align-items:center;gap:10px}
+.bu-daily-meter progress{flex:1;height:10px;accent-color:var(--g7)}
+.bu-daily-meter small{white-space:nowrap}
+.bu-daily-all>summary,.bu-daily-legacy>summary{cursor:pointer;font-weight:800;min-height:44px;padding:10px 0}
+.bu-daily-pending{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
+#app .bu-daily-legacy{grid-column:1/-1;margin:0;padding:12px}
+.bu-daily-legacy>summary small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+#app .bu-daily-legacy[open]>.card{margin:6px 0}
+@media(min-width:760px){.bu-daily-focus .btn{width:auto;min-width:210px}}

@@ -105,3 +105,21 @@
 @media(max-width:899px){#app .bu-cad-on[data-cad=texto]:not(.bu-video-expanded) .bu-cad{height:calc(100dvh - var(--bu-header,60px) - 110px)}}
 @media(max-width:650px){#app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-sidebar{grid-row:6}}
 @media(max-width:420px){#app .bu-cad-modos button{padding:3px 7px;font-size:12px}}
+
+
+/* Revisão do fluxo: vídeo primeiro, texto útil e controles touch confortáveis. */
+#app .bu-cad-modos{gap:6px;padding-bottom:6px;flex-wrap:wrap}
+#app .bu-cad-modos button,#app .bu-cad-topo button,#app .bu-cad-topo select{min-height:44px;min-width:44px;font-size:13px}
+#app .bu-cad-on[data-cad=dividido]:not(.bu-video-expanded) .bu-cad{min-height:340px;margin-bottom:0}
+#app .bu-cad-on[data-cad=dividido] .bu-cad-art{padding:4px 8px 24px}
+.bu-cad-origem{font:600 12px/1.4 "Nunito Sans",sans-serif;color:var(--mut);padding:8px 8px 4px;border-bottom:1px solid var(--line)}
+.bu-cad-resumo{padding:2px 0 0}
+.bu-cad-resumo p{margin:.35em 0 .55em}
+#app .bu-cad-sec{padding:8px 9px;border-radius:8px}
+#app .bu-cad-sec>.bu-cad-ir{min-height:44px}
+#app .bu-cad-sec>[data-cad=nota]{min-height:44px}
+#app .bu-cad-on[data-cad=dividido] .bu-cad-theo{padding:7px 9px 3px;margin:6px 0}
+#app .bu-cad-modos .bu-cad-tela{font-size:19px}
+@media(max-width:600px),(orientation:portrait){
+ #app .bu-video-workspace.bu-cad-on[data-cad=dividido]:not(.bu-video-expanded)>.bu-video-primary>.bu-cad{min-height:240px}
+}

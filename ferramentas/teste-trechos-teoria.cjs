@@ -33,7 +33,7 @@ let jumped;
 ctx.buTheoryWatch({getPlayerState:()=>1,getCurrentTime:()=>0,seekTo:s=>jumped=s},podc,()=>{},()=>{},3)();
 assert.equal(jumped,podc[3][0]);
 assert.equal(podc[ctx.buTheoryIndex(podc,40*60+30)][0],61*60+49);
-assert.match(html,/player\+buTheoryHTML\(yt\)/);
+assert.match(html,/player\+\x27<div class="bu-video-notes">\x27\+buTheoryHTML\(yt\)/);
 assert.match(html,/playVideo\(false,Number\(btn.dataset.theoryIndex\)\)/);
 console.log('OK:',ids.length,'vídeos,',total,'trechos, avanço, pausa, horários e player normal.');
 
@@ -100,3 +100,4 @@ for(const [t,index] of [[2430,-1],[3709,3],[3750,3],[4105,4],[993,0],[994,1],[72
  if(t===2430||t===3750)assert.equal(fields['[data-theory-range]'].textContent,'1:01:49 – 1:08:25');
 }
 console.log('OK: relógio, destaque, etapas consecutivas, intervalos, retorno e fim.');
+

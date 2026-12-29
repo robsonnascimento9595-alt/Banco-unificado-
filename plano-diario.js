@@ -3,7 +3,7 @@
 'use strict';
 // O app mantém dados e funções no escopo privado do script principal.
 global.BUDailyInit=function({BU_CICLO_SEMANAS,BU_CICLO_AULA_NOME,BU_CICLO_LEI_APOIO,LS,P,buGuideFind,buPilotPool,score,
- vidStudyDone,buCicloAulas,buTrilhaLabel,esc,srsDue,today,pageWrap,buGuideOpen,buCicloLeiRota,toast,dlg,closeDlg,openQuiz}){
+ vidStudyDone,buCicloAulas,buTrilhaLabel,esc,srsDue,today,pageWrap,buGuideOpen,buCicloLeiRota,toast,dlg,closeDlg,go,openQuiz}){
 const START='2026-12-28', EXAM='2027-03-07', FIRST_END='2027-02-13';
 const KEY='bu3-plano-diario-v1:';
 const priority=['gpodc','instcf','gmod','instlc80a','gpess','instlc01','gqual','inst4077','gorc','instlc80b','gproc','inst1762','gmat','instce','instec45','instec80','ptint'];
@@ -64,7 +64,7 @@ function stages(id){
  const vids=keys.filter(k=>!['morfossintaxe','verbos-discurso'].includes(k)),law=!!b[3];
  const add=(key,title,note,mins,action,extra={})=>out.push({key,title,note,mins,action,done:flag(id,key),...extra});
  if(vids.length){
-  for(const k of vids)add('video-'+k,'Videoaula',BU_CICLO_AULA_NOME[k]||k,45,'video',{video:k,done:!!watched['principal:'+k]});
+  for(const k of vids)add('video-'+k,'Videoaula',(BU_CICLO_AULA_NOME[k]||k)+(k==='planejamento'?' · 4 partes; use Só teoria e retome onde parou':''),45,'video',{video:k,done:!!watched['principal:'+k]});
  }else if(law)add('base','Lei seca · base do assunto',buTrilhaLabel(b),35,'law',{done:!!v.lido||!!v.leiComplementarConcluida||flag(id,'base')});
  else add('base','Teoria escrita / dirigida',b[6],35,'theory',{video:keys[0],done:!!v.lido||!!watched['principal:'+keys[0]]||flag(id,'base')});
  add('theo','Aprofundamento com Theo','Compare conceitos, interprete a FCC e esclareça dúvidas; copie o roteiro para o chat.',20,'theo');
@@ -105,10 +105,28 @@ function day(row){
 }
 let chosenDate='';
 function selected(){const d=today();return chosenDate|| (d<START?START:d>EXAM?EXAM:d)}
+function nextStage(row){
+ if(!row||row.kind!=='study')return null;
+ for(const id of row.ids){
+  const ss=stages(id),step=ss.find(s=>!s.done&&!s.blocked);
+  if(step)return {id,step,done:ss.filter(s=>s.done).length,total:ss.filter(s=>!s.blocked).length};
+ }
+ return null;
+}
 function home(){
  const days=schedule(),date=today(),row=days.find(r=>r.date===(date<START?START:date>EXAM?EXAM:date));
- const pending=days.filter(r=>r.date<date&&r.kind==='study'&&r.ids.some(id=>stages(id).some(s=>!s.done&&!s.blocked))).length;
- return '<section class="card bu-daily" id="bu-meu-plano-diario"><header><div><h2>Meu Plano Diário</h2><small>Videoaulas primeiro · DPE-AM · até 07/03/2027</small></div><button class="sm" data-go="meu-plano-diario">Mapa completo ›</button></header>'+day(row)+(pending?'<p class="mut">'+pending+' dia(s) anterior(es) com etapas pendentes. Consulte o mapa e retome sem acumular tudo.</p>':'')+'</section>';
+ const pending=days.filter(r=>r.date<date&&r.kind==='study'&&nextStage(r));
+ // Hoje é o cronograma oficial do painel. Se houver pendência, oferece retorno explícito, sem competir com ele.
+ const next=nextStage(row),f=next&&buGuideFind(next.id);
+ let content;
+ if(next&&f){
+  const step=next.step,pct=Math.round(100*next.done/Math.max(1,next.total));
+  content='<div class="bu-daily-focus"><small>'+esc(label(row.date))+' · '+esc(f.g.nome)+'</small><h3>'+esc(f.b[1])+'</h3><p><b>'+esc(step.title)+'</b> · '+esc(step.note)+'</p><div class="bu-daily-meter"><progress max="'+Math.max(1,next.total)+'" value="'+next.done+'" aria-label="Progresso do assunto"></progress><small>'+next.done+'/'+next.total+' etapas · '+pct+'%</small></div><button type="button" class="btn" data-daily-open="'+esc(next.id)+'" data-daily-stage="'+esc(step.key)+'">'+(step.action==='theo'?'Aprofundar com Theo':'Continuar estudo')+' ›</button></div>';
+ }else if(row.kind==='study')content='<p class="bu-daily-focus"><b>Etapas disponíveis de hoje concluídas.</b> Revise seus erros ou avance pelo mapa.</p>';
+ else content=day(row);
+ if(row.kind==='study')content+='<details class="bu-daily-all"><summary>Ver todas as tarefas e revisão do dia</summary>'+day(row)+'</details>';
+ if(pending.length)content+='<div class="bu-daily-pending"><small>'+pending.length+' dia(s) com tarefas anteriores pendentes</small><button type="button" class="sm" data-daily-date="'+pending[0].date+'">Retomar pendência ›</button></div>';
+ return '<section class="card bu-daily bu-daily-home" id="bu-meu-plano-diario"><header><div><h2>Meu Plano Diário</h2><small>DPE-AM · prova em 07/03/2027</small></div><button class="sm" data-go="meu-plano-diario">Mapa completo ›</button></header>'+content+'</section>';
 }
 function page(){
  const days=schedule(),date=selected(),row=days.find(r=>r.date===date);
@@ -137,9 +155,10 @@ function open(id,key){
  return buGuideOpen({r:base,block:id});
 }
 if(typeof document!=='undefined'){
- document.addEventListener('click',e=>{const b=e.target.closest?.('[data-daily-open],[data-daily-date]');if(!b)return;if(b.dataset.dailyOpen)open(b.dataset.dailyOpen,b.dataset.dailyStage);else{chosenDate=b.dataset.dailyDate;page();document.getElementById('bu-daily-selected')?.scrollIntoView({block:'start'})}});
+ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-daily-open],[data-daily-date]');if(!b)return;if(b.dataset.dailyOpen)open(b.dataset.dailyOpen,b.dataset.dailyStage);else{chosenDate=b.dataset.dailyDate;if(location.hash!=='#meu-plano-diario'){go('meu-plano-diario');return}page();document.getElementById('bu-daily-selected')?.scrollIntoView({block:'start'})}});
  document.addEventListener('change',e=>{const b=e.target;if(b.id==='bu-daily-date'){if(b.value>=START&&b.value<=EXAM){chosenDate=b.value;page()}return}if(!b.dataset?.dailyCheck)return;if(!checked(b.dataset.dailyCheck,b.dataset.dailyStage,b.checked)){b.checked=!b.checked;return toast('Não foi possível salvar.')}refresh()});
 }
-return {home,page,set,calendar,select,stages,schedule,selection};
+return {home,page,set,calendar,select,stages,schedule,selection,nextStage};
 };
 })(typeof window!=='undefined'?window:globalThis);
+

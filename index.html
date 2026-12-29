@@ -434,7 +434,7 @@ body:not(.bu-qfocus) #app .qm .qcard{border-radius:14px;padding:clamp(14px,2vw,2
 @media(max-width:650px){.bu-video-workspace{grid-template-columns:1fr}.bu-video-list{max-height:48vh}.bu-hub-filter-grid{grid-template-columns:1fr 1fr;gap:9px}.bu-hub-subject>summary{gap:8px;padding:12px;grid-template-columns:35px 1fr auto}.bu-hub-subject-icon{width:35px;height:35px}.bu-hub-topic{grid-template-columns:1fr}.bu-hub-topic .bu-hub-topic-links{justify-content:flex-start}.bu-hub-filter-footer{align-items:flex-start}.bu-hub-summary{padding:13px 12px}.bu-hub-weight b{font-size:1.1rem}.bu-hub-actions>button{flex:1 1 110px;font-size:.8rem}}
 
 </style>
-<link rel="stylesheet" href="plano-diario.css?v=1">
+<link rel="stylesheet" href="plano-diario.css?v=2">
 </head>
 <body>
 <style>
@@ -2096,7 +2096,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 #app>main:has(>.bu-vtrail-nav){padding-top:7px}
 #app>main>h2:has(+.bu-vtrail-nav){font-size:17px;line-height:1.2;margin-bottom:5px}
 #app .bu-vtrail-nav{gap:4px;margin-bottom:5px}
-#app .bu-vtrail-nav button{min-height:36px;padding:3px 2px;border-radius:7px}
+#app .bu-vtrail-nav button{min-height:44px;padding:5px 4px;border-radius:8px}
 #app .bu-vtrail-nav small{margin-top:0;color:var(--mut)}
 @media(min-width:650px){
  #app .bu-vtrail-nav :is(b,small){display:inline}
@@ -2104,7 +2104,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 }
 #app .bu-vtrail-nav+.bu-studyhub{gap:6px;grid-template-columns:minmax(0,1fr)}
 #app .bu-video-navrow{gap:4px;margin:0}
-#app .bu-video-navrow .sm{flex:1 1 auto;min-width:0;min-height:34px;padding:4px 6px;font-size:12px;line-height:1.15;white-space:normal}
+#app .bu-video-navrow .sm{flex:1 1 auto;min-width:0;min-height:44px;padding:5px 7px;font-size:13px;line-height:1.15;white-space:normal}
 @media(max-width:520px){
  #app .bu-video-navrow{display:grid;grid-template-columns:2fr 3fr}
  #app .bu-video-navrow .sm{font-size:11.5px;padding:3px}
@@ -2137,7 +2137,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 #app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed :is(.bu-video-speed-controls,.bu-video-seek-controls,.bu-video-volume-controls){
  display:flex;align-items:center;gap:2px
 }
-#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed button{min-height:36px;min-width:34px;padding:3px 5px;line-height:1.15;font-size:12px;border-radius:7px}
+#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed button{min-height:44px;min-width:44px;padding:5px 8px;line-height:1.15;font-size:13px;border-radius:8px}
 #app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed :is(.bu-speed-step,.bu-volume-step){font-size:18px}
 #app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed output{font-size:12px;min-width:38px;white-space:nowrap}
 .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed :is([data-speed-step="-1"],[data-volume-step="-10"]){order:-1}
@@ -2158,7 +2158,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 }
 
 </style>
-<link rel="stylesheet" href="caderno-video.css?v=1">
+<link rel="stylesheet" href="caderno-video.css?v=2">
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
 <script src="dados/cf-autoral.js?v=9"></script>
@@ -2176,9 +2176,9 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="dados/aulas-escritas/indice.js?v=6"></script>
 <script src="aula-escrita.js?v=8"></script>
 <script src="sync-privado.js?v=merge15-plano"></script>
-<script src="plano-diario.js?v=2"></script>
-<script src="dados/cadernos-video/podc.js?v=1"></script>
-<script src="caderno-video.js?v=1"></script>
+<script src="plano-diario.js?v=3"></script>
+<script src="dados/cadernos-video/podc.js?v=2"></script>
+<script src="caderno-video.js?v=2"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -9877,9 +9877,9 @@ function buHomeRender(){
  const status=LOADERR?'<div class="bu-central-status" role="status">Acervo de questões indisponível. Seu progresso foi mantido. <button class="sm" data-act="trilha-atualizar-acervo">Tentar novamente</button></div>':BANK_SAVED?'<div class="bu-central-status" role="status">Acervo salvo no aparelho <button class="sm" data-act="trilha-atualizar-acervo">Conferir agora</button></div>':'';
  $('app').innerHTML=top('home')+'<main class="hm h2 bu-study-home bu-hybrid-home bu-central-home">'+
   '<section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Olá, '+esc(NOME())+'!</b><small class="mut" style="display:block;font-size:12px">Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>'+dd+'</strong><small>DIAS PARA A PROVA</small></div><button id="bu-home-sync" type="button" class="bu-home-sync" data-act="sync-quick" aria-label="Sincronizar tablet e celular" title="Sincronizar tablet e celular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.8-1L20 9M4 15l2.1 3A7 7 0 0 0 18 17"/></svg><span aria-live="polite">Sincronizar</span></button><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>'+
-  buDailyPanel(false)+mainTabs+buCicloHomeHTML(state)+
+  buDailyPanel(false)+mainTabs+(window.BUDaily?'<details class="card bu-daily-legacy"><summary>Meus ciclos e retomada da trilha <small>Consultar progresso e materiais</small></summary>':'')+buCicloHomeHTML(state)+
   '<section class="card bu-hybrid-hero bu-central-resume"><div class="bu-hybrid-hero-line"><div><div class="bu-hybrid-eyebrow">'+ic('book')+' '+heroTop+'</div><h2 class="bu-hybrid-title">'+esc(nextTitle)+'</h2><p class="bu-hybrid-hero-sub">'+esc(sub)+(next?' · '+esc(action.sub||''):'')+'</p></div><button class="btn bu-hybrid-continue" data-act="ciclo-continuar">Continuar estudando '+ic('cr')+'</button></div>'+(current?'<div class="bu-hybrid-meter-grid"><div id="bu-hybrid-theory">'+buHybridTheoryMeter(f,state,current.x)+'</div><div>'+meterQuestion+'</div></div>':'')+'</section>'+
-  '<nav class="bu-central-secondary" aria-label="Acompanhamento"><button data-go="ciclo-estudos">'+ic('list')+'<span>Planejamento</span></button><button data-go="revisoes">'+ic('rev')+'<span>Revisões'+(due?' · '+due:'')+'</span></button><button class="bu-vtrail-home" data-go="videos">'+ic('yt')+'<span>Videoaulas</span></button><button data-go="desempenho">'+ic('des')+'<span>Desempenho'+(acc===null?'':' · '+acc+'%')+'</span></button></nav>'+
+  (window.BUDaily?'</details>':'')+'<nav class="bu-central-secondary" aria-label="Acompanhamento"><button data-go="ciclo-estudos">'+ic('list')+'<span>Planejamento</span></button><button data-go="revisoes">'+ic('rev')+'<span>Revisões'+(due?' · '+due:'')+'</span></button><button class="bu-vtrail-home" data-go="videos">'+ic('yt')+'<span>Videoaulas</span></button><button data-go="desempenho">'+ic('des')+'<span>Desempenho'+(acc===null?'':' · '+acc+'%')+'</span></button></nav>'+
   status+'</main>';
  window.BUSync?.paintShortcut?.();
  if(current)buHybridRefreshTheory(f);
@@ -11192,7 +11192,7 @@ function buDailyPanel(full){
 }
 try{
  window.BUDaily=window.BUDailyInit?.({BU_CICLO_SEMANAS,BU_CICLO_AULA_NOME,BU_CICLO_LEI_APOIO,LS,P,buGuideFind,buPilotPool,score,
- vidStudyDone,buCicloAulas,buTrilhaLabel,esc,srsDue,today,pageWrap,buGuideOpen,buCicloLeiRota,toast,dlg,closeDlg,openQuiz:r=>{buGuideQuizEntry=r;go(r)}});
+ vidStudyDone,buCicloAulas,buTrilhaLabel,esc,srsDue,today,pageWrap,buGuideOpen,buCicloLeiRota,toast,dlg,closeDlg,go,openQuiz:r=>{buGuideQuizEntry=r;go(r)}});
 }catch(err){console.error('Inicialização do plano diário',err)}
 window.BUPosSim=window.BUPosSimInit?.({LS,P,QL,PROVAS,SK,simOk,canCorrect,escopoQuestao,noEscopo,buPreditivoSet,esc,pageWrap});
 (async()=>{try{const result=await window.__buBankRequest;if(!result)throw Error('acervo');const j=result.data;BANK_SAVED=result.saved;BANK.provas=j.provas||[];BANK.textos=j.textos||{};BANK.questoes=j.questoes||[];BANK.relatorio=j.relatorio||[];BANK.versao=j.versao||BANK.versao;BANK.gerado=j.gerado||'';const bv=LS.get(P+'bankfull',0);if(BANK.versao>=9&&bv<BANK.versao){const bk={};['qimp','qupd','pupd','tupd'].forEach(k=>{bk[k]=LS.get(P+k,null)});LS.set(P+'bkp-antes-v'+BANK.versao,bk);IMP.provas=[];IMP.questoes=[];IMP.textos={};LS.set(P+'qimp',IMP);['qupd','pupd','tupd'].forEach(k=>LS.set(P+k,{}));[QUPD,PUPD,TUPD].forEach(o=>Object.keys(o).forEach(x=>delete o[x]));LS.set(P+'bankfull',BANK.versao)}}catch(e){LOADERR=1}buildBank();BU_BANK_READY=true;render();if(LOADERR)toast('Não consegui carregar o arquivo de questões. Recarregue a página.');
@@ -11473,3 +11473,4 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
 </script>
 </body>
 </html>
+

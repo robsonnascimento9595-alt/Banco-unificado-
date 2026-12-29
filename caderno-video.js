@@ -7,7 +7,7 @@ const {LS,P,esc}=H,PREF=P+'cadernoVideoPref-v1',MK=id=>P+'cadernoVideoMarcas-v1:
 const aula=id=>window.BU_CADERNOS_VIDEO?.aulas?.[id]||null;
 const CORES={y:'Amarelo',g:'Verde',p:'Rosa',b:'Azul'},VISTAS={completo:'Caderno completo',rapida:'Revisão rápida',grifos:'Meus grifos',prioridades:'Prioridades FCC',erros:'Meus erros'};
 const lim=(n,a,b)=>Math.max(a,Math.min(b,n)),hora=s=>H.hora(s);
-const pref=()=>({modo:matchMedia('(min-width:900px) and (orientation:landscape)').matches?'dividido':'video',pct:70,fs:17,seguir:true,barra:false,cor:'y',...LS.get(PREF,{})});
+const pref=()=>({modo:'video',pct:60,fs:17,seguir:true,barra:false,cor:'y',...LS.get(PREF,{})});
 const setPref=o=>LS.set(PREF,{...pref(),...o,updatedAt:Date.now()});
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function hash(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h^t.charCodeAt(i))>>>0;return h.toString(36)}
@@ -22,7 +22,8 @@ function secao(s,n){
  return '<section class="bu-cad-sec" id="bu-cad-'+esc(s.id)+'" data-s="'+esc(s.id)+'"'+(s.p?' data-p="'+esc(s.p)+'"':'')+'>'+
   '<button type="button" class="bu-cad-ir" data-cad-ir="'+s.i+'" aria-label="Ir para '+hora(s.i)+' no vídeo: '+esc(s.t)+'"><span class="bu-cad-tit">'+n+'. '+esc(s.t)+'</span><span class="bu-cad-hora">▶ '+hora(s.i)+' – '+hora(s.f)+' · aprox.'+(p?' <span class="ae-prio ae-prio-'+s.p+'">Prioridade '+p+'</span>':'')+'</span></button>'+
   (s.b||[]).map(bloco).join('')+
-  (s.st==='pendente'?'<p class="bu-cad-pend">⏳ Conteúdo do professor pendente de conferência. Falta o print, a anotação ou a transcrição deste trecho.</p>':'')+
+  (s.resumo?.length?'<div class="bu-cad-resumo">'+s.resumo.map(bloco).join('')+'</div>':'')+
+  (s.st==='pendente'&&!s.resumo?.length?'<p class="bu-cad-pend">Material deste trecho ainda não conferido.</p>':'')+
   (s.fonte?'<p class="bu-cad-fonte">'+(Number.isFinite(s.visto)?'<button type="button" data-cad-ir="'+s.visto+'">▶ Lousa em '+hora(s.visto)+'</button> ':'')+esc(s.fonte)+'</p>':'')+
   (s.theo?.length?'<div class="bu-cad-theo"><strong>Complemento do Theo</strong>'+s.theo.map(bloco).join('')+'</div>':'')+
   '<button type="button" data-cad="nota" aria-expanded="false">✎ Anotar</button><textarea hidden aria-label="Minha anotação: '+esc(s.t)+'" placeholder="O que o professor escreveu ou falou aqui"></textarea></section>';
@@ -50,7 +51,7 @@ function montar({workspace,yt,play}){
  primary.prepend(modos);primary.append(div,cad);
  workspace.classList.add('bu-cad-on');workspace.style.setProperty('--cad-pct',pf.pct);cad.style.setProperty('--cad-fs',pf.fs+'px');
  const $=s=>cad.querySelector(s),corpo=$('.bu-cad-corpo'),art=$('.bu-cad-art');
- art.innerHTML='<div data-cad-lista>'+a.secoes.map((s,i)=>secao(s,i+1)).join('')+'</div><div class="bu-cad-extra"></div>';
+ art.innerHTML='<div class="bu-cad-origem">Resumo didático próprio do Banco; horários aproximados. As anotações do professor são identificadas pela fonte quando conferidas.</div><div data-cad-lista>'+a.secoes.map((s,i)=>secao(s,i+1)).join('')+'</div><div class="bu-cad-extra"></div>';
  const L=live={id:yt.id,a,workspace,primary,modos,div,cad,corpo,art,$,play,modo:'',vista:'completo',ferr:'',cor:pf.cor,seguir:pf.seguir!==false,solto:false,atual:-1,tempo:null,orig:{},undo:[],redo:[],ancora:LS.get(POS(yt.id),null),pendente:null,achados:[],ix:-1};
  art.querySelectorAll('.ae-b').forEach(b=>L.orig[b.dataset.b]=b.innerHTML);
  pintarTudo();notas();barra(pf.barra);seguirUI();
@@ -69,7 +70,7 @@ function aviso(html,ms=5000){const e=live.$('.bu-cad-aviso');e.innerHTML=html;e.
 
 /* ---------- modos e proporção ---------- */
 function modo(m,inicio){
- if(!['video','dividido','texto'].includes(m))m='dividido';
+ if(!['video','dividido','texto'].includes(m))m='video';
  const L=live;L.modo=m;L.workspace.dataset.cad=m;
  L.modos.querySelectorAll('[data-cad-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cadModo===m));
  L.$('[data-cad-vista]').hidden=m!=='texto';L.$('[data-cad=tocar]').hidden=m!=='texto'||!L.workspace.querySelector('.bu-video-player iframe');
@@ -84,7 +85,7 @@ function arrastar(){
  d.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const r=L.workspace.getBoundingClientRect();v=pct((e.clientX-r.left)*100/r.width)});
  const fim=e=>{if(e.pointerId!==id)return;id=null;L.workspace.classList.remove('bu-cad-arrasta');if(v)pct(v,true)};
  d.addEventListener('pointerup',fim);d.addEventListener('pointercancel',fim);
- d.addEventListener('dblclick',()=>pct(70,true));
+ d.addEventListener('dblclick',()=>pct(60,true));
  d.addEventListener('keydown',e=>{const x={ArrowLeft:-5,ArrowRight:5}[e.key];if(!x)return;e.preventDefault();pct(pref().pct+x,true)});
 }
 
@@ -133,10 +134,10 @@ function vista(v){
   const nota=!!m.notas?.[s.dataset.s],todos=v==='completo'||v==='prioridades'&&s.dataset.p==='alta';let ok=0;
   for(const b of s.querySelectorAll('.ae-b')){const k=b.dataset.b,x=todos||v==='rapida'&&b.dataset.r==='1'||v==='grifos'&&(m.hl?.[k]||m.ink?.[k]);b.hidden=!x;if(x)ok++}
   for(const e of s.querySelectorAll('.bu-cad-seta,.bu-cad-pend,.bu-cad-fonte'))e.hidden=!todos;
-  for(const e of s.querySelectorAll('.bu-cad-theo'))e.hidden=!e.querySelector('.ae-b:not([hidden])');
+  for(const e of s.querySelectorAll('.bu-cad-theo,.bu-cad-resumo'))e.hidden=!e.querySelector('.ae-b:not([hidden])');
   const mostra=todos||ok>0||nota&&v!=='prioridades';s.hidden=!mostra;if(mostra)n++;else fora++;
  }
- ex.innerHTML=v==='erros'?errosHTML(L.a):v==='grifos'&&!n?'<p class="bu-cad-vazio">Você ainda não grifou nem anotou nada nesta aula.</p>':v==='rapida'&&fora?'<p class="bu-cad-vazio">'+fora+(fora===1?' trecho ficou':' trechos ficaram')+' fora: ainda sem conteúdo conferido.</p>':'';
+ ex.innerHTML=v==='erros'?errosHTML(L.a):v==='grifos'&&!n?'<p class="bu-cad-vazio">Você ainda não grifou nem anotou nada nesta aula.</p>':v==='rapida'&&fora?'<p class="bu-cad-vazio">'+fora+(fora===1?' trecho ficou':' trechos ficaram')+' fora desta revisão rápida.</p>':'';
  if(v==='completo')restaurar();else L.corpo.scrollTop=0;buscar();
 }
 
@@ -272,3 +273,4 @@ function clique(e){
 }
 return {montar,desmontar,tempo,pronto,tem:id=>!!aula(id),_secaoEm:secaoEm};
 };
+
