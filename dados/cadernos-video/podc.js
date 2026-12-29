@@ -183,3 +183,29 @@ window.BU_CADERNOS_VIDEO={versao:1,aulas:{
  }
  window.BU_CADERNOS_VIDEO.versao=3;
 })();
+
+
+/* Continuidade didática e revisão seletiva — complementos originais do Theo.
+   Não altera minutagens, IDs existentes, textos grifados ou status de conferência. */
+(function(){
+ const d=window.BU_CADERNOS_VIDEO;
+ const links=[
+ ["DP01U65Gntk","p1-formal","Começo da trilha: compreender a organização, seus recursos e níveis antes de estudar as funções administrativas."],
+ ["9KrLsj8eM-A","p2-direcao","Retomada da parte 1: planejamento define o rumo e organização estrutura os meios. Agora estudamos direção e controle, depois aprofundamos o planejamento."],
+ ["lUP66GyFVqQ","p3-macro","Na parte anterior vimos missão, visão, valores e diagnóstico. Agora detalhamos as ferramentas que identificam fatores internos e externos."],
+ ["xCNjpGu0iPk","p4-gut","Depois do diagnóstico, é preciso priorizar problemas, definir ações e acompanhar a estratégia por indicadores."]
+ ];
+ for(const [vid,id,html] of links){
+  const s=d.aulas[vid].secoes.find(x=>x.id===id);
+  const k=s.lousa?.length?"lousaComplemento":"theo";
+  s[k]=[{id:id+"-ponte-v4",html:"<p><b>Conexão da apostila:</b> "+html+"</p>"},...(s[k]||[])];
+ }
+ const a=d.aulas["9KrLsj8eM-A"];
+ const essenciais=new Set(["p2-lousa-direcao","p2-lousa-controle-etapas","p2-lousa-controle-indicadores","p2-lousa-filosofias-compara","p2-lousa-principios-gerais","p2-lousa-principios-especificos","p2-lousa-planejamento-etapas","p2-lousa-nivel-est","p2-lousa-nivel-tat","p2-lousa-nivel-ope","p2-lousa-missao","p2-lousa-visao","p2-lousa-valores","p2-lousa-diagnostico-swot"]);
+ for(const s of a.secoes)for(const b of s.lousa||[])b.r=essenciais.has(b.id)?1:0;
+ const add=(id,html)=>{const s=a.secoes.find(x=>x.id===id);s.lousaComplemento.push({id:id+"-treino-v4",r:1,html:"<div class='bu-lousa-extra'>"+html+"</div>"})};
+ add("p2-controle","<p><b>Decisão em prova:</b> definir objetivos e meios é planejamento; estabelecer padrões de desempenho como etapa do processo de controle também é controle. Leia o objeto da pergunta e a classificação adotada. Corrigir desvios para assegurar metas é controle; redistribuir atribuições, quando a questão destaca a estrutura do trabalho, é organização.</p>");
+ add("p2-niveis","<p><b>Memorize:</b> estratégico = longo prazo e instituição; tático = médio prazo e departamento; operacional = curto prazo e tarefas. Os prazos são relativos à organização, não números fixos.</p>");
+ add("p2-diagnostico","<p><b>Próxima aula:</b> aprofundar PESTEL, Porter e SWOT; depois transformar o diagnóstico em prioridades e planos de ação com GUT, 5W2H e BSC.</p>");
+ d.versao=4;
+})();

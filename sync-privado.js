@@ -61,6 +61,49 @@
    }else if(/^bu3-plano-diario-v1:[a-z0-9]+:selecao$/.test(k)&&obj(lv)&&obj(rv)){
     // Preserve an atomic train/fix split; archive competing offline choices.
     v=conflict(k,lv,rv,Number(lv.updatedAt||0)<Number(rv.updatedAt||0));
+   }else if(/^bu3-cadernoVideoPos-v1:[A-Za-z0-9_-]{11}$/.test(k)&&obj(lv)&&obj(rv)){
+    // Keep reading anchor atomic and bookmark atomic independently.
+    const posL=Number(lv.updatedAt||0),posR=Number(rv.updatedAt||0),basePos=posL>=posR?lv:rv;
+    const mkL=Number(lv.marcaAt||lv.updatedAt||0),mkR=Number(rv.marcaAt||rv.updatedAt||0);
+    const hasMkL=obj(lv.marca),hasMkR=obj(rv.marca);
+    v={...basePos};
+    if(hasMkL&&hasMkR){if(mkL>=mkR){v.marca=lv.marca;v.marcaAt=lv.marcaAt||mkL}else{v.marca=rv.marca;v.marcaAt=rv.marcaAt||mkR}}
+    else if(hasMkL){v.marca=lv.marca;v.marcaAt=lv.marcaAt||mkL}
+    else if(hasMkR){v.marca=rv.marca;v.marcaAt=rv.marcaAt||mkR}
+    else{delete v.marca;delete v.marcaAt}
+    v.updatedAt=Math.max(posL,posR);
+   }else if(/^bu3-cadernoVideoMarcas-v1:[A-Za-z0-9_-]{11}$/.test(k)&&obj(lv)&&obj(rv)){
+    // Merge highlights, ink and notes per block without losing edits made on different blocks.
+    const pbL=obj(lv.porBloco)?lv.porBloco:{},pbR=obj(rv.porBloco)?rv.porBloco:{},pbA=obj(av?.porBloco)?av.porBloco:{};
+    const porBloco=Object.create(null);
+    const outM=Object.create(null);
+    const pick=(tipo,id,lVal,rVal,aVal)=>{
+     if(eq(lVal,rVal))return lVal;
+     if(known&&eq(lVal,aVal))return rVal;
+     if(known&&eq(rVal,aVal))return lVal;
+     if(lVal===undefined)return known&&aVal!==undefined?conflict(k+'/'+tipo+'/'+id,lVal,rVal,false):rVal;
+     if(rVal===undefined)return known&&aVal!==undefined?conflict(k+'/'+tipo+'/'+id,lVal,rVal,true):lVal;
+     const tl=Number(pbL[tipo+':'+id]||lv.updatedAt||0),tr=Number(pbR[tipo+':'+id]||rv.updatedAt||0);
+     if(tl!==tr)return tl>tr?lVal:rVal;
+     if(tipo==='ink'&&Array.isArray(lVal)&&Array.isArray(rVal))return union(rVal,lVal);
+     return conflict(k+'/'+tipo+'/'+id,lVal,rVal,Number(lv.updatedAt||0)>=Number(rv.updatedAt||0));
+    };
+    for(const [campo,tipo] of [['hl','hl'],['ink','ink'],['notas','nota'],['inkMeta','inkMeta']]){
+     const ml=obj(lv[campo])?lv[campo]:{},mr=obj(rv[campo])?rv[campo]:{},ma=obj(av?.[campo])?av[campo]:{};
+     const ids=new Set([...Object.keys(ml),...Object.keys(mr),...Object.keys(ma)]);
+     const res=Object.create(null);
+     for(const id of ids){
+      if(!clean(id))continue;
+      const val=pick(tipo,id,ml[id],mr[id],ma[id]);
+      if(val!==undefined)res[id]=val;
+      const pt=Math.max(Number(pbL[tipo+':'+id]||0),Number(pbR[tipo+':'+id]||0),Number(pbA[tipo+':'+id]||0));
+      if(pt>0)porBloco[tipo+':'+id]=pt;
+     }
+     if(Object.keys(res).length)outM[campo]=res;
+    }
+    if(Object.keys(porBloco).length)outM.porBloco=porBloco;
+    outM.updatedAt=Math.max(Number(lv.updatedAt||0),Number(rv.updatedAt||0));
+    v=outM;
    }else if(k.startsWith('bu3-professor-chat-v1:')&&Array.isArray(lv?.entries)&&Array.isArray(rv?.entries)){
     const entries=new Map();
     for(const e of [...lv.entries,...rv.entries])if(obj(e)&&typeof e.id==='string'&&typeof e.text==='string'&&(!entries.has(e.id)||Number(e.t||0)>=Number(entries.get(e.id).t||0)))entries.set(e.id,e);
