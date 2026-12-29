@@ -61,3 +61,42 @@ for(const id of ids){
  check(cuts.at(-1)[1]+1,null);
 }
 console.log('OK: Próxima teoria antes, dentro e entre trechos, sem reiniciar após o último.');
+
+// O fim é exclusivo, inclusive quando duas etapas são consecutivas.
+for(const id of ids){
+ const cuts=ctx.map[id],panel=ctx.buTheoryHTML({id});
+ assert.match(panel,/<details open><summary>Etapas da teoria/);
+ assert.match(panel,/class="bu-theory-clock"/);
+ let prev=0;
+ for(const [i,[a,b,title]] of cuts.entries()){
+  const range=ctx.buVideoResumeLabel(a)+' – '+ctx.buVideoResumeLabel(b);
+  assert.ok(panel.includes((i+1)+'. '+range));
+  if(a>prev){
+   const gap=ctx.buTheoryPosition(cuts,prev);
+   assert.equal(gap.current,-1);
+   assert.equal(gap.step,'Próxima '+(i+1)+'/'+cuts.length);
+   assert.equal(gap.range,range);
+  }
+  for(const t of [a,b-0.1]){
+   const pos=ctx.buTheoryPosition(cuts,t);
+   assert.equal(pos.current,i);
+   assert.equal(pos.title,title);
+   assert.equal(pos.range,range);
+   assert.equal(pos.step,'Etapa '+(i+1)+'/'+cuts.length);
+  }
+  prev=b;
+ }
+ assert.equal(ctx.buTheoryPosition(cuts,prev).step,'Fim da teoria');
+}
+const fields={},links=Array.from(podc,()=>({
+ setAttribute(key,value){this[key]=value},removeAttribute(key){delete this[key]}
+}));
+const clock={querySelector:key=>fields[key]={textContent:''}};
+const show=ctx.buTheoryClock({querySelector:key=>key==='.bu-theory-clock'?clock:null,querySelectorAll:()=>links},podc);
+for(const [t,index] of [[2430,-1],[3709,3],[3750,3],[4105,4],[993,0],[994,1],[7265,-1]]){
+ show(t);
+ assert.equal(fields.b.textContent,ctx.buVideoResumeLabel(t));
+ assert.deepEqual(links.flatMap((link,i)=>link['aria-current']==='time'?[i]:[]),index<0?[]:[index]);
+ if(t===2430||t===3750)assert.equal(fields['[data-theory-range]'].textContent,'1:01:49 – 1:08:25');
+}
+console.log('OK: relógio, destaque, etapas consecutivas, intervalos, retorno e fim.');
