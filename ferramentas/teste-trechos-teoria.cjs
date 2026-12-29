@@ -36,3 +36,28 @@ assert.equal(podc[ctx.buTheoryIndex(podc,40*60+30)][0],61*60+49);
 assert.match(html,/player\+buTheoryHTML\(yt\)/);
 assert.match(html,/playVideo\(false,Number\(btn.dataset.theoryIndex\)\)/);
 console.log('OK:',ids.length,'vídeos,',total,'trechos, avanço, pausa, horários e player normal.');
+
+ctx.buVideoResumeRead=()=>null;
+vm.runInContext(between('function buVideoSpeedBar','function buSetVideoPanel'),ctx);
+assert.doesNotMatch(ctx.buVideoSpeedBar(true,{id:'sem-trechos'}),/bu-theory-next/);
+for(const id of ids){
+ const controls=ctx.buVideoSpeedBar(true,{id});
+ assert.match(controls,/data-seek-step="10"/);
+ assert.match(controls,/class="bu-theory-next" aria-label="Próxima teoria"/);
+ const cuts=ctx.map[id];
+ let now=0,target=null,plays=0;
+ const p={getCurrentTime:()=>now,seekTo:(s,allow)=>{assert.equal(allow,true);target=s},playVideo:()=>plays++};
+ const check=(at,next)=>{
+  now=at;target=null;plays=0;
+  assert.equal(ctx.buJumpToNextTheory(p,cuts),next??null);
+  assert.equal(target,next?.[0]??null);assert.equal(plays,next?1:0);
+ };
+ for(const [i,cut] of cuts.entries()){
+  const [start,end]=cut;
+  if(start>0)check(start-0.5,cut);
+  check(start,cuts[i+1]);check((start+end)/2,cuts[i+1]);
+  if(end<cuts[i+1]?.[0])check(end,cuts[i+1]);
+ }
+ check(cuts.at(-1)[1]+1,null);
+}
+console.log('OK: Próxima teoria antes, dentro e entre trechos, sem reiniciar após o último.');
