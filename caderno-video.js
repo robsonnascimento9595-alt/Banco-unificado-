@@ -7,7 +7,7 @@ const {LS,P,esc}=H,PREF=P+'cadernoVideoPref-v1',MK=id=>P+'cadernoVideoMarcas-v1:
 const aula=id=>window.BU_CADERNOS_VIDEO?.aulas?.[id]||null;
 const CORES={y:'Amarelo',g:'Verde',p:'Rosa',b:'Azul'},VISTAS={completo:'Caderno completo',rapida:'Revisão rápida',grifos:'Meus grifos',prioridades:'Prioridades FCC',erros:'Meus erros'};
 const lim=(n,a,b)=>Math.max(a,Math.min(b,n)),hora=s=>H.hora(s);
-const pref=()=>({modo:'video',pct:60,fs:17,seguir:true,barra:false,cor:'y',...LS.get(PREF,{})});
+const pref=()=>({modo:'video',pct:55,fs:17,seguir:true,barra:false,cor:'y',empilhado:false,ritmo:'confortavel',...LS.get(PREF,{})});
 const setPref=o=>LS.set(PREF,{...pref(),...o,updatedAt:Date.now()});
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function hash(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h^t.charCodeAt(i))>>>0;return h.toString(36)}
@@ -19,19 +19,24 @@ function esquema(e){return '<div class="bu-cad-niv n-'+esc(e.cor||'a')+'"><b>'+e
 function bloco(b){const html=b.esquema?esquema(b.esquema):b.html;return '<div class="ae-b" data-b="'+esc(b.id)+'~'+hash(html)+'"'+(b.r?' data-r="1"':'')+'>'+html+'</div>'+(b.seta?'<span class="bu-cad-seta" aria-hidden="true">↓</span>':'')}
 function secao(s,n){
  const p={alta:'Alta',media:'Média',baixa:'Baixa'}[s.p];
- const anterior=(s.b||[]).map(bloco).join('')+
+ const conferido=s.st==='conferido';
+ const selo=conferido?'<span class="bu-cad-status ok" title="Conferido com print ou anotação real da aula">✓ Lousa conferida</span>':'<span class="bu-cad-status pend" title="Paráfrase baseada em legendas automáticas ou tema pendente de conferência visual">Pendente de conferência</span>';
+ const blocoConferido=s.b?.length?'<div class="bu-cad-conf-box"><strong>✓ Esquema conferido da aula'+(Number.isFinite(s.visto)?' <button type="button" data-cad-ir="'+s.visto+'">▶ Lousa em '+hora(s.visto)+'</button>':'')+'</strong>'+s.b.map(bloco).join('')+(s.fonte?'<p class="bu-cad-fonte">'+esc(s.fonte)+'</p>':'')+'</div>':'';
+ const anterior=(!conferido&&s.b?.length?s.b.map(bloco).join(''):'')+
   (s.resumo?.length?'<div class="bu-cad-resumo">'+s.resumo.map(bloco).join('')+'</div>':'')+
   (s.st==='pendente'&&!s.resumo?.length&&!s.lousa?.length?'<p class="bu-cad-pend">Material deste trecho ainda não conferido.</p>':'')+
-  (s.fonte?'<p class="bu-cad-fonte">'+(Number.isFinite(s.visto)?'<button type="button" data-cad-ir="'+s.visto+'">▶ Lousa em '+hora(s.visto)+'</button> ':'')+esc(s.fonte)+'</p>':'')+
+  (!conferido&&s.fonte?'<p class="bu-cad-fonte">'+(Number.isFinite(s.visto)?'<button type="button" data-cad-ir="'+s.visto+'">▶ Lousa em '+hora(s.visto)+'</button> ':'')+esc(s.fonte)+'</p>':'')+
   (s.theo?.length?'<div class="bu-cad-theo"><strong>Complemento do Theo</strong>'+s.theo.map(bloco).join('')+'</div>':'');
  const conteudo=s.lousa?.length?
+  (conferido?blocoConferido:'')+
   '<div class="bu-cad-lousa">'+s.lousa.map(bloco).join('')+'</div>'+
   (s.lousaComplemento?.length?'<div class="bu-cad-theo bu-lousa-complemento"><strong>Complementos do Theo · FCC</strong>'+s.lousaComplemento.map(bloco).join('')+'</div>':'')+
-  (anterior?'<details class="bu-cad-anterior"><summary>Material anterior e suas marcações</summary>'+anterior+'</details>':''):anterior;
- return '<section class="bu-cad-sec" id="bu-cad-'+esc(s.id)+'" data-s="'+esc(s.id)+'"'+(s.p?' data-p="'+esc(s.p)+'"':'')+'>'+
-  '<button type="button" class="bu-cad-ir" data-cad-ir="'+s.i+'" aria-label="Ir para '+hora(s.i)+' no vídeo: '+esc(s.t)+'"><span class="bu-cad-tit">'+n+'. '+esc(s.t)+'</span><span class="bu-cad-hora">▶ '+hora(s.i)+' – '+hora(s.f)+' · aprox.'+(p?' <span class="ae-prio ae-prio-'+s.p+'">Prioridade '+p+'</span>':'')+'</span></button>'+
+  (anterior?'<details class="bu-cad-anterior"><summary>Material anterior e suas marcações</summary>'+anterior+'</details>':''):
+  (conferido?blocoConferido:'')+anterior;
+ return '<section class="bu-cad-sec" id="bu-cad-'+esc(s.id)+'" data-s="'+esc(s.id)+'" data-st="'+esc(s.st||'pendente')+'"'+(s.p?' data-p="'+esc(s.p)+'"':'')+'>'+
+  '<button type="button" class="bu-cad-ir" data-cad-ir="'+s.i+'" aria-label="Ir para '+hora(s.i)+' no vídeo: '+esc(s.t)+'"><span class="bu-cad-tit">'+n+'. '+esc(s.t)+'</span><span class="bu-cad-hora"><span>▶ '+hora(s.i)+' – '+hora(s.f)+' · aprox.</span>'+selo+(p?' <span class="ae-prio ae-prio-'+s.p+'">Prioridade '+p+'</span>':'')+'</span></button>'+
   conteudo+
-  '<button type="button" data-cad="nota" aria-expanded="false">✎ Anotar</button><textarea hidden aria-label="Minha anotação: '+esc(s.t)+'" placeholder="O que o professor escreveu ou falou aqui"></textarea></section>';
+  '<button type="button" class="bu-cad-nota-btn" data-cad="nota" aria-expanded="false">✎ Anotar</button><textarea hidden aria-label="Minha anotação: '+esc(s.t)+'" placeholder="O que o professor escreveu ou falou aqui"></textarea></section>';
 }
 function errosHTML(a){
  const E=window.BUAulaEscrita,q=E?.set?.('teoria-erros-'+a.assunto)?.qs||[];
@@ -45,16 +50,18 @@ function montar({workspace,yt,play}){
  const a=yt&&aula(yt.id),primary=workspace?.querySelector('.bu-video-primary');if(!a||!primary)return;
  const pf=pref(),modos=document.createElement('div'),div=document.createElement('div'),cad=document.createElement('section');
  modos.className='bu-cad-modos';modos.setAttribute('role','group');modos.setAttribute('aria-label','Modo de visualização');
- modos.innerHTML='<button type="button" data-cad-modo="video">▶ Vídeo</button><button type="button" data-cad-modo="dividido">◧ Vídeo + texto</button><button type="button" data-cad-modo="texto">≡ Texto</button><button type="button" class="bu-cad-inv" data-cad="inverter" aria-label="Inverter a proporção entre vídeo e texto" title="Inverter proporção">⇄</button><button type="button" class="bu-cad-tela" data-cad="tela" aria-label="Entrar ou sair da tela cheia" title="Tela cheia">⛶</button>';
+ modos.innerHTML='<button type="button" data-cad-modo="video">▶ Vídeo</button><button type="button" data-cad-modo="dividido">◧ Vídeo + texto</button><button type="button" data-cad-modo="texto">≡ Texto</button><button type="button" class="bu-cad-inv" data-cad="inverter" aria-label="Inverter a proporção entre vídeo e texto" title="Inverter proporção">⇄</button><button type="button" class="bu-cad-empilha" data-cad="empilhar" aria-pressed="'+!!pf.empilhado+'" title="Alternar entre lado a lado e vídeo acima do texto">'+(pf.empilhado?'◧ Lado a lado':'⇅ Empilhar')+'</button><button type="button" class="bu-cad-tela" data-cad="tela" aria-label="Entrar ou sair da tela cheia" title="Tela cheia">⛶</button>';
  div.className='bu-cad-div';div.tabIndex=0;div.setAttribute('role','separator');div.setAttribute('aria-orientation','vertical');div.setAttribute('aria-label','Divisória entre vídeo e texto');div.setAttribute('aria-valuemin','25');div.setAttribute('aria-valuemax','75');
  cad.className='bu-cad'+(a.pilotoLousa?' bu-cad-piloto':'');cad.setAttribute('aria-label','Caderno digital');
- cad.innerHTML='<div class="bu-cad-topo"><button type="button" data-cad="barra" aria-label="Ferramentas do caderno">🖊 Ferramentas</button><select data-cad-vista aria-label="O que revisar" hidden>'+Object.entries(VISTAS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button type="button" data-cad="tocar" hidden>⏯ Áudio</button><button type="button" class="bu-cad-fim" data-cad="seguir" title="Acompanhar o vídeo automaticamente">Seguir vídeo</button><button type="button" data-cad="atual" hidden>↧ Trecho atual</button></div>'+
+ cad.innerHTML='<div class="bu-cad-topo"><button type="button" data-cad="barra" aria-label="Ferramentas do caderno">🖊 Ferramentas</button><select data-cad-vista aria-label="O que revisar" hidden>'+Object.entries(VISTAS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button type="button" data-cad="tocar" hidden>▶ Ouvir aula</button><button type="button" class="bu-cad-fim" data-cad="seguir" title="Acompanhar o vídeo automaticamente">Seguir vídeo</button><button type="button" data-cad="atual" hidden>↧ Trecho atual</button></div>'+
   '<div class="bu-cad-topo" data-cad-barra hidden><button type="button" data-ferr="caneta" aria-label="Caneta" title="Caneta">✏️</button><button type="button" data-ferr="marca">Marca-texto</button><button type="button" data-ferr="borracha">Borracha</button><button type="button" data-cad="desfazer" aria-label="Desfazer" title="Desfazer">↶</button><button type="button" data-cad="refazer-traco" aria-label="Refazer" title="Refazer">↷</button><button type="button" data-cad="menos" aria-label="Diminuir letra">A−</button><button type="button" data-cad="mais" aria-label="Aumentar letra">A+</button><button type="button" data-cad="marcador" aria-label="Marcar esta página" title="Marcar esta página">🔖</button><button type="button" data-cad="parei">Onde parei</button>'+
   Object.entries(CORES).map(([k,n])=>'<button type="button" class="bu-cad-cor c-'+k+'" data-cad-cor="'+k+'" aria-label="Marca-texto '+n+'" hidden></button>').join('')+
   '<input type="search" aria-label="Buscar no caderno" placeholder="Buscar"><small data-cad-n></small><button type="button" data-cad="prox" aria-label="Próximo resultado" hidden>↓</button></div>'+
   '<div class="bu-cad-aviso" role="status" hidden></div><div class="bu-cad-corpo" tabindex="0"><div class="bu-cad-art"></div></div>';
  primary.prepend(modos);primary.append(div,cad);
- workspace.classList.add('bu-cad-on');workspace.style.setProperty('--cad-pct',pf.pct);cad.style.setProperty('--cad-fs',pf.fs+'px');
+ // Recolhe a lista duplicada de horários em .bu-theory; mantém relógio e botão Só teoria visíveis.
+ const td=workspace.querySelector('.bu-theory>details');if(td)td.open=false;
+ workspace.classList.add('bu-cad-on');workspace.dataset.cadLayout=pf.empilhado?'empilhado':'lado';workspace.style.setProperty('--cad-pct',pf.pct);cad.style.setProperty('--cad-fs',pf.fs+'px');
  const $=s=>cad.querySelector(s),corpo=$('.bu-cad-corpo'),art=$('.bu-cad-art');
  art.innerHTML='<div class="bu-cad-origem">'+(a.pilotoLousa?'Esquemas próprios baseados nas explicações e nas legendas automáticas desta aula, inclusive esclarecimentos durante exercícios. Não é transcrição literal. Minutagens aproximadas. Complementos do Theo separados.':'Resumo didático próprio do Banco; horários aproximados. As anotações do professor são identificadas pela fonte quando conferidas.')+'</div><div data-cad-lista>'+a.secoes.map((s,i)=>secao(s,i+1)).join('')+'</div><div class="bu-cad-extra"></div>';
  const L=live={id:yt.id,a,workspace,primary,modos,div,cad,corpo,art,$,play,modo:'',vista:'completo',ferr:'',cor:pf.cor,seguir:pf.seguir!==false,solto:false,atual:-1,tempo:null,orig:{},undo:[],redo:[],ancora:LS.get(POS(yt.id),null),pendente:null,achados:[],ix:-1};
@@ -78,7 +85,11 @@ function modo(m,inicio){
  if(!['video','dividido','texto'].includes(m))m='video';
  const L=live;L.modo=m;L.workspace.dataset.cad=m;
  L.modos.querySelectorAll('[data-cad-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cadModo===m));
- L.$('[data-cad-vista]').hidden=m!=='texto';L.$('[data-cad=tocar]').hidden=m!=='texto'||!L.workspace.querySelector('.bu-video-player iframe');
+ const temIframe=!!L.workspace.querySelector('.bu-video-player iframe');
+ const tocar=L.$('[data-cad=tocar]');
+ L.$('[data-cad-vista]').hidden=m!=='texto';
+ tocar.hidden=m!=='texto';
+ tocar.textContent=temIframe?'⏯ Áudio':'▶ Ouvir aula';
  if(m!=='texto'&&L.vista!=='completo')vista('completo');
  if(!inicio){setPref({modo:m});if(!L.workspace.classList.contains('bu-video-expanded'))L.workspace.scrollIntoView({block:'start'})}
  pct(pref().pct);restaurar();
@@ -140,7 +151,7 @@ function vista(v){
   const nota=!!m.notas?.[s.dataset.s],todos=v==='completo'||v==='prioridades'&&s.dataset.p==='alta';let ok=0;
   for(const b of s.querySelectorAll('.ae-b')){const k=b.dataset.b,legacy=!!b.closest('.bu-cad-anterior'),x=legacy&&v!=='completo'?v==='grifos'&&!!(m.hl?.[k]||m.ink?.[k]):todos||v==='rapida'&&b.dataset.r==='1'||v==='grifos'&&(m.hl?.[k]||m.ink?.[k]);b.hidden=!x;if(x)ok++}
   for(const e of s.querySelectorAll('.bu-cad-seta,.bu-cad-pend,.bu-cad-fonte'))e.hidden=!todos;
-  for(const e of s.querySelectorAll('.bu-cad-theo,.bu-cad-resumo,.bu-cad-lousa'))e.hidden=!e.querySelector('.ae-b:not([hidden])');
+  for(const e of s.querySelectorAll('.bu-cad-theo,.bu-cad-resumo,.bu-cad-lousa,.bu-cad-conf-box'))e.hidden=!e.querySelector('.ae-b:not([hidden])');
   for(const d of s.querySelectorAll('.bu-cad-anterior')){d.hidden=v!=='completo'&&!d.querySelector('.ae-b:not([hidden])');if(v==='grifos'&&!d.hidden)d.open=true;else if(v!=='completo')d.open=false}
   const mostra=todos||ok>0||nota&&v!=='prioridades';s.hidden=!mostra;if(mostra)n++;else fora++;
  }
@@ -267,11 +278,15 @@ function clique(e){
  if(d.cadCor){L.cor=d.cadCor;setPref({cor:L.cor});return corUI()}
  switch(d.cad){
   case 'inverter':pct(100-pref().pct,true);break;
+  case 'empilhar':{const emp=!pref().empilhado;setPref({empilhado:emp});L.workspace.dataset.cadLayout=emp?'empilhado':'lado';b.setAttribute('aria-pressed',emp);b.textContent=emp?'◧ Lado a lado':'⇅ Empilhar';restaurar();break}
   case 'tela':L.workspace.querySelector('.bu-video-layout-toggle')?.click();break;
   case 'barra':{const v=L.$('[data-cad-barra]').hidden;barra(v);setPref({barra:v});break}
   case 'seguir':L.seguir=!L.seguir;L.solto=false;setPref({seguir:L.seguir});if(L.a.pilotoLousa&&L.seguir){const s=L.art.querySelector('[aria-current=time]');if(s&&L.corpo.clientHeight)focar(s)}seguirUI();break;
   case 'atual':{L.solto=false;if(L.vista!=='completo')vista('completo');const s=L.art.querySelector('[aria-current=time]');if(s)focar(s);seguirUI();break}
-  case 'tocar':{const r=barraVideo()?.buAlternar?.();aviso(r?(r==='pausado'?'Áudio pausado.':'Áudio tocando.'):'O player ainda não está pronto.',2500);break}
+  case 'tocar':{
+   if(!L.workspace.querySelector('.bu-video-player iframe')){L.play();b.textContent='⏯ Áudio';aviso('Iniciando o áudio da aula em segundo plano…',3000);break}
+   const r=barraVideo()?.buAlternar?.();aviso(r?(r==='pausado'?'Áudio pausado.':'Áudio tocando.'):'O player ainda não está pronto.',2500);break;
+  }
   case 'desfazer':trocar('undo','redo');break;
   case 'refazer-traco':trocar('redo','undo');break;
   case 'mais':case 'menos':{const f=lim(pref().fs+(d.cad==='mais'?1:-1),13,30),p=posicao();setPref({fs:f});L.cad.style.setProperty('--cad-fs',f+'px');if(p)irPos(p);break}
