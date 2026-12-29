@@ -8,7 +8,13 @@ const listeners={},window={},ctx=vm.createContext({window,document:{addEventList
 const extract=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
 vm.runInContext(extract('const BU_TRILHA=','/* Prioridade DPE-AM:')+'\n'+extract('const BU_CF_QUESTOES_CRUZADAS=','/* Escada:')+'\n'+extract('const BU_CICLO_SEMANAS=','function buCicloLeiRota')+'\n'+extract('function buPilotPool(','function buPilotRoute')+'\n'+
 'function buGuideFind(id){for(const g of BU_TRILHA){const b=g.blocos.find(b=>b[0]===id);if(b)return {g,b}}return null} function buTrilhaBlocos(){return BU_TRILHA.flatMap(g=>g.blocos)} function vidStudyDone(){return LS.get(P+"vtrilhaDone",{})} function buTrilhaLabel(b){return "Arts. "+b[4]+"–"+b[5]} function score(r,s){const st=LS.get(P+"st-"+r,{sent:{},fin:false});const done=s.qs.filter(q=>st.sent[q]!==undefined).length;return {st,n:s.qs.length,done,pct:done?100:0}}',ctx);
-vm.runInContext(fs.readFileSync(path.join(root,'plano-diario.js'),'utf8'),ctx);
+// Como no navegador, o arquivo do painel não enxerga os nomes privados do app.
+const panel=vm.createContext({window,document:ctx.document,location:ctx.location,console});
+vm.runInContext(fs.readFileSync(path.join(root,'plano-diario.js'),'utf8'),panel);
+assert.equal(window.BUDaily,undefined);
+vm.runInContext('let buGuideQuizEntry; function go(){} function buGuideOpen(){} function buCicloLeiRota(){} function toast(){} function dlg(){} function closeDlg(){}',ctx);
+vm.runInContext(extract('function buDailyPanel(full)','window.BUPosSim=window.BUPosSimInit'),ctx);
+assert.match(ctx.buDailyPanel(false),/Meu Plano Diário/);
 const api=window.BUDaily,days=api.schedule(),ids=days.filter(d=>d.kind==='study').flatMap(d=>d.ids);
 assert.equal(days.length,70);assert.equal(days[0].date,'2026-12-28');assert.equal(days.at(-1).date,'2027-03-07');assert.equal(days.at(-1).kind,'exam');
 assert.equal(ids.length,50);assert.equal(new Set(ids).size,50);assert.ok(ids.slice(0,8).every(id=>/^(g|inst)/.test(id)));assert.equal(ids[0],'gpodc');

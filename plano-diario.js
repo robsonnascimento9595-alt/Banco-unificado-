@@ -1,6 +1,9 @@
 /* Meu Plano Diário DPE-AM · utiliza os tópicos, vídeos e motor FCC existentes. */
 (function(global){
 'use strict';
+// O app mantém dados e funções no escopo privado do script principal.
+global.BUDailyInit=function({BU_CICLO_SEMANAS,BU_CICLO_AULA_NOME,BU_CICLO_LEI_APOIO,LS,P,buGuideFind,buPilotPool,score,
+ vidStudyDone,buCicloAulas,buTrilhaLabel,esc,srsDue,today,pageWrap,buGuideOpen,buCicloLeiRota,toast,dlg,closeDlg,openQuiz}){
 const START='2026-12-28', EXAM='2027-03-07', FIRST_END='2027-02-13';
 const KEY='bu3-plano-diario-v1:';
 const priority=['gpodc','instcf','gmod','instlc80a','gpess','instlc01','gqual','inst4077','gorc','instlc80b','gproc','inst1762','gmat','instce','instec45','instec80','ptint'];
@@ -122,7 +125,7 @@ function open(id,key){
  if(s.action==='theory')return buGuideOpen({r:s.video&&global.BUAulaEscrita?.has(s.video)?'teoria/'+s.video:base,block:id});
  if(s.action==='quiz'){
   if(!selection(id,true))return toast('Não foi possível salvar a seleção.');
-  buGuideQuizEntry=s.route;return go(s.route);
+  return openQuiz(s.route);
  }
  if(s.action==='theo'){
   const text=prompt(id);
@@ -137,5 +140,6 @@ if(typeof document!=='undefined'){
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-daily-open],[data-daily-date]');if(!b)return;if(b.dataset.dailyOpen)open(b.dataset.dailyOpen,b.dataset.dailyStage);else{chosenDate=b.dataset.dailyDate;page();document.getElementById('bu-daily-selected')?.scrollIntoView({block:'start'})}});
  document.addEventListener('change',e=>{const b=e.target;if(b.id==='bu-daily-date'){if(b.value>=START&&b.value<=EXAM){chosenDate=b.value;page()}return}if(!b.dataset?.dailyCheck)return;if(!checked(b.dataset.dailyCheck,b.dataset.dailyStage,b.checked)){b.checked=!b.checked;return toast('Não foi possível salvar.')}refresh()});
 }
-global.BUDaily={home,page,set,calendar,select,stages,schedule,selection};
+return {home,page,set,calendar,select,stages,schedule,selection};
+};
 })(typeof window!=='undefined'?window:globalThis);
