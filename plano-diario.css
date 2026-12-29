@@ -1,0 +1,19 @@
+/* Plano Diário: herda as cores e tipografia do tema atual. */
+.bu-daily{margin:0 0 14px;padding:16px;min-width:0}
+.bu-daily header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bu-daily h2,.bu-daily h3{margin:0 0 7px;line-height:1.25}
+.bu-daily small{display:block;color:var(--mut);font-size:12px}
+.bu-daily-topic,.bu-daily-week,.bu-daily-review{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;min-width:0}
+.bu-daily-topic summary,.bu-daily-week summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+.bu-daily-topic summary b{display:block;overflow-wrap:anywhere}
+.bu-daily-topic summary>span:last-child{white-space:nowrap;font-size:12px;color:var(--mut)}
+.bu-daily-step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-top:1px solid var(--line);padding:10px 0;align-items:center}
+.bu-daily-step small{margin-top:3px;overflow-wrap:anywhere}
+.bu-daily-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.bu-daily-actions label,.bu-daily-review label,.bu-daily-finish{font-size:12px;display:flex;align-items:center;gap:5px;min-height:30px;margin-top:3px}
+.bu-daily button{min-height:36px}
+.bu-daily-date,.bu-daily-review-topic{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;text-align:left}
+.bu-daily-date>span{flex:1;text-align:right;overflow-wrap:anywhere}
+.bu-daily-date[aria-current=date]{font-weight:bold;text-decoration:underline;color:var(--g7)}
+.bu-daily input[type=date]{max-width:100%;padding:7px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:7px}
+@media(max-width:480px){.bu-daily{padding:11px}.bu-daily-step{gap:5px}.bu-daily-actions label{font-size:11px}.bu-daily-actions .sm{max-width:105px;white-space:normal}}

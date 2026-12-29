@@ -135,6 +135,8 @@
     "aula-escrita.js",
     "BUAulaEscrita",
     "buDisciplinaPainel",
-    "data-bu-back"
+    "data-bu-back",
+    "plano-diario.js",
+    "meu-plano-diario"
   ]
 }
