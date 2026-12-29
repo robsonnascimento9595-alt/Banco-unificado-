@@ -6,7 +6,7 @@
 <script>(function(){let v='deus';try{const s=localStorage.getItem('bu-edition-v3');if(['pro','max','deus'].includes(s))v=s}catch(e){}document.documentElement.dataset.edition=v;document.documentElement.dataset.theme=v==='max'?'dark':'light'})();</script>
 <title>Banco Unificado</title>
 <link rel="preload" as="script" href="dados/cf-autoral.js?v=9">
-<link rel="preload" as="script" href="professor-lei.js?v=148-tematica-todos">
+<link rel="preload" as="script" href="professor-lei.js?v=149-lateral">
 <link rel="preload" as="script" href="sync-privado.js?v=merge15-plano">
 <script>
 // Begin the question download while the browser parses the interface. No remote
@@ -399,6 +399,11 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 }
 /* Cronômetro lateral do modo Só teoria. */
 .bu-theory-side{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink);font-variant-numeric:tabular-nums;font-size:12px;line-height:1.15;pointer-events:none}
+.bu-video-centro{position:fixed;right:max(3px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:20;width:58px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--g7);box-shadow:0 2px 8px #0002;touch-action:manipulation;cursor:pointer}
+.bu-video-centro svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bu-video-centro small{font-size:10px;font-weight:700;line-height:1.1;color:inherit}
+.bu-video-centro.compacto{width:44px;min-height:44px;padding:4px}.bu-video-centro.compacto small{display:none}
+.bu-video-centro[hidden],.bu-video-expanded .bu-video-centro{display:none!important}
 .bu-theory-side[hidden],.bu-theory-count[hidden]{display:none!important}
 .bu-theory-side small{font-size:11px;color:var(--mut)}
 .bu-theory-side b{font-size:16px;color:var(--g7)}
@@ -2185,6 +2190,9 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 @media(max-width:650px){
  .bu-video-workspace:not(.bu-video-expanded):has(.bu-video-stage){grid-template-columns:minmax(0,1fr)}
  .bu-video-workspace:not(.bu-video-expanded):has(.bu-video-stage) .bu-video-sidebar{margin-top:8px}
+ /* Celular em pé: sem coluna extra, que deixava o vídeo com largura zero. */
+ #app .bu-video-workspace:not(.bu-video-expanded):not([data-cad=dividido]) :is(.bu-cad-modos,.bu-video-stage,.bu-video-print-gallery,.bu-video-notes,.bu-cad,.bu-video-sidebar){grid-column:1}
+ #app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded):not([data-cad=dividido]) .bu-video-sidebar{grid-row:5!important}
 }
 /* A preferência esquerda/direita move a velocidade dentro da barra inferior. */
 #app .bu-video-workspace:not(.bu-video-expanded) .bu-video-stage>.bu-video-speed{
@@ -2232,7 +2240,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="dados/simulados/ciclo1-blocos-1-4-1-5.js?v=1"></script>
 <script src="dados/simulados/ciclo1-blocos-1-6-1-9.js?v=1"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
-<script src="professor-lei.js?v=148-tematica-todos"></script>
+<script src="professor-lei.js?v=149-lateral"></script>
 <script src="pos-simulado.js?v=3"></script>
 <script src="dados/aulas-escritas/indice.js?v=6"></script>
 <script src="aula-escrita.js?v=9"></script>
@@ -5215,6 +5223,26 @@ function buSetVideoPanel(bar,open){
  const button=bar.querySelector('.bu-video-panel-toggle');
  if(button){button.textContent=open?'×':'⚙';button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Recolher controles da videoaula':'Abrir controles da videoaula');button.title=open?'Recolher controles':'Abrir controles'}
 }
+/* Botão "Centralizar" na lateral direita, só fora da tela cheia (pedido do Robson, 29/12/2026):
+   deixa o vídeo e a barra de controles inteiros na tela, sem precisar rolar. */
+function buVideoDesvio(stage){
+ const r=stage.getBoundingClientRect(),h=[...document.querySelectorAll('#app>header.top')].map(n=>n.getBoundingClientRect()).find(b=>b.bottom>0&&b.top<=4)?.bottom||0,area=innerHeight-h;
+ return r.height+8>=area?r.top-h-2:r.top-h-(area-r.height)/2;
+}
+function buVideoCentralizar(workspace,behavior='smooth'){
+ const stage=workspace?.querySelector('.bu-video-stage');
+ if(stage&&!workspace.classList.contains('bu-video-expanded'))window.scrollBy({top:buVideoDesvio(stage),behavior});
+}
+function buVideoBotaoCentro(workspace){
+ const stage=workspace?.querySelector('.bu-video-stage');if(!stage||workspace.querySelector('.bu-video-centro'))return;
+ const b=document.createElement('button');b.type='button';b.className='bu-video-centro';b.title='Centralizar o vídeo na tela';b.setAttribute('aria-label',b.title);
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="8" rx="1.5"/><path d="M12 1v4m-2-2 2 2 2-2M12 23v-4m-2 2 2-2 2 2"/></svg><small>Centralizar</small>';
+ b.onclick=()=>buVideoCentralizar(workspace);workspace.append(b);
+ // Sem margem livre ao lado (celular), o botão some quando o vídeo já está centralizado.
+ const ver=()=>{if(!b.isConnected){removeEventListener('scroll',ver);removeEventListener('resize',ver);return}
+  const margem=innerWidth-stage.getBoundingClientRect().right>=64,ok=Math.abs(buVideoDesvio(stage))<12;b.classList.toggle('compacto',!margem);b.hidden=ok&&!margem};
+ addEventListener('scroll',ver,{passive:true});addEventListener('resize',ver);ver();
+}
 function buVideoLayout(workspace,expanded){
  if(!workspace)return;
  const wasExpanded=workspace.classList.contains('bu-video-expanded');
@@ -5872,8 +5900,9 @@ function buHubVideoRender(restore=false){
  if(yt&&BU_VIDEO_TEORIA[yt.id])buTheoryClock(workspace.querySelector('.bu-theory'),BU_VIDEO_TEORIA[yt.id])(buVideoResumeRead(yt)?.time??yt.seconds??0);
  const playVideo=(resume,index=null)=>{
   buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume,true,index);
-  if(!workspace.classList.contains('bu-video-expanded'))workspace.querySelector('.bu-video-stage')?.scrollIntoView({block:'nearest'});
+  buVideoCentralizar(workspace,'auto');
  };
+ buVideoBotaoCentro(workspace);
  workspace?.querySelectorAll('[data-theory-index]').forEach(btn=>btn.onclick=()=>playVideo(false,Number(btn.dataset.theoryIndex)));
  const full=workspace?.querySelector('[data-theory-full]');
  if(full)full.onclick=()=>{buVideoFlushActive();playVideo(true)};
@@ -8775,6 +8804,20 @@ function leiAnotStop(){
   if(!leiAnot)return;
   leiAnot.stop();leiAnot=null;
 }
+/* Nas questões, professora e ferramentas (☰) ficam sempre encostadas na lateral, sem cobrir o texto nem
+   umas às outras (pedido do Robson, 29/12/2026). A altura e o lado são os que ele escolher ao arrastar. */
+function buBotaoLateral(el,lado,y,desviar=true){
+ const w=el.offsetWidth,h=el.offsetHeight,x=lado==='l'?4:innerWidth-w-4;
+ const caixas=q=>[...document.querySelectorAll(q)].filter(n=>n!==el&&n.getClientRects().length).map(n=>n.getBoundingClientRect());
+ const topo=Math.max(8,...caixas('#app .qh,#app .qb,#app>header.top').filter(b=>b.top<=80).map(b=>b.bottom+6));
+ const base=Math.max(topo,Math.min(innerHeight-8,...caixas('#app .tb').map(b=>b.top-6))-h);
+ const limite=v=>Math.max(topo,Math.min(base,v));y=limite(y);
+ if(!desviar)return {x,y};
+ const ocupados=caixas('#app .snav,#bu-professor-float,.q-anot-host .lei-anotbar.recolhida,#app .qcard>.actions>[data-act=send]').filter(b=>b.left<x+w&&b.right>x);
+ const livre=v=>ocupados.every(b=>v+h+4<=b.top||v>=b.bottom+4);
+ if(!livre(y)){const v=ocupados.flatMap(b=>[b.bottom+8,b.top-h-8]).filter(v=>v===limite(v)&&livre(v)).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y))[0];if(v!==undefined)y=v}
+ return {x,y};
+}
 function leiAnotSetup(context=null){
   leiAnotStop();
   const l=leiLeitor,t=context?.area||$('lei-texto'),reader=context?.host||t?.closest('.lei-leitor');
@@ -8993,6 +9036,10 @@ function leiAnotSetup(context=null){
   }
   function positionBar(x,y,remember=false){
     const r=bar.getBoundingClientRect(),p=leiAnotFloatingPosition(x,y,r.width,r.height,innerWidth,innerHeight);
+    if(context&&!barDrag){
+      const lado=remember?(r.left+r.width/2<innerWidth/2?'l':'r'):config.barPos?.lado||'r';
+      Object.assign(p,buBotaoLateral(bar,lado,p.y,config.collapsed),{lado});
+    }
     if(compactBar&&!config.collapsed){
       const room=Math.min(120,Math.max(0,(innerHeight-r.height-24)/2));
       p.y=Math.max(room+8,Math.min(innerHeight-r.height-room-8,p.y));
