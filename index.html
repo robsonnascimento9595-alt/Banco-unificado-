@@ -5529,26 +5529,39 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
  const cleanup=()=>{if(cleaned)return;cleaned=true;flush();clearTimeout(timeout);clearInterval(volumeTimer);clearInterval(theoryTimer);document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',flush);if(buVideoActiveCheckpoint===flush)buVideoActiveCheckpoint=null};
  document.addEventListener('visibilitychange',onVisibility);window.addEventListener('pagehide',flush);
  resumeButton.textContent=previous?'Onde parei · '+buVideoResumeLabel(previous.time):'Onde parei';resumeButton.disabled=true;
- const buttons=()=>{out.textContent=rate.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×';minus.disabled=!ready||!rates.some(r=>r<rate);plus.disabled=!ready||!rates.some(r=>r>rate);seeks.forEach(b=>b.disabled=!ready);if(nextTheory)nextTheory.disabled=!ready;print.disabled=!ready;resumeButton.disabled=!ready||!previous};
+ // Velocidade de 0,1 em 0,1 (pedido do Robson, 29/12/2026). Se o player recusar um passo fino, volta às velocidades que ele anuncia.
+ let fineSpeed=true,fineTimer;
+ const rate2=v=>Math.round(v*100)/100;
+ const speedSteps=()=>{
+  if(!fineSpeed||rates.length<2)return rates;
+  const lo=rates[0],hi=rates[rates.length-1],list=[lo,hi];
+  for(let i=Math.ceil(lo*10);i<=Math.floor(hi*10);i++)list.push(i/10);
+  return [...new Set(list)].sort((a,b)=>a-b);
+ };
+ const buttons=()=>{out.textContent=rate.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×';minus.disabled=!ready||!speedSteps().some(r=>r<rate);plus.disabled=!ready||!speedSteps().some(r=>r>rate);seeks.forEach(b=>b.disabled=!ready);if(nextTheory)nextTheory.disabled=!ready;print.disabled=!ready;resumeButton.disabled=!ready||!previous};
  const volumeButtons=()=>{const value=muted?0:volume;const label=value===null?'🔊 —':(value===0?'🔇 ':'🔊 ')+Math.round(value)+'%';if(volOut.textContent!==label)volOut.textContent=label;volMinus.disabled=!ready||value===null||value<=0;volPlus.disabled=!ready||value===null||value>=100};
  const syncVolume=()=>{if(!active()||!ready||failed)return;try{const value=player.getVolume();volume=Number.isFinite(value)?Math.max(0,Math.min(100,value)):null;muted=volume!==null&&typeof player.isMuted==='function'&&player.isMuted();}catch(_){volume=null;muted=false}volumeButtons()};
  const volumeStep=delta=>{if(!active()||!ready||failed)return;syncVolume();if(volume===null)return;try{const target=Math.max(0,Math.min(100,(muted?0:volume)+delta));if(muted&&target===0)return 0;player.setVolume(target);if(muted&&target>0)player.unMute();syncVolume();return Math.round(target)}catch(_){volume=null;muted=false;volumeButtons()}};
  volMinus.onclick=()=>volumeStep(-10);volPlus.onclick=()=>volumeStep(10);
  const fail=()=>{if(failed)return;if(!active()){cleanup();return}flush();failed=true;ready=false;gestures.ready(false);clearTimeout(timeout);cleanup();if(panel)panel.querySelector('.bu-theory-clock').hidden=true;if(marks)announce('Controles indisponíveis. Use os horários da lista para avançar manualmente.');volume=null;muted=false;volumeButtons();status.textContent='Use os controles do YouTube';buttons()};
  const sync=(p,actual)=>{if(!active()||failed)return;try{
-  const current=actual??p.getPlaybackRate();if(Number.isFinite(current)&&current>0)rate=current;
+  const current=actual??p.getPlaybackRate();if(Number.isFinite(current)&&current>0)rate=rate2(current);
   rates=[...new Set(p.getAvailablePlaybackRates()||[])].filter(r=>Number.isFinite(r)&&r>0).sort((a,b)=>a-b);
   if(restorePending){
    if(rate===preferredRate)restorePending=false;
    else if(rates.includes(preferredRate)||rates.length>1){
     restorePending=false;
-    const target=rates.reduce((best,r)=>Math.abs(r-preferredRate)<Math.abs(best-preferredRate)?r:best,rates[0]);
+    const target=[...rates,...speedSteps()].reduce((best,r)=>Math.abs(r-preferredRate)<Math.abs(best-preferredRate)?r:best,rates[0]);
     if(target!==rate){restoredTarget=target;restoreUntil=Date.now()+3000;p.setPlaybackRate(target)}
    }
   }
   status.textContent=rates.length>1?'':rates.length===1?'Velocidade fixa':'Velocidade indisponível';buttons();
  }catch(_){fail()}};
- const step=dir=>{if(!active()||!ready||failed)return;try{sync(player);if(requestedRate!==null&&Date.now()>=requestedUntil)requestedRate=null;const base=requestedRate??restoredTarget??rate,target=dir<0?rates.filter(r=>r<base).pop():rates.find(r=>r>base);if(target!==undefined){restorePending=false;restoredTarget=null;requestedRate=target;requestedUntil=Date.now()+3000;player.setPlaybackRate(target);rememberRate(target);return target}return base}catch(_){requestedRate=null;fail()}};
+ const checkFine=(target,dir)=>{clearTimeout(fineTimer);if(rates.includes(target))return;fineTimer=setTimeout(()=>{
+  if(!active()||!ready||failed)return;
+  try{if(rate2(player.getPlaybackRate())===target)return;requestedRate=null;fineSpeed=false;sync(player);if(speedSteps().some(r=>dir<0?r<rate:r>rate))step(dir);else rememberRate(rate)}catch(_){fail()}
+ },1500)};
+ const step=dir=>{if(!active()||!ready||failed)return;try{sync(player);if(requestedRate!==null&&Date.now()>=requestedUntil)requestedRate=null;const base=requestedRate??restoredTarget??rate,target=dir<0?speedSteps().filter(r=>r<base).pop():speedSteps().find(r=>r>base);if(target!==undefined){restorePending=false;restoredTarget=null;requestedRate=target;requestedUntil=Date.now()+3000;player.setPlaybackRate(target);rememberRate(target);checkFine(target,dir);return target}return base}catch(_){requestedRate=null;fail()}};
  minus.onclick=()=>step(-1);plus.onclick=()=>step(1);
  const seek=delta=>{if(!active()||!ready||failed)return;try{const at=player.getCurrentTime(),duration=player.getDuration();if(!Number.isFinite(at)||!Number.isFinite(duration)||duration<=0)return;const target=Math.max(0,Math.min(duration,at+delta));player.seekTo(target,true);showTime(target);return target}catch(_){fail()}};
  seeks.forEach(b=>b.onclick=()=>seek(Number(b.dataset.seekStep)));
@@ -5587,7 +5600,8 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
     // Pedido do Robson (29/12/2026): todo vídeo abre no volume máximo do YouTube (100%); os botões e o gesto continuam ajustando.
     try{player.setVolume(100)}catch(_){}
     syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000);window.BUCadernoVideo?.pronto(bar)}},
-   onPlaybackRateChange:e=>{if(ready&&!failed){
+   onPlaybackRateChange:ev=>{if(ready&&!failed){
+     const e={target:ev.target,data:rate2(ev.data)};
      const auto=restoredTarget!==null&&(e.data===restoredTarget||Date.now()<restoreUntil);
      if(restoredTarget!==null&&(e.data===restoredTarget||Date.now()>=restoreUntil))restoredTarget=null;
      const waiting=restorePending;
