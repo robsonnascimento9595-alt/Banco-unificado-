@@ -1,0 +1,107 @@
+/* Caderno digital das videoaulas. Só age quando a aula tem caderno (.bu-cad-on). */
+.bu-cad-on{--cad-azul:#1d5fd1;--cad-azulbg:#e4eefc;--cad-ouro:#9a6f0c;--cad-ourobg:#fbf3da;--cad-pct:70;position:relative}
+:root[data-theme=dark] .bu-cad-on{--cad-azul:#8ab8ff;--cad-azulbg:#1b2c47;--cad-ouro:#e3bd55;--cad-ourobg:#2f2816}
+#app .bu-cad-modos{display:flex;align-items:center;gap:4px;padding:0 0 4px;min-width:0;grid-column:1/-1;grid-row:1}
+#app .bu-cad-modos button,#app .bu-cad button{margin:0;min-height:34px;min-width:34px;padding:3px 9px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:700 12.5px/1.15 "Nunito Sans",sans-serif;box-shadow:none;touch-action:manipulation;width:auto;cursor:pointer}
+#app .bu-cad-modos button[aria-pressed=true],#app .bu-cad button[aria-pressed=true]{background:var(--g1);border-color:var(--gold);color:var(--g7)}
+#app .bu-cad-modos .bu-cad-inv{margin-left:auto}
+#app .bu-cad-on:not([data-cad=dividido]) .bu-cad-inv,#app .bu-cad-on[data-cad=video] :is(.bu-cad,.bu-cad-div),#app .bu-cad-on[data-cad=texto] .bu-cad-div{display:none}
+#app .bu-cad-on:not([data-cad=dividido]) .bu-cad-tela{margin-left:auto}
+
+/* Página normal: vídeo e caderno dividem a mesma linha da grade; o iframe nunca muda de lugar no documento. */
+#app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-stage{grid-row:2}
+#app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-print-gallery{grid-row:3}
+#app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-notes{grid-row:4}
+#app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-sidebar{grid-row:4}
+#app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded)>.bu-video-primary>.bu-cad{grid-column:1/-1;grid-row:2}
+#app .bu-cad-on[data-cad=dividido]:not(.bu-video-expanded) .bu-video-stage{width:calc(var(--cad-pct)*1% - 7px);align-self:start}
+#app .bu-cad-on[data-cad=dividido]:not(.bu-video-expanded) .bu-cad{width:calc(100% - var(--cad-pct)*1% - 7px);justify-self:end;align-self:stretch;contain:size;min-height:min(76dvh,680px);margin-bottom:8px}
+#app .bu-cad-div{display:grid;place-items:center;width:14px;cursor:col-resize;touch-action:none;color:var(--mut);font-size:15px;user-select:none;-webkit-user-select:none}
+#app .bu-cad-div:before{content:'';width:4px;height:54px;border-radius:4px;background:var(--gold)}
+#app .bu-cad-on[data-cad=dividido]:not(.bu-video-expanded) .bu-cad-div{grid-column:1/-1;grid-row:2;align-self:stretch;margin-left:calc(var(--cad-pct)*1% - 7px)}
+.bu-cad-arrasta iframe,.bu-cad-arrasta .bu-video-gesture-surface{pointer-events:none!important}
+.bu-cad-arrasta{user-select:none;-webkit-user-select:none}
+#app .bu-cad-on[data-cad=texto]:not(.bu-video-expanded) .bu-cad{height:calc(100dvh - var(--bu-header,60px) - 54px);min-height:300px;margin-bottom:8px}
+/* Só texto: o player continua montado, apenas fora da vista. */
+#app .bu-video-workspace.bu-cad-on[data-cad=texto] .bu-video-primary .bu-video-stage{position:absolute;inset:0 auto auto 0;width:320px;height:180px;flex:none;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-1}
+#app .bu-video-workspace.bu-cad-on[data-cad=texto] .bu-video-stage *{visibility:hidden!important}
+
+.bu-cad{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);overflow:hidden;box-sizing:border-box}
+.bu-cad-topo{display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-bottom:1px solid var(--line);align-items:center}
+.bu-cad-topo[hidden],.bu-cad [hidden]{display:none!important}
+#app .bu-cad select{flex:1 1 130px;min-width:0;width:auto;margin:0;min-height:34px;height:34px;padding:2px 8px;font:700 13px "Nunito Sans",sans-serif;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+#app .bu-cad-topo .bu-cad-fim{margin-left:auto}
+#app .bu-cad-topo input{flex:1 1 90px;min-width:0;width:auto;margin:0;min-height:34px;height:34px;padding:2px 8px;font-size:14px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.bu-cad-topo small{font-size:12px;color:var(--mut);white-space:nowrap}
+#app .bu-cad .bu-cad-cor{width:34px;padding:0;border-radius:50%;border:2px solid var(--line)}
+#app .bu-cad .bu-cad-cor[aria-pressed=true]{border:3px solid var(--ink)}#app .bu-cad .bu-cad-cor[aria-pressed=true]:is(.c-y){background:#ffe866}#app .bu-cad .bu-cad-cor[aria-pressed=true]:is(.c-g){background:#9ff0b4}#app .bu-cad .bu-cad-cor[aria-pressed=true]:is(.c-p){background:#ffb8d2}#app .bu-cad .bu-cad-cor[aria-pressed=true]:is(.c-b){background:#a9d3ff}
+#app .bu-cad button.bu-cad-cor.c-y{background:#ffe866}#app .bu-cad button.bu-cad-cor.c-g{background:#9ff0b4}#app .bu-cad button.bu-cad-cor.c-p{background:#ffb8d2}#app .bu-cad button.bu-cad-cor.c-b{background:#a9d3ff}
+.bu-cad-aviso{padding:6px 10px;font-size:13px;background:var(--g1);border-bottom:1px solid var(--line)}
+.bu-cad-aviso a{color:var(--g7);font-weight:800}
+.bu-cad-corpo{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;position:relative;scrollbar-width:thin}
+.bu-cad-art{max-width:760px;margin:0 auto;padding:4px 10px 40px;font:400 var(--cad-fs,17px)/1.55 Literata,Georgia,serif}
+.bu-cad-desenha{touch-action:none;cursor:crosshair}
+.bu-cad-desenha:not([data-ferr=marca]){user-select:none;-webkit-user-select:none}
+.bu-cad-sec{border-left:4px solid transparent;border-radius:8px;padding:8px 8px 8px 10px;margin:4px 0;border-bottom:1px solid var(--line)}
+.bu-cad-sec[aria-current=time]{border-left-color:var(--cad-azul);background:var(--cad-azulbg)}
+.bu-cad-sec[aria-current=time] .bu-cad-tit{color:var(--cad-azul)}
+#app .bu-cad .bu-cad-ir{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;padding:4px 0;color:inherit}
+.bu-cad-tit{display:block;font:800 1.02em/1.3 "Nunito Sans",sans-serif}
+.bu-cad-hora{display:block;font:700 12.5px/1.5 "Nunito Sans",sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.bu-cad-pend{margin:4px 0 8px;font:600 13px/1.45 "Nunito Sans",sans-serif;color:var(--mut)}
+.bu-cad .ae-b{margin:0 0 .6em;scroll-margin:8px}
+.bu-cad .ae-ink{inset:0 auto auto 0;width:1em;height:1em}
+.bu-cad-desenha[data-ferr=borracha] .ae-ink polyline{pointer-events:stroke}
+.bu-cad-niv{--n:var(--g7);display:grid;grid-template-columns:auto;gap:0}
+.bu-cad-niv.n-a{--n:#1f6fb2}.bu-cad-niv.n-b{--n:#b4541a}.bu-cad-niv.n-c{--n:#2b7a4b}
+:root[data-theme=dark] .bu-cad-niv.n-a{--n:#7fbcf0}:root[data-theme=dark] .bu-cad-niv.n-b{--n:#f0a26c}:root[data-theme=dark] .bu-cad-niv.n-c{--n:#86d3a3}
+.bu-cad-niv>b{justify-self:start;border:2px solid var(--n);color:var(--n);border-radius:8px;padding:2px 10px;font:800 .95em/1.5 "Nunito Sans",sans-serif;letter-spacing:.03em}
+.bu-cad-niv ul{list-style:none;margin:0 0 0 1em!important;padding:.25em 0 0!important;border-left:2px solid var(--n)}
+.bu-cad-niv li{position:relative;padding-left:1.7em;margin:.2em 0!important}
+.bu-cad-niv li:before{content:'→';position:absolute;left:.15em;color:var(--n);font-weight:800}
+.bu-cad-niv li ul{border-left-style:dashed}
+.bu-cad-seta{display:block;margin:-.35em 0 .3em .55em;color:var(--mut);font:800 1.2em/1 "Nunito Sans",sans-serif}
+.bu-cad-theo{border-left:3px solid var(--cad-ouro);background:var(--cad-ourobg);border-radius:0 8px 8px 0;padding:7px 10px 2px;margin:8px 0}
+.bu-cad-theo>strong{display:block;color:var(--cad-ouro);font:800 12.5px/1.6 "Nunito Sans",sans-serif}
+.bu-cad-fonte{font:600 12px/1.45 "Nunito Sans",sans-serif;color:var(--mut);margin:4px 0 8px}
+#app .bu-cad textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);font:400 .95em/1.5 "Nunito Sans",sans-serif;box-sizing:border-box;margin:4px 0 6px}
+.bu-cad-acha{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+::highlight(bu-cad-busca){background:#ffcf5c;color:#1c1c1c}
+.bu-cad-vazio{padding:18px 6px;color:var(--mut);font-family:"Nunito Sans",sans-serif;font-size:15px}
+.bu-cad-erro{border-bottom:1px solid var(--line);padding:9px 0;font-size:.95em}
+
+/* Tela cheia */
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded .bu-video-primary{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded .bu-cad-modos{padding:3px max(6px,env(safe-area-inset-right)) 3px max(6px,env(safe-area-inset-left));background:#151515;z-index:8}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded .bu-cad-modos button{min-height:30px;background:#262626;border-color:#ffffff30;color:#fff}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded .bu-cad-modos button[aria-pressed=true]{background:#5a341a;border-color:#ffb280}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded .bu-video-stage{grid-row:2;grid-column:1;min-height:0}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded .bu-video-print-gallery{grid-area:2/1/3/2;bottom:6px}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded .bu-theory{grid-row:3;grid-column:1/-1}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded .bu-cad{grid-row:2;grid-column:1/-1;border-radius:0;border-width:0;min-height:0;height:auto}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-video-primary{grid-template-columns:minmax(0,calc(var(--cad-pct)*1% - 7px)) 14px minmax(0,1fr)}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-cad{grid-column:3}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-cad-div{grid-row:2;grid-column:2}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=texto] .bu-video-print-gallery{display:none}
+#app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-video-print-gallery[open]{width:min(580px,calc(var(--cad-pct)*1% - 20px))}
+@media(max-height:480px){#app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=video] .bu-cad-modos{position:absolute;top:0;right:0;opacity:.65;background:transparent}
+ #app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=video] .bu-cad-tela{margin-left:0}}
+
+/* Em pé: vídeo em cima, caderno embaixo. */
+@media(max-width:600px),(orientation:portrait){
+ #app .bu-cad-on[data-cad=dividido] :is(.bu-cad-div,.bu-cad-inv){display:none}
+ #app .bu-cad-on[data-cad=dividido] .bu-cad-tela{margin-left:auto}
+ #app .bu-cad-on[data-cad=dividido]:not(.bu-video-expanded) .bu-video-stage{width:100%}
+ #app .bu-video-workspace.bu-cad-on[data-cad=dividido]:not(.bu-video-expanded)>.bu-video-primary>.bu-cad{grid-row:3;width:100%;height:46dvh;min-height:260px;contain:none}
+ #app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-print-gallery{grid-row:4}
+ #app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-notes{grid-row:5}
+ #app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-sidebar{grid-row:5}
+ #app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-video-primary{grid-template:auto 56.25vw minmax(0,1fr) auto/minmax(0,1fr)}
+ #app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-cad{grid-row:3;grid-column:1}
+ #app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-theory{grid-row:4}
+ #app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-video-print-gallery{left:auto;right:6px}
+ #app .bu-video-workspace.bu-cad-on.bu-video-expanded[data-cad=dividido] .bu-video-print-gallery[open]{width:calc(100% - 12px)}
+}
+@media(max-width:899px){#app .bu-cad-on[data-cad=texto]:not(.bu-video-expanded) .bu-cad{height:calc(100dvh - var(--bu-header,60px) - 110px)}}
+@media(max-width:650px){#app .bu-video-workspace.bu-cad-on:not(.bu-video-expanded) .bu-video-sidebar{grid-row:6}}
+@media(max-width:420px){#app .bu-cad-modos button{padding:3px 7px;font-size:12px}}

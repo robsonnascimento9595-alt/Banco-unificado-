@@ -2158,6 +2158,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 }
 
 </style>
+<link rel="stylesheet" href="caderno-video.css?v=1">
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
 <script src="dados/cf-autoral.js?v=9"></script>
@@ -2176,6 +2177,8 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="aula-escrita.js?v=8"></script>
 <script src="sync-privado.js?v=merge15-plano"></script>
 <script src="plano-diario.js?v=2"></script>
+<script src="dados/cadernos-video/podc.js?v=1"></script>
+<script src="caderno-video.js?v=1"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -5483,7 +5486,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
  const start=cuts?.[theoryIndex]?.[0]??Math.max(0,Math.floor(resumePlayback&&previous?previous.time:Number(yt.seconds)||0));
  const panel=box.closest('.bu-video-primary')?.querySelector('.bu-theory');
  if(panel)panel.querySelector('.bu-theory-clock').hidden=false;
- const showTime=buTheoryClock(panel,marks);
+ const theoryClock=buTheoryClock(panel,marks),showTime=time=>{theoryClock(time);window.BUCadernoVideo?.tempo(yt.id,time)};
  showTime(start);
  const announce=text=>{if(panel)panel.querySelector('[data-theory-status]').textContent=text};
  let theoryTimer;
@@ -5558,6 +5561,9 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
    showTime(next[0]);
   }catch(_){gestures.feedback('Não foi possível avançar')}
  };
+ // Usado pelo caderno digital: avança e alterna no mesmo player, sem remontar.
+ bar.buIrPara=t=>{if(!active()||!ready||failed)return false;try{player.seekTo(t,true);player.playVideo();played=true;advanced=true;ended=false;lastSample=Math.floor(t);persist();showTime(t);return true}catch(_){return false}};
+ bar.buAlternar=()=>{if(!active()||!ready||failed)return null;try{const state=player.getPlayerState();if(state===1||state===3){player.pauseVideo();return 'pausado'}player.playVideo();return 'tocando'}catch(_){return null}};
  print.onclick=()=>{if(ready&&!failed&&active()){flush();buVideoScreenshot(box,bar,player,active,printGallery)}};
  resumeButton.onclick=()=>{if(!previous||!ready||failed||!active())return;try{const duration=player.getDuration();const target=Number.isFinite(duration)&&duration>0?Math.min(previous.time,Math.max(0,duration-1)):previous.time;player.seekTo(target,true);showTime(target);player.playVideo();played=true;advanced=true;ended=false;lastSample=Math.floor(target);persist()}catch(_){toast('Não foi possível retomar o vídeo.')}};
  timeout=setTimeout(fail,20000);
@@ -5574,7 +5580,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
       try{watch()}catch(_){stopTheory('Avanço automático indisponível. Use os horários da lista.')}
      },250);
     }
-    gestures.ready(true);syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000)}},
+    gestures.ready(true);syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000);window.BUCadernoVideo?.pronto(bar)}},
    onPlaybackRateChange:e=>{if(ready&&!failed){
      const auto=restoredTarget!==null&&(e.data===restoredTarget||Date.now()<restoreUntil);
      if(restoredTarget!==null&&(e.data===restoredTarget||Date.now()>=restoreUntil))restoredTarget=null;
@@ -5737,6 +5743,7 @@ function buHubVideoRender(restore=false){
   if(principal)for(const counter of document.querySelectorAll('[data-bu-video-block-count]')){const b=groups.flatMap(g=>g.blocks).find(b=>b.id===counter.dataset.buVideoBlockCount);if(b)counter.textContent=b.entries.filter(watched).length+'/'+b.entries.length}
   const count=flat.filter(v=>!v.skip&&watched(v)).length;$('bu-hub-video-progress').textContent=count+'/'+n+' concluídas';const b=$('bu-hub-vcontinue');b.disabled=!flat.some(v=>!v.skip&&!watched(v));b.textContent=count?'Continuar de onde parei':'Comece por aqui';
  });
+ window.BUCadernoVideo?.montar({workspace,yt,play:()=>playVideo(true)});
  if(restore&&yt&&buVideoResumeRead(yt))buMountVideoPlayer($('bu-hub-player'),yt,e.title,true,false);
 }
 function vidRender(restore=false){return buHubVideoRender(restore)}
@@ -11175,6 +11182,7 @@ window.BUAulaEscrita=window.BUAulaEscritaInit?.({LS,P,QB,simOk,canCorrect,esc,pa
  trilhaItem:id=>vidTrailGroups('principal').flatMap(g=>g.items||[]).find(i=>i.id===id)||null,
  lembrar:(r,t)=>{const f=buGuideFind(window.BUAulaEscrita?.get(r.split('/')[1])?.bloco);if(f)LS.set(BU_GUIDE_BLOCK,f.b[0]);buGuideRemember('trilha',r,t)},
  abrirVideo:id=>buGuideOpen({r:'videos',video:id,block:window.BUAulaEscrita?.get(id)?.bloco})});
+window.BUCadernoVideo=window.BUCadernoVideoInit?.({LS,P,QB,esc,go,hora:buVideoResumeLabel,retomada:buVideoResumeRead});
 // Uma falha do painel não deve impedir o acesso às outras áreas de estudo.
 function buDailyPanel(full){
  try{if(window.BUDaily)return full?window.BUDaily.page():window.BUDaily.home()}
