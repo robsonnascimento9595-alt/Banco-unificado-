@@ -1,0 +1,9 @@
+{
+  "install": "python3 ferramentas/ambiente-gemini.py && node --version",
+  "terminals": [
+    {
+      "name": "Banco Unificado FCC",
+      "command": "python3 ferramentas/ambiente-gemini.py --servir"
+    }
+  ]
+}

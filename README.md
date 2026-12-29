@@ -6,3 +6,11 @@ App de estudos com 540 questões reais de 9 provas da FCC: uma questão por tela
 - **Regras para quem edita (pessoas e IAs):** veja [AGENTS.md](AGENTS.md).
 
 Seu progresso (respostas, marcações, erros) fica salvo no seu aparelho, no navegador.
+
+## Usar o Gemini no celular ou tablet
+
+1. Entre no [Google Antigravity](https://antigravity.google.com/) com uma conta Google pessoal. Crie um projeto remoto e escolha **Adicionar recurso → GitHub**. No aplicativo, escolha **Remote → From GitHub repo**.
+2. Autorize o GitHub e selecione somente `robsonnascimento9595-alt/Banco-unificado-`, com base em `main`. Selecione um modelo Gemini e **Request Review** para revisar ações antes do envio.
+3. Para testar a conexão, peça ao Gemini que confira o último commit, rode `python3 ferramentas/ambiente-gemini.py` e abra a prévia sem editar arquivos. Para testar escrita, peça uma mudança pequena em uma branch separada e confira o resultado no GitHub.
+
+O ambiente inicia uma prévia local e lê as [instruções do projeto](GEMINI.md). A autorização da conta é feita no Google e no GitHub. O projeto dispensa chave de API no app de estudos. [Guia de agentes remotos do Google](https://antigravity.google/docs/remote-agents/?hl=pt-br).
