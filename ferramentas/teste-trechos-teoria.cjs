@@ -117,3 +117,16 @@ for(const id of ids){
  assert.equal(ctx.buTheorySideState(cuts,cuts.at(-1)[1]),null);
 }
 console.log('OK: cronômetro lateral, velocidade e contagem 3-2-1 em todos os trechos, sem contagem no último.');
+
+// Abertura: sempre no Só teoria, de onde parou; intervalo vai para a próxima etapa; teoria encerrada recomeça.
+for(const id of ids){
+ const cuts=ctx.map[id],em=t=>{const v=ctx.buTheoryResume(cuts,t);return [v.index,v.start]};
+ assert.deepEqual(em(undefined),[0,cuts[0][0]]);
+ assert.deepEqual(em(cuts.at(-1)[1]+5),[0,cuts[0][0]]);
+ for(const [i,[a,b]] of cuts.entries()){
+  assert.deepEqual(em(a+3),[i,a+3]);
+  if(cuts[i+1]&&cuts[i+1][0]>b)assert.deepEqual(em(b),[i+1,cuts[i+1][0]]);
+ }
+}
+assert.match(html,/true,false,BU_VIDEO_TEORIA\[yt\.id\]\?0:null\)/);
+console.log('OK: abre no Só teoria e retoma de onde parou.');

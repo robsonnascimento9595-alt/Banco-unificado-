@@ -5525,6 +5525,13 @@ const BU_VIDEO_TEORIA={
 /* Aulas com os cortes reconferidos frase a frase na transcrição do YouTube. */
 const BU_VIDEO_TEORIA_OK={"GcrnrELMGww":"29/12/2026","DP01U65Gntk":"29/12/2026","lUP66GyFVqQ":"29/12/2026","xCNjpGu0iPk":"29/12/2026","XoyVlOOcFrw":"29/12/2026","TN_61qOFBnU":"29/12/2026","Zm6hS-yFArQ":"29/12/2026","2RZhLaAIHqg":"29/12/2026","4L_iNAIsfPU":"29/12/2026","9KrLsj8eM-A":"29/12/2026","LORPekadpq0":"29/12/2026","e9m6Z-Pakrk":"29/12/2026","5Jkh74K6MrE":"29/12/2026","qrM8z353XUY":"29/12/2026","r72-8vgDY7k":"29/12/2026","rIhtn2nl4qE":"29/12/2026","tdbeH_l0YNU":"29/12/2026","Mr4_9nlyngM":"29/12/2026","gmdkDXKLGQM":"29/12/2026","1tsrlLFEs20":"29/12/2026","fgV-9geoZ9M":"29/12/2026","FQxL86ggUpE":"29/12/2026","eggfb-dHrVA":"29/12/2026","Q_BAhCHDEQM":"29/12/2026","nq2ps7o4N40":"29/12/2026","UWJMjKHokjI":"29/12/2026","b1amc7RfWZA":"29/12/2026"};
 function buTheoryIndex(cuts,time){return cuts.findIndex(([,end])=>time<end)}
+/* Etapa em que o Só teoria deve abrir: a que contém (ou vem logo depois de) onde o Robson parou.
+   Sem posição salva, ou com a teoria já terminada, começa pela primeira. */
+function buTheoryResume(cuts,time){
+ if(!cuts?.length)return null;
+ const i=Number.isFinite(time)?buTheoryIndex(cuts,time):0,index=i<0?0:i;
+ return {index,start:i<0||!Number.isFinite(time)?cuts[index][0]:Math.max(cuts[index][0],Math.floor(time))};
+}
 function buTheoryPosition(cuts,t){
  const i=buTheoryIndex(cuts,t);
  if(i<0)return {current:-1,step:'Fim da teoria',range:'',title:''};
@@ -5553,7 +5560,7 @@ function buTheoryHTML(yt){
  const time=buVideoResumeLabel,total=cuts.reduce((sum,[a,b])=>sum+b-a,0);
  return '<section class="bu-theory" aria-label="Trechos de teoria">'+
   '<div class="bu-theory-clock"><span>Agora <b role="timer"></b></span><span data-theory-step></span><span data-theory-range></span><em></em></div>'+
-  '<div class="row"><button type="button" class="btn" data-theory-index="0">▶ Só teoria · '+time(total)+'</button>'+
+  '<div class="row"><button type="button" class="btn" data-theory-resume>▶ Só teoria · '+time(total)+'</button>'+
   '<button class="sm" type="button" data-theory-full hidden>Aula completa</button></div>'+
   '<small role="status" data-theory-status>Avança entre as explicações e pausa no fim.</small>'+
   '<details open><summary>Etapas da teoria ('+cuts.length+')</summary><small>'+(BU_VIDEO_TEORIA_OK[yt.id]?'✓ Cortes conferidos na transcrição em '+BU_VIDEO_TEORIA_OK[yt.id]+'.':'Horários aproximados pelas legendas, ainda não reconferidos.')+' Toque para começar na etapa.</small>'+
@@ -5628,7 +5635,9 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
  if(!box||!yt||!/^[A-Za-z0-9_-]{11}$/.test(yt.id))return;
  buVideoFlushActive();
  const previous=buVideoResumeRead(yt),marks=BU_VIDEO_TEORIA[yt.id],cuts=Number.isInteger(theoryIndex)?marks:null;
- const start=cuts?.[theoryIndex]?.[0]??Math.max(0,Math.floor(resumePlayback&&previous?previous.time:Number(yt.seconds)||0));
+ const retomada=cuts&&resumePlayback?buTheoryResume(cuts,previous?.time):null;
+ if(retomada)theoryIndex=retomada.index;
+ const start=retomada?.start??cuts?.[theoryIndex]?.[0]??Math.max(0,Math.floor(resumePlayback&&previous?previous.time:Number(yt.seconds)||0));
  const panel=box.closest('.bu-video-primary')?.querySelector('.bu-theory');
  if(panel)panel.querySelector('.bu-theory-clock').hidden=false;
  const theoryClock=buTheoryClock(panel,marks),showTime=time=>{theoryClock(time);window.BUCadernoVideo?.tempo(yt.id,time)};
@@ -5637,7 +5646,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
  let theoryTimer;
  if(panel){
   panel.querySelector('[data-theory-full]').hidden=!cuts;
-  announce(cuts?'Só teoria · iniciando…':'Aula completa · use Só teoria para pular as resoluções.');
+  announce(cuts?(autoplay?'Só teoria · iniciando…':'Só teoria · dê play para continuar de '+buVideoResumeLabel(start)+'.'):'Aula completa · use Só teoria para pular as resoluções.');
  }
  const stopTheory=message=>{clearInterval(theoryTimer);theorySide.remove();announce(message)};
  const iframe=document.createElement('iframe'),params=new URLSearchParams({autoplay:autoplay?'1':'0',rel:'0',enablejsapi:'1'});
@@ -5902,12 +5911,15 @@ function buHubVideoRender(restore=false){
   buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume,true,index);
   buVideoCentralizar(workspace,'auto');
  };
+ // Pedido do Robson (29/12/2026): todo play abre no Só teoria, de onde parou. Aula completa só pelo botão próprio.
+ const playPadrao=()=>playVideo(true,yt&&BU_VIDEO_TEORIA[yt.id]?0:null);
  buVideoBotaoCentro(workspace);
+ workspace?.querySelector('[data-theory-resume]')?.addEventListener('click',()=>{buVideoFlushActive();playPadrao()});
  workspace?.querySelectorAll('[data-theory-index]').forEach(btn=>btn.onclick=()=>playVideo(false,Number(btn.dataset.theoryIndex)));
  const full=workspace?.querySelector('[data-theory-full]');
  if(full)full.onclick=()=>{buVideoFlushActive();playVideo(true)};
- $('bu-hub-play')?.addEventListener('click',()=>playVideo(true));
- workspace?.querySelector('.bu-video-resume')?.addEventListener('click',()=>{if(!$('bu-hub-player')?.querySelector('iframe'))playVideo(true)},{once:true});
+ $('bu-hub-play')?.addEventListener('click',playPadrao);
+ workspace?.querySelector('.bu-video-resume')?.addEventListener('click',()=>{if(!$('bu-hub-player')?.querySelector('iframe'))playPadrao()},{once:true});
  const lastButton=$('bu-hub-last-video');lastButton.buRefresh=()=>{const latest=buVideoLatestResume(flat);lastButton.disabled=!latest;lastButton.textContent='Último vídeo'+(latest?' · '+buVideoResumeLabel(latest.resume.time):'')};
  lastButton.onclick=()=>{buVideoFlushActive();const latest=buVideoLatestResume(flat);if(!latest)return;buHubVideoSelection=latest.entry.key;buHubVideoRender();document.querySelector('.bu-video-resume')?.click()};
  $('bu-hub-video-done')?.addEventListener('change',ev=>{
@@ -5919,8 +5931,8 @@ function buHubVideoRender(restore=false){
   if(principal)for(const counter of document.querySelectorAll('[data-bu-video-block-count]')){const b=groups.flatMap(g=>g.blocks).find(b=>b.id===counter.dataset.buVideoBlockCount);if(b)counter.textContent=b.entries.filter(watched).length+'/'+b.entries.length}
   const count=flat.filter(v=>!v.skip&&watched(v)).length;$('bu-hub-video-progress').textContent=count+'/'+n+' concluídas';const b=$('bu-hub-vcontinue');b.disabled=!flat.some(v=>!v.skip&&!watched(v));b.textContent=count?'Continuar de onde parei':'Comece por aqui';
  });
- window.BUCadernoVideo?.montar({workspace,yt,play:()=>playVideo(true)});
- if(restore&&yt&&buVideoResumeRead(yt))buMountVideoPlayer($('bu-hub-player'),yt,e.title,true,false);
+ window.BUCadernoVideo?.montar({workspace,yt,play:playPadrao});
+ if(restore&&yt&&buVideoResumeRead(yt))buMountVideoPlayer($('bu-hub-player'),yt,e.title,true,false,BU_VIDEO_TEORIA[yt.id]?0:null);
 }
 function vidRender(restore=false){return buHubVideoRender(restore)}
 
@@ -5938,7 +5950,7 @@ function vidLibraryRender(){const vs=VIDS.videos,seen=LS.get(P+'vseen',{}),f=LS.
    <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-act="vseen" data-v="${esc(v.id)}" ${seen[v.id]?'checked':''} style="width:20px;height:20px"> Já assisti</label></div></div>`).join('')}`;
   pageWrap('','Videoaulas',vidNav()+body);vidWireNav();$('vlib-retry')?.addEventListener('click',()=>{VIDS=null;videosPage()});const vf=$('vf');if(vf)vf.addEventListener('change',()=>{LS.set(P+'vfil',vf.value);vidRender()})}
 function vidPlay(id){if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;const box=document.querySelector(`.vcard[data-vid="${id}"] .vth`);if(!box)return;
-  box.classList.add('vfr');box.removeAttribute('data-act');buMountVideoPlayer(box,{id},'Vídeo do YouTube')}
+  box.classList.add('vfr');box.removeAttribute('data-act');buMountVideoPlayer(box,{id},'Vídeo do YouTube',true,true,BU_VIDEO_TEORIA[id]?0:null)}
 
 /* ---------- atalhos e indicadores novos ---------- */
 let FCCINC=null;
