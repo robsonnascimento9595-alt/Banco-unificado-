@@ -5580,7 +5580,10 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
       try{watch()}catch(_){stopTheory('Avanço automático indisponível. Use os horários da lista.')}
      },250);
     }
-    gestures.ready(true);syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000);window.BUCadernoVideo?.pronto(bar)}},
+    gestures.ready(true);
+    // Pedido do Robson (29/12/2026): todo vídeo abre no volume máximo do YouTube (100%); os botões e o gesto continuam ajustando.
+    try{player.setVolume(100)}catch(_){}
+    syncVolume();volumeTimer=setInterval(()=>{if(!active()||failed){cleanup();return}if(restorePending)sync(player);syncVolume();sample()},1000);window.BUCadernoVideo?.pronto(bar)}},
    onPlaybackRateChange:e=>{if(ready&&!failed){
      const auto=restoredTarget!==null&&(e.data===restoredTarget||Date.now()<restoreUntil);
      if(restoredTarget!==null&&(e.data===restoredTarget||Date.now()>=restoreUntil))restoredTarget=null;
