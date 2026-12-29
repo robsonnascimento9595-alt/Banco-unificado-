@@ -2092,6 +2092,71 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 #app .bu-course-topic[data-bu-block-tone][aria-current=page] .bu-course-topic-num{background:var(--bu-block-color);border-color:var(--bu-block-color);color:white}
 #app .bu-course-panel[data-bu-block-tone]{border-top:3px solid var(--bu-block-color)}
 
+/* Videoaulas: cabeçalho curto e vídeo com toda a largura da página. */
+#app>main:has(>.bu-vtrail-nav){padding-top:7px}
+#app>main>h2:has(+.bu-vtrail-nav){font-size:17px;line-height:1.2;margin-bottom:5px}
+#app .bu-vtrail-nav{gap:4px;margin-bottom:5px}
+#app .bu-vtrail-nav button{min-height:36px;padding:3px 2px;border-radius:7px}
+#app .bu-vtrail-nav small{margin-top:0;color:var(--mut)}
+@media(min-width:650px){
+ #app .bu-vtrail-nav :is(b,small){display:inline}
+ #app .bu-vtrail-nav small{margin-left:6px}
+}
+#app .bu-vtrail-nav+.bu-studyhub{gap:6px;grid-template-columns:minmax(0,1fr)}
+#app .bu-video-navrow{gap:4px;margin:0}
+#app .bu-video-navrow .sm{flex:1 1 auto;min-width:0;min-height:34px;padding:4px 6px;font-size:12px;line-height:1.15;white-space:normal}
+@media(max-width:520px){
+ #app .bu-video-navrow{display:grid;grid-template-columns:2fr 3fr}
+ #app .bu-video-navrow .sm{font-size:11.5px;padding:3px}
+ #app .bu-video-navrow #bu-hub-vnext{grid-column:1;grid-row:2}
+}
+.bu-video-notes{display:contents}
+.bu-video-workspace{min-width:0;scroll-margin-top:calc(var(--bu-header,60px) + 4px)}
+.bu-video-workspace:not(.bu-video-expanded):has(.bu-video-stage){row-gap:0}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-primary:has(.bu-video-stage){display:contents}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-stage{
+ grid-column:1/-1;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:10px 10px 0 0
+}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-player{order:-1;min-width:0;width:100%;aspect-ratio:16/9}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-player img{position:absolute;inset:0}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-print-gallery{
+ grid-column:1/-1;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:0 0 10px 10px;margin-bottom:8px
+}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-stage~.bu-video-notes{
+ display:block;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden
+}
+@media(max-width:650px){
+ .bu-video-workspace:not(.bu-video-expanded):has(.bu-video-stage){grid-template-columns:minmax(0,1fr)}
+ .bu-video-workspace:not(.bu-video-expanded):has(.bu-video-stage) .bu-video-sidebar{margin-top:8px}
+}
+/* A preferência esquerda/direita move a velocidade dentro da barra inferior. */
+#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-stage>.bu-video-speed{
+ display:flex;flex-flow:row wrap;align-items:center;justify-content:center;gap:4px;padding:5px;
+ border:1px solid var(--line);border-block:0;position:static;width:100%;max-height:none;box-shadow:none;border-radius:0
+}
+#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed :is(.bu-video-speed-controls,.bu-video-seek-controls,.bu-video-volume-controls){
+ display:flex;align-items:center;gap:2px
+}
+#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed button{min-height:36px;min-width:34px;padding:3px 5px;line-height:1.15;font-size:12px;border-radius:7px}
+#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed :is(.bu-speed-step,.bu-volume-step){font-size:18px}
+#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed output{font-size:12px;min-width:38px;white-space:nowrap}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-speed :is([data-speed-step="-1"],[data-volume-step="-10"]){order:-1}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-speed small{order:4}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-docked-right .bu-video-drag{order:1}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-docked-right .bu-video-speed-controls{order:2}
+#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-drag{font-size:0;padding:0}
+.bu-video-workspace:not(.bu-video-expanded) .bu-video-drag:before{content:'⠿';font-size:18px}
+#app .bu-video-workspace:not(.bu-video-expanded) .bu-video-layout-toggle{color:var(--g7);font-weight:800}
+@media(max-width:950px){
+ #app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed :is(.bu-video-resume,.bu-theory-next,.bu-video-layout-toggle){max-width:86px;white-space:normal}
+}
+@media(max-width:650px){
+ #app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed button{padding-inline:4px}
+ #app .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed .bu-video-drag{padding:0}
+ .bu-video-workspace:not(.bu-video-expanded) .bu-video-speed :is(.bu-video-volume-controls,.bu-video-speed-controls,.bu-video-drag){order:-1}
+ .bu-video-workspace:not(.bu-video-expanded) .bu-video-docked-right .bu-video-speed .bu-video-volume-controls{order:-2}
+}
+
 </style>
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
@@ -5072,7 +5137,7 @@ function buVideoLayout(workspace,expanded){
  if(!workspace)return;
  const wasExpanded=workspace.classList.contains('bu-video-expanded');
  workspace.classList.toggle('bu-video-expanded',expanded);
- if(expanded&&!wasExpanded)buSetVideoPanel(workspace.querySelector('.bu-video-speed'),false);
+ if(expanded!==wasExpanded)buSetVideoPanel(workspace.querySelector('.bu-video-speed'),false);
  const toggle=workspace.querySelector('.bu-video-layout-toggle');
  if(toggle){toggle.textContent=expanded?'Sair da tela cheia':'Ampliar vídeo';toggle.setAttribute('aria-expanded',String(!expanded))}
  if(!expanded&&document.fullscreenElement===workspace)document.exitFullscreen?.().catch(()=>{});
@@ -5107,8 +5172,9 @@ function buWireVideoDrag(bar){
   if(save)LS.set(key,{side});
  };
  const toggle=()=>snap(side==='left'?'right':'left',true);
- const beginPreview=()=>{stage.classList.remove('bu-video-docked-left','bu-video-docked-right');stage.classList.add('bu-video-controls-floating')};
+ const beginPreview=()=>{if(stage.closest('.bu-video-workspace'))return;stage.classList.remove('bu-video-docked-left','bu-video-docked-right');stage.classList.add('bu-video-controls-floating')};
  const preview=(x,y)=>{
+  if(stage.closest('.bu-video-workspace'))return;
   const r=stage.getBoundingClientRect(),w=Math.max(0,stage.clientWidth-bar.offsetWidth),h=Math.max(0,stage.clientHeight-bar.offsetHeight);
   const px=w?clamp((x-r.left)/w):0,py=h?clamp((y-r.top)/h):0;
   bar.style.left=(px*100)+'%';bar.style.top=(py*100)+'%';bar.style.transform='translate('+(-px*100)+'%, '+(-py*100)+'%)';
@@ -5634,9 +5700,9 @@ function buHubVideoRender(restore=false){
  const next=flat.find(v=>!v.skip&&!watched(v)),lastVideo=buVideoLatestResume(flat);
  const nextLabel=principal&&flat[current+1]?.block!==e.block&&flat[current+1]?'Próximo bloco ›':'Próxima ›';
  const nav='<div class="bu-video-navrow"><button class="sm" id="bu-hub-vprev" '+(current===0?'disabled':'')+'>‹ Anterior</button><button class="sm" id="bu-hub-vcontinue" '+(!next?'disabled':'')+'>'+(doneCount?'Continuar de onde parei':'Comece por aqui')+'</button><button class="sm" id="bu-hub-last-video" '+(!lastVideo?'disabled':'')+'>Último vídeo'+(lastVideo?' · '+buVideoResumeLabel(lastVideo.resume.time):'')+'</button><button class="sm" id="bu-hub-vnext" '+(current===flat.length-1?'disabled':'')+'>'+nextLabel+'</button></div>';
- pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+buTheoryHTML(yt)+buVideoInfoHTML(e,{principal,library,pb,yt,check,extra,legacyNote,metadata,topic:principal?buGuideFind(e.block.id):null,guideTopic:buGuideFind(LS.get(BU_GUIDE_BLOCK,''))})+'</section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>'+(principal?'Aulas por bloco':'Lista de aulas')+'</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+(principal?'<small class="bu-video-list-help">Ordem do cronograma · numeração reinicia em cada bloco</small>':'')+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
+ pageWrap('videos','Videoaulas',vidNav()+'<div class="bu-studyhub">'+nav+'<div class="bu-video-workspace"><section class="bu-video-primary">'+player+'<div class="bu-video-notes">'+buTheoryHTML(yt)+buVideoInfoHTML(e,{principal,library,pb,yt,check,extra,legacyNote,metadata,topic:principal?buGuideFind(e.block.id):null,guideTopic:buGuideFind(LS.get(BU_GUIDE_BLOCK,''))})+'</div></section><aside class="bu-video-sidebar" id="bu-hub-video-list"><div class="bu-video-sidebar-head"><h3>'+(principal?'Aulas por bloco':'Lista de aulas')+'</h3><small id="bu-hub-video-progress" role="status">'+doneCount+'/'+n+' concluídas</small>'+(principal?'<small class="bu-video-list-help">Ordem do cronograma · numeração reinicia em cada bloco</small>':'')+select+'</div><div class="bu-video-list">'+list+'</div></aside></div><details class="card bu-clean-fold"><summary><b>Orientações da trilha</b></summary><p class="mut">'+esc(warn)+'</p>'+(activeGroup.reason?'<p class="mut">'+esc(activeGroup.reason)+'</p>':'')+pbInfo+'<p class="mut">A marcação é manual e fica salva no Banco Unificado.</p></details></div>');
  vidWireNav();
- const pick=key=>{buHubVideoSelection=key;buHubVideoRender();if(innerWidth<650)document.querySelector('.bu-video-primary')?.scrollIntoView({block:'start'});};
+ const pick=key=>{buHubVideoSelection=key;buHubVideoRender();document.querySelector('.bu-video-workspace')?.scrollIntoView({block:'start'});};
  document.querySelectorAll('[data-hub-video-pick]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.hubVideoPick)));
  $('bu-hub-vprev').onclick=()=>{if(current>0)pick(flat[current-1].key)};
  $('bu-hub-vnext').onclick=()=>{if(current+1<flat.length)pick(flat[current+1].key)};
@@ -5644,10 +5710,17 @@ function buHubVideoRender(restore=false){
  $('bu-hub-vmat')?.addEventListener('change',ev=>{LS.set(P+'vfil',ev.target.value);buHubVideoRender()});
  const workspace=document.querySelector('.bu-video-workspace'),layoutToggle=workspace?.querySelector('.bu-video-layout-toggle');
  const controls=workspace?.querySelector('.bu-video-speed');if(controls){buWireVideoDrag(controls);if(yt)buVideoPrintGallery(controls.parentElement,yt,e.title)}
- layoutToggle?.addEventListener('click',()=>buVideoLayout(workspace,!workspace.classList.contains('bu-video-expanded')));
+ layoutToggle?.addEventListener('click',()=>{
+  const expand=!workspace.classList.contains('bu-video-expanded');
+  buVideoLayout(workspace,expand);
+  if(expand&&!document.fullscreenElement)workspace.requestFullscreen?.().catch(()=>{});
+ });
   let enteredFullscreen=false;workspace?.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===workspace)enteredFullscreen=true;else if(enteredFullscreen&&!document.fullscreenElement){enteredFullscreen=false;buVideoLayout(workspace,false)}});
  if(yt&&BU_VIDEO_TEORIA[yt.id])buTheoryClock(workspace.querySelector('.bu-theory'),BU_VIDEO_TEORIA[yt.id])(buVideoResumeRead(yt)?.time??yt.seconds??0);
- const playVideo=(resume,index=null)=>{buVideoLayout(workspace,true);buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume,true,index);if(workspace?.requestFullscreen&&!document.fullscreenElement)workspace.requestFullscreen().catch(()=>{});};
+ const playVideo=(resume,index=null)=>{
+  buMountVideoPlayer($('bu-hub-player'),yt,e.title,resume,true,index);
+  if(!workspace.classList.contains('bu-video-expanded'))workspace.querySelector('.bu-video-stage')?.scrollIntoView({block:'nearest'});
+ };
  workspace?.querySelectorAll('[data-theory-index]').forEach(btn=>btn.onclick=()=>playVideo(false,Number(btn.dataset.theoryIndex)));
  const full=workspace?.querySelector('[data-theory-full]');
  if(full)full.onclick=()=>{buVideoFlushActive();playVideo(true)};
