@@ -152,3 +152,10 @@ O app também está publicado no Claude. Lá ele usa `window.claude.use(...)` pa
 
 ## Checagem pré-entrega de simulados (20/12/2026)
 Siga a seção **Checagem obrigatória de qualidade pré-entrega** em `PROTOCOLO-QUESTOES-DPE-AM-2027.md` para todo simulado, quiz ou questão inédita. Exigir comentários A–E, destaques exatos, fontes e corte, cobertura, distratores equilibrados, teste de comprimento ≤20% e parecer cruzado real. Nunca marcar aprovação final sem validação independente da versão final.
+
+## Macetes na correção — determinação de Robson (29/12/2026)
+
+- Depois da confirmação e somente quando o gabarito puder ser exibido, mostrar na alternativa correta **Macete para não errar na prova**: associação curta, sonora, visual ou verbal, seguida da regra aplicável. Exemplo aprovado: **OA = O AR vem de fora** (oportunidades e ameaças externas); **FF = Ficam Fechadas dentro de casa** (forças e fraquezas internas).
+- Cada conceito confundível recebe bloco próprio, separado por linha tracejada. Mostre o macete mesmo quando o aluno acerta. Nada de forçar trocadilho ou transformar pista em regra absoluta. Se não houver mnemônico confiável, oferecer uma técnica de resolução identificada como tal e manter macete específico pendente.
+- Aplicar a todas as disciplinas, questões oficiais, treinos e simulados pelo motor compartilhado em `macetes-prova.js`; não alterar gabarito, enunciado, status legislativo, identificação, revisão, histórico nem sincronização. Para novo macete, conferir pertinência ao comando, conceitos, fundamento e corte; preferir exemplos que ajudem a resolver outra questão. Não atribuir os macetes à FCC.
+- O padrão visual é universal, mas a cobertura de associações específicas deve ser medida e ampliada; não declarar revisão individual dos itens apenas por existir o componente. Executar `node ferramentas/teste-macetes-prova.cjs`.
