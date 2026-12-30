@@ -6,14 +6,14 @@ E: Com a finalidade de facilitar o futuro controle do acervo, a chefia de um arq
 - supervisão. || supervisão || supervisionar é acompanhar os executores no dia a dia, o que não ocorreu.
 + organização. || dividir tarefas, formar equipes e fixar relações de autoridade é organizar.
 L: Doutrina administrativa — processo administrativo (PODC), função organização.
-T: Pegadinha: a palavra "controle" está na finalidade. Técnica: risque tudo o que vem depois de "com a finalidade de" e pergunte: qual ação ele realizou? Dividiu e definiu chefia = organização.
+T: Pegadinha: a palavra "controle" está na finalidade. Técnica: isole a expressão de finalidade ("facilitar o futuro controle") e pergunte: qual ação ele realizou? Dividiu e definiu chefia = organização.
 S: <p>Você separa os pedidos em três caixas <b>para</b> conferir melhor depois. O que você fez agora? <b>Separou</b> = organizou. Conferir fica para depois.</p>
 
 # gpodc | Funções administrativas — ação × finalidade | P1 | intermediária
 E: Para permitir o acompanhamento posterior dos resultados, o diretor de uma unidade fixou, em janeiro, as metas do ano e escolheu os meios para alcançá-las. Essa atuação caracteriza a função de
 - controle. || controle || o acompanhamento é a finalidade futura; em janeiro ainda não há resultado a comparar.
 + planejamento. || definir metas e os meios de alcançá-las é planejar, ainda que as metas sirvam depois ao controle.
-- direção. || direção || dirigir é conduzir as pessoas durante a execução, que não começou.
+- direção. || direção || dirigir é conduzir pessoas na realização das tarefas; a ação descrita foi formular metas e meios.
 - organização. || organização || não houve divisão de tarefas nem distribuição de recursos.
 - departamentalização. || departamentalização || é agrupar atividades em órgãos, o que não ocorreu.
 L: Doutrina administrativa — função planejamento.
@@ -29,7 +29,7 @@ E: Durante um mutirão de atendimento, a coordenadora reuniu os servidores, escl
 - avaliação. || avaliação || ninguém teve o desempenho medido na situação descrita.
 L: Doutrina administrativa — função direção (liderança, comunicação e motivação).
 T: Pegadinha: "plano" e "cumprido" sugerem planejamento e controle. Técnica: o alvo da ação foram pessoas (reuniu, esclareceu, incentivou) = direção.
-S: <p>Regra rápida: mexeu com <b>gente trabalhando</b> (orientou, animou, tirou dúvida) = <b>direção</b>.</p>
+S: <p>Regra rápida: <b>orientou, incentivou e esclareceu dúvidas da equipe</b> = direção. Distribuir pessoas em equipes seria organização; medir desempenho, controle.</p>
 
 # gpodc | Funções administrativas — controle | P1 | básica
 E: O gestor comparou o prazo médio de resposta com o padrão fixado, identificou atraso e determinou o ajuste da etapa de triagem. A sequência de ações corresponde à função administrativa de
@@ -81,7 +81,7 @@ E: Uma central de atendimento acompanha os chamados em tempo real e corrige as f
 - posterior. || posterior || o posterior ocorre depois de concluída a atividade.
 - preventivo. || preventivo || prevenir é agir antes; aqui a correção se dá durante a prestação.
 + simultâneo. || ocorre durante a execução; também é chamado de concomitante ou concorrente.
-- por retroação. || retroação || retroação (feedback) trabalha com resultado já encerrado.
+- por retroação. || retroação || na classificação quanto ao momento, feedback (controle posterior) avalia resultados após a atividade; aqui a medição ocorre durante o serviço.
 L: Doutrina administrativa — controle quanto ao momento.
 T: Pegadinha: corrigir falha lembra controle posterior. Técnica: ache a palavra de tempo. "Enquanto" = simultâneo.
 S: <p><b>Antes</b> = preliminar. <b>Durante</b> = simultâneo. <b>Depois</b> = posterior.</p>
@@ -117,7 +117,7 @@ E: Um servidor recebe ordens, sobre a mesma tarefa, de dois chefes distintos, co
 + unidade de comando. || cada subordinado deve receber ordens de um único superior.
 L: Doutrina administrativa — Teoria Clássica, princípios de Henri Fayol.
 T: Pegadinha: unidade de comando × unidade de direção. Técnica: comando olha o empregado (um chefe); direção olha o objetivo (um plano).
-S: <p><b>Comando</b>: 1 pessoa, 1 chefe. <b>Direção</b>: 1 objetivo, 1 plano.</p>
+S: <p><b>Comando</b>: 1 subordinado, 1 superior. <b>Direção</b>: 1 chefe e 1 plano para atividades com o mesmo objetivo.</p>
 
 # gpodc | Organização — delegação | P2 | intermediária
 E: O gestor atribui a um subordinado a autoridade necessária para executar determinada tarefa e continua a responder pelo resultado perante seus superiores. Esse processo é conhecido como
@@ -176,11 +176,11 @@ S: <p>O entregador <b>executa</b>. Quem fica no painel contando as entregas do d
 
 # gpodc | Funções administrativas — correção × ação futura | P1 | difícil
 E: Um relatório de controle apontou a falta de capacitação como causa de atrasos. Diante disso, a direção estabeleceu objetivos, prazos e etapas de um programa de treinamento para o próximo exercício. Ao elaborar esse programa, a direção exerceu predominantemente a função de
-- controle, pois o relatório apontou os desvios. || controle || o controle terminou no relatório; a ação perguntada é elaborar o programa.
+- controle, pois o relatório apontou os desvios. || controle || o relatório é uma etapa do controle; o comando delimita a ação posterior de formular o programa, que é planejamento.
 - direção, pois o treinamento envolve as pessoas. || direção || as pessoas ainda não estão sendo treinadas nem conduzidas; há apenas o programa.
 - organização, pois o programa será dividido em etapas. || organização || etapas e prazos futuros compõem o plano; não houve divisão de cargos ou recursos.
 + planejamento, pois definiu objetivos e etapas. || fixar objetivos, prazos e etapas futuras é planejar.
-- controle, pois o programa corrige uma falha constatada. || controle || corrigir é a finalidade; o ato praticado foi programar ações futuras.
+- controle, pois o programa corrige uma falha constatada. || controle || a ação corretiva pode integrar o controle, mas a questão delimita a formulação do programa de capacitação, que é planejamento.
 L: Doutrina administrativa — integração entre controle e planejamento.
 T: Pegadinha: o controle alimenta o novo planejamento. Técnica: leia o comando final ("ao elaborar esse programa") e classifique só essa ação.
 S: <p>O simulado mostrou que você errou muito em LC 80 (<b>controle</b>). Montar o cronograma para estudar LC 80 em janeiro é <b>planejamento</b>.</p>
@@ -232,7 +232,7 @@ S: <p><b>I ✔</b> fixou meta = planejar.</p><p><b>II ✘</b> designou = organiz
 
 # gpodc | Níveis de planejamento | P1 | difícil
 E: A partir do plano institucional para cinco anos, a diretoria de atendimento elaborou o programa anual da sua área, com metas e recursos próprios, que depois será desdobrado em escalas semanais pelos supervisores. O programa elaborado pela diretoria corresponde ao planejamento
-+ tático, por abranger uma área da organização. || abrange uma área, tem médio prazo e liga o plano geral às tarefas.
++ tático, por abranger uma área da organização. || abrange uma área e liga o plano geral às tarefas; o horizonte costuma ser intermediário, mas não é um prazo fixo.
 - estratégico, por derivar do plano institucional. || estratégico || estratégico é o plano de cinco anos, que abrange toda a instituição.
 - operacional, por ser desdobrado em escalas. || operacional || operacionais são as escalas semanais dos supervisores.
 - normativo, por fixar regras para os supervisores. || normativo || o programa fixa metas e recursos, e não um nível normativo dessa classificação.
