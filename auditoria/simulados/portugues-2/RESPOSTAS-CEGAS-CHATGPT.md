@@ -1,0 +1,3 @@
+# Resolução cega — ChatGPT — 2026-12-29
+
+001 B (alívio, peso inalterado); 002 D (valor atribuído aos papéis); 003 C (documentos não dormem literalmente); 004 D (alusão intertextual); 005 B (voz da personagem e narrador misturadas); 006 E (mais-que-perfeito composto); 007 A (comissão, singular, futuro do pretérito); 008 B (sujeito posposto); 009 A (a- + manhã + -ecer); 010 C (substantivo + adjetivo; ambos variam); 011 D (cada um, singular); 012 E (os, la após R, no após terminação nasal); 013 E (proparoxítonas); 014 C (autoescola, micro-ondas, reeleição); 015 A (cujo concorda com irmão e rejeita artigo); 016 B (concessão reduzida); 017 A (condição para atendimento).

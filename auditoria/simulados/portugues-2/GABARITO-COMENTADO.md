@@ -28,7 +28,7 @@ Fundamento: Texto I, 1º parágrafo.
 
 - (A) Errada: está em sentido próprio: solicitou.
 - (B) Errada: está em sentido próprio: aguardou.
-- (C) Correta: papéis não dormem: o verbo indica que estavam guardados e esquecidos.
+- (C) Correta: papéis não dormem: o verbo indica que estavam guardados, como se repousassem; o texto não afirma que foram esquecidos.
 - (D) Errada: está em sentido próprio.
 - (E) Errada: está em sentido próprio.
 
@@ -50,8 +50,8 @@ Fundamento: Teoria do texto — intertextualidade por alusão.
 
 - (A) Errada: no direto, a fala vem marcada, em geral por travessão ou aspas.
 - (B) Correta: o pensamento da personagem aparece dentro da narração, em terceira pessoa.
-- (C) Errada: no indireto há verbo de dizer seguido de "que".
-- (D) Errada: o trecho não apresenta as marcas de nenhum dos dois.
+- (C) Errada: no indireto, normalmente a fala ou o pensamento é subordinado a um verbo de elocução; pode ser introduzido por "que", "se" ou interrogativo.
+- (D) Errada: o trecho funde as vozes na narração; não alterna duas falas de tipos distintos.
 - (E) Errada: não é tipo de discurso relatado.
 
 Compare com "disse que não havia pressa", no mesmo parágrafo: ali há verbo de dizer + "que", logo é indireto.
@@ -65,7 +65,7 @@ Fundamento: Teoria da narrativa — discurso direto, indireto e indireto livre.
 - (D) Errada: indica ação em curso, e não anterior.
 - (E) Correta: é a forma composta do mais-que-perfeito do indicativo.
 
-Terminou em -RA sem ser futuro? Troque por "tinha + particípio".
+Confira a forma e o contexto: guardara é ação anterior a outra passada; equivale a tinha guardado.
 Fundamento: Gramática normativa — pretérito mais-que-perfeito simples e composto.
 
 **7. A** — `dpe27-port2-claude-007` · Transposição para a voz ativa · P1 · intermediária (estimada)
@@ -92,7 +92,7 @@ Fundamento: Gramática normativa — sujeito posposto.
 
 **9. A** — `dpe27-port2-claude-009` · Formação de palavras · P2 · difícil (estimada)
 
-- (A) Correta: não existem "amanhã" + "-ecer" isolado nem "manhecer": os afixos entram juntos.
+- (A) Correta: na análise morfológica consagrada, a- e -ecer se acrescentam conjuntamente à base manhã; não há etapa intermediária na formação usual do verbo.
 - (B) Errada: existem "infeliz" e "felizmente": os afixos não são simultâneos.
 - (C) Errada: é composição por aglutinação: plano + alto.
 - (D) Errada: é composição por justaposição.
@@ -109,7 +109,7 @@ Fundamento: Gramática normativa — processos de formação de palavras.
 - (D) Errada: numeral e substantivo variam: segundas-feiras.
 - (E) Errada: "voz" faz o plural "vozes": porta-vozes.
 
-Descubra a classe de cada parte. Verbo e advérbio não variam; substantivo, adjetivo e numeral variam.
+Descubra a classe de cada parte. Neste conjunto, verbo e advérbio ficam invariáveis; substantivo, adjetivo e numeral variam conforme a formação do composto.
 Fundamento: Gramática normativa — plural dos substantivos compostos.
 
 **11. D** — `dpe27-port2-claude-011` · Concordância verbal — partitivos e indefinidos · P1 · difícil (estimada)
@@ -127,22 +127,22 @@ Fundamento: Gramática normativa — concordância com pronome indefinido no sin
 
 - (A) Errada: "lhe" substitui objeto indireto.
 - (B) Errada: depois de -R usa-se -LA; depois de som nasal, -NO.
-- (C) Errada: depois de vogal não se usa a forma "los".
+- (C) Errada: depois de vogal oral, como em guardava, usa-se os, não los.
 - (D) Errada: depois de som nasal, a forma é "no".
 - (E) Correta: cada pronome assume a forma pedida pelo final do verbo.
 
-Olhe a última letra do verbo: vogal, -O; -R, -S, -Z, corta e põe -LO; -M, -ÃO, -ÕE, põe -NO.
+Observe o final do verbo: vogal oral, o/a/os/as; r, s, z, suprimem-se e entra l; terminação nasal, acrescenta-se n.
 Fundamento: Gramática normativa — formas dos pronomes oblíquos átonos.
 
 **13. E** — `dpe27-port2-claude-013` · Acentuação gráfica · P2 · intermediária (estimada)
 
-- (A) Errada: é oxítona; as outras são paroxítonas terminadas em L.
-- (B) Errada: é oxítona; as outras são paroxítonas.
-- (C) Errada: tem ditongo aberto em oxítona; as outras têm hiato.
-- (D) Errada: tem hiato; as outras têm ditongo aberto.
+- (A) Errada: café é oxítona terminada em e; automóvel e possível são paroxítonas terminadas em l.
+- (B) Errada: você é oxítona terminada em e; órgão e nível são paroxítonas, com terminações diferentes.
+- (C) Errada: herói tem ditongo aberto tônico final; saída e país têm i tônico em hiato.
+- (D) Errada: saúde tem u tônico em hiato; céu e chapéu têm ditongos abertos tônicos.
 - (E) Correta: todas são proparoxítonas.
 
-Ache a sílaba forte de cada uma. A intrusa costuma ser a do meio.
+Ache a sílaba forte de cada uma. Compare a posição e a terminação da sílaba tônica, e verifique hiato ou ditongo.
 Fundamento: Ortografia oficial — regras de acentuação gráfica.
 
 **14. C** — `dpe27-port2-claude-014` · Emprego do hífen · P2 · difícil (estimada)
@@ -153,8 +153,8 @@ Fundamento: Ortografia oficial — regras de acentuação gráfica.
 - (D) Errada: o prefixo "re" se junta sem hífen: reeleição.
 - (E) Errada: as três formas estão incorretas.
 
-Compare a última letra do prefixo com a primeira da palavra. Exceção para guardar: re- e co- juntam sempre.
-Fundamento: Acordo Ortográfico da Língua Portuguesa — emprego do hífen.
+Compare a última letra do prefixo com a primeira da palavra. Na junção de vogais, re- e co- aglutinam-se mesmo quando a vogal é igual (reeleição, coorganizar); há outras condições de hífen, como h inicial.
+Fundamento: Acordo Ortográfico da Língua Portuguesa, Decreto 6.583/2008, Base XVI, itens 1º e 2º; Manual de Comunicação do Senado, Hífen.
 
 **15. A** — `dpe27-port2-claude-015` · Pronome relativo "cujo" e "onde" · P1 · difícil (estimada)
 
@@ -181,10 +181,10 @@ Fundamento: Gramática normativa — conjunções e locuções concessivas.
 **17. A** — `dpe27-port2-claude-017` · Conectivos — condição · P1 · intermediária (estimada)
 
 - (A) Correta: equivale a "se apresentar" ou "contanto que apresente".
-- (B) Errada: seria com o verbo no indicativo: desde que chegou.
+- (B) Errada: o valor temporal marca o início de um intervalo, como em "desde que chegou"; aqui, a apresentação é requisito.
 - (C) Errada: a apresentação não é o motivo, e sim o requisito.
 - (D) Errada: não há quebra de expectativa.
 - (E) Errada: não indica objetivo.
 
-"Desde que" tem dois valores. Com subjuntivo, condição; com indicativo, tempo.
+Neste período, "desde que" equivale a "contanto que": condição. Para tempo, procure o início de um intervalo (desde que chegou).
 Fundamento: Gramática normativa — locuções conjuntivas condicionais.
