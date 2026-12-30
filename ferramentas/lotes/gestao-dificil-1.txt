@@ -1,0 +1,189 @@
+# gqual | Governança × gestão | P2 | difícil
+E: Em um órgão público, a instância superior avaliou as necessidades da população, definiu as diretrizes e passou a monitorar os resultados. As unidades, por sua vez, planejaram e executaram as ações. As atuações da instância superior e das unidades correspondem, respectivamente, a
+- gestão e governança. || gestão e governança || a ordem está invertida.
+- governança e governabilidade. || governabilidade || é a condição política de governar, com apoio da sociedade.
+- governabilidade e gestão estratégica. || governabilidade || avaliar, direcionar e monitorar são funções de governança.
+- gestão e accountability. || accountability || é a prestação de contas com responsabilização.
++ governança e gestão. || governança avalia, direciona e monitora; gestão planeja, executa, controla e age.
+L: Tribunal de Contas da União — Referencial Básico de Governança Organizacional.
+T: Decore os trios: governança = avaliar, direcionar, monitorar. Gestão = planejar, executar, controlar, agir. "Monitorar" é de cima; "controlar" é de quem executa.
+S: <p><b>Governança</b>: o dono define para onde a empresa vai e acompanha. <b>Gestão</b>: o gerente faz acontecer.</p>
+
+# gqual | Governabilidade × governança | P2 | difícil
+E: Um governo dispõe de quadros técnicos, recursos e processos bem estruturados, mas perdeu o apoio do Legislativo e da sociedade e não consegue aprovar suas políticas. A situação revela, de modo mais direto, crise de
+- governança. || governança || a capacidade técnica e administrativa está preservada.
+- eficiência. || eficiência || não se trata de relação entre recursos e resultados.
++ governabilidade. || faltam as condições políticas de legitimidade e apoio para governar.
+- accountability. || accountability || o problema não é a falta de prestação de contas.
+- transparência. || transparência || o enunciado não aponta falta de informação ao público.
+L: Doutrina administrativa — governabilidade e governança.
+T: Governabilidade = condição política (apoio). Governança = capacidade de executar (técnica). O enunciado elogia a técnica para você marcar governança.
+S: <p>Tem carro, gasolina e motorista (<b>governança</b>). Mas ninguém deixa sair da garagem: falta <b>governabilidade</b>.</p>
+
+# gqual | Accountability horizontal × vertical | P2 | difícil
+E: O Tribunal de Contas julga irregulares as contas de um gestor e, em outro momento, os eleitores deixam de reeleger o governante. Os dois casos exemplificam, respectivamente, accountability
+- vertical e horizontal. || vertical e horizontal || a ordem está invertida.
+- social e institucional. || social e institucional || controle por órgão estatal não é social.
+- horizontal e institucional. || institucional || o voto é o exemplo clássico da vertical.
++ horizontal e vertical. || entre órgãos do Estado; do cidadão sobre o governante.
+- vertical e social. || vertical e social || o Tribunal de Contas atua no plano horizontal.
+L: Doutrina administrativa — accountability (O'Donnell).
+T: Horizontal = órgão controla órgão, no mesmo plano. Vertical = povo controla governante, pelo voto.
+S: <p>Colega fiscal ao lado = <b>horizontal</b>. Eleitor embaixo cobrando quem está em cima = <b>vertical</b>.</p>
+
+# gqual | Ferramentas da qualidade | P2 | intermediária
+E: Para identificar os poucos motivos responsáveis pela maior parte das reclamações, a equipe ordenou as causas em barras, da mais frequente para a menos frequente, com a linha de percentual acumulado. A ferramenta utilizada foi o
+- diagrama de Ishikawa. || Ishikawa || organiza causas por categorias, em forma de espinha de peixe.
++ gráfico de Pareto. || separa os poucos vitais dos muitos triviais.
+- fluxograma vertical. || fluxograma || representa a sequência do processo.
+- diagrama de dispersão. || dispersão || mostra a relação entre duas variáveis.
+- histograma comum. || histograma || mostra a distribuição de frequência de dados contínuos, sem ordenar causas.
+L: Doutrina administrativa — ferramentas da qualidade.
+T: Pegadinha: o histograma também tem barras. Barras em ordem decrescente + linha acumulada = Pareto.
+S: <p><b>Pareto</b>: 80% da dor de cabeça vem de 20% das causas. <b>Ishikawa</b>: espinha de peixe, para achar a causa.</p>
+
+# gqual | Ciclo PDCA — identificação da fase | P2 | difícil
+E: Após testar um novo formulário em uma única unidade e confirmar que os resultados superaram a meta, a direção padronizou o uso do formulário em todas as unidades. No ciclo PDCA, a padronização corresponde à fase
+- Plan. || Plan || o planejamento ocorreu antes do teste.
+- Do. || Do || a execução em pequena escala foi o teste.
+- Check. || Check || a verificação foi a comparação com a meta.
+- Study. || Study || é variação do nome da terceira fase, de verificação.
++ Act. || agir: padronizar o que deu certo ou corrigir o que falhou.
+L: Doutrina administrativa — ciclo PDCA (Shewhart e Deming).
+T: Padronizar parece "executar", mas vem depois da verificação. Deu certo e virou padrão = Act.
+S: <p><b>P</b>laneja, <b>D</b>esenvolve o teste, <b>C</b>onfere, <b>A</b>dota (ou ajusta).</p>
+
+# gpess | Motivação — Herzberg | P2 | difícil
+E: Em uma unidade, a chefia aumentou os salários e melhorou as instalações. Os servidores deixaram de reclamar, mas não demonstraram maior entusiasmo com o trabalho. À luz da teoria dos dois fatores, o resultado
+- contraria a teoria, pois o salário é fator motivacional. || contraria || para Herzberg, salário é fator higiênico.
+- contraria a teoria, pois as instalações deveriam gerar satisfação. || contraria || instalações são fatores extrínsecos, higiênicos.
++ confirma a teoria, pois fatores higiênicos evitam a insatisfação. || a ausência de insatisfação não equivale à satisfação.
+- confirma a teoria, pois os fatores motivacionais são externos ao cargo. || externos ao cargo || os motivacionais são intrínsecos, ligados ao conteúdo do cargo.
+- é estranho à teoria, que trata da hierarquia das necessidades humanas. || hierarquia das necessidades || essa é a teoria de Maslow.
+L: Doutrina administrativa — teoria dos dois fatores (Herzberg).
+T: Guarde: o contrário de insatisfação é "não insatisfação", e não satisfação. As erradas trocam a natureza dos fatores.
+S: <p><b>Higiênico</b> é como limpeza: se falta, incomoda; se tem, ninguém aplaude. O que anima é <b>reconhecimento, desafio e crescimento</b>.</p>
+
+# gpess | Motivação — teorias X e Y | P2 | intermediária
+E: Um gestor controla de perto cada tarefa por acreditar que as pessoas, em geral, evitam o trabalho e precisam de vigilância e ameaça de punição. Segundo McGregor, essa concepção corresponde à teoria
++ X, que supõe aversão ao trabalho. || justifica controle rígido e direção autocrática.
+- Y, que vê o trabalho como natural. || Y || a teoria Y supõe pessoas capazes de autodireção.
+- Z, que valoriza o emprego duradouro. || Z || é a teoria de Ouchi, baseada na experiência japonesa.
+- da equidade, que compara recompensas. || equidade || é a teoria de Adams.
+- da expectativa, que valoriza a recompensa. || expectativa || é a teoria de Vroom.
+L: Doutrina administrativa — teorias X e Y (Douglas McGregor).
+T: X = visão negativa das pessoas. Y = visão positiva. Não confunda com a teoria Z, de outro autor.
+S: <p><b>X</b> = braços cruzados: "ninguém quer trabalhar". <b>Y</b> = braços para cima: "deixa comigo".</p>
+
+# gpess | Motivação — teoria da equidade | P2 | difícil
+E: Uma servidora reduz seu empenho ao perceber que um colega, com o mesmo cargo e contribuição semelhante, recebe reconhecimento maior. A explicação mais adequada para esse comportamento é oferecida pela teoria
+- das necessidades, de Maslow. || Maslow || trata da hierarquia de necessidades, sem comparação entre colegas.
++ da equidade, de Adams. || a pessoa compara a relação entre esforço e recompensa com a dos outros.
+- dos dois fatores, de Herzberg. || Herzberg || separa fatores higiênicos e motivacionais.
+- das necessidades adquiridas, de McClelland. || McClelland || trata de realização, poder e afiliação.
+- do estabelecimento de metas, de Locke. || Locke || trata de metas claras e desafiadoras.
+L: Doutrina administrativa — teoria da equidade (Stacy Adams).
+T: Palavra-chave: comparação com o colega. Só a equidade trabalha com isso.
+S: <p>Mesmo serviço, elogio só para o outro. Eu <b>comparo</b> e desanimo. Isso é <b>equidade</b>.</p>
+
+# gpess | Liderança situacional | P2 | difícil
+E: Um servidor demonstra alguma disposição para a tarefa, mas ainda não a domina. No modelo situacional de Hersey e Blanchard, o estilo indicado para um liderado com alguma disposição e baixa competência é o que combina
+- pouca orientação para a tarefa e pouco apoio. || pouca orientação || é delegar, indicado para quem tem competência e disposição.
+- pouca orientação para a tarefa e muito apoio. || pouca orientação || é participar, para quem tem competência e pouca segurança.
+- nenhuma orientação para a tarefa e nenhum apoio. || nenhuma || o modelo não prevê ausência de liderança.
+- pouco apoio e decisões tomadas pelo próprio liderado. || pouco apoio || decisão do liderado é traço da delegação.
++ muita orientação para a tarefa e muito apoio. || é o estilo de persuadir (vender), próprio desse estágio intermediário.
+L: Doutrina administrativa — liderança situacional (Hersey e Blanchard).
+T: Falta saber = precisa de orientação. Tem vontade = vale a pena apoiar. À medida que a pessoa amadurece, a orientação diminui.
+S: <table><tr><th>Liderado</th><th>Estilo</th></tr><tr><td>não sabe e não quer</td><td>determinar</td></tr><tr><td><b>não sabe, mas quer</b></td><td><b>persuadir</b></td></tr><tr><td>sabe, mas está inseguro</td><td>participar</td></tr><tr><td>sabe e quer</td><td>delegar</td></tr></table>
+
+# gpess | Avaliação de desempenho — vícios | P2 | difícil
+E: Para evitar conflitos com a equipe, uma chefia atribui notas altas a todos os servidores, independentemente do desempenho de cada um. O vício de avaliação caracterizado é
+- o efeito halo. || halo || é generalizar a partir de uma única característica da pessoa.
++ a leniência. || é a benevolência excessiva: todos recebem notas altas.
+- a tendência central. || tendência central || é concentrar as notas no ponto médio.
+- o efeito de recenticidade. || recenticidade || é avaliar só pelos fatos mais recentes.
+- a severidade. || severidade || é o oposto: todos recebem notas baixas.
+L: Doutrina administrativa — vícios da avaliação de desempenho.
+T: Halo: uma pessoa, uma qualidade contamina o resto. Leniência: todas as pessoas, notas altas. Veja se o erro é sobre um ou sobre todos.
+S: <p>Professor <b>bonzinho</b> que dá 10 para a turma toda = <b>leniência</b>. Professor que dá 5 para todos = <b>tendência central</b>.</p>
+
+# gpess | Avaliação de desempenho — métodos | P2 | intermediária
+E: O método de avaliação de desempenho em que o avaliador registra apenas os comportamentos excepcionais, muito positivos ou muito negativos, denomina-se
++ incidentes críticos. || registra os extremos do comportamento.
+- escala gráfica. || escala gráfica || usa fatores e graus previamente definidos.
+- escolha forçada. || escolha forçada || usa blocos de frases entre as quais se deve escolher.
+- pesquisa de campo. || pesquisa de campo || é feita por entrevistas com especialista em recursos humanos.
+- comparação aos pares. || comparação aos pares || compara os empregados dois a dois.
+L: Doutrina administrativa — métodos tradicionais de avaliação de desempenho.
+T: "Excepcionais" ou "extremos" = incidentes críticos. Ele ignora o desempenho normal do dia a dia.
+S: <p>Só anota o <b>golaço</b> e o <b>gol contra</b>.</p>
+
+# gpess | Cultura organizacional — níveis | P2 | difícil
+E: Em uma repartição, o código de ética afixado na parede afirma que a cooperação é prioridade. No modelo de Edgar Schein, a afirmação contida no código situa-se no nível
+- dos artefatos visíveis. || artefatos || o quadro é visível, mas a pergunta é sobre a afirmação que ele contém.
++ dos valores expostos e compartilhados. || são as crenças declaradas e as justificativas conscientes.
+- dos pressupostos básicos. || pressupostos || são crenças inconscientes, tidas como óbvias e não escritas.
+- do clima organizacional percebido. || clima || não é nível da cultura no modelo de Schein.
+- das normas informais compartilhadas pelo grupo. || normas informais || o código é declaração formal.
+L: Doutrina administrativa — níveis da cultura organizacional (Edgar Schein).
+T: O papel na parede é artefato; o que está escrito nele é valor declarado. Leia o que o comando pergunta.
+S: <table><tr><th>Nível</th><th>Exemplo</th></tr><tr><td>Artefato</td><td>o que se <b>vê</b></td></tr><tr><td><b>Valor</b></td><td>o que se <b>diz</b></td></tr><tr><td>Pressuposto</td><td>o que nem se percebe</td></tr></table>
+
+# gmod | Modelos — características mistas | P2 | difícil
+E: Considere as características: I. controle rígido e prévio dos processos; II. confusão entre o público e o privado; III. controle dos resultados e foco no cidadão. Elas correspondem, respectivamente, aos modelos
+- gerencial, patrimonialista e burocrático. || gerencial || controle prévio de processos é traço burocrático.
+- patrimonialista, burocrático e gerencial. || patrimonialista, burocrático || os dois primeiros estão invertidos.
++ burocrático, patrimonialista e gerencial. || processo, confusão patrimonial e resultado.
+- burocrático, gerencial e patrimonialista. || gerencial e patrimonialista || os dois últimos estão invertidos.
+- gerencial, burocrático e patrimonialista. || gerencial, burocrático || nenhuma das três correspondências está correta.
+L: Doutrina administrativa — modelos de Administração Pública; Plano Diretor da Reforma do Aparelho do Estado (1995).
+T: Não siga a ordem histórica automática. Classifique cada item pela palavra-chave: processo, confusão, resultado.
+S: <p><b>Processo</b> = burocrático. <b>"O que é público é meu"</b> = patrimonialista. <b>Resultado</b> = gerencial.</p>
+
+# gmod | Modelo gerencial × burocrático | P2 | difícil
+E: O modelo gerencial de Administração Pública, em relação ao modelo burocrático,
+- rompe com todos os princípios, inclusive o do mérito na admissão. || rompe com todos || o gerencial se apoia no burocrático e conserva o mérito.
+- mantém a ênfase no controle prévio dos procedimentos e das normas internas. || mantém a ênfase || a ênfase passa ao controle posterior de resultados.
+- elimina os controles, em favor da liberdade do administrador público. || elimina os controles || o controle muda de foco, mas não desaparece.
++ conserva alguns de seus princípios, com foco no controle de resultados. || flexibiliza a burocracia, mas mantém mérito, carreira e impessoalidade.
+- retoma a noção patrimonialista de uso particular dos bens públicos. || retoma || a impessoalidade é preservada.
+L: Plano Diretor da Reforma do Aparelho do Estado (1995).
+T: Desconfie de "todos", "elimina", "rompe". O gerencial corrige a burocracia, não a joga fora.
+S: <p>É uma <b>reforma</b> da casa, não uma demolição. O alicerce (concurso, impessoalidade) fica.</p>
+
+# gorc | Princípios orçamentários — caso | P1 | difícil
+E: A lei orçamentária de um Estado registrou apenas o valor líquido de determinada receita, já deduzida a parcela a ser transferida aos Municípios. A prática contraria, de modo direto, o princípio
++ do orçamento bruto. || receitas e despesas constam pelos totais, vedadas deduções.
+- da unidade orçamentária. || unidade || exige um só orçamento por ente.
+- da exclusividade. || exclusividade || proíbe matéria estranha à receita e à despesa.
+- da anualidade. || anualidade || refere-se ao período de vigência.
+- da não afetação. || não afetação || trata da vinculação da receita de impostos.
+L: Lei nº 4.320/1964, art. 6º.
+F: l4320
+T: Universalidade = todas as receitas. Orçamento bruto = pelo valor cheio. Se a receita está lá, mas descontada, é o bruto.
+S: <p>Salário de 3.000 com desconto de 500: escreva <b>3.000</b> na receita e 500 na despesa. Nada de lançar só 2.500.</p>
+
+# gorc | LOA — exceções à exclusividade | P1 | difícil
+E: Segundo a Constituição Federal, NÃO contraria o princípio da exclusividade a inclusão, na lei orçamentária anual, de dispositivo que
+- crie cargos na estrutura de uma secretaria. || crie cargos || é matéria estranha à receita e à despesa.
+- altere a alíquota de imposto de competência estadual. || altere a alíquota || matéria tributária exige lei própria.
+- autorize a abertura de créditos especiais. || créditos especiais || a exceção alcança os suplementares, e não os especiais.
++ autorize a abertura de créditos suplementares. || é exceção expressa do art. 165, § 8º.
+- modifique o regime jurídico dos servidores. || regime jurídico || é matéria estranha à lei orçamentária.
+L: Constituição Federal, art. 165, § 8º.
+F: cf
+T: Pegadinha fina: suplementar × especial. As exceções são duas: créditos suplementares e operações de crédito, ainda que por antecipação de receita.
+S: <p><b>Suplementar</b> reforça o que já existe: pode. <b>Especial</b> cria despesa nova: não pode vir na LOA.</p>
+
+# gorc | PPA, LDO e LOA | P1 | difícil
+E: Estabelecer, de forma regionalizada, as diretrizes, objetivos e metas para as despesas de capital, e compreender as metas e prioridades da Administração, orientando a elaboração do orçamento anual, são conteúdos, respectivamente, segundo a Constituição Federal,
++ do PPA e da LDO. || art. 165, §§ 1º e 2º.
+- da LOA e da LDO. || LOA || a LOA compreende os orçamentos fiscal, de investimento e da seguridade social.
+- da LDO e do PPA. || LDO e do PPA || a ordem está invertida.
+- do PPA e da LOA. || LOA || quem orienta a elaboração da LOA é a LDO.
+- da LDO e da LOA. || LDO e da LOA || as duas correspondências estão erradas.
+L: Constituição Federal, art. 165, §§ 1º, 2º e 5º.
+F: cf
+T: Siglas de memória: PPA = DOM (diretrizes, objetivos, metas) regionalizado. LDO = MP (metas e prioridades).
+S: <p><b>PPA</b> = <b>DOM</b>. <b>LDO</b> = <b>MP</b>. <b>LOA</b> = dinheiro do ano.</p>

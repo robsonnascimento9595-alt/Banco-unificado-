@@ -8340,7 +8340,22 @@
       "b) (Alínea acrescida pela Emenda Constitucional de Revisão nº 3, de 1994, e revogada pela Emenda Constitucional nº 131, de 2023)",
       "§ 5º A renúncia da nacionalidade, nos termos do inciso II do § 4º deste artigo, não impede o interessado de readquirir sua nacionalidade brasileira originária, nos termos da lei. (Parágrafo acrescido pela Emenda Constitucional nº 131, de 2023)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Quem é brasileiro nato, naturalizado e quando se perde a nacionalidade.",
+     "quadro": [
+      [
+       "Cargos só de nato",
+       "Presidente e Vice, Presidentes da Câmara e do Senado, Ministro do STF, diplomata, oficial das Forças Armadas e Ministro da Defesa"
+      ],
+      [
+       "Perda",
+       "cancelamento da naturalização por sentença ou pedido expresso"
+      ]
+     ],
+     "pegadinhas": [
+      "Adquirir outra nacionalidade não causa mais a perda automática (EC nº 131/2023).",
+      "Senador pode ser naturalizado; Presidente do Senado, não."
+     ]
     },
     {
      "id": "art-13",
@@ -8391,7 +8406,34 @@
       "§ 12. Serão realizadas concomitantemente às eleições municipais as consultas populares sobre questões locais aprovadas pelas Câmaras Municipais e encaminhadas à Justiça Eleitoral até 90 (noventa) dias antes da data das eleições, observados os limites operacionais relativos ao número de quesitos. (Parágrafo acrescido pela Emenda Constitucional nº 111, de 2021)",
       "§ 13. As manifestações favoráveis e contrárias às questões submetidas às consultas populares nos termos do § 12 ocorrerão durante as campanhas eleitorais, sem a utilização de propaganda gratuita no rádio e na televisão. (Parágrafo acrescido pela Emenda Constitucional nº 111, de 2021)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Voto, elegibilidade e inelegibilidade.",
+     "quadro": [
+      [
+       "35 anos",
+       "Presidente, Vice e Senador"
+      ],
+      [
+       "30 anos",
+       "Governador e Vice"
+      ],
+      [
+       "21 anos",
+       "Deputados, Prefeito, Vice e juiz de paz"
+      ],
+      [
+       "18 anos",
+       "Vereador"
+      ],
+      [
+       "Parentes barrados",
+       "cônjuge e até o segundo grau, no território do titular"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar as idades entre os cargos.",
+      "Esquecer a exceção de quem já tem mandato e busca a reeleição."
+     ]
     },
     {
      "id": "art-15",
@@ -8900,7 +8942,29 @@
       "IV - em qualquer caso que exija o afastamento para o exercício de mandato eletivo, seu tempo de serviço será contado para todos os efeitos legais, exceto para promoção por merecimento;",
       "V - na hipótese de ser segurado de regime próprio de previdência social, permanecerá filiado a esse regime, no ente federativo de origem. (Inciso com redação dada pela Emenda Constitucional nº 103, de 2019)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Servidor eleito: fica ou sai do cargo?",
+     "quadro": [
+      [
+       "Mandato federal, estadual ou distrital",
+       "afasta do cargo"
+      ],
+      [
+       "Prefeito",
+       "afasta e escolhe a remuneração"
+      ],
+      [
+       "Vereador com horário compatível",
+       "fica nos dois e recebe os dois"
+      ],
+      [
+       "Vereador sem horário compatível",
+       "regra do Prefeito"
+      ]
+     ],
+     "pegadinhas": [
+      "O tempo conta para tudo, exceto promoção por merecimento."
+     ]
     },
     {
      "id": "art-39",
@@ -8982,7 +9046,26 @@
       "§ 3º Extinto o cargo ou declarada a sua desnecessidade, o servidor estável ficará em disponibilidade, com remuneração proporcional ao tempo de serviço, até seu adequado aproveitamento em outro cargo. (Parágrafo com redação dada pela Emenda Constitucional nº 19, de 1998)",
       "§ 4º Como condição para a aquisição da estabilidade, é obrigatória a avaliação especial de desempenho por comissão instituída para essa finalidade. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Estabilidade do servidor.",
+     "quadro": [
+      [
+       "Aquisição",
+       "3 anos de efetivo exercício e avaliação especial"
+      ],
+      [
+       "Perda",
+       "sentença transitada em julgado, processo administrativo ou avaliação periódica"
+      ],
+      [
+       "Demissão invalidada",
+       "reintegração do demitido e recondução do ocupante estável, sem indenização"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar 3 por 2 anos.",
+      "Dar indenização ao servidor reconduzido."
+     ]
     },
     {
      "id": "art-42",
@@ -9290,7 +9373,30 @@
       "IV - os direitos e garantias individuais.",
       "§ 5º A matéria constante de proposta de emenda rejeitada ou havida por prejudicada não pode ser objeto de nova proposta na mesma sessão legislativa."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Como se muda a Constituição.",
+     "quadro": [
+      [
+       "Quem propõe",
+       "1/3 da Câmara ou do Senado, Presidente, mais da metade das Assembleias"
+      ],
+      [
+       "Aprovação",
+       "2 turnos em cada Casa, 3/5 dos votos"
+      ],
+      [
+       "Quem promulga",
+       "Mesas da Câmara e do Senado"
+      ],
+      [
+       "Quando não pode",
+       "intervenção federal, estado de defesa ou de sítio"
+      ]
+     ],
+     "pegadinhas": [
+      "Não há sanção nem veto de emenda.",
+      "Matéria rejeitada não volta na mesma sessão legislativa."
+     ]
     },
     {
      "id": "art-61",
@@ -9336,7 +9442,29 @@
       "§ 11. Não editado o decreto legislativo a que se refere o § 3º até sessenta dias após a rejeição ou perda de eficácia de medida provisória, as relações jurídicas constituídas e decorrentes de atos praticados durante sua vigência conservar-se-ão por ela regidas. (Parágrafo acrescido pela Emenda Constitucional nº 32, de 2001)",
       "§ 12. Aprovado projeto de lei de conversão alterando o texto original da medida provisória, esta manter-se-á integralmente em vigor até que seja sancionado ou vetado o projeto. (Parágrafo acrescido pela Emenda Constitucional nº 32, de 2001)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Medida provisória.",
+     "quadro": [
+      [
+       "Prazo",
+       "60 dias, prorrogável uma vez por igual período"
+      ],
+      [
+       "Urgência",
+       "após 45 dias da publicação"
+      ],
+      [
+       "Início da votação",
+       "Câmara dos Deputados"
+      ],
+      [
+       "Reedição",
+       "vedada na mesma sessão legislativa, se rejeitada ou caduca"
+      ]
+     ],
+     "pegadinhas": [
+      "Não cabe em direito penal, processual penal e processual civil, nem em matéria de lei complementar."
+     ]
     },
     {
      "id": "art-63",
@@ -9382,7 +9510,29 @@
       "§ 6º Esgotado sem deliberação o prazo estabelecido no § 4º, o veto será colocado na ordem do dia da sessão imediata, sobrestadas as demais proposições, até sua votação final. (Parágrafo com redação dada pela Emenda Constitucional nº 32, de 2001)",
       "§ 7º Se a lei não for promulgada dentro de quarenta e oito horas pelo Presidente da República, nos casos dos §§ 3º e 5º, o Presidente do Senado a promulgará, e, se este não o fizer em igual prazo, caberá ao Vice-Presidente do Senado fazê-lo."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Sanção e veto.",
+     "quadro": [
+      [
+       "Prazo para vetar",
+       "15 dias úteis"
+      ],
+      [
+       "Silêncio",
+       "importa sanção"
+      ],
+      [
+       "Apreciação do veto",
+       "sessão conjunta, em 30 dias"
+      ],
+      [
+       "Rejeição do veto",
+       "maioria absoluta"
+      ]
+     ],
+     "pegadinhas": [
+      "O voto na apreciação do veto deixou de ser secreto (EC nº 76/2013)."
+     ]
     },
     {
      "id": "art-67",
@@ -9552,7 +9702,25 @@
       "§ 1º Ocorrendo a vacância nos últimos dois anos do período presidencial, a eleição para ambos os cargos será feita trinta dias depois da última vaga, pelo Congresso Nacional, na forma da lei.",
       "§ 2º Em qualquer dos casos, os eleitos deverão completar o período de seus antecessores."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Vacância de Presidente e Vice.",
+     "quadro": [
+      [
+       "Nos dois primeiros anos",
+       "eleição em 90 dias"
+      ],
+      [
+       "Nos dois últimos anos",
+       "eleição em 30 dias, pelo Congresso Nacional"
+      ],
+      [
+       "Mandato dos eleitos",
+       "só completam o período"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar 90 por 30 dias."
+     ]
     },
     {
      "id": "art-82",
@@ -9637,7 +9805,29 @@
       "§ 3º Enquanto não sobrevier sentença condenatória, nas infrações comuns, o Presidente da República não estará sujeito a prisão.",
       "§ 4º O Presidente da República, na vigência de seu mandato, não pode ser responsabilizado por atos estranhos ao exercício de suas funções."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Julgamento do Presidente.",
+     "quadro": [
+      [
+       "Admite a acusação",
+       "Câmara dos Deputados, por 2/3"
+      ],
+      [
+       "Crime comum",
+       "STF"
+      ],
+      [
+       "Crime de responsabilidade",
+       "Senado Federal"
+      ],
+      [
+       "Afastamento",
+       "até 180 dias"
+      ]
+     ],
+     "pegadinhas": [
+      "Dizer que o Congresso Nacional julga."
+     ]
     },
     {
      "id": "art-87",
@@ -9782,7 +9972,21 @@
       "IV - receber, a qualquer título ou pretexto, auxílios ou contribuições de pessoas físicas, entidades públicas ou privadas, ressalvadas as exceções previstas em lei; (Inciso acrescido pela Emenda Constitucional nº 45, de 2004)",
       "V - exercer a advocacia no juízo ou tribunal do qual se afastou, antes de decorridos três anos do afastamento do cargo por aposentadoria ou exoneração. (Inciso acrescido pela Emenda Constitucional nº 45, de 2004)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Garantias e vedações dos juízes.",
+     "quadro": [
+      [
+       "Vitaliciedade no primeiro grau",
+       "2 anos"
+      ],
+      [
+       "Quarentena para advogar",
+       "3 anos, no juízo ou tribunal de origem"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar 2 anos (juiz) por 3 anos (estabilidade do servidor)."
+     ]
     },
     {
      "id": "art-96",
@@ -15493,7 +15697,45 @@
       "§ 1º Eventuais modificações no edital implicarão nova divulgação na mesma forma de sua divulgação inicial, além do cumprimento dos mesmos prazos dos atos e procedimentos originais, exceto quando a alteração não comprometer a formulação das propostas.",
       "§ 2º Os prazos previstos neste artigo poderão, mediante decisão fundamentada, ser reduzidos até a metade nas licitações realizadas pelo Ministério da Saúde, no âmbito do Sistema Único de Saúde (SUS)."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prazos mínimos para apresentar proposta, em dias úteis.",
+     "quadro": [
+      [
+       "Bens, menor preço ou maior desconto",
+       "8"
+      ],
+      [
+       "Bens, demais casos",
+       "15"
+      ],
+      [
+       "Serviços e obras comuns",
+       "10"
+      ],
+      [
+       "Serviços e obras especiais",
+       "25"
+      ],
+      [
+       "Contratação integrada",
+       "60"
+      ],
+      [
+       "Semi-integrada e casos residuais",
+       "35"
+      ],
+      [
+       "Maior lance",
+       "15"
+      ],
+      [
+       "Técnica e preço, melhor técnica",
+       "35"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar 8 (bens) por 10 (serviços comuns)."
+     ]
     },
     {
      "id": "art-56",
@@ -15548,7 +15790,21 @@
       "§ 4º No caso de obras e serviços de engenharia, serão consideradas inexequíveis as propostas cujos valores forem inferiores a 75% (setenta e cinco por cento) do valor orçado pela Administração.",
       "§ 5º Nas contratações de obras e serviços de engenharia, será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento) do valor orçado pela Administração, equivalente à diferença entre este último e o valor da proposta, sem prejuízo das demais garantias exigíveis de acordo com esta Lei."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Proposta desclassificada e inexequibilidade em obras.",
+     "quadro": [
+      [
+       "Abaixo de 75% do orçado",
+       "inexequível"
+      ],
+      [
+       "Abaixo de 85% do orçado",
+       "exige garantia adicional do vencedor"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar 75% por 85%."
+     ]
     },
     {
      "id": "art-60",
@@ -16015,7 +16271,21 @@
       "Art. 84. O prazo de vigência da ata de registro de preços será de 1 (um) ano e poderá ser prorrogado, por igual período, desde que comprovado o preço vantajoso.",
       "Parágrafo único. O contrato decorrente da ata de registro de preços terá sua vigência estabelecida em conformidade com as disposições nela contidas."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Validade da ata de registro de preços.",
+     "quadro": [
+      [
+       "Prazo",
+       "1 ano"
+      ],
+      [
+       "Prorrogação",
+       "por igual período, se o preço for vantajoso"
+      ]
+     ],
+     "pegadinhas": [
+      "Confundir com contrato contínuo: 5 anos, até 10."
+     ]
     },
     {
      "id": "art-85",
@@ -16517,7 +16787,21 @@
      "texto": [
       "Art. 125. Nas alterações unilaterais a que se refere o inciso I do caput do art. 124 desta Lei, o contratado será obrigado a aceitar, nas mesmas condições contratuais, acréscimos ou supressões de até 25% (vinte e cinco por cento) do valor inicial atualizado do contrato que se fizerem nas obras, nos serviços ou nas compras, e, no caso de reforma de edifício ou de equipamento, o limite para os acréscimos será de 50% (cinquenta por cento)."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Limites da alteração unilateral.",
+     "quadro": [
+      [
+       "Obras, serviços e compras",
+       "25% para acréscimos ou supressões"
+      ],
+      [
+       "Reforma de edifício ou equipamento",
+       "50% só para acréscimos"
+      ]
+     ],
+     "pegadinhas": [
+      "Aplicar 50% às supressões na reforma."
+     ]
     },
     {
      "id": "art-126",
@@ -16897,7 +17181,29 @@
       "§ 8º Se a multa aplicada e as indenizações cabíveis forem superiores ao valor de pagamento eventualmente devido pela Administração ao contratado, além da perda desse valor, a diferença será descontada da garantia prestada ou será cobrada judicialmente.",
       "§ 9º A aplicação das sanções previstas no caput deste artigo não exclui, em hipótese alguma, a obrigação de reparação integral do dano causado à Administração Pública."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Sanções administrativas.",
+     "quadro": [
+      [
+       "Advertência",
+       "só para inexecução parcial, sem pena mais grave"
+      ],
+      [
+       "Multa",
+       "de 0,5% a 30% do valor do contrato"
+      ],
+      [
+       "Impedimento",
+       "ente que aplicou a sanção, até 3 anos"
+      ],
+      [
+       "Inidoneidade",
+       "todos os entes, de 3 a 6 anos"
+      ]
+     ],
+     "pegadinhas": [
+      "Cruzar o alcance de uma sanção com o prazo da outra."
+     ]
     },
     {
      "id": "art-157",
@@ -16978,7 +17284,25 @@
       "Art. 164. Qualquer pessoa é parte legítima para impugnar edital de licitação por irregularidade na aplicação desta Lei ou para solicitar esclarecimento sobre os seus termos, devendo protocolar o pedido até 3 (três) dias úteis antes da data de abertura do certame.",
       "Parágrafo único. A resposta à impugnação ou ao pedido de esclarecimento será divulgada em sítio eletrônico oficial no prazo de até 3 (três) dias úteis, limitado ao último dia útil anterior à data da abertura do certame."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Impugnação do edital.",
+     "quadro": [
+      [
+       "Quem pode",
+       "qualquer pessoa"
+      ],
+      [
+       "Prazo",
+       "até 3 dias úteis antes da abertura"
+      ],
+      [
+       "Resposta",
+       "até 3 dias úteis, limitada ao último dia útil anterior à abertura"
+      ]
+     ],
+     "pegadinhas": [
+      "Restringir aos licitantes."
+     ]
     },
     {
      "id": "art-165",

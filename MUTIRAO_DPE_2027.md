@@ -6,9 +6,9 @@ Atualizado em 29/12/2026 pelo Claude. Corte legislativo: 30/10/2026. Leia antes:
 
 | Entrega | Quantidade | Onde fica no app |
 |---|---:|---|
-| Questões inéditas comentadas | 166 | Simulados → Treinos por bloco do cronograma |
+| Questões inéditas comentadas | 239 | Simulados → Treinos por bloco do cronograma |
 | Questões reais da FCC já do banco, reunidas nesses treinos | 23 | os mesmos treinos |
-| Artigos com resumo, quadro e pegadinhas | 47 | Lei Seca → artigo → botão Opções |
+| Artigos com resumo e pegadinhas, a maioria com quadro | 63 | Lei Seca → artigo → botão Opções |
 | Seção nova na aula de Planejamento | 1 | "Como identificar a função: ação × finalidade" |
 | Matriz de cobertura do edital | 50 tópicos | `MATRIZ-COBERTURA.md` |
 
@@ -16,13 +16,13 @@ Atualizado em 29/12/2026 pelo Claude. Corte legislativo: 30/10/2026. Leia antes:
 
 | Disciplina | Quantidade | Lotes |
 |---|---:|---|
-| Administração | 44 | podc-avancado (22), ciclo2-blocos-2-1-2-2 (22) |
+| Administração | 61 | podc-avancado (22), ciclo2-blocos-2-1-2-2 (22), gestao-dificil-1 (17) |
 | Legislação da Defensoria | 60 | ciclo2-blocos-2-3-2-7 (42), legislacao-dpe-2 (18) |
-| Direito Administrativo | 26 | adm-dificil-1 (23), legislacao-dpe-2 (3, PPP) |
-| Direito Constitucional | 21 | const-dificil-1 |
+| Direito Administrativo | 34 | adm-dificil-1 (23), legislacao-dpe-2 (3, PPP), reforco-matriz-1 (8) |
+| Direito Constitucional | 36 | const-dificil-1 (21), reforco-matriz-1 (15) |
 | Conhecimentos Jurídicos e Institucionais | 15 | ciclo2-blocos-2-8-2-10 |
-| Língua Portuguesa | 0 | pendente |
-| **Total** | **166** | |
+| Língua Portuguesa | 33 | portugues-1, com dois textos originais |
+| **Total** | **239** | |
 
 Antes do mutirão: 739 registros em `dados/banco.json` (não alterado), 480 inéditas em 8 simulados, 59 inéditas nos treinos do Ciclo 1 e 306 avulsas.
 
@@ -36,22 +36,22 @@ Os 5 pedidos não foram criados porque já existem 8 cadernos inéditos de 60 qu
 
 ## Implementado, com revisão externa pendente
 
-- As 166 inéditas passaram por resolução cega de uma segunda instância do Claude: 165 letras iguais na primeira tentativa e 1 confirmada depois com o texto da lei (`auditoria/simulados/PARECER-INTERNO-LOTES-2026-12-29.md`). **Falta a revisão cruzada do ChatGPT.** O app mostra esse aviso em cada questão.
+- As 239 inéditas passaram por resolução cega de uma segunda instância do Claude: 237 letras iguais na primeira tentativa e 2 confirmadas depois com o texto da lei (`auditoria/simulados/PARECER-INTERNO-LOTES-2026-12-29.md`). **Falta a revisão cruzada do ChatGPT.** O app mostra esse aviso em cada questão. Quatro redações foram corrigidas depois da resolução e são a prioridade: `port1-011`, `port1-017`, `port1-018` e `gest-dif1-009`.
 - As 59 inéditas do Ciclo 1 também continuam sem parecer do ChatGPT.
 
 ## Próximas tarefas, em ordem
 
-1. **ChatGPT:** resolver os 7 `CADERNO-CEGO.md` em `auditoria/simulados/<lote>/`, comparar com `GABARITO-COMENTADO.md` e registrar parecer por ID. Começar por doutrina, STF e Leis 4.320, 12.288, 13.146 e 13.303, que a conferência interna resolveu sem o texto integral.
+1. **ChatGPT:** resolver os 10 `CADERNO-CEGO.md` em `auditoria/simulados/<lote>/`, comparar com `GABARITO-COMENTADO.md` e registrar parecer por ID. Começar por doutrina, STF e Leis 4.320, 12.288, 13.146 e 13.303, que a conferência interna resolveu sem o texto integral.
 2. Mesma revisão nas 59 inéditas do Ciclo 1.
-3. Língua Portuguesa: 12 questões na prova e nenhuma inédita nova neste mutirão. Começar por pontuação, regência e crase, e verbos.
+3. Língua Portuguesa, lote 2: formação e flexão de palavras, acentuação, intertextualidade e discurso indireto livre.
 4. Tópicos em vermelho na `MATRIZ-COBERTURA.md`.
-5. Lote 2 de Administração: qualidade, governança, motivação e orçamento em nível difícil.
-6. Quadros na Lei Seca para a CF (arts. 5º, 12, 14, 37 a 41, 59 a 69) e a Lei 14.133.
+5. Quadros na Lei Seca que faltam: CF, arts. 5º, 37 e 165 a 169; Lei 14.133, arts. 74, 75 e 106 a 111.
 
 ## Como continuar a produção
 
 1. Escreva `ferramentas/lotes/<id>.txt` no formato de `ferramentas/lotes/README.md` e registre o lote em `ferramentas/lotes/lotes.json`.
 2. Rode `node ferramentas/gerar-lote.cjs <id>`. Ele recusa questão incompleta, destaque inexistente e correta longa demais, e gera o `.js` e os dois Markdown.
+   Questão com texto de apoio: linha `X: t1` e o texto em `ferramentas/lotes/<id>.textos.json`.
 3. Inclua o script em `index.html` e em `lei-offline.js` (duas listas) e o item em `BU_TREINO_BLOCOS`. Se o lote não pertencer a um bloco da trilha, use um nome `avulso-…` em `blocos`; lista vazia quebra a trilha.
 4. Ao mudar um lote publicado, aumente o `?v=` nos dois arquivos. Não reordene nem apague questões: o ID segue a posição.
 5. Rode `node ferramentas/teste-treino-blocos.cjs`.
@@ -72,9 +72,9 @@ Os 5 pedidos não foram criados porque já existem 8 cadernos inéditos de 60 qu
 
 ## Fontes consultadas
 
-- Textos do corte em `dados/lei-seca.json` e `dados/fontes/`: CF, LC 80/1994, LC-AM 01/1990, Leis-AM 4.077/2014 e 1.762/1986, Constituição do AM, EC 45/2004, EC 80/2014, Leis 14.133/2021 e 11.079/2004.
+- Textos do corte em `dados/lei-seca.json` e `dados/fontes/`: CF, LC 80/1994, LC-AM 01/1990, Leis-AM 4.077/2014 e 1.762/1986, Constituição do AM, EC 45/2004, EC 80/2014, Leis 14.133/2021, 11.079/2004 e 8.987/1995.
 - Planalto: Leis 13.146/2015 e 12.288/2010 (resumo da página, não o texto literal).
-- STF: ADO 26, ADI 4.275 e RE 670.422.
+- STF: ADO 26, ADI 4.275, RE 670.422 e RE 591.874 (Tema 130).
 
 ## Ponto de atenção para as duas IAs
 
