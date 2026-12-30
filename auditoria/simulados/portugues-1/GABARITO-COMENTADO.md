@@ -32,7 +32,7 @@ Fundamento: Texto I, 2º e 3º parágrafos.
 - (D) Errada: exigiria um termo comparativo, como "como" ou "tal qual".
 - (E) Correta: atribui-se ao rio um direito e uma necessidade próprios do ser humano.
 
-Pergunte: rio descansa e tem direitos? Não. Quem tem é gente.
+Observe a humanização: o rio é apresentado como alguém que precisa repousar.
 Fundamento: Gramática normativa — figuras de linguagem: personificação ou prosopopeia.
 
 **4. B** — `dpe27-port1-claude-004` · Organização do texto · P2 · difícil (estimada)
@@ -61,11 +61,11 @@ Fundamento: Texto II, 3º parágrafo.
 
 - (A) Correta: o termo "como" explicita a semelhança.
 - (B) Errada: não há relação de parte e todo.
-- (C) Errada: o autor diz exatamente o que pensa.
+- (C) Errada: não há inversão irônica de sentido; a porta trancada representa uma barreira ao acesso.
 - (D) Errada: o "como" está expresso, o que afasta a metáfora pura.
 - (E) Errada: não há repetição de ideia.
 
-Metáfora e comparação são vizinhas. Procure o "como": se está escrito, é comparação.
+Metáfora e comparação são vizinhas. Aqui "como" estabelece semelhança explícita: campo obrigatório e porta trancada.
 Fundamento: Gramática normativa — comparação ou símile, e metáfora.
 
 **7. C** — `dpe27-port1-claude-007` · Sinonímia contextual · P2 · básica (estimada)
@@ -92,13 +92,13 @@ Fundamento: Gramática normativa — pretérito imperfeito do indicativo.
 
 **9. A** — `dpe27-port1-claude-009` · Correlação verbal · P1 · difícil (estimada)
 
-- (A) Correta: futuro do subjuntivo na condição pede futuro do presente na consequência.
+- (A) Correta: entre as formas oferecidas, o futuro do presente é o adequado à condição no futuro do subjuntivo.
 - (B) Errada: o pretérito perfeito não se combina com a condição futura.
 - (C) Errada: o imperfeito não corresponde ao futuro do subjuntivo na norma-padrão.
 - (D) Errada: é forma de condição, e não de consequência.
 - (E) Errada: o presente do subjuntivo não cabe na oração principal.
 
-São dois pares fixos: -SSE com -RIA; -R com -REI. Não misture.
+Nestes exemplos, os pares esperados são -SSE com -RIA e futuro do subjuntivo com futuro do indicativo; outras correlações dependem do contexto.
 Fundamento: Gramática normativa — correlação entre tempos e modos verbais.
 
 **10. C** — `dpe27-port1-claude-010` · Vozes verbais · P1 · difícil (estimada)
@@ -120,7 +120,7 @@ Fundamento: Gramática normativa — voz passiva sintética ou pronominal.
 - (D) Errada: "no dia anterior" corresponde a "ontem".
 - (E) Correta: mudam o tempo verbal e o advérbio.
 
-São duas trocas, e cada errada esquece uma: verbo e palavra de tempo.
+A referência temporal é o momento da fala original; ajuste verbo e advérbio.
 Fundamento: Gramática normativa — transposição do discurso direto para o indireto.
 
 **12. B** — `dpe27-port1-claude-012` · Verbos irregulares · P1 · difícil (estimada)
@@ -142,7 +142,7 @@ Fundamento: Gramática normativa — futuro do subjuntivo dos verbos ver e pôr.
 - (D) Errada: a restritiva não é isolada por vírgulas.
 - (E) Errada: o "que" retoma "eu", logo é pronome relativo.
 
-Troque "que" por "o qual". Deu certo? É adjetiva. Tem vírgula? É explicativa.
+Verifique se "que" retoma o antecedente "eu" e introduz uma informação acessória. As vírgulas indicam oração adjetiva explicativa.
 Fundamento: Gramática normativa — orações subordinadas adjetivas e pontuação.
 
 **14. D** — `dpe27-port1-claude-014` · Pontuação — dois-pontos · P1 · intermediária (estimada)
@@ -173,7 +173,7 @@ Fundamento: Gramática normativa — emprego da vírgula.
 - (B) Correta: benefícios a + a população.
 - (C) Errada: não há crase antes de artigo indefinido.
 - (D) Errada: não há crase antes de verbo.
-- (E) Errada: não há crase antes de pronome indefinido.
+- (E) Errada: ninguém não admite artigo feminino; portanto, não há crase.
 
 Troque a palavra seguinte por uma masculina. Virou "ao"? Tem crase: benefícios ao povo → à população.
 Fundamento: Gramática normativa — emprego do acento indicativo de crase.
@@ -184,9 +184,9 @@ Fundamento: Gramática normativa — emprego do acento indicativo de crase.
 - (B) Errada: locução conjuntiva feminina: crase obrigatória.
 - (C) Errada: a preposição exigida por "referir-se" funde-se com o "a" do pronome.
 - (D) Errada: locução adverbial feminina: crase obrigatória.
-- (E) Correta: antes de pronome possessivo feminino singular, a crase é facultativa.
+- (E) Correta: antes do possessivo feminino singular que acompanha substantivo, o artigo pode ser facultativo; com a preposição a exigida por encaminhar, a crase também é facultativa.
 
-São três casos facultativos: possessivo feminino, nome próprio de mulher e depois de "até".
+Casos usuais: antes de possessivo feminino singular que acompanha nome, antes de nome feminino que admite artigo e depois de "até" quando a preposição a é facultativa.
 Fundamento: Gramática normativa — crase facultativa.
 
 **18. B** — `dpe27-port1-claude-018` · Regência e pronome relativo · P1 · difícil (estimada)
@@ -206,10 +206,10 @@ Fundamento: Gramática normativa — regência verbal e emprego do pronome relat
 - (B) Errada: "assistir", no sentido de presenciar, exige "a".
 - (C) Errada: prefere-se uma coisa a outra.
 - (D) Errada: "obedecer" exige "a".
-- (E) Correta: "visar", no sentido de ter como objetivo, exige "a".
+- (E) Correta: na regência tradicional, "visar", no sentido de ter como objetivo, rege "a"; esta construção é correta.
 
-Todas falham na mesma peça: faltou o "a". Memorize os verbos que enganam: aspirar, assistir, visar, obedecer, preferir.
-Fundamento: Gramática normativa — regência verbal.
+As quatro erradas omitem ou trocam a preposição da regência tradicional. Distinga o sentido do verbo e lembre que alguns usos modernos admitem variação.
+Fundamento: Gramática normativa — regência tradicional (Manual de Redação da Presidência da República, 3ª ed., seção 11.8.1; Manual de Comunicação Escrita do Governo do Paraná, p. 171).
 
 **20. D** — `dpe27-port1-claude-020` · Ortografia — parônimos e homônimos · P2 · intermediária (estimada)
 
@@ -225,7 +225,7 @@ Fundamento: Ortografia oficial — homônimos e parônimos.
 **21. E** — `dpe27-port1-claude-021` · Ortografia — porquês · P2 · intermediária (estimada)
 
 - (A) Errada: equivale a "por qual motivo": escreve-se separado.
-- (B) Errada: depois do artigo "o", é substantivo: porquê.
+- (B) Errada: neste contexto, o artigo determina o substantivo que significa motivo: porquê.
 - (C) Errada: as formas estão trocadas.
 - (D) Errada: o acento só cabe no fim da frase ou antes de pausa.
 - (E) Correta: por qual motivo o sistema parou; o motivo da falha.
@@ -274,7 +274,7 @@ Fundamento: Gramática normativa — pronome apassivador.
 - (D) Errada: equivale a "as quais": pronome relativo.
 - (E) Errada: equivale a "os quais": pronome relativo.
 
-Dois testes: trocar por "o qual" = relativo; trocar a oração toda por "isso" = integrante.
+Dois testes: a retomada de antecedente por "que" (em geral substituível por o qual) indica relativo; substituir a oração substantiva inteira por "isso" ajuda a identificar a integrante.
 Fundamento: Gramática normativa — pronome relativo e conjunção integrante.
 
 **26. A** — `dpe27-port1-claude-026` · Concordância nominal · P1 · difícil (estimada)
@@ -285,7 +285,7 @@ Fundamento: Gramática normativa — pronome relativo e conjunção integrante.
 - (D) Errada: no sentido de "um pouco", é advérbio e não varia.
 - (E) Errada: as três formas estão incorretas.
 
-Confira "proibido": sem artigo não varia (é proibido entrada); com artigo varia (é proibida a entrada).
+Confira "proibido": com substantivo genérico não determinado, a expressão fica invariável (é proibido entrada); com determinante, concorda (é proibida a entrada).
 Fundamento: Gramática normativa — concordância nominal.
 
 **27. A** — `dpe27-port1-claude-027` · Colocação pronominal · P1 · intermediária (estimada)
@@ -338,7 +338,7 @@ Fundamento: Gramática normativa — orações reduzidas de infinitivo.
 - (B) Errada: precisa-se do balcão.
 - (C) Errada: "quem" é o sujeito de "prefere", e não o objeto.
 - (D) Correta: prefere a tela; precisa do balcão.
-- (E) Errada: a palavra só aparece no período seguinte.
+- (E) Errada: os referentes são os complementos tela e balcão, não modernidade e atendimento.
 
 Substitua o pronome pelo nome e releia: quem prefere a tela; quem precisa do balcão.
 Fundamento: Coesão textual — retomada por pronomes.

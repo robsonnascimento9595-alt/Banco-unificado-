@@ -84,5 +84,6 @@ A nomeação do Subdefensor muda conforme a lei: na LC 80, art. 99, § 1º, é o
 | Lote | Revisadas | Corrigidas | Pendentes | Parecer |
 |---|---:|---:|---:|---|
 | podc-avancado | 22 | 7 | 0 | [Parecer](auditoria/simulados/podc-avancado/PARECER-CHATGPT.md) |
+| portugues-1 | 33 | 22 | 0 | [Parecer](auditoria/simulados/portugues-1/PARECER-CHATGPT.md) |
 
-Próximo lote: `portugues-1`. Restam 260 inéditas do mutirão e 59 do Ciclo 1. Preservados os IDs, a ordem, as letras e o banco oficial.
+Próximo lote: `portugues-2`. Restam 227 inéditas do mutirão e 59 do Ciclo 1. Preservados os IDs, a ordem, as letras e o banco oficial.

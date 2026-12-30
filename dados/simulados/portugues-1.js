@@ -5,10 +5,12 @@ window.BU_TREINO_PORT1={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {
   "dpe27-port1-t1": {
@@ -120,7 +122,7 @@ window.BU_TREINO_PORT1={
     "lamenta o tempo"
    ],
    "txt": "dpe27-port1-t1",
-   "s": "<table><tr><th>Quando</th><th>O que pensava</th></tr><tr><td>Criança</td><td>a mãe não sabia reclamar</td></tr><tr><td><b>Adulto</b></td><td><b>a demora tinha valor</b></td></tr></table><p><b>Regra de ouro:</b> se a pergunta fala do texto todo, vale a opinião do <b>final</b>.</p>",
+   "s": "<table><tr><th>Quando</th><th>O que pensava</th></tr><tr><td>Criança</td><td>a mãe não sabia reclamar</td></tr><tr><td><b>Adulto</b></td><td><b>a demora tinha valor</b></td></tr></table><p><b>Regra de ouro:</b> leia a evolução do narrador: neste texto, sua avaliação adulta do final revê a da infância.</p>",
    "r": "A melhor isca é a opinião que o narrador tinha antes e mudou. Procure o marcador de mudança: \"Anos depois\", \"só aprendi\".\nFundamento: Texto I, 3º parágrafo.",
    "fundamentacao_legal": "Texto I, 3º parágrafo.",
    "fontes_de_revisao": [],
@@ -128,8 +130,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6e901d16da439a09545b9f81a62960d6fb30b9e244ce59d93f2c9e9e12f7164d"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -150,6 +156,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -192,7 +206,7 @@ window.BU_TREINO_PORT1={
     "respeito pelas palavras"
    ],
    "txt": "dpe27-port1-t1",
-   "s": "<p>Antes: fila, conversa, três desconhecidos. Agora: vidro fechado, ninguém. Perdeu a <b>convivência</b>.</p><p><b>Regra de ouro:</b> o sentido figurado se explica pela frase que está <b>ao lado</b>.</p>",
+   "s": "<p>Antes: fila, conversa, três desconhecidos. Agora: vidro fechado, ninguém. Perdeu a <b>convivência</b>.</p><p><b>Regra de ouro:</b> procure pistas no contexto; aqui, a frase vizinha explica a perda.</p>",
    "r": "Leia a frase vizinha. \"Não sei o nome de ninguém\" explica o que se perdeu com a rapidez.\nFundamento: Texto I, 2º e 3º parágrafos.",
    "fundamentacao_legal": "Texto I, 2º e 3º parágrafos.",
    "fontes_de_revisao": [],
@@ -200,8 +214,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "953e3f92a35d3df93883845ed1119ed342679e9e9db9d45618a4785119650eae"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -222,6 +240,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -265,15 +291,19 @@ window.BU_TREINO_PORT1={
    ],
    "txt": "dpe27-port1-t1",
    "s": "<table><tr><th>Figura</th><th>Gatilho</th></tr><tr><td><b>Personificação</b></td><td>coisa agindo como gente</td></tr><tr><td>Eufemismo</td><td>suaviza</td></tr><tr><td>Hipérbole</td><td>exagera</td></tr><tr><td>Antítese</td><td>opõe</td></tr></table><p><b>Regra de ouro:</b> coisa com atitude de gente = personificação.</p>",
-   "r": "Pergunte: rio descansa e tem direitos? Não. Quem tem é gente.\nFundamento: Gramática normativa — figuras de linguagem: personificação ou prosopopeia.",
+   "r": "Observe a humanização: o rio é apresentado como alguém que precisa repousar.\nFundamento: Gramática normativa — figuras de linguagem: personificação ou prosopopeia.",
    "fundamentacao_legal": "Gramática normativa — figuras de linguagem: personificação ou prosopopeia.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6a273a8e80cf02b442c492ed53e6073602c30a4cb1e2d2992a6bd77470df6e89"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -294,6 +324,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -336,7 +374,7 @@ window.BU_TREINO_PORT1={
     "confirmar"
    ],
    "txt": "dpe27-port1-t1",
-   "s": "<p>Vendedor, professora, meninos, mãe: todo mundo <b>fazia alguma coisa</b>.</p><p><b>Regra de ouro:</b> enumeração quase sempre serve para <b>provar com exemplos</b> a frase anterior.</p>",
+   "s": "<p>Vendedor, professora, meninos, mãe: todo mundo <b>fazia alguma coisa</b>.</p><p><b>Regra de ouro:</b> neste trecho, a enumeração <b>exemplifica</b> a afirmação anterior; em outros textos, verifique a relação.</p>",
    "r": "O \"porém\" que abre o parágrafo avisa: o que vem contraria a pressa do menino.\nFundamento: Texto I, 2º parágrafo.",
    "fundamentacao_legal": "Texto I, 2º parágrafo.",
    "fontes_de_revisao": [],
@@ -344,8 +382,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "db45cecdc49bb8ebd1c8cb6b8021179ad8439f797cdab9de9cba66ccb65e8f25"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -366,6 +408,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -408,7 +458,7 @@ window.BU_TREINO_PORT1={
     "devem ser treinados"
    ],
    "txt": "dpe27-port1-t2",
-   "s": "<p>Não é \"acaba com a tela\", nem \"acaba com o balcão\". É <b>os dois</b>.</p><p><b>Regra de ouro:</b> em texto argumentativo, a tese costuma estar no <b>início do último parágrafo</b>.</p>",
+   "s": "<p>Não é \"acaba com a tela\", nem \"acaba com o balcão\". É <b>os dois</b>.</p><p><b>Regra de ouro:</b> localize a posição defendida no conjunto; aqui o último parágrafo sintetiza a tese.</p>",
    "r": "Desconfie dos extremos: só digital ou só presencial. O autor pondera e conclui no último parágrafo.\nFundamento: Texto II, 3º parágrafo.",
    "fundamentacao_legal": "Texto II, 3º parágrafo.",
    "fontes_de_revisao": [],
@@ -416,8 +466,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5ee5808771ab73e73f3bb95c5075692501215db09d049093ae8cf31795d5fb46"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -438,6 +492,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -468,7 +530,7 @@ window.BU_TREINO_PORT1={
    "x": [
     "Correta: o termo \"como\" explicita a semelhança.",
     "Errada: não há relação de parte e todo.",
-    "Errada: o autor diz exatamente o que pensa.",
+    "Errada: não há inversão irônica de sentido; a porta trancada representa uma barreira ao acesso.",
     "Errada: o \"como\" está expresso, o que afasta a metáfora pura.",
     "Errada: não há repetição de ideia."
    ],
@@ -480,16 +542,20 @@ window.BU_TREINO_PORT1={
     "pleonasmo"
    ],
    "txt": "dpe27-port1-t2",
-   "s": "<table><tr><th>Figura</th><th>Exemplo</th></tr><tr><td><b>Comparação</b></td><td>o campo é <b>como</b> uma porta trancada</td></tr><tr><td>Metáfora</td><td>o campo é uma porta trancada</td></tr></table><p><b>Regra de ouro:</b> tem \"como\"? Comparação. Não tem? Metáfora.</p>",
-   "r": "Metáfora e comparação são vizinhas. Procure o \"como\": se está escrito, é comparação.\nFundamento: Gramática normativa — comparação ou símile, e metáfora.",
+   "s": "<table><tr><th>Figura</th><th>Exemplo</th></tr><tr><td><b>Comparação</b></td><td>o campo é <b>como</b> uma porta trancada</td></tr><tr><td>Metáfora</td><td>o campo é uma porta trancada</td></tr></table><p><b>Regra de ouro:</b> quando há semelhança figurada explícita (como, tal qual), há comparação; na metáfora, a identificação figurada é implícita.</p>",
+   "r": "Metáfora e comparação são vizinhas. Aqui \"como\" estabelece semelhança explícita: campo obrigatório e porta trancada.\nFundamento: Gramática normativa — comparação ou símile, e metáfora.",
    "fundamentacao_legal": "Gramática normativa — comparação ou símile, e metáfora.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "8206b3c5d5c6bda171b9c9d018d19b207ee667fc018067d025ef76ca5a5e6709"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -510,6 +576,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -560,8 +634,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5c8c8a7d2ed2accfffb1426b125fc8bad77800a25ef16632e0faac4ec56d13ef"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -582,6 +660,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -624,7 +710,7 @@ window.BU_TREINO_PORT1={
     "ainda em curso"
    ],
    "txt": "dpe27-port1-t1",
-   "s": "<table><tr><th>Tempo</th><th>Gatilho</th><th>Exemplo</th></tr><tr><td><b>Pret. imperfeito</b></td><td>costume (-VA, -IA)</td><td>atrasava, dizia</td></tr><tr><td>Pret. perfeito</td><td>acabou</td><td>atrasou, disse</td></tr><tr><td>Mais-que-perfeito</td><td>= tinha + particípio</td><td>atrasara</td></tr></table><p><b>Regra de ouro:</b> viu -VA ou -IA → costume no passado.</p>",
+   "s": "<table><tr><th>Tempo</th><th>Gatilho</th><th>Exemplo</th></tr><tr><td><b>Pret. imperfeito</b></td><td>costume (-VA, -IA)</td><td>atrasava, dizia</td></tr><tr><td>Pret. perfeito</td><td>acabou</td><td>atrasou, disse</td></tr><tr><td>Mais-que-perfeito</td><td>= tinha + particípio</td><td>atrasara</td></tr></table><p><b>Regra de ouro:</b> o imperfeito pode marcar hábito, duração ou situação passada; aqui \"quando\" equivale a \"sempre que\".</p>",
    "r": "O \"Quando\" aqui vale \"sempre que\". Isso confirma o hábito.\nFundamento: Gramática normativa — pretérito imperfeito do indicativo.",
    "fundamentacao_legal": "Gramática normativa — pretérito imperfeito do indicativo.",
    "fontes_de_revisao": [],
@@ -632,8 +718,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "f817866c839ddebf95aea0ab3821fe0b798c16a0f04b84b85770160074ae0392"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -654,6 +744,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -682,7 +780,7 @@ window.BU_TREINO_PORT1={
    ],
    "a": 0,
    "x": [
-    "Correta: futuro do subjuntivo na condição pede futuro do presente na consequência.",
+    "Correta: entre as formas oferecidas, o futuro do presente é o adequado à condição no futuro do subjuntivo.",
     "Errada: o pretérito perfeito não se combina com a condição futura.",
     "Errada: o imperfeito não corresponde ao futuro do subjuntivo na norma-padrão.",
     "Errada: é forma de condição, e não de consequência.",
@@ -696,16 +794,20 @@ window.BU_TREINO_PORT1={
     "saiba"
    ],
    "txt": "dpe27-port1-t1",
-   "s": "<table><tr><th>Condição</th><th>Consequência</th></tr><tr><td>se pergunta<b>sse</b></td><td>sabe<b>ria</b></td></tr><tr><td>se pergunta<b>r</b></td><td>sabe<b>rei</b></td></tr></table><p><b>Regra de ouro:</b> -SSE chama -RIA; -R chama -REI.</p>",
-   "r": "São dois pares fixos: -SSE com -RIA; -R com -REI. Não misture.\nFundamento: Gramática normativa — correlação entre tempos e modos verbais.",
+   "s": "<table><tr><th>Condição</th><th>Consequência</th></tr><tr><td>se pergunta<b>sse</b></td><td>sabe<b>ria</b></td></tr><tr><td>se pergunta<b>r</b></td><td>sabe<b>rei</b></td></tr></table><p><b>Regra de ouro:</b> nesta construção, \"se perguntasse, saberia\" passa a \"se perguntar, saberei\".</p>",
+   "r": "Nestes exemplos, os pares esperados são -SSE com -RIA e futuro do subjuntivo com futuro do indicativo; outras correlações dependem do contexto.\nFundamento: Gramática normativa — correlação entre tempos e modos verbais.",
    "fundamentacao_legal": "Gramática normativa — correlação entre tempos e modos verbais.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "277311d3d8599b2e642a52c3bbd37ace3fb5766d6e2af962d3500472f7f83c2a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -726,6 +828,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -776,8 +886,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "87fd5c17f1a5047dfc60a6a04c5f337a4ada50d5ee1c8dffa56fde1db7805f4f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -798,6 +912,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -840,15 +962,19 @@ window.BU_TREINO_PORT1={
     ""
    ],
    "s": "<table><tr><th>Direto</th><th>Indireto</th></tr><tr><td>entregarei</td><td>entregaria</td></tr><tr><td>amanhã</td><td>no dia seguinte</td></tr><tr><td>hoje</td><td>naquele dia</td></tr><tr><td>ontem</td><td>no dia anterior</td></tr></table><p><b>Regra de ouro:</b> -REI vira -RIA; amanhã vira dia seguinte.</p>",
-   "r": "São duas trocas, e cada errada esquece uma: verbo e palavra de tempo.\nFundamento: Gramática normativa — transposição do discurso direto para o indireto.",
+   "r": "A referência temporal é o momento da fala original; ajuste verbo e advérbio.\nFundamento: Gramática normativa — transposição do discurso direto para o indireto.",
    "fundamentacao_legal": "Gramática normativa — transposição do discurso direto para o indireto.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4545311f5fd47a5064725033e1cb32b05ebe952e919e5f7f7c8650d117f34da6"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -869,6 +995,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -910,7 +1044,7 @@ window.BU_TREINO_PORT1={
     "ver",
     "visse – pusesse"
    ],
-   "s": "<table><tr><th>Verbo</th><th>Quando eu…</th></tr><tr><td>ver</td><td><b>vir</b></td></tr><tr><td>vir</td><td>vier</td></tr><tr><td>pôr</td><td><b>puser</b></td></tr><tr><td>ter</td><td>tiver</td></tr></table><p><b>Regra de ouro:</b> QUANDO + certeza no futuro (\"será\") → futuro do subjuntivo.</p>",
+   "s": "<table><tr><th>Verbo</th><th>Quando eu…</th></tr><tr><td>ver</td><td><b>vir</b></td></tr><tr><td>vir</td><td>vier</td></tr><tr><td>pôr</td><td><b>puser</b></td></tr><tr><td>ter</td><td>tiver</td></tr></table><p><b>Regra de ouro:</b> QUANDO introduz ação ainda futura nesta frase; use o futuro do subjuntivo (vir, puser).</p>",
    "r": "Pegadinha: \"vir\", aqui, é do verbo VER. O futuro do subjuntivo de VIR é \"vier\".\nFundamento: Gramática normativa — futuro do subjuntivo dos verbos ver e pôr.",
    "fundamentacao_legal": "Gramática normativa — futuro do subjuntivo dos verbos ver e pôr.",
    "fontes_de_revisao": [],
@@ -918,8 +1052,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "876ad9c2f43bd3f13bcf5d912ee3ea7f66bfc7b1122dd950aebd24ec481c72aa"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -940,6 +1078,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -983,15 +1129,19 @@ window.BU_TREINO_PORT1={
    ],
    "txt": "dpe27-port1-t1",
    "s": "<table><tr><th>Oração adjetiva</th><th>Vírgula</th><th>Sentido</th></tr><tr><td><b>Explicativa</b></td><td><b>com</b></td><td>acrescenta</td></tr><tr><td>Restritiva</td><td>sem</td><td>seleciona</td></tr></table><p><b>Regra de ouro:</b> com vírgula, explica; sem vírgula, restringe.</p>",
-   "r": "Troque \"que\" por \"o qual\". Deu certo? É adjetiva. Tem vírgula? É explicativa.\nFundamento: Gramática normativa — orações subordinadas adjetivas e pontuação.",
+   "r": "Verifique se \"que\" retoma o antecedente \"eu\" e introduz uma informação acessória. As vírgulas indicam oração adjetiva explicativa.\nFundamento: Gramática normativa — orações subordinadas adjetivas e pontuação.",
    "fundamentacao_legal": "Gramática normativa — orações subordinadas adjetivas e pontuação.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "8f352b585bc927949ab3f411fad4d1cfece1f3350c6a07203f8c50218d953c43"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1012,6 +1162,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1062,8 +1220,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "db817bd04f88e80fea51350d605605ddcc297de31209160c176c61f1f93d2756"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1084,6 +1246,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1133,8 +1303,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "07de8ccf3f8e9ac71e9bf253a9fb55c758887eeb1653f9ebd5a4d65a72c8ce6b"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1155,6 +1329,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1187,7 +1369,7 @@ window.BU_TREINO_PORT1={
     "Correta: benefícios a + a população.",
     "Errada: não há crase antes de artigo indefinido.",
     "Errada: não há crase antes de verbo.",
-    "Errada: não há crase antes de pronome indefinido."
+    "Errada: ninguém não admite artigo feminino; portanto, não há crase."
    ],
    "err": [
     "à pé",
@@ -1196,7 +1378,7 @@ window.BU_TREINO_PORT1={
     "à partir",
     "à ninguém"
    ],
-   "s": "<table><tr><th>Nunca antes de</th><th>Exemplo</th></tr><tr><td>masculino</td><td>a pé</td></tr><tr><td>verbo</td><td>a partir</td></tr><tr><td>uma, ninguém, alguém</td><td>a uma servidora</td></tr></table><p><b>Regra de ouro:</b> deu <b>AO</b> no masculino, deu <b>À</b> no feminino.</p>",
+   "s": "<table><tr><th>Sem crase nestes casos</th><th>Exemplo</th></tr><tr><td>masculino</td><td>a pé</td></tr><tr><td>verbo</td><td>a partir</td></tr><tr><td>uma, ninguém, alguém</td><td>a uma servidora</td></tr></table><p><b>Regra de ouro:</b> deu <b>AO</b> no masculino, deu <b>À</b> no feminino.</p>",
    "r": "Troque a palavra seguinte por uma masculina. Virou \"ao\"? Tem crase: benefícios ao povo → à população.\nFundamento: Gramática normativa — emprego do acento indicativo de crase.",
    "fundamentacao_legal": "Gramática normativa — emprego do acento indicativo de crase.",
    "fontes_de_revisao": [],
@@ -1204,8 +1386,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "2ed948e87f16dee919ecb533e91415a83703e68ab1b2e4da594d186690a328da"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1226,6 +1412,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1258,7 +1452,7 @@ window.BU_TREINO_PORT1={
     "Errada: locução conjuntiva feminina: crase obrigatória.",
     "Errada: a preposição exigida por \"referir-se\" funde-se com o \"a\" do pronome.",
     "Errada: locução adverbial feminina: crase obrigatória.",
-    "Correta: antes de pronome possessivo feminino singular, a crase é facultativa."
+    "Correta: antes do possessivo feminino singular que acompanha substantivo, o artigo pode ser facultativo; com a preposição a exigida por encaminhar, a crase também é facultativa."
    ],
    "err": [
     "à tarde",
@@ -1267,16 +1461,20 @@ window.BU_TREINO_PORT1={
     "às pressas",
     ""
    ],
-   "s": "<p>Facultativa = <b>MATÉ</b>: <b>m</b>inha (possessivo), <b>A</b>na (nome de mulher), <b>até</b> a.</p><p><b>Regra de ouro:</b> viu \"minha, sua, nossa\" no singular? Pode pôr ou tirar.</p>",
-   "r": "São três casos facultativos: possessivo feminino, nome próprio de mulher e depois de \"até\".\nFundamento: Gramática normativa — crase facultativa.",
+   "s": "<p>Facultativa = <b>MATÉ</b>: <b>m</b>inha (possessivo), <b>A</b>na (nome de mulher), <b>até</b> a.</p><p><b>Regra de ouro:</b> se a preposição a for exigida e o artigo feminino for opcional antes do possessivo que acompanha nome, o acento também será facultativo.</p>",
+   "r": "Casos usuais: antes de possessivo feminino singular que acompanha nome, antes de nome feminino que admite artigo e depois de \"até\" quando a preposição a é facultativa.\nFundamento: Gramática normativa — crase facultativa.",
    "fundamentacao_legal": "Gramática normativa — crase facultativa.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "54c46d6daa419c52a839a7693a4f177f85f7895d641f4be1d2433b942c6f2638"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1297,6 +1495,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1346,8 +1552,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4ea20be8fcfe9530f27f2d23808086e47f29acc1831a16ce7e1d85eaebad5734"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1368,6 +1578,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1386,7 +1604,7 @@ window.BU_TREINO_PORT1={
    "grupo": "basicas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Está de acordo com a norma-padrão de regência a frase:",
+   "e": "Considerando a regência verbal tradicional adotada em manuais de redação oficial, está correta a frase:",
    "o": [
     "O cidadão aspirava um atendimento mais humano.",
     "A equipe assistiu o treinamento até o fim.",
@@ -1400,7 +1618,7 @@ window.BU_TREINO_PORT1={
     "Errada: \"assistir\", no sentido de presenciar, exige \"a\".",
     "Errada: prefere-se uma coisa a outra.",
     "Errada: \"obedecer\" exige \"a\".",
-    "Correta: \"visar\", no sentido de ter como objetivo, exige \"a\"."
+    "Correta: na regência tradicional, \"visar\", no sentido de ter como objetivo, rege \"a\"; esta construção é correta."
    ],
    "err": [
     "aspirava um",
@@ -1409,16 +1627,20 @@ window.BU_TREINO_PORT1={
     "obedecem o",
     ""
    ],
-   "s": "<table><tr><th>Verbo</th><th>Sentido</th><th>Pede</th></tr><tr><td>visar</td><td>ter como objetivo</td><td><b>a</b></td></tr><tr><td>aspirar</td><td>desejar</td><td><b>a</b></td></tr><tr><td>assistir</td><td>ver</td><td><b>a</b></td></tr><tr><td>obedecer</td><td>—</td><td><b>a</b></td></tr><tr><td>preferir</td><td>X <b>a</b> Y</td><td>nunca \"do que\"</td></tr></table><p><b>Regra de ouro:</b> desejar, presenciar, ter como meta e obedecer pedem <b>A</b>.</p>",
-   "r": "Todas falham na mesma peça: faltou o \"a\". Memorize os verbos que enganam: aspirar, assistir, visar, obedecer, preferir.\nFundamento: Gramática normativa — regência verbal.",
-   "fundamentacao_legal": "Gramática normativa — regência verbal.",
+   "s": "<table><tr><th>Verbo</th><th>Sentido</th><th>Pede</th></tr><tr><td>visar</td><td>ter como objetivo</td><td><b>a</b></td></tr><tr><td>aspirar</td><td>desejar</td><td><b>a</b></td></tr><tr><td>assistir</td><td>ver</td><td><b>a</b></td></tr><tr><td>obedecer</td><td>—</td><td><b>a</b></td></tr><tr><td>preferir</td><td>X <b>a</b> Y</td><td>nunca \"do que\"</td></tr></table><p><b>Regra de ouro:</b> na regência tradicional, aspirar (desejar), assistir (presenciar), visar (ter como meta) e obedecer pedem <b>A</b>.</p>",
+   "r": "As quatro erradas omitem ou trocam a preposição da regência tradicional. Distinga o sentido do verbo e lembre que alguns usos modernos admitem variação.\nFundamento: Gramática normativa — regência tradicional (Manual de Redação da Presidência da República, 3ª ed., seção 11.8.1; Manual de Comunicação Escrita do Governo do Paraná, p. 171).",
+   "fundamentacao_legal": "Gramática normativa — regência tradicional (Manual de Redação da Presidência da República, 3ª ed., seção 11.8.1; Manual de Comunicação Escrita do Governo do Paraná, p. 171).",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "a731e9a61539d63aa61a78d6802e74e719dca8aff3c122769804069f790cd47d"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1439,6 +1661,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1488,8 +1718,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "426a79a020561a4d7b400099bfc64924a82b76cf41c9d50722d25c2a80de7536"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1510,6 +1744,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1539,7 +1781,7 @@ window.BU_TREINO_PORT1={
    "a": 4,
    "x": [
     "Errada: equivale a \"por qual motivo\": escreve-se separado.",
-    "Errada: depois do artigo \"o\", é substantivo: porquê.",
+    "Errada: neste contexto, o artigo determina o substantivo que significa motivo: porquê.",
     "Errada: as formas estão trocadas.",
     "Errada: o acento só cabe no fim da frase ou antes de pausa.",
     "Correta: por qual motivo o sistema parou; o motivo da falha."
@@ -1551,7 +1793,7 @@ window.BU_TREINO_PORT1={
     "por quê",
     ""
    ],
-   "s": "<table><tr><td><b>por que</b></td><td>= por qual motivo</td></tr><tr><td>por quê</td><td>= por qual motivo, no fim</td></tr><tr><td>porque</td><td>= pois</td></tr><tr><td><b>porquê</b></td><td>= o motivo (vem com artigo)</td></tr></table><p><b>Regra de ouro:</b> tem \"o\" antes? É tudo junto e com acento.</p>",
+   "s": "<table><tr><td><b>por que</b></td><td>= por qual motivo</td></tr><tr><td>por quê</td><td>= por qual motivo, no fim</td></tr><tr><td>porque</td><td>= pois</td></tr><tr><td><b>porquê</b></td><td>= o motivo (vem com artigo)</td></tr></table><p><b>Regra de ouro:</b> se é substantivo com sentido de motivo (o porquê), escreva junto e com acento.</p>",
    "r": "Troque a primeira por \"por qual motivo\" e a segunda por \"motivo\".\nFundamento: Ortografia oficial — emprego dos porquês.",
    "fundamentacao_legal": "Ortografia oficial — emprego dos porquês.",
    "fontes_de_revisao": [],
@@ -1559,8 +1801,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "42b8a21279f106f6e0262ae9c697b77e87bb95964daf309c2c9ed4cc7a19bfd9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1581,6 +1827,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1623,7 +1877,7 @@ window.BU_TREINO_PORT1={
     ""
    ],
    "txt": "dpe27-port1-t1",
-   "s": "<p>Verbo + <b>o quê?</b> = objeto direto. <b>Quem</b> + verbo? = sujeito.</p><p><b>Regra de ouro:</b> ache o verbo e faça a pergunta antes de olhar as alternativas.</p>",
+   "s": "<p>Na voz ativa, identifique quem pratica a ação; depois procure o complemento sem preposição exigida pelo verbo. Aqui, ponte e conversa são objetos diretos.</p><p><b>Regra de ouro:</b> ache o verbo e faça a pergunta antes de olhar as alternativas.</p>",
    "r": "Pergunte ao verbo \"o quê?\". Construíram o quê? A ponte. Puxava o quê? Conversa.\nFundamento: Gramática normativa — objeto direto e sujeito.",
    "fundamentacao_legal": "Gramática normativa — objeto direto e sujeito.",
    "fontes_de_revisao": [],
@@ -1631,8 +1885,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e0192dcaefa311bb00419ecca43a79e9b50209de20a226ae68581a90b476ee69"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1653,6 +1911,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1702,8 +1968,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "53c39e8f0dd9d76a855b763f52f0cca06d47134a9174e1d5d8701e1f93f0a472"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1724,6 +1994,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1774,8 +2052,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "8e117807092dd957534bfde28fa0e67e903f749446500ab1d1232b548011e318"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1796,6 +2078,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1838,16 +2128,20 @@ window.BU_TREINO_PORT1={
     "que atendem"
    ],
    "txt": "dpe27-port1-t2",
-   "s": "<table><tr><th>Teste</th><th>É</th></tr><tr><td>cabe \"o qual\"</td><td>pronome relativo</td></tr><tr><td>cabe \"<b>isso</b>\"</td><td><b>conjunção integrante</b></td></tr></table><p><b>Regra de ouro:</b> \"não quer dizer <b>isso</b>\" → integrante.</p>",
-   "r": "Dois testes: trocar por \"o qual\" = relativo; trocar a oração toda por \"isso\" = integrante.\nFundamento: Gramática normativa — pronome relativo e conjunção integrante.",
+   "s": "<table><tr><th>Teste</th><th>É</th></tr><tr><td>retoma antecedente (teste: o qual)</td><td>pronome relativo</td></tr><tr><td>a oração toda cabe como \"<b>isso</b>\"</td><td><b>conjunção integrante</b></td></tr></table><p><b>Regra de ouro:</b> \"não quer dizer <b>isso</b>\" → integrante.</p>",
+   "r": "Dois testes: a retomada de antecedente por \"que\" (em geral substituível por o qual) indica relativo; substituir a oração substantiva inteira por \"isso\" ajuda a identificar a integrante.\nFundamento: Gramática normativa — pronome relativo e conjunção integrante.",
    "fundamentacao_legal": "Gramática normativa — pronome relativo e conjunção integrante.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "45038a4037770829b27539e471f2b451d45c080a0dccdaa7a036f26f12e15684"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1868,6 +2162,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1910,15 +2212,19 @@ window.BU_TREINO_PORT1={
     "anexo – proibido – meia"
    ],
    "s": "<table><tr><td>anexo</td><td>concorda: certidões <b>anexas</b></td></tr><tr><td>é proibid_</td><td>tem \"a\"? <b>proibida a</b> entrada</td></tr><tr><td>meio</td><td>= um pouco: <b>meio</b> cansada</td></tr></table><p><b>Regra de ouro:</b> meio = \"um pouco\" nunca vira meia.</p>",
-   "r": "Confira \"proibido\": sem artigo não varia (é proibido entrada); com artigo varia (é proibida a entrada).\nFundamento: Gramática normativa — concordância nominal.",
+   "r": "Confira \"proibido\": com substantivo genérico não determinado, a expressão fica invariável (é proibido entrada); com determinante, concorda (é proibida a entrada).\nFundamento: Gramática normativa — concordância nominal.",
    "fundamentacao_legal": "Gramática normativa — concordância nominal.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "50213725fdc2f94489d2d0339aff6d8b16dabf9f42bbc1aee2471ca33d7c265e"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1939,6 +2245,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1980,7 +2294,7 @@ window.BU_TREINO_PORT1={
     "Quando informaram-me",
     "Informarão-me"
    ],
-   "s": "<p><b>Ímãs:</b> não, nunca, ninguém, quando, que, se, já.</p><p><b>Regra de ouro:</b> tem ímã? Pronome <b>antes</b>. Começo de frase? Pronome <b>depois</b>. Futuro? <b>Nunca</b> depois.</p>",
+   "s": "<p><b>Ímãs:</b> não, nunca, ninguém, quando, que, se, já.</p><p><b>Regra de ouro:</b> na norma-padrão tradicional, palavra atrativa exige próclise; sem atrativo, no início de frase usa-se ênclise, salvo nos futuros, que pedem mesóclise.</p>",
    "r": "Procure o ímã: palavra negativa, conjunção subordinativa, pronome relativo ou indefinido puxam o pronome para antes.\nFundamento: Gramática normativa — colocação pronominal.",
    "fundamentacao_legal": "Gramática normativa — colocação pronominal.",
    "fontes_de_revisao": [],
@@ -1988,8 +2302,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "bdabe136afa8e2ff5813e1f161c829bb2f30f796222340ce784df1eed1122177"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2010,6 +2328,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2060,8 +2386,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "172a5cf3d7e554e8a985b71c087fca7a9d8bb00da6d6010fc7ba77d92a9bc478"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2082,6 +2412,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2132,8 +2470,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9d88c65502f507fb09544c76d78605ba813700cb373060ed6cd30c5f38206711"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2154,6 +2496,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2196,7 +2546,7 @@ window.BU_TREINO_PORT1={
     "encostasse"
    ],
    "txt": "dpe27-port1-t1",
-   "s": "<p>Antes <b>que</b> encosta<b>sse</b> → antes <b>de</b> a balsa encosta<b>r</b>.</p><p><b>Regra de ouro:</b> cai o QUE, entra o DE, e o verbo termina em -R.</p>",
+   "s": "<p>Antes <b>que</b> encosta<b>sse</b> → antes <b>de</b> a balsa encosta<b>r</b>.</p><p><b>Regra de ouro:</b> nesta transformação, \"antes que\" vira \"antes de\" + infinitivo; evite contrair a preposição com o artigo do sujeito do infinitivo.</p>",
    "r": "Reduzida = sem conjunção e com o verbo em infinitivo, gerúndio ou particípio.\nFundamento: Gramática normativa — orações reduzidas de infinitivo.",
    "fundamentacao_legal": "Gramática normativa — orações reduzidas de infinitivo.",
    "fontes_de_revisao": [],
@@ -2204,8 +2554,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "b8d84e39078f076148048a75bd3084cfe4e250de831183cf1cbdb4e558136eff"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2226,6 +2580,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2258,7 +2620,7 @@ window.BU_TREINO_PORT1={
     "Errada: precisa-se do balcão.",
     "Errada: \"quem\" é o sujeito de \"prefere\", e não o objeto.",
     "Correta: prefere a tela; precisa do balcão.",
-    "Errada: a palavra só aparece no período seguinte."
+    "Errada: os referentes são os complementos tela e balcão, não modernidade e atendimento."
    ],
    "err": [
     "instituição",
@@ -2276,8 +2638,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "aba6b5394b74f2a13befb74f450439e6e400e152674f97d63e9aa3ac3fba1d7a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2298,6 +2664,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2340,7 +2714,7 @@ window.BU_TREINO_PORT1={
     "margem"
    ],
    "txt": "dpe27-port1-t1",
-   "s": "<p>Desculpa é sempre algo que alguém <b>diz</b>. Quem disse? A mãe.</p><p><b>Regra de ouro:</b> isso, isto e aquilo retomam <b>ideias</b>, não coisas.</p>",
+   "s": "<p>Aqui, a desculpa é <b>a afirmação da mãe</b> sobre o rio descansar.</p><p><b>Regra de ouro:</b> isto, isso e aquilo podem retomar uma ideia inteira; aqui \"aquilo\" recupera o que a mãe afirmou.</p>",
    "r": "\"Aquilo\" costuma resumir uma ideia inteira, e não uma palavra só. Pergunte: o que era a desculpa?\nFundamento: Coesão textual — pronome demonstrativo com valor resumitivo.",
    "fundamentacao_legal": "Coesão textual — pronome demonstrativo com valor resumitivo.",
    "fontes_de_revisao": [],
@@ -2348,8 +2722,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "d85fc1d04ccb711f3768f588f0c21aae8f030aa3a73ea08eed81477d40dd61f6"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2370,6 +2748,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2420,8 +2806,12 @@ window.BU_TREINO_PORT1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/portugues-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "493eb09ab73c208488de1b5ff35a3ae4a5abc58c7b23acee76d76343636e4a52"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2442,6 +2832,14 @@ window.BU_TREINO_PORT1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/portugues-1/PARECER-CHATGPT.md."
     }
    ]
   }
