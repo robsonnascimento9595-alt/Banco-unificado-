@@ -2239,6 +2239,18 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <link rel="stylesheet" href="caderno-video.css?v=4">
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
 
+<style>
+/* O macete faz parte da alternativa correta. Preserva a tipografia e a paleta do app. */
+.bu-macete-prova{margin:12px 0 4px;padding:10px 11px;border:1px solid var(--line,#d7c9b9);border-radius:10px;background:var(--card,#fffaf3);color:var(--ink,#302b25);font:inherit;overflow-wrap:anywhere;white-space:normal}
+.bu-macete-prova h4{margin:0 0 9px;color:inherit;font-size:.95em}
+.bu-macete-conceito{padding:5px 0 8px;display:grid;gap:4px}
+.bu-macete-conceito b{font-size:.9em}
+.bu-macete-conceito strong{font-weight:800;color:inherit}
+.bu-macete-conceito span,.bu-macete-peg,.bu-macete-fund{font-size:.9em;line-height:1.55}
+.bu-macete-separador{border-top:1px dashed currentColor;padding-top:11px}
+.bu-macete-peg,.bu-macete-fund{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line,#d7c9b9)}
+</style>
+<script src="macetes-prova.js?v=1"></script>
 <script src="dados/cf-autoral.js?v=9"></script>
 <script src="dados/simulados/dpe-am-2027-01.js?v=1"></script>
 <script src="dados/simulados/dpe-am-2027-02.js?v=1"></script>
@@ -10719,7 +10731,7 @@ function iaBox(qi){const c=LS.get(P+'exp-'+qi,null);if(c)return`<div class="iab"
 async function iaExplain(qi){const s=await use('sample'),box=$('iaexp');if(!s||!box)return toast('IA indisponível agora');const q=QB[qi],k=S.sent[qi];
   box.innerHTML='<p class="mut">O professor está preparando a explicação…</p>';
   const T=q.txt&&txOf(q.txt);
-  const prompt=`Você é professor de concursos da banca FCC. Explique esta questão REAL (${fonteLonga(q)}) para um aluno, em português do Brasil, simples e direto.\nFormato: primeiro "Gabarito ${L[q.a]}: por que está certa" (com fundamento legal ou regra, citando lei e artigo quando houver; se não tiver certeza da redação atual, diga para conferir na lei). Depois, para cada alternativa errada, uma linha "X) Errada: onde está o erro". Depois "Pegadinha da FCC:" em uma frase. ${k!==undefined&&k!==q.a?'O aluno marcou '+L[k]+': explique o raciocínio errado provável.':''} Destaque com **negrito** palavras-chave, números e prazos. Sem tabelas. Não invente jurisprudência.\n${T?'Texto de apoio: '+(T.cab+'\n'+T.t).slice(0,3500)+'\n':''}Enunciado: ${q.e}\n${q.o.map((t,i)=>L[i]+') '+t).join('\n')}\nGabarito oficial: ${L[q.a]}`;
+  const prompt=`Você é professor de concursos da banca FCC. Explique esta questão REAL (${fonteLonga(q)}) para um aluno, em português do Brasil, simples e direto.\nFormato: primeiro "Gabarito ${L[q.a]}: por que está certa" (com fundamento legal ou regra, citando lei e artigo quando houver; se não tiver certeza da redação atual, diga para conferir na lei). Depois, para cada alternativa errada, uma linha "X) Errada: onde está o erro". Depois "Como não errar na prova": crie uma associação sonora, visual ou verbal curta e fiel ao conceito, compare com conceitos confundíveis (se houver) em blocos separados por uma linha tracejada; se não houver associação confiável, dê um teste prático sem inventar. Depois "Pegadinha da FCC:" em uma frase. ${k!==undefined&&k!==q.a?'O aluno marcou '+L[k]+': explique o raciocínio errado provável.':''} Destaque com **negrito** palavras-chave, números e prazos. Sem tabelas. Não invente jurisprudência.\n${T?'Texto de apoio: '+(T.cab+'\n'+T.t).slice(0,3500)+'\n':''}Enunciado: ${q.e}\n${q.o.map((t,i)=>L[i]+') '+t).join('\n')}\nGabarito oficial: ${L[q.a]}`;
   try{const r=await s(prompt,{onText:({text})=>{const b=$('iaexp');if(b)b.innerHTML=`<div class="iab"><h4>🤖 Comentário gerado por IA</h4><div style="white-space:pre-wrap">${fmtAI(text||'Pensando…')}</div></div>`}});LS.set(P+'exp-'+qi,r.text);const b=$('iaexp');if(b)b.innerHTML=iaBox(qi)}
   catch(e){const b=$('iaexp');if(b)b.innerHTML=`<p class="mut">${e&&e.code==='rate_limited'?'Muitos pedidos seguidos. Tente daqui a pouco.':'Não foi possível gerar a explicação agora.'}</p>`}}
 
@@ -10944,7 +10956,7 @@ function questao(m){
     const explicacao=buErrorOfferEligible(q,sent,shown)&&k===Number(sent)?buErroRodapeHTML(q,k):'';
     const status=shown?(k===q.a?'<div class="exp"><b>'+(q.origem==='autoral'?'Gabarito autoral (revisão pendente).':adaptada?BU_GAB_ADAPTADO+'.':'Gabarito oficial.')+'</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown&&k===q.a?ic('ck'):ic('x');
-    return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>`}).join('')}</div>
+    return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${shown&&k===q.a?(window.BUMacetesProva?.html(q,true,nota(k)||buAcervoResumoCorrecao(q))||''):''}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>`}).join('')}</div>
   ${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length?`<button type="button" class="bu-cut-restore" data-act="bu-restore-cuts">Restaurar eliminadas (${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length})</button>`:''}
   </div>${shown&&!q.anulada?`<button class="othb" data-act="outras">${OUTRAS.has(qi)?'▴ Esconder as outras alternativas':`▾ Ver as outras alternativas (${[0,1,2,3,4].filter(k=>k!==q.a&&k!==sent).length})`}</button>`:''}
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
