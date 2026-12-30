@@ -78,3 +78,8 @@ Os 5 pedidos não foram criados porque já existem 8 cadernos inéditos de 60 qu
 ## Ponto de atenção para as duas IAs
 
 A nomeação do Subdefensor muda conforme a lei: na LC 80, art. 99, § 1º, é o Defensor Público-Geral; na LC-AM 01/1990, art. 8º, § 2º, é o Governador, por indicação do DPG. A questão precisa citar a lei.
+
+## Copiar erros para uma IA (29/12/2026, pedido do Robson)
+
+- `buIaCard()` aparece no Mapa e no Resultado de qualquer bloco ou simulado corrigido; `buIaErrosCiclo(i)` junta os erros de todos os blocos do ciclo (botão dentro de cada ciclo, em "Meus ciclos e retomada da trilha").
+- O texto leva o pedido pronto (`BU_IA_PEDIDO`), textos de apoio, enunciado, alternativa certa e a marcada. Não leva o que foi riscado. Só lê o progresso, não grava nada.

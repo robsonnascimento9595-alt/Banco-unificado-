@@ -6743,7 +6743,7 @@ function buCicloHomeHTML(state=LS.get(P+'trilha-dpe-v1',{})){
  const rows=buCicloFila(state),watched=vidStudyDone(),passed=rows.filter(o=>o.x.pass).length,next=rows.find(o=>o.step),active=next?.week??-1,openWeeks=new Set(typeof document!=='undefined'?[...document.querySelectorAll('#bu-home-ciclos details[open]')].map(el=>el.dataset.cycleWeek):[]),pct=rows.length?Math.round(100*passed/rows.length):0;
  return '<section id="bu-home-ciclos" class="card bu-home-ciclos" aria-label="Meus ciclos de estudo"><header class="bu-home-cycle-header"><div><h2>Meus ciclos de estudo</h2><small>Ciclos de referência · consulte o mapa diário atualizado</small></div><strong>'+passed+'/'+rows.length+'<small>tópicos feitos</small></strong></header><div class="bu-cycle-meter" role="progressbar" aria-label="Primeira passagem" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><div class="bu-home-cycle-next"><div><small>'+(next?'PRÓXIMO PASSO · CICLO '+(next.week+1):'PRIMEIRA PASSAGEM')+'</small><b>'+esc(next?buCicloTitulo(next.b):'Revisões e simulados')+'</b><span>'+esc(next?.step?.sub||'Continue pelo planejamento.')+'</span></div><button type="button" class="btn" data-act="ciclo-continuar">Continuar estudando '+ic('cr')+'</button></div>'+buDisciplinaPainel(rows,next,watched)+'<p class="bu-cycle-method-note">Videoaula primeiro (quando disponível) → aprofundamento com Theo → lei seca pertinente → questões comentadas e fixação. Consulte o Meu Plano Diário para as datas atualizadas. A lei no corte do edital prevalece. A cobertura das aulas foi classificada por título e descrição; confira os pontos faltantes.</p>'+BU_CICLO_SEMANAS.map((w,i)=>{
  const group=rows.filter(o=>o.week===i),count=group.filter(o=>o.x.pass).length,pr=group.length?Math.round(count*100/group.length):0,subjects=[...new Set(group.map(o=>({gest:'Administração',inst:'DPE',jur:'Jurídicos',cf:'Constitucional',adm:'Administrativo',port:'Português'}[o.g.id])))].join(' · ');
- return '<details class="bu-home-cycle-week'+(i===active?' active':'')+'" data-cycle-week="'+i+'" '+(openWeeks.has(String(i))?'open':'')+'><summary><span class="bu-home-cycle-no">'+(i+1)+'</span><span class="bu-home-week-title"><b>Ciclo '+(i+1)+' · '+buCicloDate(w.inicio)+' a '+buCicloDate(w.fim)+'</b><small>'+esc(subjects)+'</small><span class="bu-home-week-meter"><i style="width:'+pr+'%"></i></span></span><span class="bu-home-week-count">'+count+'/'+group.length+(i===active?'<small>Em foco</small>':'')+'</span></summary><div class="bu-home-week-list">'+group.map(o=>buCicloHomeRow(o,state,watched)).join('')+'</div></details>';
+ return '<details class="bu-home-cycle-week'+(i===active?' active':'')+'" data-cycle-week="'+i+'" '+(openWeeks.has(String(i))?'open':'')+'><summary><span class="bu-home-cycle-no">'+(i+1)+'</span><span class="bu-home-week-title"><b>Ciclo '+(i+1)+' · '+buCicloDate(w.inicio)+' a '+buCicloDate(w.fim)+'</b><small>'+esc(subjects)+'</small><span class="bu-home-week-meter"><i style="width:'+pr+'%"></i></span></span><span class="bu-home-week-count">'+count+'/'+group.length+(i===active?'<small>Em foco</small>':'')+'</span></summary><div class="bu-home-week-list">'+group.map(o=>buCicloHomeRow(o,state,watched)).join('')+'<button type="button" class="btn ghost" style="margin-top:10px;width:100%" data-act="ia-erros-ciclo" data-ciclo="'+i+'">📋 Copiar erros do Ciclo '+(i+1)+' para a IA</button></div></details>';
  }).join('')+'<button type="button" class="sm bu-cycle-link" data-go="ciclo-estudos">Etapas de revisão e simulados '+ic('cr')+'</button></section>';
 }
 function buCicloEtapa(el){
@@ -10525,6 +10525,37 @@ function errBody(){const all=errosEscopo(),td=today(),pend=all.filter(e=>!e.res)
 function copyErr(){const all=errosEscopo(),td=today(),list=erF==='hoje'?all.filter(e=>e.day===td):all;
   if(!list.length)return toast('Nenhum erro para copiar');
   copy(list.map((e,n)=>{const q=QB[e.q];return`${n+1}) [${q.m}] ${q.e}\nCerta: ${L[q.a]}) ${q.o[q.a]}\nMarquei: ${L[e.k]}) ${q.o[e.k]}`}).join('\n\n'))}
+/* Copiar erros para IA (pedido do Robson, 29/12/2026): bloco, simulado ou ciclo. Só lê o progresso, nunca grava. */
+const BU_IA_PEDIDO='Sou concurseiro e vou fazer a prova da DPE-AM (Assistente Técnico Administrativo, banca FCC) em 07/03/2027. Abaixo estão as questões que eu errei. Monte um MATERIAL DE REVISÃO só com o que esses erros mostram que eu não sei.\n\nFaça assim:\n1. Comece com uma lista curta: os assuntos em que mais errei, do mais urgente ao menos urgente.\n2. Agrupe os erros por matéria e assunto. Para cada assunto: a regra explicada em linguagem simples, um exemplo do dia a dia, a pegadinha da FCC que me derrubou e um macete curto para lembrar na hora da prova.\n3. Quando eu confundi dois conceitos, faça um quadro comparativo com a palavra-chave de cada um.\n4. Quando a questão for de lei, cite a norma e o artigo e confira se a redação está em vigor. Se não tiver certeza, diga isso; não invente artigo nem jurisprudência.\n5. Em Português, use tabela-macete (regra, gatilho, exemplo, armadilha). Em cálculo, passos curtos que dá para fazer de cabeça, sem fórmula abstrata.\n6. Termine com um resumo de uma página para eu ler antes da prova e 5 perguntas rápidas de fixação, com as respostas no final.\n\nUse o gabarito informado. Se achar que algum está errado, avise em vez de trocar. Seja direto e aponte primeiro o que preciso melhorar.';
+function buIaErrosConjunto(){
+ if(!SET||!S||(!S.fin&&(S.mode==='final'||SET.kind==='dpe-sab')))return [];
+ return SET.qs.map(id=>({id,k:S.sent[id]})).filter(({id,k})=>{const q=QB[id];return q&&canCorrect(q)&&!q.anulada&&(k===undefined?S.fin:!isOk(q,k))});
+}
+function buIaErrosCiclo(i){
+ const w=BU_CICLO_SEMANAS[i];if(!w)return [];
+ const ids=new Set(w.ids.flatMap(id=>buTrilhaSet('trilha-q-'+id)?.qs||[]));
+ for(const c of BU_TREINO_BLOCOS)if((c.blocos||[]).some(b=>w.ids.includes(b)))for(const id of buTreinoBlocosSet(c.id)?.qs||[])ids.add(id);
+ const erro={},add=(id,k)=>{const q=QB[id];if(ids.has(id)&&q&&canCorrect(q)&&!q.anulada&&Number.isInteger(k)&&!isOk(q,k))erro[id]=k};
+ for(const key of lsKeys())if(key.startsWith(P+'st-'))for(const [id,k] of Object.entries(LS.get(key,null)?.sent||{}))add(id,k);
+ for(const e of errAll())add(e.q,e.k);
+ for(const [id,v] of Object.entries(buAutoralHistory()))if(v?.ok===false)add(id,v.k);
+ return [...ids].filter(id=>id in erro).map(id=>({id,k:erro[id]}));
+}
+function buIaTexto(titulo,lista){
+ const apoio=new Map(),mats={};
+ lista.forEach(o=>{const q=QB[o.id];(mats[q.m]=mats[q.m]||[]).push(o);if(q.txt&&txOf(q.txt)&&!apoio.has(q.txt))apoio.set(q.txt,apoio.size+1)});
+ let n=0;
+ return BU_IA_PEDIDO+'\n\n=== '+titulo+' · '+lista.length+' '+(lista.length===1?'questão':'questões')+' para revisar ===\n'+
+ [...apoio].map(([id,x])=>{const t=txOf(id);return '\n[TEXTO DE APOIO '+x+']\n'+[t.cab,t.t].filter(Boolean).join('\n')+'\n'}).join('')+
+ Object.entries(mats).map(([m,l])=>'\n## '+m+' ('+l.length+')\n'+l.map(({id,k})=>{const q=QB[id];
+  return '\n'+(++n)+') '+(q.t?'['+q.t+'] ':'')+(apoio.has(q.txt)?'(ver TEXTO DE APOIO '+apoio.get(q.txt)+') ':'')+(q.img?.length?'(a questão tem figura, que não vai neste texto) ':'')+q.e+'\nCerta: '+L[q.a]+') '+q.o[q.a]+'\n'+(k===undefined?'Deixei em branco':'Marquei: '+L[k]+') '+q.o[k])+'\n';
+ }).join('')).join('');
+}
+function buIaCopiar(titulo,lista){if(!lista.length)return toast('Nenhum erro para copiar');copy(buIaTexto(titulo,lista),lista.length+(lista.length===1?' questão copiada':' questões copiadas')+' ✓ Cole na IA')}
+function buIaCard(){
+ const l=buIaErrosConjunto();if(!l.length)return '';const b=l.filter(o=>o.k===undefined).length,e=l.length-b;
+ return '<div class="card" id="bu-ia-erros"><b>Revisar com uma IA</b><p class="mut">Copia '+[e?e+(e===1?' errada':' erradas'):'',b?b+' em branco':''].filter(Boolean).join(' e ')+' já com o pedido de material de revisão. Depois é só colar no ChatGPT, Gemini ou Claude.</p><button type="button" class="btn gold" data-act="ia-erros">📋 Copiar erros para a IA</button></div>';
+}
 function errosPage(){pageWrap('revisoes','Caderno de erros',seletorEstudo()+'<div class="card"><b>Orientação personalizada por voz</b><p class="mut">A professora usa as dificuldades registradas, sem inventar motivos.</p><button class="btn gold" id="bu-coach-open">Conversar sobre meu diagnóstico</button></div>'+diagnosticoHTML()+errBody());$('bu-coach-open').onclick=()=>{if(!window.BUProfessor?.coach?.(buCoachContext()))toast('Não foi possível abrir a professora. Recarregue a página e tente novamente.');};}
 
 /* ---------- perfil, backup e sincronização ---------- */
@@ -11314,6 +11345,8 @@ function act(a,el,ev){
   const qi=SET?SET.qs[S.cur]:null,m=$('qm');
   if(a==='close')return closeDlg();
   if(a==='copyerr')return copyErr();
+  if(a==='ia-erros')return buIaCopiar(SET?.title||'Questões',buIaErrosConjunto());
+  if(a==='ia-erros-ciclo'){const i=Number(el.dataset.ciclo);return buIaCopiar('Ciclo '+(i+1),buIaErrosCiclo(i))}
   if(a==='sync-quick'){(async()=>{try{if(!window.BUSync?.quick){toast('Atualize o aplicativo para sincronizar.');return;}const r=await window.BUSync.quick();if(!r.connected){location.hash='perfil';toast(r.status);return;}if(r.status)toast(r.status,/^(Sincronizado|Integrado|Progresso dos dois aparelhos integrado)/.test(r.status));}catch(e){toast(e.message||'Falha na sincronização.');}})();return;}
   if(a==='prof')return openProf(null);
   if(a==='plan'){const td=today(),pl=LS.get(P+'plan',{}),it=planItems().find(x=>x.k===el.dataset.k);pl[td]=pl[td]||{};pl[td][el.dataset.k]=it.on?0:1;LS.set(P+'plan',pl);home();return}
@@ -11428,13 +11461,14 @@ function finalize(){
 function mapa(m){
   m.innerHTML=`<div class="card"><div class="grid">${SET.qs.map((qi,i)=>{const s=S.sent[qi],q=QB[qi];let c=S.ans[qi]!==undefined?'a':'';if(s!==undefined)c=canCorrect(q)&&(S.mode!=='final'||S.fin)?(isOk(q,s)?'g':'r'):'a';if(i===S.cur)c+=' c';if(S.rv[qi])c+=' f';return`<button class="${c}" data-act="goq" data-i="${i}">${i+1}</button>`}).join('')}</div>
   <p class="mut">Contorno = marcada · verde = certa · vermelho = errada · bolinha dourada = marcada para revisão.</p>
-  <div class="actions">${S.fin?'':'<button class="btn" data-act="fin">Finalizar</button>'}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div></div>`}
+  <div class="actions">${S.fin?'':'<button class="btn" data-act="fin">Finalizar</button>'}<button class="btn warn" data-act="reset">Recomeçar do zero</button></div></div>${buIaCard()}`}
 
 function resultado(m){const sc=score(route,SET,S),n=SET.qs.length,blankN=SET.qs.filter(i=>S.sent[i]===undefined).length;
   if(!S.fin){m.innerHTML=`<div class="card"><h2>Finalizar?</h2><p>Você respondeu ${n-blankN} de ${n}.${blankN?` <b style="color:var(--bad)">${blankN} em branco.</b>`:''}</p><button class="btn" data-act="fin2">Finalizar</button>${SET.kind==='dpe-sab'?'':`<p class="mut">Até agora: ${sc.ok} certas e ${sc.bad} erradas.</p>`}</div>`;return}
   const byM={};SET.qs.forEach(qi=>{const q=QB[qi];if(!canCorrect(q))return;const b=byM[q.m]=byM[q.m]||{ok:0,n:0};b.n++;if(S.sent[qi]!==undefined&&isOk(q,S.sent[qi]))b.ok++});
   const nc=SET.qs.filter(i=>canCorrect(QB[i])).length,wrong=SET.qs.map((qi,i)=>[qi,i]).filter(([qi])=>S.sent[qi]!==undefined&&canCorrect(QB[qi])&&!isOk(QB[qi],S.sent[qi]));
   m.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="big">${sc.ok}/${nc}</div><div class="mut">acertos</div></div><div><div class="big">${nc?Math.round(sc.ok*100/nc):0}%</div><div class="mut">de acerto</div></div><div><div class="big" style="font-size:28px">${fmt(S.used)}</div><div class="mut">tempo usado</div></div></div>${blankN?`<p class="mut">${blankN} em branco contam como erro.</p>`:''}${nc<n?`<p class="mut">${n-nc} questão(ões) com correção pendente ficaram fora da nota.</p>`:''}</div>
+  ${buIaCard()}
   ${buPilotQuizHTML()}
   ${buTrilhaFimHTML()}
   ${route==="preditivo-dpe-am-2027-02"?(window.BUPosSim?.card()||""):""}
