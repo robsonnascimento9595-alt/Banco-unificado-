@@ -86,11 +86,11 @@ Um Estado cria, por lei, uma autarquia para gerir o trânsito. Em seguida, uma d
 
 **9.** `dpe27-ciclo2-adm-claude-009` · Administração
 
-Segundo a Constituição Federal, somente por lei específica poderá ser criada
+Conforme o art. 37, XIX, da Constituição Federal, dentre as entidades abaixo, a que é criada diretamente por lei específica, e não meramente autorizada por lei, é
 
 (A) a sociedade de economia mista.
 (B) a empresa pública.
-(C) a fundação.
+(C) a fundação pública de direito privado.
 (D) a subsidiária de empresa pública.
 (E) a autarquia.
 
@@ -136,7 +136,7 @@ Nos termos da Lei nº 4.320/1964, os bens de almoxarifado serão avaliados
 
 **14.** `dpe27-ciclo2-adm-claude-014` · Administração
 
-Na classificação XYZ, um material sem similar disponível, cuja falta paralisa o serviço, embora tenha baixo valor de consumo, pertence à classe
+Na classificação XYZ por criticidade, um material sem similar disponível, cuja falta paralisa o serviço, embora tenha baixo valor de consumo, pertence à classe
 
 (A) X, por ser de fácil substituição.
 (B) Y, por ser de média criticidade.
@@ -146,7 +146,7 @@ Na classificação XYZ, um material sem similar disponível, cuja falta paralisa
 
 **15.** `dpe27-ciclo2-adm-claude-015` · Administração
 
-No último ano, um almoxarifado consumiu: 2.000 canetas a R$ 1,00; 10 toners a R$ 300,00; 200 resmas de papel a R$ 25,00; 2 cadeiras a R$ 900,00; e 3.000 clipes a R$ 0,10. Na curva ABC, o primeiro item da ordenação será
+No último ano, um almoxarifado registrou as seguintes saídas para utilização: 2.000 canetas a R$ 1,00; 10 toners a R$ 300,00; 200 resmas de papel a R$ 25,00; 2 cadeiras a R$ 900,00; e 3.000 clipes a R$ 0,10. Na curva ABC, o primeiro item da ordenação será
 
 (A) o papel, com valor de R$ 5.000,00.
 (B) a cadeira, com o maior preço unitário.
@@ -166,7 +166,7 @@ Um órgão consumiu 1.200 unidades de um material em doze meses, com estoque mé
 
 **17.** `dpe27-ciclo2-adm-claude-017` · Administração
 
-O lote econômico de compra corresponde à quantidade adquirida que
+No modelo clássico do lote econômico de compra, com demanda estável e custo unitário constante, a quantidade ótima é aquela que
 
 (A) zera o custo de armazenagem dos materiais.
 (B) garante o maior desconto do fornecedor.
@@ -178,7 +178,7 @@ O lote econômico de compra corresponde à quantidade adquirida que
 
 No sistema de localização livre de materiais no almoxarifado,
 
-(A) o item ocupa qualquer espaço que esteja vago.
+(A) o item ocupa um espaço vago compatível.
 (B) cada item possui lugar previamente reservado.
 (C) há maior ociosidade dos espaços disponíveis.
 (D) o registro do endereço do item é dispensado.
@@ -196,7 +196,7 @@ Ao receber um lote de equipamentos, o servidor confronta as especificações té
 
 **20.** `dpe27-ciclo2-adm-claude-020` · Administração
 
-Um almoxarifado recebeu 10 caixas a R$ 10,00 cada e, depois, 10 caixas a R$ 20,00 cada. Em seguida, forneceu 12 caixas. Pelo método PEPS, o valor da saída é de
+Em um exercício de controle de estoques de uma empresa privada, um almoxarifado recebeu 10 caixas a R$ 10,00 cada e, depois, 10 caixas a R$ 20,00 cada. Em seguida, forneceu 12 caixas. Pelo método PEPS, o valor da saída é de
 
 (A) R$ 120,00.
 (B) R$ 140,00.

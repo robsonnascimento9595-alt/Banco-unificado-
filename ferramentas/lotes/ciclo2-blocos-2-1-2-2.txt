@@ -11,7 +11,7 @@ S: <p>Entregar o pedido é <b>primário</b>. Trocar o óleo da moto é <b>suport
 
 # gproc | Ciclo BPM — estado atual e estado futuro | P2 | intermediária
 E: Antes de propor mudanças, uma equipe descreveu o processo de atendimento exatamente como ele ocorre hoje, com suas falhas e retrabalhos. Na gestão de processos, essa representação é conhecida como
-- to-be. || to-be || é o desenho do processo futuro, já melhorado.
+- to-be. || to-be || é o desenho do processo futuro desejado, proposto para implantação.
 + as-is. || é o retrato do processo como ele é no momento.
 - benchmarking. || benchmarking || é comparar-se com práticas de referência.
 - brainstorming. || brainstorming || é geração livre de ideias em grupo.
@@ -50,7 +50,7 @@ E: Na decomposição hierárquica dos processos, o menor nível de detalhamento 
 - ao processo. || processo || fica logo abaixo do macroprocesso.
 + à tarefa. || é a menor divisão do trabalho.
 L: Doutrina administrativa — hierarquia: macroprocesso, processo, subprocesso, atividade e tarefa.
-T: Pegadinha: atividade × tarefa. A atividade se divide em tarefas; a tarefa não se divide.
+T: Pegadinha: atividade × tarefa. Na hierarquia convencional cobrada, atividades se decompõem em tarefas, o nível mais detalhado entre as opções.
 S: <p>Do maior para o menor: <b>Macro → Processo → Sub → Atividade → Tarefa</b>.</p>
 
 # gproc | Estrutura linha-staff | P2 | intermediária
@@ -68,7 +68,7 @@ S: <p>O técnico no banco <b>decide</b>. O analista de vídeo <b>aconselha</b>. 
 E: Uma Defensoria organiza núcleos especializados no atendimento da pessoa idosa, da mulher e da criança e, no interior, mantém polos por conjunto de municípios. Os critérios de departamentalização adotados são, respectivamente,
 - funcional e geográfico. || funcional || funcional agruparia por especialidade interna, como compras e pessoal.
 - por processo e por clientela. || por processo || não há divisão por etapas de trabalho; e os polos seguem território.
-- por clientela e por projeto. || por projeto || polos são permanentes e definidos pelo território, sem prazo para terminar.
+- por clientela e por projeto. || por projeto || o critério informado para os polos é o território, não a reunião temporária de recursos para um projeto.
 + por clientela e geográfico. || os núcleos seguem o público atendido e os polos, o território.
 - geográfico e por clientela. || geográfico e por clientela || os critérios estão corretos, mas em ordem invertida.
 L: Doutrina administrativa — critérios de departamentalização.
@@ -84,20 +84,20 @@ E: Um Estado cria, por lei, uma autarquia para gerir o trânsito. Em seguida, um
 - centralização e descentralização. || centralização || centralizar é o próprio ente executar por seus órgãos.
 L: Doutrina administrativa; Constituição Federal, art. 37, XIX.
 F: cf
-T: Teste único: nasceu outra pessoa jurídica? Sim = descentralização. Não, só novos órgãos = desconcentração.
-S: <p>Des<b>CEN</b>tralização cria <b>EN</b>tidade. Des<b>CO</b>ncentração cria <b>Ó</b>rgão.</p>
+T: Descentralização: execução por outra pessoa jurídica, criada ou já existente (por delegação, por exemplo). Desconcentração: distribuição interna de competências entre órgãos da mesma pessoa jurídica.
+S: <p>Descentralização = <b>outra pessoa jurídica</b>. Desconcentração = <b>órgãos da mesma pessoa jurídica</b>.</p>
 
 # gproc | Administração indireta — criação de entidades | P1 | difícil
-E: Segundo a Constituição Federal, somente por lei específica poderá ser criada
+E: Conforme o art. 37, XIX, da Constituição Federal, dentre as entidades abaixo, a que é criada diretamente por lei específica, e não meramente autorizada por lei, é
 - a sociedade de economia mista. || sociedade de economia mista || a lei específica autoriza a sua instituição, não a cria diretamente.
 - a empresa pública. || empresa pública || a lei específica autoriza a sua instituição.
-- a fundação. || fundação || a lei específica autoriza a instituição, e lei complementar define as áreas de atuação.
+- a fundação pública de direito privado. || fundação pública de direito privado || a lei específica autoriza sua instituição; lei complementar define as áreas de atuação das fundações.
 - a subsidiária de empresa pública. || subsidiária || depende de autorização legislativa, conforme o art. 37, XX.
-+ a autarquia. || o art. 37, XIX, reserva à autarquia a criação direta pela lei específica.
++ a autarquia. || a autarquia é criada diretamente por lei específica, conforme o art. 37, XIX. Fundação pública de direito público tem natureza autárquica e também é criada diretamente por lei.
 L: Constituição Federal, art. 37, XIX e XX.
 F: cf
-T: Pegadinha: criada × autorizada. A lei cria a autarquia; para as demais entidades, a lei autoriza a instituição.
-S: <p>Autarquia: a <b>lei cria</b> e pronto. Empresa pública, economia mista e fundação: a <b>lei autoriza</b> e depois ainda é preciso instituir.</p>
+T: Lei específica cria autarquia e fundação pública de direito público (autárquica). Para empresa pública, sociedade de economia mista e fundação pública de direito privado, autoriza a instituição.
+S: <p>Autarquia e fundação pública de direito público: a <b>lei cria</b>. Empresa pública, economia mista e fundação pública de direito privado: a <b>lei autoriza</b>.</p>
 
 # gproc | Processo × projeto | P2 | intermediária
 E: A Defensoria formou equipe temporária, com prazo e orçamento definidos, para implantar um novo sistema de agendamento. Concluída a implantação, a equipe será desfeita e o sistema passará a ser usado na rotina. A implantação e o uso rotineiro do sistema constituem, respectivamente,
@@ -130,23 +130,23 @@ E: Para efeito da classificação da despesa, a Lei nº 4.320/1964 considera mat
 - três anos. || três anos || o prazo legal é menor.
 L: Lei nº 4.320/1964, art. 15, § 2º.
 F: l4320
-T: Troca de número. Guarde: permanente = mais de 2 anos.
-S: <p>Papel acaba: <b>consumo</b>. Mesa dura mais de <b>2 anos</b>: <b>permanente</b>, ganha plaqueta.</p>
+T: Pela regra temporal expressa do art. 15, § 2º: duração superior a dois anos. Na classificação prática existem outros critérios, além da durabilidade.
+S: <p>Na literalidade da Lei 4.320: permanente = duração <b>superior a dois anos</b>.</p>
 
 # gmat | Avaliação de estoques | P2 | intermediária
 E: Nos termos da Lei nº 4.320/1964, os bens de almoxarifado serão avaliados
 - pelo valor de mercado na data do balanço. || valor de mercado || a lei adota a média ponderada das compras.
 + pelo preço médio ponderado das compras. || é o critério do art. 106, III.
 - pelo custo da última aquisição realizada. || última aquisição || a lei não usa a última compra isolada.
-- pelo preço das primeiras compras efetuadas. || primeiras compras || seria lógica de PEPS, não adotada pela lei.
+- pelo preço das primeiras compras efetuadas. || primeiras compras || a lei exige média ponderada, não o preço isolado das primeiras aquisições.
 - pelo valor nominal dos títulos respectivos. || valor nominal || é critério para débitos, créditos e títulos de renda.
 L: Lei nº 4.320/1964, art. 106, III.
 F: l4320
-T: Almoxarifado = média. As opções de primeira ou última compra são PEPS e UEPS disfarçados.
-S: <p>Comprou papel a R$ 20 e depois a R$ 30? A lei manda usar a <b>média ponderada</b>, nem o mais barato nem o mais caro.</p>
+T: Lei 4.320, art. 106, III: média ponderada pelo número de unidades compradas. PEPS e UEPS são métodos de valoração de saídas por ordem de entrada, distintos de usar apenas um preço.
+S: <p>10 unidades a R$ 20 e 20 a R$ 30: média ponderada = (200 + 600) ÷ 30 = <b>R$ 26,67</b> por unidade, aproximadamente.</p>
 
 # gmat | Classificação XYZ | P2 | intermediária
-E: Na classificação XYZ, um material sem similar disponível, cuja falta paralisa o serviço, embora tenha baixo valor de consumo, pertence à classe
+E: Na classificação XYZ por criticidade, um material sem similar disponível, cuja falta paralisa o serviço, embora tenha baixo valor de consumo, pertence à classe
 - X, por ser de fácil substituição. || X || reúne itens de baixa criticidade, com substituto fácil.
 - Y, por ser de média criticidade. || Y || reúne itens de criticidade intermediária.
 + Z, por ser item vital. || reúne itens vitais, sem substituto, cuja falta paralisa a atividade.
@@ -157,7 +157,7 @@ T: Pegadinha: "baixo valor" empurra para a classe C. Mas a pergunta é sobre a X
 S: <p><b>Z</b> = <b>Z</b>ero falta. A vela da moto é barata, mas sem ela você não sai do lugar.</p>
 
 # gmat | Curva ABC — cálculo | P2 | difícil
-E: No último ano, um almoxarifado consumiu: 2.000 canetas a R$ 1,00; 10 toners a R$ 300,00; 200 resmas de papel a R$ 25,00; 2 cadeiras a R$ 900,00; e 3.000 clipes a R$ 0,10. Na curva ABC, o primeiro item da ordenação será
+E: No último ano, um almoxarifado registrou as seguintes saídas para utilização: 2.000 canetas a R$ 1,00; 10 toners a R$ 300,00; 200 resmas de papel a R$ 25,00; 2 cadeiras a R$ 900,00; e 3.000 clipes a R$ 0,10. Na curva ABC, o primeiro item da ordenação será
 + o papel, com valor de R$ 5.000,00. || 200 × 25 = 5.000, o maior valor de consumo.
 - a cadeira, com o maior preço unitário. || maior preço unitário || a cadeira soma R$ 1.800,00; a curva ABC usa quantidade × preço.
 - o toner, com valor de R$ 3.000,00. || R$ 3.000,00 || o valor está certo, mas o papel soma mais: R$ 5.000,00.
@@ -175,14 +175,14 @@ E: Um órgão consumiu 1.200 unidades de um material em doze meses, com estoque 
 - 12 vezes e 1 mês. || 12 vezes e 1 mês || exigiria estoque médio de 100 unidades.
 - 5 vezes e 2 meses. || 5 vezes || 1.200 ÷ 200 = 6, não 5.
 L: Doutrina administrativa — indicadores de estoque: giro e cobertura.
-T: Giro = consumo ÷ estoque médio. Cobertura = meses ÷ giro. A FCC costuma pôr os dois números certos na ordem errada.
-S: <p>1) 1.200 ÷ 200 = <b>6</b>: o estoque se renovou 6 vezes.</p><p>2) 12 meses ÷ 6 = <b>2 meses</b>: cada estoque dura 2 meses.</p><p>Conferindo: gasta 100 por mês, tem 200. Dura 2 meses. ✔</p>
+T: Giro = consumo ÷ estoque médio. Cobertura média no mesmo período = duração do período ÷ giro, ou estoque médio ÷ consumo médio mensal. Confira a ordem pedida.
+S: <p>1) 1.200 ÷ 200 = <b>6</b>: o estoque se renovou 6 vezes.</p><p>2) 12 meses ÷ 6 = <b>2 meses</b>: a cobertura média é de 2 meses.</p><p>Conferindo: consumo médio de 100 unidades por mês; estoque médio de 200. Cobertura média: 2 meses.</p>
 
 # gmat | Lote econômico de compra | P3 | intermediária
-E: O lote econômico de compra corresponde à quantidade adquirida que
-- zera o custo de armazenagem dos materiais. || zera || sempre há custo para manter material guardado.
+E: No modelo clássico do lote econômico de compra, com demanda estável e custo unitário constante, a quantidade ótima é aquela que
+- zera o custo de armazenagem dos materiais. || zera || o modelo equilibra custos de pedir e manter estoque, não procura zerar armazenagem.
 - garante o maior desconto do fornecedor. || maior desconto || comprar mais para ter desconto pode elevar a armazenagem.
-+ torna mínimo o custo total dos estoques. || equilibra o custo de pedir e o de armazenar.
++ torna mínimo o custo total dos estoques. || minimiza a soma dos custos relevantes de reposição e manutenção dos estoques, dadas as hipóteses do modelo.
 - dispensa a formação de estoque de segurança. || dispensa || a reserva para imprevistos é outra decisão.
 - elimina a necessidade de novos pedidos. || elimina || o lote orienta quanto pedir em cada compra.
 L: Doutrina administrativa — lote econômico de compra.
@@ -191,14 +191,14 @@ S: <p>Comprar toda hora gasta com <b>pedido</b>. Comprar demais gasta com <b>gua
 
 # gmat | Localização de materiais | P3 | intermediária
 E: No sistema de localização livre de materiais no almoxarifado,
-+ o item ocupa qualquer espaço que esteja vago. || aproveita melhor o espaço, mas exige controle rigoroso do endereço.
++ o item ocupa um espaço vago compatível. || aproveita melhor o espaço, mas exige controle rigoroso do endereço.
 - cada item possui lugar previamente reservado. || lugar previamente reservado || é característica da localização fixa.
-- há maior ociosidade dos espaços disponíveis. || maior ociosidade || a ociosidade é maior na localização fixa.
+- há maior ociosidade dos espaços disponíveis. || maior ociosidade || a localização livre tende a reduzir a ociosidade em relação à fixa.
 - o registro do endereço do item é dispensado. || dispensado || sem lugar próprio, o registro é ainda mais necessário.
 - os itens são distribuídos conforme o seu valor. || valor || valor é critério da curva ABC, não do sistema de localização.
 L: Doutrina administrativa — localização fixa e livre.
-T: Livre = melhor espaço, mais controle. Fixa = mais fácil de achar, mais espaço vazio.
-S: <p>Vaga marcada no estacionamento = <b>fixa</b>. Estacionar onde tiver vaga = <b>livre</b>, mas anote onde deixou.</p>
+T: Livre = melhor espaço, mais controle. Fixa = endereço predeterminado; tende a reservar mais espaço.
+S: <p>Vaga marcada no estacionamento = <b>fixa</b>. Estacionar em vaga livre compatível = <b>livre</b>, mas anote onde deixou.</p>
 
 # gmat | Recebimento de materiais | P3 | intermediária
 E: Ao receber um lote de equipamentos, o servidor confronta as especificações técnicas do produto entregue com as do pedido. Essa verificação corresponde à conferência
@@ -212,14 +212,14 @@ T: Contou = quantitativa. Verificou a especificação = qualitativa.
 S: <p>Chegaram <b>10</b> caixas? Quantitativa. É a <b>marca e o modelo</b> pedidos? Qualitativa.</p>
 
 # gmat | Avaliação de estoques — PEPS | P3 | difícil
-E: Um almoxarifado recebeu 10 caixas a R$ 10,00 cada e, depois, 10 caixas a R$ 20,00 cada. Em seguida, forneceu 12 caixas. Pelo método PEPS, o valor da saída é de
+E: Em um exercício de controle de estoques de uma empresa privada, um almoxarifado recebeu 10 caixas a R$ 10,00 cada e, depois, 10 caixas a R$ 20,00 cada. Em seguida, forneceu 12 caixas. Pelo método PEPS, o valor da saída é de
 - R$ 120,00. || R$ 120,00 || cobra as 12 caixas a R$ 10,00, mas só havia 10 nesse preço.
 + R$ 140,00. || 10 × 10 + 2 × 20 = 140.
 - R$ 180,00. || R$ 180,00 || é o resultado do custo médio: 12 × 15.
 - R$ 220,00. || R$ 220,00 || é o resultado do UEPS: 10 × 20 + 2 × 10.
 - R$ 240,00. || R$ 240,00 || cobra as 12 caixas a R$ 20,00.
 L: Doutrina administrativa — método PEPS (primeiro que entra, primeiro que sai).
-T: Cada método tem uma alternativa preparada. Esgote o lote antigo antes de passar ao novo.
+T: PEPS: esgote o lote antigo antes do novo. Não confunda com a regra de avaliação dos bens de almoxarifado da Lei 4.320/1964, art. 106, III (média ponderada).
 S: <p>1) Saem as <b>10 antigas</b>: 10 × 10 = 100.</p><p>2) Faltam <b>2</b>, das novas: 2 × 20 = 40.</p><p>3) 100 + 40 = <b>140</b>.</p>
 
 # gmat | Patrimônio — inventário e carga | P3 | intermediária
@@ -237,9 +237,9 @@ S: <p>Trocou quem cuida da moto da empresa? Confere tudo e assina: <b>transferê
 E: O procedimento pelo qual o bem permanente recebe número de registro e identificação própria no acervo do órgão é denominado
 - inventário. || inventário || é a conferência física dos bens existentes.
 - alienação. || alienação || é a transferência do domínio do bem.
-- depreciação. || depreciação || é a perda de valor pelo uso ou tempo.
+- depreciação. || depreciação || é a apropriação sistemática da perda de valor depreciável ao longo da vida útil.
 - baixa patrimonial. || baixa || é a retirada do bem do patrimônio.
 + tombamento. || registra e identifica individualmente o bem.
 L: Doutrina administrativa — administração patrimonial.
-T: Não confunda com o tombamento histórico do Direito Administrativo. Aqui, tombar é dar número.
-S: <p>É a <b>plaquinha numerada</b> colada na mesa do órgão.</p>
+T: Não confunda com o tombamento histórico do Direito Administrativo. Aqui, tombar é incorporar e identificar o bem no controle patrimonial.
+S: <p>Tombamento patrimonial = <b>registro e identificação</b> individual do bem, por exemplo, com plaqueta ou etiqueta.</p>
