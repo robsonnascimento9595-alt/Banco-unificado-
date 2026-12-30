@@ -78,3 +78,11 @@ Os 5 pedidos não foram criados porque já existem 8 cadernos inéditos de 60 qu
 ## Ponto de atenção para as duas IAs
 
 A nomeação do Subdefensor muda conforme a lei: na LC 80, art. 99, § 1º, é o Defensor Público-Geral; na LC-AM 01/1990, art. 8º, § 2º, é o Governador, por indicação do DPG. A questão precisa citar a lei.
+
+## Revisão cruzada ChatGPT — andamento (29/12/2026)
+
+| Lote | Revisadas | Corrigidas | Pendentes | Parecer |
+|---|---:|---:|---:|---|
+| podc-avancado | 22 | 7 | 0 | [Parecer](auditoria/simulados/podc-avancado/PARECER-CHATGPT.md) |
+
+Próximo lote: `portugues-1`. Restam 260 inéditas do mutirão e 59 do Ciclo 1. Preservados os IDs, a ordem, as letras e o banco oficial.

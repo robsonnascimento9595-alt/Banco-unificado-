@@ -5,10 +5,12 @@ window.BU_TREINO_PODC_AVANCADO={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -80,15 +82,19 @@ window.BU_TREINO_PODC_AVANCADO={
     ""
    ],
    "s": "<p>Você separa os pedidos em três caixas <b>para</b> conferir melhor depois. O que você fez agora? <b>Separou</b> = organizou. Conferir fica para depois.</p>",
-   "r": "Pegadinha: a palavra \"controle\" está na finalidade. Técnica: risque tudo o que vem depois de \"com a finalidade de\" e pergunte: qual ação ele realizou? Dividiu e definiu chefia = organização.\nFundamento: Doutrina administrativa — processo administrativo (PODC), função organização.",
+   "r": "Pegadinha: a palavra \"controle\" está na finalidade. Técnica: isole a expressão de finalidade (\"facilitar o futuro controle\") e pergunte: qual ação ele realizou? Dividiu e definiu chefia = organização.\nFundamento: Doutrina administrativa — processo administrativo (PODC), função organização.",
    "fundamentacao_legal": "Doutrina administrativa — processo administrativo (PODC), função organização.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9b0aa3c72f79f1550d9659687cfc400372d79cdbc47b5347b2de0c71b588fa33"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -109,6 +115,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -139,7 +153,7 @@ window.BU_TREINO_PODC_AVANCADO={
    "x": [
     "Errada: o acompanhamento é a finalidade futura; em janeiro ainda não há resultado a comparar.",
     "Correta: definir metas e os meios de alcançá-las é planejar, ainda que as metas sirvam depois ao controle.",
-    "Errada: dirigir é conduzir as pessoas durante a execução, que não começou.",
+    "Errada: dirigir é conduzir pessoas na realização das tarefas; a ação descrita foi formular metas e meios.",
     "Errada: não houve divisão de tarefas nem distribuição de recursos.",
     "Errada: é agrupar atividades em órgãos, o que não ocorreu."
    ],
@@ -158,8 +172,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "841164343672fda415141a6a086955cd440aecfe58565dcf91b6484066ecc756"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -180,6 +198,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -221,7 +247,7 @@ window.BU_TREINO_PODC_AVANCADO={
     "",
     "avaliação"
    ],
-   "s": "<p>Regra rápida: mexeu com <b>gente trabalhando</b> (orientou, animou, tirou dúvida) = <b>direção</b>.</p>",
+   "s": "<p>Regra rápida: <b>orientou, incentivou e esclareceu dúvidas da equipe</b> = direção. Distribuir pessoas em equipes seria organização; medir desempenho, controle.</p>",
    "r": "Pegadinha: \"plano\" e \"cumprido\" sugerem planejamento e controle. Técnica: o alvo da ação foram pessoas (reuniu, esclareceu, incentivou) = direção.\nFundamento: Doutrina administrativa — função direção (liderança, comunicação e motivação).",
    "fundamentacao_legal": "Doutrina administrativa — função direção (liderança, comunicação e motivação).",
    "fontes_de_revisao": [],
@@ -229,8 +255,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "67197f7f4b93e8dfd98ad89a6d83f958e25ef0999da7efbdb66fffed282aad94"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -251,6 +281,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -300,8 +338,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1d04605b73caba0b5f95685287e23eb2fa79832a9e85aa44d15babad5b97f21b"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -322,6 +364,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -371,8 +421,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "2a098ac10372d4a7a378e2a12c87d137ddfaa8173a344416650bbb10b848da0c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -393,6 +447,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -442,8 +504,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "352f2e1ea6041d51ff70a959a5beea2eeddb03fb6d48cb0ed6b5d6fe404ebea5"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -464,6 +530,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -513,8 +587,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "7ce1c584f727a2c00063a3c9f875f8378b693f41fa36aaf3a1b892800c548ad9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -535,6 +613,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -567,7 +653,7 @@ window.BU_TREINO_PODC_AVANCADO={
     "Errada: o posterior ocorre depois de concluída a atividade.",
     "Errada: prevenir é agir antes; aqui a correção se dá durante a prestação.",
     "Correta: ocorre durante a execução; também é chamado de concomitante ou concorrente.",
-    "Errada: retroação (feedback) trabalha com resultado já encerrado."
+    "Errada: na classificação quanto ao momento, feedback (controle posterior) avalia resultados após a atividade; aqui a medição ocorre durante o serviço."
    ],
    "err": [
     "preliminar",
@@ -584,8 +670,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "83c976d980d77c57760126296ac6894854a1c7751b42ea923331dca14d03c185"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -606,6 +696,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -655,8 +753,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "27b2b7d229dbab44d859ebd2f7d0a7e4d5c3748ee516a357b6021599feb882cf"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -677,6 +779,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -726,8 +836,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "09ff8d9020cfc3f97af09c99345c27ecf23946ef236f6fb84eea1b1332822211"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -748,6 +862,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -789,7 +911,7 @@ window.BU_TREINO_PODC_AVANCADO={
     "centralização",
     ""
    ],
-   "s": "<p><b>Comando</b>: 1 pessoa, 1 chefe. <b>Direção</b>: 1 objetivo, 1 plano.</p>",
+   "s": "<p><b>Comando</b>: 1 subordinado, 1 superior. <b>Direção</b>: 1 chefe e 1 plano para atividades com o mesmo objetivo.</p>",
    "r": "Pegadinha: unidade de comando × unidade de direção. Técnica: comando olha o empregado (um chefe); direção olha o objetivo (um plano).\nFundamento: Doutrina administrativa — Teoria Clássica, princípios de Henri Fayol.",
    "fundamentacao_legal": "Doutrina administrativa — Teoria Clássica, princípios de Henri Fayol.",
    "fontes_de_revisao": [],
@@ -797,8 +919,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "56311cc6106ca5ce8c1888fdf4fe1d746197028b81d7d247b5fa831cb1cbe8ca"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -819,6 +945,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -868,8 +1002,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e29e49ae2914bbd8ef7ee3e7f3a6ab5cc2e5785fb5995f6284040f1ce2652353"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -890,6 +1028,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -939,8 +1085,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "ae195a1c373c654f010b74ff527e06c7e3ecdd02e7ec0cbceb0e1f42dbc98151"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -961,6 +1111,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1010,8 +1168,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "30465610fd6e887796bcf1738cc30056840c6744fb6f40963a0ef962415a1c3e"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1032,6 +1194,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1081,8 +1251,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "3119119f71593d23297f5662f6e548e1e0258a97360ddf52289b5ecf6f387f9a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1103,6 +1277,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1152,8 +1334,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4f75dff0531f4d3f8dd1cf13b1c03d3bb2af92f8567198fa2caf683f50a9e137"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1174,6 +1360,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1202,11 +1396,11 @@ window.BU_TREINO_PODC_AVANCADO={
    ],
    "a": 3,
    "x": [
-    "Errada: o controle terminou no relatório; a ação perguntada é elaborar o programa.",
+    "Errada: o relatório é uma etapa do controle; o comando delimita a ação posterior de formular o programa, que é planejamento.",
     "Errada: as pessoas ainda não estão sendo treinadas nem conduzidas; há apenas o programa.",
     "Errada: etapas e prazos futuros compõem o plano; não houve divisão de cargos ou recursos.",
     "Correta: fixar objetivos, prazos e etapas futuras é planejar.",
-    "Errada: corrigir é a finalidade; o ato praticado foi programar ações futuras."
+    "Errada: a ação corretiva pode integrar o controle, mas a questão delimita a formulação do programa de capacitação, que é planejamento."
    ],
    "err": [
     "controle",
@@ -1223,8 +1417,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "43d873f7ede9bfd75bca55d48d00d719fa415461f73418bef58b828a7ca816aa"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1245,6 +1443,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1294,8 +1500,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "2870628cd75b697fffb09f6e334edd4a6001866582441d0fba3cff2b914ed08c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1316,6 +1526,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1365,8 +1583,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5c3e2c5779a8b170156391b3543b70f6c38249d95a6cf8831ec5e6cc59d280d3"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1387,6 +1609,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1436,8 +1666,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "96bd61598355f52439aea50f844633c71a223d65b7bbb741ccb56781cd616c08"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1458,6 +1692,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1507,8 +1749,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "3c3518d396ab610f62ce2858391db9e0800b937f0589c202714bcf9cbf0949cc"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1529,6 +1775,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1557,7 +1811,7 @@ window.BU_TREINO_PODC_AVANCADO={
    ],
    "a": 0,
    "x": [
-    "Correta: abrange uma área, tem médio prazo e liga o plano geral às tarefas.",
+    "Correta: abrange uma área e liga o plano geral às tarefas; o horizonte costuma ser intermediário, mas não é um prazo fixo.",
     "Errada: estratégico é o plano de cinco anos, que abrange toda a instituição.",
     "Errada: operacionais são as escalas semanais dos supervisores.",
     "Errada: o programa fixa metas e recursos, e não um nível normativo dessa classificação.",
@@ -1578,8 +1832,12 @@ window.BU_TREINO_PODC_AVANCADO={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/podc-avancado/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "ba782853822b8aad5f72c7aa47b2c5c4d99902956ae29282ffcfd0f21337604f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1600,6 +1858,14 @@ window.BU_TREINO_PODC_AVANCADO={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/podc-avancado/PARECER-CHATGPT.md."
     }
    ]
   }
