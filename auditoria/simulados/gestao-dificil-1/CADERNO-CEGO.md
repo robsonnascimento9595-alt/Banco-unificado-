@@ -86,7 +86,7 @@ Uma servidora reduz seu empenho ao perceber que um colega, com o mesmo cargo e c
 
 **9.** `dpe27-gest-dif1-claude-009` · Administração
 
-Um servidor demonstra alguma disposição para a tarefa, mas ainda não a domina. No modelo situacional de Hersey e Blanchard, o estilo indicado para um liderado com alguma disposição e baixa competência é o que combina
+Um servidor ainda não possui a capacidade necessária para executar determinada tarefa, mas está disposto a realizá-la. No modelo clássico de liderança situacional de Hersey e Blanchard, correspondente à maturidade M2, o estilo indicado combina
 
 (A) pouca orientação para a tarefa e pouco apoio.
 (B) pouca orientação para a tarefa e muito apoio.
@@ -119,7 +119,7 @@ O método de avaliação de desempenho em que o avaliador registra apenas os com
 Em uma repartição, o código de ética afixado na parede afirma que a cooperação é prioridade. No modelo de Edgar Schein, a afirmação contida no código situa-se no nível
 
 (A) dos artefatos visíveis.
-(B) dos valores expostos e compartilhados.
+(B) das crenças e dos valores declarados.
 (C) dos pressupostos básicos.
 (D) do clima organizacional percebido.
 (E) das normas informais compartilhadas pelo grupo.
@@ -146,7 +146,7 @@ O modelo gerencial de Administração Pública, em relação ao modelo burocrát
 
 **15.** `dpe27-gest-dif1-claude-015` · Administração
 
-A lei orçamentária de um Estado registrou apenas o valor líquido de determinada receita, já deduzida a parcela a ser transferida aos Municípios. A prática contraria, de modo direto, o princípio
+A lei orçamentária de um Estado registrou apenas o valor líquido de determinada receita, já deduzida a parcela a ser transferida aos Municípios. À luz da regra do art. 6º da Lei nº 4.320/1964, a prática contraria, de modo direto, o princípio
 
 (A) do orçamento bruto.
 (B) da unidade orçamentária.
