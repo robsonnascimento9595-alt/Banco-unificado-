@@ -8,7 +8,7 @@ E: Constitui princípio constitucional sensível, cuja inobservância pelo Estad
 L: Constituição Federal, art. 34, VII.
 F: cf
 T: Princípios sensíveis: forma republicana, sistema representativo e regime democrático; direitos da pessoa humana; autonomia municipal; prestação de contas; mínimo em ensino e saúde.
-S: <p>São os que "doem": <b>república, pessoa humana, município, contas, ensino e saúde</b>.</p>
+S: <p>Lembre: <b>república, representação e democracia; direitos humanos; autonomia municipal; contas; mínimos de ensino e saúde</b>.</p>
 
 # cf34 | Intervenção — dívida fundada | P3 | difícil
 E: Entre as hipóteses de intervenção federal para reorganizar as finanças do Estado está, segundo a Constituição Federal, a suspensão do pagamento da dívida fundada, sem motivo de força maior, por
@@ -19,11 +19,11 @@ E: Entre as hipóteses de intervenção federal para reorganizar as finanças do
 - mais de cinco anos consecutivos. || cinco || o prazo constitucional é menor.
 L: Constituição Federal, arts. 34, V, "a", e 35, I.
 F: cf
-T: O mesmo número vale para os dois casos: Estado, mais de dois anos consecutivos; Município, por dois anos consecutivos.
-S: <p>Dívida parada por mais de <b>2 anos seguidos</b>, sem desculpa de força maior.</p>
+T: A diferença está no prazo: Estado = mais de dois anos consecutivos; Município = dois anos consecutivos. Ambos ressalvam força maior.
+S: <p>Estado: <b>mais de 2 anos seguidos</b>; Município: <b>2 anos seguidos</b>. Sem força maior em ambos.</p>
 
 # cf34 | Intervenção estadual em Município | P3 | difícil
-E: Um Município deixou de aplicar o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino. Nos termos da Constituição Federal, poderá intervir no Município
+E: Um Município situado em um Estado deixou de aplicar o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino. Nos termos da Constituição Federal, poderá intervir no Município
 - a União, por requisição do Supremo Tribunal Federal. || União || a União só intervém em Município de Território Federal.
 - a União, por representação do Procurador-Geral da República. || União || a hipótese é de intervenção estadual.
 + o Estado em que ele se localiza. || é o art. 35, III.
@@ -31,8 +31,8 @@ E: Um Município deixou de aplicar o mínimo exigido da receita municipal na man
 - nenhum ente, em respeito à autonomia municipal. || nenhum ente || a Constituição prevê a hipótese como exceção.
 L: Constituição Federal, art. 35, caput e III.
 F: cf
-T: Regra da vizinhança: União intervém em Estado; Estado intervém em Município. Não pule degrau.
-S: <p>União cuida do <b>Estado</b>. Estado cuida do <b>Município</b>.</p>
+T: Regra da vizinhança: União intervém em Estado; Estado intervém em Município. Exceção: a União intervém em Municípios de Território Federal (art. 35).
+S: <p>União → Estado ou DF; Estado → Município. <b>Exceção:</b> União → Município em Território Federal.</p>
 
 # cf92 | Judiciário — garantias dos magistrados | P2 | difícil
 E: Nos termos da Constituição Federal, a vitaliciedade dos juízes, no primeiro grau, será adquirida após
@@ -43,8 +43,8 @@ E: Nos termos da Constituição Federal, a vitaliciedade dos juízes, no primeir
 - um ano de exercício. || um ano || o prazo constitucional é maior.
 L: Constituição Federal, art. 95, I.
 F: cf
-T: Compare: juiz, vitaliciedade em 2 anos; servidor, estabilidade em 3 anos.
-S: <p>Juiz: <b>2</b> anos (vitalício). Servidor: <b>3</b> anos (estável).</p>
+T: Compare: juiz, vitaliciedade em 2 anos; servidor nomeado em cargo efetivo por concurso, estabilidade após 3 anos de efetivo exercício e avaliação especial.
+S: <p>Juiz: <b>2</b> anos (vitalício). Servidor efetivo concursado: <b>3</b> anos e avaliação especial (estabilidade).</p>
 
 # cf92 | Judiciário — vedações aos juízes | P2 | difícil
 E: Um juiz aposentou-se e pretende exercer a advocacia no mesmo juízo em que atuava. Segundo a Constituição Federal, ele
@@ -56,7 +56,7 @@ E: Um juiz aposentou-se e pretende exercer a advocacia no mesmo juízo em que at
 L: Constituição Federal, art. 95, parágrafo único, V.
 F: cf
 T: É a chamada quarentena: três anos, e só no juízo ou tribunal do qual se afastou.
-S: <p>Quarentena do juiz = <b>3 anos</b> longe do <b>próprio</b> fórum.</p>
+S: <p>Quarentena do juiz = <b>3 anos</b> sem advogar no <b>juízo ou tribunal</b> de que se afastou.</p>
 
 # cf92 | Judiciário — ingresso na magistratura | P2 | intermediária
 E: Para o ingresso na carreira da magistratura, no cargo de juiz substituto, a Constituição Federal exige do bacharel em direito, no mínimo,
@@ -64,7 +64,7 @@ E: Para o ingresso na carreira da magistratura, no cargo de juiz substituto, a C
 - cinco anos de atividade jurídica. || cinco || o prazo constitucional é menor.
 + três anos de atividade jurídica. || é o art. 93, I.
 - três anos de advocacia privada. || advocacia privada || a exigência é de atividade jurídica, conceito mais amplo.
-- dez anos de atividade profissional. || dez || é requisito do quinto constitucional para advogados.
+- dez anos de atividade profissional. || dez || o quinto constitucional exige mais de dez anos de efetiva atividade profissional dos advogados, além dos outros requisitos (art. 94).
 L: Constituição Federal, arts. 93, I, e 94.
 F: cf
 T: Duas peças: número (três) e tipo (atividade jurídica, e não só advocacia).
@@ -77,13 +77,13 @@ E: Um Município cobra um tributo pela coleta individualizada de lixo domiciliar
 - contribuição de melhoria e taxa. || contribuição de melhoria e taxa || a ordem está invertida.
 - taxa e imposto. || imposto || a valorização por obra pública é fato da contribuição de melhoria.
 - tarifa e taxa. || tarifa || tarifa não é tributo.
-L: Constituição Federal, art. 145, II e III; STF, Súmula Vinculante 19.
+L: Constituição Federal, art. 145, II e III; CTN, arts. 16 e 81; STF, Súmula Vinculante 19.
 F: cf
-T: Serviço específico e divisível ou poder de polícia = taxa. Obra que valoriza imóvel = contribuição de melhoria. Nada em troca = imposto.
+T: Serviço específico e divisível ou poder de polícia = taxa. Obra que valoriza imóvel = contribuição de melhoria. Imposto = fato gerador independente de atividade estatal específica relativa ao contribuinte.
 S: <p><b>Lixo da sua casa</b> = taxa. <b>Asfalto que valorizou o terreno</b> = contribuição de melhoria. <b>IPTU</b> = imposto.</p>
 
 # cf145 | Limitações ao poder de tributar — anterioridade | P3 | difícil
-E: Um Estado publicou, em 20 de dezembro, lei que aumenta taxa de fiscalização. Observadas as duas regras de anterioridade da Constituição Federal, a cobrança do novo valor poderá ocorrer
+E: Um Estado publicou, em 20 de dezembro, lei que aumenta taxa de fiscalização. Observadas as duas regras de anterioridade da Constituição Federal, a cobrança do novo valor poderá iniciar-se, no prazo mais curto permitido,
 - a partir de 1º de janeiro do ano seguinte. || 1º de janeiro || atende só à anterioridade do exercício; faltam os noventa dias.
 - a partir da data da publicação da lei. || data da publicação || viola as duas regras.
 - a partir do segundo exercício seguinte. || segundo exercício || a Constituição não exige esse prazo.
@@ -104,7 +104,7 @@ E: É vedado à União, aos Estados, ao Distrito Federal e aos Municípios, segu
 L: Constituição Federal, art. 150, VI, "a".
 F: cf
 T: Troca clássica: "impostos" por "tributos". A imunidade recíproca é só de impostos.
-S: <p>O Município não cobra <b>IPTU</b> do prédio do Estado. Mas pode cobrar <b>taxa</b> de lixo.</p>
+S: <p>Um imóvel do Estado vinculado às suas finalidades está protegido contra <b>IPTU</b>. A imunidade recíproca, por si só, não impede cobrança de taxa de lixo regularmente instituída.</p>
 
 # cf163 | Finanças públicas — crédito especial | P2 | difícil
 E: A abertura de crédito suplementar ou especial depende, nos termos da Constituição Federal,
@@ -116,7 +116,7 @@ E: A abertura de crédito suplementar ou especial depende, nos termos da Constit
 L: Constituição Federal, art. 167, V e § 3º.
 F: cf
 T: Suplementar e especial: lei + recursos. Extraordinário: imprevisível e urgente (guerra, comoção, calamidade).
-S: <p>Quer gastar mais? Precisa de <b>licença</b> (lei) e de <b>dinheiro</b> (recursos indicados).</p>
+S: <p>Para abrir crédito suplementar ou especial: <b>autorização legislativa + indicação dos recursos</b>.</p>
 
 # cf163 | Finanças públicas — despesa com pessoal | P2 | difícil
 E: Para cumprir os limites de despesa com pessoal, a Constituição Federal determina, entre as primeiras providências,
@@ -127,20 +127,20 @@ E: Para cumprir os limites de despesa com pessoal, a Constituição Federal dete
 + a exoneração dos servidores não estáveis. || é o art. 169, § 3º, II.
 L: Constituição Federal, art. 169, §§ 3º a 5º.
 F: cf
-T: Ordem: 1º cortar 20% de comissão e confiança; 2º não estáveis; 3º, se não bastar, estáveis, com indenização.
-S: <p>Fila da saída: <b>comissionados</b> (−20%), <b>não estáveis</b>, e só no fim os <b>estáveis</b>.</p>
+T: Ordem: 1º reduzir em pelo menos 20% as despesas com cargos em comissão e funções de confiança; 2º exonerar não estáveis; 3º, se insuficiente, perda de cargo de estáveis, com indenização.
+S: <p>Primeiro reduzir <b>despesas</b> com comissão e confiança em pelo menos 20%; depois exonerar não estáveis. Estáveis: somente se essas medidas forem insuficientes.</p>
 
 # cf163 | Finanças públicas — regra de ouro | P2 | difícil
-E: Conforme a Constituição Federal, é vedada, ressalvadas as autorizadas por créditos com finalidade precisa aprovados por maioria absoluta, a realização de operações de crédito que excedam o montante das despesas
-- correntes. || correntes || a regra existe para impedir dívida que financie gasto corrente.
+E: Conforme a Constituição Federal, é vedada, ressalvadas as autorizadas mediante créditos suplementares ou especiais com finalidade precisa, aprovados pelo Poder Legislativo por maioria absoluta, a realização de operações de crédito que excedam o montante das despesas
+- correntes. || correntes || a referência constitucional é o montante das despesas de capital, não as correntes.
 + de capital. || é o art. 167, III, conhecido como regra de ouro.
 - de pessoal. || de pessoal || esse limite está no art. 169.
 - de custeio. || de custeio || são despesas correntes.
 - obrigatórias. || obrigatórias || não é a referência constitucional.
 L: Constituição Federal, art. 167, III.
 F: cf
-T: Regra de ouro: só se faz dívida até o tamanho do investimento.
-S: <p>Empréstimo para <b>comprar a moto</b> de trabalho: faz sentido. Para pagar a conta de luz: não.</p>
+T: Regra de ouro: operações de crédito não devem exceder despesas de capital, salvo a exceção constitucional.
+S: <p>Compare os montantes: operações de crédito de 100 e despesas de capital de 120 respeitam a regra; 130 excede o limite, salvo exceção constitucional.</p>
 
 # cf170 | Ordem econômica — atuação do Estado | P3 | difícil
 E: Ressalvados os casos previstos na Constituição Federal, a exploração direta de atividade econômica pelo Estado só será permitida quando necessária
@@ -152,7 +152,7 @@ E: Ressalvados os casos previstos na Constituição Federal, a exploração dire
 L: Constituição Federal, art. 173, caput.
 F: cf
 T: A regra é o Estado não ser empresário. Exceções: segurança nacional e relevante interesse coletivo, definidos em lei.
-S: <p>O Estado só abre "loja" se for por <b>segurança nacional</b> ou <b>interesse coletivo relevante</b>.</p>
+S: <p>Ressalvados os casos constitucionais, a exploração direta de atividade econômica só cabe por <b>segurança nacional</b> ou <b>relevante interesse coletivo</b>, definidos em lei.</p>
 
 # cf170 | Ordem econômica — planejamento | P3 | difícil
 E: Como agente normativo e regulador da atividade econômica, o Estado exercerá o planejamento, que, segundo a Constituição Federal, será
@@ -163,8 +163,8 @@ E: Como agente normativo e regulador da atividade econômica, o Estado exercerá
 - facultativo para o setor público e vedado para o setor privado. || facultativo || não corresponde ao art. 174.
 L: Constituição Federal, art. 174, caput.
 F: cf
-T: Livre iniciativa: o Estado não manda no particular, só indica. Em si mesmo, manda.
-S: <p>Para a <b>casa</b> do Estado, é ordem. Para os <b>vizinhos</b>, é sugestão.</p>
+T: O planejamento é determinante para o setor público e indicativo para o privado; isso não exclui normas e fiscalização obrigatórias do Estado.
+S: <p>Planejamento: <b>público = determinante</b>; <b>privado = indicativo</b>. A legislação e a fiscalização continuam obrigatórias.</p>
 
 # cf170 | Ordem econômica — empresas estatais | P3 | difícil
 E: As empresas públicas e as sociedades de economia mista não poderão gozar, nos termos da Constituição Federal, de
@@ -176,7 +176,7 @@ E: As empresas públicas e as sociedades de economia mista não poderão gozar, 
 L: Constituição Federal, art. 173, § 2º.
 F: cf
 T: A palavra decisiva é "não extensivos". Se o benefício também vale para as empresas privadas, a estatal pode tê-lo.
-S: <p>Jogo limpo: a estatal concorre sem <b>desconto exclusivo</b> de imposto.</p>
+S: <p>Regra do art. 173, § 2º: sem privilégio fiscal exclusivo. Não confunda com a imunidade recíproca reconhecida pelo STF a delegatárias de serviços públicos essenciais, sem lucros a acionistas privados e sem risco concorrencial (Tema 1140).</p>
 
 # adserv | Extinção da concessão — encampação | P2 | difícil
 E: Durante o prazo da concessão, o poder concedente decidiu retomar o serviço por motivo de interesse público, sem que houvesse falha da concessionária. Segundo a Lei nº 8.987/1995, a retomada exige
@@ -199,8 +199,8 @@ E: Em um contrato, a concessionária paralisou o serviço sem justificativa. Em 
 - anulação e rescisão. || anulação || pressupõe ilegalidade.
 L: Lei nº 8.987/1995, arts. 38 e 39.
 F: l8987
-T: Descubra de quem é a culpa: da empresa = caducidade; do poder concedente = rescisão, por ação judicial; de ninguém = encampação.
-S: <table><tr><th>Culpa</th><th>Extinção</th></tr><tr><td>da <b>c</b>oncessionária</td><td><b>c</b>aducidade</td></tr><tr><td>do poder concedente</td><td>rescisão (judicial)</td></tr><tr><td>de ninguém</td><td>encampação</td></tr></table>
+T: Descubra de quem é a culpa: inadimplemento da concessionária pode ensejar caducidade, após processo; inadimplemento do poder concedente pode ensejar rescisão judicial pela concessionária; interesse público = encampação.
+S: <table><tr><th>Culpa</th><th>Extinção</th></tr><tr><td>da <b>c</b>oncessionária</td><td><b>c</b>aducidade</td></tr><tr><td>do poder concedente</td><td>rescisão (judicial)</td></tr><tr><td>interesse público, sem falta da concessionária</td><td>encampação</td></tr></table>
 
 # adserv | Rescisão pela concessionária — continuidade | P2 | difícil
 E: Diante do descumprimento contratual pelo poder concedente, a concessionária ajuizou ação para rescindir o contrato. Nos termos da Lei nº 8.987/1995, os serviços por ela prestados
@@ -212,7 +212,7 @@ E: Diante do descumprimento contratual pelo poder concedente, a concessionária 
 L: Lei nº 8.987/1995, art. 39, parágrafo único.
 F: l8987
 T: Princípio da continuidade. A empresa briga na Justiça trabalhando.
-S: <p>O ônibus continua rodando até o juiz dar a <b>última palavra</b>.</p>
+S: <p>A concessionária deve manter o serviço até o <b>trânsito em julgado</b> da decisão na ação de rescisão.</p>
 
 # adserv | Permissão × concessão | P2 | difícil
 E: A permissão de serviço público, de acordo com a Lei nº 8.987/1995, será formalizada mediante
@@ -224,7 +224,7 @@ E: A permissão de serviço público, de acordo com a Lei nº 8.987/1995, será 
 L: Lei nº 8.987/1995, art. 40; Constituição Federal, art. 175.
 F: l8987,cf
 T: Palavras da permissão: contrato de adesão, precariedade, revogabilidade. E sempre com licitação.
-S: <p>Permissão é contrato "pegar ou largar", e o poder público pode <b>desfazer sozinho</b>.</p>
+S: <p>Permissão: licitação + contrato de adesão, com precariedade e possibilidade de revogação unilateral conforme a lei.</p>
 
 # adlic3 | Procedimentos auxiliares | P2 | difícil
 E: NÃO constitui procedimento auxiliar das licitações e contratações, segundo a Lei nº 14.133/2021,
@@ -247,7 +247,7 @@ E: A Administração pretende contratar clínicas para exames de servidores, cab
 - com exclusividade do fornecedor credenciado. || exclusividade || o credenciamento admite vários contratados.
 L: Lei nº 14.133/2021, art. 79, I a IV.
 F: l14133
-T: Pergunte quem escolhe: a Administração distribui (paralela e não excludente); o usuário escolhe (terceiros); o preço oscila (mercados fluidos).
+T: Pergunte quem escolhe: contratações simultâneas padronizadas (paralela e não excludente); usuário escolhe (terceiros); flutuação inviabiliza licitação (mercados fluidos); bens e serviços comuns padronizados no Sicx (comércio eletrônico, Lei 15.266/2025).
 S: <p>O plano credencia várias clínicas. <b>Você</b> escolhe aonde ir: seleção por <b>terceiros</b>.</p>
 
 # adlic3 | Procedimento de manifestação de interesse | P2 | difícil
@@ -255,21 +255,21 @@ E: Uma empresa elaborou estudos no âmbito de procedimento de manifestação de 
 - assegura-lhe direito de preferência na futura licitação. || direito de preferência || a lei afasta a preferência.
 + não lhe confere preferência na futura licitação. || é o art. 81, § 2º, I.
 - obriga o poder público a realizar a licitação. || obriga || a lei diz que não há essa obrigação.
-- garante-lhe ressarcimento pago pelo poder público. || pago pelo poder público || a remuneração cabe somente ao vencedor da licitação.
+- garante-lhe ressarcimento pago pelo poder público. || pago pelo poder público || o ressarcimento cabível é pago pelo vencedor da licitação, nos termos do edital.
 - impede-a de receber qualquer remuneração. || impede-a || pode ser remunerada pelo vencedor.
 L: Lei nº 14.133/2021, art. 81, § 2º.
 F: l14133
 T: Quatro nãos: não dá preferência, não obriga a licitar, não garante ressarcimento, não é paga pelo poder público.
-S: <p>Entregou a ideia? Obrigado, mas <b>não fura a fila</b>. Quem paga o estudo é o <b>vencedor</b>.</p>
+S: <p>Entregou a ideia? Obrigado, mas <b>não fura a fila</b>. Não há garantia de ressarcimento só pela elaboração. Se cabível, o pagamento é do <b>vencedor da licitação</b>, nos termos do edital.</p>
 
 # adlic3 | Registro de preços para obras | P2 | difícil
 E: A contratação de obra pelo sistema de registro de preços, conforme a Lei nº 14.133/2021,
 - é vedada, por ser o sistema restrito a bens comuns. || é vedada || a lei a admite, com requisitos.
 - é admitida para qualquer obra, sem requisitos específicos. || sem requisitos || a lei fixa duas condições.
-+ é admitida, se houver projeto padronizado e necessidade frequente. || é o art. 85.
-- é admitida somente para obras de grande complexidade técnica e operacional. || grande complexidade || exige-se o contrário: sem complexidade técnica e operacional.
-- é admitida, se houver projeto inédito e necessidade eventual. || projeto inédito || os requisitos estão invertidos.
++ é admitida com projeto padronizado, sem complexidade técnica e operacional, e necessidade frequente. || é hipótese que preenche os requisitos cumulativos do art. 85.
+- é admitida somente com projeto padronizado de grande complexidade técnica e operacional, mesmo se houver necessidade frequente. || grande complexidade || exige-se o contrário: sem complexidade técnica e operacional.
+- é admitida com projeto inédito elaborado para o caso concreto, ainda que a necessidade seja exclusivamente eventual. || projeto inédito || os requisitos estão invertidos.
 L: Lei nº 14.133/2021, art. 85.
 F: l14133
 T: Obra em registro de preços precisa ser repetível: projeto padrão, simples, e necessidade permanente ou frequente.
-S: <p>Construir <b>dez pontos de ônibus iguais</b>: pode. Construir uma ponte única: não.</p>
+S: <p>Projeto padronizado e sem complexidade técnica ou operacional + necessidade permanente ou frequente: pode. Os dois requisitos devem coexistir.</p>
