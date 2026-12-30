@@ -207,7 +207,7 @@ O serviço ...... os cidadãos mais recorrem é justamente aquele ...... falta d
 
 **19.** `dpe27-port1-claude-019` · Língua Portuguesa
 
-Está de acordo com a norma-padrão de regência a frase:
+Considerando a regência verbal tradicional adotada em manuais de redação oficial, está correta a frase:
 
 (A) O cidadão aspirava um atendimento mais humano.
 (B) A equipe assistiu o treinamento até o fim.
