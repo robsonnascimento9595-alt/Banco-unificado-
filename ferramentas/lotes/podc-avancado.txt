@@ -1,0 +1,242 @@
+# gpodc | Funções administrativas — ação × finalidade | P1 | intermediária
+E: Com a finalidade de facilitar o futuro controle do acervo, a chefia de um arquivo dividiu as tarefas de catalogação entre três equipes e definiu a quem cada uma se reportaria. A função administrativa efetivamente exercida pela chefia foi
+- planejamento. || planejamento || não houve fixação de objetivos nem escolha de meios para o futuro; houve divisão do trabalho.
+- direção. || direção || a chefia não orientou nem motivou pessoas em execução; montou a estrutura.
+- controle. || controle || controle aparece só como finalidade ("facilitar o futuro controle"); nada foi medido ou comparado.
+- supervisão. || supervisão || supervisionar é acompanhar os executores no dia a dia, o que não ocorreu.
++ organização. || dividir tarefas, formar equipes e fixar relações de autoridade é organizar.
+L: Doutrina administrativa — processo administrativo (PODC), função organização.
+T: Pegadinha: a palavra "controle" está na finalidade. Técnica: risque tudo o que vem depois de "com a finalidade de" e pergunte: qual ação ele realizou? Dividiu e definiu chefia = organização.
+S: <p>Você separa os pedidos em três caixas <b>para</b> conferir melhor depois. O que você fez agora? <b>Separou</b> = organizou. Conferir fica para depois.</p>
+
+# gpodc | Funções administrativas — ação × finalidade | P1 | intermediária
+E: Para permitir o acompanhamento posterior dos resultados, o diretor de uma unidade fixou, em janeiro, as metas do ano e escolheu os meios para alcançá-las. Essa atuação caracteriza a função de
+- controle. || controle || o acompanhamento é a finalidade futura; em janeiro ainda não há resultado a comparar.
++ planejamento. || definir metas e os meios de alcançá-las é planejar, ainda que as metas sirvam depois ao controle.
+- direção. || direção || dirigir é conduzir as pessoas durante a execução, que não começou.
+- organização. || organização || não houve divisão de tarefas nem distribuição de recursos.
+- departamentalização. || departamentalização || é agrupar atividades em órgãos, o que não ocorreu.
+L: Doutrina administrativa — função planejamento.
+T: Pegadinha: "acompanhamento posterior" puxa para controle. Técnica: olhe o verbo da ação: "fixou metas" e "escolheu os meios" = planejamento.
+S: <p>Marcar hoje que você vai fazer 30 questões por dia é <b>planejar</b>. Contar no fim do dia quantas fez é <b>controlar</b>.</p>
+
+# gpodc | Funções administrativas — ação × finalidade | P1 | intermediária
+E: Durante um mutirão de atendimento, a coordenadora reuniu os servidores, esclareceu como proceder nos casos urgentes e incentivou a equipe, a fim de que o plano fosse integralmente cumprido. Predomina, nessa atuação, a função de
+- planejamento. || planejamento || o plano já existe e é citado como finalidade; ela não o elaborou.
+- organização. || organização || não houve divisão de cargos, tarefas ou recursos.
+- controle. || controle || não há comparação entre resultado e padrão.
++ direção. || orientar, comunicar e motivar pessoas durante a execução é dirigir.
+- avaliação. || avaliação || ninguém teve o desempenho medido na situação descrita.
+L: Doutrina administrativa — função direção (liderança, comunicação e motivação).
+T: Pegadinha: "plano" e "cumprido" sugerem planejamento e controle. Técnica: o alvo da ação foram pessoas (reuniu, esclareceu, incentivou) = direção.
+S: <p>Regra rápida: mexeu com <b>gente trabalhando</b> (orientou, animou, tirou dúvida) = <b>direção</b>.</p>
+
+# gpodc | Funções administrativas — controle | P1 | básica
+E: O gestor comparou o prazo médio de resposta com o padrão fixado, identificou atraso e determinou o ajuste da etapa de triagem. A sequência de ações corresponde à função administrativa de
+- planejamento. || planejamento || o padrão já estava fixado; ele apenas serviu de medida.
+- organização. || organização || o ajuste corrige um desvio medido, não estrutura cargos ou órgãos.
+- direção. || direção || o foco foi o resultado comparado ao padrão, não a condução das pessoas.
+- execução. || execução || quem compara e corrige não está executando a tarefa operacional.
++ controle. || comparar o realizado com o padrão e corrigir o desvio é controlar.
+L: Doutrina administrativa — função controle: padrão, medição, comparação e correção.
+T: Pegadinha: "determinou o ajuste" parece direção. Técnica: procure o par "resultado × padrão". Se houve comparação seguida de correção, é controle.
+S: <p><b>Comparou + corrigiu = controle.</b> É olhar o painel da moto, ver que a gasolina baixou e parar no posto.</p>
+
+# gpodc | Funções administrativas — várias funções | P1 | difícil
+E: Em uma unidade da Defensoria, a gestora adotou, nesta ordem, as seguintes medidas: distribuiu os equipamentos e designou os responsáveis; orientou e motivou a equipe; confrontou a produção com o padrão; e definiu os objetivos do ano seguinte. As medidas correspondem, respectivamente, às funções de
+- planejamento, organização, direção e controle. || planejamento, organização || é a ordem clássica, mas não a ordem narrada: a primeira medida foi distribuir recursos.
++ organização, direção, controle e planejamento. || distribuir e designar; orientar e motivar; confrontar; definir objetivos.
+- organização, direção, planejamento e controle. || planejamento e controle || as duas últimas estão invertidas: confrontar é controle e definir objetivos é planejamento.
+- direção, organização, controle e planejamento. || direção, organização || as duas primeiras estão invertidas: distribuir é organização e motivar é direção.
+- organização, controle, direção e planejamento. || controle, direção || orientar e motivar é direção; confrontar com o padrão é controle.
+L: Doutrina administrativa — processo administrativo (PODC).
+T: Pegadinha: a FCC oferece a ordem decorada do PODC como isca. Técnica: classifique cada verbo separadamente e só depois procure a alternativa.
+S: <table><tr><th>Verbo</th><th>Função</th></tr><tr><td>distribuiu, designou</td><td>organização</td></tr><tr><td>orientou, motivou</td><td>direção</td></tr><tr><td>confrontou</td><td>controle</td></tr><tr><td>definiu objetivos</td><td>planejamento</td></tr></table>
+
+# gpodc | Funções administrativas — recursos | P1 | difícil
+E: A estimativa dos recursos que serão necessários para atingir um objetivo e a posterior alocação desses recursos às unidades executoras integram, respectivamente, as funções de
++ planejamento e organização. || prever o que será necessário é planejar; distribuir o que existe entre as unidades é organizar.
+- organização e direção. || organização e direção || estimar para o futuro é planejar; alocar é organizar.
+- organização e planejamento. || organização e planejamento || a ordem está invertida.
+- planejamento e direção. || direção || alocar recursos às unidades é organizar, não dirigir.
+- controle e organização. || controle || estimar necessidade futura não é medir desempenho.
+L: Doutrina administrativa — planejamento e organização.
+T: Pegadinha: a palavra "recursos" aparece nas duas funções. Técnica: prever recurso = planejamento; distribuir recurso = organização.
+S: <p>Calcular quanto de gasolina a semana vai pedir = <b>planejar</b>. Pôr a gasolina em cada moto = <b>organizar</b>.</p>
+
+# gpodc | Fases do controle | P1 | intermediária
+E: O estabelecimento de padrões, a observação do desempenho, a comparação do desempenho com o padrão e a ação corretiva constituem fases do processo de
+- direção. || direção || direção envolve liderança, comunicação e motivação.
+- organização. || organização || organização envolve divisão do trabalho, agrupamento e alocação.
+- planejamento. || planejamento || embora padrões possam vir do plano, o conjunto das quatro fases descreve o controle.
++ controle. || são as quatro fases clássicas do controle.
+- departamentalização. || departamentalização || é o agrupamento de atividades em unidades.
+L: Doutrina administrativa — fases do controle.
+T: Pegadinha: "estabelecimento de padrões" isolado lembra planejamento. Técnica: leia a lista inteira; "comparação" e "ação corretiva" só cabem no controle.
+S: <p>Macete <b>POCA</b>: <b>P</b>adrão, <b>O</b>bservação, <b>C</b>omparação, <b>A</b>ção corretiva.</p>
+
+# gpodc | Tipos de controle | P2 | intermediária
+E: Uma central de atendimento acompanha os chamados em tempo real e corrige as falhas enquanto o serviço é prestado. Quanto ao momento, trata-se de controle
+- preliminar. || preliminar || o preliminar ocorre antes do início da atividade.
+- posterior. || posterior || o posterior ocorre depois de concluída a atividade.
+- preventivo. || preventivo || prevenir é agir antes; aqui a correção se dá durante a prestação.
++ simultâneo. || ocorre durante a execução; também é chamado de concomitante ou concorrente.
+- por retroação. || retroação || retroação (feedback) trabalha com resultado já encerrado.
+L: Doutrina administrativa — controle quanto ao momento.
+T: Pegadinha: corrigir falha lembra controle posterior. Técnica: ache a palavra de tempo. "Enquanto" = simultâneo.
+S: <p><b>Antes</b> = preliminar. <b>Durante</b> = simultâneo. <b>Depois</b> = posterior.</p>
+
+# gpodc | Tipos de controle — ação × finalidade | P1 | difícil
+E: Encerrado um projeto, a equipe mediu os resultados obtidos e os confrontou com as metas, para subsidiar a elaboração dos projetos do ano seguinte. A atividade realizada caracteriza
++ controle posterior. || medir e confrontar resultados após o término é controle posterior (feedback).
+- planejamento estratégico. || planejamento || elaborar os próximos projetos é a finalidade; a ação realizada foi medir e confrontar.
+- controle preliminar. || preliminar || a medição ocorreu depois do encerramento, não antes do início.
+- controle simultâneo. || simultâneo || o projeto já estava encerrado.
+- planejamento operacional. || planejamento || não se definiram tarefas ou cronogramas.
+L: Doutrina administrativa — controle posterior ou por retroação (feedback).
+T: Duas perguntas: qual foi a ação? (medir e confrontar = controle) Quando? (depois de encerrado = posterior). O que vem depois de "para subsidiar" é só finalidade.
+S: <p>Corrigir o simulado <b>para</b> montar o plano da semana que vem: agora você está <b>controlando</b>; planejar é o passo seguinte.</p>
+
+# gpodc | Planos operacionais | P3 | difícil
+E: No planejamento operacional, os planos relacionados ao comportamento, que especificam como as pessoas devem proceder em determinadas situações, são denominados
+- orçamentos. || orçamentos || orçamentos são planos relacionados ao dinheiro.
++ regulamentos. || regras e regulamentos fixam o comportamento esperado das pessoas.
+- cronogramas. || cronogramas || cronogramas relacionam atividades e tempo.
+- fluxogramas. || fluxogramas || fluxogramas representam a sequência de um procedimento, ligado a métodos.
+- programações. || programações || programações correlacionam atividades e tempo.
+L: Doutrina administrativa — tipos de planos operacionais.
+T: Associe o plano ao objeto: método = procedimento; dinheiro = orçamento; tempo = programação; comportamento = regulamento.
+S: <p>Regulamento diz <b>o que pode e o que não pode</b>. Orçamento fala de <b>dinheiro</b>. Cronograma fala de <b>tempo</b>.</p>
+
+# gpodc | Princípios gerais da Administração (Fayol) | P2 | intermediária
+E: Um servidor recebe ordens, sobre a mesma tarefa, de dois chefes distintos, com orientações conflitantes. A situação contraria, de modo direto, o princípio clássico da
+- unidade de direção. || unidade de direção || refere-se a um só chefe e um só plano para um conjunto de operações com o mesmo objetivo.
+- divisão do trabalho. || divisão do trabalho || trata da especialização das tarefas.
+- cadeia escalar. || cadeia escalar || é a linha de autoridade do topo à base.
+- centralização. || centralização || trata da concentração da autoridade no topo.
++ unidade de comando. || cada subordinado deve receber ordens de um único superior.
+L: Doutrina administrativa — Teoria Clássica, princípios de Henri Fayol.
+T: Pegadinha: unidade de comando × unidade de direção. Técnica: comando olha o empregado (um chefe); direção olha o objetivo (um plano).
+S: <p><b>Comando</b>: 1 pessoa, 1 chefe. <b>Direção</b>: 1 objetivo, 1 plano.</p>
+
+# gpodc | Organização — delegação | P2 | intermediária
+E: O gestor atribui a um subordinado a autoridade necessária para executar determinada tarefa e continua a responder pelo resultado perante seus superiores. Esse processo é conhecido como
+- departamentalização. || departamentalização || é agrupar atividades em órgãos.
++ delegação. || transfere-se autoridade para a tarefa, sem que o gestor se exima da responsabilidade final.
+- centralização. || centralização || é reter a autoridade no topo, o contrário do descrito.
+- padronização. || padronização || é uniformizar métodos e materiais.
+- especialização. || especialização || é restringir a tarefa para ganhar habilidade.
+L: Doutrina administrativa — função organização: autoridade, responsabilidade e delegação.
+T: Procure os dois sinais juntos: passou autoridade a uma pessoa e continuou respondendo. Isso é delegar.
+S: <p>Você pede ao colega que faça a entrega com a sua moto. Ele faz, mas com o cliente quem responde é <b>você</b>. Isso é delegar.</p>
+
+# gpodc | Direção nos níveis organizacionais | P3 | intermediária
+E: No nível operacional da organização, a função de direção, exercida sobre os executores das tarefas, recebe a denominação de
+- gerência. || gerência || é a direção no nível intermediário (tático).
+- assessoria. || assessoria || assessorar é aconselhar, sem comandar.
++ supervisão. || é a direção exercida no nível operacional.
+- auditoria. || auditoria || é verificação ligada ao controle.
+- presidência. || presidência || pertence ao nível institucional, no topo.
+L: Doutrina administrativa — direção por nível: institucional (direção), intermediário (gerência) e operacional (supervisão).
+T: Ligue nível e nome: topo = direção; meio = gerência; base = supervisão.
+S: <p>Quem fica <b>ao lado de quem executa</b> é o <b>supervisor</b>.</p>
+
+# gpodc | Planejamento estratégico | P2 | básica
+E: No planejamento estratégico, a declaração que descreve o estado futuro desejado pela organização, a orientar os esforços de longo prazo, é denominada
+- missão. || missão || missão é a razão de existir hoje.
+- valores. || valores || são princípios que guiam a conduta.
+- meta. || meta || meta é objetivo com valor e prazo definidos.
+- diagnóstico. || diagnóstico || é a análise da situação atual.
++ visão. || a visão projeta onde a organização quer chegar.
+L: Doutrina administrativa — elementos do planejamento estratégico.
+T: Pergunta de tempo: "por que existimos?" = missão; "aonde queremos chegar?" = visão.
+S: <p><b>Missão</b>: por que eu estudo. <b>Visão</b>: me ver empossado na Defensoria.</p>
+
+# gpodc | Análise SWOT | P2 | intermediária
+E: Na análise SWOT, os fatores que pertencem ao ambiente interno e, por isso, estão sob maior influência da própria organização são as
+- oportunidades e as ameaças. || oportunidades e as ameaças || ambas são do ambiente externo.
+- forças e as oportunidades. || oportunidades || oportunidade é fator externo favorável.
++ forças e as fraquezas. || são internas: a organização pode agir diretamente sobre elas.
+- fraquezas e as ameaças. || ameaças || ameaça é fator externo desfavorável.
+- forças e as ameaças. || ameaças || ameaça vem do ambiente externo.
+L: Doutrina administrativa — análise SWOT (FOFA).
+T: Primeiro separe dentro × fora; só depois veja se é bom ou ruim. A FCC mistura um de cada.
+S: <table><tr><th></th><th>Bom</th><th>Ruim</th></tr><tr><td>Dentro</td><td>Força</td><td>Fraqueza</td></tr><tr><td>Fora</td><td>Oportunidade</td><td>Ameaça</td></tr></table>
+
+# gpodc | Funções administrativas — monitoramento × execução | P1 | difícil
+E: Enquanto os servidores realizam os atendimentos, a chefia registra diariamente a quantidade atendida, confronta-a com a previsão e avisa quando há diferença. Quanto à chefia, a função predominante é a de
+- direção, porque a equipe está em plena execução. || direção || a execução pela equipe não define a função da chefia, que registra e confronta.
+- execução, porque o registro ocorre durante o serviço. || execução || registrar para comparar com a previsão não é prestar o atendimento.
++ controle, porque há medição e comparação. || mede-se o realizado e compara-se com o previsto, ainda que durante a execução.
+- organização, porque há registro diário das tarefas. || organização || registrar resultado não é dividir tarefas nem alocar recursos.
+- planejamento, porque existe uma previsão a cumprir. || planejamento || a previsão já existia; agora ela é usada como padrão.
+L: Doutrina administrativa — função controle, na modalidade simultânea.
+T: Pegadinha: controle pode acontecer durante a execução. Técnica: separe quem faz (servidores) de quem compara (chefia) e responda só sobre quem a questão pergunta.
+S: <p>O entregador <b>executa</b>. Quem fica no painel contando as entregas do dia contra a meta <b>controla</b>, mesmo com ele ainda na rua.</p>
+
+# gpodc | Funções administrativas — correção × ação futura | P1 | difícil
+E: Um relatório de controle apontou a falta de capacitação como causa de atrasos. Diante disso, a direção estabeleceu objetivos, prazos e etapas de um programa de treinamento para o próximo exercício. Ao elaborar esse programa, a direção exerceu predominantemente a função de
+- controle, pois o relatório apontou os desvios. || controle || o controle terminou no relatório; a ação perguntada é elaborar o programa.
+- direção, pois o treinamento envolve as pessoas. || direção || as pessoas ainda não estão sendo treinadas nem conduzidas; há apenas o programa.
+- organização, pois o programa será dividido em etapas. || organização || etapas e prazos futuros compõem o plano; não houve divisão de cargos ou recursos.
++ planejamento, pois definiu objetivos e etapas. || fixar objetivos, prazos e etapas futuras é planejar.
+- controle, pois o programa corrige uma falha constatada. || controle || corrigir é a finalidade; o ato praticado foi programar ações futuras.
+L: Doutrina administrativa — integração entre controle e planejamento.
+T: Pegadinha: o controle alimenta o novo planejamento. Técnica: leia o comando final ("ao elaborar esse programa") e classifique só essa ação.
+S: <p>O simulado mostrou que você errou muito em LC 80 (<b>controle</b>). Montar o cronograma para estudar LC 80 em janeiro é <b>planejamento</b>.</p>
+
+# gpodc | Fases do controle | P2 | intermediária
+E: Fixado o padrão de cem processos por semana, apurou-se que foram concluídos oitenta e que a diferença é relevante. No processo de controle, a fase que se segue é a de
+- fixação do padrão de desempenho. || fixação do padrão || o padrão já existe: cem por semana.
++ adoção da ação corretiva. || constatado o desvio relevante, corrige-se.
+- observação do desempenho atual. || observação || o desempenho já foi apurado: oitenta.
+- comparação do resultado com o padrão. || comparação || a diferença já foi apurada, logo já se comparou.
+- definição da missão institucional. || missão || é elemento do planejamento estratégico, não fase do controle.
+L: Doutrina administrativa — fases do controle.
+T: Marque no enunciado o que já aconteceu (padrão, medição, comparação). O que falta é a resposta.
+S: <p><b>P-O-C-A</b>: Padrão ✔, Observação ✔, Comparação ✔… falta a <b>A</b>ção corretiva.</p>
+
+# gpodc | Funções administrativas — organização | P1 | intermediária
+E: NÃO constitui atividade típica da função administrativa de organização
++ a comparação de resultados com padrões. || comparar resultado com padrão é próprio do controle.
+- o agrupamento de atividades em unidades. || agrupamento de atividades || é típico: chama-se departamentalização.
+- a definição da autoridade de cada cargo. || autoridade de cada cargo || é típica: define a cadeia de comando.
+- a alocação de recursos às equipes. || alocação de recursos || é típica da organização.
+- a divisão do trabalho entre os cargos. || divisão do trabalho || é o ponto de partida da organização.
+L: Doutrina administrativa — funções organização e controle.
+T: Em questão com NÃO, escreva ao lado de cada item a função dele. A que destoar é a resposta.
+S: <p>Organizar = <b>dividir, agrupar, distribuir, dar autoridade</b>. Comparar = controlar.</p>
+
+# gpodc | Funções administrativas — Fayol × modelo atual | P3 | difícil
+E: Henri Fayol definiu o ato de administrar como prever, organizar, comandar, coordenar e controlar. No modelo atual de quatro funções, o comando de Fayol, voltado a conduzir as pessoas, corresponde à função de
++ direção. || comandar, em Fayol, é conduzir as pessoas; hoje isso é dirigir.
+- planejamento. || planejamento || corresponde ao "prever" de Fayol.
+- organização. || organização || manteve o nome e já constava da lista de Fayol.
+- controle. || controle || manteve o nome e já constava da lista de Fayol.
+- previsão. || previsão || é o termo usado por Fayol para o planejamento.
+L: Doutrina administrativa — Teoria Clássica (Fayol) e abordagem neoclássica do processo administrativo.
+T: Compare as listas: POC³ (cinco) virou PODC (quatro). "Comandar" virou "dirigir"; a coordenação deixou de ser função separada e passou a permear as demais.
+S: <p>Fayol: <b>P-O-C-C-C</b>. Hoje: <b>P-O-D-C</b>. <b>C</b>omandar virou <b>D</b>irigir.</p>
+
+# gpodc | Funções administrativas — assertivas | P1 | difícil
+E: Sobre as funções administrativas, considere:<br>I. A fixação antecipada de metas pertence ao planejamento, ainda que elas venham a servir de padrão para o controle.<br>II. A designação de responsáveis por tarefa, com a finalidade de motivar a equipe, constitui, como ação, atividade de direção.<br>III. A orientação de servidores durante a execução do plano pertence à função de direção.<br>Está correto o que se afirma APENAS em
+O
+- I. || I || falta o item III, que também está correto.
+- II. || II || o item II é falso: designar responsáveis é organizar; motivar aparece só como finalidade.
++ I e III. || a meta fixada antes é planejamento; orientar durante a execução é direção.
+- I e II. || II || o item II troca a ação (designar = organização) pela finalidade (motivar).
+- II e III. || II || o item II é falso e falta o item I.
+L: Doutrina administrativa — processo administrativo (PODC).
+T: O item II é a armadilha inteira da matéria: finalidade não muda a função. Pergunte sempre qual foi a ação.
+S: <p><b>I ✔</b> fixou meta = planejar.</p><p><b>II ✘</b> designou = organizar (motivar era só o objetivo).</p><p><b>III ✔</b> orientou = dirigir.</p>
+
+# gpodc | Níveis de planejamento | P1 | difícil
+E: A partir do plano institucional para cinco anos, a diretoria de atendimento elaborou o programa anual da sua área, com metas e recursos próprios, que depois será desdobrado em escalas semanais pelos supervisores. O programa elaborado pela diretoria corresponde ao planejamento
++ tático, por abranger uma área da organização. || abrange uma área, tem médio prazo e liga o plano geral às tarefas.
+- estratégico, por derivar do plano institucional. || estratégico || estratégico é o plano de cinco anos, que abrange toda a instituição.
+- operacional, por ser desdobrado em escalas. || operacional || operacionais são as escalas semanais dos supervisores.
+- normativo, por fixar regras para os supervisores. || normativo || o programa fixa metas e recursos, e não um nível normativo dessa classificação.
+- estratégico, por conter metas e recursos próprios. || estratégico || metas e recursos existem em todos os níveis; o que define é a abrangência.
+L: Doutrina administrativa — planejamento estratégico, tático e operacional.
+T: Pegadinha: o enunciado traz os três níveis. Localize quem elaborou (diretoria de uma área) e a abrangência (uma área) = tático.
+S: <table><tr><th>Quem</th><th>Alcança</th><th>Nível</th></tr><tr><td>cúpula</td><td>tudo</td><td>estratégico</td></tr><tr><td>diretoria/gerência</td><td>uma área</td><td><b>tático</b></td></tr><tr><td>supervisor</td><td>a tarefa</td><td>operacional</td></tr></table>

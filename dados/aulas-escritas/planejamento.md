@@ -46,6 +46,47 @@ As quatro funções são **interdependentes**, **cíclicas** e **dinâmicas**. A
 
 >peg Se a banca falar em cinco funções com "comandar e coordenar", o autor é **Fayol**. Não é erro.
 
+## Como identificar a função: ação × finalidade
+!p alta
+!s Marque a função do que o gestor fez, não a do motivo pelo qual ele fez.
+!l Você separa os pedidos para conferir depois. O que fez agora foi separar, não conferir.
+
+A questão difícil de PODC mistura duas funções na mesma frase: uma está na **ação**, a outra está na **finalidade**. Só a ação responde.
+
+!m
+**Pergunta-chave: qual ação o administrador efetivamente realizou?**
+
+!m
+1. Ache o **verbo** do que foi feito.
+2. Risque o que vem depois de **"para"**, **"a fim de"** ou **"com a finalidade de"**.
+3. Classifique só o que sobrou.
+4. Veja **quem** a questão pergunta: a chefia ou a equipe.
+
+!m
+| Frase | Ação (responde) | Isca |
+|---|---|---|
+| **Dividiu** as tarefas para facilitar o controle | organização | controle |
+| **Fixou** metas para acompanhar os resultados | planejamento | controle |
+| **Incentivou** a equipe para cumprir o plano | direção | planejamento |
+| **Comparou** resultados para montar o próximo plano | controle | planejamento |
+| **Elaborou** programa de treinamento para corrigir falhas | planejamento | controle, direção |
+
+!m
+| Parece igual | Diferença |
+|---|---|
+| **Prever** recursos × **distribuir** recursos | planejamento × organização |
+| **Designar** tarefas × **orientar** pessoas | organização × direção |
+| **Executar** × **registrar e comparar** | tarefa da equipe × controle da chefia |
+| **Corrigir** o desvio agora × **programar** ações futuras | controle × planejamento |
+
+>peg Controle pode ocorrer **durante** a execução. Se houve medição e comparação, é controle, mesmo com o serviço em andamento.
+
+>ex A coordenadora registra por dia quantos atendimentos foram feitos e compara com a meta. Os servidores **executam**; ela **controla**.
+
+>mnem **Fixou** = planejar. **Dividiu** = organizar. **Orientou** = dirigir. **Comparou** = controlar.
+
+**Conclusão:** a finalidade explica o motivo, mas não muda a função. Treine no app em **Simulados → Treinos por bloco do cronograma → PODC avançado**.
+
 ## Planejamento: conceito e características
 !p media
 !s Planejar é decidir hoje o que fazer para chegar aonde se quer amanhã.

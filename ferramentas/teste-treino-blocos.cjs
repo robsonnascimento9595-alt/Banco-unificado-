@@ -24,4 +24,15 @@ for(const [arq,dado,reais,ineditas] of casos){
 }
 const pt=cfgs.find(c=>c.ids).ids;assert.equal(pt.length,25);pt.forEach(unica);pt.forEach(elegivel);total+=pt.length;
 assert.equal(total,160);
-console.log('OK: 5 baterias, 160 questões distintas, 101 reais elegíveis e 59 inéditas completas e identificadas.');
+/* Lotes gerados por ferramentas/lotes: mesmas regras, mais selo, prioridade, letras equilibradas e sincronia com a fonte. */
+const {ler:lerLote,LOTES}=require('./gerar-lote.cjs');let novas=0,reaisNovas=0;
+for(const [id,cfg] of Object.entries(LOTES)){
+ eval(ler('dados/simulados/'+id+'.js'));const d=window[cfg.dado],f=lerLote(id,cfg);assert.deepEqual(f.erros,[],id);
+ assert.equal(JSON.stringify(d.questoes),JSON.stringify(f.qs),id+': rode node ferramentas/gerar-lote.cjs');
+ assert(html.includes('dados/simulados/'+id+'.js')&&ler('lei-offline.js').includes('dados/simulados/'+id+'.js')&&cfgs.some(c=>c.dado===cfg.dado),id);
+ const ia=new Set(d.questoes.map(q=>q.id));d.ordem.flatMap(t=>t.ids).forEach(x=>{unica(x);if(ia.has(x))novas++;else{elegivel(x);reaisNovas++}});
+ assert.equal(d.ordem.flatMap(t=>t.ids).filter(x=>ia.has(x)).length,ia.size,id);
+ assert(Math.max(...f.letras)-Math.min(...f.letras)<=2&&f.maior/f.qs.length<=.2,id);
+ for(const q of d.questoes)assert(!banco.has(q.id)&&/^Questão inédita — IA/.test(q.identificacao)&&/^P[1-4]$/.test(q.prioridade),q.id);
+}
+console.log('OK: 5 baterias iniciais (160 questões) e '+Object.keys(LOTES).length+' lotes novos ('+novas+' inéditas e '+reaisNovas+' reais elegíveis), sem repetição.');

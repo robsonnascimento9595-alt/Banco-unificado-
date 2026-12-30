@@ -1263,7 +1263,34 @@
       "§ 5º As decisões da Defensoria Pública do Estado, fundadas em sua autonomia funcional e administrativa, obedecidas as formalidades legais, têm eficácia plena e executoriedade imediata, ressalvada a competência constitucional do Poder Judiciário e do Tribunal de Contas. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)",
       "§ 6º A fiscalização contábil, financeira, orçamentária, operacional e patrimonial da Defensoria Pública do Estado, quanto à legalidade, legitimidade, aplicação de dotações e recursos próprios e renúncia de receitas, será exercida pelo Poder Legislativo, mediante controle externo e pelo sistema de controle interno estabelecido em lei. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Regras do dinheiro da Defensoria estadual: proposta, limites e repasse.",
+     "quadro": [
+      [
+       "Quem elabora a proposta",
+       "a própria Defensoria, nos limites da LDO"
+      ],
+      [
+       "Não enviou no prazo",
+       "valem os valores da lei orçamentária vigente, ajustados"
+      ],
+      [
+       "Enviou fora dos limites",
+       "o Executivo faz os ajustes"
+      ],
+      [
+       "Repasse",
+       "até o dia 20 de cada mês"
+      ],
+      [
+       "Fiscalização",
+       "Poder Legislativo (controle externo) e controle interno"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar o dia 20 por 10 ou 15.",
+      "Dizer que, sem proposta, o Executivo fixa o valor livremente."
+     ]
     },
     {
      "id": "art-98",
@@ -1282,7 +1309,30 @@
       "a) os Defensores Públicos do Estado.",
       "IV - órgão auxiliar: Ouvidoria-Geral da Defensoria Pública do Estado. (Inciso acrescido pela Lei Complementar nº 132, de 7/10/2009)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Mostra em que grupo fica cada órgão da Defensoria estadual.",
+     "quadro": [
+      [
+       "Administração superior",
+       "Defensoria Pública-Geral, Subdefensoria, Conselho Superior e Corregedoria-Geral"
+      ],
+      [
+       "Atuação",
+       "Defensorias Públicas do Estado e Núcleos"
+      ],
+      [
+       "Execução",
+       "Defensores Públicos do Estado"
+      ],
+      [
+       "Auxiliar",
+       "Ouvidoria-Geral"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar atuação (o lugar) por execução (a pessoa).",
+      "Pôr a Ouvidoria-Geral na administração superior."
+     ]
     },
     {
      "id": "art-99",
@@ -1294,7 +1344,38 @@
       "§ 3º O Conselho Superior editará as normas regulamentando a eleição para a escolha do Defensor Público-Geral. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)",
       "§ 4º Caso o Chefe do Poder Executivo não efetive a nomeação do Defensor Público-Geral nos 15 (quinze) dias que se seguirem ao recebimento da lista tríplice, será investido automaticamente no cargo o Defensor Público mais votado para exercício do mandato. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Como se escolhe o chefe da Defensoria estadual.",
+     "quadro": [
+      [
+       "Quem nomeia",
+       "Governador"
+      ],
+      [
+       "Requisitos",
+       "membro estável da Carreira, maior de 35 anos"
+      ],
+      [
+       "Lista",
+       "tríplice, por voto direto, secreto, plurinominal e obrigatório dos membros"
+      ],
+      [
+       "Mandato",
+       "2 anos, permitida uma recondução"
+      ],
+      [
+       "Governador não nomeou em 15 dias",
+       "assume automaticamente o mais votado"
+      ],
+      [
+       "Subdefensor",
+       "nomeado pelo Defensor Público-Geral"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar 35 por 30 anos, ou 15 por 30 dias.",
+      "Dizer que o Governador nomeia o Subdefensor."
+     ]
     },
     {
      "id": "art-100",
@@ -1315,7 +1396,31 @@
       "§ 4º São elegíveis os membros estáveis da Defensoria Pública que não estejam afastados da Carreira. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)",
       "§ 5º O presidente da entidade de classe de maior representatividade dos membros da Defensoria Pública do Estado terá assento e voz nas reuniões do Conselho Superior. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Quem compõe o Conselho Superior.",
+     "quadro": [
+      [
+       "DPG, Subdefensor, Corregedor-Geral e Ouvidor-Geral",
+       "natos"
+      ],
+      [
+       "Representantes estáveis da Carreira",
+       "eleitos, são a maioria; 2 anos, uma reeleição"
+      ],
+      [
+       "Presidente da entidade de classe",
+       "assento e voz, sem previsão de voto"
+      ],
+      [
+       "DPG",
+       "preside, com voto de qualidade, exceto em matéria disciplinar"
+      ]
+     ],
+     "pegadinhas": [
+      "Dar voto ao presidente da entidade de classe.",
+      "Retirar o Ouvidor-Geral dos membros natos.",
+      "Dizer que o voto de qualidade vale em matéria disciplinar."
+     ]
     },
     {
      "id": "art-102",
@@ -1326,7 +1431,12 @@
       "§ 2º Caberá ao Conselho Superior aprovar o plano de atuação da Defensoria Pública do Estado, cujo projeto será precedido de ampla divulgação. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)",
       "§ 3º As decisões do Conselho Superior serão motivadas e publicadas, e suas sessões deverão ser públicas, salvo nas hipóteses legais de sigilo, e realizadas, no mínimo, bimestralmente, podendo ser convocada por qualquer conselheiro, caso não realizada dentro desse prazo. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "O que o Conselho Superior decide e como se reúne.",
+     "pegadinhas": [
+      "As sessões são, no mínimo, bimestrais; a troca comum é por mensais ou trimestrais.",
+      "Matéria disciplinar e conflito de atribuições: o Conselho decide em grau de recurso."
+     ]
     },
     {
      "id": "art-103",
@@ -1344,7 +1454,34 @@
       "§ 1º O Corregedor-Geral poderá ser destituído por proposta do Defensor Público-Geral, pelo voto de dois terços do Conselho Superior, antes do término do mandato. (Parágrafo único transformado em § 1º pela Lei Complementar nº 132, de 7/10/2009)",
       "§ 2º A lei estadual poderá criar um ou mais cargos de Subcorregedor, fixando as atribuições e especificando a forma de designação. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Escolha e destituição do Corregedor-Geral.",
+     "quadro": [
+      [
+       "De onde vem",
+       "classe mais elevada da Carreira"
+      ],
+      [
+       "Lista tríplice",
+       "formada pelo Conselho Superior"
+      ],
+      [
+       "Quem nomeia",
+       "Defensor Público-Geral"
+      ],
+      [
+       "Mandato",
+       "2 anos, permitida uma recondução"
+      ],
+      [
+       "Destituição",
+       "proposta do DPG e voto de dois terços do Conselho Superior"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar dois terços por maioria absoluta.",
+      "Dizer que o Governador nomeia."
+     ]
     },
     {
      "id": "art-105",
@@ -1384,7 +1521,38 @@
       "§ 2º O Ouvidor-Geral será nomeado pelo Defensor Público- Geral do Estado. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)",
       "§ 3º O cargo de Ouvidor-Geral será exercido em regime de dedicação exclusiva. (Parágrafo acrescido pela Lei Complementar nº 132, de 7/10/2009)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Escolha do Ouvidor-Geral. Compare com o Corregedor-Geral (art. 104).",
+     "quadro": [
+      [
+       "De onde vem",
+       "cidadão de reputação ilibada, não integrante da Carreira"
+      ],
+      [
+       "Lista tríplice",
+       "formada pela sociedade civil"
+      ],
+      [
+       "Quem escolhe",
+       "Conselho Superior"
+      ],
+      [
+       "Quem nomeia",
+       "Defensor Público-Geral"
+      ],
+      [
+       "Mandato",
+       "2 anos, permitida uma recondução"
+      ],
+      [
+       "Regime",
+       "dedicação exclusiva"
+      ]
+     ],
+     "pegadinhas": [
+      "Dizer que o Ouvidor integra a Carreira.",
+      "Dizer que a lista é feita pelo Conselho Superior."
+     ]
     },
     {
      "id": "art-105-c",
@@ -1402,7 +1570,13 @@
       "IX - coordenar a realização de pesquisas periódicas e produzir estatísticas referentes ao índice de satisfação dos usuários, divulgando os resultados. (“Caput” do artigo acrescido pela Lei Complementar nº 132, de 7/10/2009)",
       "Parágrafo único. As representações podem ser apresentadas por qualquer pessoa, inclusive pelos próprios membros e servidores da Defensoria Pública do Estado, entidade ou órgão público. (Parágrafo único acrescido pela Lei Complementar nº 132, de 7/10/2009)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "O que a Ouvidoria-Geral faz: ouve, encaminha, propõe e divulga.",
+     "pegadinhas": [
+      "Ela recebe e encaminha representação ao Corregedor-Geral; não instaura processo nem pune.",
+      "O relatório é semestral. O da Corregedoria-Geral é apresentado em janeiro.",
+      "No Conselho Superior, este artigo assegura direito a voz."
+     ]
     },
     {
      "id": "art-106",
@@ -1519,7 +1693,29 @@
       "§ 4º Os membros da Defensoria Pública do Estado somente poderão ser promovidos após dois anos de efetivo exercício na categoria, dispensado o interstício se não houver quem preencha tal requisito, ou se quem o preencher recusar a promoção.",
       "§ 5º É obrigatória a promoção do Defensor Público que figurar por três vezes consecutivas ou cinco alternadas em lista de merecimento, ressalvada a hipótese do art. 117, § 2º."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Regras da promoção na Carreira.",
+     "quadro": [
+      [
+       "Critérios",
+       "antiguidade e merecimento, alternados"
+      ],
+      [
+       "Interstício",
+       "2 anos na categoria"
+      ],
+      [
+       "Merecimento",
+       "lista tríplice do Conselho Superior, com ocupantes do primeiro terço da antiguidade"
+      ],
+      [
+       "Promoção obrigatória",
+       "3 vezes consecutivas ou 5 alternadas na lista de merecimento"
+      ]
+     ],
+     "pegadinhas": [
+      "Inverter 3 consecutivas e 5 alternadas."
+     ]
     },
     {
      "id": "art-117",
@@ -1564,7 +1760,12 @@
       "Art. 121. A remoção a pedido far-se-á mediante requerimento ao Defensor Público-Geral, nos quinze dias seguintes à publicação, no Diário Oficial, do aviso de existência de vaga.",
       "Parágrafo único. Findo o prazo fixado neste artigo e, havendo mais de um candidato à remoção, será removido o mais antigo na categoria e, ocorrendo empate, sucessivamente, o mais antigo na carreira, no serviço público do Estado, no serviço público em geral, o mais idoso e o mais bem classificado no concurso para ingresso na Defensoria Pública. (Expressão “no serviço público do Estado, no serviço público em geral” declarada inconstitucional, em controle concentrado, pelo Supremo Tribunal Federal, pela ADI nº 7.303, publicada no DOU de 7/7/2023)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prazo e desempate da remoção a pedido.",
+     "pegadinhas": [
+      "O prazo é de 15 dias após a publicação do aviso de vaga.",
+      "No desempate, os critérios de tempo no serviço público do Estado e no serviço público em geral foram declarados inconstitucionais pelo STF (ADI 7.303)."
+     ]
     },
     {
      "id": "art-122",
@@ -1618,7 +1819,25 @@
       "§ 1º O afastamento de que trata este artigo somente será concedido pelo Defensor Público-Geral, após estágio probatório e pelo prazo máximo de dois anos.",
       "§ 2º Quando o interesse público o exigir, o afastamento poderá ser interrompido a juízo do Defensor Público-Geral."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Afastamento para estudo ou missão.",
+     "quadro": [
+      [
+       "Quem autoriza",
+       "Defensor Público-Geral"
+      ],
+      [
+       "Quando",
+       "após o estágio probatório"
+      ],
+      [
+       "Prazo",
+       "até 2 anos"
+      ]
+     ],
+     "pegadinhas": [
+      "Permitir o afastamento durante o estágio probatório."
+     ]
     },
     {
      "id": "art-126-a",
@@ -1667,7 +1886,13 @@
       "XVI - (VETADO)",
       "Parágrafo único. Quando, no curso de investigação policial, houver indício de prática de infração penal por membro da Defensoria Pública do Estado, a autoridade policial, civil ou militar, comunicará imediatamente o fato ao Defensor Público-Geral, que designará membro da Defensoria Pública para acompanhar a apuração."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prerrogativas: ferramentas do Defensor para trabalhar.",
+     "pegadinhas": [
+      "Prazos em dobro: todos, em qualquer processo e grau de jurisdição ou instância administrativa.",
+      "Atua sem mandato, ressalvados os casos em que a lei exige poderes especiais.",
+      "Recusa de patrocínio: comunica ao Defensor Público-Geral, e não ao Corregedor-Geral."
+     ]
     },
     {
      "id": "art-129",
@@ -1695,7 +1920,12 @@
       "IV - exercer o comércio ou participar de sociedade comercial, exceto como cotista ou acionista;",
       "V - exercer atividade político-partidária, enquanto atuar junto à Justiça Eleitoral."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "O que é proibido aos Defensores estaduais.",
+     "pegadinhas": [
+      "Pode ser cotista ou acionista; não pode exercer o comércio.",
+      "A vedação à atividade político-partidária vale enquanto atuar junto à Justiça Eleitoral."
+     ]
     },
     {
      "id": "art-131",
@@ -1730,7 +1960,21 @@
       "§ 1º Cabe ao Corregedor-Geral, concluída a correição, apresentar ao Defensor Público-Geral relatório dos fatos apurados e das providências a serem adotadas.",
       "§ 2º Qualquer pessoa pode representar ao Corregedor-Geral sobre os abusos, erros ou omissões dos membros da Defensoria Pública dos Estados."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Correições na Defensoria estadual.",
+     "quadro": [
+      [
+       "Ordinária",
+       "Corregedor-Geral e auxiliares; anualmente"
+      ],
+      [
+       "Extraordinária",
+       "Corregedor-Geral e auxiliares; sem periodicidade fixada no artigo"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar anual por semestral."
+     ]
     },
     {
      "id": "art-134",
@@ -1741,7 +1985,21 @@
       "§ 2º Caberá ao Defensor Público-Geral aplicar as penalidades previstas em lei, exceto no caso de demissão e cassação de aposentadoria, em que será competente para aplicá-las o Governador do Estado.",
       "§ 3º Nenhuma penalidade será aplicada sem que se garanta ampla defesa, sendo obrigatório o inquérito administrativo nos casos de aplicação de remoção compulsória."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Quem aplica cada penalidade.",
+     "quadro": [
+      [
+       "Demissão e cassação de aposentadoria",
+       "Governador do Estado"
+      ],
+      [
+       "Demais penas",
+       "Defensor Público-Geral"
+      ]
+     ],
+     "pegadinhas": [
+      "Dizer que o DPG demite."
+     ]
     },
     {
      "id": "art-135",
@@ -5154,7 +5412,29 @@
       "IV - Série de Classes é o conjunto de classes da mesma denominação dispostas, hierarquicamente, de acordo com o grau de complexidade das atribuições, nível de responsabilidade, e constitui a linha natural de promoção do funcionário.",
       "V - Lotação é o numero de cargos e funções gratificadas fixado para cada repartição, ou ainda o número de servidores que devem ter exercício em cada unidade administrativa."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Dicionário do estatuto: funcionário, cargo, classe, série de classes e lotação.",
+     "quadro": [
+      [
+       "Cargo",
+       "conjunto de atribuições e responsabilidades"
+      ],
+      [
+       "Classe",
+       "conjunto de cargos iguais"
+      ],
+      [
+       "Série de classes",
+       "classes em escada: linha natural de promoção"
+      ],
+      [
+       "Lotação",
+       "quantidade de cargos ou servidores da unidade"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar classe por série de classes."
+     ]
     },
     {
      "id": "art-3",
@@ -5193,7 +5473,30 @@
       "VII - Transferência; e",
       "IX - Readaptação. (o texto oficial passa do inciso VII ao IX; não há inciso VIII)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Portas de entrada e de retorno ao cargo. O texto traz oito formas.",
+     "quadro": [
+      [
+       "exonerado",
+       "readmissão"
+      ],
+      [
+       "demitido, com decisão favorável",
+       "reintegração"
+      ],
+      [
+       "aposentado",
+       "reversão"
+      ],
+      [
+       "em disponibilidade",
+       "aproveitamento"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar readmissão (sem ressarcimento) por reintegração (com ressarcimento).",
+      "Dizer que reintegração gera vacância."
+     ]
     },
     {
      "id": "art-6",
@@ -5504,7 +5807,11 @@
       "§ 1º A posse será formalizada com a assinatura do termo pela autoridade competente e pelo empossado.",
       "§ 2º Não haverá posse nos casos de promoção, acesso, substituição, reintegração, transferência e readaptação."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "O que é posse e quando ela não ocorre.",
+     "pegadinhas": [
+      "Não há posse em promoção, acesso, substituição, reintegração, transferência e readaptação."
+     ]
     },
     {
      "id": "art-39",
@@ -5530,7 +5837,25 @@
       "§ 1º O prazo previsto neste artigo poderá ser prorrogado por igual período, a juízo da autoridade competente para empossar.",
       "§ 2º Quando o funcionário não tomar posse no prazo legal, o ato de provimento será tornado sem efeito."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prazo da posse.",
+     "quadro": [
+      [
+       "Posse: 30 dias, prorrogável por igual período",
+       "da publicação do ato de provimento"
+      ],
+      [
+       "Exercício: 30 dias (art. 45)",
+       "da posse"
+      ],
+      [
+       "Exercício em outro órgão: 15 dias (art. 46)",
+       "do desligamento do órgão de origem"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar o início da contagem: publicação, posse ou desligamento."
+     ]
     },
     {
      "id": "art-42",
@@ -5685,7 +6010,12 @@
       "VII - Aposentadoria; e",
       "VIII - Falecimento."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Situações que deixam o cargo vago.",
+     "pegadinhas": [
+      "Promoção, acesso, transferência e readaptação aparecem no provimento e na vacância.",
+      "Reintegração, reversão e readmissão são só provimento."
+     ]
     },
     {
      "id": "art-55",
@@ -5799,7 +6129,11 @@
       "§ 2º A acumulação de períodos de férias não autoriza a acumulação do valor das férias anuais remuneradas a que se refere o “caput” do artigo anterior, que será pago obedecendo rigorosamente a escala antes estabelecida. (Redação dada pela Lei nº 1.897/1989)",
       "§ 3º O período de férias acumuladas com base neste artigo será incluído na escala do ano seguinte, imediatamente após o período normal, VETADO."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Acúmulo de férias.",
+     "pegadinhas": [
+      "No Amazonas são até três períodos. Na Lei nº 8.112/1990 (federal), são dois."
+     ]
     },
     {
      "id": "art-64",
@@ -5891,7 +6225,21 @@
       "SEÇÃO IV",
       "DA LICENÇA Á GESTANTE"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Licença por doença em pessoa da família.",
+     "quadro": [
+      [
+       "até um ano",
+       "integral"
+      ],
+      [
+       "acima de um ano",
+       "dois terços"
+      ]
+     ],
+     "pegadinhas": [
+      "Confundir com a licença para acompanhar o cônjuge, que é sem remuneração (art. 74)."
+     ]
     },
     {
      "id": "art-73",
@@ -5970,7 +6318,29 @@
       "§ 2º Cessada a interrupção prevista neste artigo, recomeçará a contagem de qüinqüênio, a partir da data da reassunção do funcionário ao exercício do cargo.",
       "§ 3º As faltas injustificadas ao serviço retardarão a concessão da licença prevista neste artigo, na proporção de um (um) mês para cada falta. (Incluído pela Lei nº 2.400/1996)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Licença especial.",
+     "quadro": [
+      [
+       "Aquisição",
+       "a cada quinquênio de efetivo exercício"
+      ],
+      [
+       "Duração",
+       "três meses"
+      ],
+      [
+       "Acúmulo",
+       "até dois quinquênios"
+      ],
+      [
+       "Falta injustificada",
+       "retarda a concessão em um mês por falta"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar três por seis meses, ou quinquênio por decênio."
+     ]
     },
     {
      "id": "art-79",
@@ -6033,7 +6403,21 @@
       "IV - Um terço do vencimento ou remuneração, durante o período de afastamento em virtude de condenação, por sentença definitiva, à pena que não acarrete a perda do cargo.",
       "Parágrafo único. Para efeitos deste artigo, serão levadas em conta as gratificações percebidas pelo funcionário."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Descontos por falta, atraso e afastamento.",
+     "quadro": [
+      [
+       "não compareceu",
+       "o dia"
+      ],
+      [
+       "chegou na hora seguinte, saiu antes ou ausentou-se por mais de 60 minutos",
+       "um terço do dia"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar um terço por metade."
+     ]
     },
     {
      "id": "art-85",
@@ -6333,7 +6717,11 @@
       "I - Casamento; ou",
       "II - Falecimento do cônjuge ou companheiro, pais, filhos ou irmãos."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Faltas justificadas por casamento e luto.",
+     "pegadinhas": [
+      "São até oito dias consecutivos nos dois casos. Alcança cônjuge ou companheiro, pais, filhos ou irmãos."
+     ]
     },
     {
      "id": "art-115",
@@ -6414,7 +6802,21 @@
       "§ 1º O recurso será interposto por intermédio da autoridade recorrida, que poderá reconsiderar a decisão, ou mantendo-a, encaminhá-la à autoridade superior.",
       "§ 2º É de trinta dias o prazo para a interposição de recurso, a contar da publicação ou ciência, pelo interessado, da decisão recorrida."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Recurso à autoridade superior.",
+     "quadro": [
+      [
+       "Reconsideração (art. 121)",
+       "15 dias; mesma autoridade"
+      ],
+      [
+       "Recurso",
+       "30 dias; autoridade imediatamente superior"
+      ]
+     ],
+     "pegadinhas": [
+      "Inverter 15 e 30 dias."
+     ]
     },
     {
      "id": "art-124",
@@ -6424,7 +6826,21 @@
       "I - Em cinco anos, quando aos atos de demissão, cassação de aposentadoria ou disponibilidade e aos referentes a matéria patrimonial;",
       "II - Em cento e vinte dias, nos demais casos."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prazo para reclamar na via administrativa.",
+     "quadro": [
+      [
+       "demissão, cassação e matéria patrimonial",
+       "5 anos"
+      ],
+      [
+       "demais casos",
+       "120 dias"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar os dois prazos."
+     ]
     },
     {
      "id": "art-125",
@@ -6784,7 +7200,11 @@
       "Art. 159. A pena de suspensão, que não excederá a noventa dias, será aplicada em casos de falta grave ou reincidência.",
       "Parágrafo único. O funcionário suspenso perderá, durante o período de cumprimento da pena, todos os direitos e vantagens decorrentes do exercício do cargo."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Pena de suspensão.",
+     "pegadinhas": [
+      "O teto da pena é 90 dias. O chefe da unidade administrativa só aplica até 30 dias (art. 163, III)."
+     ]
     },
     {
      "id": "art-160",
@@ -6818,7 +7238,22 @@
       "§ 1º Considera-se abandono de cargo a ausência ao serviço, sem justa causa, por mais de trinta dias consecutivos.",
       "§ 2º Entende-se como inassiduidade habitual a falta ao serviço sem causa justificada, por sessenta dias intercaladas durante o período de doze meses."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Hipóteses de demissão.",
+     "quadro": [
+      [
+       "Abandono de cargo",
+       "mais de 30 dias consecutivos"
+      ],
+      [
+       "Inassiduidade habitual",
+       "60 dias intercalados em 12 meses"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar consecutivos por intercalados.",
+      "Dizer que a inassiduidade gera suspensão."
+     ]
     },
     {
      "id": "art-162",
@@ -6883,7 +7318,25 @@
       "III - Em cinco anos, a falta sujeita às penas de demissão, cassação de aposentadoria ou disponibilidade.",
       "Parágrafo único. Também a falta, prevista em Lei Penal como crime, prescreverá juntamente com ele."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prescrição da falta disciplinar.",
+     "quadro": [
+      [
+       "Repreensão",
+       "2 meses"
+      ],
+      [
+       "Suspensão",
+       "2 anos"
+      ],
+      [
+       "Demissão e cassação",
+       "5 anos"
+      ]
+     ],
+     "pegadinhas": [
+      "Usar 180 dias, que é da Lei nº 8.112/1990."
+     ]
     },
     {
      "id": "art-169",
@@ -6961,7 +7414,29 @@
      "texto": [
       "Art. 175. A sindicância constitui a peça preliminar e informativa do inquérito administrativo, devendo ser instaurada quando os fatos não estiverem definidos ou faltarem elementos indicativos da autoria."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Sindicância: peça preliminar.",
+     "quadro": [
+      [
+       "Papel",
+       "Sindicância: preliminar e informativa. Inquérito: pode levar a suspensão acima de 30 dias, demissão ou cassação"
+      ],
+      [
+       "Prazo",
+       "Sindicância: 30 dias, prorrogável. Inquérito: 90 dias, prorrogável"
+      ],
+      [
+       "Defesa",
+       "Sindicância: sem contraditório, mas ouve os envolvidos. Inquérito: ampla defesa"
+      ],
+      [
+       "Comissão",
+       "Sindicância: sem número fixado neste capítulo. Inquérito: 5 estáveis, ao menos 2 bacharéis em Direito"
+      ]
+     ],
+     "pegadinhas": [
+      "Atribuir à sindicância regra do inquérito."
+     ]
     },
     {
      "id": "art-176",
@@ -7169,7 +7644,11 @@
       "§ 1º A revisão será realizada por uma Comissão composta de três funcionários estáveis, de categoria igual ou superior à do punido.",
       "§ 2º Estarão impedidos de integrar a Comissão revisora os funcionários que constituíram a Comissão que concluiu pela aplicação da penalidade ao requerente."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Quem revê o processo.",
+     "pegadinhas": [
+      "A comissão revisora tem três funcionários estáveis; a do inquérito tem cinco."
+     ]
     },
     {
      "id": "art-199",
@@ -13710,7 +14189,33 @@
       "§ 4º A Defensoria Pública do Estado tem por chefe o Defensor Público-Geral, nomeado pelo Governador do Estado, dentre membros estáveis da Carreira e maiores de 35 (trinta e cinco) anos, escolhidos em lista tríplice formada pelo voto direto, secreto, plurinominal e obrigatório de seus membros, para mandato de 2 (dois) anos, permitida uma recondução.",
       "§ 5º Caso o Governador não efetive a nomeação do Defensor Público-Geral nos 15 (quinze) dias que se seguirem ao recebimento da lista tríplice, será investido automaticamente no cargo o Defensor Público mais votado para exercício do mandato."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Defensoria na Constituição do Amazonas: missão, autonomia e chefia.",
+     "quadro": [
+      [
+       "Lei de organização",
+       "complementar, de iniciativa do Defensor Público-Geral"
+      ],
+      [
+       "Criação e extinção de cargos",
+       "proposição privativa da Defensoria"
+      ],
+      [
+       "Chefe",
+       "nomeado pelo Governador, em lista tríplice, estável e maior de 35 anos"
+      ],
+      [
+       "Mandato",
+       "2 anos, permitida uma recondução"
+      ],
+      [
+       "Sem nomeação em 15 dias",
+       "assume o mais votado"
+      ]
+     ],
+     "pegadinhas": [
+      "Dar ao Governador a iniciativa da lei de organização."
+     ]
     },
     {
      "id": "art-103",
@@ -13722,7 +14227,29 @@
       "III – a irredutibilidade dos subsídios; e",
       "IV – a estabilidade, no termos do art. 112."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Vedação da advocacia privada e garantias.",
+     "quadro": [
+      [
+       "independência funcional",
+       "1"
+      ],
+      [
+       "inamovibilidade",
+       "2"
+      ],
+      [
+       "irredutibilidade dos subsídios",
+       "3"
+      ],
+      [
+       "estabilidade",
+       "4"
+      ]
+     ],
+     "pegadinhas": [
+      "Trocar estabilidade por vitaliciedade."
+     ]
     }
    ],
    "atual": null,

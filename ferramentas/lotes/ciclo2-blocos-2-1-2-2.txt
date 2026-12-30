@@ -1,0 +1,245 @@
+# gproc | Tipos de processo | P2 | intermediária
+E: Na Defensoria Pública, a elaboração da folha de pagamento dos servidores, em relação ao atendimento jurídico prestado à população, classifica-se como processo
+- primário. || primário || primário é o que entrega valor direto ao cidadão, como o atendimento jurídico.
+- finalístico. || finalístico || é sinônimo de primário; a folha não é entregue ao assistido.
+- de gerenciamento. || gerenciamento || processos de gerenciamento medem, monitoram e controlam os demais.
++ de suporte. || sustenta os demais processos, sem entregar valor direto ao usuário externo.
+- de negociação. || negociação || não integra a classificação usual de processos.
+L: Doutrina administrativa — gestão de processos: processos primários, de suporte e de gerenciamento.
+T: Pergunte: o cidadão recebe esse resultado diretamente? Se não, e ele apenas viabiliza o trabalho, é suporte.
+S: <p>Entregar o pedido é <b>primário</b>. Trocar o óleo da moto é <b>suporte</b>. Conferir as metas do dia é <b>gerenciamento</b>.</p>
+
+# gproc | Ciclo BPM — estado atual e estado futuro | P2 | intermediária
+E: Antes de propor mudanças, uma equipe descreveu o processo de atendimento exatamente como ele ocorre hoje, com suas falhas e retrabalhos. Na gestão de processos, essa representação é conhecida como
+- to-be. || to-be || é o desenho do processo futuro, já melhorado.
++ as-is. || é o retrato do processo como ele é no momento.
+- benchmarking. || benchmarking || é comparar-se com práticas de referência.
+- brainstorming. || brainstorming || é geração livre de ideias em grupo.
+- empowerment. || empowerment || é dar autonomia às pessoas.
+L: Doutrina administrativa — gerenciamento de processos (BPM), modelagem as-is e to-be.
+T: Palavra-chave: "hoje". Descreveu o que existe = as-is. Propôs o que deve existir = to-be.
+S: <p><b>AS-IS</b> = "assim é". <b>TO-BE</b> = "vai ser".</p>
+
+# gproc | Melhoria de processos | P2 | intermediária
+E: A direção decidiu abandonar o processo existente e redesenhá-lo a partir do zero, em busca de ganhos drásticos de custo, qualidade e tempo. Essa abordagem é denominada
+- melhoria contínua. || contínua || é gradual e parte do processo existente.
+- kaizen. || kaizen || é a filosofia de pequenas melhorias constantes.
+- padronização. || padronização || fixa um modo único de execução, sem romper com o processo.
++ reengenharia. || é o redesenho fundamental e radical dos processos.
+- programa 5S. || 5S || trata da organização do ambiente de trabalho.
+L: Doutrina administrativa — reengenharia (Hammer e Champy).
+T: Gatilhos de reengenharia: "do zero", "radical", "drástico". Gatilhos de kaizen: "gradual", "contínuo", "todos participam".
+S: <p>Ajustar um pouco a rota todo dia = <b>kaizen</b>. Jogar o mapa fora e fazer outro = <b>reengenharia</b>.</p>
+
+# gproc | Fluxograma — simbologia | P3 | básica
+E: Na simbologia usual dos fluxogramas, o ponto em que o fluxo se divide conforme a resposta a uma pergunta é representado por
+- um retângulo. || retângulo || representa atividade ou operação.
+- uma forma oval. || oval || representa início ou fim.
++ um losango. || representa decisão, com saídas alternativas.
+- uma seta. || seta || indica o sentido do fluxo.
+- um círculo. || círculo || costuma indicar conexão entre partes do fluxo.
+L: Doutrina administrativa — fluxograma: símbolos.
+T: "Divide conforme a resposta" = decisão = losango.
+S: <p>Pense na placa amarela em <b>losango</b>: hora de decidir para onde ir.</p>
+
+# gproc | Hierarquia de processos | P3 | intermediária
+E: Na decomposição hierárquica dos processos, o menor nível de detalhamento do trabalho, executado em regra por uma pessoa, corresponde
+- ao subprocesso. || subprocesso || é divisão do processo que ainda reúne várias atividades.
+- ao macroprocesso. || macroprocesso || é o nível mais amplo.
+- à atividade. || atividade || reúne um conjunto de tarefas.
+- ao processo. || processo || fica logo abaixo do macroprocesso.
++ à tarefa. || é a menor divisão do trabalho.
+L: Doutrina administrativa — hierarquia: macroprocesso, processo, subprocesso, atividade e tarefa.
+T: Pegadinha: atividade × tarefa. A atividade se divide em tarefas; a tarefa não se divide.
+S: <p>Do maior para o menor: <b>Macro → Processo → Sub → Atividade → Tarefa</b>.</p>
+
+# gproc | Estrutura linha-staff | P2 | intermediária
+E: Na estrutura organizacional do tipo linha-staff, os órgãos de assessoria caracterizam-se por
++ prestar apoio e aconselhamento especializado. || o staff aconselha e apoia; a decisão e o comando são da linha.
+- exercer comando direto sobre os executores. || comando direto || o comando pertence aos órgãos de linha.
+- substituir a chefia na tomada das decisões. || substituir a chefia || o staff recomenda, mas não decide no lugar da linha.
+- responder pela execução das atividades-fim. || execução das atividades-fim || é papel dos órgãos de linha.
+- eliminar a hierarquia entre os órgãos de linha. || eliminar a hierarquia || a hierarquia da linha é mantida.
+L: Doutrina administrativa — estrutura linha-staff.
+T: Linha manda e executa; staff aconselha. Desconfie da alternativa que dá poder de comando à assessoria.
+S: <p>O técnico no banco <b>decide</b>. O analista de vídeo <b>aconselha</b>. O analista é o <b>staff</b>.</p>
+
+# gproc | Departamentalização | P2 | intermediária
+E: Uma Defensoria organiza núcleos especializados no atendimento da pessoa idosa, da mulher e da criança e, no interior, mantém polos por conjunto de municípios. Os critérios de departamentalização adotados são, respectivamente,
+- funcional e geográfico. || funcional || funcional agruparia por especialidade interna, como compras e pessoal.
+- por processo e por clientela. || por processo || não há divisão por etapas de trabalho; e os polos seguem território.
+- por clientela e por projeto. || por projeto || polos são permanentes e definidos pelo território, sem prazo para terminar.
++ por clientela e geográfico. || os núcleos seguem o público atendido e os polos, o território.
+- geográfico e por clientela. || geográfico e por clientela || os critérios estão corretos, mas em ordem invertida.
+L: Doutrina administrativa — critérios de departamentalização.
+T: Pergunte o que mudou de um setor para o outro: o público (clientela), o lugar (geográfica) ou a especialidade (funcional). Depois confira a ordem do "respectivamente".
+S: <p><b>Quem</b> atendo = clientela. <b>Onde</b> atendo = geográfica. <b>O que</b> eu sei fazer = funcional.</p>
+
+# gproc | Administração direta e indireta — descentralização e desconcentração | P1 | intermediária
+E: Um Estado cria, por lei, uma autarquia para gerir o trânsito. Em seguida, uma de suas secretarias subdivide-se internamente em duas novas coordenadorias. Os dois fenômenos são, respectivamente,
++ descentralização e desconcentração. || no primeiro caso surge nova pessoa jurídica; no segundo, novos órgãos na mesma pessoa.
+- desconcentração e descentralização. || desconcentração e descentralização || a ordem está invertida.
+- concentração e desconcentração. || concentração || criar entidade com personalidade própria não concentra competências.
+- descentralização e delegação. || delegação || a divisão interna de órgão, sem nova pessoa jurídica, é desconcentração.
+- centralização e descentralização. || centralização || centralizar é o próprio ente executar por seus órgãos.
+L: Doutrina administrativa; Constituição Federal, art. 37, XIX.
+F: cf
+T: Teste único: nasceu outra pessoa jurídica? Sim = descentralização. Não, só novos órgãos = desconcentração.
+S: <p>Des<b>CEN</b>tralização cria <b>EN</b>tidade. Des<b>CO</b>ncentração cria <b>Ó</b>rgão.</p>
+
+# gproc | Administração indireta — criação de entidades | P1 | difícil
+E: Segundo a Constituição Federal, somente por lei específica poderá ser criada
+- a sociedade de economia mista. || sociedade de economia mista || a lei específica autoriza a sua instituição, não a cria diretamente.
+- a empresa pública. || empresa pública || a lei específica autoriza a sua instituição.
+- a fundação. || fundação || a lei específica autoriza a instituição, e lei complementar define as áreas de atuação.
+- a subsidiária de empresa pública. || subsidiária || depende de autorização legislativa, conforme o art. 37, XX.
++ a autarquia. || o art. 37, XIX, reserva à autarquia a criação direta pela lei específica.
+L: Constituição Federal, art. 37, XIX e XX.
+F: cf
+T: Pegadinha: criada × autorizada. A lei cria a autarquia; para as demais entidades, a lei autoriza a instituição.
+S: <p>Autarquia: a <b>lei cria</b> e pronto. Empresa pública, economia mista e fundação: a <b>lei autoriza</b> e depois ainda é preciso instituir.</p>
+
+# gproc | Processo × projeto | P2 | intermediária
+E: A Defensoria formou equipe temporária, com prazo e orçamento definidos, para implantar um novo sistema de agendamento. Concluída a implantação, a equipe será desfeita e o sistema passará a ser usado na rotina. A implantação e o uso rotineiro do sistema constituem, respectivamente,
+- processo e projeto. || processo e projeto || está invertido: o esforço temporário é o projeto.
+- programa e projeto. || projeto || o uso rotineiro é contínuo, e não temporário.
+- projeto e programa. || programa || programa é conjunto de projetos relacionados; a rotina de uso é processo.
+- atividade e tarefa. || atividade e tarefa || são níveis de detalhamento de um processo.
++ projeto e processo. || o primeiro é temporário e gera resultado único; o segundo é contínuo e repetitivo.
+L: Doutrina administrativa — distinção entre projeto e processo.
+T: Tem data para acabar e resultado único? Projeto. Repete-se todo dia? Processo.
+S: <p>Construir a pista = <b>projeto</b>. Rodar nela todo dia = <b>processo</b>.</p>
+
+# gproc | Gestão por processos | P2 | difícil
+E: A adoção da gestão por processos em uma organização pública implica
+- eliminar os departamentos e as chefias existentes no órgão. || eliminar os departamentos || a gestão por processos integra os setores, sem exigir a sua eliminação.
++ integrar os setores em torno do fluxo de trabalho. || a visão é horizontal, de ponta a ponta, com foco em quem recebe o serviço.
+- priorizar as metas isoladas de cada departamento. || metas isoladas || é traço da visão funcional, que a gestão por processos busca superar.
+- restringir a melhoria às atividades de suporte. || atividades de suporte || a melhoria alcança também os processos primários e gerenciais.
+- substituir os indicadores por normas detalhadas. || substituir os indicadores || o monitoramento por indicadores faz parte do ciclo.
+L: Doutrina administrativa — gestão por processos, visão horizontal.
+T: Pegadinha: visão horizontal não quer dizer fim da hierarquia. Desconfie de "eliminar" e "substituir".
+S: <p>O assistido não quer saber de qual setor é o problema. Quer sair <b>resolvido</b>. Gestão por processos olha o caminho inteiro.</p>
+
+# gmat | Material de consumo e permanente | P2 | básica
+E: Para efeito da classificação da despesa, a Lei nº 4.320/1964 considera material permanente o de duração superior a
++ dois anos. || é o texto do art. 15, § 2º.
+- um ano. || um ano || o prazo legal é maior.
+- seis meses. || seis meses || o prazo legal é maior.
+- cinco anos. || cinco anos || o prazo legal é menor.
+- três anos. || três anos || o prazo legal é menor.
+L: Lei nº 4.320/1964, art. 15, § 2º.
+F: l4320
+T: Troca de número. Guarde: permanente = mais de 2 anos.
+S: <p>Papel acaba: <b>consumo</b>. Mesa dura mais de <b>2 anos</b>: <b>permanente</b>, ganha plaqueta.</p>
+
+# gmat | Avaliação de estoques | P2 | intermediária
+E: Nos termos da Lei nº 4.320/1964, os bens de almoxarifado serão avaliados
+- pelo valor de mercado na data do balanço. || valor de mercado || a lei adota a média ponderada das compras.
++ pelo preço médio ponderado das compras. || é o critério do art. 106, III.
+- pelo custo da última aquisição realizada. || última aquisição || a lei não usa a última compra isolada.
+- pelo preço das primeiras compras efetuadas. || primeiras compras || seria lógica de PEPS, não adotada pela lei.
+- pelo valor nominal dos títulos respectivos. || valor nominal || é critério para débitos, créditos e títulos de renda.
+L: Lei nº 4.320/1964, art. 106, III.
+F: l4320
+T: Almoxarifado = média. As opções de primeira ou última compra são PEPS e UEPS disfarçados.
+S: <p>Comprou papel a R$ 20 e depois a R$ 30? A lei manda usar a <b>média ponderada</b>, nem o mais barato nem o mais caro.</p>
+
+# gmat | Classificação XYZ | P2 | intermediária
+E: Na classificação XYZ, um material sem similar disponível, cuja falta paralisa o serviço, embora tenha baixo valor de consumo, pertence à classe
+- X, por ser de fácil substituição. || X || reúne itens de baixa criticidade, com substituto fácil.
+- Y, por ser de média criticidade. || Y || reúne itens de criticidade intermediária.
++ Z, por ser item vital. || reúne itens vitais, sem substituto, cuja falta paralisa a atividade.
+- C, por ser de baixo valor. || C || é da curva ABC, que mede valor, e não criticidade.
+- A, por ser de alta relevância. || A || é da curva ABC e exigiria alto valor de consumo.
+L: Doutrina administrativa — classificação XYZ por criticidade.
+T: Pegadinha: "baixo valor" empurra para a classe C. Mas a pergunta é sobre a XYZ, que mede a falta que o item faz.
+S: <p><b>Z</b> = <b>Z</b>ero falta. A vela da moto é barata, mas sem ela você não sai do lugar.</p>
+
+# gmat | Curva ABC — cálculo | P2 | difícil
+E: No último ano, um almoxarifado consumiu: 2.000 canetas a R$ 1,00; 10 toners a R$ 300,00; 200 resmas de papel a R$ 25,00; 2 cadeiras a R$ 900,00; e 3.000 clipes a R$ 0,10. Na curva ABC, o primeiro item da ordenação será
++ o papel, com valor de R$ 5.000,00. || 200 × 25 = 5.000, o maior valor de consumo.
+- a cadeira, com o maior preço unitário. || maior preço unitário || a cadeira soma R$ 1.800,00; a curva ABC usa quantidade × preço.
+- o toner, com valor de R$ 3.000,00. || R$ 3.000,00 || o valor está certo, mas o papel soma mais: R$ 5.000,00.
+- o clipe, com a maior quantidade consumida. || maior quantidade || o clipe soma só R$ 300,00.
+- a caneta, com valor de R$ 2.000,00. || R$ 2.000,00 || o valor está certo, mas é menor que o do papel e o do toner.
+L: Doutrina administrativa — curva ABC: valor de consumo = quantidade × preço.
+T: Pegadinha dupla: maior preço (cadeira) e maior quantidade (clipe). Multiplique sempre antes de ordenar.
+S: <table><tr><th>Item</th><th>Conta</th><th>Valor</th></tr><tr><td><b>Papel</b></td><td>200 × 25</td><td><b>5.000</b></td></tr><tr><td>Toner</td><td>10 × 300</td><td>3.000</td></tr><tr><td>Caneta</td><td>2.000 × 1</td><td>2.000</td></tr><tr><td>Cadeira</td><td>2 × 900</td><td>1.800</td></tr><tr><td>Clipe</td><td>3.000 × 0,10</td><td>300</td></tr></table>
+
+# gmat | Giro e cobertura de estoque | P2 | difícil
+E: Um órgão consumiu 1.200 unidades de um material em doze meses, com estoque médio de 200 unidades. O giro do estoque no ano e a sua cobertura média são, respectivamente,
+- 2 vezes e 6 meses. || 2 vezes e 6 meses || os números foram trocados de lugar.
+- 6 vezes e 6 meses. || 6 meses || o giro está certo; a cobertura é 12 meses ÷ 6 = 2 meses.
++ 6 vezes e 2 meses. || 1.200 ÷ 200 = 6 vezes; 12 meses ÷ 6 = 2 meses.
+- 12 vezes e 1 mês. || 12 vezes e 1 mês || exigiria estoque médio de 100 unidades.
+- 5 vezes e 2 meses. || 5 vezes || 1.200 ÷ 200 = 6, não 5.
+L: Doutrina administrativa — indicadores de estoque: giro e cobertura.
+T: Giro = consumo ÷ estoque médio. Cobertura = meses ÷ giro. A FCC costuma pôr os dois números certos na ordem errada.
+S: <p>1) 1.200 ÷ 200 = <b>6</b>: o estoque se renovou 6 vezes.</p><p>2) 12 meses ÷ 6 = <b>2 meses</b>: cada estoque dura 2 meses.</p><p>Conferindo: gasta 100 por mês, tem 200. Dura 2 meses. ✔</p>
+
+# gmat | Lote econômico de compra | P3 | intermediária
+E: O lote econômico de compra corresponde à quantidade adquirida que
+- zera o custo de armazenagem dos materiais. || zera || sempre há custo para manter material guardado.
+- garante o maior desconto do fornecedor. || maior desconto || comprar mais para ter desconto pode elevar a armazenagem.
++ torna mínimo o custo total dos estoques. || equilibra o custo de pedir e o de armazenar.
+- dispensa a formação de estoque de segurança. || dispensa || a reserva para imprevistos é outra decisão.
+- elimina a necessidade de novos pedidos. || elimina || o lote orienta quanto pedir em cada compra.
+L: Doutrina administrativa — lote econômico de compra.
+T: Lote econômico = menor custo total, e não menor custo de um só tipo.
+S: <p>Comprar toda hora gasta com <b>pedido</b>. Comprar demais gasta com <b>guardar</b>. O lote econômico é o meio-termo mais barato.</p>
+
+# gmat | Localização de materiais | P3 | intermediária
+E: No sistema de localização livre de materiais no almoxarifado,
++ o item ocupa qualquer espaço que esteja vago. || aproveita melhor o espaço, mas exige controle rigoroso do endereço.
+- cada item possui lugar previamente reservado. || lugar previamente reservado || é característica da localização fixa.
+- há maior ociosidade dos espaços disponíveis. || maior ociosidade || a ociosidade é maior na localização fixa.
+- o registro do endereço do item é dispensado. || dispensado || sem lugar próprio, o registro é ainda mais necessário.
+- os itens são distribuídos conforme o seu valor. || valor || valor é critério da curva ABC, não do sistema de localização.
+L: Doutrina administrativa — localização fixa e livre.
+T: Livre = melhor espaço, mais controle. Fixa = mais fácil de achar, mais espaço vazio.
+S: <p>Vaga marcada no estacionamento = <b>fixa</b>. Estacionar onde tiver vaga = <b>livre</b>, mas anote onde deixou.</p>
+
+# gmat | Recebimento de materiais | P3 | intermediária
+E: Ao receber um lote de equipamentos, o servidor confronta as especificações técnicas do produto entregue com as do pedido. Essa verificação corresponde à conferência
+- quantitativa. || quantitativa || conta volumes e unidades.
+- documental. || documental || confere nota fiscal e autorização de entrega.
+- contábil. || contábil || trata do registro do valor.
++ qualitativa. || verifica se o material tem as características exigidas.
+- cadastral. || cadastral || trata do registro do item no sistema.
+L: Doutrina administrativa — etapas do recebimento de materiais.
+T: Contou = quantitativa. Verificou a especificação = qualitativa.
+S: <p>Chegaram <b>10</b> caixas? Quantitativa. É a <b>marca e o modelo</b> pedidos? Qualitativa.</p>
+
+# gmat | Avaliação de estoques — PEPS | P3 | difícil
+E: Um almoxarifado recebeu 10 caixas a R$ 10,00 cada e, depois, 10 caixas a R$ 20,00 cada. Em seguida, forneceu 12 caixas. Pelo método PEPS, o valor da saída é de
+- R$ 120,00. || R$ 120,00 || cobra as 12 caixas a R$ 10,00, mas só havia 10 nesse preço.
++ R$ 140,00. || 10 × 10 + 2 × 20 = 140.
+- R$ 180,00. || R$ 180,00 || é o resultado do custo médio: 12 × 15.
+- R$ 220,00. || R$ 220,00 || é o resultado do UEPS: 10 × 20 + 2 × 10.
+- R$ 240,00. || R$ 240,00 || cobra as 12 caixas a R$ 20,00.
+L: Doutrina administrativa — método PEPS (primeiro que entra, primeiro que sai).
+T: Cada método tem uma alternativa preparada. Esgote o lote antigo antes de passar ao novo.
+S: <p>1) Saem as <b>10 antigas</b>: 10 × 10 = 100.</p><p>2) Faltam <b>2</b>, das novas: 2 × 20 = 40.</p><p>3) 100 + 40 = <b>140</b>.</p>
+
+# gmat | Patrimônio — inventário e carga | P3 | intermediária
+E: Um servidor responsável pelos bens de uma unidade será substituído por outro. O levantamento físico realizado nessa ocasião, para definir os bens que passam à guarda do novo responsável, denomina-se inventário
+- inicial. || inicial || ocorre na criação da unidade.
++ de transferência de responsabilidade. || é feito na mudança do responsável pela guarda dos bens.
+- anual. || anual || ocorre no encerramento do exercício.
+- de extinção ou transformação da unidade. || extinção ou transformação || a unidade continua existindo; mudou só o responsável.
+- eventual, por iniciativa de órgão fiscalizador. || eventual || há motivo específico: a troca do responsável.
+L: Doutrina administrativa — tipos de inventário patrimonial.
+T: O nome do inventário repete o motivo dele. Procure no enunciado o que mudou.
+S: <p>Trocou quem cuida da moto da empresa? Confere tudo e assina: <b>transferência de responsabilidade</b>.</p>
+
+# gmat | Patrimônio — tombamento | P3 | básica
+E: O procedimento pelo qual o bem permanente recebe número de registro e identificação própria no acervo do órgão é denominado
+- inventário. || inventário || é a conferência física dos bens existentes.
+- alienação. || alienação || é a transferência do domínio do bem.
+- depreciação. || depreciação || é a perda de valor pelo uso ou tempo.
+- baixa patrimonial. || baixa || é a retirada do bem do patrimônio.
++ tombamento. || registra e identifica individualmente o bem.
+L: Doutrina administrativa — administração patrimonial.
+T: Não confunda com o tombamento histórico do Direito Administrativo. Aqui, tombar é dar número.
+S: <p>É a <b>plaquinha numerada</b> colada na mesa do órgão.</p>

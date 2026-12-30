@@ -1,0 +1,273 @@
+# adlic1 | Lei 14.133/2021 — agente de contratação | P1 | difícil
+E: Em pregão para compra de papel, a autoridade designou empregado terceirizado para conduzir o certame, com auxílio de equipe de apoio. Nos termos da Lei nº 14.133/2021, a designação é
+- regular, pois o pregão dispensa vínculo com a Administração. || dispensa vínculo || no pregão o agente é chamado pregoeiro, mas o requisito do vínculo permanece.
++ irregular, por exigir servidor efetivo ou empregado do quadro permanente. || é o art. 8º, caput e § 5º.
+- regular, desde que a equipe de apoio seja formada por servidores efetivos. || regular || a equipe auxilia, mas não supre o requisito de quem conduz.
+- irregular, pois o pregão deve ser conduzido por comissão de três membros. || comissão de três membros || a comissão pode substituir o agente em bens ou serviços especiais; papel é bem comum.
+- regular, desde que haja autorização prévia do órgão de controle interno. || autorização prévia || a lei não prevê essa autorização como substituto do vínculo.
+L: Lei nº 14.133/2021, art. 8º, caput, §§ 2º e 5º.
+F: l14133
+T: Pregoeiro é o agente de contratação do pregão. O nome muda, o requisito não.
+S: <p>Quem apita o jogo tem de ser <b>da casa</b>: servidor efetivo ou empregado do quadro permanente.</p>
+
+# adlic1 | Lei 14.133/2021 — sequência das fases | P1 | intermediária
+E: Na sequência ordinária das fases do processo licitatório estabelecida pela Lei nº 14.133/2021, a fase que se segue imediatamente à de habilitação é a
+- de julgamento. || julgamento || o julgamento, em regra, vem antes da habilitação.
+- de homologação. || homologação || é a última; antes dela há a fase recursal.
+- preparatória. || preparatória || é a primeira.
++ recursal. || é a ordem do art. 17: V habilitação, VI recursal, VII homologação.
+- de divulgação do edital. || divulgação do edital || é a segunda.
+L: Lei nº 14.133/2021, art. 17.
+F: l14133
+T: Decore as iniciais: Pre-Di-Pro-Ju-Ha-Re-Ho. A habilitação vem depois do julgamento, ao contrário da antiga Lei nº 8.666/1993.
+S: <p><b>PRE-DI-PRO-JU-HA-RE-HO</b>: preparatória, divulgação, propostas, julgamento, habilitação, recursal, homologação.</p>
+
+# adlic1 | Lei 14.133/2021 — diálogo competitivo | P2 | difícil
+E: A modalidade em que a Administração conversa com licitantes previamente selecionados por critérios objetivos, para desenvolver alternativas que atendam às suas necessidades, apresentando os licitantes proposta final ao término dessa etapa, é
+- a concorrência. || concorrência || nela não há etapa de diálogos para construir a solução.
+- o concurso. || concurso || destina-se à escolha de trabalho técnico, científico ou artístico.
++ o diálogo competitivo. || é o conceito do art. 6º, XLII.
+- o credenciamento. || credenciamento || é procedimento auxiliar, não modalidade.
+- a manifestação de interesse. || manifestação de interesse || é procedimento auxiliar em que a iniciativa privada propõe estudos.
+L: Lei nº 14.133/2021, art. 6º, XLII, e art. 28, V.
+F: l14133
+T: Duas alternativas são procedimentos auxiliares (art. 78) disfarçados de modalidade. Modalidades são cinco: pregão, concorrência, concurso, leilão e diálogo competitivo.
+S: <p>A Administração sabe o <b>problema</b>, mas não sabe a <b>solução</b>. Então conversa antes de pedir a proposta.</p>
+
+# adlic1 | Lei 14.133/2021 — leilão | P2 | difícil
+E: Quanto ao leilão, a Lei nº 14.133/2021 estabelece que
+- exige registro cadastral prévio dos interessados. || exige registro cadastral || o art. 31, § 4º, dispensa o registro prévio.
++ não terá fase de habilitação dos licitantes. || é o art. 31, § 4º.
+- será cometido exclusivamente a leiloeiro oficial. || exclusivamente || também pode ser cometido a servidor designado.
+- adota o critério de julgamento de menor preço. || menor preço || o critério é o de maior lance.
+- terá fase de habilitação posterior aos lances. || terá fase de habilitação || não há fase de habilitação.
+L: Lei nº 14.133/2021, arts. 6º, XL, e 31, caput e § 4º.
+F: l14133
+T: No leilão quem paga é o particular. Por isso não há habilitação: basta pagar o lance vencedor.
+S: <p>Deu o maior lance e <b>pagou</b>? Levou. Não precisa provar mais nada.</p>
+
+# adlic2 | Lei 14.133/2021 — prazos para propostas | P1 | difícil
+E: No pregão para aquisição de bens comuns, julgado pelo menor preço, o prazo mínimo para apresentação de propostas e lances, contado da divulgação do edital, é, segundo a Lei nº 14.133/2021, de
++ oito dias úteis. || é o art. 55, I, "a".
+- cinco dias úteis. || cinco || o prazo mínimo é maior.
+- dez dias úteis. || dez || é o prazo de serviços comuns e obras e serviços comuns de engenharia.
+- quinze dias úteis. || quinze || é o prazo de bens nas demais hipóteses e do maior lance.
+- vinte e cinco dias úteis. || vinte e cinco || é o prazo de serviços especiais e de obras e serviços especiais de engenharia.
+L: Lei nº 14.133/2021, art. 55, I, "a".
+F: l14133
+T: Todas as alternativas maiores existem no mesmo artigo. Identifique primeiro: é bem ou serviço? O critério é menor preço?
+S: <table><tr><th>Menor preço ou maior desconto</th><th>Dias úteis</th></tr><tr><td><b>Bens</b></td><td><b>8</b></td></tr><tr><td>Serviços e obras comuns</td><td>10</td></tr><tr><td>Serviços e obras especiais</td><td>25</td></tr></table>
+
+# adlic2 | Lei 14.133/2021 — inexequibilidade | P2 | difícil
+E: Em licitação de obra orçada pela Administração em R$ 1.000.000,00, foram apresentadas propostas de R$ 740.000,00 e de R$ 800.000,00. Conforme a Lei nº 14.133/2021, a primeira
+- e a segunda são consideradas inexequíveis. || e a segunda || R$ 800.000,00 está acima de 75% do orçamento.
++ é inexequível, e a segunda, se vencedora, exigirá garantia adicional. || 75% de 1 milhão é 750 mil; 85% é 850 mil.
+- é aceita, e a segunda dispensa garantia adicional. || é aceita || R$ 740.000,00 é inferior a 75% do valor orçado.
+- é inexequível, e a segunda dispensa garantia adicional. || dispensa || como é inferior a 85%, exige garantia adicional do vencedor.
+- é aceita com garantia adicional, e a segunda é inexequível, se vencedora. || é aceita com garantia adicional || as consequências estão trocadas.
+L: Lei nº 14.133/2021, art. 59, §§ 4º e 5º.
+F: l14133
+T: São dois cortes: 75% (inexequível) e 85% (garantia adicional). Calcule os dois valores antes de ler as alternativas. A questão pede a regra da lei; na prática, o TCU admite que o licitante demonstre a exequibilidade.
+S: <p>1) 75% de 1 milhão = <b>750 mil</b>. 740 está abaixo: <b>inexequível</b>.</p><p>2) 85% de 1 milhão = <b>850 mil</b>. 800 está abaixo dele, mas acima de 750: vale, com <b>garantia adicional</b>.</p>
+
+# adlic2 | Lei 14.133/2021 — inexigibilidade | P1 | difícil
+E: A contratação direta, por inexigibilidade, de serviço técnico especializado com empresa de notória especialização é vedada pela Lei nº 14.133/2021 quando se tratar de
+- treinamento e aperfeiçoamento de pessoal. || treinamento || é admitido no art. 74, III, "f".
+- pareceres, perícias e avaliações em geral. || pareceres || são admitidos no art. 74, III, "b".
+- restauração de obras de arte. || restauração || é admitida no art. 74, III, "g".
+- defesa de causas judiciais. || defesa de causas || é admitida no art. 74, III, "e".
++ serviços de publicidade e divulgação. || é a vedação do art. 74, III.
+L: Lei nº 14.133/2021, art. 74, III.
+F: l14133
+T: O comando pede a exceção ("vedada"). Quatro alternativas são exemplos permitidos pela própria lei.
+S: <p>Notória especialização serve para advogado, perito, curso, restauro. <b>Publicidade não</b>: tem de licitar.</p>
+
+# adlic2 | Lei 14.133/2021 — inexigibilidade × dispensa | P1 | difícil
+E: A Defensoria precisa locar imóvel cujas instalações e localização tornam necessária a sua escolha, demonstrada a singularidade e inexistindo imóvel público disponível. Pela Lei nº 14.133/2021, a contratação ocorrerá por
+- dispensa de licitação, em razão do valor. || dispensa || a hipótese não se funda em valor.
+- dispensa de licitação, em razão do objeto. || dispensa || na lei atual a hipótese migrou para a inexigibilidade.
+- leilão, com base em laudo de avaliação prévia. || leilão || leilão serve para alienar bens.
+- concorrência, por se tratar de bem imóvel. || concorrência || a singularidade torna inviável a competição.
++ inexigibilidade, por inviabilidade de competição. || é o art. 74, V e § 5º.
+L: Lei nº 14.133/2021, art. 74, V e § 5º.
+F: l14133
+T: Técnica da lei velha: na Lei nº 8.666/1993 (art. 24, X) era dispensa. Na Lei nº 14.133/2021 é inexigibilidade.
+S: <p>Só <b>aquele</b> prédio serve? Não há com quem competir. Sem competição = <b>inexigível</b>.</p>
+
+# adlic2 | Lei 14.133/2021 — encerramento da licitação | P1 | difícil
+E: Encerradas as fases de julgamento e habilitação e exauridos os recursos, a autoridade superior pretende revogar a licitação. De acordo com a Lei nº 14.133/2021, a revogação
+- exige ilegalidade insanável e dispensa a manifestação dos interessados. || ilegalidade insanável || ilegalidade conduz à anulação.
+- exige decisão judicial, ouvidos previamente os licitantes interessados. || decisão judicial || a própria Administração revoga por conveniência e oportunidade.
++ exige fato superveniente comprovado e prévia manifestação dos interessados. || é o art. 71, §§ 2º e 3º.
+- exige fato superveniente comprovado e dispensa a manifestação dos interessados. || dispensa || a manifestação prévia deve ser assegurada.
+- é vedada após a fase de habilitação, cabendo apenas a anulação do certame. || é vedada || o art. 71, II, a autoriza nesse momento.
+L: Lei nº 14.133/2021, art. 71, II, III, §§ 2º e 3º.
+F: l14133
+T: Revogar = conveniência + fato superveniente. Anular = ilegalidade insanável. Nos dois casos, ouvem-se antes os interessados.
+S: <p><b>Anula</b> o que é ilegal. <b>Revoga</b> o que deixou de ser conveniente por <b>fato novo</b>. Antes, escuta quem participou.</p>
+
+# adlic3 | Lei 14.133/2021 — ata de registro de preços | P1 | intermediária
+E: A ata de registro de preços firmada pela Defensoria completará doze meses de vigência, e o preço registrado permanece vantajoso. Segundo a Lei nº 14.133/2021, a ata
+- extingue-se, por ser improrrogável. || improrrogável || a lei admite a prorrogação.
+- pode ser prorrogada por mais seis meses, no máximo. || seis meses || a prorrogação é por igual período, isto é, um ano.
++ pode ser prorrogada por mais um ano. || é o art. 84.
+- pode ser prorrogada por até cinco anos. || cinco anos || cinco anos é prazo de contratos contínuos.
+- renova-se automaticamente por prazo indeterminado. || automaticamente || exige comprovação da vantagem e tem prazo certo.
+L: Lei nº 14.133/2021, art. 84.
+F: l14133
+T: Ata = 1 ano + 1 ano. Não confunda com contrato contínuo (5 anos, até 10).
+S: <p>Lista de preços vale <b>1 ano</b>. Continua boa? Vale <b>mais 1</b>.</p>
+
+# adlic3 | Lei 14.133/2021 — adesão à ata | P2 | difícil
+E: Um órgão estadual não participante pretende aderir a ata de registro de preços gerenciada por outro órgão estadual. As aquisições adicionais, por órgão ou entidade aderente, não poderão exceder, conforme a Lei nº 14.133/2021,
++ cinquenta por cento dos quantitativos registrados. || é o art. 86, § 4º.
+- vinte e cinco por cento dos quantitativos registrados. || vinte e cinco || é o limite geral de alteração unilateral de contratos.
+- o dobro dos quantitativos registrados. || o dobro || é o limite total das adesões somadas, não o de cada órgão.
+- cem por cento dos quantitativos registrados. || cem por cento || o limite individual legal é menor.
+- trinta por cento dos quantitativos registrados. || trinta || é o teto da multa sobre o valor do contrato.
+L: Lei nº 14.133/2021, art. 86, §§ 4º e 5º.
+F: l14133
+T: São dois limites: por aderente, 50%; somados todos os aderentes, o dobro.
+S: <p><b>Cada um</b> pega até metade. <b>Todos juntos</b>, até o dobro.</p>
+
+# adlic4 | Lei 14.133/2021 — alteração unilateral | P1 | difícil
+E: Em contrato de compra no valor inicial atualizado de R$ 200.000,00, a Administração determinou, unilateralmente, acréscimo de R$ 60.000,00. Nos termos da Lei nº 14.133/2021, o contratado
+- está obrigado a aceitá-lo, pois o limite é de cinquenta por cento. || cinquenta por cento || esse limite é para acréscimos em reforma de edifício ou de equipamento.
+- está obrigado a aceitá-lo, pois não há limite para acréscimos. || não há limite || a lei fixa limite.
+- está obrigado a aceitá-lo, pois o limite é de trinta por cento. || trinta por cento || o percentual não é o da lei; 30% é o teto da multa.
++ não está obrigado a aceitá-lo, pois o limite é de R$ 50.000,00. || 25% de 200 mil = 50 mil.
+- não está obrigado a aceitá-lo, pois a alteração unilateral é vedada. || é vedada || a alteração unilateral é prerrogativa da Administração, dentro do limite.
+L: Lei nº 14.133/2021, arts. 104, I, 124, I, "b", e 125.
+F: l14133
+T: Primeiro classifique o objeto: compra, obra e serviço = 25%; reforma = 50% para acréscimos. Depois faça a conta.
+S: <p>25% é a <b>quarta parte</b>: 200 ÷ 4 = <b>50 mil</b>. Pediram 60. Passou do limite.</p>
+
+# adlic4 | Lei 14.133/2021 — duração dos contratos | P1 | difícil
+E: Um contrato de serviço contínuo de limpeza foi celebrado por cinco anos. Havendo previsão em edital e mantida a vantagem para a Administração, a Lei nº 14.133/2021 permite prorrogações sucessivas, respeitada a vigência máxima de
+- cinco anos. || cinco || é o prazo máximo da celebração inicial.
++ dez anos. || é a vigência máxima decenal do art. 107.
+- seis anos. || seis || sessenta meses mais doze era a lógica da lei anterior.
+- quinze anos. || quinze || não é o limite do art. 107.
+- oito anos. || oito || não é o limite do art. 107.
+L: Lei nº 14.133/2021, arts. 106 e 107.
+F: l14133
+T: Pegadinha da lei velha: na Lei nº 8.666/1993 eram 60 meses, mais 12 em caso excepcional.
+S: <p>Nasce com até <b>5</b>. Vive até <b>10</b>.</p>
+
+# adlic4 | Lei 14.133/2021 — contrato por escopo | P2 | difícil
+E: Contratada a construção de uma sede, a obra não foi concluída no prazo por culpa da empresa. De acordo com a Lei nº 14.133/2021, a vigência do contrato por escopo
+- extingue-se de pleno direito no termo final. || extingue-se de pleno direito || nos contratos por escopo há prorrogação automática.
+- prorroga-se automaticamente, vedada a aplicação de sanção à empresa. || vedada || com culpa do contratado, há mora e sanção.
+- depende de nova licitação, com aproveitamento da parte já executada. || nova licitação || a prorrogação é automática; a extinção é opção da Administração.
+- prorroga-se apenas por acordo, com revisão do preço em favor da empresa. || apenas por acordo || a lei fala em prorrogação automática.
++ prorroga-se automaticamente, com a constituição da empresa em mora. || é o art. 111, caput e parágrafo único, I.
+L: Lei nº 14.133/2021, art. 111.
+F: l14133
+T: Escopo = resultado. O contrato só cumpre o papel quando a obra fica pronta. A culpa não impede a prorrogação, mas gera mora.
+S: <p>Contratou o <b>bolo</b>, não as horas do confeiteiro. Atrasou por culpa dele? Ele termina, mas <b>paga por isso</b>.</p>
+
+# adlic4 | Lei 14.133/2021 — extinção pelo contratado | P2 | difícil
+E: A contratada terá direito à extinção do contrato, nos termos da Lei nº 14.133/2021, se a Administração atrasar o pagamento de parcela devida, contado o atraso da emissão da nota fiscal, por prazo superior a
+- quinze dias. || quinze || a lei exige atraso maior.
+- trinta dias. || trinta || a lei exige atraso maior.
++ dois meses. || é o art. 137, § 2º, IV.
+- três meses. || três meses || é o prazo da suspensão da execução por ordem da Administração.
+- noventa dias úteis. || noventa dias úteis || é o total de repetidas suspensões.
+L: Lei nº 14.133/2021, art. 137, § 2º, II, III e IV.
+F: l14133
+T: Três prazos no mesmo parágrafo: pagamento = 2 meses; suspensão = 3 meses; suspensões repetidas = 90 dias úteis. Na lei anterior, o atraso era de 90 dias.
+S: <p>Não me pagam há mais de <b>2 meses</b>? Posso pedir para sair.</p>
+
+# adlic4 | Lei 14.133/2021 — cláusulas econômico-financeiras | P1 | difícil
+E: Entre as prerrogativas da Administração nos contratos administrativos está a de modificá-los unilateralmente. Contudo, segundo a Lei nº 14.133/2021, dependem de prévia concordância do contratado as alterações das cláusulas
+- de fiscalização da execução. || fiscalização || fiscalizar é prerrogativa unilateral da Administração.
+- de especificação do projeto. || especificação || pode ser alterada unilateralmente para melhor adequação técnica.
+- de quantidade do objeto, em qualquer percentual. || em qualquer percentual || dentro do limite legal, a alteração é unilateral.
++ econômico-financeiras e monetárias. || é o art. 104, § 1º.
+- de aplicação de sanções. || sanções || sancionar é prerrogativa da Administração.
+L: Lei nº 14.133/2021, art. 104, caput e § 1º.
+F: l14133
+T: A Administração mexe sozinha no serviço, mas não no preço. E, se mexer no serviço, deve reequilibrar o preço (§ 2º).
+S: <p>Pode mudar <b>o que</b> fazer. Não pode mudar sozinha <b>quanto paga</b>.</p>
+
+# adlic5 | Lei 14.133/2021 — sanções: alcance e prazo | P1 | difícil
+E: Uma empresa sofreu, por decisão de um Estado, a sanção de impedimento de licitar e contratar. Segundo a Lei nº 14.133/2021, a sanção
++ alcança o Estado sancionador, pelo prazo máximo de três anos. || é o art. 156, § 4º.
+- alcança todos os entes federativos, pelo prazo máximo de três anos. || todos os entes federativos || esse alcance é da declaração de inidoneidade.
+- alcança somente o órgão sancionador, pelo prazo máximo de dois anos. || somente o órgão || o alcance é o ente federativo, com sua Administração direta e indireta.
+- alcança todos os entes federativos, pelo prazo de três a seis anos. || todos os entes || é a descrição da declaração de inidoneidade.
+- alcança o Estado sancionador, pelo prazo de três a seis anos. || três a seis anos || esse prazo é da inidoneidade.
+L: Lei nº 14.133/2021, art. 156, §§ 4º e 5º.
+F: l14133
+T: Monte a tabela mental: impedimento = um ente, até 3 anos; inidoneidade = todos os entes, de 3 a 6 anos. As erradas cruzam as colunas.
+S: <table><tr><th></th><th>Onde vale</th><th>Prazo</th></tr><tr><td><b>Impedimento</b></td><td>só o ente que puniu</td><td>até 3 anos</td></tr><tr><td><b>Inidoneidade</b></td><td>todos os entes</td><td>3 a 6 anos</td></tr></table>
+
+# adlic5 | Lei 14.133/2021 — impugnação do edital | P1 | intermediária
+E: É parte legítima para impugnar edital de licitação por irregularidade na aplicação da Lei nº 14.133/2021
+- apenas o licitante inscrito no certame. || apenas o licitante || a lei não restringe aos licitantes.
++ qualquer pessoa, até três dias úteis antes da abertura. || é o art. 164.
+- qualquer cidadão, até cinco dias úteis antes da abertura. || cinco dias úteis || o prazo é de três dias úteis, e a lei fala em qualquer pessoa.
+- apenas o Ministério Público, a qualquer tempo. || Ministério Público || a legitimidade é ampla.
+- qualquer pessoa, até dez dias úteis após a abertura. || após a abertura || o pedido é anterior à abertura.
+L: Lei nº 14.133/2021, art. 164.
+F: l14133
+T: Quem = qualquer pessoa. Quando = até 3 dias úteis antes. Resposta = em até 3 dias úteis.
+S: <p>Regra do <b>3</b>: 3 dias úteis para impugnar, 3 para responder, 3 para recorrer.</p>
+
+# adlic5 | Lei 14.133/2021 — recurso | P2 | difícil
+E: Inabilitada na licitação, uma empresa pretende recorrer. Conforme a Lei nº 14.133/2021, ela deverá
+- apresentar as razões em cinco dias úteis, dispensada a manifestação prévia. || cinco dias úteis || o prazo é de três dias úteis, e a intenção deve ser manifestada.
+- manifestar a intenção em três dias úteis e apresentar as razões em dez. || em três dias úteis || a intenção é imediata.
+- manifestar a intenção imediatamente e apresentar as razões em oito dias úteis. || oito || o prazo das razões é de três dias úteis.
+- impetrar mandado de segurança, por não caber recurso administrativo no caso. || não caber recurso || cabe recurso contra habilitação ou inabilitação.
++ manifestar a intenção imediatamente e apresentar as razões em três dias úteis. || é o art. 165, I, "c", e § 1º, I.
+L: Lei nº 14.133/2021, art. 165, I, "c", e § 1º, I.
+F: l14133
+T: São dois momentos: falar na hora (senão preclui) e escrever depois (3 dias úteis).
+S: <p>Levantou a mão <b>na hora</b>? Ganha <b>3 dias úteis</b> para escrever. Não levantou? Perdeu.</p>
+
+# adatos | Atos administrativos — motivos determinantes | P1 | difícil
+E: Um diretor exonerou servidor ocupante de cargo em comissão e, embora não estivesse obrigado a motivar o ato, declarou que o fazia por faltas injustificadas. Provou-se que as faltas não existiram. O ato é
++ inválido, pela falsidade do motivo declarado. || é a teoria dos motivos determinantes.
+- válido, pois a exoneração de comissionado independe de motivo. || independe de motivo || declarado o motivo, a validade do ato fica ligada à sua veracidade.
+- válido, pois cabe à Administração revogá-lo, se conveniente. || válido || há vício de legalidade, e não simples inconveniência.
+- inexistente, pela ausência do elemento competência. || competência || o vício está no motivo.
+- anulável apenas pela própria Administração pública. || apenas pela própria || o Judiciário também pode invalidar ato ilegal.
+L: Doutrina administrativa — teoria dos motivos determinantes.
+T: O ato não precisava de motivo. Mas, se o motivo foi declarado, precisa ser verdadeiro.
+S: <p>Ninguém pediu explicação, mas ele deu uma, e era <b>mentira</b>. O ato cai junto com a mentira.</p>
+
+# adatos | Atos administrativos — convalidação | P1 | difícil
+E: Ato praticado por autoridade incompetente, em matéria não exclusiva, foi confirmado depois pela autoridade competente, sem lesão ao interesse público nem prejuízo a terceiros. A providência adotada é a
+- revogação, com efeitos a partir da confirmação. || revogação || revogar é retirar ato válido por conveniência.
+- anulação, com efeitos retroativos à data do ato. || anulação || anular é retirar o ato ilegal, não aproveitá-lo.
+- convalidação, com efeitos a partir da confirmação. || a partir da confirmação || a convalidação retroage.
++ convalidação, com efeitos retroativos à data do ato. || o vício de competência não exclusiva é sanável.
+- cassação, com efeitos a partir da confirmação. || cassação || cassar é retirar ato por descumprimento do beneficiário.
+L: Doutrina administrativa — convalidação; na esfera federal, Lei nº 9.784/1999, art. 55.
+F: l9784
+T: FO-CO se convalida: FOrma (não essencial) e COmpetência (não exclusiva). O efeito é retroativo.
+S: <p>Assinou quem não podia. Quem podia <b>confirmou</b>. O ato vale <b>desde o começo</b>.</p>
+
+# adctrl | Controle da Administração — autotutela | P1 | difícil
+E: Um órgão estadual constata que concedeu autorização de uso válida, que se tornou inconveniente, e outra autorização com ilegalidade insanável. Quanto ao controle exercido pela própria Administração, respeitados os direitos adquiridos, cabem, respectivamente,
++ revogação e anulação. || ato válido e inconveniente se revoga; ato ilegal se anula.
+- anulação e revogação. || anulação e revogação || a ordem está invertida.
+- revogação e convalidação. || convalidação || ilegalidade insanável não se convalida.
+- cassação e anulação. || cassação || cassação pressupõe descumprimento de condição pelo beneficiário.
+- revogação e caducidade. || caducidade || caducidade decorre de norma posterior incompatível com o ato.
+L: STF, Súmula 473; doutrina administrativa — autotutela.
+T: Autorização é ato discricionário e precário, por isso admite revogação. Ato vinculado, como a licença, em regra não se revoga por mera conveniência.
+S: <p><b>Inconveniente</b> → revoga. <b>Ilegal</b> → anula.</p>
+
+# adorg | Organização administrativa — estatais | P1 | difícil
+E: Distingue a empresa pública da sociedade de economia mista, entre outros aspectos,
+- a personalidade jurídica de direito público da primeira. || direito público || ambas têm personalidade de direito privado.
+- a criação direta por lei específica da segunda. || criação direta por lei || para ambas a lei autoriza a instituição.
++ o capital integralmente público da primeira. || na sociedade de economia mista há participação de capital privado.
+- a dispensa de concurso público na segunda. || dispensa de concurso || ambas se submetem ao concurso para empregados.
+- a possibilidade de a primeira atuar na atividade econômica. || atividade econômica || ambas podem explorar atividade econômica ou prestar serviço público.
+L: Constituição Federal, arts. 37, II e XIX, e 173; Lei nº 13.303/2016, arts. 3º e 4º.
+F: cf
+T: Só duas diferenças clássicas: capital (todo público × misto) e forma (qualquer uma × sempre sociedade anônima). O resto é igual.
+S: <p>Caixa: <b>100% pública</b>. Banco do Brasil: <b>pública + particulares</b>, sempre S.A.</p>
