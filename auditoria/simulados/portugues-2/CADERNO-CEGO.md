@@ -116,7 +116,7 @@ Está correta a flexão de número dos substantivos compostos em:
 (B) Os guardas-chuvas ficaram na recepção do prédio.
 (C) Os guardas-civis orientaram as pessoas na fila.
 (D) As segunda-feiras são dias de maior movimento.
-(E) Os porta-vozs anunciaram a mudança de horário.
+(E) Os porta-voz anunciaram a mudança de horário.
 
 **11.** `dpe27-port2-claude-011` · Língua Portuguesa
 
