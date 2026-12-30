@@ -4,35 +4,35 @@ E: Nos termos da Lei Complementar Estadual nº 01/1990, o Primeiro e o Segundo S
 + pelo Governador, por indicação do Defensor Público-Geral. || é o art. 8º, § 2º.
 - pelo Governador, em lista tríplice eleita pelos membros da carreira. || em lista tríplice || a lista tríplice eleita é para o Defensor Público-Geral.
 - pelo Conselho Superior, por indicação do Defensor Público-Geral. || pelo Conselho Superior || o Conselho não nomeia Subdefensor.
-- pelo Defensor Público-Geral, dentre quaisquer integrantes da carreira. || pelo Defensor Público-Geral || é a lógica da LC nº 80/1994, art. 99, § 1º, que ainda exige estabilidade.
+- pelo Defensor Público-Geral, dentre quaisquer integrantes da carreira. || pelo Defensor Público-Geral || a LC federal atribui a nomeação ao DPG, mas exige integrante estável; na LC estadual, o DPG indica e o Governador nomeia.
 L: Lei Complementar Estadual nº 01/1990, art. 8º, § 2º; compare com a LC Federal nº 80/1994, art. 99, § 1º.
 F: lc01,lc80
-T: As duas leis dizem coisas diferentes. Leia primeiro qual lei o enunciado cita.
+T: Na LC estadual, o Governador nomeia por indicação do DPG dentre membros estáveis, com investidura automática após 15 dias da indicação. Na LC 80, o DPG nomeia. Leia a lei citada.
 S: <table><tr><th>Lei citada</th><th>Quem nomeia o Subdefensor</th></tr><tr><td>LC 80 (federal)</td><td>Defensor Público-Geral</td></tr><tr><td><b>LC 01 (Amazonas)</b></td><td><b>Governador</b>, por indicação do DPG</td></tr></table>
 
 # instlc01 | LC 01/1990 — composição do Conselho Superior | P1 | difícil
 E: Conforme a Lei Complementar Estadual nº 01/1990, integram o Conselho Superior da Defensoria Pública, como membros eleitos,
 - seis representantes estáveis da carreira. || seis || a lei estadual prevê oito.
 - oito representantes, inclusive em estágio probatório. || inclusive em estágio probatório || quem está em estágio probatório é inelegível (art. 13, I).
-- quatro representantes estáveis, um de cada classe. || quatro || são oito, no mínimo dois de cada classe.
+- quatro representantes estáveis, um de cada classe. || quatro || são oito eleitos; a regra é no mínimo dois por classe, ressalvada a falta de candidatos de todas as classes (§ 2º).
 + oito representantes estáveis da carreira. || é o art. 11, § 1º, II.
 - dez representantes estáveis, escolhidos em voto aberto. || dez || são oito, em voto secreto.
-L: Lei Complementar Estadual nº 01/1990, arts. 11, § 1º, II, e 13, I.
+L: Lei Complementar Estadual nº 01/1990, arts. 11, §§ 1º, II, e 2º, e 13, I.
 F: lc01
-T: A LC 80 deixa o número para a lei estadual. No Amazonas são 8, ao menos 2 de cada uma das 4 classes.
-S: <p>4 classes × 2 = <b>8 eleitos</b>. Natos: DPG, dois Subdefensores, Corregedor e Ouvidor.</p>
+T: A LC 80 deixa o número para a lei estadual. No Amazonas são 8 eleitos estáveis; em regra, 2 de cada uma das 4 classes. Sem candidatos de todas as classes, vagas remanescentes ficam com os mais votados.
+S: <p><b>8 eleitos</b> (em regra, 2 por classe). Se faltarem candidatos de uma classe, os mais votados preenchem as vagas. Natos: DPG, dois Subdefensores, Corregedor e Ouvidor.</p>
 
 # instlc01 | LC 01/1990 — deliberações do Conselho Superior | P2 | difícil
 E: As deliberações do Conselho Superior da Defensoria Pública do Estado do Amazonas, segundo a regra geral da Lei Complementar Estadual nº 01/1990, serão tomadas por
 + maioria simples, presente a maioria absoluta dos membros. || é o art. 15.
 - maioria absoluta, presentes dois terços dos seus membros eleitos. || maioria absoluta, presentes dois terços || o quórum geral de votação é maioria simples.
-- dois terços dos votos, presente a totalidade dos membros. || dois terços || é reservado a hipóteses especiais.
+- dois terços dos votos, presente a totalidade dos membros. || dois terços || dois terços são exigidos em hipóteses específicas, não como regra geral nem necessariamente com presença de todos.
 - maioria simples, presente um terço dos seus membros. || um terço || a presença exigida é da maioria absoluta.
 - unanimidade, presente a maioria simples dos membros. || unanimidade || não há essa exigência.
 L: Lei Complementar Estadual nº 01/1990, art. 15; exceções nos arts. 18, §§ 1º e 2º, e 63.
 F: lc01
 T: Separe presença (quórum de instalação) de votação. Exceção para guardar: decisão disciplinar exige maioria absoluta (art. 18, § 2º).
-S: <p>Para <b>abrir</b> a reunião: maioria absoluta. Para <b>decidir</b>: maioria simples dos presentes.</p>
+S: <p>Regra geral: para <b>abrir</b>, maioria absoluta; para <b>decidir</b>, maioria simples. Em matéria disciplinar, exige-se maioria absoluta dos membros.</p>
 
 # instlc01 | LC 01/1990 — pedido de reconsideração | P2 | intermediária
 E: Das decisões do Conselho Superior da Defensoria Pública caberá, uma só vez, pedido de reconsideração, no prazo, contado da ciência do ato, fixado pela Lei Complementar Estadual nº 01/1990, de
@@ -41,10 +41,10 @@ E: Das decisões do Conselho Superior da Defensoria Pública caberá, uma só ve
 - quinze dias. || quinze || é o prazo da reconsideração na Lei nº 1.762/1986.
 - trinta dias. || trinta || é o prazo do recurso na Lei nº 1.762/1986.
 + dez dias. || é o art. 16.
-L: Lei Complementar Estadual nº 01/1990, art. 16.
-F: lc01
+L: Lei Complementar Estadual nº 01/1990, art. 16; Lei nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.
+F: lc01,l1762
 T: Mesmo nome, prazos diferentes: reconsideração ao Conselho Superior = 10 dias; reconsideração no estatuto estadual = 15 dias.
-S: <p>Conselho da Defensoria: <b>10</b>. Estatuto do servidor: <b>15</b>.</p>
+S: <p>Reconsideração: Conselho da Defensoria = <b>10 dias</b>; Estatuto do servidor = <b>15 dias</b>.</p>
 
 # instlc01 | LC 01/1990 — órgãos auxiliares | P1 | difícil
 E: Na estrutura da Defensoria Pública do Estado do Amazonas definida pela Lei Complementar Estadual nº 01/1990, o quadro de Servidores Auxiliares é classificado como órgão
@@ -55,7 +55,7 @@ E: Na estrutura da Defensoria Pública do Estado do Amazonas definida pela Lei C
 - de controle interno. || controle interno || não é categoria do art. 7º.
 L: Lei Complementar Estadual nº 01/1990, art. 7º, IV.
 F: lc01
-T: É o seu futuro cargo. Na lei estadual, são três os auxiliares: Ouvidoria-Geral, Servidores Auxiliares e estagiários e residentes jurídicos.
+T: Na lei estadual, os órgãos auxiliares são: Ouvidoria-Geral, Servidores Auxiliares e estagiários e residentes jurídicos.
 S: <p>O <b>servidor auxiliar</b> está nos órgãos <b>auxiliares</b>. O nome já entrega.</p>
 
 # instlc01 | LC 01/1990 — Escola Superior | P2 | difícil
@@ -104,7 +104,7 @@ E: Segundo a Lei Complementar Estadual nº 01/1990, coordenar e controlar os ser
 L: Lei Complementar Estadual nº 01/1990, arts. 10, III, e 10-A, II e IV.
 F: lc01
 T: Primeiro = Interior e área administrativa. Segundo = Capital e concursos.
-S: <p><b>1º</b> viaja (<b>Interior</b>). <b>2º</b> fica (<b>Capital</b>) e cuida dos <b>concursos</b>.</p>
+S: <p><b>1º = Interior</b> e administração; <b>2º = Capital</b> e concursos.</p>
 
 # instlc01 | LC 01/1990 — receitas de sucumbência | P1 | difícil
 E: As verbas sucumbenciais decorrentes da atuação da Defensoria Pública, conforme a Lei Complementar Estadual nº 01/1990, serão
@@ -115,7 +115,7 @@ E: As verbas sucumbenciais decorrentes da atuação da Defensoria Pública, conf
 - revertidas ao assistido vencedor da ação judicial. || assistido || a destinação legal é institucional.
 L: Lei Complementar Estadual nº 01/1990, art. 3º, XIX; LC Federal nº 80/1994, art. 4º, XXI.
 F: lc01,lc80
-T: O dinheiro é da instituição, nunca do defensor. E vale até quando quem perdeu foi o próprio poder público.
+T: A verba sucumbencial vai exclusivamente a fundos institucionais para aparelhamento e capacitação, inclusive quando devida por ente público. Não há rateio entre defensores.
 S: <p>Ganhou a causa? O honorário vai para o <b>fundo da Defensoria</b>: equipamento e curso.</p>
 
 # inst4077 | Lei 4.077/2014 — jornada | P1 | difícil
@@ -128,7 +128,7 @@ E: A jornada diária dos ocupantes de cargo efetivo dos serviços auxiliares da 
 L: Lei Estadual nº 4.077/2014, arts. 5º, caput e § 1º, e 6º.
 F: l4077
 T: Três jornadas: efetivo 6 ou 8 h por dia; analista em saúde 4 h por dia; comissionado e função gratificada 40 h por semana.
-S: <p>Seu cargo: <b>6 ou 8</b> horas. Quem escolhe é o <b>chefe da Defensoria</b>.</p>
+S: <p>Efetivo: <b>6 ou 8 horas diárias</b>, a critério do DPG. Analista em saúde: 4 horas diárias. Comissão ou função gratificada: 40 horas semanais.</p>
 
 # inst4077 | Lei 4.077/2014 — atrasos | P1 | difícil
 E: Segundo a Lei Estadual nº 4.077/2014, considera-se atraso o registro de entrada após a tolerância máxima de
@@ -152,19 +152,19 @@ E: O servidor da Defensoria Pública do Estado do Amazonas fará hora extra, nos
 L: Lei Estadual nº 4.077/2014, art. 7º.
 F: l4077
 T: Duas peças: forma (escrita) e autoridade (DPG).
-S: <p>Hora extra só com <b>papel assinado</b> pelo <b>chefe da Defensoria</b>.</p>
+S: <p>Hora extra por necessidade do serviço: autorização <b>prévia, expressa e escrita</b> do DPG.</p>
 
 # inst4077 | Lei 4.077/2014 — progressão vertical | P1 | difícil
 E: Para a progressão vertical, a Lei Estadual nº 4.077/2014 exige do servidor estável, além de outros critérios, efetivo exercício no último padrão da classe por
 - doze meses. || doze || o prazo legal é maior.
 + trinta e seis meses. || é o art. 25, I.
-- vinte e quatro meses. || vinte e quatro || é o prazo da progressão horizontal.
+- vinte e quatro meses. || vinte e quatro || é o interstício geral da progressão horizontal, ressalvada a primeira após aprovação no estágio probatório.
 - quarenta e oito meses. || quarenta e oito || o prazo legal é menor.
 - dezoito meses. || dezoito || é interstício da promoção horizontal na Lei nº 1.762/1986.
-L: Lei Estadual nº 4.077/2014, arts. 22, I, e 25, I.
-F: l4077
-T: Horizontal (padrão) = 24. Vertical (classe) = 36. Subir de classe custa mais tempo.
-S: <p><b>Andar para o lado</b> (padrão): 24 meses. <b>Subir a escada</b> (classe): 36 meses.</p>
+L: Lei Estadual nº 4.077/2014, arts. 22, I e parágrafo único, e 25, I; Lei nº 1.762/1986, art. 20.
+F: l4077,l1762
+T: Horizontal: em regra, 24 meses no padrão; primeira automática após aprovação no estágio probatório. Vertical: 36 meses no último padrão da classe.
+S: <p><b>Horizontal</b> (padrão): 24 meses, salvo a primeira progressão. <b>Vertical</b> (classe): 36 meses no último padrão.</p>
 
 # inst4077 | Lei 4.077/2014 — recurso de revisão | P2 | difícil
 E: O servidor que discordar do resultado de sua promoção pode requerer revisão, segundo a Lei Estadual nº 4.077/2014,
@@ -175,23 +175,23 @@ E: O servidor que discordar do resultado de sua promoção pode requerer revisã
 - à Ouvidoria-Geral, em recurso sem efeito suspensivo. || Ouvidoria-Geral || a Ouvidoria não julga recursos.
 L: Lei Estadual nº 4.077/2014, art. 17, caput e § 2º.
 F: l4077
-T: Quem autoriza a promoção é o DPG (art. 23). Por isso a revisão sobe para o Conselho Superior.
+T: O DPG autoriza a promoção (art. 23), mas o art. 17 atribui a revisão ao Conselho Superior, com efeito suspensivo até a decisão administrativa.
 S: <p>Reclama com o <b>Conselho</b>, e o efeito fica <b>suspenso</b> até a decisão.</p>
 
 # inst4077 | Lei 4.077/2014 — impedimentos à evolução funcional | P1 | difícil
 E: Um servidor auxiliar em estágio probatório, sem falta alguma e com excelente avaliação, requer evolução funcional. Pela Lei Estadual nº 4.077/2014, o pedido deve ser
 - deferido, pois a avaliação supera sessenta por cento. || deferido || o conceito mínimo é só um dos critérios.
-- deferido, desde que haja dotação orçamentária. || deferido || a dotação é necessária, mas não afasta a vedação.
+- deferido, desde que haja dotação orçamentária. || deferido || mesmo havendo dotação, o estágio probatório impede a evolução.
 - indeferido, por exigir curso de pós-graduação. || pós-graduação || a lei não exige pós-graduação para a evolução.
 - deferido, por não haver faltas injustificadas. || deferido || a ausência de faltas não supre a estabilidade.
 + indeferido, por estar em estágio probatório. || é o art. 19, II, "a".
 L: Lei Estadual nº 4.077/2014, arts. 19, II, "a", 22, caput e parágrafo único.
 F: l4077
 T: Aprovado no estágio, a primeira progressão horizontal é automática. Antes disso, nada de evolução.
-S: <p>Primeiro termina a <b>experiência</b> (36 meses). Depois vem o primeiro degrau, <b>automático</b>.</p>
+S: <p>Durante o estágio probatório, <b>não há evolução</b>. Após a aprovação, a primeira progressão horizontal é automática.</p>
 
 # inst4077 | Lei 4.077/2014 — aperfeiçoamento profissional | P2 | difícil
-E: Ao servidor da Defensoria Pública ocupante de cargo de nível médio que colar grau em curso superior compatível com a atividade exercida e de interesse da Instituição, a Lei Estadual nº 4.077/2014 assegura adicional de
+E: Ao servidor efetivo da Defensoria Pública cujo cargo exige ensino médio e que colar grau em curso de graduação compatível com a atividade exercida e de interesse da Instituição, a Lei Estadual nº 4.077/2014 assegura adicional de
 - cinco por cento. || cinco || é o percentual do cargo de nível fundamental pela conclusão do ensino médio.
 - quinze por cento. || quinze || é o percentual do cargo de nível superior pelo mestrado.
 - vinte por cento. || vinte || é o percentual do cargo de nível superior pelo doutorado.
@@ -200,7 +200,7 @@ E: Ao servidor da Defensoria Pública ocupante de cargo de nível médio que col
 L: Lei Estadual nº 4.077/2014, art. 31, III e § 4º.
 F: l4077
 T: O adicional exige diploma que não seja requisito do próprio cargo.
-S: <p>Seu cargo pede ensino médio. Tem <b>faculdade</b> na área? <b>+10%</b>.</p>
+S: <p>Cargo efetivo de nível médio + graduação concluída, compatível e de interesse da instituição, que não seja requisito inicial = <b>10%</b>.</p>
 
 # inst4077 | Lei 4.077/2014 — conceitos | P1 | intermediária
 E: Para os fins da Lei Estadual nº 4.077/2014, o indicativo da posição do cargo nas escalas de vencimentos denomina-se
@@ -215,16 +215,16 @@ T: Classe = letra (A, B, C). Padrão = número (1 a 6).
 S: <p><b>A3</b>: classe <b>A</b>, padrão <b>3</b>.</p>
 
 # adppp | PPP — modalidades | P3 | intermediária
-E: Um Estado contratou empresa para construir e operar presídio, sendo a própria Administração a usuária direta do serviço e a única a remunerar o parceiro privado. Segundo a Lei nº 11.079/2004, trata-se de concessão
+E: Um Estado celebrou contrato de vinte anos, no valor de cinquenta milhões de reais, para construir um centro administrativo e executar serviços de manutenção e gestão predial, sendo a Administração a usuária direta e a única a remunerar o parceiro privado. Segundo a Lei nº 11.079/2004, trata-se de concessão
 - comum. || comum || na comum não há contraprestação pecuniária do parceiro público.
 - patrocinada. || patrocinada || nela há tarifa do usuário somada à contraprestação pública.
-+ administrativa. || é o art. 2º, § 2º.
++ administrativa. || é o art. 2º, § 2º: serviço de que a Administração é usuária direta ou indireta, ainda que inclua obra.
 - precária. || precária || não é modalidade prevista na lei.
 - de uso de bem público. || de uso || refere-se à utilização de bem público.
 L: Lei nº 11.079/2004, art. 2º, §§ 1º a 3º.
 F: l11079
-T: Quem paga? Usuário + Estado = patrocinada. Só o Estado, que é o usuário = administrativa. Só o usuário = comum.
-S: <p>Preso não paga pedágio. Quem usa e paga é a <b>Administração</b>: concessão <b>administrativa</b>.</p>
+T: Patrocinada: tarifa dos usuários + contraprestação pública. Administrativa: Administração é usuária direta ou indireta do serviço. Comum: sem contraprestação pecuniária pública.
+S: <p>Quem usa o serviço? A <b>Administração</b>, direta ou indiretamente: concessão <b>administrativa</b>.</p>
 
 # adppp | PPP — concessão comum × patrocinada | P3 | difícil
 E: Em concessão de rodovia, os usuários pagam pedágio e o Estado complementa a receita com contraprestação pecuniária ao parceiro privado. Nos termos da Lei nº 11.079/2004, o contrato é de
@@ -243,9 +243,9 @@ E: É vedada, pela Lei nº 11.079/2004, a celebração de contrato de parceria p
 - com prazo de vinte anos. || vinte anos || está dentro do limite legal de cinco a trinta e cinco anos.
 - com cláusula de repartição de riscos entre as partes. || repartição de riscos || a repartição é cláusula exigida pela lei.
 + com período de serviço inferior a cinco anos. || é o art. 2º, § 4º, II.
-- que envolva a prestação de serviço público. || serviço público || é o objeto típico da concessão patrocinada.
+- que envolva a prestação de serviço público. || serviço público || a prestação de serviço pode integrar o objeto da PPP; a lei veda, por exemplo, contratar exclusivamente a execução de obra pública.
 - com valor de vinte milhões de reais. || vinte milhões || está acima do mínimo de dez milhões.
 L: Lei nº 11.079/2004, arts. 2º, § 4º, e 5º, I e III.
 F: l11079
-T: Três vedações: menos de 10 milhões, menos de 5 anos, objeto único (só mão de obra, só equipamento ou só obra).
-S: <p>PPP é negócio <b>grande</b> (10 milhões ou mais) e <b>longo</b> (5 a 35 anos).</p>
+T: Três vedações: menos de 10 milhões, menos de 5 anos, objeto único (fornecimento de mão de obra, fornecimento e instalação de equipamentos ou execução de obra pública).
+S: <p>PPP: valor de pelo menos <b>R$ 10 milhões</b>, serviço de pelo menos <b>5 anos</b> e vigência máxima de 35 anos com prorrogação. Não pode ser só mão de obra, equipamentos fornecidos e instalados ou execução de obra.</p>
