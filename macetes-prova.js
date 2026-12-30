@@ -324,9 +324,15 @@ function get(q,shown){if(!shown||!q||q.anulada||!Number.isInteger(q.a)||q.a<0||q
  const blocks=[b]; 
  return {kind:'estrategia',key:'estrategia',blocks,trap:'Teste a regra, não a aparência da alternativa. Macete associativo específico ainda pendente.'};
 }
+/* Uma correção principal, sem repetir dicas genéricas ou a mesma justificativa. */
 function html(q,shown,note){const v=get(q,shown);if(!v)return '';
- const heading=v.kind==='associacao'?'💡 Macete para não errar na prova':'💡 Como não errar na prova';
- return '<section class="bu-macete-prova" aria-label="Como não errar na prova"><h4>'+heading+'</h4>'+v.blocks.map((b,i)=>'<div class="bu-macete-conceito'+(i?' bu-macete-separador':'')+'"><b>'+escape(b[0])+'</b><strong>'+escape(b[1])+'</strong><span>'+escape(b[2])+'</span></div>').join('')+'<p class="bu-macete-peg"><b>Atenção na prova:</b> '+escape(v.trap)+'</p>'+(note?'<p class="bu-macete-fund"><b>Por que está correta?</b> '+escape(note)+'</p>':'')+'</section>';
+ const fundamento=String(note||'').trim().replace(/^\s*(?:[A-E]\)\s*)?(?:Correta|Certa)\s*[.:–-]\s*/i,'');
+ if(v.kind!=='associacao'&&!fundamento)return '';
+ const explicacao=fundamento?(fundamento.length>320
+  ?'<details class="bu-macete-fund"><summary>Fundamento da resposta</summary><p>'+escape(fundamento)+'</p></details>'
+  :'<p class="bu-macete-fund">'+escape(fundamento)+'</p>'):'';
+ const macetes=v.kind==='associacao'?'<h4>💡 Macete para não errar na prova</h4>'+v.blocks.map((b,i)=>'<div class="bu-macete-conceito'+(i?' bu-macete-separador':'')+'"><strong>'+escape(b[1])+'</strong><span><b>'+escape(b[0])+':</b> '+escape(b[2])+'</span></div>').join(''):'';
+ return '<section class="bu-macete-prova" aria-label="Comentário da alternativa correta">'+explicacao+macetes+'</section>';
 }
 const api={get,html,rules:R.map(r=>r.key)};root.BUMacetesProva=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

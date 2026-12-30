@@ -159,3 +159,8 @@ Siga a seção **Checagem obrigatória de qualidade pré-entrega** em `PROTOCOLO
 - Cada conceito confundível recebe bloco próprio, separado por linha tracejada. Mostre o macete mesmo quando o aluno acerta. Nada de forçar trocadilho ou transformar pista em regra absoluta. Se não houver mnemônico confiável, oferecer uma técnica de resolução identificada como tal e manter macete específico pendente.
 - Aplicar a todas as disciplinas, questões oficiais, treinos e simulados pelo motor compartilhado em `macetes-prova.js`; não alterar gabarito, enunciado, status legislativo, identificação, revisão, histórico nem sincronização. Para novo macete, conferir pertinência ao comando, conceitos, fundamento e corte; preferir exemplos que ajudem a resolver outra questão. Não atribuir os macetes à FCC.
 - O padrão visual é universal, mas a cobertura de associações específicas deve ser medida e ampliada; não declarar revisão individual dos itens apenas por existir o componente. Executar `node ferramentas/teste-macetes-prova.cjs`.
+
+## Apresentação compacta da correção (29/12/2026)
+
+- Robson aprovou uma única correção principal dentro da alternativa correta, sem caixas repetidas. Mostrar o fundamento objetivo e os macetes específicos, com linha tracejada entre conceitos confundíveis; manter fundamentos longos e comentários complementares recolhidos para consulta sob demanda.
+- Quando não houver associação específica, mostrar somente o fundamento disponível, sem preencher a tela com técnicas genéricas. Não inventar mnemônicos nem duplicar a resolução na alternativa errada; manter o comentário de erro específico quando disponível. O conteúdo completo permanece consultável, e a regra de ocultar o gabarito até a confirmação continua válida.
