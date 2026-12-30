@@ -1,0 +1,311 @@
+# adppp | PPP — sociedade de propósito específico | P3 | difícil
+E: A sociedade incumbida de implantar e gerir o objeto da parceria público-privada deverá ser constituída, segundo a Lei nº 11.079/2004,
+- após a celebração do contrato, no prazo de noventa dias. || após a celebração || a constituição é anterior ao contrato.
+- antes da publicação do edital de licitação. || publicação do edital || a lei toma como marco a celebração do contrato.
++ antes da celebração do contrato. || é o art. 9º, caput.
+- após o primeiro pagamento do parceiro público. || primeiro pagamento || não é o marco legal.
+- somente se a concessão for patrocinada. || somente || a exigência vale para as duas modalidades.
+L: Lei nº 11.079/2004, art. 9º, caput.
+F: l11079
+T: Quem assina o contrato já é a sociedade criada para isso. Por isso ela nasce antes.
+S: <p>Primeiro abre a <b>empresa só para a obra</b>. Depois assina.</p>
+
+# adppp | PPP — controle da sociedade | P3 | difícil
+E: Quanto à sociedade de propósito específico das parcerias público-privadas, a Lei nº 11.079/2004 veda à Administração Pública
+- fiscalizar a execução do objeto da parceria. || fiscalizar || a fiscalização é dever da Administração.
+- autorizar a transferência do seu controle. || autorizar || a transferência depende justamente dessa autorização.
+- exigir padrões de governança corporativa. || exigir padrões || a lei impõe esses padrões à sociedade.
++ ser titular da maioria do seu capital votante. || é o art. 9º, § 4º.
+- admitir que assuma a forma de companhia aberta. || companhia aberta || a lei admite essa forma.
+L: Lei nº 11.079/2004, art. 9º, §§ 1º a 5º.
+F: l11079
+T: Se a Administração mandasse na sociedade, o parceiro deixaria de ser privado. Exceção: banco público, em caso de inadimplência de financiamento (§ 5º).
+S: <p>É parceria com o <b>privado</b>. O governo não pode ser o dono da maioria.</p>
+
+# adppp | PPP — modalidade de licitação | P3 | intermediária
+E: A contratação de parceria público-privada será precedida, conforme a Lei nº 11.079/2004, de licitação na modalidade
++ concorrência ou diálogo competitivo. || é o art. 10, com a redação da Lei nº 14.133/2021.
+- pregão ou concorrência. || pregão || é modalidade para bens e serviços comuns.
+- concurso ou leilão. || concurso ou leilão || nenhuma delas é prevista para PPP.
+- concorrência ou tomada de preços. || tomada de preços || modalidade extinta pela Lei nº 14.133/2021.
+- diálogo competitivo ou credenciamento. || credenciamento || é procedimento auxiliar, e não modalidade.
+L: Lei nº 11.079/2004, art. 10, com a redação da Lei nº 14.133/2021.
+F: l11079
+T: Antes de 2021 era só concorrência. A novidade é o diálogo competitivo.
+S: <p>Projeto grande e complexo: <b>concorrência</b> ou <b>diálogo competitivo</b>. Pregão, nunca.</p>
+
+# adppp | PPP — contraprestação | P3 | difícil
+E: Segundo a Lei nº 11.079/2004, a contraprestação da Administração Pública ao parceiro privado será obrigatoriamente precedida
+- da assinatura do contrato, em parcela única. || assinatura do contrato || o pagamento depende do serviço disponível.
++ da disponibilização do serviço objeto do contrato. || é o art. 7º, caput.
+- da aprovação das contas pelo Tribunal de Contas. || Tribunal de Contas || não é condição do art. 7º.
+- da reversão dos bens ao patrimônio público. || reversão || ocorre ao fim da concessão.
+- da amortização integral dos investimentos privados. || amortização || a amortização se dá ao longo do contrato.
+L: Lei nº 11.079/2004, art. 7º, caput e § 1º.
+F: l11079
+T: Primeiro o serviço, depois o pagamento. A lei permite pagar pela parcela já fruível.
+S: <p>Só paga o prato <b>depois que ele chega à mesa</b>.</p>
+
+# adppp | PPP — autorização legislativa | P3 | difícil
+E: Dependerá de autorização legislativa específica, de acordo com a Lei nº 11.079/2004, a concessão patrocinada em que a Administração Pública pague ao parceiro privado mais de
+- cinquenta por cento da remuneração. || cinquenta || o percentual legal é maior.
+- vinte e cinco por cento da remuneração. || vinte e cinco || o percentual legal é maior.
+- oitenta por cento da remuneração. || oitenta || o percentual legal é menor.
+- trinta por cento da remuneração. || trinta || o percentual legal é maior.
++ setenta por cento da remuneração. || é o art. 10, § 3º.
+L: Lei nº 11.079/2004, art. 10, § 3º.
+F: l11079
+T: Só na patrocinada: se o Estado banca a maior parte (mais de 70%), o Legislativo precisa autorizar.
+S: <p>Estado pagando <b>mais de 70%</b>? Os <b>deputados</b> têm de aprovar.</p>
+
+# adppp | PPP — diretrizes | P3 | difícil
+E: Entre as diretrizes das parcerias público-privadas previstas na Lei nº 11.079/2004 está a
+- assunção integral dos riscos pelo parceiro privado. || integral || a lei prevê repartição objetiva de riscos.
+- delegação da função de regulação ao parceiro. || delegação || a função de regulação é indelegável.
+- confidencialidade dos procedimentos e das decisões. || confidencialidade || a diretriz é a transparência.
++ indelegabilidade do exercício do poder de polícia. || é o art. 4º, III, com outras atividades exclusivas do Estado.
+- dispensa da responsabilidade fiscal na execução. || dispensa || a responsabilidade fiscal é diretriz da lei.
+L: Lei nº 11.079/2004, art. 4º.
+F: l11079
+T: O parceiro privado presta serviço, mas não multa, não regula e não julga.
+S: <p>A empresa pode <b>administrar a estrada</b>. Dar <b>multa</b> continua com o Estado.</p>
+
+# adlic3 | Pré-qualificação | P2 | difícil
+E: O procedimento de pré-qualificação, nos termos da Lei nº 14.133/2021, ficará aberto para a inscrição de interessados
+- pelo prazo de trinta dias. || trinta dias || a lei não fixa esse prazo.
+- até a publicação do edital da licitação. || até a publicação || a abertura não se encerra nesse marco.
++ permanentemente. || é o art. 80, § 2º.
+- pelo prazo de um ano, prorrogável. || um ano || é o prazo da ata de registro de preços.
+- somente durante a fase preparatória. || somente || a lei não limita a uma fase.
+L: Lei nº 14.133/2021, art. 80, § 2º.
+F: l14133
+T: Porta sempre aberta amplia a competição. Vale o mesmo raciocínio do cadastramento permanente no credenciamento.
+S: <p>É como lista de fornecedores <b>sempre aberta</b>: quem quiser entrar, entra.</p>
+
+# instcf | Defensoria na Constituição — ingresso na carreira | P1 | intermediária
+E: Os cargos de carreira da Defensoria Pública serão providos, na classe inicial, segundo a Constituição Federal, mediante
+- concurso público de provas ou de provas e títulos. || de provas ou || para a Defensoria a Constituição exige provas e títulos.
+- nomeação do Governador, dentre advogados indicados pela Ordem. || indicados pela Ordem || o ingresso é por concurso.
+- processo seletivo simplificado de provas e títulos. || simplificado || serve à contratação temporária.
+- promoção de servidores auxiliares por merecimento. || promoção || a carreira exige concurso próprio.
++ concurso público de provas e títulos. || é o art. 134, § 1º.
+L: Constituição Federal, art. 134, § 1º; compare com o art. 37, II.
+F: cf
+T: Servidor em geral: provas OU provas e títulos (art. 37, II). Defensor: provas E títulos.
+S: <p>Defensor, juiz e promotor: <b>provas e títulos</b>, os dois.</p>
+
+# instcf | Defensoria na Constituição — vedação | P1 | intermediária
+E: A Constituição Federal veda aos integrantes da carreira da Defensoria Pública o exercício
++ da advocacia fora das atribuições institucionais. || é o art. 134, § 1º.
+- do magistério em instituição pública. || magistério || não é a vedação do art. 134, § 1º.
+- da defesa de direitos coletivos dos necessitados. || defesa de direitos coletivos || é atribuição da instituição.
+- da atuação extrajudicial em conflitos coletivos. || atuação extrajudicial || é função constitucional.
+- da advocacia, salvo se autorizada pelo Defensor Público-Geral. || salvo se autorizada || a Constituição não prevê autorização.
+L: Constituição Federal, art. 134, § 1º.
+F: cf
+T: A alternativa com "salvo se autorizada" inventa uma exceção. A vedação não tem ressalva desse tipo.
+S: <p>Defensor só advoga <b>para a Defensoria</b>. Bico de advogado, não.</p>
+
+# instcf | Defensoria na Constituição — repasse de recursos | P1 | difícil
+E: Os recursos correspondentes às dotações orçamentárias da Defensoria Pública ser-lhe-ão entregues, conforme a Constituição Federal, até o dia vinte de cada mês, em
+- quotas trimestrais. || trimestrais || o repasse é mensal.
+- parcelas proporcionais à arrecadação. || proporcionais à arrecadação || a Constituição fala em duodécimos.
+- parcela única anual. || única anual || o repasse é mensal.
+- quotas definidas pelo Poder Executivo. || Poder Executivo || o critério é constitucional.
++ duodécimos. || é o art. 168, caput.
+L: Constituição Federal, art. 168, caput.
+F: cf
+T: Duas peças: dia 20 e duodécimos. A própria palavra ajuda: doze partes, uma por mês.
+S: <p><b>Duo-décimo</b> = 1/12. O orçamento do ano dividido em <b>12 mensalidades</b>.</p>
+
+# instcf | Defensoria na Constituição — saldo financeiro | P2 | difícil
+E: O saldo financeiro decorrente dos duodécimos entregues à Defensoria Pública, nos termos da Constituição Federal, deve ser
+- transferido a fundo próprio da instituição, para uso no exercício seguinte. || transferido a fundo || o art. 168, § 1º, veda a transferência a fundos.
+- distribuído entre os membros e os servidores, a título de prêmio por desempenho. || distribuído || não há essa previsão.
++ restituído ao caixa único do Tesouro ou deduzido de parcelas do exercício seguinte. || é o art. 168, § 2º, incluído pela EC nº 109/2021.
+- restituído ao Poder Legislativo, que decidirá sobre a sua nova destinação. || Poder Legislativo || a restituição é ao Tesouro do ente.
+- mantido em conta da instituição, sem reflexo nas parcelas do ano seguinte. || sem reflexo || se não for restituído, é deduzido.
+L: Constituição Federal, art. 168, §§ 1º e 2º, incluídos pela EC nº 109/2021.
+F: cf
+T: Não confunda: verba de sucumbência vai para o fundo da Defensoria; sobra de duodécimo não vai.
+S: <p>Sobrou mesada? <b>Devolve</b> ou vem <b>descontada</b> na próxima.</p>
+
+# instcf | Defensoria na Constituição — DPU e DPDF | P2 | difícil
+E: A autonomia funcional e administrativa e a iniciativa da proposta orçamentária, asseguradas às Defensorias Públicas Estaduais, segundo a Constituição Federal,
+- não alcançam a Defensoria Pública da União, subordinada ao Ministério da Justiça. || não alcançam || o art. 134, § 3º, estende o regime.
+- alcançam a Defensoria Pública da União, mas não a do Distrito Federal. || mas não a do Distrito Federal || as duas são alcançadas.
+- alcançam a Defensoria Pública do Distrito Federal, mas não a da União. || mas não a da União || as duas são alcançadas.
+- aplicam-se somente às Defensorias dos Estados que editarem lei complementar própria. || somente || a garantia decorre diretamente da Constituição.
++ aplicam-se às Defensorias Públicas da União e do Distrito Federal. || é o art. 134, § 3º, incluído pela EC nº 74/2013.
+L: Constituição Federal, art. 134, §§ 2º e 3º.
+F: cf
+T: Linha do tempo: EC 45/2004 = Estaduais; EC 74/2013 = União e DF; EC 80/2014 = princípios e novo conceito.
+S: <p><b>45</b>: Estados. <b>74</b>: União e DF. <b>80</b>: princípios.</p>
+
+# instce | Constituição do Amazonas — requisitos do Defensor Público-Geral | P1 | intermediária
+E: Conforme a Constituição do Estado do Amazonas, o Defensor Público-Geral será nomeado dentre membros
+- vitalícios da Carreira e maiores de trinta anos. || vitalícios || Defensor é estável; e a idade é maior de 35 anos.
+- estáveis da Carreira e maiores de trinta anos. || trinta anos || a idade exigida é maior de 35 anos.
+- estáveis da Carreira e maiores de quarenta anos. || quarenta || a idade exigida é maior de 35 anos.
++ estáveis da Carreira e maiores de trinta e cinco anos. || é o art. 102, § 4º.
+- da classe mais elevada da Carreira, sem limite de idade. || classe mais elevada || essa exigência é do Corregedor-Geral.
+L: Constituição do Estado do Amazonas, art. 102, § 4º.
+F: ceam
+T: Mesma regra na CE, na LC 80 e na LC 01: estável + maior de 35.
+S: <p><b>35</b> anos, como o Presidente da República. E já <b>estável</b> na carreira.</p>
+
+# instce | Constituição do Amazonas — espécie normativa | P2 | difícil
+E: A Defensoria Pública do Estado do Amazonas organizar-se-á, nos termos da Constituição Estadual, mediante
+- lei ordinária, de iniciativa do Governador do Estado. || lei ordinária || exige-se lei complementar, de iniciativa do DPG.
+- lei complementar, de iniciativa do Governador do Estado. || Governador || a iniciativa é do Defensor Público-Geral.
+- resolução do Conselho Superior da Defensoria Pública. || resolução || a organização depende de lei complementar.
+- lei delegada, de iniciativa da Assembleia Legislativa. || lei delegada || não é a espécie prevista.
++ lei complementar, de iniciativa do Defensor Público-Geral. || é o art. 102, § 2º.
+L: Constituição do Estado do Amazonas, art. 102, § 2º.
+F: ceam
+T: Confira as duas peças: espécie (complementar) e iniciativa (DPG).
+S: <p>Regra da casa: <b>lei complementar</b>, e quem propõe é o <b>dono da casa</b> (DPG).</p>
+
+# instce | Constituição do Amazonas — cargos e serviços auxiliares | P1 | difícil
+E: Pretende-se criar cargos no quadro de serviços auxiliares da Defensoria Pública do Estado do Amazonas. A proposição legislativa compete, segundo a Constituição Estadual,
++ privativamente, à Defensoria Pública. || é o art. 102, § 3º, que abrange a fixação das remunerações.
+- concorrentemente, ao Governador e à Defensoria Pública. || concorrentemente || a competência é privativa da Defensoria.
+- privativamente, ao Governador do Estado. || ao Governador || a competência é da própria Defensoria.
+- privativamente, à Assembleia Legislativa. || Assembleia Legislativa || ela aprova, mas não tem a iniciativa.
+- exclusivamente, ao Conselho Superior da instituição. || Conselho Superior || a Constituição atribui a competência à Defensoria Pública.
+L: Constituição do Estado do Amazonas, art. 102, § 3º.
+F: ceam
+T: Vale para criar, extinguir e propor a remuneração. É a autonomia administrativa em ação.
+S: <p>O <b>seu</b> futuro cargo só existe porque a <b>própria Defensoria</b> propôs.</p>
+
+# instce | Constituição do Amazonas — advocacia privada | P1 | difícil
+E: Um membro da Defensoria Pública do Estado do Amazonas pretende advogar para clientes particulares fora do horário de expediente. À luz da Constituição Estadual, a atividade é
+- permitida, se não houver conflito de horários. || permitida || a vedação não depende do horário.
++ vedada, por ser proibida a advocacia privada. || é o art. 103, caput.
+- permitida, se autorizada pelo Conselho Superior. || permitida || não há previsão de autorização.
+- vedada apenas nas causas contra o Estado. || apenas || a vedação alcança toda a advocacia privada.
+- permitida, durante o estágio probatório. || permitida || a vedação alcança todos os membros.
+L: Constituição do Estado do Amazonas, art. 103, caput; Constituição Federal, art. 134, § 1º.
+F: ceam,cf
+T: Horário, autorização e ausência de conflito são desculpas inventadas pelas alternativas.
+S: <p>Nem à noite, nem no fim de semana: advocacia particular <b>não pode</b>.</p>
+
+# instec45 | EC 45/2004 — tratados de direitos humanos | P2 | difícil
+E: Conforme regra incluída pela Emenda Constitucional nº 45/2004, os tratados internacionais sobre direitos humanos equivalerão às emendas constitucionais se aprovados, em cada Casa do Congresso Nacional,
+- em turno único, por três quintos dos votos. || turno único || exigem-se dois turnos.
++ em dois turnos, por três quintos dos votos. || é o art. 5º, § 3º.
+- em dois turnos, por maioria absoluta dos votos. || maioria absoluta || exigem-se três quintos.
+- em dois turnos, por dois terços dos votos. || dois terços || exigem-se três quintos.
+- em turno único, por maioria simples dos votos. || turno único, por maioria simples || é o rito comum, sem equivalência a emenda.
+L: Constituição Federal, art. 5º, § 3º, incluído pela EC nº 45/2004.
+F: cf,ec45
+T: É o mesmo rito da emenda constitucional: 2 Casas, 2 turnos, 3/5.
+S: <p><b>2 – 2 – 3/5</b>: duas Casas, dois turnos, três quintos. Igual à PEC.</p>
+
+# instec45 | EC 45/2004 — descumprimento de súmula vinculante | P2 | difícil
+E: Um órgão da Administração negou pedido em desacordo com súmula vinculante aplicável ao caso. Segundo dispositivo incluído na Constituição Federal pela Emenda Constitucional nº 45/2004, contra o ato caberá
+- ação direta de inconstitucionalidade ao Supremo Tribunal Federal. || ação direta || ela se volta contra lei ou ato normativo.
+- recurso ordinário ao Superior Tribunal de Justiça. || Superior Tribunal de Justiça || a competência é do STF.
+- reclamação ao Conselho Nacional de Justiça. || Conselho Nacional de Justiça || ele controla a atuação administrativa do Judiciário.
++ reclamação ao Supremo Tribunal Federal. || é o art. 103-A, § 3º: julgada procedente, o ato será anulado.
+- representação ao Procurador-Geral da República. || representação || não é o meio previsto.
+L: Constituição Federal, art. 103-A, § 3º, incluído pela EC nº 45/2004.
+F: cf,ec45
+T: Desrespeitou súmula vinculante = reclamação direto no STF. Ato administrativo é anulado; decisão judicial é cassada.
+S: <p>O STF deu a ordem. Alguém desobedeceu? <b>Reclama com o STF</b>.</p>
+
+# instec45 | EC 45/2004 — atividade jurisdicional | P2 | difícil
+E: Após a Emenda Constitucional nº 45/2004, a Constituição Federal estabelece que a atividade jurisdicional será
+- interrompida nas férias coletivas de janeiro e julho. || interrompida || a atividade é ininterrupta.
+- ininterrupta, vedadas férias coletivas em todos os tribunais do País, sem exceção. || em todos os tribunais || a vedação alcança os juízos e tribunais de segundo grau.
++ ininterrupta, vedadas férias coletivas nos juízos e tribunais de segundo grau. || é o art. 93, XII.
+- ininterrupta, admitidas férias coletivas nos tribunais de segundo grau. || admitidas || são vedadas nesses tribunais.
+- interrompida nos feriados, sem necessidade de juízes de plantão. || sem necessidade || a Constituição exige plantão permanente.
+L: Constituição Federal, art. 93, XII, incluído pela EC nº 45/2004.
+F: cf,ec45
+T: Não generalize: a vedação das férias coletivas não menciona os tribunais superiores.
+S: <p>Justiça <b>não fecha</b>. Sempre tem juiz de <b>plantão</b>.</p>
+
+# instec45 | EC 45/2004 — Conselho Nacional do Ministério Público | P2 | difícil
+E: O Conselho Nacional do Ministério Público, criado pela Emenda Constitucional nº 45/2004, compõe-se, nos termos da Constituição Federal, de
++ quatorze membros, com mandato de dois anos. || é o art. 130-A, admitida uma recondução.
+- quinze membros, com mandato de dois anos. || quinze || é a composição do Conselho Nacional de Justiça.
+- onze membros, com mandato de quatro anos. || onze || é o número de Ministros do STF, que não têm mandato.
+- quatorze membros, com mandato de quatro anos. || quatro anos || o mandato é de dois anos.
+- quinze membros, com mandato de três anos. || quinze || o número e o mandato estão errados.
+L: Constituição Federal, art. 130-A, incluído pela EC nº 45/2004.
+F: cf,ec45
+T: CNJ = 15. CNMP = 14. Mandato igual: 2 anos, uma recondução.
+S: <p><b>J</b>ustiça = <b>15</b>. <b>M</b>inistério Público = <b>14</b>, um a menos.</p>
+
+# instec45 | EC 45/2004 — duração do processo | P2 | intermediária
+E: A razoável duração do processo e os meios que garantam a celeridade de sua tramitação, assegurados pela Emenda Constitucional nº 45/2004, aplicam-se
+- somente no âmbito judicial. || somente || o texto inclui o âmbito administrativo.
+- somente nos processos criminais com réu preso. || somente || não há restrição por matéria.
+- somente às partes necessitadas. || somente || a garantia é assegurada a todos.
++ no âmbito judicial e administrativo. || é o art. 5º, LXXVIII.
+- somente no âmbito administrativo. || somente || o texto inclui o âmbito judicial.
+L: Constituição Federal, art. 5º, LXXVIII, incluído pela EC nº 45/2004.
+F: cf,ec45
+T: As erradas restringem. O texto é amplo: a todos, no âmbito judicial e administrativo.
+S: <p>Vale no <b>fórum</b> e também na <b>repartição</b>.</p>
+
+# instec80 | EC 80/2014 — posição da Defensoria na Constituição | P2 | difícil
+E: Em relação à organização do capítulo das Funções Essenciais à Justiça, a Emenda Constitucional nº 80/2014
+- inseriu a Defensoria Pública na mesma seção do Ministério Público. || mesma seção do Ministério Público || cada instituição tem seção própria.
++ destinou à Defensoria Pública seção própria, separada da Advocacia. || Seção III, da Advocacia; Seção IV, da Defensoria Pública.
+- manteve a Defensoria Pública na mesma seção da Advocacia. || manteve || a emenda separou as duas.
+- transferiu a Defensoria Pública para o capítulo do Poder Judiciário. || Poder Judiciário || ela permanece entre as Funções Essenciais.
+- incluiu a Defensoria Pública na seção da Advocacia Pública. || incluiu || não houve essa inclusão.
+L: EC nº 80/2014, art. 1º; Constituição Federal, Título IV, Capítulo IV, Seção IV.
+F: ec80,cf
+T: Defensor não é advogado público nem privado: tem casa própria na Constituição desde 2014.
+S: <p>Antes dividia o quarto com a <b>Advocacia</b>. Com a EC 80, ganhou <b>quarto próprio</b>.</p>
+
+# instec80 | EC 80/2014 — conceito constitucional | P1 | difícil
+E: A redação dada pela Emenda Constitucional nº 80/2014 ao art. 134 da Constituição Federal caracteriza a Defensoria Pública como expressão e instrumento
++ do regime democrático. || é o texto do art. 134, caput.
+- da soberania nacional. || soberania nacional || é fundamento da República, e não a expressão do art. 134.
+- do controle externo. || controle externo || cabe ao Legislativo, com auxílio do Tribunal de Contas.
+- da ordem econômica. || ordem econômica || matéria dos arts. 170 e seguintes.
+- da segurança pública. || segurança pública || matéria do art. 144.
+L: Constituição Federal, art. 134, caput, com a redação da EC nº 80/2014.
+F: ec80,cf
+T: O caput repete-se na LC 80, na LC 01 e na Constituição do Amazonas. Vale decorar uma vez só.
+S: <p>Sem defesa para quem é pobre não há <b>democracia</b> de verdade.</p>
+
+# jfund | Atuação institucional — sistemas internacionais | P2 | difícil
+E: Diante de grave violação de direitos humanos não reparada no País, a Defensoria Pública, segundo a Lei Complementar Federal nº 80/1994,
+- deve limitar-se às instâncias do Poder Judiciário nacional. || limitar-se || a lei prevê também a atuação internacional.
+- depende de autorização do Presidente da República para atuar. || autorização || a lei não prevê essa condição.
++ pode representar aos sistemas internacionais de proteção. || é o art. 4º, VI: postula perante seus órgãos.
+- deve encaminhar o caso ao Ministério Público, sem atuar. || sem atuar || a própria Defensoria tem a função.
+- pode atuar somente se houver condenação criminal prévia. || somente || não há essa exigência.
+L: Lei Complementar Federal nº 80/1994, art. 4º, VI; no mesmo sentido, LC Estadual nº 01/1990, art. 3º, VI.
+F: lc80,lc01
+T: Função institucional prevista em lei não depende de autorização externa.
+S: <p>Não resolveu aqui dentro? A Defensoria pode bater na porta <b>lá fora</b>.</p>
+
+# jfund | Atuação institucional — atendimento interdisciplinar | P1 | difícil
+E: Uma assistida em situação de violência é atendida, na Defensoria, por defensor, psicóloga e assistente social. Nos termos da Lei Complementar Federal nº 80/1994, o atendimento
+- é irregular, por ser a orientação jurídica a única função da instituição. || é irregular || a lei prevê o atendimento interdisciplinar.
++ é regular, por ser o atendimento interdisciplinar função institucional. || é o art. 4º, IV.
+- é irregular, salvo se houver convênio com o Município da assistida. || é irregular || a lei não condiciona a convênio.
+- é regular, desde que haja determinação judicial expressa. || determinação judicial || a lei não a exige.
+- é regular, desde que limitado à fase judicial do processo. || limitado || a atuação não depende de processo em curso.
+L: Lei Complementar Federal nº 80/1994, art. 4º, IV; no mesmo sentido, LC Estadual nº 01/1990, art. 3º, IV.
+F: lc80,lc01
+T: Pegadinha: achar que a Defensoria só cuida de processo. A palavra-chave da lei é "interdisciplinar".
+S: <p>O problema da pessoa não vem dividido em caixinhas. Por isso, <b>equipe</b>.</p>
+
+# jfund | Ética — vantagem indevida | P1 | difícil
+E: Agradecido pelo bom atendimento, um assistido oferece um presente ao funcionário da repartição estadual, em razão do cargo que ele ocupa. Conforme a Lei Estadual nº 1.762/1986, ao funcionário é
++ proibido receber, em razão do cargo que exerce. || é o art. 150, VIII.
+- permitido receber, por ter o serviço sido concluído. || permitido || a proibição não depende do momento.
+- permitido receber, se o presente tiver pequeno valor. || permitido || o texto proíbe presentes de qualquer espécie.
+- permitido receber, se comunicar o fato à chefia. || permitido || a comunicação não afasta a proibição.
+- proibido receber, salvo autorização do Governador. || salvo autorização || o art. 150, VIII, não traz essa ressalva.
+L: Lei Estadual nº 1.762/1986, art. 150, VIII.
+F: l1762
+T: A lei fala em "propinas, comissões, presentes e vantagens de qualquer espécie, em razão do cargo". Valor pequeno e gratidão são iscas.
+S: <p>Recuse com educação: <b>"obrigado, é o meu trabalho"</b>.</p>

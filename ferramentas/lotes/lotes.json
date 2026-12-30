@@ -224,5 +224,45 @@
    "resultado": "gabarito confirmado",
    "observacao": "não substitui a revisão cruzada do ChatGPT"
   }
+ },
+ "portugues-2": {
+  "dado": "BU_TREINO_PORT2",
+  "prefixo": "port2",
+  "titulo": "Português · padrão DPE-AM 2",
+  "data": "2026-12-29",
+  "temas": {
+   "ptint": "Interpretação e sentido",
+   "ptver": "Verbos e discurso",
+   "ptpont": "Pontuação, crase, regência e ortografia",
+   "ptsint": "Morfossintaxe e concordância",
+   "ptcoes": "Coesão e reescrita"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ },
+ "reforco-matriz-2": {
+  "dado": "BU_TREINO_REFORCO2",
+  "prefixo": "ref2",
+  "titulo": "Reforço · tópicos com poucas questões 2",
+  "data": "2026-12-29",
+  "temas": {
+   "instcf": "Defensoria na Constituição",
+   "instce": "Constituição do Amazonas",
+   "instec45": "EC 45/2004",
+   "instec80": "EC 80/2014",
+   "jfund": "Atuação institucional e ética",
+   "adppp": "Parcerias público-privadas",
+   "adlic3": "Procedimentos auxiliares"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
  }
 }

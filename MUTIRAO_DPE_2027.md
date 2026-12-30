@@ -6,7 +6,7 @@ Atualizado em 29/12/2026 pelo Claude. Corte legislativo: 30/10/2026. Leia antes:
 
 | Entrega | Quantidade | Onde fica no app |
 |---|---:|---|
-| Questões inéditas comentadas | 239 | Simulados → Treinos por bloco do cronograma |
+| Questões inéditas comentadas | 282 | Simulados → Treinos por bloco do cronograma |
 | Questões reais da FCC já do banco, reunidas nesses treinos | 23 | os mesmos treinos |
 | Artigos com resumo e pegadinhas, a maioria com quadro | 63 | Lei Seca → artigo → botão Opções |
 | Seção nova na aula de Planejamento | 1 | "Como identificar a função: ação × finalidade" |
@@ -17,12 +17,12 @@ Atualizado em 29/12/2026 pelo Claude. Corte legislativo: 30/10/2026. Leia antes:
 | Disciplina | Quantidade | Lotes |
 |---|---:|---|
 | Administração | 61 | podc-avancado (22), ciclo2-blocos-2-1-2-2 (22), gestao-dificil-1 (17) |
-| Legislação da Defensoria | 60 | ciclo2-blocos-2-3-2-7 (42), legislacao-dpe-2 (18) |
-| Direito Administrativo | 34 | adm-dificil-1 (23), legislacao-dpe-2 (3, PPP), reforco-matriz-1 (8) |
+| Legislação da Defensoria | 76 | ciclo2-blocos-2-3-2-7 (42), legislacao-dpe-2 (18), reforco-matriz-2 (16) |
+| Direito Administrativo | 41 | adm-dificil-1 (23), legislacao-dpe-2 (3, PPP), reforco-matriz-1 (8), reforco-matriz-2 (7) |
 | Direito Constitucional | 36 | const-dificil-1 (21), reforco-matriz-1 (15) |
-| Conhecimentos Jurídicos e Institucionais | 15 | ciclo2-blocos-2-8-2-10 |
-| Língua Portuguesa | 33 | portugues-1, com dois textos originais |
-| **Total** | **239** | |
+| Conhecimentos Jurídicos e Institucionais | 18 | ciclo2-blocos-2-8-2-10 (15), reforco-matriz-2 (3) |
+| Língua Portuguesa | 50 | portugues-1 (33), portugues-2 (17), com três textos originais |
+| **Total** | **282** | |
 
 Antes do mutirão: 739 registros em `dados/banco.json` (não alterado), 480 inéditas em 8 simulados, 59 inéditas nos treinos do Ciclo 1 e 306 avulsas.
 
@@ -36,16 +36,15 @@ Os 5 pedidos não foram criados porque já existem 8 cadernos inéditos de 60 qu
 
 ## Implementado, com revisão externa pendente
 
-- As 239 inéditas passaram por resolução cega de uma segunda instância do Claude: 237 letras iguais na primeira tentativa e 2 confirmadas depois com o texto da lei (`auditoria/simulados/PARECER-INTERNO-LOTES-2026-12-29.md`). **Falta a revisão cruzada do ChatGPT.** O app mostra esse aviso em cada questão. Quatro redações foram corrigidas depois da resolução e são a prioridade: `port1-011`, `port1-017`, `port1-018` e `gest-dif1-009`.
+- As 282 inéditas passaram por resolução cega de uma segunda instância do Claude: 280 letras iguais na primeira tentativa e 2 confirmadas depois com o texto da lei (`auditoria/simulados/PARECER-INTERNO-LOTES-2026-12-29.md`). **Falta a revisão cruzada do ChatGPT.** O app mostra esse aviso em cada questão.
 - As 59 inéditas do Ciclo 1 também continuam sem parecer do ChatGPT.
 
 ## Próximas tarefas, em ordem
 
-1. **ChatGPT:** resolver os 10 `CADERNO-CEGO.md` em `auditoria/simulados/<lote>/`, comparar com `GABARITO-COMENTADO.md` e registrar parecer por ID. Começar por doutrina, STF e Leis 4.320, 12.288, 13.146 e 13.303, que a conferência interna resolveu sem o texto integral.
+1. **ChatGPT:** resolver os 12 `CADERNO-CEGO.md` em `auditoria/simulados/<lote>/`, comparar com `GABARITO-COMENTADO.md` e registrar parecer por ID. Começar por doutrina, STF e Leis 4.320, 12.288, 13.146 e 13.303, que a conferência interna resolveu sem o texto integral.
 2. Mesma revisão nas 59 inéditas do Ciclo 1.
-3. Língua Portuguesa, lote 2: formação e flexão de palavras, acentuação, intertextualidade e discurso indireto livre.
-4. Tópicos em vermelho na `MATRIZ-COBERTURA.md`.
-5. Quadros na Lei Seca que faltam: CF, arts. 5º, 37 e 165 a 169; Lei 14.133, arts. 74, 75 e 106 a 111.
+3. Tópicos em vermelho na `MATRIZ-COBERTURA.md`.
+4. Quadros na Lei Seca que faltam: CF, arts. 5º, 37 e 165 a 169; Lei 14.133, arts. 74, 75 e 106 a 111.
 
 ## Como continuar a produção
 
