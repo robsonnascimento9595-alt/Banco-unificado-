@@ -5,10 +5,12 @@ window.BU_TREINO_CICLO1_13={
   "autoria": "Claude",
   "origem": "autoral",
   "corte_legislativo": "2026-10-30",
-  "status": "em_revisao_cruzada",
+  "status": "validado",
   "auditoria": {
     "revisor": "ChatGPT",
-    "status": "pendente"
+    "status": "aprovada",
+    "data": "2026-12-30",
+    "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
   },
   "textos": {},
   "ordem": [
@@ -83,7 +85,7 @@ window.BU_TREINO_CICLO1_13={
       "a": 0,
       "x": [
         "Correta: cultura é o jeito de ser da organização, construído e partilhado ao longo do tempo.",
-        "Errada: clima é a percepção momentânea das pessoas sobre o ambiente de trabalho.",
+        "Errada: clima é a percepção compartilhada que as pessoas têm do ambiente de trabalho; tende a ser mais variável que a cultura.",
         "Errada: estrutura é a divisão formal de cargos, autoridade e tarefas.",
         "Errada: desempenho é o resultado obtido, não o conjunto de valores.",
         "Errada: planejamento define objetivos e meios para alcançá-los."
@@ -98,13 +100,17 @@ window.BU_TREINO_CICLO1_13={
       "r": "Cultura organizacional é o conjunto de valores, crenças, normas e hábitos partilhados que orienta o comportamento na organização.\nFundamento: Doutrina administrativa — cultura organizacional.",
       "s": "<p><b>Cultura</b> = personalidade da empresa (muda devagar).</p><p><b>Clima</b> = humor da empresa (muda com o dia).</p>",
       "fundamentacao_legal": "Doutrina administrativa — cultura organizacional.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -119,6 +125,17 @@ window.BU_TREINO_CICLO1_13={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Cultura: valores/crenças compartilhados; clima: percepções do ambiente."
         }
       ]
     },
@@ -147,7 +164,7 @@ window.BU_TREINO_CICLO1_13={
       "x": [
         "Errada: estabilidade e crenças enraizadas são traços da cultura.",
         "Errada: os pressupostos básicos são o nível mais profundo da cultura.",
-        "Correta: o clima retrata como as pessoas se sentem naquele momento e muda com mais facilidade.",
+        "Correta: clima indica as percepções compartilhadas do ambiente atual e tende a variar mais rapidamente que a cultura.",
         "Errada: a percepção atual está certa, mas o clima é menos estável que a cultura.",
         "Errada: é mais instável, mas crenças enraizadas pertencem à cultura."
       ],
@@ -159,15 +176,19 @@ window.BU_TREINO_CICLO1_13={
         "crenças antigas"
       ],
       "r": "O clima é a percepção que as pessoas têm do ambiente em dado momento; a cultura é mais estável e profunda.\nFundamento: Doutrina administrativa — cultura e clima organizacional.",
-      "s": "<table><tr><th></th><th>Cultura</th><th>Clima</th></tr><tr><td>Muda</td><td>devagar</td><td><b>rápido</b></td></tr><tr><td>Mostra</td><td>valores e crenças</td><td><b>como o pessoal se sente hoje</b></td></tr></table><p>Atrasou o pagamento: o <b>clima</b> piora no mesmo dia; a <b>cultura</b> continua a mesma.</p>",
+      "s": "<p><b>Cultura:</b> valores e crenças enraizados.</p><p><b>Clima:</b> percepção do ambiente. Pode variar com mudanças da gestão, sem que toda a cultura mude de imediato.</p>",
       "fundamentacao_legal": "Doutrina administrativa — cultura e clima organizacional.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -182,6 +203,18 @@ window.BU_TREINO_CICLO1_13={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Clima tende a mudar mais rapidamente; não é simples humor individual instantâneo."
         }
       ]
     },
@@ -208,7 +241,7 @@ window.BU_TREINO_CICLO1_13={
       ],
       "a": 4,
       "x": [
-        "Errada: o clima é medido por pesquisas de percepção, não por histórias e heróis.",
+        "Errada: histórias e heróis expressam cultura; pesquisas de percepção são uma forma de avaliar clima.",
         "Errada: fatores higiênicos são salário, condições físicas, supervisão e outros externos ao cargo.",
         "Errada: são métodos, por exemplo, a escala gráfica e a avaliação 360 graus.",
         "Errada: estilo de liderança é a forma de o líder conduzir o grupo.",
@@ -224,13 +257,17 @@ window.BU_TREINO_CICLO1_13={
       "r": "Histórias, heróis, ritos, cerimônias e símbolos são elementos pelos quais a cultura é transmitida aos membros.\nFundamento: Doutrina administrativa — elementos da cultura organizacional.",
       "s": "<p>Toda equipe tem a história do colega que virou lenda e a festa de fim de ano. É assim que se passa adiante o que a organização valoriza: isso é <b>cultura</b>.</p>",
       "fundamentacao_legal": "Doutrina administrativa — elementos da cultura organizacional.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -245,6 +282,17 @@ window.BU_TREINO_CICLO1_13={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Ritos, símbolos, narrativas e heróis transmitem cultura; pesquisas são instrumento de avaliar clima."
         }
       ]
     },
@@ -274,7 +322,7 @@ window.BU_TREINO_CICLO1_13={
         "Errada: ficam no segundo degrau, logo acima das fisiológicas.",
         "Errada: ficam no terceiro degrau.",
         "Errada: ficam no quarto degrau.",
-        "Correta: fome, sede, sono e abrigo formam a base.",
+        "Correta: necessidades fisiológicas, como fome, sede e sono, constituem a base do modelo clássico.",
         "Errada: ficam no topo da pirâmide."
       ],
       "err": [
@@ -287,13 +335,17 @@ window.BU_TREINO_CICLO1_13={
       "r": "De baixo para cima: fisiológicas, segurança, sociais, estima e autorrealização.\nFundamento: Abraham Maslow — hierarquia das necessidades.",
       "s": "<p><b>De baixo para cima:</b> comer e dormir → ter segurança → ter amigos → ser reconhecido → realizar-se.</p><p><b>Macete:</b> FI-SE-SO-ES-AU.</p>",
       "fundamentacao_legal": "Abraham Maslow — hierarquia das necessidades.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -308,6 +360,17 @@ window.BU_TREINO_CICLO1_13={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Necessidades fisiológicas na base do modelo; fome, sede, sono."
         }
       ]
     },
@@ -335,7 +398,7 @@ window.BU_TREINO_CICLO1_13={
       "a": 1,
       "x": [
         "Errada: são higiênicos, mas quem gera satisfação são os motivacionais.",
-        "Correta: os higiênicos são externos ao cargo; presentes, evitam a insatisfação, mas não motivam.",
+        "Correta: segundo Herzberg, os fatores higiênicos, ligados ao contexto do trabalho, reduzem a insatisfação; satisfação e motivação relacionam-se aos motivacionais.",
         "Errada: motivacionais são os ligados ao conteúdo do cargo, como realização e reconhecimento.",
         "Errada: evitar a insatisfação é papel dos fatores higiênicos.",
         "Errada: Herzberg não prevê fatores neutros; a falta dos higiênicos gera insatisfação."
@@ -348,15 +411,19 @@ window.BU_TREINO_CICLO1_13={
         "neutros, que não afetam"
       ],
       "r": "Higiênicos (salário, condições, supervisão): evitam insatisfação. Motivacionais (realização, reconhecimento, crescimento): geram satisfação.\nFundamento: Frederick Herzberg — teoria dos dois fatores.",
-      "s": "<p>Banheiro limpo não faz ninguém amar o trabalho, mas banheiro sujo irrita todo mundo. Isso é <b>higiênico</b>: só <b>evita</b> a insatisfação.</p><p>Elogio e desafio: <b>motivam</b>.</p>",
+      "s": "<p><b>Higiênicos:</b> salário e condições de trabalho, evitam insatisfação no modelo.</p><p><b>Motivacionais:</b> realização e reconhecimento, promovem satisfação.</p>",
       "fundamentacao_legal": "Frederick Herzberg — teoria dos dois fatores.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -371,6 +438,18 @@ window.BU_TREINO_CICLO1_13={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Herzberg: higiênicos reduzem insatisfação; motivacionais promovem satisfação na teoria."
         }
       ]
     },
@@ -411,15 +490,19 @@ window.BU_TREINO_CICLO1_13={
         ""
       ],
       "r": "Vroom: a pessoa se esforça quando acredita que o esforço dá resultado, que o resultado traz recompensa e que a recompensa tem valor para ela.\nFundamento: Victor Vroom — teoria da expectativa.",
-      "s": "<table><tr><th>Autor</th><th>Palavra-chave</th></tr><tr><td>Maslow</td><td>pirâmide</td></tr><tr><td>Herzberg</td><td>dois fatores</td></tr><tr><td>McGregor</td><td>X e Y</td></tr><tr><td>McClelland</td><td>realização, poder, afiliação</td></tr><tr><td><b>Vroom</b></td><td><b>expectativa e valência</b></td></tr></table>",
+      "s": "<p><b>Vroom:</b> expectativa = esforço pode gerar desempenho; instrumentalidade = desempenho pode gerar recompensa; valência = valor da recompensa.</p>",
       "fundamentacao_legal": "Victor Vroom — teoria da expectativa.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -434,6 +517,17 @@ window.BU_TREINO_CICLO1_13={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Expectativa (esforço→desempenho), instrumentalidade (desempenho→resultado), valência (valor)."
         }
       ]
     },
@@ -463,7 +557,7 @@ window.BU_TREINO_CICLO1_13={
         "Correta: na liderança liberal (laissez-faire), o líder pouco interfere.",
         "Errada: no autocrático, o líder centraliza as decisões.",
         "Errada: no democrático, o grupo participa, mas o líder orienta e conduz.",
-        "Errada: a liderança situacional varia conforme a maturidade da equipe.",
+        "Errada: a liderança situacional ajusta o estilo às circunstâncias, inclusive à prontidão dos liderados em certos modelos.",
         "Errada: a transacional se baseia em troca de recompensa por desempenho."
       ],
       "err": [
@@ -474,15 +568,19 @@ window.BU_TREINO_CICLO1_13={
         "transacional"
       ],
       "r": "Estilos clássicos: autocrático (só o líder decide), democrático (o grupo participa) e liberal (o grupo decide, com o líder quase ausente).\nFundamento: Doutrina administrativa — estilos de liderança (White e Lippitt).",
-      "s": "<table><tr><th>Estilo</th><th>Quem decide</th></tr><tr><td>Autocrático</td><td>o líder</td></tr><tr><td>Democrático</td><td>grupo com o líder</td></tr><tr><td><b>Liberal</b></td><td><b>o grupo, solto</b></td></tr></table><p>A DPE-AM de 2023 cobrou a autocrática.</p>",
+      "s": "<table><tr><th>Estilo</th><th>Participação</th></tr><tr><td>Autocrático</td><td>líder centraliza</td></tr><tr><td>Democrático</td><td>grupo com orientação do líder</td></tr><tr><td><b>Liberal</b></td><td>grupo com pouca intervenção do líder</td></tr></table>",
       "fundamentacao_legal": "Doutrina administrativa — estilos de liderança (White e Lippitt).",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -497,6 +595,18 @@ window.BU_TREINO_CICLO1_13={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Laissez-faire: pouca interferência; situacional varia conforme contexto."
         }
       ]
     },
@@ -513,11 +623,11 @@ window.BU_TREINO_CICLO1_13={
       "bloco": "gpess",
       "grupo": "especificas",
       "dificuldade": "basica a intermediaria (estimada)",
-      "e": "Segundo a teoria dos traços, a liderança é explicada",
+      "e": "Na abordagem clássica da teoria dos traços, a liderança é explicada",
       "o": [
         "por comportamentos aprendidos.",
         "pela maturidade dos liderados.",
-        "por qualidades inatas do líder.",
+        "por traços pessoais do líder.",
         "pela situação em que o grupo atua.",
         "pela troca entre líder e liderados."
       ],
@@ -525,7 +635,7 @@ window.BU_TREINO_CICLO1_13={
       "x": [
         "Errada: é a teoria comportamental, que admite treinar líderes.",
         "Errada: é a base da liderança situacional.",
-        "Correta: a pessoa já nasceria com os traços que a tornam líder.",
+        "Correta: a abordagem procura atributos pessoais que distinguem líderes; suas versões clássicas enfatizaram traços inatos, sem que isso seja uma exigência de toda pesquisa sobre traços.",
         "Errada: é a ideia das teorias contingenciais.",
         "Errada: é a ideia da liderança transacional."
       ],
@@ -536,16 +646,20 @@ window.BU_TREINO_CICLO1_13={
         "situação",
         "troca"
       ],
-      "r": "Traços: o líder nasce líder. Comportamental: o líder pode ser formado. Contingencial ou situacional: depende do contexto.\nFundamento: Doutrina administrativa — teorias da liderança.",
-      "s": "<table><tr><th>Teoria</th><th>Ideia</th></tr><tr><td><b>Traços</b></td><td><b>nasce líder</b></td></tr><tr><td>Comportamental</td><td>aprende a ser líder</td></tr><tr><td>Contingencial</td><td>depende da situação</td></tr></table><p>A DPE-AM de 2022 cobrou a comportamental, contrapondo-a às características inatas.</p>",
+      "r": "Traços = características individuais do líder. Comportamental = comportamentos. Contingencial ou situacional = interação com o contexto.\nFundamento: Doutrina administrativa — teorias da liderança.",
+      "s": "<table><tr><th>Teoria</th><th>Foco</th></tr><tr><td><b>Traços</b></td><td>características pessoais</td></tr><tr><td>Comportamental</td><td>o que o líder faz</td></tr><tr><td>Contingencial</td><td>situação</td></tr></table>",
       "fundamentacao_legal": "Doutrina administrativa — teorias da liderança.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-bloco-1-3/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -560,6 +674,21 @@ window.BU_TREINO_CICLO1_13={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "o",
+            "x",
+            "s",
+            "r",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Teoria clássica dos traços enfatiza atributos pessoais, não precisa dizer que todos são inatos. Re-resolvida C."
         }
       ]
     }

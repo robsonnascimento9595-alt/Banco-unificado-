@@ -5,10 +5,12 @@ window.BU_TREINO_CICLO1_1415={
   "autoria": "Claude",
   "origem": "autoral",
   "corte_legislativo": "2026-10-30",
-  "status": "em_revisao_cruzada",
+  "status": "validado",
   "auditoria": {
     "revisor": "ChatGPT",
-    "status": "pendente"
+    "status": "aprovada",
+    "data": "2026-12-30",
+    "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
   },
   "textos": {},
   "ordem": [
@@ -111,15 +113,19 @@ window.BU_TREINO_CICLO1_1415={
         "autodisciplina"
       ],
       "r": "Os cinco sensos: utilização (Seiri), organização (Seiton), limpeza (Seiso), padronização (Seiketsu) e autodisciplina (Shitsuke).\nFundamento: Doutrina administrativa — programa 5S.",
-      "s": "<p>Arrumando o baú da moto: <b>1º joga fora o que não usa</b> (utilização), 2º arruma o resto, 3º limpa, 4º mantém o padrão, 5º vira hábito.</p>",
+      "s": "<p>Arrumando o baú da moto: <b>1º separa o que não usa e dá destinação adequada</b> (utilização); 2º organiza; 3º limpa; 4º padroniza; 5º transforma em hábito.</p>",
       "fundamentacao_legal": "Doutrina administrativa — programa 5S.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://hospitalcentenario.rs.gov.br/gespublica/ferramentas/programa-5-s/"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -134,6 +140,17 @@ window.BU_TREINO_CICLO1_1415={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Seiri = separar o necessário do desnecessário e destinar adequadamente; não descartar bens sem autorização."
         }
       ]
     },
@@ -174,15 +191,17 @@ window.BU_TREINO_CICLO1_1415={
         "produtividade"
       ],
       "r": "Eficácia: cumpriu a meta? Eficiência: com que gasto? Efetividade: mudou a vida de alguém?\nFundamento: Doutrina administrativa — eficiência, eficácia e efetividade.",
-      "s": "<table><tr><th>Conceito</th><th>Pergunta</th><th>Entrega</th></tr><tr><td><b>Eficácia</b></td><td><b>chegou?</b></td><td>entregou o pedido</td></tr><tr><td>Eficiência</td><td>gastou pouco?</td><td>usou menos gasolina</td></tr><tr><td>Efetividade</td><td>resolveu?</td><td>o cliente ficou satisfeito</td></tr></table>",
+      "s": "<p><b>Eficácia:</b> cumpriu a meta de vacinar mil pessoas?</p><p><b>Eficiência:</b> cumpriu usando melhor os recursos?</p><p><b>Efetividade:</b> houve redução real da doença na população?</p>",
       "fundamentacao_legal": "Doutrina administrativa — eficiência, eficácia e efetividade.",
       "fontes_de_revisao": [],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -197,6 +216,16 @@ window.BU_TREINO_CICLO1_1415={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Eficácia atinge meta; eficiência relaciona resultado a recursos; efetividade é impacto real."
         }
       ]
     },
@@ -224,10 +253,10 @@ window.BU_TREINO_CICLO1_1415={
       "a": 4,
       "x": [
         "Errada: unidade é haver um só orçamento por ente.",
-        "Errada: exclusividade é não conter matéria estranha a receita e despesa.",
+        "Errada: exclusividade veda dispositivos estranhos à receita e à despesa, com exceções do art. 165, § 8º, da CF.",
         "Errada: anualidade é referir-se a um exercício financeiro.",
         "Errada: especificação é detalhar a despesa, sem dotações globais.",
-        "Correta: tudo o que entra e tudo o que sai deve estar no orçamento."
+        "Correta: todas as receitas e despesas orçamentárias devem constar da lei, observada a legislação de direito financeiro."
       ],
       "err": [
         "unidade",
@@ -237,17 +266,19 @@ window.BU_TREINO_CICLO1_1415={
         ""
       ],
       "r": "Universalidade: todas as receitas e todas as despesas (Lei nº 4.320/1964, arts. 3º e 4º).\nFundamento: Lei nº 4.320/1964, arts. 2º, 3º e 4º.",
-      "s": "<table><tr><th>Princípio</th><th>Palavra-chave</th></tr><tr><td><b>Universalidade</b></td><td><b>TODAS</b> as receitas e despesas</td></tr><tr><td>Unidade</td><td>UM só orçamento</td></tr><tr><td>Exclusividade</td><td>SÓ receita e despesa</td></tr><tr><td>Anualidade</td><td>UM ano</td></tr><tr><td>Equilíbrio</td><td>despesa não passa da receita</td></tr></table>",
+      "s": "<p><b>UNIVERSALIDADE:</b> TODAS as receitas e despesas orçamentárias.</p><p><b>UNIDADE:</b> um orçamento por ente.</p><p><b>EXCLUSIVIDADE:</b> só previsão e fixação, ressalvadas as autorizações do art. 165 §8º.</p>",
       "fundamentacao_legal": "Lei nº 4.320/1964, arts. 2º, 3º e 4º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -262,6 +293,17 @@ window.BU_TREINO_CICLO1_1415={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Universalidade: todas as receitas e despesas orçamentárias; exclusividade admite exceções constitucionais."
         }
       ]
     },
@@ -290,7 +332,7 @@ window.BU_TREINO_CICLO1_1415={
       "x": [
         "Correta: os valores entram cheios, sem descontar nada antes.",
         "Errada: universalidade exige incluir todas; o detalhe \"sem deduções\" é do orçamento bruto.",
-        "Errada: exclusividade proíbe matéria estranha à receita e à despesa.",
+        "Errada: exclusividade trata do conteúdo permitido na LOA, com as exceções constitucionais, não da apresentação dos valores brutos.",
         "Errada: não afetação trata da vinculação da receita de impostos.",
         "Errada: equilíbrio compara o total da despesa com o da receita."
       ],
@@ -309,10 +351,12 @@ window.BU_TREINO_CICLO1_1415={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -327,6 +371,16 @@ window.BU_TREINO_CICLO1_1415={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Lei 4.320 art. 6º: valores brutos sem deduções; universalidade é distinta."
         }
       ]
     },
@@ -367,17 +421,19 @@ window.BU_TREINO_CICLO1_1415={
         "único"
       ],
       "r": "No Brasil, o exercício financeiro coincide com o ano civil (Lei nº 4.320/1964, art. 34).\nFundamento: Lei nº 4.320/1964, arts. 2º e 34.",
-      "s": "<p><b>Anual</b> = vale de <b>1º de janeiro a 31 de dezembro</b>.</p><p><b>Pegadinha:</b> as cinco alternativas são princípios verdadeiros; só uma é a definição pedida.</p>",
+      "s": "<p><b>Anualidade:</b> orçamento relativo a um exercício financeiro, que no Brasil coincide com o ano civil (1/1 a 31/12).</p>",
       "fundamentacao_legal": "Lei nº 4.320/1964, arts. 2º e 34.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -392,6 +448,16 @@ window.BU_TREINO_CICLO1_1415={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Lei 4.320 arts. 2º e 34: orçamento anual e ano civil."
         }
       ]
     },
@@ -408,7 +474,7 @@ window.BU_TREINO_CICLO1_1415={
       "bloco": "gorc",
       "grupo": "especificas",
       "dificuldade": "basica a intermediaria (estimada)",
-      "e": "Nos termos da Constituição Federal, a lei orçamentária anual compreenderá, além do orçamento fiscal e do orçamento de investimento das empresas estatais, o orçamento",
+      "e": "Nos termos da Constituição Federal, a lei orçamentária anual compreenderá, além do orçamento fiscal e do orçamento de investimento das empresas em que a União detenha direta ou indiretamente maioria do capital social com direito a voto, o orçamento",
       "o": [
         "das despesas de capital.",
         "da seguridade social.",
@@ -431,18 +497,20 @@ window.BU_TREINO_CICLO1_1415={
         "dos programas continuados",
         "da dívida pública"
       ],
-      "r": "A LOA compreende três orçamentos: fiscal, de investimento das estatais e da seguridade social (CF, art. 165, § 5º).\nFundamento: Constituição Federal, art. 165, § 5º, I a III.",
-      "s": "<p>A LOA tem <b>FIS</b>: <b>F</b>iscal, <b>I</b>nvestimento das estatais e <b>S</b>eguridade social.</p>",
+      "r": "CF, art. 165, § 5º: fiscal, investimento das empresas em que a União detenha maioria do capital social votante (direta ou indiretamente) e seguridade social.\nFundamento: Constituição Federal, art. 165, § 5º, I a III.",
+      "s": "<p><b>FIS:</b> Fiscal, Investimento (maioria votante da União) e Seguridade Social.</p>",
       "fundamentacao_legal": "Constituição Federal, art. 165, § 5º, I a III.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -457,6 +525,18 @@ window.BU_TREINO_CICLO1_1415={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "s",
+            "r",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "CF art. 165 §5º: fiscal, investimento com maioria do capital votante da União, seguridade. Re-resolvida B."
         }
       ]
     },
@@ -486,7 +566,7 @@ window.BU_TREINO_CICLO1_1415={
         "Errada: a LOA prevê a receita e fixa a despesa.",
         "Errada: o PPA traz diretrizes, objetivos e metas de médio prazo.",
         "Errada: é uma das partes da LOA.",
-        "Correta: art. 165, § 2º, da Constituição.",
+        "Correta: art. 165, § 2º: cabe à LDO dispor sobre alterações na legislação tributária; isso não significa que substitua a lei tributária própria.",
         "Errada: o relatório bimestral só informa a execução do orçamento."
       ],
       "err": [
@@ -497,17 +577,19 @@ window.BU_TREINO_CICLO1_1415={
         "relatório resumido da execução"
       ],
       "r": "A LDO: metas e prioridades, política fiscal, orientação da LOA, alterações na legislação tributária e política das agências de fomento (CF, art. 165, § 2º).\nFundamento: Constituição Federal, art. 165, § 2º.",
-      "s": "<table><tr><th>Lei</th><th>Palavras-chave</th></tr><tr><td>PPA</td><td>diretrizes, objetivos e metas (DOM)</td></tr><tr><td><b>LDO</b></td><td><b>metas e prioridades, legislação tributária, orienta a LOA</b></td></tr><tr><td>LOA</td><td>receita, despesa e os 3 orçamentos</td></tr></table>",
+      "s": "<p><b>LDO:</b> metas, prioridades, diretrizes fiscais, orienta a LOA e dispõe sobre alterações da legislação tributária. Não confunda com a lei que institui ou modifica tributo.</p>",
       "fundamentacao_legal": "Constituição Federal, art. 165, § 2º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -522,6 +604,17 @@ window.BU_TREINO_CICLO1_1415={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "LDO dispõe sobre alterações tributárias, não substitui lei tributária que efetivamente altera tributo."
         }
       ]
     },
@@ -569,10 +662,12 @@ window.BU_TREINO_CICLO1_1415={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-4-1-5/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -587,6 +682,15 @@ window.BU_TREINO_CICLO1_1415={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "CF art. 165 §1º: DOM regionalizados para despesas de capital, decorrentes e programas continuados."
         }
       ]
     }

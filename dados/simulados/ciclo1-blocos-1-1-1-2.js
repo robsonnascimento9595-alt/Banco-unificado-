@@ -5,10 +5,12 @@ window.BU_TREINO_CICLO1_1112={
   "autoria": "Claude",
   "origem": "autoral",
   "corte_legislativo": "2026-10-30",
-  "status": "em_revisao_cruzada",
+  "status": "validado",
   "auditoria": {
     "revisor": "ChatGPT",
-    "status": "pendente"
+    "status": "aprovada",
+    "data": "2026-12-30",
+    "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
   },
   "textos": {},
   "ordem": [
@@ -98,7 +100,7 @@ window.BU_TREINO_CICLO1_1112={
       "a": 3,
       "x": [
         "Errada: a direção vem depois da organização. Primeiro se arruma a casa, depois se conduz a equipe.",
-        "Errada: o planejamento é a primeira função; só se organiza o que já foi planejado.",
+        "Errada: na sequência didática clássica o planejamento antecede a organização; as funções interagem na prática.",
         "Errada: o controle fecha o ciclo, depois da direção.",
         "Correta: é a sequência PODC: planejar, organizar, dirigir e controlar.",
         "Errada: o planejamento vem antes da organização e da direção."
@@ -113,13 +115,17 @@ window.BU_TREINO_CICLO1_1112={
       "r": "A sequência clássica é PODC: planejamento, organização, direção e controle. Na prática, as funções se repetem em ciclo e uma influencia a outra.\nFundamento: Doutrina administrativa — processo administrativo (planejamento, organização, direção e controle).",
       "s": "<p>Pense num churrasco: você <b>planeja</b> (quando e quantas pessoas), <b>organiza</b> (quem traz o quê), <b>dirige</b> (comanda na hora) e <b>controla</b> (vê se faltou algo).</p><p><b>Macete:</b> PODC, nessa ordem.</p>",
       "fundamentacao_legal": "Doutrina administrativa — processo administrativo (planejamento, organização, direção e controle).",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -134,6 +140,17 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Sequência PODC clássica; na prática as funções são interdependentes e recorrentes."
         }
       ]
     },
@@ -176,13 +193,17 @@ window.BU_TREINO_CICLO1_1112={
       "r": "Liderança, motivação e comunicação são os instrumentos da função direção, a que lida diretamente com as pessoas.\nFundamento: Doutrina administrativa — função direção.",
       "s": "<table><tr><th>Função</th><th>Verbo-chave</th></tr><tr><td>Planejamento</td><td>definir objetivos</td></tr><tr><td>Organização</td><td>dividir e alocar</td></tr><tr><td><b>Direção</b></td><td><b>liderar, motivar, comunicar</b></td></tr><tr><td>Controle</td><td>comparar e corrigir</td></tr></table>",
       "fundamentacao_legal": "Doutrina administrativa — função direção.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -197,6 +218,16 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Motivar, liderar e comunicar: direção; departamentalizar: organização."
         }
       ]
     },
@@ -239,13 +270,17 @@ window.BU_TREINO_CICLO1_1112={
       "r": "Quanto ao momento, o controle pode ser prévio (preliminar), concomitante (simultâneo) ou posterior (por retroação).\nFundamento: Doutrina administrativa — função controle, classificação quanto ao momento.",
       "s": "<table><tr><th>Momento</th><th>Nome</th><th>Na moto</th></tr><tr><td><b>Antes</b></td><td><b>preliminar / prévio</b></td><td>calibrar o pneu antes de sair</td></tr><tr><td>Durante</td><td>concomitante / simultâneo</td><td>olhar o painel rodando</td></tr><tr><td>Depois</td><td>posterior / por retroação</td><td>ver o consumo no fim do dia</td></tr></table>",
       "fundamentacao_legal": "Doutrina administrativa — função controle, classificação quanto ao momento.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -260,6 +295,16 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Prévio antes; concomitante durante; posterior depois, com feedback."
         }
       ]
     },
@@ -289,7 +334,7 @@ window.BU_TREINO_CICLO1_1112={
         "Correta: amplitude de controle (ou administrativa) é a quantidade de subordinados por gestor.",
         "Errada: cadeia escalar é a linha de autoridade do topo à base.",
         "Errada: unidade de comando significa que cada subordinado responde a um só chefe.",
-        "Errada: delegar é transferir autoridade e responsabilidade para outro nível.",
+        "Errada: delegar é atribuir autoridade para executar determinadas tarefas; não elimina a responsabilidade final de quem delega.",
         "Errada: especialização é dividir o trabalho em tarefas específicas."
       ],
       "err": [
@@ -302,13 +347,17 @@ window.BU_TREINO_CICLO1_1112={
       "r": "Amplitude de controle grande (muitos subordinados por chefe) tende a uma estrutura achatada; amplitude pequena, a uma estrutura alta.\nFundamento: Doutrina administrativa — função organização, amplitude de controle.",
       "s": "<p><b>Amplitude</b> = <b>quantos</b> subordinados um chefe tem.</p><p><b>Cadeia escalar</b> = a <b>linha</b> de chefes, de cima até embaixo.</p><p><b>Unidade de comando</b> = <b>um só</b> chefe para cada um.</p>",
       "fundamentacao_legal": "Doutrina administrativa — função organização, amplitude de controle.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -323,6 +372,17 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Amplitude é número de subordinados diretos; delegação não exonera autoridade delegante da responsabilidade final."
         }
       ]
     },
@@ -362,16 +422,20 @@ window.BU_TREINO_CICLO1_1112={
         "longo prazo",
         "ambiente externo"
       ],
-      "r": "O planejamento operacional é de curto prazo, detalhado e voltado a tarefas e rotinas.\nFundamento: Doutrina administrativa — níveis de planejamento.",
+      "r": "O planejamento operacional costuma ter horizonte curto, detalhando tarefas e rotinas. O prazo é típico, não um limite legal.\nFundamento: Doutrina administrativa — níveis de planejamento.",
       "s": "<table><tr><th>Nível</th><th>Prazo</th><th>Foco</th></tr><tr><td>Estratégico</td><td>longo</td><td>organização toda</td></tr><tr><td>Tático</td><td>médio</td><td>departamento</td></tr><tr><td><b>Operacional</b></td><td><b>curto</b></td><td><b>tarefa</b></td></tr></table><p><b>Pegadinha:</b> a FCC acerta metade da alternativa e troca a outra. Confira o prazo e o foco.</p>",
       "fundamentacao_legal": "Doutrina administrativa — níveis de planejamento.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -386,6 +450,17 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "r",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Operacional detalha tarefas e rotinas, no horizonte mais curto do modelo clássico."
         }
       ]
     },
@@ -428,13 +503,17 @@ window.BU_TREINO_CICLO1_1112={
       "r": "Nível institucional: planos estratégicos. Nível intermediário: planos táticos. Nível operacional: planos operacionais.\nFundamento: Doutrina administrativa — níveis organizacionais e níveis de planejamento.",
       "s": "<table><tr><th>Nível</th><th>Quem</th><th>Plano</th></tr><tr><td>Institucional</td><td>alta administração</td><td>estratégico</td></tr><tr><td><b>Intermediário</b></td><td><b>gerentes</b></td><td><b>tático</b></td></tr><tr><td>Operacional</td><td>supervisores</td><td>operacional</td></tr></table>",
       "fundamentacao_legal": "Doutrina administrativa — níveis organizacionais e níveis de planejamento.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -449,6 +528,16 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Tático no intermediário; estrat. institucional; operacional supervisão."
         }
       ]
     },
@@ -491,13 +580,17 @@ window.BU_TREINO_CICLO1_1112={
       "r": "Missão é a razão de ser (por que existe). Visão é o futuro desejado. Valores são os princípios de conduta.\nFundamento: Doutrina administrativa — elementos do planejamento estratégico.",
       "s": "<table><tr><th>Conceito</th><th>Pergunta</th></tr><tr><td><b>Missão</b></td><td><b>Por que existimos?</b></td></tr><tr><td>Visão</td><td>Aonde queremos chegar?</td></tr><tr><td>Valores</td><td>Em que acreditamos?</td></tr></table>",
       "fundamentacao_legal": "Doutrina administrativa — elementos do planejamento estratégico.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -512,6 +605,16 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Missão = razão de ser; visão = futuro desejado; valores = princípios."
         }
       ]
     },
@@ -551,16 +654,20 @@ window.BU_TREINO_CICLO1_1112={
         "III",
         ""
       ],
-      "r": "Item I certo e item II certo. Item III errado: quanto mais longo o prazo, maior a incerteza, e o prazo mais longo é o do estratégico.\nFundamento: Doutrina administrativa — níveis de planejamento.",
-      "s": "<p><b>I.</b> Certo: estratégico = organização toda.</p><p><b>II.</b> Certo: tático = traduz para as áreas.</p><p><b>III.</b> Errado: prever amanhã é fácil; prever daqui a 5 anos é difícil. Mais incerteza = <b>estratégico</b>.</p>",
+      "r": "I e II corretas. III incorreta: no modelo clássico, horizonte e abrangência maiores do estratégico tendem a trazer mais incerteza.\nFundamento: Doutrina administrativa — níveis de planejamento.",
+      "s": "<p><b>Estratégico:</b> organização toda e maior incerteza típica.</p><p><b>Tático:</b> desdobra por áreas.</p><p><b>Operacional:</b> tarefas e rotinas detalhadas.</p>",
       "fundamentacao_legal": "Doutrina administrativa — níveis de planejamento.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -575,6 +682,18 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "r",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "I e II certas; III falsa. Incerteza tende a ser maior no estratégico, não regra universal de calendário."
         }
       ]
     },
@@ -601,7 +720,7 @@ window.BU_TREINO_CICLO1_1112={
       ],
       "a": 0,
       "x": [
-        "Correta: essa perspectiva reúne pessoas, sistemas de informação e clima, a base das demais.",
+        "Correta: essa perspectiva inclui capital humano, informação e capacidades organizacionais, que sustentam as demais.",
         "Errada: trata dos resultados financeiros ou do uso dos recursos.",
         "Errada: trata de como o público atendido percebe a organização.",
         "Errada: trata dos processos em que a organização precisa ser excelente.",
@@ -615,15 +734,19 @@ window.BU_TREINO_CICLO1_1112={
         "responsabilidade socioambiental"
       ],
       "r": "As quatro perspectivas originais são: financeira, clientes, processos internos, aprendizado e crescimento. Pessoas, sistemas e clima ficam na última.\nFundamento: Kaplan e Norton — Balanced Scorecard, quatro perspectivas.",
-      "s": "<p>Pense numa árvore: <b>aprendizado e crescimento é a raiz</b> (gente treinada e bom sistema). Dela saem os processos, o cliente satisfeito e, no fim, o resultado financeiro.</p><p><b>Regra:</b> falou em <b>treinar pessoas</b>, é aprendizado e crescimento.</p>",
+      "s": "<p><b>Aprendizado e crescimento = raiz.</b> Pessoas capacitadas, sistemas e capacidades organizacionais sustentam processos e resultados.</p>",
       "fundamentacao_legal": "Kaplan e Norton — Balanced Scorecard, quatro perspectivas.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://repositorio.enap.gov.br/items/6e80a529-813b-44f9-9216-13e4c3bb1c8b"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -638,6 +761,18 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Aprendizado e crescimento: capital humano, informacional e organizacional."
         }
       ]
     },
@@ -678,17 +813,20 @@ window.BU_TREINO_CICLO1_1112={
         "carreiras de natureza profissional"
       ],
       "r": "No patrimonialismo, o aparelho do Estado é extensão do poder do soberano e os cargos são considerados prebendas. Corrupção e nepotismo são consequências.\nFundamento: Plano Diretor da Reforma do Aparelho do Estado (1995), cap. 2 — administração pública patrimonialista.",
-      "s": "<p><b>Prebenda</b> = cargo que rende bem e dá pouco trabalho, ganho por favor.</p><p>É o prefeito que dá emprego ao sobrinho como se a prefeitura fosse a casa dele.</p>",
+      "s": "<p><b>Prebenda = cargo distribuído como favor pessoal.</b> No patrimonialismo, o governante mistura o patrimônio público com seus interesses privados.</p>",
       "fundamentacao_legal": "Plano Diretor da Reforma do Aparelho do Estado (1995), cap. 2 — administração pública patrimonialista.",
       "fontes_de_revisao": [
-        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411"
+        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411",
+        "https://www.anfip.org.br/wp-content/uploads/2020/09/RA-PLANO-DIRETOR-REFORMA-ESTADO-1995.pdf"
       ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -703,6 +841,17 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "No patrimonialismo, cargos tratados como prebendas/favores do soberano, não necessariamente pouco trabalho."
         }
       ]
     },
@@ -746,14 +895,17 @@ window.BU_TREINO_CICLO1_1112={
       "s": "<p>Lembre de <b>FIP</b>: <b>F</b>ormalismo, <b>I</b>mpessoalidade e <b>P</b>rofissionalismo, mais a hierarquia.</p><p><b>Pegadinha:</b> trocar <i>im</i>pessoalidade por pessoalidade. Leia o prefixo.</p>",
       "fundamentacao_legal": "Max Weber — tipo ideal de burocracia; Plano Diretor da Reforma do Aparelho do Estado (1995), cap. 2.",
       "fontes_de_revisao": [
-        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411"
+        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411",
+        "https://www.anfip.org.br/wp-content/uploads/2020/09/RA-PLANO-DIRETOR-REFORMA-ESTADO-1995.pdf"
       ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -768,6 +920,16 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Modelo ideal burocrático: hierarquia, impessoalidade e formalismo."
         }
       ]
     },
@@ -810,13 +972,17 @@ window.BU_TREINO_CICLO1_1112={
       "r": "As disfunções da burocracia são efeitos imprevistos do modelo: apego excessivo às regras, excesso de papelório, resistência a mudanças, entre outros.\nFundamento: Robert Merton — disfunções da burocracia.",
       "s": "<p>É o atendente que nega o pedido porque falta uma cópia que não serve para nada: a <b>regra virou o objetivo</b>.</p><p><b>Disfunção</b> = defeito que apareceu na prática, não o que Weber queria.</p>",
       "fundamentacao_legal": "Robert Merton — disfunções da burocracia.",
-      "fontes_de_revisao": [],
+      "fontes_de_revisao": [
+        "https://www.anfip.org.br/wp-content/uploads/2020/09/RA-PLANO-DIRETOR-REFORMA-ESTADO-1995.pdf"
+      ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -831,6 +997,16 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Apego excessivo a regulamentos é disfunção, não objetivo do modelo."
         }
       ]
     },
@@ -857,7 +1033,7 @@ window.BU_TREINO_CICLO1_1112={
       ],
       "a": 0,
       "x": [
-        "Correta: o DASP conduziu a modernização administrativa, com concurso e mérito.",
+        "Correta: o DASP, criado em 1938, foi marco da reforma burocrática de Vargas, com racionalização e mérito.",
         "Errada: o MARE é de 1995 e conduziu a reforma gerencial.",
         "Errada: é de 1979 e buscava simplificar a burocracia já instalada.",
         "Errada: é ligado à reforma dos anos 1990.",
@@ -874,14 +1050,17 @@ window.BU_TREINO_CICLO1_1112={
       "s": "<table><tr><th>Época</th><th>Marco</th><th>Modelo</th></tr><tr><td><b>Anos 1930</b></td><td><b>DASP</b></td><td><b>burocrático</b></td></tr><tr><td>1967</td><td>Decreto-Lei nº 200</td><td>ensaio do gerencial</td></tr><tr><td>1995</td><td>Plano Diretor / MARE</td><td>gerencial</td></tr></table>",
       "fundamentacao_legal": "Plano Diretor da Reforma do Aparelho do Estado (1995), cap. 3 — a reforma do DASP.",
       "fontes_de_revisao": [
-        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411"
+        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411",
+        "https://www.anfip.org.br/wp-content/uploads/2020/09/RA-PLANO-DIRETOR-REFORMA-ESTADO-1995.pdf"
       ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -896,6 +1075,17 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "DASP (1938), modelo burocrático; MARE (1995), programa de desburocratização (1979)."
         }
       ]
     },
@@ -926,7 +1116,7 @@ window.BU_TREINO_CICLO1_1112={
         "Errada: a diretriz era descentralizar.",
         "Errada: publicização é termo da reforma de 1995.",
         "Errada: as organizações sociais vieram com a reforma dos anos 1990 (Lei nº 9.637/1998).",
-        "Correta: transferiu atividades à Administração indireta, em busca de mais agilidade."
+        "Correta: o art. 10 do DL 200 prevê ampla descentralização da execução das atividades, inclusive por administração indireta e outros planos previstos em lei."
       ],
       "err": [
         "extinção",
@@ -936,18 +1126,21 @@ window.BU_TREINO_CICLO1_1112={
         ""
       ],
       "r": "O Decreto-Lei nº 200/1967 traz a descentralização entre os princípios fundamentais (art. 6º, III) e determina que a execução das atividades seja amplamente descentralizada (art. 10). O Plano Diretor de 1995 o descreve como um primeiro momento da administração gerencial no Brasil.\nFundamento: Decreto-Lei nº 200/1967, art. 6º, III, e art. 10; Plano Diretor da Reforma do Aparelho do Estado (1995), cap. 3.",
-      "s": "<p>1967 = <b>passar o serviço para fora do centro</b>: autarquias, fundações, empresas públicas e sociedades de economia mista.</p><p><b>Pegadinha:</b> publicização e organização social são dos anos <b>1990</b>, não de 1967.</p>",
+      "s": "<p>1967 = <b>descentralizar a execução</b>. Art. 10: dentro da Administração Federal; para unidades federadas mediante convênios; e para a órbita privada mediante contratos ou concessões.</p><p>Publicização e organizações sociais são marcos dos anos 1990.</p>",
       "fundamentacao_legal": "Decreto-Lei nº 200/1967, art. 6º, III, e art. 10; Plano Diretor da Reforma do Aparelho do Estado (1995), cap. 3.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0200.htm",
-        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411"
+        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411",
+        "https://www.anfip.org.br/wp-content/uploads/2020/09/RA-PLANO-DIRETOR-REFORMA-ESTADO-1995.pdf"
       ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -962,6 +1155,18 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "DL 200 arts. 6º III e 10: descentralização em três planos; não só indireta."
         }
       ]
     },
@@ -991,7 +1196,7 @@ window.BU_TREINO_CICLO1_1112={
         "Errada: é onde se definem leis e políticas públicas, como a cúpula dos Poderes.",
         "Errada: são as que só o Estado realiza, como fiscalizar e policiar.",
         "Correta: o Estado atua junto com organizações privadas e públicas não estatais.",
-        "Errada: reúne as empresas estatais voltadas ao lucro.",
+        "Errada: produção para o mercado é o setor de produção de bens e serviços de natureza econômica; não se define apenas pela busca de lucro.",
         "Errada: não é um dos quatro setores do Plano; essas tarefas estão nas atividades exclusivas."
       ],
       "err": [
@@ -1002,17 +1207,20 @@ window.BU_TREINO_CICLO1_1112={
         "regulação e fiscalização"
       ],
       "r": "O Plano divide o aparelho do Estado em quatro setores: núcleo estratégico, atividades exclusivas, serviços não exclusivos e produção de bens e serviços para o mercado.\nFundamento: Plano Diretor da Reforma do Aparelho do Estado (1995), cap. 5 — setores do Estado.",
-      "s": "<p>Pergunte: <b>particular também pode fazer?</b></p><p>Hospital, universidade e museu: pode. Então é <b>não exclusivo</b>.</p><p>Polícia e cobrança de imposto: só o Estado. Então é <b>exclusivo</b>.</p>",
+      "s": "<p>Hospital, universidade e museu: podem ser ofertados pelo Estado e por outras organizações. <b>Serviços não exclusivos.</b></p><p>Regulação e poder de polícia: atividades exclusivas no esquema do PDRAE.</p>",
       "fundamentacao_legal": "Plano Diretor da Reforma do Aparelho do Estado (1995), cap. 5 — setores do Estado.",
       "fontes_de_revisao": [
-        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411"
+        "https://edisciplinas.usp.br/mod/resource/view.php?id=2200411",
+        "https://www.anfip.org.br/wp-content/uploads/2020/09/RA-PLANO-DIRETOR-REFORMA-ESTADO-1995.pdf"
       ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1027,6 +1235,18 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Setor de serviços não exclusivos no PDRAE; produção para mercado não é definida apenas por lucro."
         }
       ]
     },
@@ -1067,17 +1287,20 @@ window.BU_TREINO_CICLO1_1112={
         ""
       ],
       "r": "Gerencialismo puro: contribuinte, economia e eficiência. Consumerism: cliente ou consumidor, qualidade e efetividade. PSO: cidadão, equidade e accountability.\nFundamento: Fernando Luiz Abrucio — O impacto do modelo gerencial na Administração Pública (Cadernos ENAP).",
-      "s": "<table><tr><th>Vertente</th><th>Enxerga</th><th>Quer</th></tr><tr><td>Puro</td><td>contribuinte</td><td>gastar menos</td></tr><tr><td>Consumerism</td><td>cliente</td><td>qualidade</td></tr><tr><td><b>PSO</b></td><td><b>cidadão</b></td><td><b>equidade e participação</b></td></tr></table><p>A DPE-AM de 2023 cobrou o nome dessas três espécies.</p>",
+      "s": "<table><tr><th>Vertente</th><th>Destinatário</th><th>Ênfase</th></tr><tr><td>Gerencialismo puro</td><td>contribuinte</td><td>economia e eficiência</td></tr><tr><td>Consumerism</td><td>cliente/consumidor</td><td>qualidade</td></tr><tr><td><b>PSO</b></td><td><b>cidadão</b></td><td>equidade e participação</td></tr></table>",
       "fundamentacao_legal": "Fernando Luiz Abrucio — O impacto do modelo gerencial na Administração Pública (Cadernos ENAP).",
       "fontes_de_revisao": [
-        "https://bresserpereira.org.br/documents/mare/Terceiros-Papers/96-Abrucio,Fernando.pdf"
+        "https://bresserpereira.org.br/documents/mare/Terceiros-Papers/96-Abrucio,Fernando.pdf",
+        "https://repositorio.enap.gov.br/items/8bb3c31e-0000-48d4-abc9-211184fd4434"
       ],
       "status_legislativo": "nao_se_aplica",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-1-1-2/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1092,6 +1315,17 @@ window.BU_TREINO_CICLO1_1112={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "fontes_de_revisao",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Abrucio: PSO = cidadão; consumerism = cliente/consumidor; gerencialismo puro = contribuinte."
         }
       ]
     }

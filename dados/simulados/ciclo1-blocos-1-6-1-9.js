@@ -5,10 +5,12 @@ window.BU_TREINO_CICLO1_1619={
   "autoria": "Claude",
   "origem": "autoral",
   "corte_legislativo": "2026-10-30",
-  "status": "em_revisao_cruzada",
+  "status": "validado",
   "auditoria": {
     "revisor": "ChatGPT",
-    "status": "pendente"
+    "status": "aprovada",
+    "data": "2026-12-30",
+    "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
   },
   "textos": {},
   "ordem": [
@@ -92,7 +94,7 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "a": 1,
       "x": [
-        "Errada: a impessoalidade só aparece na lei estadual (LC-AM 01/1990, art. 2º).",
+        "Errada: impessoalidade está no rol institucional da LC-AM 01/1990, art. 2º, mas não no rol específico do art. 134, § 4º, da CF (é princípio geral da Administração no art. 37).",
         "Correta: art. 134, § 4º, da Constituição.",
         "Errada: inamovibilidade é garantia do membro, não princípio da instituição.",
         "Errada: vitaliciedade não é princípio nem garantia do defensor.",
@@ -113,10 +115,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -131,6 +135,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "CF art. 134 §4º: unidade, indivisibilidade, independência funcional; LC-AM acrescenta impessoalidade."
         }
       ]
     },
@@ -159,7 +173,7 @@ window.BU_TREINO_CICLO1_1619={
       "x": [
         "Errada: vitaliciedade é garantia de magistrados e membros do Ministério Público.",
         "Errada: o art. 134 não traz essa garantia aos integrantes da carreira.",
-        "Errada: disponibilidade é situação funcional, não garantia.",
+        "Errada: disponibilidade não é a garantia expressamente prevista no art. 134, § 1º.",
         "Correta: art. 134, § 1º, da Constituição.",
         "Errada: a Constituição não prevê estabilidade imediata."
       ],
@@ -178,10 +192,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -196,6 +212,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Inamovibilidade é a garantia expressa no §1º; vitaliciedade não se aplica."
         }
       ]
     },
@@ -222,7 +248,7 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "a": 0,
       "x": [
-        "Correta: art. 134, § 2º, da Constituição.",
+        "Correta: art. 134, § 2º: iniciativa própria, nos limites da LDO e observância do art. 99, § 2º.",
         "Errada: o limite expresso é o da lei de diretrizes orçamentárias.",
         "Errada: a iniciativa é da Defensoria, por força de sua autonomia.",
         "Errada: o Tribunal cuida da proposta do Judiciário.",
@@ -236,17 +262,19 @@ window.BU_TREINO_CICLO1_1619={
         "à Assembleia Legislativa"
       ],
       "r": "As Defensorias Estaduais têm autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária dentro dos limites da LDO (CF, art. 134, § 2º).\nFundamento: Constituição Federal, art. 134, § 2º.",
-      "s": "<p>A Defensoria <b>faz a própria lista de gastos</b>, mas respeita o teto que a <b>LDO</b> marcou.</p>",
+      "s": "<p><b>Própria Defensoria propõe</b> dentro dos limites da LDO, observada a regra constitucional do art. 99, § 2º.</p>",
       "fundamentacao_legal": "Constituição Federal, art. 134, § 2º.",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -261,6 +289,17 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Iniciativa da própria Defensoria, limites LDO e art. 99 §2º."
         }
       ]
     },
@@ -308,10 +347,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -326,6 +367,15 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "LC 80 art. 3º-A III objetivo; art. 3º princípios; art. 4º funções."
         }
       ]
     },
@@ -352,7 +402,7 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "a": 4,
       "x": [
-        "Errada: a via extrajudicial vem primeiro, não em segundo plano.",
+        "Errada: a solução extrajudicial recebe prioridade, não caráter subsidiário.",
         "Errada: a lei trata a solução extrajudicial como prioridade, não exceção.",
         "Errada: a Defensoria também atua em juízo.",
         "Errada: a lei usa \"prioritariamente\".",
@@ -365,18 +415,20 @@ window.BU_TREINO_CICLO1_1619={
         "facultativamente",
         ""
       ],
-      "r": "A Defensoria deve buscar primeiro o acordo, por mediação, conciliação, arbitragem e outras técnicas (art. 4º, II).\nFundamento: Lei Complementar nº 80/1994, art. 4º, II.",
-      "s": "<p><b>Primeiro conversa, depois processa.</b></p><p>Palavra que cai: <b>PRIORITARIAMENTE</b>.</p>",
+      "r": "Art. 4º, II: promover prioritariamente solução extrajudicial por mediação, conciliação, arbitragem e outras técnicas, sem excluir atuação judicial.\nFundamento: Lei Complementar nº 80/1994, art. 4º, II.",
+      "s": "<p><b>Prioritariamente</b>, não exclusivamente: favorecer composição extrajudicial quando adequada, sem exigir tentativa prévia em todos os casos.</p>",
       "fundamentacao_legal": "Lei Complementar nº 80/1994, art. 4º, II.",
       "fontes_de_revisao": [
         "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -391,6 +443,18 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "r",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 4º II: priorização extrajudicial não exige tentativa prévia em toda situação."
         }
       ]
     },
@@ -431,17 +495,19 @@ window.BU_TREINO_CICLO1_1619={
         "ação monitória"
       ],
       "r": "O acordo referendado pelo Defensor pode ser executado diretamente, como título executivo extrajudicial (art. 4º, § 4º).\nFundamento: Lei Complementar nº 80/1994, art. 4º, § 4º.",
-      "s": "<p>Acordo assinado com o Defensor: se o outro não paga, <b>já pode cobrar</b>, sem começar do zero.</p><p><b>Extra</b>judicial = feito <b>fora</b> do juiz.</p>",
+      "s": "<p>Acordo <b>referendado</b> pelo Defensor Público: título executivo extrajudicial, inclusive com pessoa jurídica de direito público.</p>",
       "fundamentacao_legal": "Lei Complementar nº 80/1994, art. 4º, § 4º.",
       "fontes_de_revisao": [
         "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -456,6 +522,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Acordo referendado pelo Defensor é título extrajudicial, inclusive pessoa jurídica pública."
         }
       ]
     },
@@ -503,10 +579,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -521,6 +599,15 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 4º §2º: inclusive pessoas jurídicas de direito público."
         }
       ]
     },
@@ -561,17 +648,19 @@ window.BU_TREINO_CICLO1_1619={
         "aprovação no estágio probatório"
       ],
       "r": "Capacidade postulatória é o poder de pedir em juízo. Para o Defensor, decorre exclusivamente da nomeação e da posse no cargo público (art. 4º, § 6º).\nFundamento: Lei Complementar nº 80/1994, art. 4º, § 6º.",
-      "s": "<p>Tomou posse, já pode peticionar. <b>Não depende da OAB</b> nem de procuração para isso.</p><p>Palavra que cai: <b>EXCLUSIVAMENTE</b>.</p>",
+      "s": "<p>Capacidade postulatória do Defensor: <b>nomeação + posse</b>. Não depende de inscrição na OAB. Distinga capacidade de exigência de poderes especiais para atos específicos.</p>",
       "fundamentacao_legal": "Lei Complementar nº 80/1994, art. 4º, § 6º.",
       "fontes_de_revisao": [
         "https://www2.camara.leg.br/legin/fed/leicom/1994/leicomplementar-80-12-janeiro-1994-363035-normaatualizada-pl.html"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -586,6 +675,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Capacidade pela nomeação/posse; distinta de poderes especiais para determinados atos."
         }
       ]
     },
@@ -633,10 +732,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -651,6 +752,15 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 4º-A V: defensores distintos em interesses antagônicos."
         }
       ]
     },
@@ -698,10 +808,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -716,6 +828,15 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 4º §8º: comunicar DPG, que decide e se for o caso indica outro."
         }
       ]
     },
@@ -763,10 +884,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -781,6 +904,15 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "LC 80 art. 2º lista União, DF e Territórios, Estados; não municípios."
         }
       ]
     },
@@ -821,17 +953,19 @@ window.BU_TREINO_CICLO1_1619={
         "controle externo"
       ],
       "r": "Administração superior: Defensoria Pública-Geral, Subdefensoria, Conselho Superior, Corregedoria-Geral e Escola Superior (incluída pela LC nº 267/2024).\nFundamento: Lei Complementar Estadual nº 01/1990, art. 7º, I, \"d\".",
-      "s": "<table><tr><th>Tipo</th><th>Quem</th></tr><tr><td><b>Administração superior</b></td><td>DPG, Subdefensoria, Conselho, <b>Corregedoria</b>, Escola Superior</td></tr><tr><td>Atuação</td><td>1ª e 2ª Instância, Núcleos</td></tr><tr><td>Execução</td><td>os Defensores</td></tr><tr><td>Auxiliares</td><td>Ouvidoria, servidores, estagiários</td></tr></table>",
+      "s": "<table><tr><th>Tipo</th><th>Quem</th></tr><tr><td>Administração superior</td><td>DPG, Subdefensoria, Conselho, <b>Corregedoria</b>, Escola Superior</td></tr><tr><td>Atuação</td><td>1ª e 2ª Instância, Núcleos</td></tr><tr><td>Execução</td><td>Defensores</td></tr><tr><td>Auxiliares</td><td>Ouvidoria, servidores, estagiários e residentes jurídicos</td></tr></table>",
       "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 7º, I, \"d\".",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/796"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -846,6 +980,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "LC 01 art. 7º I d Corregedoria administração superior; enumeração auxiliar inclui residentes."
         }
       ]
     },
@@ -893,10 +1037,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -911,6 +1057,15 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 7º II c Núcleos; Escola Superior mudou enquadramento pela LC 267/2024."
         }
       ]
     },
@@ -951,17 +1106,19 @@ window.BU_TREINO_CICLO1_1619={
         "40"
       ],
       "r": "Art. 8º: nomeado pelo Governador, dentre membros estáveis e maiores de 35 anos, em lista tríplice, para mandato de 2 anos, permitida uma recondução.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 8º.",
-      "s": "<p><b>Números do DPG:</b> <b>35</b> anos · lista de <b>3</b> · mandato de <b>2</b> anos · <b>1</b> recondução.</p>",
+      "s": "<p><b>Mais de 35</b> anos (não 35 completos exatos), estabilidade na carreira, lista tríplice, mandato de 2 anos e uma recondução.</p>",
       "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 8º.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/796"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -976,6 +1133,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "LC 01 art. 8º: membros estáveis e maiores de 35 anos; lista tríplice e mandato 2 anos."
         }
       ]
     },
@@ -1004,7 +1171,7 @@ window.BU_TREINO_CICLO1_1619={
       "x": [
         "Errada: é competência do Primeiro Subdefensor (art. 10, III).",
         "Errada: é competência do Conselho Superior (art. 18, IV).",
-        "Correta: art. 10-A, II, incluído pela LC nº 267/2024.",
+        "Correta: art. 10-A, II, incluído pela LC 267/2024: coordenar e controlar os serviços situados na Capital, dando ciência ao DPG.",
         "Errada: é competência da Corregedoria-Geral (art. 20, I).",
         "Errada: é competência do Defensor Público-Geral (art. 9º, XX)."
       ],
@@ -1023,10 +1190,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1041,6 +1210,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 10-A II: Segundo Subdefensor controla serviços na Capital; Primeiro no interior (art. 10 III). C confirmada."
         }
       ]
     },
@@ -1088,10 +1267,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1106,6 +1287,15 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 18 I poder normativo do Conselho; demais competências específicas não se confundem."
         }
       ]
     },
@@ -1146,17 +1336,19 @@ window.BU_TREINO_CICLO1_1619={
         "Secretaria de Estado da Fazenda"
       ],
       "r": "O DPG administra; o Conselho Superior, em conjunto com a Corregedoria-Geral, fiscaliza (art. 6º, § 2º).\nFundamento: Lei Complementar Estadual nº 01/1990, art. 6º, § 2º.",
-      "s": "<p><b>Quem gasta não fiscaliza.</b></p><p>DPG <b>administra</b>; Conselho + Corregedoria <b>fiscalizam</b>.</p>",
+      "s": "<p><b>FUNDEP:</b> DPG administra; Conselho Superior com a Corregedoria-Geral fiscaliza as despesas autorizadas.</p>",
       "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 6º, § 2º.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/796"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1171,6 +1363,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 6º §2º: DPG administra FUNDEP; Conselho com Corregedoria fiscaliza despesas autorizadas."
         }
       ]
     },
@@ -1198,7 +1400,7 @@ window.BU_TREINO_CICLO1_1619={
       "a": 0,
       "x": [
         "Correta: art. 19, § 2º.",
-        "Errada: maioria simples é a regra geral das deliberações, não a deste caso.",
+        "Errada: art. 15 traz regra geral de maioria simples, presente maioria absoluta; este caso exige 2/3 (art. 19, § 2º).",
         "Errada: maioria absoluta é exigida nas decisões disciplinares (art. 18, § 2º).",
         "Errada: a lei exige dois terços.",
         "Errada: a lei não exige unanimidade."
@@ -1211,17 +1413,19 @@ window.BU_TREINO_CICLO1_1619={
         "todos os membros"
       ],
       "r": "Destituir o Corregedor-Geral exige proposta do DPG e voto de dois terços do Conselho Superior (art. 19, § 2º).\nFundamento: Lei Complementar Estadual nº 01/1990, art. 19, § 2º.",
-      "s": "<table><tr><th>Decisão do Conselho</th><th>Voto</th></tr><tr><td>Regra geral</td><td>maioria simples</td></tr><tr><td>Disciplinar</td><td>maioria absoluta</td></tr><tr><td><b>Destituir o Corregedor</b></td><td><b>2/3</b></td></tr><tr><td>Remoção por interesse público</td><td>2/3</td></tr></table>",
+      "s": "<table><tr><th>Decisão</th><th>Quórum</th></tr><tr><td>Regra geral (art. 15)</td><td>maioria simples, presente maioria absoluta</td></tr><tr><td>Disciplinar (art. 18 §2º)</td><td>maioria absoluta</td></tr><tr><td><b>Destituição do Corregedor</b></td><td><b>2/3</b> e proposta DPG</td></tr><tr><td>Remoção, disponibilidade ou aposentadoria por interesse público</td><td>2/3, ampla defesa</td></tr></table>",
       "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 19, § 2º.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/796"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1236,6 +1440,17 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 19 §2º: proposta DPG e 2/3 Conselho; maioria simples art. 15, disciplinar maioria absoluta art. 18 §2º."
         }
       ]
     },
@@ -1276,17 +1491,19 @@ window.BU_TREINO_CICLO1_1619={
         "cinco"
       ],
       "r": "Art. 4º: é necessitado quem não pode pagar custas e honorários sem prejuízo do sustento e, ainda, quem percebe até três salários mínimos mensais.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 4º, § 1º.",
-      "s": "<p>Na lei do Amazonas: ganha até <b>3 salários mínimos</b>, já é necessitado.</p>",
+      "s": "<p>LC-AM 01, art. 4º §1º: até <b>3 salários mínimos mensais</b>. Não é único critério: caput e §3º preveem outras hipóteses.</p>",
       "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 4º, § 1º.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/796"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1301,6 +1518,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 4º §1º: até três salários mínimos mensais; critério não único (§3º e caput)."
         }
       ]
     },
@@ -1348,10 +1575,12 @@ window.BU_TREINO_CICLO1_1619={
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1366,6 +1595,15 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Lei 4.077 art. 3º VII: vertical classe subsequente, horizontal padrão na mesma classe."
         }
       ]
     },
@@ -1406,17 +1644,19 @@ window.BU_TREINO_CICLO1_1619={
         "36"
       ],
       "r": "Horizontal: 24 meses no padrão. Vertical: 36 meses no último padrão da classe.\nFundamento: Lei Estadual nº 4.077/2014, art. 22, I.",
-      "s": "<table><tr><th>Progressão</th><th>Tempo</th></tr><tr><td><b>Horizontal</b></td><td><b>24 meses</b></td></tr><tr><td>Vertical</td><td>36 meses</td></tr><tr><td>Estágio probatório</td><td>36 meses</td></tr></table><p>A primeira horizontal é automática após a aprovação no estágio.</p>",
+      "s": "<p><b>Horizontal:</b> 24 meses no padrão; primeira automática ao aprovar estágio.</p><p><b>Vertical:</b> 36 meses no último padrão da classe. Ambas têm demais critérios cumulativos na lei.</p>",
       "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 22, I.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1431,6 +1671,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 22 I: 24 meses, primeira automática após estágio aprovado; critérios cumulativos."
         }
       ]
     },
@@ -1458,7 +1708,7 @@ window.BU_TREINO_CICLO1_1619={
       "a": 1,
       "x": [
         "Errada: 40 horas é a exigência do nível fundamental.",
-        "Correta: art. 25, II, \"b\".",
+        "Correta: art. 25, II, b: 60 horas no interstício, fracionáveis em até três cursos de no mínimo 20 horas.",
         "Errada: 80 horas é a exigência do nível superior.",
         "Errada: a lei não prevê essa carga.",
         "Errada: a lei não prevê essa carga."
@@ -1471,17 +1721,19 @@ window.BU_TREINO_CICLO1_1619={
         "120"
       ],
       "r": "Superior: 80 horas. Médio: 60 horas. Fundamental: 40 horas (art. 25, II).\nFundamento: Lei Estadual nº 4.077/2014, art. 25, II, \"b\".",
-      "s": "<p>Vai de <b>20 em 20</b>: fundamental <b>40</b>, <b>médio 60</b>, superior <b>80</b>. O seu cargo é de nível médio: <b>60</b>.</p>",
+      "s": "<p>Fundamental 40h; <b>médio 60h</b> (até 3 cursos de 20h ou mais); superior 80h. Capacitação no interstício, com demais critérios de progressão.</p>",
       "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 25, II, \"b\".",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1496,6 +1748,17 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 25 II b: 60h no interstício, até três cursos de pelo menos 20h. B confirmada."
         }
       ]
     },
@@ -1536,17 +1799,19 @@ window.BU_TREINO_CICLO1_1619={
         "dez"
       ],
       "r": "Mais de cinco faltas injustificadas no período avaliado impede a evolução (art. 19, I, \"a\").\nFundamento: Lei Estadual nº 4.077/2014, art. 19, I, \"a\".",
-      "s": "<p>Com <b>5</b> faltas ainda evolui; com a <b>6ª</b>, não. A lei diz <b>\"mais de cinco\"</b>.</p>",
+      "s": "<p><b>Mais de cinco faltas</b> injustificadas impede evolução. Com até cinco, esse impedimento específico não incide, mas os demais requisitos ainda precisam ser atendidos.</p>",
       "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 19, I, \"a\".",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1561,6 +1826,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 19 I a: mais de cinco faltas injustificadas impede; até cinco não é garantia de evolução."
         }
       ]
     },
@@ -1588,7 +1863,7 @@ window.BU_TREINO_CICLO1_1619={
       "a": 0,
       "x": [
         "Correta: art. 50, caput.",
-        "Errada: o Governador nomeia o Defensor Público-Geral, não os comissionados.",
+        "Errada: embora o Governador nomeie o DPG segundo LC-AM 01, o art. 50 da Lei 4.077 atribui nomeação/exoneração dos comissionados ao DPG.",
         "Errada: a lei não dá essa competência ao Conselho.",
         "Errada: ele apenas indica nomes para os cargos que lhe são subordinados (art. 52, parágrafo único).",
         "Errada: a competência é do Defensor Público-Geral."
@@ -1601,17 +1876,19 @@ window.BU_TREINO_CICLO1_1619={
         "Primeiro Subdefensor Público-Geral"
       ],
       "r": "Nomeação e exoneração de comissionados: ato do Defensor Público-Geral (art. 50). O cargo tem natureza de direção, chefia e assessoramento.\nFundamento: Lei Estadual nº 4.077/2014, art. 50.",
-      "s": "<p>Falou em <b>pessoal</b> da Defensoria (nomear, exonerar, autorizar hora extra), pense primeiro no <b>Defensor Público-Geral</b>.</p>",
+      "s": "<p>Na Lei 4.077, art. 50, <b>DPG nomeia e exonera</b> ocupantes de cargos em comissão. Não confunda com a nomeação de membros da administração superior por normas próprias.</p>",
       "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 50.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1626,6 +1903,17 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 50: DPG nomeia/exonera cargos em comissão; outros requisitos e indicações não deslocam competência."
         }
       ]
     },
@@ -1666,17 +1954,19 @@ window.BU_TREINO_CICLO1_1619={
         ""
       ],
       "r": "Função gratificada: só servidor efetivo, para chefia ou supervisão, por designação do Defensor Público-Geral (art. 52).\nFundamento: Lei Estadual nº 4.077/2014, art. 52.",
-      "s": "<table><tr><th></th><th>Quem pode</th></tr><tr><td>Cargo em comissão</td><td>efetivo ou pessoa de fora</td></tr><tr><td><b>Função gratificada</b></td><td><b>só efetivo</b></td></tr></table>",
+      "s": "<p><b>Função gratificada:</b> exclusiva dos efetivos, encargos de chefia/supervisão, designados pelo DPG.</p><p><b>Cargo em comissão:</b> regras próprias e percentuais de reserva; natureza de direção, chefia, assessoramento.</p>",
       "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 52.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1691,6 +1981,16 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "s",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 52: função gratificada exclusiva de efetivos, chefia ou supervisão; comissão tem regras próprias."
         }
       ]
     },
@@ -1707,7 +2007,7 @@ window.BU_TREINO_CICLO1_1619={
       "bloco": "inst4077",
       "grupo": "basicas",
       "dificuldade": "basica a intermediaria (estimada)",
-      "e": "Em relação às ordens superiores, é dever do servidor, nos termos da Lei Estadual nº 4.077/2014,",
+      "e": "Em relação às ordens superiores, a redação literal do art. 48, III, da Lei Estadual nº 4.077/2014 estabelece o dever de",
       "o": [
         "cumpri-las, sem representar, ainda que manifestamente ilegais.",
         "cumpri-las, representando quando manifestamente ilegais.",
@@ -1730,18 +2030,20 @@ window.BU_TREINO_CICLO1_1619={
         "submetê-las previamente",
         "sempre que delas discordar"
       ],
-      "r": "Regra: cumprir. Exceção: ordem manifestamente ilegal, caso em que o servidor representa (art. 48, III).\nFundamento: Lei Estadual nº 4.077/2014, art. 48, III.",
-      "s": "<p><b>Representar</b> = comunicar formalmente a ilegalidade.</p><p>Ordem chata: cumpre. Ordem <b>claramente ilegal</b>: representa.</p>",
+      "r": "A lei exige cumprimento de ordens superiores e representação quando manifestamente ilegais. A questão cobra a literalidade; isso não autoriza executar um ato ilícito.\nFundamento: Lei Estadual nº 4.077/2014, art. 48, III.",
+      "s": "<p>Literalidade do art. 48, III: cumprimento de ordens superiores, <b>representando quando manifestamente ilegais</b>. Não interprete isso como autorização para praticar ato ilícito.</p>",
       "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 48, III.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1756,6 +2058,18 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "s",
+            "r",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 48 III: redação literal cumprimento de ordens superiores, representando quando manifestamente ilegais; não autoriza execução de ilegalidade. Re-resolvida B."
         }
       ]
     },
@@ -1772,7 +2086,7 @@ window.BU_TREINO_CICLO1_1619={
       "bloco": "inst4077",
       "grupo": "basicas",
       "dificuldade": "basica a intermediaria (estimada)",
-      "e": "A Lei Estadual nº 4.077/2014 veda a nomeação, para cargo em comissão, de parentes de membros da Defensoria Pública, consanguíneos ou afins, até o",
+      "e": "Segundo a regra geral do art. 51, caput, da Lei Estadual nº 4.077/2014, é vedada a nomeação para cargo em comissão de parentes de membros da Defensoria Pública, consanguíneos ou afins, até o",
       "o": [
         "primeiro grau.",
         "segundo grau.",
@@ -1785,7 +2099,7 @@ window.BU_TREINO_CICLO1_1619={
         "Errada: a vedação vai além.",
         "Errada: a vedação vai além.",
         "Errada: terceiro grau é o limite da Súmula Vinculante nº 13 do STF; esta lei é mais rígida.",
-        "Correta: art. 51, caput.",
+        "Correta: art. 51, caput, até quarto grau; o parágrafo único prevê flexibilização no ingresso exclusivamente por concurso administrativo da DPE-AM, vedada chefia imediata por parente até quarto grau.",
         "Errada: a lei para no quarto grau."
       ],
       "err": [
@@ -1795,18 +2109,20 @@ window.BU_TREINO_CICLO1_1619={
         "",
         "quinto"
       ],
-      "r": "Art. 51: vedação até o 4º grau, consanguíneos ou afins.\nFundamento: Lei Estadual nº 4.077/2014, art. 51.",
-      "s": "<p>💭 A <b>Súmula Vinculante 13</b> do STF fala em <b>3º grau</b>. A <b>Lei 4.077</b> foi além: <b>4º grau</b> (pega até primo).</p><p>Se o enunciado citar a Lei 4.077, marque <b>quarto</b>.</p>",
+      "r": "Art. 51: quarto grau, consanguíneos ou afins; o parágrafo único permite flexibilização no ingresso exclusivamente por concurso público administrativo, nunca para chefia imediata por parente até quarto grau.\nFundamento: Lei Estadual nº 4.077/2014, art. 51.",
+      "s": "<p><b>SV 13:</b> até 3º grau. <b>Lei 4.077, art. 51:</b> até 4º grau, inclusive primo. Exceção do parágrafo único para ingresso exclusivamente por concurso administrativo; jamais chefia imediata por parente até 4º.</p>",
       "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 51.",
       "fontes_de_revisao": [
         "https://sapl.al.am.leg.br/norma/8531"
       ],
       "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
-      "data_ultima_revisao": "2026-12-29",
+      "data_ultima_revisao": "2026-12-30",
       "revisao_cruzada": {
-        "status": "pendente",
-        "revisor": "ChatGPT"
+        "status": "aprovada",
+        "revisor": "ChatGPT",
+        "data": "2026-12-30",
+        "parecer": "auditoria/simulados/ciclo1-blocos-1-6-1-9/PARECER-CHATGPT.md"
       },
       "historico_revisoes": [
         {
@@ -1821,6 +2137,19 @@ window.BU_TREINO_CICLO1_1619={
             "s"
           ],
           "resumo": "Elaboração autoral no padrão das provas DPE-AM 2022 e 2023, conferida com o texto no corte de 30/10/2026. Revisão cruzada do ChatGPT pendente."
+        },
+        {
+          "data": "2026-12-30",
+          "autor": "ChatGPT",
+          "campos": [
+            "e",
+            "x",
+            "s",
+            "r",
+            "revisao_cruzada",
+            "data_ultima_revisao"
+          ],
+          "resumo": "Art. 51 caput: quarto grau; ressalva do parágrafo único para ingresso por concurso administrativo, sem chefia imediata por parente. Re-resolvida D."
         }
       ]
     }

@@ -54,7 +54,7 @@ Segundo o princípio da anualidade, o orçamento público deve
 
 ## dpe27-ciclo1-claude-030
 
-Nos termos da Constituição Federal, a lei orçamentária anual compreenderá, além do orçamento fiscal e do orçamento de investimento das empresas estatais, o orçamento
+Nos termos da Constituição Federal, a lei orçamentária anual compreenderá, além do orçamento fiscal e do orçamento de investimento das empresas em que a União detenha direta ou indiretamente maioria do capital social com direito a voto, o orçamento
 
 - (A) das despesas de capital.
 - (B) da seguridade social.

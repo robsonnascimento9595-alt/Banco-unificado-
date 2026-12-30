@@ -74,10 +74,10 @@ O estilo de liderança em que o líder tem participação mínima e o grupo deci
 
 ## dpe27-ciclo1-claude-024
 
-Segundo a teoria dos traços, a liderança é explicada
+Na abordagem clássica da teoria dos traços, a liderança é explicada
 
 - (A) por comportamentos aprendidos.
 - (B) pela maturidade dos liderados.
-- (C) por qualidades inatas do líder.
+- (C) por traços pessoais do líder.
 - (D) pela situação em que o grupo atua.
 - (E) pela troca entre líder e liderados.

@@ -258,7 +258,7 @@ A função gratificada, conforme a Lei Estadual nº 4.077/2014, é
 
 ## dpe27-ciclo1-claude-058
 
-Em relação às ordens superiores, é dever do servidor, nos termos da Lei Estadual nº 4.077/2014,
+Em relação às ordens superiores, a redação literal do art. 48, III, da Lei Estadual nº 4.077/2014 estabelece o dever de
 
 - (A) cumpri-las, sem representar, ainda que manifestamente ilegais.
 - (B) cumpri-las, representando quando manifestamente ilegais.
@@ -268,7 +268,7 @@ Em relação às ordens superiores, é dever do servidor, nos termos da Lei Esta
 
 ## dpe27-ciclo1-claude-059
 
-A Lei Estadual nº 4.077/2014 veda a nomeação, para cargo em comissão, de parentes de membros da Defensoria Pública, consanguíneos ou afins, até o
+Segundo a regra geral do art. 51, caput, da Lei Estadual nº 4.077/2014, é vedada a nomeação para cargo em comissão de parentes de membros da Defensoria Pública, consanguíneos ou afins, até o
 
 - (A) primeiro grau.
 - (B) segundo grau.

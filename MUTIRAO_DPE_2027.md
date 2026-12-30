@@ -34,17 +34,15 @@ Já estava encerrada em 26/12/2026 e foi só confirmada: 353 itens aprovados pel
 
 Os 5 pedidos não foram criados porque já existem 8 cadernos inéditos de 60 questões, liberados. As questões dos treinos novos não repetem as dos cadernos.
 
-## Implementado, com revisão externa pendente
+## Implementado e revisado
 
-- As 282 inéditas passaram por resolução cega de uma segunda instância do Claude: 280 letras iguais na primeira tentativa e 2 confirmadas depois com o texto da lei (`auditoria/simulados/PARECER-INTERNO-LOTES-2026-12-29.md`). **Falta a revisão cruzada do ChatGPT.** O app mostra esse aviso em cada questão.
-- As 59 inéditas do Ciclo 1 também continuam sem parecer do ChatGPT.
+- As 282 inéditas passaram por resolução cega de uma segunda instância do Claude: 280 letras iguais na primeira tentativa e 2 confirmadas depois com o texto da lei (`auditoria/simulados/PARECER-INTERNO-LOTES-2026-12-29.md`). **Revisão cruzada concluída em 30/12/2026**; confira tabela de acompanhamento abaixo.
+- As 59 inéditas do Ciclo 1 foram revisadas; pareceres por ID nos quatro lotes.
 
 ## Próximas tarefas, em ordem
 
-1. **ChatGPT:** resolver os 12 `CADERNO-CEGO.md` em `auditoria/simulados/<lote>/`, comparar com `GABARITO-COMENTADO.md` e registrar parecer por ID. Começar por doutrina, STF e Leis 4.320, 12.288, 13.146 e 13.303, que a conferência interna resolveu sem o texto integral.
-2. Mesma revisão nas 59 inéditas do Ciclo 1.
-3. Tópicos em vermelho na `MATRIZ-COBERTURA.md`.
-4. Quadros na Lei Seca que faltam: CF, arts. 5º, 37 e 165 a 169; Lei 14.133, arts. 74, 75 e 106 a 111.
+1. Tópicos em vermelho na `MATRIZ-COBERTURA.md`.
+2. Quadros na Lei Seca que faltam: CF, arts. 5º, 37 e 165 a 169; Lei 14.133, arts. 74, 75 e 106 a 111.
 
 ## Como continuar a produção
 
@@ -101,4 +99,4 @@ A nomeação do Subdefensor muda conforme a lei: na LC 80, art. 99, § 1º, é o
 | reforco-matriz-1 | 23 | 21 | 0 | [Parecer](auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md) |
 | reforco-matriz-2 | 26 | 26 | 0 | [Parecer](auditoria/simulados/reforco-matriz-2/PARECER-CHATGPT.md) |
 
-Mutirão: 282/282 revisadas, 213 corrigidas, 0 pendentes, 12 lotes com parecer. Próxima tarefa: 59 inéditas do Ciclo 1. Preservados os IDs, a ordem, as letras e o banco oficial.
+Mutirão: 282/282 revisadas, 213 corrigidas, 0 pendentes, 12 lotes com parecer. Ciclo 1: 59/59 revisadas, 44 corrigidas, 0 pendentes; pareceres nos quatro diretórios ciclo1-* em auditoria/simulados/. Preservados os IDs, a ordem, as letras e o banco oficial.
