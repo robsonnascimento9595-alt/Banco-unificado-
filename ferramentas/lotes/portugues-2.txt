@@ -1,0 +1,194 @@
+# ptint | Interpretação — sentido do desfecho | P1 | intermediária
+X: t1
+E: No último parágrafo, a afirmação de que Dona Zulmira desceu a escada "mais leve" indica que ela
+- havia deixado parte dos papéis com a assistente. || havia deixado || o texto diz que a lata continuava com o mesmo peso.
++ sentia alívio por ter resolvido o que a preocupava. || a leveza é do ânimo, e não da lata.
+- pretendia desfazer-se dos documentos mais antigos. || desfazer-se || nada no texto indica essa intenção.
+- estava fisicamente recuperada do cansaço da espera. || fisicamente recuperada || não se fala em cansaço físico.
+- lamentava ter guardado por tanto tempo os papéis. || lamentava || o final é positivo, e não de lamento.
+L: Texto I, último parágrafo.
+T: O próprio texto avisa que o peso da lata não mudou. Logo, "leve" está em sentido figurado.
+S: <p>A lata pesa igual. Quem ficou leve foi <b>ela</b>, por dentro.</p><p><b>Regra de ouro:</b> se o sentido literal foi negado pelo texto, vale o <b>figurado</b>.</p>
+
+# ptint | Interpretação — comparação | P1 | difícil
+X: t1
+E: Ao dizer que Dona Zulmira abriu a tampa "com a solenidade de quem abre uma igreja" (1º parágrafo), o narrador destaca
+- a religiosidade da personagem diante das dificuldades. || religiosidade || a igreja aparece só como termo de comparação.
+- a lentidão da personagem, que irritava a assistente. || irritava || a assistente esperou com paciência.
+- o temor da personagem de que os papéis se perdessem. || temor || a solenidade indica respeito, e não medo.
++ a importância que ela atribuía aos papéis guardados. || o gesto cerimonioso revela o valor dado aos documentos.
+- o exagero da personagem, visto por ele com desprezo. || desprezo || o tom do narrador é afetuoso.
+L: Texto I, 1º parágrafo.
+T: Pergunte qual característica passa de um termo para o outro: a solenidade, o respeito. Não é a religião.
+S: <p>Ela abre a lata como quem abre um lugar <b>sagrado</b>: aquilo <b>vale muito</b> para ela.</p><p><b>Regra de ouro:</b> na comparação, ache o que os dois têm <b>em comum</b>.</p>
+
+# ptint | Sentido próprio e figurado | P1 | intermediária
+X: t1
+E: Há emprego de palavra em sentido figurado no seguinte segmento do Texto I:
+- "a assistente pediu um comprovante de residência" || pediu || está em sentido próprio: solicitou.
+- "A assistente esperou, sem olhar o relógio" || esperou || está em sentido próprio: aguardou.
++ "Ali dormiam a certidão de casamento, o recibo" || papéis não dormem: o verbo indica que estavam guardados e esquecidos.
+- "A moça sorriu e disse que não havia pressa" || sorriu || está em sentido próprio.
+- "apareceu a conta de luz, dobrada em quatro" || dobrada || está em sentido próprio.
+L: Semântica — denotação e conotação.
+T: Teste ao pé da letra: isso pode acontecer de verdade? Papel dormir, não.
+S: <table><tr><td><b>D</b>enotação</td><td>sentido de <b>D</b>icionário</td></tr><tr><td><b>C</b>onotação</td><td>sentido <b>C</b>riado, figurado</td></tr></table><p><b>Regra de ouro:</b> não dá para fotografar? É figurado.</p>
+
+# ptint | Intertextualidade | P2 | intermediária
+X: t1
+E: No último parágrafo, a referência à "pedra no meio do caminho" constitui exemplo de
+- ambiguidade, pela dupla leitura do termo "pedra" na frase. || ambiguidade || o texto esclarece que se trata do obstáculo da tarde.
+- paródia, pela imitação cômica de um texto conhecido. || paródia || não há intenção cômica nem crítica ao poema.
+- citação literal, pela transcrição integral de um poema. || citação literal || não há transcrição integral.
++ intertextualidade, pela alusão a um poema conhecido. || o texto dialoga com o poema de Drummond, mencionado na frase.
+- pleonasmo, pela repetição desnecessária de uma ideia. || pleonasmo || não há repetição desnecessária.
+L: Teoria do texto — intertextualidade por alusão.
+T: "Como no poema de…" entrega a relação entre textos. Depois, escolha o tipo: aludir não é copiar nem ridicularizar.
+S: <table><tr><td><b>Alusão</b></td><td>lembra outro texto</td></tr><tr><td>Citação</td><td>copia o trecho</td></tr><tr><td>Paródia</td><td>imita para fazer rir ou criticar</td></tr></table><p><b>Regra de ouro:</b> um texto conversando com outro = <b>inter</b>textualidade.</p>
+
+# ptver | Discurso indireto livre | P1 | difícil
+X: t1
+E: No trecho "Onde estaria aquele papel? Tinha certeza de que o guardara em março!" (2º parágrafo), a voz da personagem mistura-se à do narrador, sem verbo de dizer nem travessão. Trata-se de discurso
+- direto. || direto || no direto, a fala vem marcada, em geral por travessão ou aspas.
++ indireto livre. || o pensamento da personagem aparece dentro da narração, em terceira pessoa.
+- indireto. || indireto || no indireto há verbo de dizer seguido de "que".
+- direto e indireto. || direto e indireto || o trecho não apresenta as marcas de nenhum dos dois.
+- argumentativo. || argumentativo || não é tipo de discurso relatado.
+L: Teoria da narrativa — discurso direto, indireto e indireto livre.
+T: Compare com "disse que não havia pressa", no mesmo parágrafo: ali há verbo de dizer + "que", logo é indireto.
+S: <table><tr><th>Tipo</th><th>Marca</th></tr><tr><td>Direto</td><td>— Onde está o papel?</td></tr><tr><td>Indireto</td><td>perguntou onde estava</td></tr><tr><td><b>Indireto livre</b></td><td>Onde estaria o papel? (sem aviso)</td></tr></table><p><b>Regra de ouro:</b> pensamento solto na narração = indireto <b>livre</b>.</p>
+
+# ptver | Pretérito mais-que-perfeito | P1 | difícil
+X: t1
+E: Em "Tinha certeza de que o guardara em março!" (2º parágrafo), a forma "guardara" pode ser substituída, sem prejuízo do sentido, por
+- tem guardado. || tem guardado || indica repetição até o presente.
+- guardaria. || guardaria || indica hipótese ou futuro em relação ao passado.
+- houvesse guardado. || houvesse guardado || é subjuntivo: indica hipótese.
+- estava guardando. || estava guardando || indica ação em curso, e não anterior.
++ tinha guardado. || é a forma composta do mais-que-perfeito do indicativo.
+L: Gramática normativa — pretérito mais-que-perfeito simples e composto.
+T: Terminou em -RA sem ser futuro? Troque por "tinha + particípio".
+S: <table><tr><th>Simples</th><th>Composto</th></tr><tr><td>guarda<b>ra</b></td><td><b>tinha guardado</b></td></tr><tr><td>saí<b>ra</b></td><td>tinha saído</td></tr></table><p><b>Regra de ouro:</b> viu -RA → "tinha + particípio" (passado do passado).</p>
+
+# ptver | Transposição para a voz ativa | P1 | intermediária
+E: Transpondo-se para a voz ativa a frase "Os pedidos seriam analisados pela comissão", a forma verbal resultante será
++ analisaria. || a comissão analisaria os pedidos: mantém-se o futuro do pretérito.
+- analisava. || analisava || é pretérito imperfeito.
+- analisaram. || analisaram || é pretérito perfeito e está no plural.
+- analisariam. || analisariam || o sujeito da ativa é "a comissão", no singular.
+- analisará. || analisará || é futuro do presente.
+L: Gramática normativa — vozes verbais.
+T: O tempo do verbo SER passa para o verbo principal: seriam → -RIA. Depois ajuste o número ao novo sujeito.
+S: <p><b>Seriam</b> analisados → analisa<b>ria</b>. Quem? <b>A comissão</b>: singular.</p><p><b>Regra de ouro:</b> quem manda no tempo é o verbo <b>SER</b>.</p>
+
+# ptsint | Função sintática — sujeito posposto | P1 | difícil
+X: t1
+E: Em "Enfim, apareceu a conta de luz" (2º parágrafo), o termo "a conta de luz" exerce a função de
+- objeto direto. || objeto direto || "aparecer" é intransitivo; ele não pede complemento.
++ sujeito. || o que apareceu? A conta de luz: sujeito colocado depois do verbo.
+- predicativo do sujeito. || predicativo || não há verbo de ligação nem atributo.
+- adjunto adverbial. || adjunto adverbial || não indica circunstância.
+- aposto. || aposto || não explica termo anterior.
+L: Gramática normativa — sujeito posposto.
+T: Termo depois do verbo não é sempre objeto. Passe para o plural: "apareceram as contas". O verbo acompanhou? É sujeito.
+S: <p>Apareceu <b>a conta</b> / Apareceram <b>as contas</b>.</p><p><b>Regra de ouro:</b> se o verbo muda junto com o termo, o termo é o <b>sujeito</b>.</p>
+
+# ptsint | Formação de palavras | P2 | difícil
+E: É formada por derivação parassintética, com acréscimo simultâneo de prefixo e sufixo, a palavra
++ amanhecer. || não existem "amanhã" + "-ecer" isolado nem "manhecer": os afixos entram juntos.
+- infelizmente. || infelizmente || existem "infeliz" e "felizmente": os afixos não são simultâneos.
+- planalto. || planalto || é composição por aglutinação: plano + alto.
+- passatempo. || passatempo || é composição por justaposição.
+- resgate. || resgate || é derivação regressiva de "resgatar".
+L: Gramática normativa — processos de formação de palavras.
+T: Tire só o prefixo e depois só o sufixo. Se nenhuma das duas sobras existir, é parassíntese.
+S: <table><tr><td>in-feliz-mente</td><td>infeliz ✔ → prefixal e sufixal</td></tr><tr><td><b>a-manh-ecer</b></td><td>manhecer ✘ → <b>parassintética</b></td></tr></table><p><b>Regra de ouro:</b> tirou um pedaço e a palavra morreu? Os dois entraram <b>juntos</b>.</p>
+
+# ptsint | Flexão — plural dos compostos | P2 | difícil
+E: Está correta a flexão de número dos substantivos compostos em:
+- Os abaixos-assinados chegaram ontem à unidade. || abaixos || "abaixo" é advérbio e não varia: abaixo-assinados.
+- Os guardas-chuvas ficaram na recepção do prédio. || guardas-chuvas || "guarda" é verbo e não varia: guarda-chuvas.
++ Os guardas-civis orientaram as pessoas na fila. || substantivo e adjetivo variam.
+- As segunda-feiras são dias de maior movimento. || segunda-feiras || numeral e substantivo variam: segundas-feiras.
+- Os porta-vozs anunciaram a mudança de horário. || porta-vozs || "voz" faz o plural "vozes": porta-vozes.
+L: Gramática normativa — plural dos substantivos compostos.
+T: Descubra a classe de cada parte. Verbo e advérbio não variam; substantivo, adjetivo e numeral variam.
+S: <table><tr><td>guarda-chuva</td><td>verbo + subst.</td><td>guarda-chuva<b>s</b></td></tr><tr><td><b>guarda-civil</b></td><td>subst. + adj.</td><td>guarda<b>s</b>-civi<b>s</b></td></tr></table><p><b>Regra de ouro:</b> guarda que <b>trabalha</b> varia; guarda que <b>protege</b> não.</p>
+
+# ptsint | Concordância verbal — partitivos e indefinidos | P1 | difícil
+E: A concordância verbal está de acordo com a norma-padrão em:
+- Nenhum dos servidores faltaram à reunião de ontem. || faltaram || o núcleo é "nenhum": faltou.
+- Um dos requerentes desistiram do pedido ontem. || desistiram || o núcleo é "um": desistiu.
+- Algum dos processos prescreveram antes da análise. || prescreveram || o núcleo é "algum": prescreveu.
++ Cada um dos pedidos foi analisado pela equipe. || o núcleo é "cada um": verbo no singular.
+- Qualquer dos assistidos poderão apresentar recurso. || poderão || o núcleo é "qualquer": poderá.
+L: Gramática normativa — concordância com pronome indefinido no singular seguido de "de" ou "dos".
+T: Risque o que vem depois de "dos". Sobra o núcleo, no singular.
+S: <p>Cada um <s>dos pedidos</s> <b>foi</b>. Nenhum <s>dos servidores</s> <b>faltou</b>.</p><p><b>Regra de ouro:</b> o plural depois do "dos" é <b>isca</b>.</p>
+
+# ptsint | Pronomes átonos — substituição | P1 | difícil
+E: Substituindo-se os complementos verbais em "guardava os papéis", "vai abrir a tampa" e "pediram o documento" pelos pronomes correspondentes, obtêm-se, respectivamente:
+- guardava-lhes – vai abrir-lhe – pediram-lhe || guardava-lhes – vai abrir-lhe || "lhe" substitui objeto indireto.
+- guardava-os – vai abrir-a – pediram-o || abrir-a – pediram-o || depois de -R usa-se -LA; depois de som nasal, -NO.
+- guardava-los – vai abri-la – pediram-no || guardava-los || depois de vogal não se usa a forma "los".
+- guardava-os – vai abri-la – pediram-lo || pediram-lo || depois de som nasal, a forma é "no".
++ guardava-os – vai abri-la – pediram-no || cada pronome assume a forma pedida pelo final do verbo.
+L: Gramática normativa — formas dos pronomes oblíquos átonos.
+T: Olhe a última letra do verbo: vogal, -O; -R, -S, -Z, corta e põe -LO; -M, -ÃO, -ÕE, põe -NO.
+S: <table><tr><th>Verbo termina em</th><th>Pronome</th></tr><tr><td>vogal</td><td>guardava-<b>os</b></td></tr><tr><td>R, S, Z (cai a letra)</td><td>abri-<b>la</b></td></tr><tr><td>som nasal</td><td>pediram-<b>no</b></td></tr></table><p><b>Regra de ouro:</b> <b>R</b> cai e entra <b>L</b>; <b>nasal</b> chama <b>N</b>.</p>
+
+# ptpont | Acentuação gráfica | P2 | intermediária
+E: São acentuadas graficamente em razão da mesma regra todas as palavras de:
+- automóvel – café – possível || café || é oxítona; as outras são paroxítonas terminadas em L.
+- órgão – você – nível || você || é oxítona; as outras são paroxítonas.
+- saída – herói – país || herói || tem ditongo aberto em oxítona; as outras têm hiato.
+- céu – saúde – chapéu || saúde || tem hiato; as outras têm ditongo aberto.
++ público – código – prática || todas são proparoxítonas.
+L: Ortografia oficial — regras de acentuação gráfica.
+T: Ache a sílaba forte de cada uma. A intrusa costuma ser a do meio.
+S: <table><tr><th>Regra</th><th>Exemplo</th></tr><tr><td><b>Proparoxítona</b></td><td>todas levam acento</td></tr><tr><td>Hiato (I, U sozinhos)</td><td>sa-í-da</td></tr><tr><td>Ditongo aberto no fim</td><td>he-rói</td></tr></table><p><b>Regra de ouro:</b> <b>pro</b>paroxítona = acento <b>sempre</b>.</p>
+
+# ptpont | Emprego do hífen | P2 | difícil
+E: As palavras estão grafadas corretamente em:
+- auto-escola – micro-ondas – reeleição || auto-escola || vogais diferentes se juntam: autoescola.
+- autoescola – microondas – reeleição || microondas || vogais iguais se separam: micro-ondas.
++ autoescola – micro-ondas – reeleição || vogais diferentes juntas; iguais separadas; "re" sem hífen.
+- autoescola – micro-ondas – re-eleição || re-eleição || o prefixo "re" se junta sem hífen: reeleição.
+- auto-escola – microondas – re-eleição || auto-escola – microondas || as três formas estão incorretas.
+L: Acordo Ortográfico da Língua Portuguesa — emprego do hífen.
+T: Compare a última letra do prefixo com a primeira da palavra. Exceção para guardar: re- e co- juntam sempre.
+S: <table><tr><td>letras <b>iguais</b></td><td>separa: micr<b>o</b>-<b>o</b>ndas</td></tr><tr><td>letras <b>diferentes</b></td><td>junta: aut<b>oe</b>scola</td></tr><tr><td>re-, co-</td><td>junta: r<b>ee</b>leição</td></tr></table><p><b>Regra de ouro:</b> iguais se <b>repelem</b>, diferentes se <b>atraem</b>.</p>
+
+# ptcoes | Pronome relativo "cujo" e "onde" | P1 | difícil
+E: O pronome relativo está empregado de acordo com a norma-padrão em:
++ A servidora cujo irmão é advogado foi transferida. || "cujo" indica posse e concorda com "irmão".
+- A servidora cujo o irmão é advogado foi transferida. || cujo o || não se usa artigo depois de "cujo".
+- A servidora que o irmão dela é advogado foi transferida. || que o irmão dela || na norma-padrão, a posse se exprime com "cujo".
+- O prazo onde se apresentam recursos foi reduzido. || onde || "onde" só retoma lugar: o prazo em que se apresentam.
+- A servidora cuja irmão é advogado foi transferida. || cuja || concorda com o termo seguinte, "irmão": cujo.
+L: Gramática normativa — emprego dos pronomes relativos.
+T: Três testes: "cujo" sem artigo depois; concorda com o que vem depois; "onde" só para lugar.
+S: <table><tr><td>cujo</td><td>posse, sem artigo, concorda com o <b>seguinte</b></td></tr><tr><td>onde</td><td>só <b>lugar</b></td></tr></table><p><b>Regra de ouro:</b> depois de CUJO, nunca vem O nem A.</p>
+
+# ptcoes | Reescrita — oração concessiva reduzida | P1 | difícil
+X: t1
+E: Mantêm-se a correção e o sentido original se "embora a lata continuasse com o mesmo peso" (último parágrafo) for substituído por
+- se a lata continuasse com o mesmo peso. || se || exprime condição.
++ apesar de a lata continuar com o mesmo peso. || locução concessiva seguida de infinitivo.
+- porque a lata continuava com o mesmo peso. || porque || exprime causa.
+- ainda que a lata continuava com o mesmo peso. || continuava || "ainda que" exige o subjuntivo: continuasse.
+- tanto que a lata continuou com o mesmo peso. || tanto que || exprime consequência.
+L: Gramática normativa — conjunções e locuções concessivas.
+T: Primeiro o sentido (concessão), depois a forma do verbo. A isca forte é "ainda que" com o verbo no indicativo.
+S: <p>Embora continua<b>sse</b> = ainda que continua<b>sse</b> = apesar de continua<b>r</b>.</p><p><b>Regra de ouro:</b> APESAR DE pede verbo em <b>-R</b>; EMBORA pede <b>-SSE</b> ou <b>-E/-A</b>.</p>
+
+# ptcoes | Conectivos — condição | P1 | intermediária
+E: Em "Desde que apresente os documentos, o assistido será atendido hoje", a locução "Desde que" exprime ideia de
++ condição. || equivale a "se apresentar" ou "contanto que apresente".
+- tempo. || tempo || seria com o verbo no indicativo: desde que chegou.
+- causa. || causa || a apresentação não é o motivo, e sim o requisito.
+- concessão. || concessão || não há quebra de expectativa.
+- finalidade. || finalidade || não indica objetivo.
+L: Gramática normativa — locuções conjuntivas condicionais.
+T: "Desde que" tem dois valores. Com subjuntivo, condição; com indicativo, tempo.
+S: <table><tr><td>desde que <b>apresente</b></td><td>= se apresentar → condição</td></tr><tr><td>desde que <b>chegou</b></td><td>= a partir de quando → tempo</td></tr></table><p><b>Regra de ouro:</b> troque por <b>"contanto que"</b>. Coube? Condição.</p>

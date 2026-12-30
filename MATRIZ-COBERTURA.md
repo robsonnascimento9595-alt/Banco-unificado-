@@ -34,10 +34,10 @@ Situação: 🟢 20 ou mais questões e material · 🟡 de 10 a 19 · 🔴 meno
 | Organização administrativa | P1 | 17 | 1 | 9 | sim | sim | — | 🟢 27 |
 | Atos administrativos | P1 | 18 | 2 | 12 | sim | sim | — | 🟢 32 |
 | Serviços públicos | P2 | 6 | 4 | 3 | sim | sim | — | 🟡 13 |
-| Parcerias público-privadas | P3 | 0 | 3 | 2 | — | sim | — | 🔴 5 |
+| Parcerias público-privadas | P3 | 0 | 9 | 2 | — | sim | — | 🟡 11 |
 | Licitações — fundamentos e modalidades | P1 | 20 | 4 | 5 | — | sim | sim | 🟢 29 |
 | Licitações — procedimento e contratação direta | P1 | 3 | 5 | 7 | — | sim | sim | 🟡 15 |
-| Licitações — instrumentos auxiliares | P2 | 0 | 6 | 3 | — | sim | sim | 🔴 9 |
+| Licitações — instrumentos auxiliares | P2 | 0 | 7 | 3 | — | sim | sim | 🟡 10 |
 | Contratos administrativos | P1 | 11 | 5 | 5 | — | sim | sim | 🟢 21 |
 | Sanções e recursos | P2 | 2 | 3 | 5 | — | — | sim | 🟡 10 |
 | Controle da Administração | P2 | 8 | 1 | 3 | sim | sim | — | 🟡 12 |
@@ -46,13 +46,13 @@ Situação: 🟢 20 ou mais questões e material · 🟡 de 10 a 19 · 🔴 meno
 
 | Tópico | Prior. | Reais FCC | Treinos | Avulsas | Teoria escrita | Aula na trilha | Lei seca | Situação |
 |---|---|---:|---:|---:|---|---|---|---|
-| Defensoria na Constituição | P1 | 4 | 3 | 1 | — | sim | sim | 🔴 8 |
+| Defensoria na Constituição | P1 | 4 | 8 | 1 | — | sim | sim | 🟡 13 |
 | LC 80/1994 — missão, princípios e funções | P1 | 1 | 8 | 3 | — | sim | sim | 🟡 12 |
 | LC 80/1994 — Defensorias estaduais | P1 | 1 | 17 | 7 | — | — | sim | 🟢 25 |
 | LC estadual 01/1990 | P1 | 2 | 18 | 11 | — | sim | sim | 🟢 31 |
-| Constituição do Amazonas | P2 | 1 | 2 | 2 | — | — | sim | 🔴 5 |
-| EC 45/2004 | P2 | 0 | 2 | 1 | — | — | sim | 🔴 3 |
-| EC 80/2014 | P2 | 0 | 2 | 1 | — | — | sim | 🔴 3 |
+| Constituição do Amazonas | P2 | 1 | 6 | 2 | — | — | sim | 🔴 9 |
+| EC 45/2004 | P2 | 0 | 7 | 1 | — | — | sim | 🔴 8 |
+| EC 80/2014 | P2 | 0 | 4 | 1 | — | — | sim | 🔴 5 |
 | Lei 4.077/2014 | P1 | 1 | 16 | 10 | — | — | sim | 🟢 27 |
 | Lei 1.762/1986 | P2 | 0 | 19 | 7 | — | sim | sim | 🟢 26 |
 
@@ -72,26 +72,22 @@ Situação: 🟢 20 ou mais questões e material · 🟡 de 10 a 19 · 🔴 meno
 
 | Tópico | Prior. | Reais FCC | Treinos | Avulsas | Teoria escrita | Aula na trilha | Lei seca | Situação |
 |---|---|---:|---:|---:|---|---|---|---|
-| Interpretação, contexto e sentido | P1 | 67 | 7 | 6 | sim | sim | — | 🟢 80 |
-| Morfossintaxe e concordância | P1 | 20 | 6 | 8 | sim | sim | — | 🟢 34 |
-| Verbos e discurso | P2 | 18 | 5 | 4 | sim | sim | — | 🟢 27 |
-| Pontuação, regência, crase e ortografia | P2 | 8 | 9 | 6 | sim | sim | — | 🟢 23 |
-| Coesão e reescrita | P1 | 19 | 6 | 10 | sim | sim | — | 🟢 35 |
+| Interpretação, contexto e sentido | P1 | 67 | 11 | 6 | sim | sim | — | 🟢 84 |
+| Morfossintaxe e concordância | P1 | 20 | 11 | 8 | sim | sim | — | 🟢 39 |
+| Verbos e discurso | P2 | 18 | 8 | 4 | sim | sim | — | 🟢 30 |
+| Pontuação, regência, crase e ortografia | P2 | 8 | 11 | 6 | sim | sim | — | 🟢 25 |
+| Coesão e reescrita | P1 | 19 | 9 | 10 | sim | sim | — | 🟢 38 |
 
 ## Conhecimentos Jurídicos e Institucionais
 
 | Tópico | Prior. | Reais FCC | Treinos | Avulsas | Teoria escrita | Aula na trilha | Lei seca | Situação |
 |---|---|---:|---:|---:|---|---|---|---|
-| Fundamentos e atuação institucional | P1 | 1 | 2 | 6 | — | sim | sim | 🔴 9 |
+| Fundamentos e atuação institucional | P1 | 1 | 5 | 6 | — | sim | sim | 🟡 12 |
 | Direito antidiscriminatório | P2 | 22 | 5 | 4 | sim | sim | sim | 🟢 31 |
 | Inclusão e políticas públicas | P2 | 2 | 8 | 4 | sim | sim | — | 🟡 14 |
 
 ## Reforçar primeiro
 
-- Parcerias público-privadas (5)
-- Licitações — instrumentos auxiliares (9)
-- Defensoria na Constituição (8)
-- Constituição do Amazonas (5)
-- EC 45/2004 (3)
-- EC 80/2014 (3)
-- Fundamentos e atuação institucional (9)
+- Constituição do Amazonas (9)
+- EC 45/2004 (8)
+- EC 80/2014 (5)
