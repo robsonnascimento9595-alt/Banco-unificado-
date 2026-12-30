@@ -1,0 +1,383 @@
+# ptint | Interpretação — ideia central | P1 | intermediária
+X: t1
+E: Considerando o Texto I em sua totalidade, o narrador, já adulto,
++ reconhece na espera um valor que não percebia quando criança. || "palavra que só aprendi a respeitar quando ela me faltou".
+- mantém a opinião de que a mãe não sabia reclamar dos atrasos. || mantém a opinião || essa era a opinião da infância ("achava aquilo uma desculpa"), depois revista.
+- defende a retirada da ponte e a volta do transporte por balsa. || defende a retirada da ponte || o texto lamenta uma perda, mas não propõe desfazer a ponte.
+- atribui à cidade a culpa pela perda dos amigos feitos na fila. || atribui à cidade a culpa || não há atribuição de culpa à cidade.
+- lamenta o tempo que a família desperdiçou à espera da balsa. || lamenta o tempo || ele sente falta da demora, e não lamenta tê-la vivido.
+L: Texto I, 3º parágrafo.
+T: A melhor isca é a opinião que o narrador tinha antes e mudou. Procure o marcador de mudança: "Anos depois", "só aprendi".
+S: <table><tr><th>Quando</th><th>O que pensava</th></tr><tr><td>Criança</td><td>a mãe não sabia reclamar</td></tr><tr><td><b>Adulto</b></td><td><b>a demora tinha valor</b></td></tr></table><p><b>Regra de ouro:</b> se a pergunta fala do texto todo, vale a opinião do <b>final</b>.</p>
+
+# ptint | Sentido no contexto | P1 | difícil
+X: t1
+E: No contexto do 3º parágrafo, a afirmação de que o narrador perdeu "a demora" sugere que ele deixou de ter
+- paciência para enfrentar o trânsito da ponte. || paciência || o texto não trata de trânsito nem de impaciência atual.
+- tempo disponível para visitar a cidade da outra margem. || tempo disponível || ele atravessa o rio com facilidade.
++ convivência com os desconhecidos da travessia. || o contraste é com "não sei o nome de ninguém".
+- interesse pelas paisagens que via da balsa. || paisagens || a paisagem não é mencionada; o foco são as pessoas.
+- respeito pelas palavras que a mãe empregava. || respeito pelas palavras || ocorreu o contrário: ele passou a respeitar a palavra.
+L: Texto I, 2º e 3º parágrafos.
+T: Leia a frase vizinha. "Não sei o nome de ninguém" explica o que se perdeu com a rapidez.
+S: <p>Antes: fila, conversa, três desconhecidos. Agora: vidro fechado, ninguém. Perdeu a <b>convivência</b>.</p><p><b>Regra de ouro:</b> o sentido figurado se explica pela frase que está <b>ao lado</b>.</p>
+
+# ptint | Figuras de linguagem | P1 | intermediária
+X: t1
+E: Em "o rio também tinha direito ao descanso" (1º parágrafo), ocorre a figura de linguagem denominada
+- eufemismo, por suavizar. || eufemismo || é suavizar uma ideia desagradável.
+- antítese, por opor. || antítese || é a oposição de ideias, que não ocorre no trecho.
+- hipérbole, por exagerar. || hipérbole || é o exagero intencional.
+- comparação, por igualar. || comparação || exigiria um termo comparativo, como "como" ou "tal qual".
++ personificação do rio. || atribui-se ao rio um direito e uma necessidade próprios do ser humano.
+L: Gramática normativa — figuras de linguagem: personificação ou prosopopeia.
+T: Pergunte: rio descansa e tem direitos? Não. Quem tem é gente.
+S: <table><tr><th>Figura</th><th>Gatilho</th></tr><tr><td><b>Personificação</b></td><td>coisa agindo como gente</td></tr><tr><td>Eufemismo</td><td>suaviza</td></tr><tr><td>Hipérbole</td><td>exagera</td></tr><tr><td>Antítese</td><td>opõe</td></tr></table><p><b>Regra de ouro:</b> coisa com atitude de gente = personificação.</p>
+
+# ptint | Organização do texto | P2 | difícil
+X: t1
+E: A enumeração de ações no 2º parágrafo do Texto I tem a função de
+- comprovar que os passageiros se irritavam com o atraso. || se irritavam || nenhuma das ações mostra irritação.
++ mostrar que o tempo de espera era preenchido por vida e convívio. || ilustra a frase "ninguém estava inteiramente parado".
+- criticar o improviso dos que trabalhavam enquanto aguardavam a balsa. || criticar || não há julgamento negativo.
+- explicar as razões técnicas da demora da balsa naquele porto. || razões técnicas || o texto não explica o atraso.
+- confirmar a impressão inicial do menino sobre a fila e a mãe. || confirmar || a enumeração contraria a impressão dele, como indica "porém".
+L: Texto I, 2º parágrafo.
+T: O "porém" que abre o parágrafo avisa: o que vem contraria a pressa do menino.
+S: <p>Vendedor, professora, meninos, mãe: todo mundo <b>fazia alguma coisa</b>.</p><p><b>Regra de ouro:</b> enumeração quase sempre serve para <b>provar com exemplos</b> a frase anterior.</p>
+
+# ptint | Interpretação — tese | P1 | intermediária
+X: t2
+E: A tese defendida no Texto II é a de que
+- a digitalização deve ser revertida, por excluir parte dos cidadãos. || deve ser revertida || o autor nega isso: "Isso não quer dizer que se deva voltar ao papel".
+- o atendimento presencial tende a desaparecer com o avanço da tecnologia. || tende a desaparecer || ele critica quem o trata como etapa superada.
++ o serviço público deve conciliar o atendimento digital e o presencial. || "Um bom serviço combina os dois caminhos".
+- os aplicativos constituem o melhor indicador da modernidade institucional. || melhor indicador || o último período diz o contrário.
+- os cidadãos devem ser treinados antes da adoção de serviços digitais. || devem ser treinados || o texto não propõe treinamento.
+L: Texto II, 3º parágrafo.
+T: Desconfie dos extremos: só digital ou só presencial. O autor pondera e conclui no último parágrafo.
+S: <p>Não é "acaba com a tela", nem "acaba com o balcão". É <b>os dois</b>.</p><p><b>Regra de ouro:</b> em texto argumentativo, a tese costuma estar no <b>início do último parágrafo</b>.</p>
+
+# ptint | Figuras de linguagem | P1 | difícil
+X: t2
+E: Em "cada campo obrigatório funciona como uma porta trancada" (1º parágrafo), a relação entre os dois elementos é estabelecida por
++ comparação, marcada por elemento expresso. || o termo "como" explicita a semelhança.
+- metonímia, com a troca da parte pelo todo. || metonímia || não há relação de parte e todo.
+- ironia, com sentido oposto ao que se diz. || ironia || o autor diz exatamente o que pensa.
+- metáfora, sem elemento comparativo expresso. || sem elemento comparativo || o "como" está expresso, o que afasta a metáfora pura.
+- pleonasmo, com repetição enfática de ideia. || pleonasmo || não há repetição de ideia.
+L: Gramática normativa — comparação ou símile, e metáfora.
+T: Metáfora e comparação são vizinhas. Procure o "como": se está escrito, é comparação.
+S: <table><tr><th>Figura</th><th>Exemplo</th></tr><tr><td><b>Comparação</b></td><td>o campo é <b>como</b> uma porta trancada</td></tr><tr><td>Metáfora</td><td>o campo é uma porta trancada</td></tr></table><p><b>Regra de ouro:</b> tem "como"? Comparação. Não tem? Metáfora.</p>
+
+# ptint | Sinonímia contextual | P2 | básica
+X: t2
+E: Mantém-se o sentido original do Texto II se, em "tratar o atendimento presencial como etapa superada" (2º parágrafo), o termo "superada" for substituído por
+- aprimorada. || aprimorada || significa melhorada, e não deixada para trás.
+- imprescindível. || imprescindível || significa indispensável, sentido oposto ao de etapa deixada para trás.
++ ultrapassada. || nos dois casos, a etapa é vista como coisa do passado.
+- inacabada. || inacabada || significa incompleta.
+- necessária. || necessária || é o que o autor pensa, e não o que o termo diz.
+L: Semântica — sinonímia contextual.
+T: A alternativa "necessária" traz a opinião do autor. A pergunta é sobre a palavra.
+S: <p>Superada = <b>já ficou para trás</b>.</p><p><b>Regra de ouro:</b> troque a palavra na frase e releia. Se o sentido mudou, não serve.</p>
+
+# ptver | Tempos e modos verbais | P1 | intermediária
+X: t1
+E: Em "Quando a balsa atrasava, minha mãe dizia que o rio também tinha direito ao descanso", as formas verbais "atrasava" e "dizia" exprimem ações
+- concluídas em momento único. || concluídas || seria o pretérito perfeito: atrasou, disse.
+- anteriores a outra ação passada. || anteriores || seria o mais-que-perfeito: atrasara, tinha atrasado.
++ habituais no passado. || o pretérito imperfeito indica repetição: toda vez que atrasava, ela dizia.
+- hipotéticas em relação ao passado. || hipotéticas || seria o imperfeito do subjuntivo: atrasasse.
+- iniciadas no passado e ainda em curso. || ainda em curso || os fatos pertencem à infância do narrador.
+L: Gramática normativa — pretérito imperfeito do indicativo.
+T: O "Quando" aqui vale "sempre que". Isso confirma o hábito.
+S: <table><tr><th>Tempo</th><th>Gatilho</th><th>Exemplo</th></tr><tr><td><b>Pret. imperfeito</b></td><td>costume (-VA, -IA)</td><td>atrasava, dizia</td></tr><tr><td>Pret. perfeito</td><td>acabou</td><td>atrasou, disse</td></tr><tr><td>Mais-que-perfeito</td><td>= tinha + particípio</td><td>atrasara</td></tr></table><p><b>Regra de ouro:</b> viu -VA ou -IA → costume no passado.</p>
+
+# ptver | Correlação verbal | P1 | difícil
+X: t1
+E: Na frase "Se alguém me perguntasse o que perdi, eu não saberia responder", substituindo-se "perguntasse" por "perguntar", a forma "saberia" deverá ser substituída, para manter a correlação entre os tempos, por
++ saberei. || futuro do subjuntivo na condição pede futuro do presente na consequência.
+- soube. || soube || o pretérito perfeito não se combina com a condição futura.
+- sabia. || sabia || o imperfeito não corresponde ao futuro do subjuntivo na norma-padrão.
+- soubesse. || soubesse || é forma de condição, e não de consequência.
+- saiba. || saiba || o presente do subjuntivo não cabe na oração principal.
+L: Gramática normativa — correlação entre tempos e modos verbais.
+T: São dois pares fixos: -SSE com -RIA; -R com -REI. Não misture.
+S: <table><tr><th>Condição</th><th>Consequência</th></tr><tr><td>se pergunta<b>sse</b></td><td>sabe<b>ria</b></td></tr><tr><td>se pergunta<b>r</b></td><td>sabe<b>rei</b></td></tr></table><p><b>Regra de ouro:</b> -SSE chama -RIA; -R chama -REI.</p>
+
+# ptver | Vozes verbais | P1 | difícil
+X: t1
+E: Transpondo-se a oração "construíram a ponte" (3º parágrafo) para a voz passiva sintética, obtém-se:
+- a ponte foi construída. || foi construída || essa é a passiva analítica (ser + particípio).
+- construíram-se a ponte. || construíram-se || o sujeito "a ponte" é singular.
++ construiu-se a ponte. || verbo na terceira pessoa + pronome "se", concordando com "a ponte".
+- a ponte tinha sido construída. || tinha sido || passiva analítica, em outro tempo verbal.
+- tinham construído a ponte. || tinham construído || continua na voz ativa.
+L: Gramática normativa — voz passiva sintética ou pronominal.
+T: Analítica = SER + particípio. Sintética = verbo + SE. O verbo concorda com quem sofre a ação.
+S: <table><tr><th>Voz</th><th>Forma</th></tr><tr><td>Ativa</td><td>construíram a ponte</td></tr><tr><td>Passiva analítica</td><td>a ponte foi construída</td></tr><tr><td><b>Passiva sintética</b></td><td><b>construiu-se a ponte</b></td></tr></table><p><b>Regra de ouro:</b> sin<b>TÉ</b>tica é cur<b>T</b>inha: verbo + SE.</p>
+
+# ptver | Discurso direto e indireto | P2 | difícil
+E: Na semana passada, a servidora disse: — Entregarei o documento amanhã.<br>Transpondo-se a frase para o discurso indireto, em relato feito hoje, obtém-se corretamente: Na semana passada, a servidora disse que
+- entregará o documento amanhã. || entregará || o futuro do presente passa a futuro do pretérito.
+- entregaria o documento amanhã. || amanhã || o advérbio passa a "no dia seguinte".
+- entregava o documento no dia seguinte. || entregava || o futuro não se converte em pretérito imperfeito.
+- entregara o documento no dia anterior. || dia anterior || "no dia anterior" corresponde a "ontem".
++ entregaria o documento no dia seguinte. || mudam o tempo verbal e o advérbio.
+L: Gramática normativa — transposição do discurso direto para o indireto.
+T: São duas trocas, e cada errada esquece uma: verbo e palavra de tempo.
+S: <table><tr><th>Direto</th><th>Indireto</th></tr><tr><td>entregarei</td><td>entregaria</td></tr><tr><td>amanhã</td><td>no dia seguinte</td></tr><tr><td>hoje</td><td>naquele dia</td></tr><tr><td>ontem</td><td>no dia anterior</td></tr></table><p><b>Regra de ouro:</b> -REI vira -RIA; amanhã vira dia seguinte.</p>
+
+# ptver | Verbos irregulares | P1 | difícil
+E: Quando o servidor ...... o pedido e ...... o carimbo na última folha, o processo será encaminhado. Preenchem corretamente as lacunas os verbos ver e pôr, na ordem dada, em:
+- ver – pôr || ver – pôr || são infinitivos; o futuro do subjuntivo desses verbos é irregular.
++ vir – puser || são as formas do futuro do subjuntivo.
+- vir – pôr || pôr || a primeira está certa; a segunda deve ser "puser".
+- ver – puser || ver || a segunda está certa; a primeira deve ser "vir".
+- visse – pusesse || visse – pusesse || o imperfeito do subjuntivo não combina com "será".
+L: Gramática normativa — futuro do subjuntivo dos verbos ver e pôr.
+T: Pegadinha: "vir", aqui, é do verbo VER. O futuro do subjuntivo de VIR é "vier".
+S: <table><tr><th>Verbo</th><th>Quando eu…</th></tr><tr><td>ver</td><td><b>vir</b></td></tr><tr><td>vir</td><td>vier</td></tr><tr><td>pôr</td><td><b>puser</b></td></tr><tr><td>ter</td><td>tiver</td></tr></table><p><b>Regra de ouro:</b> QUANDO + certeza no futuro ("será") → futuro do subjuntivo.</p>
+
+# ptpont | Pontuação — oração explicativa | P1 | intermediária
+X: t1
+E: Em "Eu, que contava os minutos no relógio emprestado, achava aquilo uma desculpa" (1º parágrafo), as vírgulas isolam
+- um vocativo. || vocativo || ninguém está sendo chamado.
++ uma oração adjetiva explicativa. || acrescenta informação sobre "eu", introduzida pelo pronome relativo "que".
+- um adjunto adverbial deslocado. || adjunto adverbial || o segmento é uma oração que se refere ao pronome "eu".
+- uma oração adjetiva restritiva. || restritiva || a restritiva não é isolada por vírgulas.
+- uma oração subordinada substantiva. || substantiva || o "que" retoma "eu", logo é pronome relativo.
+L: Gramática normativa — orações subordinadas adjetivas e pontuação.
+T: Troque "que" por "o qual". Deu certo? É adjetiva. Tem vírgula? É explicativa.
+S: <table><tr><th>Oração adjetiva</th><th>Vírgula</th><th>Sentido</th></tr><tr><td><b>Explicativa</b></td><td><b>com</b></td><td>acrescenta</td></tr><tr><td>Restritiva</td><td>sem</td><td>seleciona</td></tr></table><p><b>Regra de ouro:</b> com vírgula, explica; sem vírgula, restringe.</p>
+
+# ptpont | Pontuação — dois-pontos | P1 | intermediária
+X: t2
+E: No 1º parágrafo do Texto II, os dois-pontos empregados após "outros" introduzem
+- uma citação literal. || citação || não há reprodução da fala de alguém.
+- uma retificação do que se disse. || retificação || a ideia anterior é mantida.
+- uma conclusão oposta à afirmação anterior. || oposta || o que segue confirma a afirmação.
++ um esclarecimento do que se afirmou. || explica-se por que a tela pode alongar o caminho de outros.
+- uma enumeração de documentos. || documentos || não há lista de documentos.
+L: Gramática normativa — emprego dos dois-pontos.
+T: Troque os dois-pontos por "pois". Se funcionar, é esclarecimento ou explicação.
+S: <p>"Pode alongar o de outros, <b>pois</b>, para quem não tem conexão…" Funcionou = <b>explicação</b>.</p><p><b>Regra de ouro:</b> dois-pontos servem para anunciar fala, lista ou explicação.</p>
+
+# ptpont | Pontuação — emprego da vírgula | P1 | difícil
+E: Está plenamente correta a pontuação da seguinte frase:
++ Ao fim do expediente, a equipe conferiu os pedidos e encerrou o sistema. || o adjunto adverbial anteposto vem isolado por vírgula.
+- A equipe responsável pelo atendimento, conferiu todos os pedidos no fim do dia. || atendimento, || não se separa o sujeito do verbo.
+- A equipe conferiu, os pedidos e encerrou o sistema ao fim do expediente. || conferiu, || não se separa o verbo do objeto direto.
+- Ao fim do expediente a equipe, conferiu os pedidos, e encerrou o sistema. || equipe, || a vírgula separa sujeito e verbo.
+- A equipe conferiu os pedidos, que chegaram e, encerrou o sistema à noite. || e, || a vírgula depois do "e" não isola termo algum.
+L: Gramática normativa — emprego da vírgula.
+T: Procure sujeito + vírgula + verbo e verbo + vírgula + objeto. Essas duas eliminam quase tudo.
+S: <p><b>Proibido:</b> sujeito <b>,</b> verbo <b>,</b> objeto.</p><p><b>Permitido:</b> "Ao fim do dia, …", porque é tempo colocado antes.</p><p><b>Regra de ouro:</b> não separe o casal sujeito e verbo.</p>
+
+# ptpont | Crase | P1 | intermediária
+E: O sinal indicativo de crase está empregado corretamente em:
+- O assistido chegou à pé ao núcleo de atendimento. || à pé || "pé" é masculino.
++ A decisão trouxe benefícios à população do interior. || benefícios a + a população.
+- O pedido foi enviado à uma servidora do setor. || à uma || não há crase antes de artigo indefinido.
+- A unidade atende à partir das oito horas da manhã. || à partir || não há crase antes de verbo.
+- O aviso não foi comunicado à ninguém da equipe. || à ninguém || não há crase antes de pronome indefinido.
+L: Gramática normativa — emprego do acento indicativo de crase.
+T: Troque a palavra seguinte por uma masculina. Virou "ao"? Tem crase: benefícios ao povo → à população.
+S: <table><tr><th>Nunca antes de</th><th>Exemplo</th></tr><tr><td>masculino</td><td>a pé</td></tr><tr><td>verbo</td><td>a partir</td></tr><tr><td>uma, ninguém, alguém</td><td>a uma servidora</td></tr></table><p><b>Regra de ouro:</b> deu <b>AO</b> no masculino, deu <b>À</b> no feminino.</p>
+
+# ptpont | Crase facultativa | P1 | difícil
+E: A supressão do sinal indicativo de crase mantém a correção gramatical da frase:
+- O atendimento foi retomado à tarde. || à tarde || locução adverbial feminina: crase obrigatória.
+- A fila diminuía à medida que a manhã avançava. || à medida que || locução conjuntiva feminina: crase obrigatória.
+- O servidor referiu-se àquela norma estadual. || àquela || a preposição exigida por "referir-se" funde-se com o "a" do pronome.
+- Os usuários chegaram às pressas ao núcleo. || às pressas || locução adverbial feminina: crase obrigatória.
++ Encaminhei o requerimento à minha chefe. || antes de pronome possessivo feminino singular, a crase é facultativa.
+L: Gramática normativa — crase facultativa.
+T: São três casos facultativos: possessivo feminino, nome próprio de mulher e depois de "até".
+S: <p>Facultativa = <b>MATÉ</b>: <b>m</b>inha (possessivo), <b>A</b>na (nome de mulher), <b>até</b> a.</p><p><b>Regra de ouro:</b> viu "minha, sua, nossa" no singular? Pode pôr ou tirar.</p>
+
+# ptpont | Regência e pronome relativo | P1 | difícil
+E: O serviço ...... os cidadãos mais recorrem é justamente aquele ...... falta divulgação. Preenchem corretamente as lacunas, na ordem dada:
+- que – que || que – que || "recorrer" e "faltar", nesse sentido, exigem a preposição "a".
++ a que – a que || recorrer a algo; falta divulgação a algo.
+- de que – a que || de que || quem recorre, recorre a, e não de.
+- a que – cujo || cujo || "cujo" indica posse e viria seguido de substantivo, e não de verbo.
+- em que – em que || em que || nenhum dos dois verbos pede "em" nesse sentido.
+L: Gramática normativa — regência verbal e emprego do pronome relativo.
+T: Monte a frase direta: os cidadãos recorrem A quê? Falta divulgação A quê? A preposição vai para antes do "que".
+S: <p>Recorro <b>a</b> algo → o serviço <b>a que</b> recorro.</p><p>Falta divulgação <b>a</b> algo → aquele <b>a que</b> falta.</p><p><b>Regra de ouro:</b> a preposição do verbo pula para antes do <b>que</b>.</p>
+
+# ptpont | Regência verbal | P1 | difícil
+E: Está de acordo com a norma-padrão de regência a frase:
+- O cidadão aspirava um atendimento mais humano. || aspirava um || "aspirar", no sentido de desejar, exige "a".
+- A equipe assistiu o treinamento até o fim. || assistiu o || "assistir", no sentido de presenciar, exige "a".
+- O assistido prefere o balcão do que a tela. || do que || prefere-se uma coisa a outra.
+- Os novos servidores obedecem o regulamento. || obedecem o || "obedecer" exige "a".
++ A medida visava ao conforto dos usuários. || "visar", no sentido de ter como objetivo, exige "a".
+L: Gramática normativa — regência verbal.
+T: Todas falham na mesma peça: faltou o "a". Memorize os verbos que enganam: aspirar, assistir, visar, obedecer, preferir.
+S: <table><tr><th>Verbo</th><th>Sentido</th><th>Pede</th></tr><tr><td>visar</td><td>ter como objetivo</td><td><b>a</b></td></tr><tr><td>aspirar</td><td>desejar</td><td><b>a</b></td></tr><tr><td>assistir</td><td>ver</td><td><b>a</b></td></tr><tr><td>obedecer</td><td>—</td><td><b>a</b></td></tr><tr><td>preferir</td><td>X <b>a</b> Y</td><td>nunca "do que"</td></tr></table><p><b>Regra de ouro:</b> desejar, presenciar, ter como meta e obedecer pedem <b>A</b>.</p>
+
+# ptpont | Ortografia — parônimos e homônimos | P2 | intermediária
+E: Na ...... de ontem, a chefe da ...... de protocolo ...... o número do processo, que havia sido digitado com erro. Preenchem corretamente as lacunas, na ordem dada:
+- seção – sessão – retificou || seção – sessão || estão trocadas: reunião é sessão; setor é seção.
+- sessão – seção – ratificou || ratificou || ratificar é confirmar; o número estava errado.
+- cessão – seção – retificou || cessão || cessão é o ato de ceder.
++ sessão – seção – retificou || reunião; setor; corrigiu.
+- sessão – cessão – ratificou || cessão – ratificou || setor é seção; corrigir é retificar.
+L: Ortografia oficial — homônimos e parônimos.
+T: Resolva pela lacuna mais fácil. Havia erro, logo "retificou": duas alternativas caem.
+S: <table><tr><td>se<b>ss</b>ão</td><td>reunião (gente <b>s</b>entada)</td></tr><tr><td>se<b>ç</b>ão</td><td>setor, parte</td></tr><tr><td><b>c</b>essão</td><td>ceder</td></tr><tr><td>r<b>e</b>tificar</td><td>corrigir o <b>e</b>rro</td></tr><tr><td>r<b>a</b>tificar</td><td>confirm<b>a</b>r</td></tr></table><p><b>Regra de ouro:</b> r<b>E</b>tificar = <b>E</b>rro.</p>
+
+# ptpont | Ortografia — porquês | P2 | intermediária
+E: Ninguém explicou ...... o sistema parou, mas o ...... da falha será apurado. Preenchem corretamente as lacunas, na ordem dada:
+- porque – porquê || porque || equivale a "por qual motivo": escreve-se separado.
+- por que – porque || porque || depois do artigo "o", é substantivo: porquê.
+- porquê – por que || porquê – por que || as formas estão trocadas.
+- por quê – porquê || por quê || o acento só cabe no fim da frase ou antes de pausa.
++ por que – porquê || por qual motivo o sistema parou; o motivo da falha.
+L: Ortografia oficial — emprego dos porquês.
+T: Troque a primeira por "por qual motivo" e a segunda por "motivo".
+S: <table><tr><td><b>por que</b></td><td>= por qual motivo</td></tr><tr><td>por quê</td><td>= por qual motivo, no fim</td></tr><tr><td>porque</td><td>= pois</td></tr><tr><td><b>porquê</b></td><td>= o motivo (vem com artigo)</td></tr></table><p><b>Regra de ouro:</b> tem "o" antes? É tudo junto e com acento.</p>
+
+# ptsint | Função sintática | P1 | difícil
+X: t1
+E: Em "construíram a ponte", o termo "a ponte" exerce a mesma função sintática do termo destacado entre aspas simples em:
+- 'ninguém' estava inteiramente parado || ninguém || é sujeito de "estava".
+- a 'cidade' parecia sempre à nossa espera || cidade || é núcleo do sujeito de "parecia".
+- com quem estivesse 'perto' || perto || é adjunto adverbial de lugar.
+- quando 'ela' me faltou || ela || é sujeito de "faltou".
++ Minha mãe puxava 'conversa' || quem puxa, puxa algo: objeto direto.
+L: Gramática normativa — objeto direto e sujeito.
+T: Pergunte ao verbo "o quê?". Construíram o quê? A ponte. Puxava o quê? Conversa.
+S: <p>Verbo + <b>o quê?</b> = objeto direto. <b>Quem</b> + verbo? = sujeito.</p><p><b>Regra de ouro:</b> ache o verbo e faça a pergunta antes de olhar as alternativas.</p>
+
+# ptsint | Concordância verbal | P1 | difícil
+E: A concordância verbal está plenamente correta em:
+- Fazem dez anos que a ponte foi construída. || Fazem || "fazer", indicando tempo, é impessoal: faz dez anos.
+- Haviam muitos passageiros à espera da balsa. || Haviam || "haver", no sentido de existir, é impessoal: havia.
++ Faltavam poucos minutos para o fim da sessão. || o sujeito é "poucos minutos".
+- Devem haver outras formas de atendimento. || Devem haver || o auxiliar de "haver" impessoal fica no singular: deve haver.
+- Chegou, na semana passada, os novos servidores. || Chegou || o sujeito é "os novos servidores": chegaram.
+L: Gramática normativa — concordância verbal e verbos impessoais.
+T: Haver (existir) e fazer (tempo) não vão ao plural. Faltar, existir e chegar vão, porque têm sujeito.
+S: <table><tr><th>Sem sujeito: singular</th><th>Com sujeito: concorda</th></tr><tr><td><b>há</b> pessoas</td><td><b>existem</b> pessoas</td></tr><tr><td><b>faz</b> dez anos</td><td><b>faltam</b> dez minutos</td></tr></table><p><b>Regra de ouro:</b> HAVER de existir e FAZER de tempo: sempre no singular.</p>
+
+# ptsint | Emprego do pronome "se" | P1 | difícil
+X: t2
+E: Em "A modernidade de uma instituição mede-se menos pelos aplicativos" (3º parágrafo), o pronome "se" indica
+- que o sujeito é indeterminado. || indeterminado || o sujeito está expresso: "a modernidade de uma instituição".
+- que o sujeito age sobre si mesmo. || age sobre si mesmo || a modernidade não mede a si própria.
+- que há reciprocidade entre os termos. || reciprocidade || não há ação mútua.
++ que o sujeito sofre a ação verbal. || a modernidade é medida: partícula apassivadora.
+- que a oração exprime uma condição. || condição || aqui "se" é pronome, e não conjunção.
+L: Gramática normativa — pronome apassivador.
+T: Teste: dá para dizer "é medida"? Então é passiva, e o "se" é apassivador.
+S: <p>"Mede-se a modernidade" = a modernidade <b>é medida</b>.</p><p><b>Regra de ouro:</b> virou "é feito", "é medido", "é vendido"? O SE é apassivador.</p>
+
+# ptsint | Classe de palavras — "que" | P1 | difícil
+X: t2
+E: O vocábulo "que" classifica-se como conjunção integrante em:
+- "A tela que encurta o caminho de uns pode alongar o de outros" || que encurta || equivale a "a qual": pronome relativo.
++ "Isso não quer dizer que se deva voltar ao papel" || introduz a oração que completa "dizer": dizer isso.
+- "aplicativos que lança" || que lança || equivale a "os quais": pronome relativo.
+- "pelas pessoas que deixa de perder" || que deixa || equivale a "as quais": pronome relativo.
+- Os servidores que atendem no balcão conhecem melhor o público. || que atendem || equivale a "os quais": pronome relativo.
+L: Gramática normativa — pronome relativo e conjunção integrante.
+T: Dois testes: trocar por "o qual" = relativo; trocar a oração toda por "isso" = integrante.
+S: <table><tr><th>Teste</th><th>É</th></tr><tr><td>cabe "o qual"</td><td>pronome relativo</td></tr><tr><td>cabe "<b>isso</b>"</td><td><b>conjunção integrante</b></td></tr></table><p><b>Regra de ouro:</b> "não quer dizer <b>isso</b>" → integrante.</p>
+
+# ptsint | Concordância nominal | P1 | difícil
+E: Seguem ...... as certidões solicitadas. É ...... a entrada de estranhos, e a servidora do plantão está ...... cansada. Preenchem corretamente as lacunas, na ordem dada:
++ anexas – proibida – meio || adjetivo concorda; há artigo antes de "entrada"; "meio" é advérbio.
+- anexo – proibida – meio || anexo || concorda com "certidões": anexas.
+- anexas – proibido – meio || proibido || com o artigo "a", o adjetivo varia: proibida.
+- anexas – proibida – meia || meia || no sentido de "um pouco", é advérbio e não varia.
+- anexo – proibido – meia || anexo – proibido – meia || as três formas estão incorretas.
+L: Gramática normativa — concordância nominal.
+T: Confira "proibido": sem artigo não varia (é proibido entrada); com artigo varia (é proibida a entrada).
+S: <table><tr><td>anexo</td><td>concorda: certidões <b>anexas</b></td></tr><tr><td>é proibid_</td><td>tem "a"? <b>proibida a</b> entrada</td></tr><tr><td>meio</td><td>= um pouco: <b>meio</b> cansada</td></tr></table><p><b>Regra de ouro:</b> meio = "um pouco" nunca vira meia.</p>
+
+# ptsint | Colocação pronominal | P1 | intermediária
+E: A colocação do pronome átono está de acordo com a norma-padrão em:
++ Ninguém me informou o novo endereço da unidade. || a palavra negativa atrai o pronome.
+- Me informaram o novo endereço da unidade. || Me informaram || não se inicia frase com pronome átono.
+- Não informaram-me o novo endereço da unidade. || Não informaram-me || a negação exige próclise.
+- Quando informaram-me o novo endereço, já era tarde. || Quando informaram-me || a conjunção subordinativa exige próclise.
+- Informarão-me o novo endereço da unidade. || Informarão-me || não há ênclise com futuro: informar-me-ão.
+L: Gramática normativa — colocação pronominal.
+T: Procure o ímã: palavra negativa, conjunção subordinativa, pronome relativo ou indefinido puxam o pronome para antes.
+S: <p><b>Ímãs:</b> não, nunca, ninguém, quando, que, se, já.</p><p><b>Regra de ouro:</b> tem ímã? Pronome <b>antes</b>. Começo de frase? Pronome <b>depois</b>. Futuro? <b>Nunca</b> depois.</p>
+
+# ptcoes | Conectivos — concessão | P1 | difícil
+X: t2
+E: Mantêm-se a correção e o sentido original se o segmento "embora nem todos os órgãos informem com clareza o andamento deles" (2º parágrafo) for assim reescrito:
+- caso nem todos os órgãos informem com clareza o andamento deles || caso || exprime condição, e não concessão.
+- conquanto nem todos os órgãos informam com clareza o andamento deles || informam || "conquanto" exige o subjuntivo: informem.
+- já que nem todos os órgãos informam com clareza o andamento deles || já que || exprime causa.
++ ainda que nem todos os órgãos informem com clareza o andamento deles || "ainda que" é concessivo e pede o subjuntivo.
+- apesar de nem todos os órgãos informar com clareza o andamento deles || informar || com sujeito expresso no plural, o infinitivo se flexiona: informarem.
+L: Gramática normativa — conjunções concessivas e flexão verbal.
+T: São dois filtros: sentido (concessão) e forma do verbo. Duas alternativas têm o sentido certo e o verbo errado.
+S: <table><tr><th>Concessão</th><th>Verbo</th></tr><tr><td>embora, ainda que, conquanto</td><td>inform<b>em</b></td></tr><tr><td>apesar de</td><td>inform<b>arem</b></td></tr></table><p><b>Regra de ouro:</b> embora = ainda que = conquanto, sempre com subjuntivo.</p>
+
+# ptcoes | Conectivos — oposição | P1 | básica
+X: t1
+E: Em "Na fila, porém, ninguém estava inteiramente parado" (2º parágrafo), a conjunção "porém" pode ser substituída, sem prejuízo do sentido, por
+- portanto. || portanto || exprime conclusão.
++ entretanto. || ambas exprimem oposição.
+- porquanto. || porquanto || exprime causa ou explicação.
+- outrossim. || outrossim || exprime adição.
+- por conseguinte. || por conseguinte || exprime consequência.
+L: Gramática normativa — conjunções adversativas.
+T: Pegadinha: porém, portanto e porquanto são parecidas só na escrita.
+S: <table><tr><td>po<b>rém</b></td><td>mas</td></tr><tr><td>por<b>tanto</b></td><td>logo</td></tr><tr><td>por<b>quanto</b></td><td>pois</td></tr></table><p><b>Regra de ouro:</b> troque por <b>mas</b>, <b>logo</b> ou <b>pois</b> e veja qual cabe.</p>
+
+# ptcoes | Orações reduzidas | P1 | difícil
+X: t1
+E: A oração "antes que a balsa encostasse" (2º parágrafo), se reduzida de infinitivo, assumirá, de acordo com a norma-padrão, a forma
+- antes da balsa já encostada. || encostada || é particípio, e não infinitivo.
+- antes encostando a balsa. || encostando || é gerúndio.
++ antes de a balsa encostar. || preposição + sujeito + infinitivo.
+- antes que a balsa encostar. || que a balsa || na reduzida não há conjunção.
+- antes de a balsa encostasse. || encostasse || o verbo continua no subjuntivo.
+L: Gramática normativa — orações reduzidas de infinitivo.
+T: Reduzida = sem conjunção e com o verbo em infinitivo, gerúndio ou particípio.
+S: <p>Antes <b>que</b> encosta<b>sse</b> → antes <b>de</b> a balsa encosta<b>r</b>.</p><p><b>Regra de ouro:</b> cai o QUE, entra o DE, e o verbo termina em -R.</p>
+
+# ptcoes | Referenciação | P1 | intermediária
+X: t2
+E: Em "Oferece a tela a quem a prefere e mantém o balcão para quem dele precisa" (3º parágrafo), os pronomes de "a prefere" e de "dele" retomam, respectivamente,
+- "instituição" e "serviço". || instituição || o que se prefere é a tela.
+- "tela" e "serviço". || serviço || precisa-se do balcão.
+- "quem" e "balcão". || quem || "quem" é o sujeito de "prefere", e não o objeto.
++ "tela" e "balcão". || prefere a tela; precisa do balcão.
+- "modernidade" e "atendimento". || modernidade || a palavra só aparece no período seguinte.
+L: Coesão textual — retomada por pronomes.
+T: Substitua o pronome pelo nome e releia: quem prefere a tela; quem precisa do balcão.
+S: <p><b>a</b> prefere = prefere <b>a tela</b>. <b>dele</b> precisa = precisa <b>do balcão</b>.</p><p><b>Regra de ouro:</b> confira gênero e número antes de tudo.</p>
+
+# ptcoes | Referenciação | P2 | difícil
+X: t1
+E: No 1º parágrafo do Texto I, o pronome "aquilo", em "achava aquilo uma desculpa", retoma
++ a afirmação da mãe. || o que ele considerava desculpa era a frase sobre o direito do rio ao descanso.
+- o atraso da balsa. || atraso || o atraso é o fato; a desculpa é a frase da mãe sobre ele.
+- o relógio emprestado. || relógio || "aquilo" não se refere ao objeto.
+- a pressa do narrador. || pressa || a pressa é do próprio narrador, que julga a mãe.
+- a outra margem do rio. || margem || só aparece no período seguinte.
+L: Coesão textual — pronome demonstrativo com valor resumitivo.
+T: "Aquilo" costuma resumir uma ideia inteira, e não uma palavra só. Pergunte: o que era a desculpa?
+S: <p>Desculpa é sempre algo que alguém <b>diz</b>. Quem disse? A mãe.</p><p><b>Regra de ouro:</b> isso, isto e aquilo retomam <b>ideias</b>, não coisas.</p>
+
+# ptcoes | Reescrita e sentido | P1 | difícil
+X: t2
+E: Uma redação que preserva a correção e o sentido do último período do Texto II é:
+- Quanto mais aplicativos lança, mais pessoas uma instituição verdadeiramente moderna deixa de perder pelo caminho. || Quanto mais || cria uma relação de proporção que não existe no original.
+- Uma instituição é moderna se lança muitos aplicativos e se, ao mesmo tempo, deixa de perder pessoas. || se lança muitos aplicativos || trata os dois critérios como igualmente necessários.
+- A modernidade de uma instituição não depende dos aplicativos que ela lança. || não depende || o original diz "menos", e não "nada".
++ Para medir a modernidade de uma instituição, importa mais não perder pessoas do que lançar aplicativos. || mantém a comparação entre os dois critérios.
+- Medem-se a modernidade de uma instituição pelas pessoas mais que pelos aplicativos. || Medem-se || o sujeito é singular: mede-se a modernidade.
+L: Texto II, 3º parágrafo; concordância verbal.
+T: "Menos X do que Y" não elimina o X, só o coloca em segundo lugar. A última alternativa cai pela gramática.
+S: <p>Menos aplicativo do que gente = <b>gente vale mais</b>, mas o aplicativo ainda conta.</p><p><b>Regra de ouro:</b> "menos" não é "nada".</p>

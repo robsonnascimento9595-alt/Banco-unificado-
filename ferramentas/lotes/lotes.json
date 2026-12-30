@@ -166,5 +166,63 @@
    "resultado": "gabarito confirmado",
    "observacao": "não substitui a revisão cruzada do ChatGPT"
   }
+ },
+ "portugues-1": {
+  "dado": "BU_TREINO_PORT1",
+  "prefixo": "port1",
+  "titulo": "Português · padrão DPE-AM 1",
+  "data": "2026-12-29",
+  "temas": {
+   "ptint": "Interpretação e sentido",
+   "ptver": "Verbos e discurso",
+   "ptpont": "Pontuação, crase, regência e ortografia",
+   "ptsint": "Morfossintaxe e concordância",
+   "ptcoes": "Coesão e reescrita"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ },
+ "gestao-dificil-1": {
+  "dado": "BU_TREINO_GEST_DIF1",
+  "prefixo": "gest-dif1",
+  "titulo": "Administração · nível difícil 1",
+  "data": "2026-12-29",
+  "temas": {
+   "gqual": "Qualidade, governança e accountability",
+   "gpess": "Motivação, liderança, desempenho e cultura",
+   "gmod": "Modelos de Administração",
+   "gorc": "Orçamento"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ },
+ "reforco-matriz-1": {
+  "dado": "BU_TREINO_REFORCO1",
+  "prefixo": "ref1",
+  "titulo": "Reforço · tópicos com poucas questões 1",
+  "data": "2026-12-29",
+  "temas": {
+   "cf34": "Intervenção",
+   "cf92": "Judiciário",
+   "cf145": "Tributos",
+   "cf163": "Finanças públicas",
+   "cf170": "Ordem econômica",
+   "adserv": "Serviços públicos",
+   "adlic3": "Procedimentos auxiliares"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
  }
 }
