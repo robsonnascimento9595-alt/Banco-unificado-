@@ -378,9 +378,9 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
 .bu-theory-link span{font-variant-numeric:tabular-nums;font-size:13px;min-width:118px}
 .bu-theory-link b{flex:1 1 160px;font-size:14px}
 .bu-theory [hidden]{display:none}
-/* Questão inteira na tela do tablet deitado (pedido do Robson, 29/12/2026): cabeçalho em linhas curtas,
+/* Questão inteira na tela do tablet, deitado ou em pé (pedidos do Robson, 29/12/2026): cabeçalho em linhas curtas,
    alternativas próximas e "Confirmar" fixo na barra de baixo, no espaço livre à direita. */
-@media (min-width:1000px) and (max-height:900px) and (orientation:landscape){
+@media (min-width:1000px) and (max-height:900px) and (orientation:landscape),(min-width:600px) and (min-height:850px) and (orientation:portrait){
  body:not(.bu-qfocus) #app .qm{padding-top:4px;max-width:min(1180px,calc(100vw - 110px))!important;margin-inline:auto}
  body:not(.bu-qfocus) #app .qb>*{padding-block:2px!important}
  body:not(.bu-qfocus) #app .qm .q-anot-area>.fcc-selo{margin:0 10px 4px 0;padding-block:2px;vertical-align:middle}
@@ -396,6 +396,19 @@ body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
  body:not(.bu-qfocus) #app .qm .qcard>.why>.row{display:inline-flex;margin:0 0 0 12px!important;vertical-align:middle}
  body:not(.bu-qfocus) #app .qm .qcard>.actions>[data-act=send]{position:fixed;z-index:26;right:max(18px,calc(50vw - 479px));bottom:max(12px,calc(env(safe-area-inset-bottom) + 6px));width:182px;min-height:52px;margin:0;padding:6px 8px;font-size:15px;line-height:1.15}
  body:not(.bu-qfocus) #app .qm{padding-bottom:86px}
+}
+@media (min-width:600px) and (min-height:850px) and (orientation:portrait){
+ body:not(.bu-qfocus) #app .qm{max-width:calc(100vw - 24px)!important}
+ body:not(.bu-qfocus) #app .qm .qcard{padding:4px 16px 8px!important}
+ body:not(.bu-qfocus) #app .qm .qcard>.actions{margin:0}
+ body:not(.bu-qfocus) #app .qm .qcard.bu-fit .q-anot-area{font-size:var(--fs)}
+ body:not(.bu-qfocus) #app .qm .qcard.bu-fit .stem{line-height:1.4}
+ body:not(.bu-qfocus) #app .qm .qcard.bu-fit .qtext{line-height:1.4}
+ body:not(.bu-qfocus) #app .qm .qcard.bu-fit .alts{gap:6px}
+ body:not(.bu-qfocus) #app .qm .qcard.bu-fit .alts>.alt{padding-top:3px;padding-bottom:3px}
+ body:not(.bu-qfocus) #app .qm .qcard>.actions>[data-act=send]{right:18px;width:calc(25vw - 24px)}
+ body:not(.bu-qfocus) #app .qm .qcard>.row:has(>[data-act=bu-question-chat]){display:inline-flex;margin:4px 12px 0 0!important;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm .qcard>.row:has(>[data-act=bu-question-chat])+.why{display:inline-block;margin:4px 0 0;vertical-align:middle}
 }
 /* Cronômetro lateral do modo Só teoria. */
 .bu-theory-side{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink);font-variant-numeric:tabular-nums;font-size:12px;line-height:1.15;pointer-events:none}
@@ -10863,6 +10876,23 @@ function buErroRodapeCarregar(qi,q,k,shown){
 }
 window.addEventListener('online',()=>{if(!SET||!S||S.tab!=='q')return;const qi=SET.qs[S.cur],q=QB[qi],k=S.sent[qi];if(q)buErroRodapeCarregar(qi,q,k,k!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin));});
 
+/* Tablet em pé: se a questão não couber inteira, aperta as linhas e reduz a letra em até 2 px (nunca abaixo de 15).
+   Quem aumentou a letra no Aa mantém o tamanho escolhido. Depois de responder, fica o mesmo tamanho. */
+const BU_FIT=new Map();
+function buQuestaoAjustar(m,qi,shown){
+  const c=m?.querySelector('.qcard');if(!c)return;
+  const base=Number(LS.get(P+'fs',17))||17,aplica=n=>{c.classList.toggle('bu-fit',n>0);if(n>1)c.style.setProperty('--fs',(base-n+1)+'px');else c.style.removeProperty('--fs')};
+  aplica(0);
+  if(BU_QFOCUS||!matchMedia('(min-width:600px) and (min-height:850px) and (orientation:portrait)').matches)return;
+  if(shown){aplica(BU_FIT.get(qi)||0);return}
+  const folga=c.querySelector('.lei-anotmsg')?0:26,cabe=()=>document.documentElement.scrollHeight+folga<=innerHeight||c.getBoundingClientRect().bottom+scrollY+folga+86<=innerHeight;
+  let n=0;const max=base>17?1:1+Math.max(0,Math.min(2,base-15));
+  while(!cabe()&&n<max)aplica(++n);
+  if(n>1&&!cabe())aplica(n=1);
+  BU_FIT.set(qi,n);
+}
+window.addEventListener('resize',()=>{if(SET&&S?.tab==='q'&&!document.activeElement?.matches?.('input,textarea')){const qi=SET.qs[S.cur];buQuestaoAjustar($('qm'),qi,S.sent[qi]!==undefined)}});
+
 function questao(m){
   document.getElementById('bu-error-offer')?.remove();
   const previousAlt=m.querySelector('.bu-alt-offer');if(previousAlt)previousAlt.buDismiss?.();
@@ -10928,6 +10958,7 @@ function questao(m){
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
+  buQuestaoAjustar(m,qi,sent!==undefined);
   questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));calcBoardSetup(q,m);setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'),[apoio?[apoio.cab||'',apoio.t||''].filter(Boolean).join('\n'):'',q.e,...q.o.map((t,i)=>L[i]+') '+t)].filter(Boolean).join('\n'),{id:q.id??qi,subject:q.m,topic:q.t,autoral:q.origem==='autoral'});if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="professora-idle.svg" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
@@ -11247,7 +11278,7 @@ function act(a,el,ev){
   if(a==='prof')return openProf(null);
   if(a==='plan'){const td=today(),pl=LS.get(P+'plan',{}),it=planItems().find(x=>x.k===el.dataset.k);pl[td]=pl[td]||{};pl[td][el.dataset.k]=it.on?0:1;LS.set(P+'plan',pl);home();return}
   if(a==='psave'){LS.set(P+'nome',$('pn').value.trim()||'Robson');LS.set(P+'meta',Math.max(5,Math.min(300,+$('pm').value||30)));toast('Salvo ✓');return}
-  if(a==='fs+'||a==='fs-'){const f=Math.min(24,Math.max(14,LS.get(P+'fs',17)+(a==='fs+'?1:-1)));LS.set(P+'fs',f);document.documentElement.style.setProperty('--fs',f+'px');return}
+  if(a==='fs+'||a==='fs-'){const f=Math.min(24,Math.max(14,LS.get(P+'fs',17)+(a==='fs+'?1:-1)));LS.set(P+'fs',f);document.documentElement.style.setProperty('--fs',f+'px');if(SET&&S?.tab==='q'){const qi=SET.qs[S.cur];buQuestaoAjustar($('qm'),qi,S.sent[qi]!==undefined)}return}
   if(a==='bkcopy')return copy(backupData(),'Backup copiado ✓');
   if(a==='bkdown'){if(location.hostname==='robsonnascimento9595-alt.github.io'){try{const url=URL.createObjectURL(new Blob([backupData()],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='banco-unificado-backup-'+today()+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Download solicitado ✓')}catch(e){toast('Não consegui baixar. Use Copiar backup.')}return}use('downloads').then(d=>d?d.save({filename:'banco-unificado-backup-'+today()+'.json',data:backupData()}).then(()=>toast('Arquivo salvo ✓'),()=>toast('Download recusado. Use Copiar backup.')):toast('Download indisponível. Use Copiar backup.'));return}
   if(a==='bkimp')return importBackup($('bktxt').value.trim(),el);
