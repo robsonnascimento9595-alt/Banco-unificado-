@@ -6,7 +6,7 @@ Resolva antes de abrir o gabarito. Registre a resposta por ID.
 
 **1.** `dpe27-adm-dif1-claude-001` · Direito Administrativo
 
-Em pregão para compra de papel, a autoridade designou empregado terceirizado para conduzir o certame, com auxílio de equipe de apoio. Nos termos da Lei nº 14.133/2021, a designação é
+Em pregão promovido por órgão estadual para compra de papel, a autoridade designou empregado terceirizado para conduzir o certame, com auxílio de equipe de apoio. Nos termos da Lei nº 14.133/2021, a designação é
 
 (A) regular, pois o pregão dispensa vínculo com a Administração.
 (B) irregular, por exigir servidor efetivo ou empregado do quadro permanente.
@@ -56,7 +56,7 @@ No pregão para aquisição de bens comuns, julgado pelo menor preço, o prazo m
 
 **6.** `dpe27-adm-dif1-claude-006` · Direito Administrativo
 
-Em licitação de obra orçada pela Administração em R$ 1.000.000,00, foram apresentadas propostas de R$ 740.000,00 e de R$ 800.000,00. Conforme a Lei nº 14.133/2021, a primeira
+Em licitação de obra orçada pela Administração em R$ 1.000.000,00, foram apresentadas propostas de R$ 740.000,00 e de R$ 800.000,00. A primeira não demonstrou sua exequibilidade após oportunidade de fazê-lo. Conforme a Lei nº 14.133/2021, a primeira
 
 (A) e a segunda são consideradas inexequíveis.
 (B) é inexequível, e a segunda, se vencedora, exigirá garantia adicional.
@@ -66,7 +66,7 @@ Em licitação de obra orçada pela Administração em R$ 1.000.000,00, foram ap
 
 **7.** `dpe27-adm-dif1-claude-007` · Direito Administrativo
 
-A contratação direta, por inexigibilidade, de serviço técnico especializado com empresa de notória especialização é vedada pela Lei nº 14.133/2021 quando se tratar de
+A contratação direta, por inexigibilidade, com fundamento no art. 74, III, de serviço técnico especializado de natureza predominantemente intelectual com empresa de notória especialização é vedada pela Lei nº 14.133/2021 quando se tratar de
 
 (A) treinamento e aperfeiçoamento de pessoal.
 (B) pareceres, perícias e avaliações em geral.
@@ -76,7 +76,7 @@ A contratação direta, por inexigibilidade, de serviço técnico especializado 
 
 **8.** `dpe27-adm-dif1-claude-008` · Direito Administrativo
 
-A Defensoria precisa locar imóvel cujas instalações e localização tornam necessária a sua escolha, demonstrada a singularidade e inexistindo imóvel público disponível. Pela Lei nº 14.133/2021, a contratação ocorrerá por
+A Defensoria precisa locar imóvel cujas instalações e localização tornam necessária a sua escolha, justificadas a singularidade e a vantagem para a Administração, certificado que não há imóvel público vago e disponível que atenda ao objeto e realizada a avaliação prévia exigida. Pela Lei nº 14.133/2021, a contratação ocorrerá por
 
 (A) dispensa de licitação, em razão do valor.
 (B) dispensa de licitação, em razão do objeto.
@@ -126,7 +126,7 @@ Em contrato de compra no valor inicial atualizado de R$ 200.000,00, a Administra
 
 **13.** `dpe27-adm-dif1-claude-013` · Direito Administrativo
 
-Um contrato de serviço contínuo de limpeza foi celebrado por cinco anos. Havendo previsão em edital e mantida a vantagem para a Administração, a Lei nº 14.133/2021 permite prorrogações sucessivas, respeitada a vigência máxima de
+Um contrato de serviço contínuo de limpeza foi celebrado por cinco anos. Havendo previsão em edital e ateste da autoridade competente de que condições e preços permanecem vantajosos, a Lei nº 14.133/2021 permite prorrogações sucessivas, respeitada a vigência máxima de
 
 (A) cinco anos.
 (B) dez anos.
@@ -146,7 +146,7 @@ Contratada a construção de uma sede, a obra não foi concluída no prazo por c
 
 **15.** `dpe27-adm-dif1-claude-015` · Direito Administrativo
 
-A contratada terá direito à extinção do contrato, nos termos da Lei nº 14.133/2021, se a Administração atrasar o pagamento de parcela devida, contado o atraso da emissão da nota fiscal, por prazo superior a
+Ressalvadas as hipóteses do art. 137, § 3º, I, a contratada terá direito à extinção do contrato, nos termos da Lei nº 14.133/2021, se a Administração atrasar o pagamento de parcela devida, contado o atraso da emissão da nota fiscal, por prazo superior a
 
 (A) quinze dias.
 (B) trinta dias.

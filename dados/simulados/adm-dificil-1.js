@@ -5,10 +5,12 @@ window.BU_TREINO_ADM_DIF1={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -92,7 +94,7 @@ window.BU_TREINO_ADM_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Em pregão para compra de papel, a autoridade designou empregado terceirizado para conduzir o certame, com auxílio de equipe de apoio. Nos termos da Lei nº 14.133/2021, a designação é",
+   "e": "Em pregão promovido por órgão estadual para compra de papel, a autoridade designou empregado terceirizado para conduzir o certame, com auxílio de equipe de apoio. Nos termos da Lei nº 14.133/2021, a designação é",
    "o": [
     "regular, pois o pregão dispensa vínculo com a Administração.",
     "irregular, por exigir servidor efetivo ou empregado do quadro permanente.",
@@ -125,8 +127,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "d676f70a6c17320aeefd277e6e66a7978e63c211d0dd98e9af30a8e178978f83"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -147,6 +153,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -189,7 +203,7 @@ window.BU_TREINO_ADM_DIF1={
     "divulgação do edital"
    ],
    "s": "<p><b>PRE-DI-PRO-JU-HA-RE-HO</b>: preparatória, divulgação, propostas, julgamento, habilitação, recursal, homologação.</p>",
-   "r": "Decore as iniciais: Pre-Di-Pro-Ju-Ha-Re-Ho. A habilitação vem depois do julgamento, ao contrário da antiga Lei nº 8.666/1993.\nFundamento: Lei nº 14.133/2021, art. 17.",
+   "r": "Decore as iniciais: Pre-Di-Pro-Ju-Ha-Re-Ho. Na ordem geral, habilitação vem depois do julgamento. Excepcionalmente pode anteceder propostas e julgamento, se houver motivação e previsão expressa no edital (art. 17, § 1º).\nFundamento: Lei nº 14.133/2021, art. 17.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 17.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -198,8 +212,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c2b4e9e2c520d2dfaa8772d3cccfc378e3f32fbcada2296bd81827c7ddbc1a4f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -220,6 +238,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -261,7 +287,7 @@ window.BU_TREINO_ADM_DIF1={
     "credenciamento",
     "manifestação de interesse"
    ],
-   "s": "<p>A Administração sabe o <b>problema</b>, mas não sabe a <b>solução</b>. Então conversa antes de pedir a proposta.</p>",
+   "s": "<p>A Administração dialoga com licitantes selecionados por critérios objetivos para desenvolver alternativas; depois solicita as propostas finais.</p>",
    "r": "Duas alternativas são procedimentos auxiliares (art. 78) disfarçados de modalidade. Modalidades são cinco: pregão, concorrência, concurso, leilão e diálogo competitivo.\nFundamento: Lei nº 14.133/2021, art. 6º, XLII, e art. 28, V.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 6º, XLII, e art. 28, V.",
    "fontes_de_revisao": [
@@ -271,8 +297,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5a34dd89614387fffe06550425d0090715b01b7f6992c9a5598946d3d6eba78d"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -293,6 +323,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -334,8 +372,8 @@ window.BU_TREINO_ADM_DIF1={
     "menor preço",
     "terá fase de habilitação"
    ],
-   "s": "<p>Deu o maior lance e <b>pagou</b>? Levou. Não precisa provar mais nada.</p>",
-   "r": "No leilão quem paga é o particular. Por isso não há habilitação: basta pagar o lance vencedor.\nFundamento: Lei nº 14.133/2021, arts. 6º, XL, e 31, caput e § 4º.",
+   "s": "<p>Leilão: maior lance, <b>sem fase de habilitação</b>. Homologação após lances, recursos e pagamento.</p>",
+   "r": "No leilão não há registro cadastral prévio nem habilitação; homologação depois dos lances, superada a fase recursal e efetivado o pagamento conforme edital.\nFundamento: Lei nº 14.133/2021, arts. 6º, XL, e 31, caput e § 4º.",
    "fundamentacao_legal": "Lei nº 14.133/2021, arts. 6º, XL, e 31, caput e § 4º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -344,8 +382,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "10ff27da4f0c08b0f731e30b953bf590d8e0619583410ca54bfebb4a31fa32b9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -366,6 +408,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -396,9 +446,9 @@ window.BU_TREINO_ADM_DIF1={
    "x": [
     "Correta: é o art. 55, I, \"a\".",
     "Errada: o prazo mínimo é maior.",
-    "Errada: é o prazo de serviços comuns e obras e serviços comuns de engenharia.",
+    "Errada: é o prazo de serviços comuns e obras e serviços comuns de engenharia, caso adotados menor preço ou maior desconto.",
     "Errada: é o prazo de bens nas demais hipóteses e do maior lance.",
-    "Errada: é o prazo de serviços especiais e de obras e serviços especiais de engenharia."
+    "Errada: é o prazo de serviços especiais e obras e serviços especiais de engenharia, com menor preço ou maior desconto."
    ],
    "err": [
     "",
@@ -408,7 +458,7 @@ window.BU_TREINO_ADM_DIF1={
     "vinte e cinco"
    ],
    "s": "<table><tr><th>Menor preço ou maior desconto</th><th>Dias úteis</th></tr><tr><td><b>Bens</b></td><td><b>8</b></td></tr><tr><td>Serviços e obras comuns</td><td>10</td></tr><tr><td>Serviços e obras especiais</td><td>25</td></tr></table>",
-   "r": "Todas as alternativas maiores existem no mesmo artigo. Identifique primeiro: é bem ou serviço? O critério é menor preço?\nFundamento: Lei nº 14.133/2021, art. 55, I, \"a\".",
+   "r": "Identifique o objeto e critério. Bens com menor preço/maior desconto: oito dias úteis. Serviços comuns e obras/serviços comuns de engenharia: dez dias úteis com esses critérios. Não confunda com as demais hipóteses.\nFundamento: Lei nº 14.133/2021, art. 55, I, \"a\".",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 55, I, \"a\".",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -417,8 +467,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "55e76eba77cc4f85f94846bdf692a9e6b53f3c2cef8b9ee40a63d6525394d76c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -439,6 +493,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -457,7 +519,7 @@ window.BU_TREINO_ADM_DIF1={
    "grupo": "especificas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Em licitação de obra orçada pela Administração em R$ 1.000.000,00, foram apresentadas propostas de R$ 740.000,00 e de R$ 800.000,00. Conforme a Lei nº 14.133/2021, a primeira",
+   "e": "Em licitação de obra orçada pela Administração em R$ 1.000.000,00, foram apresentadas propostas de R$ 740.000,00 e de R$ 800.000,00. A primeira não demonstrou sua exequibilidade após oportunidade de fazê-lo. Conforme a Lei nº 14.133/2021, a primeira",
    "o": [
     "e a segunda são consideradas inexequíveis.",
     "é inexequível, e a segunda, se vencedora, exigirá garantia adicional.",
@@ -468,8 +530,8 @@ window.BU_TREINO_ADM_DIF1={
    "a": 1,
    "x": [
     "Errada: R$ 800.000,00 está acima de 75% do orçamento.",
-    "Correta: 75% de 1 milhão é 750 mil; 85% é 850 mil.",
-    "Errada: R$ 740.000,00 é inferior a 75% do valor orçado.",
+    "Correta: 75% de 1 milhão = 750 mil; a primeira está abaixo e não demonstrou exequibilidade. A segunda está abaixo de 85% (850 mil); se vencedora, exige garantia adicional.",
+    "Errada: R$ 740.000,00 está abaixo de 75% e a exequibilidade não foi demonstrada.",
     "Errada: como é inferior a 85%, exige garantia adicional do vencedor.",
     "Errada: as consequências estão trocadas."
    ],
@@ -480,9 +542,9 @@ window.BU_TREINO_ADM_DIF1={
     "dispensa",
     "é aceita com garantia adicional"
    ],
-   "s": "<p>1) 75% de 1 milhão = <b>750 mil</b>. 740 está abaixo: <b>inexequível</b>.</p><p>2) 85% de 1 milhão = <b>850 mil</b>. 800 está abaixo dele, mas acima de 750: vale, com <b>garantia adicional</b>.</p>",
-   "r": "São dois cortes: 75% (inexequível) e 85% (garantia adicional). Calcule os dois valores antes de ler as alternativas. A questão pede a regra da lei; na prática, o TCU admite que o licitante demonstre a exequibilidade.\nFundamento: Lei nº 14.133/2021, art. 59, §§ 4º e 5º.",
-   "fundamentacao_legal": "Lei nº 14.133/2021, art. 59, §§ 4º e 5º.",
+   "s": "<p>1) 75% de 1 milhão = <b>750 mil</b>. 740 está abaixo e a empresa não demonstrou exequibilidade: <b>inexequível</b>.</p><p>2) 85% de 1 milhão = <b>850 mil</b>. 800 está abaixo dele, mas acima de 750: se vencedora, exige <b>garantia adicional</b> de R$ 200 mil (1 milhão menos 800 mil).</p>",
+   "r": "Obras e serviços de engenharia: abaixo de 75%, presunção de inexequibilidade, com oportunidade de comprovação segundo entendimento do TCU. Vencedor abaixo de 85%: garantia adicional equivalente à diferença entre orçamento e proposta, além das demais garantias.\nFundamento: Lei nº 14.133/2021, art. 59, IV e §§ 2º, 4º e 5º.",
+   "fundamentacao_legal": "Lei nº 14.133/2021, art. 59, IV e §§ 2º, 4º e 5º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
    ],
@@ -490,8 +552,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "3007987e7d5a62a8bc398475a63923d826ffc2f90d95ff5d30f273ea9b35d15f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -512,6 +578,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -530,7 +604,7 @@ window.BU_TREINO_ADM_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "A contratação direta, por inexigibilidade, de serviço técnico especializado com empresa de notória especialização é vedada pela Lei nº 14.133/2021 quando se tratar de",
+   "e": "A contratação direta, por inexigibilidade, com fundamento no art. 74, III, de serviço técnico especializado de natureza predominantemente intelectual com empresa de notória especialização é vedada pela Lei nº 14.133/2021 quando se tratar de",
    "o": [
     "treinamento e aperfeiçoamento de pessoal.",
     "pareceres, perícias e avaliações em geral.",
@@ -553,8 +627,8 @@ window.BU_TREINO_ADM_DIF1={
     "defesa de causas",
     ""
    ],
-   "s": "<p>Notória especialização serve para advogado, perito, curso, restauro. <b>Publicidade não</b>: tem de licitar.</p>",
-   "r": "O comando pede a exceção (\"vedada\"). Quatro alternativas são exemplos permitidos pela própria lei.\nFundamento: Lei nº 14.133/2021, art. 74, III.",
+   "s": "<p>Notória especialização serve para advogado, perito, curso, restauro. <b>Publicidade não</b>: vedada a inexigibilidade pelo art. 74, III.</p>",
+   "r": "O comando pede a exceção (\"vedada\"). Quatro alternativas são serviços listados no inciso III, desde que satisfeitos seus requisitos, inclusive inviabilidade de competição.\nFundamento: Lei nº 14.133/2021, art. 74, III.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 74, III.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -563,8 +637,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "d696f4650516f54de0a96ae4c8557078b75a86cc641c881605df7f66888731fc"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -585,6 +663,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -603,7 +689,7 @@ window.BU_TREINO_ADM_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "A Defensoria precisa locar imóvel cujas instalações e localização tornam necessária a sua escolha, demonstrada a singularidade e inexistindo imóvel público disponível. Pela Lei nº 14.133/2021, a contratação ocorrerá por",
+   "e": "A Defensoria precisa locar imóvel cujas instalações e localização tornam necessária a sua escolha, justificadas a singularidade e a vantagem para a Administração, certificado que não há imóvel público vago e disponível que atenda ao objeto e realizada a avaliação prévia exigida. Pela Lei nº 14.133/2021, a contratação ocorrerá por",
    "o": [
     "dispensa de licitação, em razão do valor.",
     "dispensa de licitação, em razão do objeto.",
@@ -614,7 +700,7 @@ window.BU_TREINO_ADM_DIF1={
    "a": 4,
    "x": [
     "Errada: a hipótese não se funda em valor.",
-    "Errada: na lei atual a hipótese migrou para a inexigibilidade.",
+    "Errada: o caso de escolha necessária do imóvel está previsto como inexigibilidade no art. 74, V.",
     "Errada: leilão serve para alienar bens.",
     "Errada: a singularidade torna inviável a competição.",
     "Correta: é o art. 74, V e § 5º."
@@ -626,8 +712,8 @@ window.BU_TREINO_ADM_DIF1={
     "concorrência",
     ""
    ],
-   "s": "<p>Só <b>aquele</b> prédio serve? Não há com quem competir. Sem competição = <b>inexigível</b>.</p>",
-   "r": "Técnica da lei velha: na Lei nº 8.666/1993 (art. 24, X) era dispensa. Na Lei nº 14.133/2021 é inexigibilidade.\nFundamento: Lei nº 14.133/2021, art. 74, V e § 5º.",
+   "s": "<p>A escolha necessária do imóvel, com os requisitos do § 5º atendidos, caracteriza <b>inexigibilidade</b>.</p>",
+   "r": "Art. 74, V e § 5º: locação de imóvel com escolha necessária por localização e instalações, avaliação prévia (inclusive custos de adaptação e amortização quando cabíveis), certificação de inexistência de imóvel público disponível, singularidade e vantagem.\nFundamento: Lei nº 14.133/2021, art. 74, V e § 5º.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 74, V e § 5º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -636,8 +722,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4ee5e80215014e005bfd03a10abf970f57db696210692189dc1015b8191e6736"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -658,6 +748,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -699,7 +797,7 @@ window.BU_TREINO_ADM_DIF1={
     "dispensa",
     "é vedada"
    ],
-   "s": "<p><b>Anula</b> o que é ilegal. <b>Revoga</b> o que deixou de ser conveniente por <b>fato novo</b>. Antes, escuta quem participou.</p>",
+   "s": "<p><b>Anula</b> o certame por ilegalidade insanável. <b>Revoga</b> o que deixou de ser conveniente por <b>fato novo</b>. Antes, escuta quem participou.</p>",
    "r": "Revogar = conveniência + fato superveniente. Anular = ilegalidade insanável. Nos dois casos, ouvem-se antes os interessados.\nFundamento: Lei nº 14.133/2021, art. 71, II, III, §§ 2º e 3º.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 71, II, III, §§ 2º e 3º.",
    "fontes_de_revisao": [
@@ -709,8 +807,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "88d27abe26dca2fb1021caa07349ca17f761f9be3eff94404c05fdcd2221b7c7"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -731,6 +833,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -772,7 +882,7 @@ window.BU_TREINO_ADM_DIF1={
     "cinco anos",
     "automaticamente"
    ],
-   "s": "<p>Lista de preços vale <b>1 ano</b>. Continua boa? Vale <b>mais 1</b>.</p>",
+   "s": "<p>Ata vale <b>1 ano</b>; comprovado preço vantajoso, <b>pode</b> ser prorrogada por mais 1 ano.</p>",
    "r": "Ata = 1 ano + 1 ano. Não confunda com contrato contínuo (5 anos, até 10).\nFundamento: Lei nº 14.133/2021, art. 84.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 84.",
    "fontes_de_revisao": [
@@ -782,8 +892,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "40fd1b8966e031c199f90aa45d9b3318624a4a60772bc46efd356cb600b6e95c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -804,6 +918,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -845,9 +967,9 @@ window.BU_TREINO_ADM_DIF1={
     "cem por cento",
     "trinta"
    ],
-   "s": "<p><b>Cada um</b> pega até metade. <b>Todos juntos</b>, até o dobro.</p>",
-   "r": "São dois limites: por aderente, 50%; somados todos os aderentes, o dobro.\nFundamento: Lei nº 14.133/2021, art. 86, §§ 4º e 5º.",
-   "fundamentacao_legal": "Lei nº 14.133/2021, art. 86, §§ 4º e 5º.",
+   "s": "<p>Regra geral por item: <b>cada aderente</b>, 50%; <b>todos juntos</b>, 200%.</p>",
+   "r": "Regra geral de adesão: por órgão ou entidade, 50% dos quantitativos registrados por item para gerenciador e participantes; no total das adesões, o dobro. Exceções ao limite total nos §§ 6º e 7º, não aplicáveis ao caso.\nFundamento: Lei nº 14.133/2021, art. 86, §§ 4º a 7º.",
+   "fundamentacao_legal": "Lei nº 14.133/2021, art. 86, §§ 4º a 7º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
    ],
@@ -855,8 +977,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "0189ecb07624ea0b7c50ca3be37dac33b2a91d4548b7a9ada8ccb7d1414a6e2e"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -877,6 +1003,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -919,7 +1053,7 @@ window.BU_TREINO_ADM_DIF1={
     "é vedada"
    ],
    "s": "<p>25% é a <b>quarta parte</b>: 200 ÷ 4 = <b>50 mil</b>. Pediram 60. Passou do limite.</p>",
-   "r": "Primeiro classifique o objeto: compra, obra e serviço = 25%; reforma = 50% para acréscimos. Depois faça a conta.\nFundamento: Lei nº 14.133/2021, arts. 104, I, 124, I, \"b\", e 125.",
+   "r": "Obra, serviço ou compra: até 25% do valor inicial atualizado, para acréscimos e supressões unilaterais. Reforma de edifício ou equipamento: 50% apenas para acréscimos. Supressão na reforma permanece em 25%.\nFundamento: Lei nº 14.133/2021, arts. 104, I, 124, I, \"b\", e 125.",
    "fundamentacao_legal": "Lei nº 14.133/2021, arts. 104, I, 124, I, \"b\", e 125.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -928,8 +1062,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "f07a7ac52afd2493506d8170ac1eb03ddbb343b6f0df338fcec91d8545bc42c7"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -950,6 +1088,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -968,7 +1114,7 @@ window.BU_TREINO_ADM_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Um contrato de serviço contínuo de limpeza foi celebrado por cinco anos. Havendo previsão em edital e mantida a vantagem para a Administração, a Lei nº 14.133/2021 permite prorrogações sucessivas, respeitada a vigência máxima de",
+   "e": "Um contrato de serviço contínuo de limpeza foi celebrado por cinco anos. Havendo previsão em edital e ateste da autoridade competente de que condições e preços permanecem vantajosos, a Lei nº 14.133/2021 permite prorrogações sucessivas, respeitada a vigência máxima de",
    "o": [
     "cinco anos.",
     "dez anos.",
@@ -980,7 +1126,7 @@ window.BU_TREINO_ADM_DIF1={
    "x": [
     "Errada: é o prazo máximo da celebração inicial.",
     "Correta: é a vigência máxima decenal do art. 107.",
-    "Errada: sessenta meses mais doze era a lógica da lei anterior.",
+    "Errada: seis anos não é a vigência máxima do art. 107.",
     "Errada: não é o limite do art. 107.",
     "Errada: não é o limite do art. 107."
    ],
@@ -991,8 +1137,8 @@ window.BU_TREINO_ADM_DIF1={
     "quinze",
     "oito"
    ],
-   "s": "<p>Nasce com até <b>5</b>. Vive até <b>10</b>.</p>",
-   "r": "Pegadinha da lei velha: na Lei nº 8.666/1993 eram 60 meses, mais 12 em caso excepcional.\nFundamento: Lei nº 14.133/2021, arts. 106 e 107.",
+   "s": "<p>Serviço contínuo: início de até <b>5 anos</b>; com as condições legais, até <b>10 anos</b> de vigência total.</p>",
+   "r": "Serviços e fornecimentos contínuos: prazo inicial de até cinco anos, respeitados os requisitos do art. 106; prorrogações sucessivas até dez anos no total, nas condições do art. 107.\nFundamento: Lei nº 14.133/2021, arts. 106 e 107.",
    "fundamentacao_legal": "Lei nº 14.133/2021, arts. 106 e 107.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -1001,8 +1147,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e7408c5a499f796b85abca10b4ede4c06fed9b41097dc52de2a245c04a7caf82"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1023,6 +1173,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1064,8 +1222,8 @@ window.BU_TREINO_ADM_DIF1={
     "apenas por acordo",
     ""
    ],
-   "s": "<p>Contratou o <b>bolo</b>, não as horas do confeiteiro. Atrasou por culpa dele? Ele termina, mas <b>paga por isso</b>.</p>",
-   "r": "Escopo = resultado. O contrato só cumpre o papel quando a obra fica pronta. A culpa não impede a prorrogação, mas gera mora.\nFundamento: Lei nº 14.133/2021, art. 111.",
+   "s": "<p>Obra não concluída no prazo: prorrogação automática. Culpa do contratado = <b>mora e sanções cabíveis</b>; a Administração pode extinguir o contrato.</p>",
+   "r": "Contrato por escopo: prazo automaticamente prorrogado se objeto não concluído. Havendo culpa, mora e sanções cabíveis; a Administração pode optar pela extinção e medidas de continuidade.\nFundamento: Lei nº 14.133/2021, art. 111.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 111.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -1074,8 +1232,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9a623e5a657aa50bfbbd3d1b52769d1162ce6570c6023641bec7890186f0a98f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1096,6 +1258,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1114,7 +1284,7 @@ window.BU_TREINO_ADM_DIF1={
    "grupo": "especificas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "A contratada terá direito à extinção do contrato, nos termos da Lei nº 14.133/2021, se a Administração atrasar o pagamento de parcela devida, contado o atraso da emissão da nota fiscal, por prazo superior a",
+   "e": "Ressalvadas as hipóteses do art. 137, § 3º, I, a contratada terá direito à extinção do contrato, nos termos da Lei nº 14.133/2021, se a Administração atrasar o pagamento de parcela devida, contado o atraso da emissão da nota fiscal, por prazo superior a",
    "o": [
     "quinze dias.",
     "trinta dias.",
@@ -1137,9 +1307,9 @@ window.BU_TREINO_ADM_DIF1={
     "três meses",
     "noventa dias úteis"
    ],
-   "s": "<p>Não me pagam há mais de <b>2 meses</b>? Posso pedir para sair.</p>",
-   "r": "Três prazos no mesmo parágrafo: pagamento = 2 meses; suspensão = 3 meses; suspensões repetidas = 90 dias úteis. Na lei anterior, o atraso era de 90 dias.\nFundamento: Lei nº 14.133/2021, art. 137, § 2º, II, III e IV.",
-   "fundamentacao_legal": "Lei nº 14.133/2021, art. 137, § 2º, II, III e IV.",
+   "s": "<p>Atraso superior a <b>2 meses</b> da emissão da nota fiscal: direito à extinção, salvo as exceções legais do § 3º, I.</p>",
+   "r": "Atraso de pagamento > 2 meses da nota fiscal; suspensão por ordem escrita > 3 meses; repetidas suspensões que totalizem 90 dias úteis. Ressalvas: calamidade pública, grave perturbação da ordem interna, guerra ou contribuição do contratado (§ 3º, I).\nFundamento: Lei nº 14.133/2021, art. 137, § 2º, II, III e IV, e § 3º.",
+   "fundamentacao_legal": "Lei nº 14.133/2021, art. 137, § 2º, II, III e IV, e § 3º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
    ],
@@ -1147,8 +1317,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "441544811b7fbd8f84a3831430a5a7d17ff77c222db061d091b34f4e2f2bac2c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1169,6 +1343,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1210,9 +1392,9 @@ window.BU_TREINO_ADM_DIF1={
     "",
     "sanções"
    ],
-   "s": "<p>Pode mudar <b>o que</b> fazer. Não pode mudar sozinha <b>quanto paga</b>.</p>",
-   "r": "A Administração mexe sozinha no serviço, mas não no preço. E, se mexer no serviço, deve reequilibrar o preço (§ 2º).\nFundamento: Lei nº 14.133/2021, art. 104, caput e § 1º.",
-   "fundamentacao_legal": "Lei nº 14.133/2021, art. 104, caput e § 1º.",
+   "s": "<p>Pode modificar o objeto nos limites legais; cláusulas <b>econômico-financeiras e monetárias</b> exigem concordância, preservando o equilíbrio.</p>",
+   "r": "Alterações unilaterais nos casos legais não permitem modificar cláusulas econômico-financeiras e monetárias sem concordância. Havendo alteração unilateral, deve-se preservar o equilíbrio contratual (§ 2º).\nFundamento: Lei nº 14.133/2021, art. 104, caput, §§ 1º e 2º.",
+   "fundamentacao_legal": "Lei nº 14.133/2021, art. 104, caput, §§ 1º e 2º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
    ],
@@ -1220,8 +1402,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "0222e30a65808df0ed3d1e667ae7f4446d91bb15d3f623b62f21acdda7519049"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1242,6 +1428,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1293,8 +1487,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "a32c19d2b8fa9a89838b86c54f074ff5acff8ea276f40b348be22d66a7902ccf"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1315,6 +1513,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1356,8 +1562,8 @@ window.BU_TREINO_ADM_DIF1={
     "Ministério Público",
     "após a abertura"
    ],
-   "s": "<p>Regra do <b>3</b>: 3 dias úteis para impugnar, 3 para responder, 3 para recorrer.</p>",
-   "r": "Quem = qualquer pessoa. Quando = até 3 dias úteis antes. Resposta = em até 3 dias úteis.\nFundamento: Lei nº 14.133/2021, art. 164.",
+   "s": "<p>Qualquer pessoa: impugna até <b>3 dias úteis antes</b>. Resposta em até 3 dias úteis, até o último dia útil antes da abertura.</p>",
+   "r": "Quem = qualquer pessoa. Quando = até 3 dias úteis antes. Resposta = em até 3 dias úteis, limitada ao último dia útil anterior à abertura.\nFundamento: Lei nº 14.133/2021, art. 164.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 164.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -1366,8 +1572,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "097be2051525f8069a5977bae8daa11782ad64de8f64c927dcfe936c60aec1e2"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1388,6 +1598,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1429,8 +1647,8 @@ window.BU_TREINO_ADM_DIF1={
     "não caber recurso",
     ""
    ],
-   "s": "<p>Levantou a mão <b>na hora</b>? Ganha <b>3 dias úteis</b> para escrever. Não levantou? Perdeu.</p>",
-   "r": "São dois momentos: falar na hora (senão preclui) e escrever depois (3 dias úteis).\nFundamento: Lei nº 14.133/2021, art. 165, I, \"c\", e § 1º, I.",
+   "s": "<p>Manifeste intenção <b>imediatamente</b>, sob pena de preclusão. Razões em <b>3 dias úteis</b> do marco previsto no art. 165, § 1º, I.</p>",
+   "r": "Intenção imediata, sob pena de preclusão; razões em três dias úteis a partir da intimação ou ata de habilitação/inabilitação (na inversão de fases, ata de julgamento).\nFundamento: Lei nº 14.133/2021, art. 165, I, \"c\", e § 1º, I.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 165, I, \"c\", e § 1º, I.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -1439,8 +1657,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6552ea99c05be56718b6b093afa05997c1c91a45a3c21090eda0c5de95063499"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1461,6 +1683,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1503,15 +1733,19 @@ window.BU_TREINO_ADM_DIF1={
     "apenas pela própria"
    ],
    "s": "<p>Ninguém pediu explicação, mas ele deu uma, e era <b>mentira</b>. O ato cai junto com a mentira.</p>",
-   "r": "O ato não precisava de motivo. Mas, se o motivo foi declarado, precisa ser verdadeiro.\nFundamento: Doutrina administrativa — teoria dos motivos determinantes.",
+   "r": "Motivo é pressuposto do ato; motivação é sua exposição. Ainda que dispensada a motivação, se a autoridade declara um motivo, a validade se vincula à sua existência e veracidade.\nFundamento: Doutrina administrativa — teoria dos motivos determinantes.",
    "fundamentacao_legal": "Doutrina administrativa — teoria dos motivos determinantes.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e4207315988db688e7ef7abf2292d035c20ddbcb6889b0117a13156cc176eac2"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1532,6 +1766,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1573,8 +1815,8 @@ window.BU_TREINO_ADM_DIF1={
     "",
     "cassação"
    ],
-   "s": "<p>Assinou quem não podia. Quem podia <b>confirmou</b>. O ato vale <b>desde o começo</b>.</p>",
-   "r": "FO-CO se convalida: FOrma (não essencial) e COmpetência (não exclusiva). O efeito é retroativo.\nFundamento: Doutrina administrativa — convalidação; na esfera federal, Lei nº 9.784/1999, art. 55.",
+   "s": "<p>Vício de competência não exclusiva e sanável + ratificação da autoridade competente, sem lesão ao interesse público ou terceiros: efeito <b>retroativo</b>.</p>",
+   "r": "FO-CO: vícios sanáveis de FOrma não essencial e COmpetência não exclusiva podem ser convalidados, sem lesão ao interesse público ou a terceiros. Em regra, efeito retroativo.\nFundamento: Doutrina administrativa — convalidação; na esfera federal, Lei nº 9.784/1999, art. 55.",
    "fundamentacao_legal": "Doutrina administrativa — convalidação; na esfera federal, Lei nº 9.784/1999, art. 55.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
@@ -1583,8 +1825,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4c952a828a9d86460293b47b39f1f14f73293fef307ef8ecbec3c373318ee3f3"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1605,6 +1851,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1633,7 +1887,7 @@ window.BU_TREINO_ADM_DIF1={
    ],
    "a": 0,
    "x": [
-    "Correta: ato válido e inconveniente se revoga; ato ilegal se anula.",
+    "Correta: ato válido e inconveniente se revoga; ato com vício insanável se anula, observadas as garantias e limites aplicáveis.",
     "Errada: a ordem está invertida.",
     "Errada: ilegalidade insanável não se convalida.",
     "Errada: cassação pressupõe descumprimento de condição pelo beneficiário.",
@@ -1646,7 +1900,7 @@ window.BU_TREINO_ADM_DIF1={
     "cassação",
     "caducidade"
    ],
-   "s": "<p><b>Inconveniente</b> → revoga. <b>Ilegal</b> → anula.</p>",
+   "s": "<p>Ato válido e inconveniente: <b>revoga</b>. Ilegalidade insanável: <b>anula</b>. Vício sanável pode admitir convalidação.</p>",
    "r": "Autorização é ato discricionário e precário, por isso admite revogação. Ato vinculado, como a licença, em regra não se revoga por mera conveniência.\nFundamento: STF, Súmula 473; doutrina administrativa — autotutela.",
    "fundamentacao_legal": "STF, Súmula 473; doutrina administrativa — autotutela.",
    "fontes_de_revisao": [],
@@ -1654,8 +1908,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "444cdfe615ea9a326a9545d6b331f2322d9fe540719fdd04e65d37d1e9300185"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1676,6 +1934,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1717,8 +1983,8 @@ window.BU_TREINO_ADM_DIF1={
     "dispensa de concurso",
     "atividade econômica"
    ],
-   "s": "<p>Caixa: <b>100% pública</b>. Banco do Brasil: <b>pública + particulares</b>, sempre S.A.</p>",
-   "r": "Só duas diferenças clássicas: capital (todo público × misto) e forma (qualquer uma × sempre sociedade anônima). O resto é igual.\nFundamento: Constituição Federal, arts. 37, II e XIX, e 173; Lei nº 13.303/2016, arts. 3º e 4º.",
+   "s": "<p>Empresa pública: <b>capital integralmente público</b>. Sociedade de economia mista: S.A., com maioria das ações votantes sob controle público e possibilidade de capital privado.</p>",
+   "r": "Duas diferenças clássicas: capital integralmente público na empresa pública; na sociedade de economia mista, maioria das ações com direito a voto sob controle público e possibilidade de capital privado. A primeira admite formas legais diversas; a segunda é S.A.\nFundamento: Constituição Federal, arts. 37, II e XIX, e 173; Lei nº 13.303/2016, arts. 3º e 4º.",
    "fundamentacao_legal": "Constituição Federal, arts. 37, II e XIX, e 173; Lei nº 13.303/2016, arts. 3º e 4º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -1727,8 +1993,12 @@ window.BU_TREINO_ADM_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "482a72b5e3b700be6f9239e2ba8f5031c04317f0c47e7e05ec23abc8cb7b3870"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1749,6 +2019,14 @@ window.BU_TREINO_ADM_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   }
