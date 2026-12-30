@@ -26,7 +26,7 @@ Segundo a Lei Complementar Federal nº 80/1994, o presidente da entidade de clas
 
 **3.** `dpe27-ciclo2-inst-claude-003` · Legislação da Defensoria
 
-Conforme a Lei Complementar Federal nº 80/1994, as sessões do Conselho Superior da Defensoria Pública do Estado serão, salvo hipótese legal de sigilo, públicas e realizadas, no mínimo,
+Conforme a Lei Complementar Federal nº 80/1994, a periodicidade mínima expressamente estabelecida para as sessões do Conselho Superior da Defensoria Pública do Estado, que são públicas salvo hipótese legal de sigilo, é a de realizá-las
 
 (A) bimestralmente.
 (B) mensalmente.
@@ -96,7 +96,7 @@ Uma assistida apresenta à Ouvidoria-Geral representação contra um Defensor P�
 
 **10.** `dpe27-ciclo2-inst-claude-010` · Legislação da Defensoria
 
-Conforme a Lei Complementar Federal nº 80/1994, é obrigatória a promoção do Defensor Público do Estado que figurar em lista de merecimento por
+Conforme a Lei Complementar Federal nº 80/1994, ressalvado o impedimento legal de concorrer por penalidade disciplinar, é obrigatória a promoção do Defensor Público do Estado que figurar em lista de merecimento por
 
 (A) duas vezes consecutivas ou três alternadas.
 (B) três vezes consecutivas ou quatro alternadas.
@@ -186,10 +186,10 @@ Para os efeitos da Lei Estadual nº 1.762/1986, o conjunto de classes da mesma d
 
 **19.** `dpe27-ciclo2-inst-claude-019` · Legislação da Defensoria
 
-Na literalidade da Lei Estadual nº 1.762/1986, o reingresso do funcionário exonerado no serviço público, por conveniência da Administração e sem direito a ressarcimento, denomina-se
+Segundo a Lei Estadual nº 1.762/1986, o reingresso do funcionário cuja demissão foi invalidada por decisão administrativa definitiva ou judicial transitada em julgado, com ressarcimento dos direitos e vantagens, denomina-se
 
-(A) reintegração.
-(B) readmissão.
+(A) readmissão.
+(B) reintegração.
 (C) reversão.
 (D) readaptação.
 (E) aproveitamento.
@@ -206,7 +206,7 @@ Extinto o cargo que ocupava, uma funcionária estável do Estado do Amazonas foi
 
 **21.** `dpe27-ciclo2-inst-claude-021` · Legislação da Defensoria
 
-De acordo com a Lei Estadual nº 1.762/1986, NÃO haverá posse nos casos de
+Segundo o rol literal do art. 38, § 2º, da Lei Estadual nº 1.762/1986, NÃO haverá posse nos casos de
 
 (A) nomeação e promoção.
 (B) promoção e readaptação.
@@ -336,7 +336,7 @@ As faltas sujeitas às penas de repreensão, de suspensão e de demissão prescr
 
 **34.** `dpe27-ciclo2-inst-claude-034` · Legislação da Defensoria
 
-Sobre a sindicância disciplinada na Lei Estadual nº 1.762/1986, é correto afirmar que
+Sobre a sindicância preliminar e informativa disciplinada na Lei Estadual nº 1.762/1986, é correto afirmar que
 
 (A) comporta contraditório e tem caráter público.
 (B) substitui o inquérito administrativo na demissão.
@@ -346,7 +346,7 @@ Sobre a sindicância disciplinada na Lei Estadual nº 1.762/1986, é correto afi
 
 **35.** `dpe27-ciclo2-inst-claude-035` · Legislação da Defensoria
 
-Segundo a Lei Estadual nº 1.762/1986, o inquérito administrativo será conduzido por comissão composta por
+Segundo a Lei Estadual nº 1.762/1986, quanto ao número de membros e à formação mínima em Direito exigidos, o inquérito administrativo será conduzido por comissão composta por
 
 (A) três funcionários estáveis, dos quais ao menos um bacharel em Direito.
 (B) cinco funcionários estáveis, dos quais ao menos três bacharéis em Direito.

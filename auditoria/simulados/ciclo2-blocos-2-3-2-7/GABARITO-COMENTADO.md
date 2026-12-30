@@ -29,8 +29,8 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 **3. A** — `dpe27-ciclo2-inst-claude-003` · LC 80/1994 — sessões do Conselho Superior · P2 · difícil (estimada)
 
 - (A) Correta: é o art. 102, § 3º.
-- (B) Errada: a periodicidade mínima legal é maior.
-- (C) Errada: a periodicidade mínima legal é maior.
+- (B) Errada: a frequência é admissível, mas superior ao mínimo expressamente previsto; a lei fixa sessões no mínimo bimestrais.
+- (C) Errada: a frequência é admissível, mas superior ao mínimo expressamente previsto; a lei fixa sessões no mínimo bimestrais.
 - (D) Errada: o intervalo máximo da lei é de dois meses.
 - (E) Errada: semestral é o relatório da Ouvidoria-Geral.
 
@@ -40,13 +40,13 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
 **4. D** — `dpe27-ciclo2-inst-claude-004` · LC 80/1994 — repasse orçamentário · P1 · intermediária (estimada)
 
-- (A) Errada: o prazo legal é outro.
-- (B) Errada: o prazo legal é outro.
-- (C) Errada: o prazo legal é outro.
+- (A) Errada: dia 5 é anterior ao limite de entrega do art. 97-B, § 4º (dia 20).
+- (B) Errada: dia 10 não é o limite fixado; o repasse deve ocorrer até dia 20.
+- (C) Errada: dia 30 ultrapassa o limite de entrega do art. 97-B, § 4º (dia 20).
 - (D) Correta: é o art. 97-B, § 4º, na forma do art. 168 da Constituição Federal.
 - (E) Errada: quinze dias é prazo de outras regras da mesma lei, como a nomeação do DPG.
 
-O número 15 aparece muito na LC 80 e serve de isca. Para dinheiro, é 20.
+O número 15 aparece muito na LC 80 e serve de isca. Para o repasse mensal de dotações da Defensoria estadual, é até o dia 20.
 Fundamento: Lei Complementar Federal nº 80/1994, art. 97-B, § 4º; Constituição Federal, art. 168.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm · https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -82,7 +82,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 - (D) Correta: é o art. 99, § 1º.
 - (E) Errada: não há participação legislativa.
 
-Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia os demais da cúpula. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.
+Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia o Subdefensor dentre integrantes estáveis, na forma da legislação estadual. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.
 Fundamento: Lei Complementar Federal nº 80/1994, art. 99, § 1º.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
@@ -114,12 +114,12 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
 - (A) Errada: são três consecutivas ou cinco alternadas.
 - (B) Errada: são cinco alternadas.
-- (C) Correta: é o art. 116, § 5º.
+- (C) Correta: o art. 116, § 5º, fixa três consecutivas ou cinco alternadas, ressalvado o impedimento do art. 117, § 2º.
 - (D) Errada: os números estão invertidos.
 - (E) Errada: são três consecutivas.
 
-Consecutivo é mais difícil, por isso o número é menor (3). Alternado é mais fácil, por isso é maior (5).
-Fundamento: Lei Complementar Federal nº 80/1994, art. 116, § 5º.
+Como macete: consecutivas (3), alternadas (5). A lei estadual fixa o período de impedimento de concorrer por merecimento após penalidade em processo disciplinar.
+Fundamento: Lei Complementar Federal nº 80/1994, art. 116, § 5º, e art. 117, § 2º.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
 **11. E** — `dpe27-ciclo2-inst-claude-011` · LC 80/1994 — remoção a pedido · P2 · intermediária (estimada)
@@ -137,7 +137,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 **12. A** — `dpe27-ciclo2-inst-claude-012` · LC 80/1994 — afastamento para estudo · P2 · difícil (estimada)
 
 - (A) Correta: é o art. 126, § 1º.
-- (B) Errada: o prazo está no limite, mas falta concluir o estágio probatório.
+- (B) Errada: um ano está dentro do máximo de dois, mas falta concluir o estágio probatório.
 - (C) Errada: a autorização é do DPG, e só após o estágio probatório.
 - (D) Errada: o prazo máximo é de dois anos.
 - (E) Errada: o afastamento é admitido após o estágio probatório.
@@ -166,7 +166,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 - (D) Correta: é o art. 128, XII.
 - (E) Errada: a comunicação é interna, à chefia institucional.
 
-Troca de autoridade. Recusa de atuação sempre sobe para o DPG.
+Troca de autoridade. Na hipótese do art. 128, XII, comunique a recusa fundamentada ao DPG; a lei também assegura ao assistido a revisão da pretensão (art. 4º-A, III).
 Fundamento: Lei Complementar Federal nº 80/1994, art. 128, XII; ver também o art. 4º, § 8º.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
@@ -220,19 +220,19 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 
 **19. B** — `dpe27-ciclo2-inst-claude-019` · Lei 1.762/1986 — formas de provimento · P1 · difícil (estimada)
 
-- (A) Errada: é o reingresso do demitido, com ressarcimento.
-- (B) Correta: é o art. 25.
+- (A) Errada: o art. 25 menciona o retorno do exonerado por conveniência da administração; essa previsão anterior à CF/1988 não autoriza novo ingresso sem concurso.
+- (B) Correta: o art. 26 prevê o reingresso do demitido por decisão administrativa ou judicial transitada em julgado, com ressarcimento; é instituto também previsto na CF, art. 41, § 2º.
 - (C) Errada: é o reingresso do aposentado.
 - (D) Errada: é a investidura em cargo compatível com a limitação sofrida.
 - (E) Errada: é o retorno de quem está em disponibilidade.
 
-Pergunte de onde a pessoa volta: exoneração = readmissão; demissão ilegal = reintegração; aposentadoria = reversão; disponibilidade = aproveitamento. Atenção: a readmissão continua no texto da lei de 1986, mas não se harmoniza com a exigência de concurso (Constituição Federal, art. 37, II); só marque se a questão pedir a lei estadual.
-Fundamento: Lei Estadual nº 1.762/1986, art. 25.
-Fontes: https://sapl.al.am.leg.br/norma/6213
+Pergunte de onde a pessoa volta: demissão invalidada = reintegração; aposentadoria = reversão; disponibilidade = aproveitamento. Readmissão é termo do texto histórico, não autorização para novo ingresso sem concurso (CF, art. 37, II).
+Fundamento: Lei Estadual nº 1.762/1986, arts. 25 a 26; Constituição Federal, arts. 37, II, e 41, § 2º.
+Fontes: https://sapl.al.am.leg.br/norma/6213 · https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
 **20. A** — `dpe27-ciclo2-inst-claude-020` · Lei 1.762/1986 — aproveitamento · P2 · intermediária (estimada)
 
-- (A) Correta: é o art. 30.
+- (A) Correta: o art. 30 exige aproveitamento em cargo compatível, vaga, comprovação de capacidade por junta médica oficial, solicitação fundamentada e autorização expressa do Chefe do Executivo.
 - (B) Errada: é própria do aposentado.
 - (C) Errada: é a passagem de um cargo para outro, de quadro diverso.
 - (D) Errada: pressupõe demissão desfeita.
@@ -250,7 +250,7 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 - (D) Errada: a nomeação exige posse.
 - (E) Errada: a reversão não está na lista do art. 38, § 2º.
 
-Quem já está no serviço público, em regra, não toma nova posse: promoção, acesso, substituição, reintegração, transferência e readaptação. Basta eliminar os pares com nomeação ou reversão. Acesso e transferência seguem no texto estadual, mas a Súmula Vinculante 43 do STF barra o provimento em cargo de outra carreira sem concurso.
+O rol do art. 38, § 2º, menciona: promoção, acesso, substituição, reintegração, transferência e readaptação. Basta eliminar os pares com nomeação ou reversão. Acesso e transferência seguem no texto estadual, mas a Súmula Vinculante 43 do STF barra o provimento em cargo de outra carreira sem concurso.
 Fundamento: Lei Estadual nº 1.762/1986, art. 38, § 2º, e art. 28, § 3º.
 Fontes: https://sapl.al.am.leg.br/norma/6213
 
@@ -274,7 +274,7 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 - (D) Errada: consta do art. 54, IV.
 - (E) Correta: reintegração é forma de provimento, não de vacância.
 
-Promoção, acesso, transferência e readaptação são de mão dupla: deixam um cargo vago e ocupam outro. As palavras de retorno (re-integração, re-versão) só preenchem. A questão cobra o rol literal; acesso e transferência sofrem hoje a restrição da Súmula Vinculante 43 do STF.
+Promoção, acesso, transferência e readaptação são de mão dupla: deixam um cargo vago e ocupam outro. No rol do art. 54, reintegração e reversão não aparecem como causas de vacância. A questão cobra o rol literal; acesso e transferência sofrem hoje a restrição da Súmula Vinculante 43 do STF.
 Fundamento: Lei Estadual nº 1.762/1986, arts. 5º e 54.
 Fontes: https://sapl.al.am.leg.br/norma/6213
 
@@ -308,7 +308,7 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 - (B) Errada: a duração é de três meses.
 - (C) Errada: a duração e o período aquisitivo estão trocados.
 - (D) Errada: a duração é de três meses, a cada cinco anos.
-- (E) Correta: é o art. 78.
+- (E) Correta: o caput do art. 78 fixa três meses por quinquênio de efetivo exercício, observadas as condições, impedimentos e demais regras dos parágrafos.
 
 Troca dupla de números: duração (3 meses) e período aquisitivo (5 anos).
 Fundamento: Lei Estadual nº 1.762/1986, art. 78.
@@ -328,13 +328,13 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 
 **28. C** — `dpe27-ciclo2-inst-claude-028` · Lei 1.762/1986 — vencimento e faltas · P2 · difícil (estimada)
 
-- (A) Errada: é a consequência de não comparecer.
+- (A) Errada: é a consequência de não comparecer sem motivo legal ou doença comprovada.
 - (B) Errada: a fração legal é outra.
 - (C) Correta: é o art. 84, II.
 - (D) Errada: a fração legal é outra.
 - (E) Errada: a fração legal é outra.
 
-Faltou = perde o dia. Chegou até uma hora atrasado ou saiu antes = perde um terço.
+Falta sem motivo legal ou doença comprovada = perde o dia. Compareceu na hora seguinte ao início do expediente, saiu antes da hora regulamentar ou se ausentou sem autorização por mais de 60 minutos = perde um terço (art. 84, I e II).
 Fundamento: Lei Estadual nº 1.762/1986, art. 84, I e II.
 Fontes: https://sapl.al.am.leg.br/norma/6213
 
@@ -346,7 +346,7 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 - (D) Errada: a reconsideração tem prazo de quinze dias.
 - (E) Correta: arts. 121, parágrafo único, e 123, § 2º.
 
-A reconsideração vai para a mesma autoridade, prazo menor. O recurso sobe para a autoridade superior, prazo maior.
+Reconsideração, com novos argumentos: mesma autoridade, 15 dias da ciência/publicação. Recurso: autoridade imediatamente superior, por intermédio da recorrida, 30 dias da publicação/ciência.
 Fundamento: Lei Estadual nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.
 Fontes: https://sapl.al.am.leg.br/norma/6213
 
@@ -358,7 +358,7 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 - (D) Errada: é o prazo de prescrição da falta sujeita à repreensão.
 - (E) Correta: é o art. 124, I.
 
-Assunto grave (demissão, cassação, patrimônio) = 5 anos. O resto = 120 dias.
+Direito de pleitear contra demissão, cassação de aposentadoria ou disponibilidade e atos sobre matéria patrimonial: 5 anos; demais casos: 120 dias.
 Fundamento: Lei Estadual nº 1.762/1986, art. 124, I.
 Fontes: https://sapl.al.am.leg.br/norma/6213
 
@@ -391,7 +391,7 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 - (A) Errada: é regra do estatuto federal; no estadual são dois meses.
 - (B) Errada: a suspensão prescreve em dois anos.
 - (C) Errada: os dois primeiros prazos estão invertidos.
-- (D) Correta: é o art. 168.
+- (D) Correta: o art. 168, I a III, prevê 2 meses, 2 anos, 5 anos; se a falta também estiver prevista como crime, aplica-se a prescrição penal (parágrafo único).
 - (E) Errada: a demissão prescreve em cinco anos.
 
 Pegadinha para quem estudou a Lei nº 8.112/1990: lá a advertência prescreve em 180 dias (art. 142, III).
@@ -407,7 +407,7 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 - (E) Errada: essa é a composição da comissão de inquérito.
 
 Três alternativas trazem regras do inquérito. Marque ao lado de cada uma: S (sindicância) ou I (inquérito).
-Fundamento: Lei Estadual nº 1.762/1986, arts. 175 a 178 e 181.
+Fundamento: Lei Estadual nº 1.762/1986, arts. 175 a 179, 181 e 182.
 Fontes: https://sapl.al.am.leg.br/norma/6213
 
 **35. D** — `dpe27-ciclo2-inst-claude-035` · Lei 1.762/1986 — inquérito administrativo · P2 · difícil (estimada)
@@ -416,7 +416,7 @@ Fontes: https://sapl.al.am.leg.br/norma/6213
 - (B) Errada: são, no mínimo, dois bacharéis.
 - (C) Errada: a lei exige funcionários estáveis.
 - (D) Correta: é o art. 181 e seu § 1º.
-- (E) Errada: são cinco, e só dois precisam ser bacharéis.
+- (E) Errada: são cinco, e ao menos dois precisam ser bacharéis.
 
 Inquérito = 5 (dois bacharéis). Revisão = 3. Quem estudou a Lei nº 8.112/1990 tende a marcar três.
 Fundamento: Lei Estadual nº 1.762/1986, arts. 181, § 1º, e 198, § 1º.
@@ -454,7 +454,7 @@ Fontes: https://sapl.al.am.leg.br/norma/10048 · https://www.planalto.gov.br/cci
 - (D) Errada: o voto é plurinominal.
 - (E) Errada: o voto é obrigatório.
 
-Quatro adjetivos: Di-Se-Pluri-Obri. As erradas trocam um por vez.
+Quatro adjetivos: Di-Se-Pluri-Obri. Compare os quatro adjetivos de cada alternativa.
 Fundamento: Constituição do Estado do Amazonas, art. 102, § 4º; no mesmo sentido, LC Federal nº 80/1994, art. 99.
 Fontes: https://sapl.al.am.leg.br/norma/10048 · https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
@@ -466,7 +466,7 @@ Fontes: https://sapl.al.am.leg.br/norma/10048 · https://www.planalto.gov.br/cci
 - (D) Correta: é o art. 98, § 1º, do ADCT.
 - (E) Errada: o prazo fixado foi menor.
 
-EC 80 → 8 anos. O próprio número da emenda ajuda a lembrar.
+EC 80 → 8 anos. Prazo fixado em 2014, cujo término nominal ocorreu em 2022; a questão cobra o prazo original, não afirma que ele ainda corre.
 Fundamento: ADCT, art. 98, § 1º, incluído pela EC nº 80/2014.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc80.htm
 
