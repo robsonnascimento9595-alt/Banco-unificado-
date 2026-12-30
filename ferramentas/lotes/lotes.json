@@ -1,0 +1,153 @@
+{
+ "podc-avancado": {
+  "dado": "BU_TREINO_PODC_AVANCADO",
+  "prefixo": "podc",
+  "titulo": "PODC avançado · ação × finalidade",
+  "data": "2026-12-29",
+  "temas": {
+   "gpodc": "PODC e planejamento"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ },
+ "ciclo2-blocos-2-1-2-2": {
+  "dado": "BU_TREINO_CICLO2_2122",
+  "prefixo": "ciclo2-adm",
+  "titulo": "Blocos 2.1 e 2.2 · Processos, estrutura e materiais",
+  "data": "2026-12-29",
+  "temas": {
+   "gproc": "Processos e estrutura",
+   "gmat": "Materiais e patrimônio"
+  },
+  "reais": {
+   "gproc": [
+    "fcc-mpe-ap-2026-a01-t003-q28",
+    "fcc-trt-15-2025-25-t005-q41",
+    "fcc-al-ms-2026-25-t002-q72",
+    "fcc-cpu-pe-2026-48-t004-q43",
+    "fcc-cpu-pe-2026-48-t004-q44",
+    "fcc-cpu-pe-2026-48-t004-q45",
+    "fcc-cpu-pe-2026-48-t004-q47",
+    "fcc-mpe-al-2026-14-t004-q58",
+    "fcc-mpe-pi-2025-10-t002-q54",
+    "fcc-mpe-se-2026-11-t001-q41",
+    "fcc-mpe-se-2026-11-t001-q49",
+    "fcc-trt-6-2025-f06-t005-q44",
+    "fcc-dpe-am-2022-ago-b-t004-q58",
+    "fcc-dpe-am-2022-ago-b-t004-q59"
+   ],
+   "gmat": [
+    "fcc-dpe-am-2023-b-t001-q59",
+    "fcc-dpe-am-2023-b-t001-q60",
+    "fcc-al-ms-2026-25-t002-q65"
+   ]
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ },
+ "ciclo2-blocos-2-3-2-7": {
+  "dado": "BU_TREINO_CICLO2_2327",
+  "prefixo": "ciclo2-inst",
+  "titulo": "Blocos 2.3 a 2.7 · Legislação da Defensoria",
+  "data": "2026-12-29",
+  "temas": {
+   "instlc80b": "LC 80/1994",
+   "inst1762": "Lei 1.762/1986",
+   "instce": "Constituição do Amazonas",
+   "instec45": "EC 45/2004",
+   "instec80": "EC 80/2014"
+  },
+  "reais": {
+   "instlc80b": [
+    "fcc-dpe-am-2023-b-t001-q19"
+   ],
+   "instce": [
+    "fcc-dpe-am-2022-ago-b-t004-q15"
+   ]
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ },
+ "ciclo2-blocos-2-8-2-10": {
+  "dado": "BU_TREINO_CICLO2_28210",
+  "prefixo": "ciclo2-jur",
+  "titulo": "Blocos 2.8 a 2.10 · Conhecimentos jurídicos e inclusão",
+  "data": "2026-12-29",
+  "temas": {
+   "jfund": "Atuação institucional",
+   "jigual": "Direito antidiscriminatório",
+   "jinc": "Inclusão"
+  },
+  "reais": {
+   "jinc": [
+    "fcc-trt-15-2025-25-t005-q18",
+    "fcc-trt-15-2025-25-t005-q19",
+    "fcc-trt-15-2025-25-t005-q20",
+    "fcc-trt-1-2025-r18-t001-q22"
+   ]
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ },
+ "adm-dificil-1": {
+  "dado": "BU_TREINO_ADM_DIF1",
+  "prefixo": "adm-dif1",
+  "titulo": "Direito Administrativo · nível difícil 1",
+  "data": "2026-12-29",
+  "temas": {
+   "adorg": "Organização administrativa",
+   "adatos": "Atos administrativos",
+   "adlic1": "Licitações: fundamentos e modalidades",
+   "adlic2": "Licitações: procedimento e contratação direta",
+   "adlic3": "Registro de preços",
+   "adlic4": "Contratos",
+   "adlic5": "Sanções e recursos",
+   "adctrl": "Controle"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ },
+ "const-dificil-1": {
+  "dado": "BU_TREINO_CONST_DIF1",
+  "prefixo": "const-dif1",
+  "titulo": "Direito Constitucional · nível difícil 1",
+  "data": "2026-12-29",
+  "temas": {
+   "cf5": "Direitos fundamentais",
+   "cf12": "Nacionalidade",
+   "cf14": "Direitos políticos",
+   "cf37": "Administração Pública",
+   "cf18": "Organização do Estado",
+   "cf34": "Intervenção",
+   "cf44": "Poder Legislativo",
+   "cf59": "Processo legislativo",
+   "cf76": "Poder Executivo"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
+ }
+}

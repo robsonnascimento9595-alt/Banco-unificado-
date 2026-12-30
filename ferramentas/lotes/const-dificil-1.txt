@@ -1,0 +1,251 @@
+# cf12 | Nacionalidade — perda | P1 | difícil
+E: Marina, brasileira nata, adquiriu voluntariamente a nacionalidade de outro país, sem formular pedido algum perante autoridade brasileira. Segundo a Constituição Federal, na redação vigente, Marina
++ conserva a nacionalidade brasileira, pois não houve pedido expresso de perda. || é o art. 12, § 4º, II.
+- perdeu a nacionalidade brasileira, por ter adquirido outra. || perdeu || a EC nº 131/2023 suprimiu essa hipótese de perda.
+- perdeu a nacionalidade brasileira, salvo se a lei estrangeira a reconhecer originária. || perdeu || era a ressalva da redação anterior.
+- conserva a nacionalidade, desde que renuncie à estrangeira. || desde que renuncie || a Constituição não exige renúncia à outra nacionalidade.
+- passou à condição de brasileira naturalizada, pela dupla nacionalidade. || naturalizada || a dupla nacionalidade não altera a condição de nata.
+L: Constituição Federal, art. 12, § 4º, II, com a redação da EC nº 131/2023.
+F: cf
+T: Técnica da lei velha: antes de 2023, a aquisição voluntária de outra nacionalidade levava à perda. Hoje, só com pedido expresso ou cancelamento da naturalização.
+S: <p>Tirou o passaporte de outro país? <b>Continua brasileira</b>. Só perde se <b>pedir</b> para perder.</p>
+
+# cf12 | Nacionalidade — cargos privativos | P1 | intermediária
+E: Um brasileiro naturalizado pode ocupar o cargo de
+- Presidente do Senado Federal. || Presidente do Senado || privativo de nato, art. 12, § 3º, III.
+- Ministro de Estado da Defesa. || Defesa || privativo de nato, art. 12, § 3º, VII.
++ Senador da República. || não consta do rol; privativa de nato é só a Presidência do Senado.
+- oficial das Forças Armadas. || oficial || privativo de nato, art. 12, § 3º, VI.
+- Ministro do Supremo Tribunal Federal. || Supremo Tribunal Federal || privativo de nato, art. 12, § 3º, IV.
+L: Constituição Federal, art. 12, § 3º.
+F: cf
+T: MP3.COM: Ministro do STF, Presidente e Vice, Presidente da Câmara, Presidente do Senado, Carreira diplomática, Oficial das Forças Armadas, Ministro da Defesa. Cuidado: Senador pode; Presidente do Senado não.
+S: <p>Macete <b>MP3.COM</b>. Quem não está nele pode ser naturalizado.</p>
+
+# cf14 | Direitos políticos — inelegibilidade reflexa | P1 | difícil
+E: O irmão do Governador de um Estado, que nunca exerceu mandato, pretende candidatar-se a Deputado Estadual no mesmo Estado, sem que o Governador deixe o cargo. De acordo com a Constituição Federal, ele é
+- elegível, pois a restrição alcança somente o cônjuge. || somente o cônjuge || alcança também parentes até o segundo grau.
+- elegível, pois a restrição se limita ao cargo de Governador. || limita ao cargo || vale para qualquer cargo no território de jurisdição do titular.
+- inelegível, por ser parente de primeiro grau do Governador. || primeiro grau || irmãos são parentes de segundo grau.
+- elegível, desde que se afaste seis meses antes do pleito. || desde que se afaste || quem precisaria deixar o cargo é o titular, não o parente.
++ inelegível, por ser parente de segundo grau do Governador. || irmão é parente colateral de segundo grau; é o art. 14, § 7º.
+L: Constituição Federal, art. 14, § 7º.
+F: cf
+T: Confira três pontos: grau (até o segundo), território (o do titular) e exceção (já ter mandato e buscar a reeleição).
+S: <p>Pais e filhos: 1º grau. <b>Irmãos, avós e netos: 2º grau</b>. Todos barrados no território do chefe.</p>
+
+# cf14 | Direitos políticos — perda e suspensão | P1 | difícil
+E: Segundo a Constituição Federal, é vedada a cassação de direitos políticos, admitindo-se a sua perda ou suspensão no caso de
+- condenação criminal em primeira instância. || em primeira instância || exige-se o trânsito em julgado.
+- filiação a partido político de caráter nacional. || filiação || é condição de elegibilidade.
+- ausência a três eleições consecutivas. || ausência || não consta do rol do art. 15.
++ improbidade administrativa. || é o art. 15, V, nos termos do art. 37, § 4º.
+- incapacidade civil relativa. || relativa || o texto constitucional menciona a incapacidade absoluta.
+L: Constituição Federal, art. 15.
+F: cf
+T: Troca de adjetivo: "absoluta" por "relativa" e "transitada em julgado" por "em primeira instância".
+S: <p>Rol do art. 15: naturalização cancelada, incapacidade <b>absoluta</b>, condenação <b>transitada em julgado</b>, recusa de obrigação e alternativa, <b>improbidade</b>.</p>
+
+# cf5 | Direitos fundamentais — inviolabilidade do domicílio | P1 | difícil
+E: À noite, sem o consentimento do morador, policiais ingressaram em residência para cumprir mandado judicial de busca e, no imóvel vizinho, bombeiros ingressaram para prestar socorro a uma criança. Conforme a Constituição Federal,
+- os dois ingressos são inconstitucionais. || os dois || prestar socorro autoriza o ingresso a qualquer hora.
+- os dois ingressos são constitucionais. || os dois || a ordem judicial só autoriza o ingresso durante o dia.
+- só o ingresso dos policiais é constitucional. || dos policiais || é o contrário: a ordem judicial não vale à noite.
+- ambos dependem de posterior ratificação judicial. || ratificação || a Constituição não prevê essa condição.
++ só o ingresso dos bombeiros é constitucional. || o socorro é admitido a qualquer hora; a ordem judicial, só de dia.
+L: Constituição Federal, art. 5º, XI.
+F: cf
+T: Quatro situações: flagrante, desastre, socorro (qualquer hora) e ordem judicial (só de dia).
+S: <p><b>Policiais com mandado:</b> só de dia.</p><p><b>Bombeiros em socorro:</b> qualquer hora.</p>
+
+# cf5 | Direitos fundamentais — associações | P1 | difícil
+E: Quanto às associações, a Constituição Federal exige decisão judicial transitada em julgado para
+- a sua criação. || criação || a criação independe de autorização.
++ a sua dissolução compulsória. || é o art. 5º, XIX.
+- a suspensão de suas atividades. || suspensão || basta decisão judicial, sem trânsito em julgado.
+- a expulsão de um associado. || expulsão || não há essa exigência no texto constitucional.
+- a interferência estatal em seu funcionamento. || interferência estatal || essa interferência é vedada.
+L: Constituição Federal, art. 5º, XVIII e XIX.
+F: cf
+T: Suspender = decisão judicial. Dissolver = decisão judicial + trânsito em julgado. O remédio mais grave exige mais.
+S: <p><b>Pausar</b>: o juiz manda. <b>Fechar de vez</b>: só quando não couber mais recurso.</p>
+
+# cf5 | Direitos fundamentais — crimes | P1 | difícil
+E: De acordo com a Constituição Federal, constitui crime inafiançável e imprescritível
+- a prática da tortura. || tortura || é inafiançável e insuscetível de graça ou anistia.
++ a ação de grupos armados contra a ordem constitucional. || é o art. 5º, XLIV.
+- o tráfico ilícito de entorpecentes. || tráfico || é inafiançável e insuscetível de graça ou anistia.
+- o terrorismo. || terrorismo || é inafiançável e insuscetível de graça ou anistia.
+- a prática dos crimes definidos em lei como hediondos. || hediondos || são inafiançáveis e insuscetíveis de graça ou anistia.
+L: Constituição Federal, art. 5º, XLII, XLIII e XLIV.
+F: cf
+T: Imprescritíveis são só dois: racismo e ação de grupos armados. Os "3T + hediondos" são sem graça ou anistia.
+S: <p><b>RA-ÇÃO</b> não prescreve: <b>RA</b>cismo e a<b>ÇÃO</b> de grupos armados. <b>3TH</b> não tem graça: Tortura, Tráfico, Terrorismo e Hediondos.</p>
+
+# cf5 | Remédios constitucionais | P1 | difícil
+E: João requereu a um órgão público a retificação de dado errado sobre sua própria pessoa, constante de cadastro governamental, e o pedido foi recusado. Pedro pleiteia direito constitucional cujo exercício está inviabilizado por falta de lei regulamentadora. Os remédios cabíveis são, respectivamente,
+- mandado de segurança e habeas data. || mandado de segurança || o dado pessoal em cadastro governamental é protegido por habeas data.
+- habeas data e ação popular. || ação popular || ação popular visa anular ato lesivo ao patrimônio, à moralidade etc.
+- mandado de injunção e habeas data. || mandado de injunção e habeas data || a ordem está invertida.
++ habeas data e mandado de injunção. || art. 5º, LXXII, "b", e LXXI.
+- habeas corpus e mandado de segurança. || habeas corpus || protege a liberdade de locomoção.
+L: Constituição Federal, art. 5º, LXXI e LXXII.
+F: cf
+T: Gatilhos: "dado sobre a própria pessoa" = habeas data; "falta de norma regulamentadora" = mandado de injunção.
+S: <p><b>João:</b> dado dele errado = habeas <b>data</b>.</p><p><b>Pedro:</b> falta a lei = mandado de <b>injunção</b>.</p>
+
+# cf5 | Direitos fundamentais — extradição | P2 | difícil
+E: A Constituição Federal admite a extradição do brasileiro
++ naturalizado, por crime comum anterior à naturalização. || é o art. 5º, LI.
+- nato, em caso de crime comum praticado antes da maioridade. || nato || o nato nunca é extraditado.
+- nato, em caso de tráfico ilícito de entorpecentes. || nato || a exceção do tráfico é para o naturalizado.
+- naturalizado, por qualquer crime posterior à naturalização. || qualquer crime || após a naturalização, só por envolvimento em tráfico, na forma da lei.
+- naturalizado, por crime político anterior à naturalização. || crime político || não se concede extradição por crime político ou de opinião, nem de estrangeiro (LII).
+L: Constituição Federal, art. 5º, LI e LII.
+F: cf
+T: Nato: nunca. Naturalizado: crime comum antes, ou tráfico a qualquer tempo.
+S: <p>Fez coisa errada <b>antes</b> de virar brasileiro? Pode ser entregue. <b>Tráfico</b>? Também, antes ou depois.</p>
+
+# cf37 | Administração Pública — acumulação (EC 138/2025) | P1 | difícil
+E: Uma professora da rede estadual, aprovada em concurso para Assistente Técnico Administrativo de nível médio, sem atribuições técnicas ou científicas, pretende acumular os dois cargos, com horários compatíveis. Segundo a Constituição Federal, na redação vigente, a acumulação é
+- vedada, por não ter o segundo cargo natureza técnica ou científica. || vedada || era a exigência anterior à EC nº 138/2025.
+- vedada, pois só se acumulam dois cargos de professor. || só se acumulam || há outras hipóteses no art. 37, XVI.
+- permitida, desde que renuncie a uma das remunerações. || renuncie || a acumulação lícita é remunerada, observado o teto.
++ permitida, pois o outro cargo pode ser de qualquer natureza. || é o art. 37, XVI, "b", com a redação da EC nº 138/2025.
+- permitida, desde que o segundo cargo seja em comissão. || em comissão || a Constituição não faz essa exigência.
+L: Constituição Federal, art. 37, XVI, "b", com a redação da EC nº 138/2025.
+F: cf
+T: Mudança recente e de fácil cobrança. Antes: professor + técnico ou científico. Hoje: professor + outro de qualquer natureza, com horários compatíveis e respeitado o teto.
+S: <p>Professor + <b>qualquer outro cargo</b>: pode, se os <b>horários</b> não baterem.</p><p>💭 <b>Curiosidade:</b> a Lei nº 1.762/1986 (art. 144, II) ainda traz a regra antiga. Se a questão disser "segundo a Constituição", vale a regra nova.</p>
+
+# cf37 | Administração Pública — mandato eletivo | P1 | difícil
+E: Servidor público estadual efetivo foi eleito Vereador, havendo compatibilidade entre os horários do cargo e os do mandato. Nos termos da Constituição Federal, ele
+- será afastado do cargo, sem remuneração. || será afastado || com compatibilidade, não há afastamento.
+- será afastado do cargo, podendo optar pela remuneração. || será afastado || é a regra do Prefeito e do Vereador sem compatibilidade.
+- exercerá ambos, percebendo apenas o subsídio do mandato. || apenas o subsídio || ele mantém as vantagens do cargo e a remuneração do mandato.
+- será exonerado do cargo, por incompatibilidade legal. || exonerado || não há perda do cargo.
++ exercerá ambos, percebendo as duas remunerações. || é o art. 38, III.
+L: Constituição Federal, art. 38, I a III.
+F: cf
+T: Federal, estadual ou distrital = afasta. Prefeito = afasta e opta. Vereador = depende do horário.
+S: <table><tr><th>Mandato</th><th>Cargo</th><th>Salário</th></tr><tr><td>Deputado, Senador, Governador</td><td>afasta</td><td>do mandato</td></tr><tr><td>Prefeito</td><td>afasta</td><td>escolhe</td></tr><tr><td><b>Vereador com horário</b></td><td>fica</td><td><b>os dois</b></td></tr></table>
+
+# cf37 | Administração Pública — reintegração e recondução | P1 | difícil
+E: Invalidada por sentença judicial a demissão de servidora estável, constatou-se que sua vaga era ocupada por outro servidor, também estável. Conforme a Constituição Federal, a servidora será reintegrada, e o ocupante da vaga será
+- exonerado, com direito a indenização. || exonerado || sendo estável, ele não perde o vínculo; e não há indenização.
+- mantido, sendo a servidora posta em disponibilidade. || mantido || a vaga é da servidora reintegrada.
+- reconduzido ao cargo de origem, com direito a indenização. || com direito a indenização || o texto afasta a indenização.
+- transferido para outro ente, com remuneração integral. || outro ente || não há essa previsão.
++ reconduzido ao cargo de origem, sem direito a indenização. || ou aproveitado em outro cargo, ou posto em disponibilidade (art. 41, § 2º).
+L: Constituição Federal, art. 41, § 2º.
+F: cf
+T: Reintegração é de quem foi demitido ilegalmente. Recondução é de quem ocupava a vaga. Sem indenização.
+S: <p>Ela <b>volta</b> (reintegração). Ele <b>retorna</b> ao cargo antigo (recondução), sem receber nada por isso.</p>
+
+# cf37 | Administração Pública — responsabilidade civil | P1 | difícil
+E: Empregado de empresa privada concessionária de transporte coletivo, ao dirigir o ônibus em serviço, causou dano a um ciclista que não era usuário. À luz da Constituição Federal e do entendimento do Supremo Tribunal Federal, a responsabilidade da concessionária é
+- subjetiva, por ser pessoa jurídica de direito privado. || subjetiva || prestadora de serviço público responde objetivamente.
+- objetiva apenas em relação aos usuários do serviço. || apenas em relação aos usuários || o STF estendeu a regra aos não usuários.
++ objetiva, inclusive em relação ao não usuário. || art. 37, § 6º, e STF, RE 591.874, com repercussão geral.
+- inexistente, por ser do poder concedente a obrigação. || inexistente || a concessionária responde diretamente.
+- subjetiva, em relação aos terceiros não usuários. || subjetiva || o critério objetivo vale também para o não usuário.
+L: Constituição Federal, art. 37, § 6º; STF, RE 591.874 (Tema 130).
+F: cf
+T: Dois filtros: presta serviço público? (sim = objetiva). A vítima é usuária? (não importa).
+S: <p>O ônibus é <b>serviço público</b>. Machucou alguém, dentro ou fora dele: responde <b>sem precisar provar culpa</b>.</p>
+
+# cf18 | Organização do Estado — competência concorrente | P1 | difícil
+E: Inexistindo lei federal de normas gerais sobre matéria de competência concorrente, um Estado editou lei própria. Depois, a União editou lei de normas gerais em parte contrária à estadual. Segundo a Constituição Federal, a superveniência da lei federal
+- revoga integralmente a lei estadual. || revoga || o efeito é de suspensão da eficácia, e só no que for contrário.
++ suspende a eficácia da lei estadual, no que lhe for contrário. || é o art. 24, § 4º.
+- revoga a lei estadual, no que lhe for contrário. || revoga || lei federal não revoga lei estadual; suspende-lhe a eficácia.
+- não atinge a lei estadual, por ser esta anterior à federal. || não atinge || a anterioridade não impede a suspensão.
+- suspende integralmente a eficácia da lei estadual. || integralmente || a suspensão alcança só a parte contrária.
+L: Constituição Federal, art. 24, §§ 3º e 4º.
+F: cf
+T: Duas peças: o verbo (suspende, não revoga) e o alcance (no que for contrário, não integralmente).
+S: <p>A lei do Estado não morre, <b>dorme</b>, e só a parte que bate de frente com a federal.</p>
+
+# cf34 | Intervenção federal | P2 | difícil
+E: A decretação de intervenção federal para prover a execução de ordem ou decisão judiciária desobedecida por Estado depende, nos termos da Constituição Federal,
++ de requisição do Supremo Tribunal Federal, do STJ ou do TSE. || é o art. 36, II.
+- de solicitação do Governador do Estado. || Governador || não há solicitação nessa hipótese.
+- de autorização prévia do Senado Federal. || autorização prévia || o decreto é apreciado depois, quando cabível, pelo Congresso Nacional.
+- de provimento de representação do Procurador-Geral da República. || Procurador-Geral || é o caminho dos princípios sensíveis e da recusa à execução de lei federal.
+- de proposta da maioria da Assembleia Legislativa. || Assembleia Legislativa || não há essa previsão.
+L: Constituição Federal, art. 36, II e III.
+F: cf
+T: Ordem judicial descumprida = requisição de tribunal (STF, STJ ou TSE). Princípio sensível ou lei federal = PGR + STF.
+S: <p>Desobedeceram ao <b>Judiciário</b>? Quem <b>requisita</b> é o próprio Judiciário.</p>
+
+# cf44 | Poder Legislativo — CPI | P1 | difícil
+E: As comissões parlamentares de inquérito, segundo a Constituição Federal, serão criadas mediante requerimento de
++ um terço dos membros da Casa, por prazo certo. || é o art. 58, § 3º, para apuração de fato determinado.
+- maioria absoluta dos membros da Casa, por prazo indeterminado. || maioria absoluta || basta um terço, e o prazo é certo.
+- um terço dos membros da Casa, por prazo indeterminado. || indeterminado || o prazo é certo.
+- um quinto dos membros da Casa, por prazo certo. || um quinto || o quórum é de um terço.
+- dois terços dos membros da Casa, por prazo certo. || dois terços || o quórum é de um terço.
+L: Constituição Federal, art. 58, § 3º.
+F: cf
+T: Três requisitos: 1/3, fato determinado, prazo certo. CPI é direito da minoria, por isso o quórum é baixo.
+S: <p><b>1/3 + fato certo + prazo certo.</b> A CPI investiga; não condena.</p>
+
+# cf59 | Processo legislativo — medida provisória | P1 | difícil
+E: O Presidente da República editou medida provisória que cria tipo penal. O Congresso Nacional rejeitou-a, e o Presidente a reeditou na mesma sessão legislativa. De acordo com a Constituição Federal,
+- a primeira medida é válida, e a reedição é vedada. || é válida || medida provisória não pode tratar de direito penal.
+- a primeira medida é válida, e a reedição é permitida. || é válida || as duas condutas são vedadas.
++ ambas são vedadas, pela matéria e pela reedição. || art. 62, § 1º, I, "b", e § 10.
+- a primeira medida é vedada, e a reedição é permitida. || permitida || a reedição na mesma sessão legislativa é vedada.
+- ambas são permitidas, se houver relevância e urgência. || permitidas || relevância e urgência não afastam as vedações.
+L: Constituição Federal, art. 62, § 1º, I, "b", e § 10.
+F: cf
+T: Julgue cada conduta separadamente: matéria (direito penal = vedado) e reedição na mesma sessão legislativa (vedada).
+S: <p><b>1ª situação:</b> crime só por <b>lei</b>, nunca por medida provisória.</p><p><b>2ª situação:</b> caiu, não volta na <b>mesma sessão legislativa</b>.</p>
+
+# cf59 | Processo legislativo — emenda à Constituição | P1 | difícil
+E: NÃO integra o rol constitucional dos legitimados a propor emenda à Constituição Federal
+- o Presidente da República. || Presidente || consta do art. 60, II.
++ o Procurador-Geral da República. || não consta do art. 60; ele propõe ações diretas perante o STF, o que é outra coisa.
+- um terço dos membros do Senado Federal. || Senado Federal || consta do art. 60, I.
+- mais da metade das Assembleias Legislativas. || Assembleias Legislativas || consta do art. 60, III.
+- um terço dos membros da Câmara dos Deputados. || Câmara dos Deputados || consta do art. 60, I.
+L: Constituição Federal, art. 60, I a III.
+F: cf
+T: Não misture com os legitimados da ação direta de inconstitucionalidade (art. 103). Para emenda, são só três grupos.
+S: <p>PEC: <b>1/3</b> de deputados ou de senadores, <b>Presidente</b>, <b>mais da metade</b> das Assembleias. Só.</p>
+
+# cf59 | Processo legislativo — veto | P1 | difícil
+E: O Presidente da República vetou projeto de lei. Segundo a Constituição Federal, o veto será apreciado em sessão
+- conjunta, e só poderá ser rejeitado por dois terços dos Deputados e Senadores. || dois terços || o quórum é de maioria absoluta.
+- separada, e só poderá ser rejeitado pela maioria absoluta de cada uma das Casas. || separada || a sessão é conjunta.
+- conjunta, e só poderá ser rejeitado pela maioria simples dos Deputados e Senadores. || maioria simples || o quórum é de maioria absoluta.
++ conjunta, e só poderá ser rejeitado pela maioria absoluta dos Deputados e Senadores. || é o art. 66, § 4º.
+- conjunta e secreta, e só poderá ser rejeitado pela maioria absoluta dos congressistas. || secreta || a EC nº 76/2013 suprimiu o voto secreto na apreciação do veto.
+L: Constituição Federal, art. 66, § 4º, com a redação da EC nº 76/2013.
+F: cf
+T: Quatro peças: sessão conjunta, 30 dias, maioria absoluta, voto aberto.
+S: <p>Derrubar veto: todos <b>juntos</b>, em até <b>30 dias</b>, por <b>maioria absoluta</b>, com voto <b>aberto</b>.</p>
+
+# cf76 | Poder Executivo — vacância | P1 | difícil
+E: Vagaram os cargos de Presidente e de Vice-Presidente da República no terceiro ano do mandato. Conforme a Constituição Federal, haverá eleição
++ pelo Congresso Nacional, trinta dias depois da última vaga. || é o art. 81, § 1º.
+- direta, noventa dias depois da última vaga. || direta || a eleição direta ocorre se a vacância for nos dois primeiros anos.
+- direta, trinta dias depois da última vaga. || direta || nos dois últimos anos a eleição é indireta.
+- pelo Congresso Nacional, noventa dias depois da última vaga. || noventa || noventa dias é o prazo da eleição direta.
+- pelo Senado Federal, trinta dias depois da última vaga. || Senado Federal || a eleição é pelo Congresso Nacional.
+L: Constituição Federal, art. 81, caput e §§ 1º e 2º.
+F: cf
+T: Terceiro ano = últimos dois anos do mandato. Duas primeiras metades: povo, 90 dias. Duas últimas: Congresso, 30 dias.
+S: <p>Anos 1 e 2: <b>povo</b>, 90 dias. Anos 3 e 4: <b>Congresso</b>, 30 dias.</p>
+
+# cf76 | Poder Executivo — responsabilidade | P1 | difícil
+E: Admitida a acusação contra o Presidente da República por crime de responsabilidade, o julgamento e a autorização competem, respectivamente, segundo a Constituição Federal,
+- ao Supremo Tribunal Federal e à Câmara dos Deputados. || Supremo Tribunal Federal || o STF julga as infrações penais comuns.
+- ao Senado Federal e ao Supremo Tribunal Federal. || ao Supremo Tribunal Federal || quem autoriza é a Câmara dos Deputados.
++ ao Senado Federal e à Câmara dos Deputados. || é o art. 86, caput: a Câmara admite, por dois terços, e o Senado julga.
+- à Câmara dos Deputados e ao Senado Federal. || à Câmara dos Deputados e ao Senado || os papéis estão invertidos.
+- ao Congresso Nacional e à Câmara dos Deputados. || Congresso Nacional || o julgamento é do Senado Federal, não do Congresso.
+L: Constituição Federal, art. 86, caput; arts. 51, I, e 52, I.
+F: cf
+T: Câmara sempre abre a porta (2/3). Depois, separe: crime comum = STF; responsabilidade = Senado. E leia a ordem: a questão pede primeiro o julgamento.
+S: <p><b>Câmara autoriza</b>. Crime comum → <b>STF</b>. Responsabilidade → <b>Senado</b>.</p>
