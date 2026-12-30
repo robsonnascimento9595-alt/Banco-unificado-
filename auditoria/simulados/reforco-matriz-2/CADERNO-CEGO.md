@@ -16,7 +16,7 @@ A sociedade incumbida de implantar e gerir o objeto da parceria público-privada
 
 **2.** `dpe27-ref2-claude-002` · Direito Administrativo
 
-Quanto à sociedade de propósito específico das parcerias público-privadas, a Lei nº 11.079/2004 veda à Administração Pública
+Quanto à sociedade de propósito específico das parcerias público-privadas, a Lei nº 11.079/2004, ressalvada a hipótese do art. 9º, § 5º, veda à Administração Pública
 
 (A) fiscalizar a execução do objeto da parceria.
 (B) autorizar a transferência do seu controle.
@@ -46,7 +46,7 @@ Segundo a Lei nº 11.079/2004, a contraprestação da Administração Pública a
 
 **5.** `dpe27-ref2-claude-005` · Direito Administrativo
 
-Dependerá de autorização legislativa específica, de acordo com a Lei nº 11.079/2004, a concessão patrocinada em que a Administração Pública pague ao parceiro privado mais de
+Segundo a Lei nº 11.079/2004, o limite expresso de participação da Administração Pública no pagamento da remuneração do parceiro privado, acima do qual a concessão patrocinada depende de autorização legislativa específica, é de
 
 (A) cinquenta por cento da remuneração.
 (B) vinte e cinco por cento da remuneração.
@@ -176,7 +176,7 @@ Conforme regra incluída pela Emenda Constitucional nº 45/2004, os tratados int
 
 **18.** `dpe27-ref2-claude-018` · Legislação da Defensoria
 
-Um órgão da Administração negou pedido em desacordo com súmula vinculante aplicável ao caso. Segundo dispositivo incluído na Constituição Federal pela Emenda Constitucional nº 45/2004, contra o ato caberá
+Após esgotadas as vias administrativas, um ato de órgão da Administração permanece em desacordo com súmula vinculante aplicável ao caso. Segundo dispositivo incluído na Constituição Federal pela Emenda Constitucional nº 45/2004, contra o ato caberá
 
 (A) ação direta de inconstitucionalidade ao Supremo Tribunal Federal.
 (B) recurso ordinário ao Superior Tribunal de Justiça.
