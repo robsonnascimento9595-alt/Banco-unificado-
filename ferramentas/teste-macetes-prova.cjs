@@ -7,14 +7,19 @@ assert.equal(M.html({...q,status_legislativo:'pendente_revisao'},true),'');
 assert.equal(M.html({...q,anulada:true},true),'');
 assert.equal(M.html({...q,a:null},true),'');
 const s=M.html(q,true,'Fundamento <script>teste</script>');
+assert.doesNotMatch(s,/Atenção na prova:|Por que está correta\?/);
+assert.equal((s.match(/class="bu-macete-prova"/g)||[]).length,1);
+assert.match(M.html(q,true,'x'.repeat(330)),/<details class="bu-macete-fund">/);
 assert.match(s,/OA — O AR vem de fora/);assert.match(s,/FF — Ficam Fechadas dentro de casa/);assert.match(s,/bu-macete-separador/);assert.match(s,/&lt;script&gt;/);assert.doesNotMatch(s,/<script>/);
 const interno={...q,e:'SWOT: identifique o ambiente interno',o:['A','Forças e fraquezas','C','D','E']};
 assert.ok(M.html(interno,true).indexOf('Ambiente interno')<M.html(interno,true).indexOf('Ambiente externo'));
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.match(index,/macetes-prova\.js\?v=1/);
+assert.match(index,/macetes-prova\.js\?v=2/);
 assert.match(index,/shown&&k===q\.a\?\(window\.BUMacetesProva\?\.html/);
 assert.match(index,/border-top:1px dashed/);
-const worker=fs.readFileSync(path.join(root,'lei-offline.js'),'utf8');assert.match(worker,/'macetes-prova\.js'/);assert.match(worker,/'macetes-prova\.js\?v=1'/);
+assert.match(index,/<details class="bu-comentarios-extra"><summary>Ver explicação completa/);
+assert.doesNotMatch(index,/<b>Resumo da correção:<\/b>/);
+const worker=fs.readFileSync(path.join(root,'lei-offline.js'),'utf8');assert.match(worker,/'macetes-prova\.js'/);assert.match(worker,/'macetes-prova\.js\?v=2'/);
 for(const m of index.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(/src=|type=["']application\/json/i.test(m[1]))continue;new vm.Script(m[2]);}
 const bank=JSON.parse(fs.readFileSync(path.join(root,'dados/banco.json'),'utf8'));
 const all=[...bank.questoes];
@@ -30,7 +35,8 @@ for(const [i,item] of all.entries()){
  const old=JSON.stringify(item),result=M.get(item,true);
  const kind=result?.kind||'oculta';count[kind]++;if(i<bank.questoes.length)official[kind]++;
  assert.equal(M.html(item,false),'');
- if(result)assert.ok(M.html(item,true).includes('bu-macete-prova'));
+ if(result?.kind==='associacao')assert.ok(M.html(item,true).includes('bu-macete-prova'));
+ if(result?.kind==='estrategia'){assert.equal(M.html(item,true),'');assert.match(M.html(item,true,'Fundamento específico.'),/Fundamento específico/);}
  assert.equal(JSON.stringify(item),old,'não pode modificar a questão');
 }
 console.log(JSON.stringify({regras:M.rules.length,oficiais:official,total:count},null,2));

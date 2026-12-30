@@ -2241,16 +2241,19 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 
 <style>
 /* O macete faz parte da alternativa correta. Preserva a tipografia e a paleta do app. */
-.bu-macete-prova{margin:12px 0 4px;padding:10px 11px;border:1px solid var(--line,#d7c9b9);border-radius:10px;background:var(--card,#fffaf3);color:var(--ink,#302b25);font:inherit;overflow-wrap:anywhere;white-space:normal}
-.bu-macete-prova h4{margin:0 0 9px;color:inherit;font-size:.95em}
-.bu-macete-conceito{padding:5px 0 8px;display:grid;gap:4px}
-.bu-macete-conceito b{font-size:.9em}
+.bu-macete-prova{margin:8px 0 2px;padding:0;color:inherit;font:inherit;overflow-wrap:anywhere;white-space:normal}
+.bu-macete-prova h4{margin:8px 0 5px;color:inherit;font-size:.95em}
+.bu-macete-conceito{padding:5px 0;display:grid;gap:2px}
 .bu-macete-conceito strong{font-weight:800;color:inherit}
-.bu-macete-conceito span,.bu-macete-peg,.bu-macete-fund{font-size:.9em;line-height:1.55}
-.bu-macete-separador{border-top:1px dashed currentColor;padding-top:11px}
-.bu-macete-peg,.bu-macete-fund{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line,#d7c9b9)}
+.bu-macete-conceito span,.bu-macete-fund{font-size:.9em;line-height:1.5}
+.bu-macete-separador{border-top:1px dashed var(--line,#d7c9b9);padding-top:8px;margin-top:5px}
+.bu-macete-fund{margin:4px 0 7px;white-space:pre-wrap}
+.bu-macete-fund summary{cursor:pointer;font-weight:700}
+.bu-macete-fund p{margin:5px 0}
+.bu-comentarios-extra{margin:8px 0}
+.bu-comentarios-extra>summary{cursor:pointer;font-weight:700;font-size:.9em}
 </style>
-<script src="macetes-prova.js?v=1"></script>
+<script src="macetes-prova.js?v=2"></script>
 <script src="dados/cf-autoral.js?v=9"></script>
 <script src="dados/simulados/dpe-am-2027-01.js?v=1"></script>
 <script src="dados/simulados/dpe-am-2027-02.js?v=1"></script>
@@ -10857,8 +10860,7 @@ function buAcervoResumoCorrecao(q){
 }
 function buErroRodapeHTML(q,k){
   const note=buErroRodapeLocal(q,k)||LS.get(buErroRodapeChave(q,k),'');
-  const resumo=note?'':buAcervoResumoCorrecao(q);
-  return '<p class="bu-erro-rodape" aria-live="polite" '+(note||resumo?'':'hidden')+' data-bu-erro-rodape="'+esc(buErroRodapeChave(q,k))+'">'+(note?'<b>Onde errei:</b> '+esc(note):resumo?'<b>Resumo da correção:</b> '+esc(resumo):'')+'</p>';
+  return '<p class="bu-erro-rodape" aria-live="polite" '+(note?'':'hidden')+' data-bu-erro-rodape="'+esc(buErroRodapeChave(q,k))+'">'+(note?'<b>Onde errei:</b> '+esc(note):'')+'</p>';
 }
 async function buErroRodapeLive(prompt){
   let password='';try{password=sessionStorage.getItem('bu-professor-access-session-v1')||localStorage.getItem('bu-professor-access-device-v1')||'';}catch(_){}
@@ -10935,6 +10937,8 @@ function questao(m){
   const pv=PROVAS[q.prova]||{},adaptada=buFccAdaptada(q);
   const badge='<span class="chip'+(g==='pend'?' b':g==='prov'||adaptada?' w':'')+'">'+esc(!adaptada&&g==='prop'?'Comentário didático':buGabaritoRotulo(q,g))+'</span>';
   const nota=k=>NOTAS_ALTERNATIVAS[q.id]?.[k]||x[k];
+  const macete=shown?window.BUMacetesProva?.get(q,true):null;
+  const resumoCorreto=nota(q.a)||buAcervoResumoCorrecao(q);
   const order=shown?[q.a].concat([0,1,2,3,4].filter(k=>k!==q.a)):[];
   m.innerHTML=`<div class="qcard q-anot-host"><div class="bu-qfocus-controls bu-qfocus-top"><span class="mut">${S.cur+1} / ${n}</span><button class="sm" data-act="bu-qfocus" aria-label="Sair da tela cheia">⛶ Sair</button></div><details class="meta" ${OG.has(qi)?'open':''}><summary class="qi" aria-label="Detalhes da questão: fonte e tempo">ⓘ <span>fonte e tempo</span></summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
   ${q.origem!=='autoral'&&(!adaptada||q.seg?.length||q.pg)?'<div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 '+(OG.has(qi)?'Esconder':'Ver')+(adaptada?' questão de origem no caderno':' no caderno original')+'</button>'+(q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':'')+'</div>':''}
@@ -10956,7 +10960,7 @@ function questao(m){
     const explicacao=buErrorOfferEligible(q,sent,shown)&&k===Number(sent)?buErroRodapeHTML(q,k):'';
     const status=shown?(k===q.a?'<div class="exp"><b>'+(q.origem==='autoral'?'Gabarito autoral (revisão pendente).':adaptada?BU_GAB_ADAPTADO+'.':'Gabarito oficial.')+'</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown&&k===q.a?ic('ck'):ic('x');
-    return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${shown&&k===q.a?(window.BUMacetesProva?.html(q,true,nota(k)||buAcervoResumoCorrecao(q))||''):''}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>`}).join('')}</div>
+    return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${shown&&k===q.a?(window.BUMacetesProva?.html(q,true,resumoCorreto)||''):''}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>`}).join('')}</div>
   ${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length?`<button type="button" class="bu-cut-restore" data-act="bu-restore-cuts">Restaurar eliminadas (${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length})</button>`:''}
   </div>${shown&&!q.anulada?`<button class="othb" data-act="outras">${OUTRAS.has(qi)?'▴ Esconder as outras alternativas':`▾ Ver as outras alternativas (${[0,1,2,3,4].filter(k=>k!==q.a&&k!==sent).length})`}</button>`:''}
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
@@ -10965,11 +10969,14 @@ function questao(m){
   ${buErrorOfferEligible(q,sent,shown)?'<div class="row" style="margin:8px 0"><button type="button" class="sm" data-act="bu-error-explain"><img src="professora-idle.svg" alt="" style="width:25px;height:25px;vertical-align:middle;margin-right:5px;border-radius:50%">Me explique o erro e o acerto</button></div>':''}
   ${buPilotQuizHTML()}
   ${buTrilhaFimHTML()}
+  ${shown&&(q.p||q.s||q.c||(q.r&&(!macete||String(q.r).trim()!==String(resumoCorreto||'').trim()))||macete?.kind==='associacao')?`<details class="bu-comentarios-extra"><summary>Ver explicação completa</summary>
+  ${macete?.kind==='associacao'?'<div class="peg"><h4>Atenção na prova</h4>'+esc(macete.trap)+'</div>':''}
   ${shown&&q.p?`<div class="peg"><h4>⚠️ Pegadinha da FCC</h4>${esc(q.p)}</div>`:''}
   ${shown&&q.s?`<div class="simp"><h4>💡 Me explique simples</h4>${safeHTML(q.s)}</div>`:''}
   ${shown&&q.c?`<div class="cur"><h4>💭 Curiosidade</h4>${esc(q.c)}</div>`:''}
+  ${shown&&q.r&&(!macete||String(q.r).trim()!==String(resumoCorreto||'').trim())?`<div class="rc"><div style="white-space:pre-wrap">${esc(q.r)}</div></div>`:''}
+  </details>`:''}
   ${shown?`<div id="iaexp">${iaBox(qi)}</div>`:''}
-  ${shown&&q.r?`<details class="rc" ${q.origem==='autoral'?'open':''}><summary>${q.origem==='autoral'?'Resolução comentada · autoral':'Resolução completa'}</summary><div style="white-space:pre-wrap">${esc(q.r)}</div></details>`:''}
   ${shown&&q.origem!=='autoral'?legHTML(q):''}
   ${shown&&!q.anulada&&!['nao_se_aplica','pendente_revisao'].includes(q.status_legislativo)&&(q.fundamentacao_legal||REFERENCIAS_QUESTOES[q.id]||REFERENCIAS_TREINO[q.id])?'<div class="row" style="margin:8px 0"><button class="sm" data-act="q-lei">Consultar artigo na Lei Seca</button></div>':''}
   ${shown&&!ok?`<div class="why"><b>Por que errei?</b><div class="row" style="margin-top:8px">${MOTIVOS.map(w=>`<button class="${S.why[qi]===w?'on':''}" data-act="why" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`:''}
