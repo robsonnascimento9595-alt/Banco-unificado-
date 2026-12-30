@@ -23,10 +23,10 @@ T: A troca clássica é acrescentar "voto". Entidade de classe fala, mas não vo
 S: <p>O presidente da associação <b>senta e fala</b>. Votar, não.</p>
 
 # instlc80b | LC 80/1994 — sessões do Conselho Superior | P2 | difícil
-E: Conforme a Lei Complementar Federal nº 80/1994, as sessões do Conselho Superior da Defensoria Pública do Estado serão, salvo hipótese legal de sigilo, públicas e realizadas, no mínimo,
+E: Conforme a Lei Complementar Federal nº 80/1994, a periodicidade mínima expressamente estabelecida para as sessões do Conselho Superior da Defensoria Pública do Estado, que são públicas salvo hipótese legal de sigilo, é a de realizá-las
 + bimestralmente. || é o art. 102, § 3º.
-- mensalmente. || mensalmente || a periodicidade mínima legal é maior.
-- semanalmente. || semanalmente || a periodicidade mínima legal é maior.
+- mensalmente. || mensalmente || a frequência é admissível, mas superior ao mínimo expressamente previsto; a lei fixa sessões no mínimo bimestrais.
+- semanalmente. || semanalmente || a frequência é admissível, mas superior ao mínimo expressamente previsto; a lei fixa sessões no mínimo bimestrais.
 - trimestralmente. || trimestralmente || o intervalo máximo da lei é de dois meses.
 - semestralmente. || semestralmente || semestral é o relatório da Ouvidoria-Geral.
 L: Lei Complementar Federal nº 80/1994, art. 102, § 3º.
@@ -36,14 +36,14 @@ S: <p><b>Bi</b>mestral = a cada <b>dois</b> meses. Relatório da Ouvidoria = sem
 
 # instlc80b | LC 80/1994 — repasse orçamentário | P1 | intermediária
 E: De acordo com a Lei Complementar Federal nº 80/1994, os recursos correspondentes às dotações orçamentárias da Defensoria Pública do Estado ser-lhe-ão entregues até o dia
-- cinco de cada mês. || cinco || o prazo legal é outro.
-- dez de cada mês. || dez || o prazo legal é outro.
-- trinta de cada mês. || trinta || o prazo legal é outro.
+- cinco de cada mês. || cinco || dia 5 é anterior ao limite de entrega do art. 97-B, § 4º (dia 20).
+- dez de cada mês. || dez || dia 10 não é o limite fixado; o repasse deve ocorrer até dia 20.
+- trinta de cada mês. || trinta || dia 30 ultrapassa o limite de entrega do art. 97-B, § 4º (dia 20).
 + vinte de cada mês. || é o art. 97-B, § 4º, na forma do art. 168 da Constituição Federal.
 - quinze de cada mês. || quinze || quinze dias é prazo de outras regras da mesma lei, como a nomeação do DPG.
 L: Lei Complementar Federal nº 80/1994, art. 97-B, § 4º; Constituição Federal, art. 168.
 F: lc80,cf
-T: O número 15 aparece muito na LC 80 e serve de isca. Para dinheiro, é 20.
+T: O número 15 aparece muito na LC 80 e serve de isca. Para o repasse mensal de dotações da Defensoria estadual, é até o dia 20.
 S: <p>O dinheiro cai até o dia <b>20</b>. O número <b>15</b> é da nomeação do Defensor-Geral.</p>
 
 # instlc80b | LC 80/1994 — proposta orçamentária | P2 | difícil
@@ -56,7 +56,7 @@ E: Se a Defensoria Pública do Estado não encaminhar a proposta orçamentária 
 L: Lei Complementar Federal nº 80/1994, art. 97-B, § 1º.
 F: lc80
 T: Perdeu o prazo: repete-se o orçamento atual, com ajuste. Não é punição nem carta branca ao Executivo.
-S: <p>Não mandou a lista nova? Vale a <b>lista atual</b>, ajustada ao limite.</p>
+S: <p>Não encaminhou a proposta no prazo? Usam-se os <b>valores aprovados na lei orçamentária vigente</b>, ajustados aos limites da LDO.</p>
 
 # instlc80b | LC 80/1994 — estrutura da Defensoria estadual | P1 | intermediária
 E: Na estrutura da Defensoria Pública dos Estados prevista na Lei Complementar Federal nº 80/1994, os Defensores Públicos do Estado são classificados como órgãos
@@ -79,7 +79,7 @@ E: Nos termos da Lei Complementar Federal nº 80/1994, o Subdefensor Público-Ge
 - pela Assembleia Legislativa, por indicação do Defensor Público-Geral. || Assembleia Legislativa || não há participação legislativa.
 L: Lei Complementar Federal nº 80/1994, art. 99, § 1º.
 F: lc80
-T: Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia os demais da cúpula. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.
+T: Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia o Subdefensor dentre integrantes estáveis, na forma da legislação estadual. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.
 S: <p><b>LC 80:</b> o DPG nomeia o Subdefensor.</p><p><b>LC 01 do Amazonas:</b> o Governador nomeia, por indicação do DPG.</p>
 
 # instlc80b | LC 80/1994 — relatórios | P2 | difícil
@@ -92,7 +92,7 @@ E: Segundo a Lei Complementar Federal nº 80/1994, a Ouvidoria-Geral elaborará 
 L: Lei Complementar Federal nº 80/1994, arts. 105, IV, e 105-C, III.
 F: lc80
 T: Monte a trinca de prazos: Conselho = bimestral; Ouvidoria = semestral; Corregedoria = janeiro.
-S: <table><tr><td>Conselho Superior</td><td>sessão a cada 2 meses</td></tr><tr><td>Ouvidoria</td><td>relatório a cada 6 meses</td></tr><tr><td>Corregedoria</td><td>relatório em janeiro</td></tr></table>
+S: <table><tr><td>Conselho Superior</td><td>sessão no mínimo a cada 2 meses</td></tr><tr><td>Ouvidoria</td><td>relatório a cada 6 meses</td></tr><tr><td>Corregedoria</td><td>relatório em janeiro</td></tr></table>
 
 # instlc80b | LC 80/1994 — competências da Ouvidoria-Geral | P1 | difícil
 E: Uma assistida apresenta à Ouvidoria-Geral representação contra um Defensor Público do Estado. De acordo com a Lei Complementar Federal nº 80/1994, cabe à Ouvidoria-Geral
@@ -107,16 +107,16 @@ T: Ouvidoria escuta e encaminha. Corregedoria apura. DPG ou Governador pune.
 S: <p><b>Ouvi</b>dor <b>ouve</b> e passa adiante. <b>Correg</b>edor <b>corrige</b>: apura.</p>
 
 # instlc80b | LC 80/1994 — promoção por merecimento | P2 | intermediária
-E: Conforme a Lei Complementar Federal nº 80/1994, é obrigatória a promoção do Defensor Público do Estado que figurar em lista de merecimento por
+E: Conforme a Lei Complementar Federal nº 80/1994, ressalvado o impedimento legal de concorrer por penalidade disciplinar, é obrigatória a promoção do Defensor Público do Estado que figurar em lista de merecimento por
 - duas vezes consecutivas ou três alternadas. || duas vezes consecutivas || são três consecutivas ou cinco alternadas.
 - três vezes consecutivas ou quatro alternadas. || quatro alternadas || são cinco alternadas.
-+ três vezes consecutivas ou cinco alternadas. || é o art. 116, § 5º.
++ três vezes consecutivas ou cinco alternadas. || o art. 116, § 5º, fixa três consecutivas ou cinco alternadas, ressalvado o impedimento do art. 117, § 2º.
 - cinco vezes consecutivas ou três alternadas. || cinco vezes consecutivas ou três || os números estão invertidos.
 - quatro vezes consecutivas ou cinco alternadas. || quatro vezes consecutivas || são três consecutivas.
-L: Lei Complementar Federal nº 80/1994, art. 116, § 5º.
+L: Lei Complementar Federal nº 80/1994, art. 116, § 5º, e art. 117, § 2º.
 F: lc80
-T: Consecutivo é mais difícil, por isso o número é menor (3). Alternado é mais fácil, por isso é maior (5).
-S: <p><b>3 seguidas</b> ou <b>5 salteadas</b>: promoção obrigatória.</p>
+T: Como macete: consecutivas (3), alternadas (5). A lei estadual fixa o período de impedimento de concorrer por merecimento após penalidade em processo disciplinar.
+S: <p><b>3 seguidas</b> ou <b>5 salteadas</b>: promoção obrigatória, ressalvado o impedimento por penalidade disciplinar (art. 117, § 2º).</p>
 
 # instlc80b | LC 80/1994 — remoção a pedido | P2 | intermediária
 E: Nos termos da Lei Complementar Federal nº 80/1994, o requerimento de remoção a pedido deverá ser apresentado ao Defensor Público-Geral no prazo, contado da publicação do aviso de existência de vaga, de
@@ -128,19 +128,19 @@ E: Nos termos da Lei Complementar Federal nº 80/1994, o requerimento de remoç�
 L: Lei Complementar Federal nº 80/1994, art. 121.
 F: lc80
 T: Agrupe os "15 dias" da LC 80: nomeação do DPG pelo Governador e pedido de remoção.
-S: <p>Abriu vaga? <b>15 dias</b> para pedir a remoção.</p>
+S: <p>Publicado o aviso da vaga no Diário Oficial? <b>15 dias</b> para pedir remoção ao DPG.</p>
 
 # instlc80b | LC 80/1994 — afastamento para estudo | P2 | difícil
 E: Defensora Pública do Estado, em estágio probatório, requer afastamento de um ano para estudo no interesse da instituição. Segundo a Lei Complementar Federal nº 80/1994, o pedido
 + não pode ser deferido, por exigir a conclusão do estágio probatório. || é o art. 126, § 1º.
-- pode ser deferido, pois o prazo é inferior a dois anos. || pode ser deferido || o prazo está no limite, mas falta concluir o estágio probatório.
+- pode ser deferido, pois o prazo é inferior a dois anos. || pode ser deferido || um ano está dentro do máximo de dois, mas falta concluir o estágio probatório.
 - pode ser deferido, desde que autorizado pelo Governador. || Governador || a autorização é do DPG, e só após o estágio probatório.
 - não pode ser deferido, pois o prazo máximo é de seis meses. || seis meses || o prazo máximo é de dois anos.
 - não pode ser deferido, por ser vedado o afastamento para estudos na Carreira. || vedado || o afastamento é admitido após o estágio probatório.
 L: Lei Complementar Federal nº 80/1994, art. 126, § 1º.
 F: lc80
 T: São três requisitos: DPG autoriza, após o estágio probatório, até dois anos. A questão cumpre um (prazo) para esconder que falta outro.
-S: <p>Primeiro termina a <b>experiência</b> (estágio). Depois pode sair para estudar, por até <b>2 anos</b>.</p>
+S: <p>Primeiro termina a <b>experiência</b> (estágio). Depois o DPG pode autorizar estudo no interesse institucional, por até <b>2 anos</b>.</p>
 
 # instlc80b | LC 80/1994 — prerrogativas: mandato | P1 | intermediária
 E: Segundo a Lei Complementar Federal nº 80/1994, o Defensor Público do Estado representa a parte, em feito administrativo ou judicial,
@@ -163,7 +163,7 @@ E: Ao deixar de patrocinar ação por considerá-la manifestamente incabível, o
 - ao Juiz competente para a causa. || Juiz || a comunicação é interna, à chefia institucional.
 L: Lei Complementar Federal nº 80/1994, art. 128, XII; ver também o art. 4º, § 8º.
 F: lc80
-T: Troca de autoridade. Recusa de atuação sempre sobe para o DPG.
+T: Troca de autoridade. Na hipótese do art. 128, XII, comunique a recusa fundamentada ao DPG; a lei também assegura ao assistido a revisão da pretensão (art. 4º-A, III).
 S: <p>Não vai entrar com a ação? Avise o <b>chefe</b> (DPG) e diga por quê.</p>
 
 # instlc80b | LC 80/1994 — proibições | P1 | difícil
@@ -188,7 +188,7 @@ E: Em processo disciplinar com ampla defesa, concluiu-se pela demissão de Defen
 L: Lei Complementar Federal nº 80/1994, art. 134, § 2º.
 F: lc80
 T: Exceção: demissão e cassação de aposentadoria são do Governador. As demais são do DPG.
-S: <p>Quem <b>nomeou</b> para o cargo inicial (Governador, art. 113) é quem <b>demite</b>.</p>
+S: <p>Pela LC 80, art. 134, § 2º: <b>Governador</b> aplica demissão e cassação de aposentadoria; <b>DPG</b>, as demais penas previstas em lei.</p>
 
 # instlc80b | LC 80/1994 — correição | P2 | intermediária
 E: A correição ordinária na Defensoria Pública do Estado, nos termos da Lei Complementar Federal nº 80/1994, é realizada
@@ -200,7 +200,7 @@ E: A correição ordinária na Defensoria Pública do Estado, nos termos da Lei 
 L: Lei Complementar Federal nº 80/1994, art. 133, I e § 1º.
 F: lc80
 T: Confira as duas peças: periodicidade (anual) e autoridade (Corregedor-Geral).
-S: <p>Todo <b>ano</b>, o <b>Corregedor</b> confere a casa e entrega o relatório ao DPG.</p>
+S: <p>Todo <b>ano</b>, o <b>Corregedor e seus auxiliares</b> conferem a casa e entrega o relatório ao DPG.</p>
 
 # inst1762 | Lei 1.762/1986 — conceitos | P2 | intermediária
 E: Para os efeitos da Lei Estadual nº 1.762/1986, o conjunto de classes da mesma denominação, dispostas hierarquicamente de acordo com o grau de complexidade das atribuições, constitui
@@ -215,20 +215,20 @@ T: Vá do menor para o maior: cargos iguais formam classe; classes em escada for
 S: <p><b>Cargo</b> → <b>classe</b> (conjunto de cargos) → <b>série de classes</b> (escada de classes).</p>
 
 # inst1762 | Lei 1.762/1986 — formas de provimento | P1 | difícil
-E: Na literalidade da Lei Estadual nº 1.762/1986, o reingresso do funcionário exonerado no serviço público, por conveniência da Administração e sem direito a ressarcimento, denomina-se
-- reintegração. || reintegração || é o reingresso do demitido, com ressarcimento.
-+ readmissão. || é o art. 25.
+E: Segundo a Lei Estadual nº 1.762/1986, o reingresso do funcionário cuja demissão foi invalidada por decisão administrativa definitiva ou judicial transitada em julgado, com ressarcimento dos direitos e vantagens, denomina-se
+- readmissão. || readmissão || o art. 25 menciona o retorno do exonerado por conveniência da administração; essa previsão anterior à CF/1988 não autoriza novo ingresso sem concurso.
++ reintegração. || o art. 26 prevê o reingresso do demitido por decisão administrativa ou judicial transitada em julgado, com ressarcimento; é instituto também previsto na CF, art. 41, § 2º.
 - reversão. || reversão || é o reingresso do aposentado.
 - readaptação. || readaptação || é a investidura em cargo compatível com a limitação sofrida.
 - aproveitamento. || aproveitamento || é o retorno de quem está em disponibilidade.
-L: Lei Estadual nº 1.762/1986, art. 25.
-F: l1762
-T: Pergunte de onde a pessoa volta: exoneração = readmissão; demissão ilegal = reintegração; aposentadoria = reversão; disponibilidade = aproveitamento. Atenção: a readmissão continua no texto da lei de 1986, mas não se harmoniza com a exigência de concurso (Constituição Federal, art. 37, II); só marque se a questão pedir a lei estadual.
-S: <table><tr><th>Estava…</th><th>Volta por…</th></tr><tr><td>exonerado</td><td>readmissão</td></tr><tr><td>demitido (e ganhou a causa)</td><td>reintegração</td></tr><tr><td>aposentado</td><td>reversão</td></tr><tr><td>em disponibilidade</td><td>aproveitamento</td></tr></table>
+L: Lei Estadual nº 1.762/1986, arts. 25 a 26; Constituição Federal, arts. 37, II, e 41, § 2º.
+F: l1762,cf
+T: Pergunte de onde a pessoa volta: demissão invalidada = reintegração; aposentadoria = reversão; disponibilidade = aproveitamento. Readmissão é termo do texto histórico, não autorização para novo ingresso sem concurso (CF, art. 37, II).
+S: <table><tr><th>Estava…</th><th>Volta por…</th></tr><tr><td>demissão invalidada</td><td>reintegração</td></tr><tr><td>aposentado</td><td>reversão</td></tr><tr><td>em disponibilidade</td><td>aproveitamento</td></tr></table>
 
 # inst1762 | Lei 1.762/1986 — aproveitamento | P2 | intermediária
 E: Extinto o cargo que ocupava, uma funcionária estável do Estado do Amazonas foi posta em disponibilidade. Seu retorno à atividade, em cargo de atribuições e vencimentos compatíveis, far-se-á, conforme a Lei Estadual nº 1.762/1986, mediante
-+ aproveitamento. || é o art. 30.
++ aproveitamento. || o art. 30 exige aproveitamento em cargo compatível, vaga, comprovação de capacidade por junta médica oficial, solicitação fundamentada e autorização expressa do Chefe do Executivo.
 - reversão de ofício. || reversão || é própria do aposentado.
 - transferência. || transferência || é a passagem de um cargo para outro, de quadro diverso.
 - reintegração. || reintegração || pressupõe demissão desfeita.
@@ -236,10 +236,10 @@ E: Extinto o cargo que ocupava, uma funcionária estável do Estado do Amazonas 
 L: Lei Estadual nº 1.762/1986, arts. 30 e 128.
 F: l1762
 T: Disponibilidade só combina com aproveitamento.
-S: <p>Ficou na "reserva" porque o cargo acabou? O Estado <b>aproveita</b> você em outro parecido.</p>
+S: <p>Ficou na "reserva" porque o cargo acabou? O Estado pode <b>aproveitar</b> você em cargo compatível, observados os requisitos legais.</p>
 
 # inst1762 | Lei 1.762/1986 — posse | P2 | difícil
-E: De acordo com a Lei Estadual nº 1.762/1986, NÃO haverá posse nos casos de
+E: Segundo o rol literal do art. 38, § 2º, da Lei Estadual nº 1.762/1986, NÃO haverá posse nos casos de
 - nomeação e promoção. || nomeação || a nomeação exige posse.
 + promoção e readaptação. || ambas constam do art. 38, § 2º.
 - reversão e acesso. || reversão || o art. 28, § 3º, prevê a posse do funcionário na reversão.
@@ -247,8 +247,8 @@ E: De acordo com a Lei Estadual nº 1.762/1986, NÃO haverá posse nos casos de
 - reversão e transferência. || reversão || a reversão não está na lista do art. 38, § 2º.
 L: Lei Estadual nº 1.762/1986, art. 38, § 2º, e art. 28, § 3º.
 F: l1762
-T: Quem já está no serviço público, em regra, não toma nova posse: promoção, acesso, substituição, reintegração, transferência e readaptação. Basta eliminar os pares com nomeação ou reversão. Acesso e transferência seguem no texto estadual, mas a Súmula Vinculante 43 do STF barra o provimento em cargo de outra carreira sem concurso.
-S: <p>Já está dentro e só <b>mudou de lugar</b>? Sem nova posse. Está <b>chegando</b> (nomeação)? Toma posse.</p>
+T: O rol do art. 38, § 2º, menciona: promoção, acesso, substituição, reintegração, transferência e readaptação. Basta eliminar os pares com nomeação ou reversão. Acesso e transferência seguem no texto estadual, mas a Súmula Vinculante 43 do STF barra o provimento em cargo de outra carreira sem concurso.
+S: <p>Literalidade do § 2º: promoção, acesso, substituição, reintegração, transferência e readaptação sem nova posse. Acesso/transferência para outra carreira sem concurso são vedados pela CF e SV 43. Reversão não integra esse rol.</p>
 
 # inst1762 | Lei 1.762/1986 — exercício | P2 | difícil
 E: O funcionário que deva ter exercício em outro órgão, segundo a Lei Estadual nº 1.762/1986, assumirá o cargo no prazo de
@@ -271,8 +271,8 @@ E: NÃO decorre a vacância do cargo público, conforme o rol da Lei Estadual n�
 + da reintegração. || reintegração é forma de provimento, não de vacância.
 L: Lei Estadual nº 1.762/1986, arts. 5º e 54.
 F: l1762
-T: Promoção, acesso, transferência e readaptação são de mão dupla: deixam um cargo vago e ocupam outro. As palavras de retorno (re-integração, re-versão) só preenchem. A questão cobra o rol literal; acesso e transferência sofrem hoje a restrição da Súmula Vinculante 43 do STF.
-S: <p>Quem <b>volta</b> ocupa cargo. Não deixa nenhum vago.</p>
+T: Promoção, acesso, transferência e readaptação são de mão dupla: deixam um cargo vago e ocupam outro. No rol do art. 54, reintegração e reversão não aparecem como causas de vacância. A questão cobra o rol literal; acesso e transferência sofrem hoje a restrição da Súmula Vinculante 43 do STF.
+S: <p>Reintegração é provimento e não figura no rol de vacância do art. 54; não confunda com as consequências de uma reintegração para eventual ocupante da vaga.</p>
 
 # inst1762 | Lei 1.762/1986 — concessões | P1 | intermediária
 E: Um funcionário estadual comunicou o falecimento de seu irmão. Segundo a Lei Estadual nº 1.762/1986, ele poderá faltar ao serviço, sem prejuízo da remuneração, por até
@@ -284,7 +284,7 @@ E: Um funcionário estadual comunicou o falecimento de seu irmão. Segundo a Lei
 L: Lei Estadual nº 1.762/1986, art. 114, II.
 F: l1762
 T: Casamento e falecimento têm o mesmo prazo: oito dias consecutivos.
-S: <p><b>Casou ou perdeu</b> cônjuge, pais, filhos ou irmãos: <b>8 dias</b> seguidos.</p>
+S: <p><b>Casou ou perdeu</b> cônjuge ou companheiro, pais, filhos ou irmãos: <b>8 dias</b> seguidos.</p>
 
 # inst1762 | Lei 1.762/1986 — férias | P2 | intermediária
 E: Por imperiosa necessidade do serviço, declarada por escrito, poderão ser acumulados, nos termos da Lei Estadual nº 1.762/1986, até
@@ -296,7 +296,7 @@ E: Por imperiosa necessidade do serviço, declarada por escrito, poderão ser ac
 L: Lei Estadual nº 1.762/1986, art. 63.
 F: l1762
 T: Pegadinha para quem estudou a Lei nº 8.112/1990, em que o limite federal é de dois períodos (art. 77).
-S: <p>Federal: 2. <b>Amazonas: 3.</b></p>
+S: <p>Lei 8.112/1990: até 2 períodos. <b>Amazonas: até 3</b>, por imperiosa necessidade do serviço declarada por escrito.</p>
 
 # inst1762 | Lei 1.762/1986 — licença especial | P1 | difícil
 E: Conforme a Lei Estadual nº 1.762/1986, o funcionário fará jus à licença especial
@@ -304,11 +304,11 @@ E: Conforme a Lei Estadual nº 1.762/1986, o funcionário fará jus à licença 
 - de seis meses, após cada quinquênio de efetivo exercício. || seis meses || a duração é de três meses.
 - de um mês, após cada triênio de exercício. || um mês || a duração e o período aquisitivo estão trocados.
 - de seis meses, após cada decênio de exercício. || seis meses || a duração é de três meses, a cada cinco anos.
-+ de três meses, após cada quinquênio de exercício. || é o art. 78.
++ de três meses, após cada quinquênio de exercício. || o caput do art. 78 fixa três meses por quinquênio de efetivo exercício, observadas as condições, impedimentos e demais regras dos parágrafos.
 L: Lei Estadual nº 1.762/1986, art. 78.
 F: l1762
 T: Troca dupla de números: duração (3 meses) e período aquisitivo (5 anos).
-S: <p><b>5 anos</b> trabalhados = <b>3 meses</b> de licença.</p>
+S: <p><b>5 anos</b> de efetivo exercício = <b>3 meses</b> de licença especial, observadas as restrições do art. 78.</p>
 
 # inst1762 | Lei 1.762/1986 — licença para acompanhar cônjuge | P2 | intermediária
 E: A licença para acompanhar o cônjuge transferido para outro ponto do território nacional é concedida ao funcionário, segundo a Lei Estadual nº 1.762/1986,
@@ -320,19 +320,19 @@ E: A licença para acompanhar o cônjuge transferido para outro ponto do territ�
 L: Lei Estadual nº 1.762/1986, art. 74.
 F: l1762
 T: Duas alternativas foram tiradas da licença por doença em pessoa da família (art. 72). Não misture.
-S: <p>Acompanhar o <b>cônjuge</b> ou cuidar de <b>assunto particular</b>: sem salário. Cuidar de <b>familiar doente</b>: com salário no primeiro ano.</p>
+S: <p>Acompanhar o <b>cônjuge</b> ou cuidar de <b>assunto particular</b>: sem salário. Cuidar de <b>familiar doente</b>, nas condições do art. 72: remuneração integral até um ano; depois, dois terços.</p>
 
 # inst1762 | Lei 1.762/1986 — vencimento e faltas | P2 | difícil
 E: Um funcionário retirou-se do serviço antes da hora regulamentar, sem autorização. Nos termos da Lei Estadual nº 1.762/1986, ele perderá, da remuneração do dia,
-- a totalidade. || totalidade || é a consequência de não comparecer.
+- a totalidade. || totalidade || é a consequência de não comparecer sem motivo legal ou doença comprovada.
 - a metade. || metade || a fração legal é outra.
 + um terço. || é o art. 84, II.
 - um quarto. || um quarto || a fração legal é outra.
 - um quinto. || um quinto || a fração legal é outra.
 L: Lei Estadual nº 1.762/1986, art. 84, I e II.
 F: l1762
-T: Faltou = perde o dia. Chegou até uma hora atrasado ou saiu antes = perde um terço.
-S: <p><b>Não foi</b>: perde o dia. <b>Foi, mas saiu cedo</b>: perde <b>1/3</b>.</p>
+T: Falta sem motivo legal ou doença comprovada = perde o dia. Compareceu na hora seguinte ao início do expediente, saiu antes da hora regulamentar ou se ausentou sem autorização por mais de 60 minutos = perde um terço (art. 84, I e II).
+S: <p><b>Faltou sem justificativa legal</b>: perde o dia. <b>Foi, mas saiu cedo</b>: perde <b>1/3</b>.</p>
 
 # inst1762 | Lei 1.762/1986 — direito de petição | P1 | difícil
 E: Na disciplina do direito de petição da Lei Estadual nº 1.762/1986, os prazos para o pedido de reconsideração e para a interposição de recurso são, respectivamente, de
@@ -343,7 +343,7 @@ E: Na disciplina do direito de petição da Lei Estadual nº 1.762/1986, os praz
 + quinze e trinta dias. || arts. 121, parágrafo único, e 123, § 2º.
 L: Lei Estadual nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.
 F: l1762
-T: A reconsideração vai para a mesma autoridade, prazo menor. O recurso sobe para a autoridade superior, prazo maior.
+T: Reconsideração, com novos argumentos: mesma autoridade, 15 dias da ciência/publicação. Recurso: autoridade imediatamente superior, por intermédio da recorrida, 30 dias da publicação/ciência.
 S: <p>Falar com o <b>mesmo</b> chefe: 15 dias. Subir para o chefe <b>dele</b>: 30 dias.</p>
 
 # inst1762 | Lei 1.762/1986 — prescrição do direito de pleitear | P2 | difícil
@@ -355,8 +355,8 @@ E: O direito de pleitear na esfera administrativa contra ato de demissão prescr
 + cinco anos. || é o art. 124, I.
 L: Lei Estadual nº 1.762/1986, art. 124, I.
 F: l1762
-T: Assunto grave (demissão, cassação, patrimônio) = 5 anos. O resto = 120 dias.
-S: <p>Coisa séria: <b>5 anos</b> para reclamar. Coisa comum: <b>120 dias</b>.</p>
+T: Direito de pleitear contra demissão, cassação de aposentadoria ou disponibilidade e atos sobre matéria patrimonial: 5 anos; demais casos: 120 dias.
+S: <p><b>5 anos</b>: demissão, cassação de aposentadoria/disponibilidade e matéria patrimonial. <b>120 dias</b>: demais casos.</p>
 
 # inst1762 | Lei 1.762/1986 — penalidades | P1 | intermediária
 E: A pena de suspensão, segundo a Lei Estadual nº 1.762/1986, não excederá a
@@ -387,36 +387,36 @@ E: As faltas sujeitas às penas de repreensão, de suspensão e de demissão pre
 - cento e oitenta dias, dois anos e cinco anos. || cento e oitenta dias || é regra do estatuto federal; no estadual são dois meses.
 - dois meses, três anos e cinco anos. || três anos || a suspensão prescreve em dois anos.
 - dois anos, dois meses e cinco anos. || dois anos, dois meses || os dois primeiros prazos estão invertidos.
-+ dois meses, dois anos e cinco anos. || é o art. 168.
++ dois meses, dois anos e cinco anos. || o art. 168, I a III, prevê 2 meses, 2 anos, 5 anos; se a falta também estiver prevista como crime, aplica-se a prescrição penal (parágrafo único).
 - dois meses, dois anos e quatro anos. || quatro anos || a demissão prescreve em cinco anos.
 L: Lei Estadual nº 1.762/1986, art. 168.
 F: l1762
 T: Pegadinha para quem estudou a Lei nº 8.112/1990: lá a advertência prescreve em 180 dias (art. 142, III).
-S: <p>Leve: <b>2 meses</b>. Média: <b>2 anos</b>. Grave: <b>5 anos</b>. Memorize <b>2m – 2a – 5a</b>.</p>
+S: <p>Repreensão: <b>2 meses</b>. Suspensão: <b>2 anos</b>. Demissão ou cassação: <b>5 anos</b>. Falta prevista como crime prescreve com ele. Memorize <b>2m – 2a – 5a</b>.</p>
 
 # inst1762 | Lei 1.762/1986 — sindicância | P1 | difícil
-E: Sobre a sindicância disciplinada na Lei Estadual nº 1.762/1986, é correto afirmar que
+E: Sobre a sindicância preliminar e informativa disciplinada na Lei Estadual nº 1.762/1986, é correto afirmar que
 - comporta contraditório e tem caráter público. || comporta contraditório || a lei diz que não comporta contraditório e que é sigilosa.
 - substitui o inquérito administrativo na demissão. || substitui || a sindicância é peça preliminar; a demissão exige inquérito.
 + tem caráter sigiloso, com oitiva dos envolvidos. || é o art. 176.
 - deve estar concluída em noventa dias, sem prorrogação. || noventa dias || o prazo é de trinta dias, prorrogável.
 - é conduzida por comissão de cinco funcionários. || cinco funcionários || essa é a composição da comissão de inquérito.
-L: Lei Estadual nº 1.762/1986, arts. 175 a 178 e 181.
+L: Lei Estadual nº 1.762/1986, arts. 175 a 179, 181 e 182.
 F: l1762
 T: Três alternativas trazem regras do inquérito. Marque ao lado de cada uma: S (sindicância) ou I (inquérito).
-S: <table><tr><th></th><th>Sindicância</th><th>Inquérito</th></tr><tr><td>Papel</td><td>peça preliminar</td><td>apura e pode levar à demissão</td></tr><tr><td>Prazo</td><td>30 dias, prorrogável</td><td>90 dias, prorrogável</td></tr><tr><td>Defesa</td><td>sem contraditório, mas ouve os envolvidos</td><td>ampla defesa</td></tr></table>
+S: <table><tr><th></th><th>Sindicância</th><th>Inquérito</th></tr><tr><td>Papel</td><td>peça preliminar</td><td>apura e pode levar à demissão</td></tr><tr><td>Prazo</td><td>30 dias, prorrogável</td><td>90 dias, prorrogável</td></tr><tr><td>Defesa</td><td>a preliminar informativa não comporta contraditório segundo o art. 176, mas ouve os envolvidos; não dispensa defesa no procedimento punitivo</td><td>ampla defesa</td></tr></table>
 
 # inst1762 | Lei 1.762/1986 — inquérito administrativo | P2 | difícil
-E: Segundo a Lei Estadual nº 1.762/1986, o inquérito administrativo será conduzido por comissão composta por
+E: Segundo a Lei Estadual nº 1.762/1986, quanto ao número de membros e à formação mínima em Direito exigidos, o inquérito administrativo será conduzido por comissão composta por
 - três funcionários estáveis, dos quais ao menos um bacharel em Direito. || três funcionários || três é a composição da comissão revisora.
 - cinco funcionários estáveis, dos quais ao menos três bacharéis em Direito. || três bacharéis || são, no mínimo, dois bacharéis.
 - cinco funcionários efetivos ou comissionados, com dois bacharéis em Direito. || comissionados || a lei exige funcionários estáveis.
 + cinco funcionários estáveis, dos quais ao menos dois bacharéis em Direito. || é o art. 181 e seu § 1º.
-- três funcionários estáveis, todos obrigatoriamente bacharéis em Direito. || três funcionários || são cinco, e só dois precisam ser bacharéis.
+- três funcionários estáveis, todos obrigatoriamente bacharéis em Direito. || três funcionários || são cinco, e ao menos dois precisam ser bacharéis.
 L: Lei Estadual nº 1.762/1986, arts. 181, § 1º, e 198, § 1º.
 F: l1762
 T: Inquérito = 5 (dois bacharéis). Revisão = 3. Quem estudou a Lei nº 8.112/1990 tende a marcar três.
-S: <p>Inquérito: <b>5 pessoas, 2 do Direito</b>. Revisão: <b>3 pessoas</b>.</p>
+S: <p>Inquérito: <b>5 estáveis, no mínimo 2 bacharéis em Direito</b>. Revisão: <b>3 pessoas</b>.</p>
 
 # inst1762 | Lei 1.762/1986 — revisão do processo | P2 | intermediária
 E: A revisão do processo administrativo de que haja resultado pena disciplinar, conforme a Lei Estadual nº 1.762/1986, poderá ser requerida
@@ -428,7 +428,7 @@ E: A revisão do processo administrativo de que haja resultado pena disciplinar,
 L: Lei Estadual nº 1.762/1986, art. 196, caput e § 1º.
 F: l1762
 T: Prazo certo com fundamento errado é a isca (alternativa que fala em injustiça). Confira as duas partes.
-S: <p>Achou <b>prova nova</b> de inocência? Pode pedir <b>quando quiser</b>. Só dizer "foi injusto" não basta.</p>
+S: <p>Tem <b>fatos ou circunstâncias capazes de justificar a inocência</b>? Pode pedir <b>quando quiser</b>. Só dizer "foi injusto" não basta.</p>
 
 # instce | Constituição do Amazonas — garantias | P2 | difícil
 E: NÃO constitui garantia expressamente assegurada aos membros da Defensoria Pública pela Constituição do Estado do Amazonas
@@ -451,7 +451,7 @@ E: Segundo a Constituição do Estado do Amazonas, a lista tríplice para a esco
 - direto, secreto, plurinominal e facultativo. || facultativo || o voto é obrigatório.
 L: Constituição do Estado do Amazonas, art. 102, § 4º; no mesmo sentido, LC Federal nº 80/1994, art. 99.
 F: ceam,lc80
-T: Quatro adjetivos: Di-Se-Pluri-Obri. As erradas trocam um por vez.
+T: Quatro adjetivos: Di-Se-Pluri-Obri. Compare os quatro adjetivos de cada alternativa.
 S: <p><b>Di-Se-Pluri-Obri</b>: <b>di</b>reto, <b>se</b>creto, <b>pluri</b>nominal, <b>obri</b>gatório. Plurinominal = vota em mais de um nome.</p>
 
 # instec80 | EC 80/2014 — prazo do ADCT | P2 | intermediária
@@ -463,7 +463,7 @@ E: A Emenda Constitucional nº 80/2014 fixou, para que a União, os Estados e o 
 - doze anos. || doze || o prazo fixado foi menor.
 L: ADCT, art. 98, § 1º, incluído pela EC nº 80/2014.
 F: ec80
-T: EC 80 → 8 anos. O próprio número da emenda ajuda a lembrar.
+T: EC 80 → 8 anos. Prazo fixado em 2014, cujo término nominal ocorreu em 2022; a questão cobra o prazo original, não afirma que ele ainda corre.
 S: <p>EC <b>8</b>0 = <b>8</b> anos.</p>
 
 # instec80 | EC 80/2014 — regras aplicáveis | P2 | difícil

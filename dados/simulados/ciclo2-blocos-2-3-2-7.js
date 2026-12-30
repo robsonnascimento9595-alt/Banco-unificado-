@@ -5,10 +5,12 @@ window.BU_TREINO_CICLO2_2327={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -131,8 +133,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9890045be230162860082a429135d0cf11e186da7fe07196b49f2e7dc32b0443"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -153,6 +159,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -204,8 +218,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "f17d8de701d85cd76cc0eb76b3af759cffd13d0214b79eac68dd01c8de6120bc"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -226,6 +244,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -244,7 +270,7 @@ window.BU_TREINO_CICLO2_2327={
    "grupo": "basicas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Conforme a Lei Complementar Federal nº 80/1994, as sessões do Conselho Superior da Defensoria Pública do Estado serão, salvo hipótese legal de sigilo, públicas e realizadas, no mínimo,",
+   "e": "Conforme a Lei Complementar Federal nº 80/1994, a periodicidade mínima expressamente estabelecida para as sessões do Conselho Superior da Defensoria Pública do Estado, que são públicas salvo hipótese legal de sigilo, é a de realizá-las",
    "o": [
     "bimestralmente.",
     "mensalmente.",
@@ -255,8 +281,8 @@ window.BU_TREINO_CICLO2_2327={
    "a": 0,
    "x": [
     "Correta: é o art. 102, § 3º.",
-    "Errada: a periodicidade mínima legal é maior.",
-    "Errada: a periodicidade mínima legal é maior.",
+    "Errada: a frequência é admissível, mas superior ao mínimo expressamente previsto; a lei fixa sessões no mínimo bimestrais.",
+    "Errada: a frequência é admissível, mas superior ao mínimo expressamente previsto; a lei fixa sessões no mínimo bimestrais.",
     "Errada: o intervalo máximo da lei é de dois meses.",
     "Errada: semestral é o relatório da Ouvidoria-Geral."
    ],
@@ -277,8 +303,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "dd422d2fc87ad8eb74fb38496d05ab84ec2e173b45762e5271afac17cbb06239"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -299,6 +329,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -327,9 +365,9 @@ window.BU_TREINO_CICLO2_2327={
    ],
    "a": 3,
    "x": [
-    "Errada: o prazo legal é outro.",
-    "Errada: o prazo legal é outro.",
-    "Errada: o prazo legal é outro.",
+    "Errada: dia 5 é anterior ao limite de entrega do art. 97-B, § 4º (dia 20).",
+    "Errada: dia 10 não é o limite fixado; o repasse deve ocorrer até dia 20.",
+    "Errada: dia 30 ultrapassa o limite de entrega do art. 97-B, § 4º (dia 20).",
     "Correta: é o art. 97-B, § 4º, na forma do art. 168 da Constituição Federal.",
     "Errada: quinze dias é prazo de outras regras da mesma lei, como a nomeação do DPG."
    ],
@@ -341,7 +379,7 @@ window.BU_TREINO_CICLO2_2327={
     "quinze"
    ],
    "s": "<p>O dinheiro cai até o dia <b>20</b>. O número <b>15</b> é da nomeação do Defensor-Geral.</p>",
-   "r": "O número 15 aparece muito na LC 80 e serve de isca. Para dinheiro, é 20.\nFundamento: Lei Complementar Federal nº 80/1994, art. 97-B, § 4º; Constituição Federal, art. 168.",
+   "r": "O número 15 aparece muito na LC 80 e serve de isca. Para o repasse mensal de dotações da Defensoria estadual, é até o dia 20.\nFundamento: Lei Complementar Federal nº 80/1994, art. 97-B, § 4º; Constituição Federal, art. 168.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 97-B, § 4º; Constituição Federal, art. 168.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm",
@@ -351,8 +389,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "fe399bc23a6813c990d5c05a3d1cfacba0330d7373c2e72a5312d4ca6f2dd5ff"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -373,6 +415,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -414,7 +464,7 @@ window.BU_TREINO_CICLO2_2327={
     "Tribunal de Contas",
     "maior dotação"
    ],
-   "s": "<p>Não mandou a lista nova? Vale a <b>lista atual</b>, ajustada ao limite.</p>",
+   "s": "<p>Não encaminhou a proposta no prazo? Usam-se os <b>valores aprovados na lei orçamentária vigente</b>, ajustados aos limites da LDO.</p>",
    "r": "Perdeu o prazo: repete-se o orçamento atual, com ajuste. Não é punição nem carta branca ao Executivo.\nFundamento: Lei Complementar Federal nº 80/1994, art. 97-B, § 1º.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 97-B, § 1º.",
    "fontes_de_revisao": [
@@ -424,8 +474,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "804e179f877b0bcfc71004c6dd698298f670ae4b07f6be3fa2a80c915da2be98"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -446,6 +500,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -497,8 +559,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "aafb6840fa7a70e46b4c75dbf9acfb3939a5c9c14aa57e24e060792dffce82c9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -519,6 +585,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -561,7 +635,7 @@ window.BU_TREINO_CICLO2_2327={
     "Assembleia Legislativa"
    ],
    "s": "<p><b>LC 80:</b> o DPG nomeia o Subdefensor.</p><p><b>LC 01 do Amazonas:</b> o Governador nomeia, por indicação do DPG.</p>",
-   "r": "Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia os demais da cúpula. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.\nFundamento: Lei Complementar Federal nº 80/1994, art. 99, § 1º.",
+   "r": "Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia o Subdefensor dentre integrantes estáveis, na forma da legislação estadual. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.\nFundamento: Lei Complementar Federal nº 80/1994, art. 99, § 1º.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 99, § 1º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
@@ -570,8 +644,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "0357483f6aa1b4b38c3881694a105845713c6a5e5692b696b71fb3b7774f711a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -592,6 +670,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -633,7 +719,7 @@ window.BU_TREINO_CICLO2_2327={
     "bimestral",
     "anual e dezembro"
    ],
-   "s": "<table><tr><td>Conselho Superior</td><td>sessão a cada 2 meses</td></tr><tr><td>Ouvidoria</td><td>relatório a cada 6 meses</td></tr><tr><td>Corregedoria</td><td>relatório em janeiro</td></tr></table>",
+   "s": "<table><tr><td>Conselho Superior</td><td>sessão no mínimo a cada 2 meses</td></tr><tr><td>Ouvidoria</td><td>relatório a cada 6 meses</td></tr><tr><td>Corregedoria</td><td>relatório em janeiro</td></tr></table>",
    "r": "Monte a trinca de prazos: Conselho = bimestral; Ouvidoria = semestral; Corregedoria = janeiro.\nFundamento: Lei Complementar Federal nº 80/1994, arts. 105, IV, e 105-C, III.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, arts. 105, IV, e 105-C, III.",
    "fontes_de_revisao": [
@@ -643,8 +729,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "f9c258c8f0ed3c9f6c46bfabab184784a0fea04af58637f9914651c7e52ad1e5"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -665,6 +755,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -716,8 +814,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "38293282829b873e1f0e7ab322f46de9be04d558556019bddf36602017f2e2a8"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -738,6 +840,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -756,7 +866,7 @@ window.BU_TREINO_CICLO2_2327={
    "grupo": "basicas",
    "prioridade": "P2",
    "dificuldade": "intermediária (estimada)",
-   "e": "Conforme a Lei Complementar Federal nº 80/1994, é obrigatória a promoção do Defensor Público do Estado que figurar em lista de merecimento por",
+   "e": "Conforme a Lei Complementar Federal nº 80/1994, ressalvado o impedimento legal de concorrer por penalidade disciplinar, é obrigatória a promoção do Defensor Público do Estado que figurar em lista de merecimento por",
    "o": [
     "duas vezes consecutivas ou três alternadas.",
     "três vezes consecutivas ou quatro alternadas.",
@@ -768,7 +878,7 @@ window.BU_TREINO_CICLO2_2327={
    "x": [
     "Errada: são três consecutivas ou cinco alternadas.",
     "Errada: são cinco alternadas.",
-    "Correta: é o art. 116, § 5º.",
+    "Correta: o art. 116, § 5º, fixa três consecutivas ou cinco alternadas, ressalvado o impedimento do art. 117, § 2º.",
     "Errada: os números estão invertidos.",
     "Errada: são três consecutivas."
    ],
@@ -779,9 +889,9 @@ window.BU_TREINO_CICLO2_2327={
     "cinco vezes consecutivas ou três",
     "quatro vezes consecutivas"
    ],
-   "s": "<p><b>3 seguidas</b> ou <b>5 salteadas</b>: promoção obrigatória.</p>",
-   "r": "Consecutivo é mais difícil, por isso o número é menor (3). Alternado é mais fácil, por isso é maior (5).\nFundamento: Lei Complementar Federal nº 80/1994, art. 116, § 5º.",
-   "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 116, § 5º.",
+   "s": "<p><b>3 seguidas</b> ou <b>5 salteadas</b>: promoção obrigatória, ressalvado o impedimento por penalidade disciplinar (art. 117, § 2º).</p>",
+   "r": "Como macete: consecutivas (3), alternadas (5). A lei estadual fixa o período de impedimento de concorrer por merecimento após penalidade em processo disciplinar.\nFundamento: Lei Complementar Federal nº 80/1994, art. 116, § 5º, e art. 117, § 2º.",
+   "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 116, § 5º, e art. 117, § 2º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
    ],
@@ -789,8 +899,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "42347980250f5ec8a1c7ff7cfead94139f24acc80d4d1343cab13f36d35b4b0f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -811,6 +925,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -852,7 +974,7 @@ window.BU_TREINO_CICLO2_2327={
     "trinta",
     ""
    ],
-   "s": "<p>Abriu vaga? <b>15 dias</b> para pedir a remoção.</p>",
+   "s": "<p>Publicado o aviso da vaga no Diário Oficial? <b>15 dias</b> para pedir remoção ao DPG.</p>",
    "r": "Agrupe os \"15 dias\" da LC 80: nomeação do DPG pelo Governador e pedido de remoção.\nFundamento: Lei Complementar Federal nº 80/1994, art. 121.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 121.",
    "fontes_de_revisao": [
@@ -862,8 +984,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e353d43b8bc37e5b1d185754c38449693d80dec56557bfb627df4a03d9d9d178"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -884,6 +1010,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -913,7 +1047,7 @@ window.BU_TREINO_CICLO2_2327={
    "a": 0,
    "x": [
     "Correta: é o art. 126, § 1º.",
-    "Errada: o prazo está no limite, mas falta concluir o estágio probatório.",
+    "Errada: um ano está dentro do máximo de dois, mas falta concluir o estágio probatório.",
     "Errada: a autorização é do DPG, e só após o estágio probatório.",
     "Errada: o prazo máximo é de dois anos.",
     "Errada: o afastamento é admitido após o estágio probatório."
@@ -925,7 +1059,7 @@ window.BU_TREINO_CICLO2_2327={
     "seis meses",
     "vedado"
    ],
-   "s": "<p>Primeiro termina a <b>experiência</b> (estágio). Depois pode sair para estudar, por até <b>2 anos</b>.</p>",
+   "s": "<p>Primeiro termina a <b>experiência</b> (estágio). Depois o DPG pode autorizar estudo no interesse institucional, por até <b>2 anos</b>.</p>",
    "r": "São três requisitos: DPG autoriza, após o estágio probatório, até dois anos. A questão cumpre um (prazo) para esconder que falta outro.\nFundamento: Lei Complementar Federal nº 80/1994, art. 126, § 1º.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 126, § 1º.",
    "fontes_de_revisao": [
@@ -935,8 +1069,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "93b296117daed37d3e9ad8a480c9e02a3ba53360dbeac81e1b77b3deff5d7769"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -957,6 +1095,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1008,8 +1154,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c7edc79aadc4825f11c76a60b9a99d3498eef86520bc037643096d936d143dc1"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1030,6 +1180,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1072,7 +1230,7 @@ window.BU_TREINO_CICLO2_2327={
     "Juiz"
    ],
    "s": "<p>Não vai entrar com a ação? Avise o <b>chefe</b> (DPG) e diga por quê.</p>",
-   "r": "Troca de autoridade. Recusa de atuação sempre sobe para o DPG.\nFundamento: Lei Complementar Federal nº 80/1994, art. 128, XII; ver também o art. 4º, § 8º.",
+   "r": "Troca de autoridade. Na hipótese do art. 128, XII, comunique a recusa fundamentada ao DPG; a lei também assegura ao assistido a revisão da pretensão (art. 4º-A, III).\nFundamento: Lei Complementar Federal nº 80/1994, art. 128, XII; ver também o art. 4º, § 8º.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 128, XII; ver também o art. 4º, § 8º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
@@ -1081,8 +1239,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "ccec5c65bdf151dfe935b707b8baad1a255de8c21e681a2b6417d9bb4b3b0ee9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1103,6 +1265,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1154,8 +1324,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "2348e7ebb61b88d4f124df6b048721235884f19f282bf51ebe3a255e2a42798a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1176,6 +1350,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1217,7 +1399,7 @@ window.BU_TREINO_CICLO2_2327={
     "Conselho Superior",
     "Tribunal de Justiça"
    ],
-   "s": "<p>Quem <b>nomeou</b> para o cargo inicial (Governador, art. 113) é quem <b>demite</b>.</p>",
+   "s": "<p>Pela LC 80, art. 134, § 2º: <b>Governador</b> aplica demissão e cassação de aposentadoria; <b>DPG</b>, as demais penas previstas em lei.</p>",
    "r": "Exceção: demissão e cassação de aposentadoria são do Governador. As demais são do DPG.\nFundamento: Lei Complementar Federal nº 80/1994, art. 134, § 2º.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 134, § 2º.",
    "fontes_de_revisao": [
@@ -1227,8 +1409,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6a4e1f9c9c6250ce8fc1d93378d1ad51fd6b86af1f3118084284d163419c34f6"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1249,6 +1435,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1290,7 +1484,7 @@ window.BU_TREINO_CICLO2_2327={
     "",
     "Defensor Público-Geral"
    ],
-   "s": "<p>Todo <b>ano</b>, o <b>Corregedor</b> confere a casa e entrega o relatório ao DPG.</p>",
+   "s": "<p>Todo <b>ano</b>, o <b>Corregedor e seus auxiliares</b> conferem a casa e entrega o relatório ao DPG.</p>",
    "r": "Confira as duas peças: periodicidade (anual) e autoridade (Corregedor-Geral).\nFundamento: Lei Complementar Federal nº 80/1994, art. 133, I e § 1º.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 133, I e § 1º.",
    "fontes_de_revisao": [
@@ -1300,8 +1494,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5d69c709ff04131bf4afce6b13ed006e4063e016f552cf89c68ee80bcf65dfb0"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1322,6 +1520,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1373,8 +1579,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "a7a0ab7823141598a4166b7e6c1d30e0192f3995aeba6ee679636cbc2a9b97d1"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1395,6 +1605,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1413,41 +1631,46 @@ window.BU_TREINO_CICLO2_2327={
    "grupo": "basicas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Na literalidade da Lei Estadual nº 1.762/1986, o reingresso do funcionário exonerado no serviço público, por conveniência da Administração e sem direito a ressarcimento, denomina-se",
+   "e": "Segundo a Lei Estadual nº 1.762/1986, o reingresso do funcionário cuja demissão foi invalidada por decisão administrativa definitiva ou judicial transitada em julgado, com ressarcimento dos direitos e vantagens, denomina-se",
    "o": [
-    "reintegração.",
     "readmissão.",
+    "reintegração.",
     "reversão.",
     "readaptação.",
     "aproveitamento."
    ],
    "a": 1,
    "x": [
-    "Errada: é o reingresso do demitido, com ressarcimento.",
-    "Correta: é o art. 25.",
+    "Errada: o art. 25 menciona o retorno do exonerado por conveniência da administração; essa previsão anterior à CF/1988 não autoriza novo ingresso sem concurso.",
+    "Correta: o art. 26 prevê o reingresso do demitido por decisão administrativa ou judicial transitada em julgado, com ressarcimento; é instituto também previsto na CF, art. 41, § 2º.",
     "Errada: é o reingresso do aposentado.",
     "Errada: é a investidura em cargo compatível com a limitação sofrida.",
     "Errada: é o retorno de quem está em disponibilidade."
    ],
    "err": [
-    "reintegração",
+    "readmissão",
     "",
     "reversão",
     "readaptação",
     "aproveitamento"
    ],
-   "s": "<table><tr><th>Estava…</th><th>Volta por…</th></tr><tr><td>exonerado</td><td>readmissão</td></tr><tr><td>demitido (e ganhou a causa)</td><td>reintegração</td></tr><tr><td>aposentado</td><td>reversão</td></tr><tr><td>em disponibilidade</td><td>aproveitamento</td></tr></table>",
-   "r": "Pergunte de onde a pessoa volta: exoneração = readmissão; demissão ilegal = reintegração; aposentadoria = reversão; disponibilidade = aproveitamento. Atenção: a readmissão continua no texto da lei de 1986, mas não se harmoniza com a exigência de concurso (Constituição Federal, art. 37, II); só marque se a questão pedir a lei estadual.\nFundamento: Lei Estadual nº 1.762/1986, art. 25.",
-   "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 25.",
+   "s": "<table><tr><th>Estava…</th><th>Volta por…</th></tr><tr><td>demissão invalidada</td><td>reintegração</td></tr><tr><td>aposentado</td><td>reversão</td></tr><tr><td>em disponibilidade</td><td>aproveitamento</td></tr></table>",
+   "r": "Pergunte de onde a pessoa volta: demissão invalidada = reintegração; aposentadoria = reversão; disponibilidade = aproveitamento. Readmissão é termo do texto histórico, não autorização para novo ingresso sem concurso (CF, art. 37, II).\nFundamento: Lei Estadual nº 1.762/1986, arts. 25 a 26; Constituição Federal, arts. 37, II, e 41, § 2º.",
+   "fundamentacao_legal": "Lei Estadual nº 1.762/1986, arts. 25 a 26; Constituição Federal, arts. 37, II, e 41, § 2º.",
    "fontes_de_revisao": [
-    "https://sapl.al.am.leg.br/norma/6213"
+    "https://sapl.al.am.leg.br/norma/6213",
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
    ],
    "status_legislativo": "atualizada",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "b844b5b437556b3cbdd4d504b09af74d51b4ce2fbe4ac46df4914af4ea13ebd4"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1468,6 +1691,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1496,7 +1727,7 @@ window.BU_TREINO_CICLO2_2327={
    ],
    "a": 0,
    "x": [
-    "Correta: é o art. 30.",
+    "Correta: o art. 30 exige aproveitamento em cargo compatível, vaga, comprovação de capacidade por junta médica oficial, solicitação fundamentada e autorização expressa do Chefe do Executivo.",
     "Errada: é própria do aposentado.",
     "Errada: é a passagem de um cargo para outro, de quadro diverso.",
     "Errada: pressupõe demissão desfeita.",
@@ -1509,7 +1740,7 @@ window.BU_TREINO_CICLO2_2327={
     "reintegração",
     "readaptação"
    ],
-   "s": "<p>Ficou na \"reserva\" porque o cargo acabou? O Estado <b>aproveita</b> você em outro parecido.</p>",
+   "s": "<p>Ficou na \"reserva\" porque o cargo acabou? O Estado pode <b>aproveitar</b> você em cargo compatível, observados os requisitos legais.</p>",
    "r": "Disponibilidade só combina com aproveitamento.\nFundamento: Lei Estadual nº 1.762/1986, arts. 30 e 128.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, arts. 30 e 128.",
    "fontes_de_revisao": [
@@ -1519,8 +1750,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "7d4da20304025c2fba7532f3cf6bc37eea930f54face9d361be0e882d945cff0"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1541,6 +1776,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1559,7 +1802,7 @@ window.BU_TREINO_CICLO2_2327={
    "grupo": "basicas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "De acordo com a Lei Estadual nº 1.762/1986, NÃO haverá posse nos casos de",
+   "e": "Segundo o rol literal do art. 38, § 2º, da Lei Estadual nº 1.762/1986, NÃO haverá posse nos casos de",
    "o": [
     "nomeação e promoção.",
     "promoção e readaptação.",
@@ -1582,8 +1825,8 @@ window.BU_TREINO_CICLO2_2327={
     "nomeação",
     "reversão"
    ],
-   "s": "<p>Já está dentro e só <b>mudou de lugar</b>? Sem nova posse. Está <b>chegando</b> (nomeação)? Toma posse.</p>",
-   "r": "Quem já está no serviço público, em regra, não toma nova posse: promoção, acesso, substituição, reintegração, transferência e readaptação. Basta eliminar os pares com nomeação ou reversão. Acesso e transferência seguem no texto estadual, mas a Súmula Vinculante 43 do STF barra o provimento em cargo de outra carreira sem concurso.\nFundamento: Lei Estadual nº 1.762/1986, art. 38, § 2º, e art. 28, § 3º.",
+   "s": "<p>Literalidade do § 2º: promoção, acesso, substituição, reintegração, transferência e readaptação sem nova posse. Acesso/transferência para outra carreira sem concurso são vedados pela CF e SV 43. Reversão não integra esse rol.</p>",
+   "r": "O rol do art. 38, § 2º, menciona: promoção, acesso, substituição, reintegração, transferência e readaptação. Basta eliminar os pares com nomeação ou reversão. Acesso e transferência seguem no texto estadual, mas a Súmula Vinculante 43 do STF barra o provimento em cargo de outra carreira sem concurso.\nFundamento: Lei Estadual nº 1.762/1986, art. 38, § 2º, e art. 28, § 3º.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 38, § 2º, e art. 28, § 3º.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/6213"
@@ -1592,8 +1835,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "75f92999aea58a93528874df959517634ed86e8972b26bbc9fcc180d49a42ce9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1614,6 +1861,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1665,8 +1920,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "d0aab6a34ec33441c98d4787836fc97dd8eaf1c3f20085cdeb2fc2dde5d70445"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1687,6 +1946,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1728,8 +1995,8 @@ window.BU_TREINO_CICLO2_2327={
     "promoção",
     ""
    ],
-   "s": "<p>Quem <b>volta</b> ocupa cargo. Não deixa nenhum vago.</p>",
-   "r": "Promoção, acesso, transferência e readaptação são de mão dupla: deixam um cargo vago e ocupam outro. As palavras de retorno (re-integração, re-versão) só preenchem. A questão cobra o rol literal; acesso e transferência sofrem hoje a restrição da Súmula Vinculante 43 do STF.\nFundamento: Lei Estadual nº 1.762/1986, arts. 5º e 54.",
+   "s": "<p>Reintegração é provimento e não figura no rol de vacância do art. 54; não confunda com as consequências de uma reintegração para eventual ocupante da vaga.</p>",
+   "r": "Promoção, acesso, transferência e readaptação são de mão dupla: deixam um cargo vago e ocupam outro. No rol do art. 54, reintegração e reversão não aparecem como causas de vacância. A questão cobra o rol literal; acesso e transferência sofrem hoje a restrição da Súmula Vinculante 43 do STF.\nFundamento: Lei Estadual nº 1.762/1986, arts. 5º e 54.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, arts. 5º e 54.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/6213"
@@ -1738,8 +2005,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "385ca3c34b5cf931430a50194d90b3a529fcdd24ddd2cdcbe068cb50e38225cb"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1760,6 +2031,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1801,7 +2080,7 @@ window.BU_TREINO_CICLO2_2327={
     "sete dias úteis",
     "quinze"
    ],
-   "s": "<p><b>Casou ou perdeu</b> cônjuge, pais, filhos ou irmãos: <b>8 dias</b> seguidos.</p>",
+   "s": "<p><b>Casou ou perdeu</b> cônjuge ou companheiro, pais, filhos ou irmãos: <b>8 dias</b> seguidos.</p>",
    "r": "Casamento e falecimento têm o mesmo prazo: oito dias consecutivos.\nFundamento: Lei Estadual nº 1.762/1986, art. 114, II.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 114, II.",
    "fontes_de_revisao": [
@@ -1811,8 +2090,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6f6360cc1d25f1c56f5ae4c7cad4f43db56eef6344bb014d2da4c5d6c9f4e0e9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1833,6 +2116,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1874,7 +2165,7 @@ window.BU_TREINO_CICLO2_2327={
     "seis",
     ""
    ],
-   "s": "<p>Federal: 2. <b>Amazonas: 3.</b></p>",
+   "s": "<p>Lei 8.112/1990: até 2 períodos. <b>Amazonas: até 3</b>, por imperiosa necessidade do serviço declarada por escrito.</p>",
    "r": "Pegadinha para quem estudou a Lei nº 8.112/1990, em que o limite federal é de dois períodos (art. 77).\nFundamento: Lei Estadual nº 1.762/1986, art. 63.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 63.",
    "fontes_de_revisao": [
@@ -1884,8 +2175,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "aff1f7d75a3058ef8214040afe04ce77ceb383e2139d8c5385b7fff35e977999"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1906,6 +2201,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1938,7 +2241,7 @@ window.BU_TREINO_CICLO2_2327={
     "Errada: a duração é de três meses.",
     "Errada: a duração e o período aquisitivo estão trocados.",
     "Errada: a duração é de três meses, a cada cinco anos.",
-    "Correta: é o art. 78."
+    "Correta: o caput do art. 78 fixa três meses por quinquênio de efetivo exercício, observadas as condições, impedimentos e demais regras dos parágrafos."
    ],
    "err": [
     "decênio",
@@ -1947,7 +2250,7 @@ window.BU_TREINO_CICLO2_2327={
     "seis meses",
     ""
    ],
-   "s": "<p><b>5 anos</b> trabalhados = <b>3 meses</b> de licença.</p>",
+   "s": "<p><b>5 anos</b> de efetivo exercício = <b>3 meses</b> de licença especial, observadas as restrições do art. 78.</p>",
    "r": "Troca dupla de números: duração (3 meses) e período aquisitivo (5 anos).\nFundamento: Lei Estadual nº 1.762/1986, art. 78.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 78.",
    "fontes_de_revisao": [
@@ -1957,8 +2260,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "98661ee3e6a102de23bdd1e57d74ec3b330c9fbf60c1f309e928e47b473627f8"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1979,6 +2286,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2020,7 +2335,7 @@ window.BU_TREINO_CICLO2_2327={
     "metade",
     "no primeiro ano"
    ],
-   "s": "<p>Acompanhar o <b>cônjuge</b> ou cuidar de <b>assunto particular</b>: sem salário. Cuidar de <b>familiar doente</b>: com salário no primeiro ano.</p>",
+   "s": "<p>Acompanhar o <b>cônjuge</b> ou cuidar de <b>assunto particular</b>: sem salário. Cuidar de <b>familiar doente</b>, nas condições do art. 72: remuneração integral até um ano; depois, dois terços.</p>",
    "r": "Duas alternativas foram tiradas da licença por doença em pessoa da família (art. 72). Não misture.\nFundamento: Lei Estadual nº 1.762/1986, art. 74.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 74.",
    "fontes_de_revisao": [
@@ -2030,8 +2345,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9c507a6a351fa36117dacbbcb94695279a9422fde0930ec8c60916cc3758b375"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2052,6 +2371,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2080,7 +2407,7 @@ window.BU_TREINO_CICLO2_2327={
    ],
    "a": 2,
    "x": [
-    "Errada: é a consequência de não comparecer.",
+    "Errada: é a consequência de não comparecer sem motivo legal ou doença comprovada.",
     "Errada: a fração legal é outra.",
     "Correta: é o art. 84, II.",
     "Errada: a fração legal é outra.",
@@ -2093,8 +2420,8 @@ window.BU_TREINO_CICLO2_2327={
     "um quarto",
     "um quinto"
    ],
-   "s": "<p><b>Não foi</b>: perde o dia. <b>Foi, mas saiu cedo</b>: perde <b>1/3</b>.</p>",
-   "r": "Faltou = perde o dia. Chegou até uma hora atrasado ou saiu antes = perde um terço.\nFundamento: Lei Estadual nº 1.762/1986, art. 84, I e II.",
+   "s": "<p><b>Faltou sem justificativa legal</b>: perde o dia. <b>Foi, mas saiu cedo</b>: perde <b>1/3</b>.</p>",
+   "r": "Falta sem motivo legal ou doença comprovada = perde o dia. Compareceu na hora seguinte ao início do expediente, saiu antes da hora regulamentar ou se ausentou sem autorização por mais de 60 minutos = perde um terço (art. 84, I e II).\nFundamento: Lei Estadual nº 1.762/1986, art. 84, I e II.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 84, I e II.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/6213"
@@ -2103,8 +2430,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "0edd0975197f15e940a187c3e2ff467255919a438b58ccfe006e284d737c5c69"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2125,6 +2456,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2167,7 +2506,7 @@ window.BU_TREINO_CICLO2_2327={
     ""
    ],
    "s": "<p>Falar com o <b>mesmo</b> chefe: 15 dias. Subir para o chefe <b>dele</b>: 30 dias.</p>",
-   "r": "A reconsideração vai para a mesma autoridade, prazo menor. O recurso sobe para a autoridade superior, prazo maior.\nFundamento: Lei Estadual nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.",
+   "r": "Reconsideração, com novos argumentos: mesma autoridade, 15 dias da ciência/publicação. Recurso: autoridade imediatamente superior, por intermédio da recorrida, 30 dias da publicação/ciência.\nFundamento: Lei Estadual nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/6213"
@@ -2176,8 +2515,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "d82227e414e274dd00bc0ba9c49d8d784e55390c8e3220c3a7575bd18f65bb99"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2198,6 +2541,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2239,8 +2590,8 @@ window.BU_TREINO_CICLO2_2327={
     "dois meses",
     ""
    ],
-   "s": "<p>Coisa séria: <b>5 anos</b> para reclamar. Coisa comum: <b>120 dias</b>.</p>",
-   "r": "Assunto grave (demissão, cassação, patrimônio) = 5 anos. O resto = 120 dias.\nFundamento: Lei Estadual nº 1.762/1986, art. 124, I.",
+   "s": "<p><b>5 anos</b>: demissão, cassação de aposentadoria/disponibilidade e matéria patrimonial. <b>120 dias</b>: demais casos.</p>",
+   "r": "Direito de pleitear contra demissão, cassação de aposentadoria ou disponibilidade e atos sobre matéria patrimonial: 5 anos; demais casos: 120 dias.\nFundamento: Lei Estadual nº 1.762/1986, art. 124, I.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 124, I.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/6213"
@@ -2249,8 +2600,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c90867d8a6acbdcbee754d1f177680199a4ed3d62e317102b0ae059dea8d3f70"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2271,6 +2626,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2322,8 +2685,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "96bd25397c377a082d321329dc94dc6108e4153d92ab3f2d68b491923cae869c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2344,6 +2711,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2395,8 +2770,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9152a3ca3320c61adba5c603beffb2baf3468f2ff75baf15a31c8a85827f267a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2417,6 +2796,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2448,7 +2835,7 @@ window.BU_TREINO_CICLO2_2327={
     "Errada: é regra do estatuto federal; no estadual são dois meses.",
     "Errada: a suspensão prescreve em dois anos.",
     "Errada: os dois primeiros prazos estão invertidos.",
-    "Correta: é o art. 168.",
+    "Correta: o art. 168, I a III, prevê 2 meses, 2 anos, 5 anos; se a falta também estiver prevista como crime, aplica-se a prescrição penal (parágrafo único).",
     "Errada: a demissão prescreve em cinco anos."
    ],
    "err": [
@@ -2458,7 +2845,7 @@ window.BU_TREINO_CICLO2_2327={
     "",
     "quatro anos"
    ],
-   "s": "<p>Leve: <b>2 meses</b>. Média: <b>2 anos</b>. Grave: <b>5 anos</b>. Memorize <b>2m – 2a – 5a</b>.</p>",
+   "s": "<p>Repreensão: <b>2 meses</b>. Suspensão: <b>2 anos</b>. Demissão ou cassação: <b>5 anos</b>. Falta prevista como crime prescreve com ele. Memorize <b>2m – 2a – 5a</b>.</p>",
    "r": "Pegadinha para quem estudou a Lei nº 8.112/1990: lá a advertência prescreve em 180 dias (art. 142, III).\nFundamento: Lei Estadual nº 1.762/1986, art. 168.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 168.",
    "fontes_de_revisao": [
@@ -2468,8 +2855,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "b4f7fffe2c3f7cd569dd9f68ba18cbd67751a55313ef4ce1e90e6e0f88ced0ed"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2490,6 +2881,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2508,7 +2907,7 @@ window.BU_TREINO_CICLO2_2327={
    "grupo": "basicas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Sobre a sindicância disciplinada na Lei Estadual nº 1.762/1986, é correto afirmar que",
+   "e": "Sobre a sindicância preliminar e informativa disciplinada na Lei Estadual nº 1.762/1986, é correto afirmar que",
    "o": [
     "comporta contraditório e tem caráter público.",
     "substitui o inquérito administrativo na demissão.",
@@ -2531,9 +2930,9 @@ window.BU_TREINO_CICLO2_2327={
     "noventa dias",
     "cinco funcionários"
    ],
-   "s": "<table><tr><th></th><th>Sindicância</th><th>Inquérito</th></tr><tr><td>Papel</td><td>peça preliminar</td><td>apura e pode levar à demissão</td></tr><tr><td>Prazo</td><td>30 dias, prorrogável</td><td>90 dias, prorrogável</td></tr><tr><td>Defesa</td><td>sem contraditório, mas ouve os envolvidos</td><td>ampla defesa</td></tr></table>",
-   "r": "Três alternativas trazem regras do inquérito. Marque ao lado de cada uma: S (sindicância) ou I (inquérito).\nFundamento: Lei Estadual nº 1.762/1986, arts. 175 a 178 e 181.",
-   "fundamentacao_legal": "Lei Estadual nº 1.762/1986, arts. 175 a 178 e 181.",
+   "s": "<table><tr><th></th><th>Sindicância</th><th>Inquérito</th></tr><tr><td>Papel</td><td>peça preliminar</td><td>apura e pode levar à demissão</td></tr><tr><td>Prazo</td><td>30 dias, prorrogável</td><td>90 dias, prorrogável</td></tr><tr><td>Defesa</td><td>a preliminar informativa não comporta contraditório segundo o art. 176, mas ouve os envolvidos; não dispensa defesa no procedimento punitivo</td><td>ampla defesa</td></tr></table>",
+   "r": "Três alternativas trazem regras do inquérito. Marque ao lado de cada uma: S (sindicância) ou I (inquérito).\nFundamento: Lei Estadual nº 1.762/1986, arts. 175 a 179, 181 e 182.",
+   "fundamentacao_legal": "Lei Estadual nº 1.762/1986, arts. 175 a 179, 181 e 182.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/6213"
    ],
@@ -2541,8 +2940,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e91c9f6d898cd3fcf7a827d6e9dd577bf6cb2809effa480bc5bc944055f64a51"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2563,6 +2966,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2581,7 +2992,7 @@ window.BU_TREINO_CICLO2_2327={
    "grupo": "basicas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Segundo a Lei Estadual nº 1.762/1986, o inquérito administrativo será conduzido por comissão composta por",
+   "e": "Segundo a Lei Estadual nº 1.762/1986, quanto ao número de membros e à formação mínima em Direito exigidos, o inquérito administrativo será conduzido por comissão composta por",
    "o": [
     "três funcionários estáveis, dos quais ao menos um bacharel em Direito.",
     "cinco funcionários estáveis, dos quais ao menos três bacharéis em Direito.",
@@ -2595,7 +3006,7 @@ window.BU_TREINO_CICLO2_2327={
     "Errada: são, no mínimo, dois bacharéis.",
     "Errada: a lei exige funcionários estáveis.",
     "Correta: é o art. 181 e seu § 1º.",
-    "Errada: são cinco, e só dois precisam ser bacharéis."
+    "Errada: são cinco, e ao menos dois precisam ser bacharéis."
    ],
    "err": [
     "três funcionários",
@@ -2604,7 +3015,7 @@ window.BU_TREINO_CICLO2_2327={
     "",
     "três funcionários"
    ],
-   "s": "<p>Inquérito: <b>5 pessoas, 2 do Direito</b>. Revisão: <b>3 pessoas</b>.</p>",
+   "s": "<p>Inquérito: <b>5 estáveis, no mínimo 2 bacharéis em Direito</b>. Revisão: <b>3 pessoas</b>.</p>",
    "r": "Inquérito = 5 (dois bacharéis). Revisão = 3. Quem estudou a Lei nº 8.112/1990 tende a marcar três.\nFundamento: Lei Estadual nº 1.762/1986, arts. 181, § 1º, e 198, § 1º.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, arts. 181, § 1º, e 198, § 1º.",
    "fontes_de_revisao": [
@@ -2614,8 +3025,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1361a78cf57f99a8d5210257c850d05af7b6d36b01c5d6631a877813e4ce60ad"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2636,6 +3051,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2677,7 +3100,7 @@ window.BU_TREINO_CICLO2_2327={
     "dois anos",
     "cento e vinte dias"
    ],
-   "s": "<p>Achou <b>prova nova</b> de inocência? Pode pedir <b>quando quiser</b>. Só dizer \"foi injusto\" não basta.</p>",
+   "s": "<p>Tem <b>fatos ou circunstâncias capazes de justificar a inocência</b>? Pode pedir <b>quando quiser</b>. Só dizer \"foi injusto\" não basta.</p>",
    "r": "Prazo certo com fundamento errado é a isca (alternativa que fala em injustiça). Confira as duas partes.\nFundamento: Lei Estadual nº 1.762/1986, art. 196, caput e § 1º.",
    "fundamentacao_legal": "Lei Estadual nº 1.762/1986, art. 196, caput e § 1º.",
    "fontes_de_revisao": [
@@ -2687,8 +3110,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "43c5680d08efbbe899c408980f10058e7ced729f62453654f9ae0d0b939eb682"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2709,6 +3136,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2761,8 +3196,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "8a79cb3d0ce017f698d5fe143f34a83e50308b1ac30dac44e4aa60e47366b394"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2783,6 +3222,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2825,7 +3272,7 @@ window.BU_TREINO_CICLO2_2327={
     "facultativo"
    ],
    "s": "<p><b>Di-Se-Pluri-Obri</b>: <b>di</b>reto, <b>se</b>creto, <b>pluri</b>nominal, <b>obri</b>gatório. Plurinominal = vota em mais de um nome.</p>",
-   "r": "Quatro adjetivos: Di-Se-Pluri-Obri. As erradas trocam um por vez.\nFundamento: Constituição do Estado do Amazonas, art. 102, § 4º; no mesmo sentido, LC Federal nº 80/1994, art. 99.",
+   "r": "Quatro adjetivos: Di-Se-Pluri-Obri. Compare os quatro adjetivos de cada alternativa.\nFundamento: Constituição do Estado do Amazonas, art. 102, § 4º; no mesmo sentido, LC Federal nº 80/1994, art. 99.",
    "fundamentacao_legal": "Constituição do Estado do Amazonas, art. 102, § 4º; no mesmo sentido, LC Federal nº 80/1994, art. 99.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/10048",
@@ -2835,8 +3282,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5f306b3eb86e602d72b0adac8cfa781daee2d0d9f17be0dd4d556cf2fe97cd7c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2857,6 +3308,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2899,7 +3358,7 @@ window.BU_TREINO_CICLO2_2327={
     "doze"
    ],
    "s": "<p>EC <b>8</b>0 = <b>8</b> anos.</p>",
-   "r": "EC 80 → 8 anos. O próprio número da emenda ajuda a lembrar.\nFundamento: ADCT, art. 98, § 1º, incluído pela EC nº 80/2014.",
+   "r": "EC 80 → 8 anos. Prazo fixado em 2014, cujo término nominal ocorreu em 2022; a questão cobra o prazo original, não afirma que ele ainda corre.\nFundamento: ADCT, art. 98, § 1º, incluído pela EC nº 80/2014.",
    "fundamentacao_legal": "ADCT, art. 98, § 1º, incluído pela EC nº 80/2014.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc80.htm"
@@ -2908,8 +3367,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "8fd7f56d637a6f7f44ca1f6b1745cc02a05cc0a58463740c86bf5765fdbedc6a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -2930,6 +3393,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -2982,8 +3453,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "0f17d53debc097908eddb1ead78f633fc3dfee2b0f8dada641a7846f6c2a86fd"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -3004,6 +3479,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -3056,8 +3539,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "0a295cfddd5a636f45f4a9173a9f9ac438bcaa18f69fd1014cdfe07b24540c68"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -3078,6 +3565,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -3130,8 +3625,12 @@ window.BU_TREINO_CICLO2_2327={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "661830d94c1447a7375834e20eea9a6d4f8a7b5408a9d46d689395e73ffe1e80"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -3152,6 +3651,14 @@ window.BU_TREINO_CICLO2_2327={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-3-2-7/PARECER-CHATGPT.md."
     }
    ]
   }
