@@ -18,7 +18,9 @@ function ler(id,cfg){
   }
   const url=F?F.split(',').map(f=>URL_FONTE[f.trim()]||erros.push(q.id+' fonte '+f)):[];
   q.r=T+'\nFundamento: '+L;q.fundamentacao_legal=L;q.fontes_de_revisao=url;q.status_legislativo=F?'atualizada':'nao_se_aplica';q.corte_legislativo='2026-10-30';q.data_ultima_revisao=cfg.data;
-  q.revisao_cruzada={status:'pendente',revisor:'ChatGPT'};if(cfg.conferencia)q.conferencia_interna=cfg.conferencia;
+  const rev=cfg.revisao,ok=rev&&!(rev.pendentes||[]).includes(q.id);
+  if(rev&&!(rev.revisor&&rev.data&&rev.parecer&&fs.existsSync(path.join(raiz,rev.parecer))))erros.push(q.id+' revisão sem revisor, data ou arquivo de parecer');
+  q.revisao_cruzada=ok?{status:'aprovada',revisor:rev.revisor,data:rev.data,parecer:rev.parecer}:{status:'pendente',revisor:'ChatGPT'};if(cfg.conferencia)q.conferencia_interna=cfg.conferencia;
   q.historico_revisoes=[{data:cfg.data,autor:'Claude',campos:['e','o','a','x','err','s'],resumo:'Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente.'}];
   if(q.o.length!==5||new Set(q.o).size!==5||q.a<0||!q.e||!q.s||!L||!T||!/^P[1-4]$/.test(prioridade))erros.push(q.id+' incompleta');
   q.err.forEach((e,k)=>{if(k!==q.a&&!(e&&q.o[k]?.includes(e)))erros.push(q.id+letra(k)+' destaque: '+e)});
@@ -38,7 +40,7 @@ if(require.main===module)for(const id of process.argv.slice(2).length?process.ar
  if(erros.length){console.log(erros.join('\n'));process.exitCode=1;continue}
  const reais=cfg.reais||{},nomes=cfg.temas,blocos=Object.keys(nomes);
  if(qs.some(q=>!nomes[q.bloco]))throw Error('bloco sem tema em '+id);
- const d={id,titulo:cfg.titulo,criado:cfg.data,autoria:'Claude',origem:'autoral',corte_legislativo:'2026-10-30',status:'em_revisao_cruzada',auditoria:{revisor:'ChatGPT',status:'pendente'},textos,ordem:blocos.map(b=>({tema:nomes[b]||b,ids:[...(reais[b]||[]),...qs.filter(q=>q.bloco===b).map(q=>q.id)]})),questoes:qs};
+ const d={id,titulo:cfg.titulo,criado:cfg.data,autoria:'Claude',origem:'autoral',corte_legislativo:'2026-10-30',status:qs.every(q=>q.revisao_cruzada.status==='aprovada')?'validado':'em_revisao_cruzada',auditoria:cfg.revisao?{revisor:cfg.revisao.revisor,data:cfg.revisao.data,parecer:cfg.revisao.parecer,status:(cfg.revisao.pendentes||[]).length?'parcial':'aprovada'}:{revisor:'ChatGPT',status:'pendente'},textos,ordem:blocos.map(b=>({tema:nomes[b]||b,ids:[...(reais[b]||[]),...qs.filter(q=>q.bloco===b).map(q=>q.id)]})),questoes:qs};
  fs.writeFileSync(path.join(raiz,'dados/simulados',id+'.js'),'window.'+cfg.dado+'='+JSON.stringify(d,null,1)+';\n');
  const dir=path.join(raiz,'auditoria/simulados',id);fs.mkdirSync(dir,{recursive:true});
  const cab='# '+cfg.titulo+'\n\n'+SELO+'. Autoria: Claude. Corte legislativo: 30/10/2026. Não é questão oficial da FCC.\n\n';
