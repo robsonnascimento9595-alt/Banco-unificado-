@@ -41,8 +41,8 @@ Os 5 pedidos não foram criados porque já existem 8 cadernos inéditos de 60 qu
 
 ## Próximas tarefas, em ordem
 
-1. Tópicos em vermelho na `MATRIZ-COBERTURA.md`.
-2. Quadros na Lei Seca que faltam: CF, arts. 5º, 37 e 165 a 169; Lei 14.133, arts. 74, 75 e 106 a 111.
+1. Tópicos em vermelho na `MATRIZ-COBERTURA.md`: reforçados com oito revisões rápidas na Lei Seca, sem contar como novas questões. Para atingir dez questões por tópico, faltam uma de CE-AM, duas de EC 45 e cinco de EC 80, com origem e revisão cruzada comprovadas.
+2. **Concluído em 30/12/2026:** quadros da CF (arts. 5º, 37 e 165 a 169) e da Lei 14.133 (arts. 74, 75 e 106 a 111). Acrescentados quadros às ECs 45 e 80 e ampliados os de CE-AM. Corrigida a presença indevida do inciso XLVI-A do art. 5º na camada de prova, inclusive aula temática. [Relatório de corte e verificações](auditoria/REVISAO-CORTE-2026-12-30.md).
 
 ## Como continuar a produção
 

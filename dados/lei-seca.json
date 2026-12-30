@@ -1,5 +1,5 @@
 {
- "versao": 2,
+ "versao": 3,
  "corte": "2026-10-30",
  "conferida": "2026-12-12",
  "edital": "https://diario.defensoria.am.def.br/wp-content/uploads/2026/10/Edicao_2763-2026__publicada_em_30_outubro_de_2026.pdf",
@@ -8154,13 +8154,6 @@
       "c) multa;",
       "d) prestação social alternativa;",
       "e) suspensão ou interdição de direitos;",
-      "XLVI-A - a lei definirá as atividades ilícitas próprias de organizações criminosas de alta periculosidade ou lesividade, tais como comando ou facção criminosos, organização paramilitar e milícia privada, e disciplinará sanções mais gravosas e regime legal especial aplicáveis aos seus integrantes e líderes, proporcionais às posições hierárquicas que ocupem, bem como aos autores de crimes de alta lesividade, cometidos mediante emprego de violência ou grave ameaça à pessoa, em especial contra a vida e a dignidade sexual de mulheres, crianças e adolescentes, no que couber, devendo dispor sobre:",
-      "a) a obrigatoriedade de prisão provisória ou definitiva em estabelecimento penal estadual ou federal de segurança máxima ou de natureza especial e, se necessário, em regime disciplinar diferenciado;",
-      "b) a restrição ou vedação de concessão de progressão de regime e de liberdade provisória, com ou sem fiança, inclusive em audiência de custódia, e de realização de acordo de não persecução penal, quando cabível, em razão da ocorrência de reiteração delitiva e do perigo de manutenção de sua liberdade;",
-      "c) a restrição ou vedação de conversão da pena privativa de liberdade em penas restritivas de direito, de concessão de suspensão condicional da pena e de livramento condicional, quando for o caso, de remição da pena e de concessão de saída temporária;",
-      "d) a imposição de medidas cautelares de natureza patrimonial;",
-      "e) a expropriação de todo e qualquer bem, direito ou valor de conteúdo econômico envolvido com as atividades criminosas, sem indenização, com destinação a fundo especial com finalidade específica;",
-      "f) a responsabilização civil, penal e administrativa de pessoa jurídica envolvida, sem prejuízo da responsabilidade individual de seus dirigentes;",
       "XLVII - não haverá penas:",
       "a) de morte, salvo em caso de guerra declarada, nos termos do art. 84, XIX;",
       "b) de caráter perpétuo;",
@@ -8210,7 +8203,68 @@
       "§ 3º Os tratados e convenções internacionais sobre direitos humanos que forem aprovados, em cada Casa do Congresso Nacional, em dois turnos, por três quintos dos votos dos respectivos membros, serão equivalentes às emendas constitucionais. (Parágrafo acrescido pela Emenda Constitucional nº 45, de 2004)",
       "§ 4º O Brasil se submete à jurisdição de Tribunal Penal Internacional a cuja criação tenha manifestado adesão. (Parágrafo acrescido pela Emenda Constitucional nº 45, de 2004)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Direitos e garantias fundamentais; compare as exceções literais e os instrumentos de proteção no corte de 30/10/2026.",
+     "quadro": [
+      [
+       "Vida, liberdade, igualdade, segurança e propriedade",
+       "Caput: brasileiros e estrangeiros residentes; atenção à literalidade e à jurisprudência aplicável."
+      ],
+      [
+       "Expressão (IV a IX)",
+       "Sem anonimato; direito de resposta e indenização; liberdade de crença e expressão, sem censura ou licença."
+      ],
+      [
+       "Casa (XI)",
+       "Consentimento; flagrante, desastre ou socorro a qualquer hora; ordem judicial durante o dia."
+      ],
+      [
+       "Comunicação telefônica (XII)",
+       "Exceção por ordem judicial, nos termos da lei, para investigação criminal ou instrução processual penal."
+      ],
+      [
+       "Reunião (XVI)",
+       "Pacífica, sem armas, local aberto ao público, prévio aviso, sem autorização e sem frustrar reunião anterior."
+      ],
+      [
+       "Associação (XVII a XXI)",
+       "Fins lícitos; vedado caráter paramilitar; dissolução compulsória só por decisão judicial transitada em julgado; suspensão por decisão judicial."
+      ],
+      [
+       "Propriedade (XXII a XXVI)",
+       "Função social; desapropriação em regra justa e prévia em dinheiro; requisição em iminente perigo com indenização posterior se houver dano."
+      ],
+      [
+       "Petição/certidão (XXXIV)",
+       "Sem taxas; petição em defesa de direitos ou contra ilegalidade/abuso; certidões para defesa de direitos e esclarecimento de interesse pessoal."
+      ],
+      [
+       "Júri (XXXVIII)",
+       "Plenitude de defesa, sigilo das votações, soberania dos veredictos, crimes dolosos contra a vida."
+      ],
+      [
+       "Racismo / grupos armados (XLII e XLIV)",
+       "Inafiançáveis e imprescritíveis. Tortura, tráfico, terrorismo e hediondos: inafiançáveis e insuscetíveis de graça ou anistia (XLIII)."
+      ],
+      [
+       "HC / MS / MI / HD / ação popular",
+       "Locomoção / direito líquido e certo residual / falta de norma / dados sobre si / cidadão impugna ato lesivo."
+      ],
+      [
+       "Assistência e dados (LXXIV, LXXVIII, LXXIX)",
+       "Assistência jurídica integral e gratuita ante insuficiência de recursos; duração razoável judicial e administrativa; proteção de dados pessoais."
+      ],
+      [
+       "§§ 1º a 4º",
+       "Aplicação imediata; catálogo aberto; tratados de DH equivalentes a EC com 2 casas, 2 turnos, 3/5 dos membros; Tribunal Penal Internacional."
+      ]
+     ],
+     "pegadinhas": [
+      "O inciso XLVI-A foi incluído pela EC 142 de 03/12/2026, depois do corte: consulte-o somente no modo atual.",
+      "Dissolução exige trânsito em julgado; suspensão exige decisão judicial, não necessariamente trânsito.",
+      "Racismo e grupos armados: não confundir imprescritibilidade com proibição de graça/anistia.",
+      "O art. 5º, LXVII, menciona depositário infiel, mas a SV 25 do STF impede sua prisão civil; distinga literalidade de jurisprudência."
+     ]
     },
     {
      "id": "art-6",
@@ -8929,7 +8983,55 @@
       "§ 17. (Vide Emenda Constitucional nº 132, de 2023)",
       "§ 18. (Vide Emenda Constitucional nº 132, de 2023)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Regras gerais da Administração Pública e dos agentes públicos.",
+     "quadro": [
+      [
+       "Princípios",
+       "LIMPE: legalidade, impessoalidade, moralidade, publicidade, eficiência."
+      ],
+      [
+       "Concurso (II a IV)",
+       "Provas OU provas e títulos; validade até 2 anos, uma prorrogação por igual período; prioridade do aprovado sobre novos concursados no prazo improrrogável."
+      ],
+      [
+       "Função de confiança × comissão (V)",
+       "Função exclusivamente efetivos; comissão reserva casos/percentuais a servidores de carreira; ambas: direção, chefia e assessoramento."
+      ],
+      [
+       "Remuneração (X, XI, XIV, XV)",
+       "Lei específica; revisão geral anual mesma data e índices; teto e subtetos; vedada cascata de acréscimos."
+      ],
+      [
+       "Acumulação (XVI–XVII)",
+       "Compatibilidade de horários, teto: 2 professores; professor + cargo de qualquer natureza (EC 138/2025); 2 cargos/empregos privativos de saúde regulamentada."
+      ],
+      [
+       "Entidades (XIX–XX)",
+       "Lei cria autarquia; autoriza instituição de EP, SEM e fundação; LC define áreas de atuação da fundação; autorização legislativa para subsidiárias/participação privada."
+      ],
+      [
+       "Licitação (XXI)",
+       "Regra é licitação, exceções legais; igualdade e qualificações indispensáveis."
+      ],
+      [
+       "Publicidade (§1º)",
+       "Educativa, informativa ou orientação social; sem promoção pessoal."
+      ],
+      [
+       "Responsabilidade (§6º)",
+       "Pessoa jurídica pública ou privada prestadora de serviço público responde; regresso contra agente com dolo ou culpa."
+      ],
+      [
+       "Avaliação (§16)",
+       "Divulgação de objeto avaliado e resultados, na forma da lei."
+      ]
+     ],
+     "pegadinhas": [
+      "EC 138/2025 mudou professor + outro cargo: não use a antiga restrição técnico ou científico.",
+      "Não confunda responsabilidade objetiva perante terceiro com regresso condicionado a dolo ou culpa.",
+      "A empresa estatal dependente dos recursos indicados no §9º está sujeita ao teto do inciso XI."
+     ]
     },
     {
      "id": "art-38",
@@ -10845,7 +10947,46 @@
       "§ 21. A partir de 2027, as despesas anuais da União com precatórios e requisições de pequeno valor, decorrentes de decisões judiciais transitadas em julgado, de que trata o art. 100 desta Constituição, serão incorporadas gradualmente na apuração da meta de resultado primário estabelecida na lei de diretrizes orçamentárias, de forma cumulativa a cada exercício, em, no mínimo, 10% (dez por cento) do montante previsto dessas despesas. (Parágrafo acrescido pela Emenda Constitucional nº 136, de 2025)",
       "§ 22. Para o exercício financeiro de 2026, não será computado na meta de resultado primário estabelecida na lei de diretrizes orçamentárias o valor excedente ao limite de que trata o art. 107-A do Ato das Disposições Constitucionais Transitórias. (Parágrafo acrescido pela Emenda Constitucional nº 136, de 2025)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Diferenciar PPA, LDO e LOA e seus requisitos constitucionais.",
+     "quadro": [
+      [
+       "PPA (§1º)",
+       "DOM regionalizado: diretrizes, objetivos e metas para despesas de capital e decorrentes e programas continuados."
+      ],
+      [
+       "LDO (§2º)",
+       "Metas/prioridades, diretrizes e metas fiscais, orienta LOA, alterações tributárias, política das agências oficiais de fomento."
+      ],
+      [
+       "LOA (§5º)",
+       "Fiscal; investimento das empresas com maioria votante da União; seguridade social."
+      ],
+      [
+       "RREO (§3º)",
+       "Poder Executivo publica até 30 dias após encerramento de cada bimestre."
+      ],
+      [
+       "Exclusividade (§8º)",
+       "LOA: receita e despesa; exceções: abertura de créditos suplementares e contratação de operações de crédito, inclusive ARO."
+      ],
+      [
+       "Lei complementar (§9º)",
+       "Regras do exercício, vigência, elaboração, prazos, organização, gestão financeira/patrimonial e critérios de execução equitativa."
+      ],
+      [
+       "Execução obrigatória (§§10–13)",
+       "Dever de executar programações primárias discricionárias, com limites fiscais e impedimentos técnicos, no campo definido no §13."
+      ],
+      [
+       "Precatórios (§§18–22)",
+       "EC 136/2025: observe o tratamento fiscal diferenciado a partir de 2026 e incorporação gradual à meta federal a partir de 2027."
+      ]
+     ],
+     "pegadinhas": [
+      "O PPA é regionalizado; a LDO orienta a LOA, não fixa a despesa anual.",
+      "As exceções da exclusividade não incluem qualquer crédito adicional: abertura de suplementar."
+     ]
     },
     {
      "id": "art-166",
@@ -10888,7 +11029,42 @@
       "§ 19. Considera-se equitativa a execução das programações de caráter obrigatório que observe critérios objetivos e imparciais e que atenda de forma igualitária e impessoal às emendas apresentadas, independentemente da autoria, observado o disposto no § 9º-A deste artigo. (Parágrafo acrescido pela Emenda Constitucional nº 100, de 2019, e com nova redação dada pela Emenda Constitucional nº 126, de 2022)",
       "§ 20. As programações de que trata o § 12 deste artigo, quando versarem sobre o início de investimentos com duração de mais de 1 (um) exercício financeiro ou cuja execução já tenha sido iniciada, deverão ser objeto de emenda pela mesma bancada estadual, a cada exercício, até a conclusão da obra ou do empreendimento. (Parágrafo acrescido pela Emenda Constitucional nº 100, de 2019, publicada no DOU de 27/6/2019, produzindo efeitos a partir da execução orçamentária do exercício financeiro subsequente)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Processo legislativo orçamentário e emendas parlamentares.",
+     "quadro": [
+      [
+       "Comissão mista (§§1º–2º)",
+       "Deputados e Senadores examinam projetos, contas, planos e emendas; plenário das duas Casas aprecia."
+      ],
+      [
+       "Emendas à LOA (§3º)",
+       "Compatíveis com PPA/LDO; recursos de anulação, excluídos pessoal/encargos, dívida e transferências constitucionais; ou correção de erros/omissões e dispositivos do texto."
+      ],
+      [
+       "Emendas à LDO (§4º)",
+       "Não podem incompatibilizar com PPA."
+      ],
+      [
+       "Mensagem presidencial (§5º)",
+       "Pode propor alteração até antes de iniciada a votação da parte na comissão mista."
+      ],
+      [
+       "Individuais (§§9º–11)",
+       "2% da RCL do exercício anterior ao encaminhamento; metade saúde; Deputados 1,55%, Senadores 0,45%."
+      ],
+      [
+       "Bancada (§12)",
+       "Execução obrigatória até 1% da RCL realizada no exercício anterior."
+      ],
+      [
+       "Impedimentos (§§13–18)",
+       "Execução não obrigatória quando houver impedimento técnico; possível limitação proporcional por meta fiscal."
+      ]
+     ],
+     "pegadinhas": [
+      "Não use o antigo 1,2% das emendas individuais: EC 126/2022 fixou 2%.",
+      "A regra de metade para saúde não autoriza pagamento de pessoal/encargos (§10)."
+     ]
     },
     {
      "id": "art-166-a",
@@ -10939,7 +11115,42 @@
       "§ 6º Para fins da apuração ao término do exercício financeiro do cumprimento do limite de que trata o inciso III do caput deste artigo, as receitas das operações de crédito efetuadas no contexto da gestão da dívida pública mobiliária federal somente serão consideradas no exercício financeiro em que for realizada a respectiva despesa. (Parágrafo acrescido pela Emenda Constitucional nº 109, de 2021)",
       "§ 7º A lei não imporá nem transferirá qualquer encargo financeiro decorrente da prestação de serviço público, inclusive despesas de pessoal e seus encargos, para a União, os Estados, o Distrito Federal ou os Municípios, sem a previsão de fonte orçamentária e financeira necessária à realização da despesa ou sem a previsão da correspondente transferência de recursos financeiros necessários ao seu custeio, ressalvadas as obrigações assumidas espontaneamente pelos entes federados e aquelas decorrentes da fixação do salário mínimo, na forma do inciso IV do caput do art. 7º desta Constituição. (Parágrafo acrescido pela Emenda Constitucional nº 128, de 2022)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Vedações orçamentárias e condições para créditos adicionais.",
+     "quadro": [
+      [
+       "Regra de ouro (III)",
+       "Operações de crédito não podem exceder despesas de capital; exceção: créditos suplementares/especiais com finalidade precisa, aprovados por maioria absoluta."
+      ],
+      [
+       "Vinculação (IV)",
+       "Receita de impostos em regra não vinculada; exceções constitucionais, incluindo repartição, saúde, ensino e administração tributária."
+      ],
+      [
+       "Créditos (V, VII)",
+       "Suplementar/especial: autorização legislativa prévia e indicação de recursos; vedação de créditos ilimitados."
+      ],
+      [
+       "Remanejamento (VI e §5º)",
+       "Autorização legislativa em regra; exceção ciência, tecnologia e inovação entre categorias de programação, nos limites do §5º."
+      ],
+      [
+       "Investimento plurianual (§1º)",
+       "Prévia inclusão no PPA ou lei autorizando a inclusão."
+      ],
+      [
+       "Vigência (§2º)",
+       "Especial/extraordinário no exercício; se autorizado nos últimos 4 meses, reabertura no limite do saldo no exercício seguinte."
+      ],
+      [
+       "Extraordinário (§3º)",
+       "Despesas imprevisíveis e urgentes, observado art. 62."
+      ]
+     ],
+     "pegadinhas": [
+      "Regra de ouro admite exceção específica, com maioria absoluta.",
+      "Reabertura nos últimos quatro meses não se aplica aos créditos suplementares."
+     ]
     },
     {
      "id": "art-167-a",
@@ -11043,7 +11254,30 @@
       "§ 1º É vedada a transferência a fundos de recursos financeiros oriundos de repasses duodecimais. (Parágrafo acrescido pela Emenda Constitucional nº 109, de 2021)",
       "§ 2º O saldo financeiro decorrente dos recursos entregues na forma do caput deste artigo deve ser restituído ao caixa único do Tesouro do ente federativo, ou terá seu valor deduzido das primeiras parcelas duodecimais do exercício seguinte. (Parágrafo acrescido pela Emenda Constitucional nº 109, de 2021)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Repasse dos duodécimos e destinação do saldo.",
+     "quadro": [
+      [
+       "Beneficiários",
+       "Legislativo, Judiciário, MP e Defensoria: dotações inclusive créditos suplementares/especiais."
+      ],
+      [
+       "Prazo/forma",
+       "Até dia 20 de cada mês, em duodécimos."
+      ],
+      [
+       "Fundos (§1º)",
+       "Vedada transferência a fundos de recursos de repasses duodecimais."
+      ],
+      [
+       "Saldo (§2º)",
+       "Restituir ao caixa único do Tesouro ou deduzir das primeiras parcelas do exercício seguinte."
+      ]
+     ],
+     "pegadinhas": [
+      "Duodécimo não é repasse trimestral nem dia 30.",
+      "Não confunda saldo do duodécimo com verba sucumbencial de destinação própria da DPE."
+     ]
     },
     {
      "id": "art-169",
@@ -11062,7 +11296,42 @@
       "§ 6º O cargo objeto da redução prevista nos parágrafos anteriores será considerado extinto, vedada a criação de cargo, emprego ou função com atribuições iguais ou assemelhadas pelo prazo de quatro anos. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)",
       "§ 7º Lei federal disporá sobre as normas gerais a serem obedecidas na efetivação do disposto no § 4º. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Limites de despesa de pessoal e ordem constitucional de adequação.",
+     "quadro": [
+      [
+       "Limite",
+       "Pessoal ativo, inativo e pensionistas: limites de LC."
+      ],
+      [
+       "Aumento/criação/admissão (§1º)",
+       "Dotação orçamentária prévia suficiente E autorização específica na LDO, ressalvadas EP e SEM quanto ao inciso II."
+      ],
+      [
+       "1º ajuste (§3º I)",
+       "Redução de pelo menos 20% DAS DESPESAS com cargos em comissão e funções de confiança."
+      ],
+      [
+       "2º ajuste (§3º II)",
+       "Exoneração de não estáveis."
+      ],
+      [
+       "Se insuficiente (§4º)",
+       "Estável pode perder o cargo por ato normativo motivado que especifique atividade/órgão/unidade."
+      ],
+      [
+       "Indenização (§5º)",
+       "Um mês de remuneração por ano de serviço."
+      ],
+      [
+       "Cargo extinto (§6º)",
+       "Vedada criação de cargo/emprego/função igual ou assemelhado por quatro anos."
+      ]
+     ],
+     "pegadinhas": [
+      "20% é redução da despesa, não necessariamente número de cargos.",
+      "Estável não é a primeira providência; observe ordem e indenização."
+     ]
     },
     {
      "id": "art-170",
@@ -14395,7 +14664,38 @@
       "§ 2º Às Defensorias Públicas Estaduais são asseguradas autonomia funcional e administrativa e a iniciativa de sua proposta orçamentária dentro dos limites estabelecidos na lei de diretrizes orçamentárias e subordinação ao disposto no art. 99, § 2º.\" (NR)",
       "\"Art. 168. Os recursos correspondentes às dotações orçamentárias, compreendidos os créditos suplementares e especiais, destinados aos órgãos dos Poderes Legislativo e Judiciário, do Ministério Público e da Defensoria Pública, ser-lhes-ão entregues até o dia 20 de cada mês, em duodécimos, na forma da lei complementar a que se refere o art. 165, § 9º.\" (NR)"
      ],
-     "status": "ato promulgado"
+     "status": "ato promulgado",
+     "funcao": "Reforma do Judiciário e garantias: pontos selecionados para o edital.",
+     "quadro": [
+      [
+       "CF art. 5º LXXVIII",
+       "Duração razoável do processo judicial e administrativo."
+      ],
+      [
+       "CF art. 5º §§3º–4º",
+       "Tratados DH com rito 2 casas, 2 turnos, 3/5 equivalem a EC; submissão ao TPI a cuja criação o Brasil aderiu."
+      ],
+      [
+       "CF art. 93 XII",
+       "Atividade jurisdicional ininterrupta; sem férias coletivas em juízos e tribunais de segundo grau; plantão."
+      ],
+      [
+       "CF art. 134 §2º",
+       "Autonomia funcional e administrativa das DPEs e iniciativa orçamentária nos limites da LDO."
+      ],
+      [
+       "CF art. 168",
+       "Incluiu Defensoria no repasse de dotações em duodécimos até dia 20."
+      ],
+      [
+       "Fixação: a EC 45 assegurou autonomia a quais defensorias?",
+       "Às estaduais (CF art. 134, § 2º). A extensão à União e ao DF veio com a EC 74."
+      ]
+     ],
+     "pegadinhas": [
+      "EC 45: autonomia estadual. EC 74/2013: extensão à DPU e DPDF. EC 80/2014: novo conceito e princípios.",
+      "Não reduzir duração razoável do processo ao âmbito judicial."
+     ]
     },
     {
      "id": "art-2",
@@ -14465,7 +14765,33 @@
       "§ 4º O Presidente do Conselho Federal da Ordem dos Advogados do Brasil oficiará junto ao Conselho.",
       "§ 5º Leis da União e dos Estados criarão ouvidorias do Ministério Público, competentes para receber reclamações e denúncias de qualquer interessado contra membros ou órgãos do Ministério Público, inclusive contra seus serviços auxiliares, representando diretamente ao Conselho Nacional do Ministério Público.\""
      ],
-     "status": "ato promulgado"
+     "status": "ato promulgado",
+     "funcao": "Dispositivos acrescentados pela reforma: controle e súmula vinculante.",
+     "quadro": [
+      [
+       "CF art. 103-A",
+       "STF pode aprovar súmula vinculante sobre matéria constitucional após reiteradas decisões, por 2/3 dos membros."
+      ],
+      [
+       "Eficácia vinculante",
+       "Demais órgãos do Judiciário e Administração direta/indireta em todos os níveis."
+      ],
+      [
+       "Reclamação",
+       "Ao STF por desrespeito ou aplicação indevida; ato administrativo anulado, decisão judicial cassada. Contra atos/omissões administrativos, Lei 11.417 art. 7º §1º exige esgotamento das vias."
+      ],
+      [
+       "CF arts. 103-B e 130-A",
+       "CNJ 15 membros; CNMP 14, mandatos de 2 anos e 1 recondução."
+      ],
+      [
+       "Fixação: o CNJ pode editar súmula vinculante?",
+       "Não. Competência do STF (CF art. 103-A), quórum de dois terços de seus membros."
+      ]
+     ],
+     "pegadinhas": [
+      "CNJ e CNMP não julgam reclamação por descumprimento de súmula vinculante; competência do STF."
+     ]
     },
     {
      "id": "art-3",
@@ -14574,7 +14900,41 @@
       ".................................................................................................",
       "§ 4º São princípios institucionais da Defensoria Pública a unidade, a indivisibilidade e a independência funcional, aplicando-se também, no que couber, o disposto no art. 93 e no inciso II do art. 96 desta Constituição Federal.\" (NR) "
      ],
-     "status": "ato promulgado"
+     "status": "ato promulgado",
+     "funcao": "Seção própria e novo conceito constitucional da Defensoria.",
+     "quadro": [
+      [
+       "Posição",
+       "Título IV, Capítulo IV, Seção IV (Defensoria Pública); distinta da Advocacia."
+      ],
+      [
+       "Missão",
+       "Instituição permanente, essencial à função jurisdicional; expressão e instrumento do regime democrático; orientação, direitos humanos e defesa judicial/extrajudicial."
+      ],
+      [
+       "Princípios",
+       "Unidade, indivisibilidade e independência funcional; art. 93 e art. 96 II no que couber."
+      ],
+      [
+       "Macete",
+       "45 = autonomia estadual; 74 = extensão União/DF; 80 = conceito, seção própria e princípios."
+      ],
+      [
+       "Fixação: onde a DPE está situada na CF?",
+       "Funções Essenciais à Justiça, Seção IV; não integra o Poder Judiciário."
+      ],
+      [
+       "Fixação: defesa restrita a ações judiciais individuais?",
+       "Não. Judicial e extrajudicial, direitos individuais e coletivos, em todos os graus."
+      ],
+      [
+       "Fixação: quais os três princípios institucionais?",
+       "Unidade, indivisibilidade e independência funcional (art. 134, § 4º)."
+      ]
+     ],
+     "pegadinhas": [
+      "Não confunda inamovibilidade (garantia) com os três princípios do art. 134 §4º."
+     ]
     },
     {
      "id": "art-2",
@@ -14585,7 +14945,38 @@
       "§ 1º No prazo de 8 (oito) anos, a União, os Estados e o Distrito Federal deverão contar com defensores públicos em todas as unidades jurisdicionais, observado o disposto no caput deste artigo.",
       "§ 2º Durante o decurso do prazo previsto no § 1º deste artigo, a lotação dos defensores públicos ocorrerá, prioritariamente, atendendo as regiões com maiores índices de exclusão social e adensamento populacional.\""
      ],
-     "status": "ato promulgado"
+     "status": "ato promulgado",
+     "funcao": "ADCT art. 98: expansão e distribuição de defensores.",
+     "quadro": [
+      [
+       "Critérios",
+       "Demanda efetiva pelo serviço e respectiva população."
+      ],
+      [
+       "Meta histórica (§1º)",
+       "8 anos para União, Estados e DF contar com defensores em todas as unidades jurisdicionais. Prazo previsto na emenda de 2014, não novo prazo a partir da prova."
+      ],
+      [
+       "Prioridade (§2º)",
+       "Durante o prazo, regiões com maiores índices de exclusão social e adensamento populacional."
+      ],
+      [
+       "Teste de memória",
+       "Dois critérios de quantidade? Qual prazo da meta? Quais regiões priorizadas?"
+      ],
+      [
+       "Fixação: proporcionalidade do número de defensores?",
+       "Demanda efetiva e população da unidade jurisdicional (ADCT art. 98, caput)."
+      ],
+      [
+       "Fixação: prazo original e critério de prioridade?",
+       "Oito anos; maiores índices de exclusão social e adensamento populacional (§§ 1º e 2º)."
+      ]
+     ],
+     "pegadinhas": [
+      "A meta de oito anos não significa comprovação de cumprimento em todas as unidades.",
+      "Prioridade conjuga exclusão social e adensamento populacional, não apenas área territorial."
+     ]
     },
     {
      "id": "art-3",
@@ -14646,10 +15037,23 @@
       [
        "Sem nomeação em 15 dias",
        "assume o mais votado"
+      ],
+      [
+       "Autonomia (§1º)",
+       "Funcional e administrativa + iniciativa de proposta orçamentária dentro dos limites da LDO, observado art. 99 §2º CF."
+      ],
+      [
+       "Lista tríplice (§4º)",
+       "Voto direto, secreto, plurinominal e obrigatório; Governador nomeia."
+      ],
+      [
+       "Teste de memória",
+       "Quem propõe a organização? Quem nomeia o DPG? Quem assume se o Governador não nomear em 15 dias? Confira nas linhas acima."
       ]
      ],
      "pegadinhas": [
-      "Dar ao Governador a iniciativa da lei de organização."
+      "Dar ao Governador a iniciativa da lei de organização.",
+      "Mais de 35 anos e membro estável: não confundir com vitaliciedade nem com classe mais elevada."
      ]
     },
     {
@@ -14680,10 +15084,23 @@
       [
        "estabilidade",
        "4"
+      ],
+      [
+       "Advocacia privada",
+       "Vedada a todos os membros da DPE estadual; horário ou autorização não são exceções do caput."
+      ],
+      [
+       "Macete I-I-I-E",
+       "Independência funcional, inamovibilidade, irredutibilidade dos subsídios e estabilidade."
+      ],
+      [
+       "Fixação: qual garantia distingue o defensor do magistrado, quanto ao vínculo?",
+       "Estabilidade (art. 103, IV); não vitaliciedade."
       ]
      ],
      "pegadinhas": [
-      "Trocar estabilidade por vitaliciedade."
+      "Trocar estabilidade por vitaliciedade.",
+      "Independência funcional é garantia do membro aqui; não confundir a lista com os princípios institucionais da CF."
      ]
     }
    ],
@@ -16032,7 +16449,38 @@
       "II - certificação da inexistência de imóveis públicos vagos e disponíveis que atendam ao objeto;",
       "III - justificativas que demonstrem a singularidade do imóvel a ser comprado ou locado pela Administração e que evidenciem vantagem para ela."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Inexigibilidade: inviabilidade de competição.",
+     "quadro": [
+      [
+       "I Exclusividade",
+       "Demonstrada por atestado, contrato, declaração do fabricante ou documento idôneo; vedada preferência por marca."
+      ],
+      [
+       "II Artista",
+       "Consagrado pela crítica especializada ou opinião pública; direto ou empresário de exclusividade permanente e contínua no País/Estado."
+      ],
+      [
+       "III Serviços técnicos",
+       "Predominantemente intelectuais e notória especialização; vedada inexigibilidade de publicidade/divulgação."
+      ],
+      [
+       "IV Credenciamento",
+       "Objetos que devam ou possam ser contratados por credenciamento."
+      ],
+      [
+       "V Imóvel",
+       "Características de instalação/localização necessárias; avaliação prévia, inexistência de imóvel público adequado e justificativa singularidade/vantagem."
+      ],
+      [
+       "§4º",
+       "Vedada subcontratação/atuação de profissionais distintos daqueles que justificaram a inexigibilidade do inciso III."
+      ]
+     ],
+     "pegadinhas": [
+      "Inviabilidade é o núcleo; não confundir dispensa por baixo valor com inexigibilidade.",
+      "Empresário com representação limitada a evento/local não satisfaz exclusividade da regra."
+     ]
     },
     {
      "id": "art-75",
@@ -16082,7 +16530,47 @@
       "§ 6º Para os fins do inciso VIII do caput deste artigo, considera-se emergencial a contratação por dispensa com objetivo de manter a continuidade do serviço público, e deverão ser observados os valores praticados pelo mercado na forma do art. 23 desta Lei e adotadas as providências necessárias para a conclusão do processo licitatório, sem prejuízo de apuração de responsabilidade dos agentes públicos que deram causa à situação emergencial.",
       "§ 7º Não se aplica o disposto no § 1º deste artigo às contratações de até R$ 8.000,00 (oito mil reais) de serviços de manutenção de veículos automotores de propriedade do órgão ou entidade contratante, incluído o fornecimento de peças. (Vide Decreto nº 12.807, de 29/12/2025)"
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Dispensa: hipóteses legais e limites no corte do edital.",
+     "quadro": [
+      [
+       "I Valor (2026)",
+       "Obras/engenharia/manutenção de veículos: inferior a R$ 130.984,20 (literal R$ 100 mil, atualizado Dec. 12.807/2025)."
+      ],
+      [
+       "II Valor (2026)",
+       "Outros serviços e compras: inferior a R$ 65.492,11 (literal R$ 50 mil, atualizado Dec. 12.807/2025)."
+      ],
+      [
+       "III Licitação antecedente",
+       "Menos de 1 ano, mesmas condições do edital, sem interessados ou propostas válidas, ou preços manifestamente superiores/incompatíveis."
+      ],
+      [
+       "VIII Emergência/calamidade",
+       "Bens necessários; parcelas concluíveis em até 1 ano da ocorrência, sem prorrogação; observar interpretação do STF ADI 6890 quando aplicável."
+      ],
+      [
+       "§1º Aferição",
+       "Somatório no exercício pela unidade gestora e das despesas de objetos da mesma natureza/ramo."
+      ],
+      [
+       "§2º Duplicação",
+       "Consórcio público ou autarquia/fundação qualificada como agência executiva; não toda autarquia."
+      ],
+      [
+       "§§3º–4º",
+       "Preferencialmente aviso oficial de no mínimo 3 dias úteis e cartão de pagamento com extrato divulgado no PNCP."
+      ],
+      [
+       "IV c e §7º",
+       "Pesquisa e desenvolvimento - obras/engenharia até R$ 392.952,63; manutenção de veículos próprios até R$ 10.478,74, exceção ao somatório; valores de 2026."
+      ]
+     ],
+     "pegadinhas": [
+      "Decreto 12.807/2025 vigora desde 1/1/2026; diferencie valores atualizados da literalidade do caput.",
+      "É INFERIOR, não igual ao limite, nos incisos I e II.",
+      "A dispensa exige instrução da contratação direta (art. 72); não é licença para fracionar despesa."
+     ]
     },
     {
      "id": "art-76",
@@ -16592,7 +17080,25 @@
       "§ 1º A extinção mencionada no inciso III do caput deste artigo ocorrerá apenas na próxima data de aniversário do contrato e não poderá ocorrer em prazo inferior a 2 (dois) meses, contado da referida data.",
       "§ 2º Aplica-se o disposto neste artigo ao aluguel de equipamentos e à utilização de programas de informática."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prazo inicial dos serviços e fornecimentos contínuos.",
+     "quadro": [
+      [
+       "Prazo",
+       "Até 5 anos; aluguel de equipamentos e uso de programas de informática também abrangidos."
+      ],
+      [
+       "Vantagem",
+       "Autoridade atesta maior vantagem econômica plurianual. A cada exercício: créditos e vantagem."
+      ],
+      [
+       "Extinção",
+       "Faculdade sem ônus se faltar crédito ou vantagem; apenas na próxima data de aniversário, observado prazo do §1º (não inferior a 2 meses contado da data)."
+      ]
+     ],
+     "pegadinhas": [
+      "Cinco anos é o prazo inicial; prorrogações sucessivas são tratadas no art. 107."
+     ]
     },
     {
      "id": "art-107",
@@ -16600,7 +17106,25 @@
      "texto": [
       "Art. 107. Os contratos de serviços e fornecimentos contínuos poderão ser prorrogados sucessivamente, respeitada a vigência máxima decenal, desde que haja previsão em edital e que a autoridade competente ateste que as condições e os preços permanecem vantajosos para a Administração, permitida a negociação com o contratado ou a extinção contratual sem ônus para qualquer das partes."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prorrogações de serviços e fornecimentos contínuos.",
+     "quadro": [
+      [
+       "Limite",
+       "Vigência máxima decenal (10 anos)."
+      ],
+      [
+       "Requisitos",
+       "Previsão em edital; autoridade atesta condições e preços vantajosos."
+      ],
+      [
+       "Opções",
+       "Negociação com contratado ou extinção sem ônus para qualquer parte."
+      ]
+     ],
+     "pegadinhas": [
+      "Não somar 5 + 10: o teto de vigência é dez anos."
+     ]
     },
     {
      "id": "art-108",
@@ -16608,7 +17132,21 @@
      "texto": [
       "Art. 108. A Administração poderá celebrar contratos com prazo de até 10 (dez) anos nas hipóteses previstas nas alíneas \"f\" e \"g\" do inciso IV e nos incisos V, VI, XII e XVI do caput do art. 75 desta Lei."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prazo de até dez anos em hipóteses específicas do art. 75.",
+     "quadro": [
+      [
+       "Prazo",
+       "Até 10 anos."
+      ],
+      [
+       "Hipóteses",
+       "Art. 75 IV f/g; V, VI, XII e XVI: hipóteses especiais indicadas taxativamente neste dispositivo."
+      ]
+     ],
+     "pegadinhas": [
+      "Art. 108 não estabelece o prazo geral de toda contratação direta."
+     ]
     },
     {
      "id": "art-109",
@@ -16616,7 +17154,21 @@
      "texto": [
       "Art. 109. A Administração poderá estabelecer a vigência por prazo indeterminado nos contratos em que seja usuária de serviço público oferecido em regime de monopólio, desde que comprovada, a cada exercício financeiro, a existência de créditos orçamentários vinculados à contratação."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Contratos de serviço público monopolizado quando Administração é usuária.",
+     "quadro": [
+      [
+       "Prazo",
+       "Indeterminado, se Administração usuária de serviço público em regime de monopólio."
+      ],
+      [
+       "Condição",
+       "Comprovar a cada exercício créditos orçamentários vinculados à contratação."
+      ]
+     ],
+     "pegadinhas": [
+      "Não confundir com serviço contínuo comum (5/10 anos)."
+     ]
     },
     {
      "id": "art-110",
@@ -16626,7 +17178,21 @@
       "I - até 10 (dez) anos, nos contratos sem investimento;",
       "II - até 35 (trinta e cinco) anos, nos contratos com investimento, assim considerados aqueles que impliquem a elaboração de benfeitorias permanentes, realizadas exclusivamente a expensas do contratado, que serão revertidas ao patrimônio da Administração Pública ao término do contrato."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Prazo em contratação que gere receita ou contrato de eficiência que gere economia.",
+     "quadro": [
+      [
+       "Sem investimento",
+       "Até 10 anos."
+      ],
+      [
+       "Com investimento",
+       "Até 35 anos: benfeitorias permanentes a expensas exclusivas do contratado, revertidas à Administração ao fim."
+      ]
+     ],
+     "pegadinhas": [
+      "Não inverter 10/35 nem aplicar prazo de 35 anos a todo contrato de eficiência."
+     ]
     },
     {
      "id": "art-111",
@@ -16637,7 +17203,21 @@
       "I - o contratado será constituído em mora, aplicáveis a ele as respectivas sanções administrativas;",
       "II - a Administração poderá optar pela extinção do contrato e, nesse caso, adotará as medidas admitidas em lei para a continuidade da execução contratual."
      ],
-     "status": "vigente"
+     "status": "vigente",
+     "funcao": "Conclusão de escopo predefinido e prazo de vigência.",
+     "quadro": [
+      [
+       "Objeto não concluído",
+       "Prazo de vigência automaticamente prorrogado."
+      ],
+      [
+       "Culpa contratado",
+       "Constituição em mora e sanções; Administração pode optar por extinção e continuidade na forma legal."
+      ]
+     ],
+     "pegadinhas": [
+      "Prorrogação automática não absolve atraso culposo do contratado."
+     ]
     },
     {
      "id": "art-112",
