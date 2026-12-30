@@ -46,7 +46,7 @@ Segundo a Constituição Federal, é vedada a cassação de direitos políticos,
 
 **5.** `dpe27-const-dif1-claude-005` · Direito Constitucional
 
-À noite, sem o consentimento do morador, policiais ingressaram em residência para cumprir mandado judicial de busca e, no imóvel vizinho, bombeiros ingressaram para prestar socorro a uma criança. Conforme a Constituição Federal,
+À noite, sem o consentimento do morador, policiais ingressaram em residência apenas para cumprir mandado judicial de busca, sem flagrante delito, desastre ou necessidade de socorro, e, no imóvel vizinho, bombeiros ingressaram para prestar socorro a uma criança. Conforme a Constituição Federal,
 
 (A) os dois ingressos são inconstitucionais.
 (B) os dois ingressos são constitucionais.
@@ -68,11 +68,11 @@ Quanto às associações, a Constituição Federal exige decisão judicial trans
 
 De acordo com a Constituição Federal, constitui crime inafiançável e imprescritível
 
-(A) a prática da tortura.
-(B) a ação de grupos armados contra a ordem constitucional.
-(C) o tráfico ilícito de entorpecentes.
-(D) o terrorismo.
-(E) a prática dos crimes definidos em lei como hediondos.
+(A) a prática da tortura, por executores ou mandantes, nos termos da lei.
+(B) a ação de grupos armados contra a ordem constitucional e o Estado democrático.
+(C) o tráfico ilícito de entorpecentes e drogas afins, conforme definido em lei.
+(D) a prática de terrorismo, conforme sua definição na legislação penal aplicável.
+(E) a prática de qualquer dos crimes definidos em lei como hediondos.
 
 **8.** `dpe27-const-dif1-claude-008` · Direito Constitucional
 
@@ -106,7 +106,7 @@ Uma professora da rede estadual, aprovada em concurso para Assistente Técnico A
 
 **11.** `dpe27-const-dif1-claude-011` · Direito Constitucional
 
-Servidor público estadual efetivo foi eleito Vereador, havendo compatibilidade entre os horários do cargo e os do mandato. Nos termos da Constituição Federal, ele
+Servidor público estadual efetivo da administração direta foi eleito Vereador, havendo compatibilidade entre os horários do cargo e os do mandato. Nos termos da Constituição Federal, ele
 
 (A) será afastado do cargo, sem remuneração.
 (B) será afastado do cargo, podendo optar pela remuneração.
@@ -116,7 +116,7 @@ Servidor público estadual efetivo foi eleito Vereador, havendo compatibilidade 
 
 **12.** `dpe27-const-dif1-claude-012` · Direito Constitucional
 
-Invalidada por sentença judicial a demissão de servidora estável, constatou-se que sua vaga era ocupada por outro servidor, também estável. Conforme a Constituição Federal, a servidora será reintegrada, e o ocupante da vaga será
+Invalidada por sentença judicial a demissão de servidora estável, constatou-se que sua vaga era ocupada por outro servidor, também estável, passível de recondução ao cargo de origem. Conforme a Constituição Federal, a servidora será reintegrada, e o ocupante da vaga será
 
 (A) exonerado, com direito a indenização.
 (B) mantido, sendo a servidora posta em disponibilidade.
@@ -156,7 +156,7 @@ A decretação de intervenção federal para prover a execução de ordem ou dec
 
 **16.** `dpe27-const-dif1-claude-016` · Direito Constitucional
 
-As comissões parlamentares de inquérito, segundo a Constituição Federal, serão criadas mediante requerimento de
+A criação de uma comissão parlamentar de inquérito apenas pela Câmara dos Deputados, segundo a Constituição Federal, depende de requerimento de
 
 (A) um terço dos membros da Casa, por prazo certo.
 (B) maioria absoluta dos membros da Casa, por prazo indeterminado.
@@ -206,7 +206,7 @@ Vagaram os cargos de Presidente e de Vice-Presidente da República no terceiro a
 
 **21.** `dpe27-const-dif1-claude-021` · Direito Constitucional
 
-Admitida a acusação contra o Presidente da República por crime de responsabilidade, o julgamento e a autorização competem, respectivamente, segundo a Constituição Federal,
+No processo contra o Presidente da República por crime de responsabilidade, o julgamento e a autorização para instauração do processo competem, respectivamente, segundo a Constituição Federal,
 
 (A) ao Supremo Tribunal Federal e à Câmara dos Deputados.
 (B) ao Senado Federal e ao Supremo Tribunal Federal.

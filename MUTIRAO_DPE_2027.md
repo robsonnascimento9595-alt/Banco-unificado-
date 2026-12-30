@@ -96,5 +96,6 @@ A nomeação do Subdefensor muda conforme a lei: na LC 80, art. 99, § 1º, é o
 | gestao-dificil-1 | 17 | 14 | 0 | [Parecer](auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md) |
 | ciclo2-blocos-2-1-2-2 | 22 | 14 | 0 | [Parecer](auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md) |
 | adm-dificil-1 | 23 | 22 | 0 | [Parecer](auditoria/simulados/adm-dificil-1/PARECER-CHATGPT.md) |
+| const-dificil-1 | 21 | 19 | 0 | [Parecer](auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md) |
 
-Próximo lote: `const-dificil-1`. Restam 85 inéditas do mutirão e 59 do Ciclo 1. Preservados os IDs, a ordem, as letras e o banco oficial.
+Próximo lote: `ciclo2-blocos-2-8-2-10`. Restam 64 inéditas do mutirão e 59 do Ciclo 1. Preservados os IDs, a ordem, as letras e o banco oficial.

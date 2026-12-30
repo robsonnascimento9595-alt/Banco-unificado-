@@ -5,10 +5,12 @@ window.BU_TREINO_CONST_DIF1={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -118,8 +120,8 @@ window.BU_TREINO_CONST_DIF1={
     "desde que renuncie",
     "naturalizada"
    ],
-   "s": "<p>Tirou o passaporte de outro país? <b>Continua brasileira</b>. Só perde se <b>pedir</b> para perder.</p>",
-   "r": "Técnica da lei velha: antes de 2023, a aquisição voluntária de outra nacionalidade levava à perda. Hoje, só com pedido expresso ou cancelamento da naturalização.\nFundamento: Constituição Federal, art. 12, § 4º, II, com a redação da EC nº 131/2023.",
+   "s": "<p>Brasileira nata que adquire outra nacionalidade: <b>mantém a brasileira</b>. A perda voluntária exige pedido expresso e não pode causar apatridia.</p>",
+   "r": "EC 131/2023: a mera aquisição de outra nacionalidade não causa perda. As hipóteses atuais são pedido expresso perante autoridade brasileira competente, ressalvada apatridia, ou cancelamento judicial da naturalização por fraude no processo ou atentado contra a ordem constitucional e o Estado Democrático.\nFundamento: Constituição Federal, art. 12, § 4º, II, com a redação da EC nº 131/2023.",
    "fundamentacao_legal": "Constituição Federal, art. 12, § 4º, II, com a redação da EC nº 131/2023.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -128,8 +130,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "7413137d3f24ae2575f354c2f4fd93f5de9611af0c7fa2153858ba17912da779"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -150,6 +156,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -191,7 +205,7 @@ window.BU_TREINO_CONST_DIF1={
     "oficial",
     "Supremo Tribunal Federal"
    ],
-   "s": "<p>Macete <b>MP3.COM</b>. Quem não está nele pode ser naturalizado.</p>",
+   "s": "<p><b>MP3.COM</b>: Ministro do STF; três Presidências (República e Vice, Câmara, Senado); Carreira diplomática; Oficial das Forças Armadas; Ministro da Defesa. Senador pode ser naturalizado; Presidente do Senado, não.</p>",
    "r": "MP3.COM: Ministro do STF, Presidente e Vice, Presidente da Câmara, Presidente do Senado, Carreira diplomática, Oficial das Forças Armadas, Ministro da Defesa. Cuidado: Senador pode; Presidente do Senado não.\nFundamento: Constituição Federal, art. 12, § 3º.",
    "fundamentacao_legal": "Constituição Federal, art. 12, § 3º.",
    "fontes_de_revisao": [
@@ -201,8 +215,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e03027fc75413ebb42cb9025a29f07220dcbec3732c5999b9c16f317419eb512"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -223,6 +241,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -252,7 +278,7 @@ window.BU_TREINO_CONST_DIF1={
    "a": 4,
    "x": [
     "Errada: alcança também parentes até o segundo grau.",
-    "Errada: vale para qualquer cargo no território de jurisdição do titular.",
+    "Errada: a regra não se limita ao cargo de Governador, mas ao território de jurisdição do titular, ressalvada a exceção constitucional.",
     "Errada: irmãos são parentes de segundo grau.",
     "Errada: quem precisaria deixar o cargo é o titular, não o parente.",
     "Correta: irmão é parente colateral de segundo grau; é o art. 14, § 7º."
@@ -264,7 +290,7 @@ window.BU_TREINO_CONST_DIF1={
     "desde que se afaste",
     ""
    ],
-   "s": "<p>Pais e filhos: 1º grau. <b>Irmãos, avós e netos: 2º grau</b>. Todos barrados no território do chefe.</p>",
+   "s": "<p>Pais e filhos: 1º grau. <b>Irmãos, avós e netos: 2º grau</b>. No território do titular, incide a inelegibilidade reflexa, salvo, pelo art. 14, § 7º, titular de mandato eletivo candidato à reeleição.</p>",
    "r": "Confira três pontos: grau (até o segundo), território (o do titular) e exceção (já ter mandato e buscar a reeleição).\nFundamento: Constituição Federal, art. 14, § 7º.",
    "fundamentacao_legal": "Constituição Federal, art. 14, § 7º.",
    "fontes_de_revisao": [
@@ -274,8 +300,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "d53e004db348573d4b6043fa4a076c30bf0fba8fe4536fda0ca11e82c642cf3f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -296,6 +326,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -337,7 +375,7 @@ window.BU_TREINO_CONST_DIF1={
     "",
     "relativa"
    ],
-   "s": "<p>Rol do art. 15: naturalização cancelada, incapacidade <b>absoluta</b>, condenação <b>transitada em julgado</b>, recusa de obrigação e alternativa, <b>improbidade</b>.</p>",
+   "s": "<p>Rol literal do art. 15: cancelamento da naturalização por sentença transitada em julgado; incapacidade civil <b>absoluta</b>; condenação criminal transitada em julgado enquanto durarem os efeitos; recusa de obrigação a todos imposta ou prestação alternativa; improbidade administrativa.</p>",
    "r": "Troca de adjetivo: \"absoluta\" por \"relativa\" e \"transitada em julgado\" por \"em primeira instância\".\nFundamento: Constituição Federal, art. 15.",
    "fundamentacao_legal": "Constituição Federal, art. 15.",
    "fontes_de_revisao": [
@@ -347,8 +385,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "ba6177d7f8f2c002edd567d3ea6253edd611463169fe5d929086987231f2e50e"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -369,6 +411,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -387,7 +437,7 @@ window.BU_TREINO_CONST_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "À noite, sem o consentimento do morador, policiais ingressaram em residência para cumprir mandado judicial de busca e, no imóvel vizinho, bombeiros ingressaram para prestar socorro a uma criança. Conforme a Constituição Federal,",
+   "e": "À noite, sem o consentimento do morador, policiais ingressaram em residência apenas para cumprir mandado judicial de busca, sem flagrante delito, desastre ou necessidade de socorro, e, no imóvel vizinho, bombeiros ingressaram para prestar socorro a uma criança. Conforme a Constituição Federal,",
    "o": [
     "os dois ingressos são inconstitucionais.",
     "os dois ingressos são constitucionais.",
@@ -399,7 +449,7 @@ window.BU_TREINO_CONST_DIF1={
    "x": [
     "Errada: prestar socorro autoriza o ingresso a qualquer hora.",
     "Errada: a ordem judicial só autoriza o ingresso durante o dia.",
-    "Errada: é o contrário: a ordem judicial não vale à noite.",
+    "Errada: é o contrário: a determinação judicial, por si só, não autoriza ingresso domiciliar à noite sem consentimento.",
     "Errada: a Constituição não prevê essa condição.",
     "Correta: o socorro é admitido a qualquer hora; a ordem judicial, só de dia."
    ],
@@ -410,7 +460,7 @@ window.BU_TREINO_CONST_DIF1={
     "ratificação",
     ""
    ],
-   "s": "<p><b>Policiais com mandado:</b> só de dia.</p><p><b>Bombeiros em socorro:</b> qualquer hora.</p>",
+   "s": "<p><b>Mandado judicial, sem consentimento ou outra exceção:</b> ingresso apenas durante o dia.</p><p><b>Bombeiros em socorro:</b> qualquer hora.</p>",
    "r": "Quatro situações: flagrante, desastre, socorro (qualquer hora) e ordem judicial (só de dia).\nFundamento: Constituição Federal, art. 5º, XI.",
    "fundamentacao_legal": "Constituição Federal, art. 5º, XI.",
    "fontes_de_revisao": [
@@ -420,8 +470,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "cc49dc053abe4d3fa6ab6f1072b4c983b18feb435d27af9abfeb200b5d7b5ab0"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -442,6 +496,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -493,8 +555,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "a9fcf6f3bb7ee694c437c19ca2bf01aab544b5e7bc3ae6c701fb706f9a9f41fe"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -515,6 +581,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -535,16 +609,16 @@ window.BU_TREINO_CONST_DIF1={
    "dificuldade": "difícil (estimada)",
    "e": "De acordo com a Constituição Federal, constitui crime inafiançável e imprescritível",
    "o": [
-    "a prática da tortura.",
-    "a ação de grupos armados contra a ordem constitucional.",
-    "o tráfico ilícito de entorpecentes.",
-    "o terrorismo.",
-    "a prática dos crimes definidos em lei como hediondos."
+    "a prática da tortura, por executores ou mandantes, nos termos da lei.",
+    "a ação de grupos armados contra a ordem constitucional e o Estado democrático.",
+    "o tráfico ilícito de entorpecentes e drogas afins, conforme definido em lei.",
+    "a prática de terrorismo, conforme sua definição na legislação penal aplicável.",
+    "a prática de qualquer dos crimes definidos em lei como hediondos."
    ],
    "a": 1,
    "x": [
     "Errada: é inafiançável e insuscetível de graça ou anistia.",
-    "Correta: é o art. 5º, XLIV.",
+    "Correta: art. 5º, XLIV: grupos armados civis ou militares.",
     "Errada: é inafiançável e insuscetível de graça ou anistia.",
     "Errada: é inafiançável e insuscetível de graça ou anistia.",
     "Errada: são inafiançáveis e insuscetíveis de graça ou anistia."
@@ -556,8 +630,8 @@ window.BU_TREINO_CONST_DIF1={
     "terrorismo",
     "hediondos"
    ],
-   "s": "<p><b>RA-ÇÃO</b> não prescreve: <b>RA</b>cismo e a<b>ÇÃO</b> de grupos armados. <b>3TH</b> não tem graça: Tortura, Tráfico, Terrorismo e Hediondos.</p>",
-   "r": "Imprescritíveis são só dois: racismo e ação de grupos armados. Os \"3T + hediondos\" são sem graça ou anistia.\nFundamento: Constituição Federal, art. 5º, XLII, XLIII e XLIV.",
+   "s": "<p><b>RA-ÇÃO</b>: racismo e ação de grupos armados contra a ordem constitucional e o Estado democrático, ambos inafiançáveis e imprescritíveis. <b>3TH</b> não tem graça: Tortura, Tráfico, Terrorismo e Hediondos.</p>",
+   "r": "No rol expresso do art. 5º, são imprescritíveis racismo e ação de grupos armados contra a ordem constitucional e o Estado democrático. Os \"3T + hediondos\" são sem graça ou anistia.\nFundamento: Constituição Federal, art. 5º, XLII, XLIII e XLIV.",
    "fundamentacao_legal": "Constituição Federal, art. 5º, XLII, XLIII e XLIV.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -566,8 +640,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1b6e3f931ad6cb595dcdf5b950f01bf1405b988cf25ae5ed21e99c676a9f95d7"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -588,6 +666,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -630,7 +716,7 @@ window.BU_TREINO_CONST_DIF1={
     "habeas corpus"
    ],
    "s": "<p><b>João:</b> dado dele errado = habeas <b>data</b>.</p><p><b>Pedro:</b> falta a lei = mandado de <b>injunção</b>.</p>",
-   "r": "Gatilhos: \"dado sobre a própria pessoa\" = habeas data; \"falta de norma regulamentadora\" = mandado de injunção.\nFundamento: Constituição Federal, art. 5º, LXXI e LXXII.",
+   "r": "Habeas data: acesso ou retificação de dado pessoal em cadastro governamental ou de caráter público, com resistência administrativa no caso. Mandado de injunção: omissão regulamentadora inviabiliza exercício de direito/liberdade constitucional ou prerrogativa indicada no art. 5º, LXXI.\nFundamento: Constituição Federal, art. 5º, LXXI e LXXII.",
    "fundamentacao_legal": "Constituição Federal, art. 5º, LXXI e LXXII.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -639,8 +725,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9d812ad6fcc13bb10508a1b5837cc18526311849ed09f1313e38bf2adf1b7d02"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -661,6 +751,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -692,7 +790,7 @@ window.BU_TREINO_CONST_DIF1={
     "Correta: é o art. 5º, LI.",
     "Errada: o nato nunca é extraditado.",
     "Errada: a exceção do tráfico é para o naturalizado.",
-    "Errada: após a naturalização, só por envolvimento em tráfico, na forma da lei.",
+    "Errada: após a naturalização, somente por comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, na forma da lei.",
     "Errada: não se concede extradição por crime político ou de opinião, nem de estrangeiro (LII)."
    ],
    "err": [
@@ -702,8 +800,8 @@ window.BU_TREINO_CONST_DIF1={
     "qualquer crime",
     "crime político"
    ],
-   "s": "<p>Fez coisa errada <b>antes</b> de virar brasileiro? Pode ser entregue. <b>Tráfico</b>? Também, antes ou depois.</p>",
-   "r": "Nato: nunca. Naturalizado: crime comum antes, ou tráfico a qualquer tempo.\nFundamento: Constituição Federal, art. 5º, LI e LII.",
+   "s": "<p>Brasileiro naturalizado: crime comum <b>antes</b> da naturalização ou comprovado envolvimento em tráfico ilícito de drogas, antes ou depois. Brasileiro nato: não é extraditado.</p>",
+   "r": "Nato: nunca. Naturalizado: crime comum antes da naturalização, ou comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, a qualquer tempo, na forma da lei.\nFundamento: Constituição Federal, art. 5º, LI e LII.",
    "fundamentacao_legal": "Constituição Federal, art. 5º, LI e LII.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -712,8 +810,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "a7605d97a1938c3c9a6f17848be4a9fcaaa853bccdf54fd1b7ba06998a21c1ae"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -734,6 +836,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -775,7 +885,7 @@ window.BU_TREINO_CONST_DIF1={
     "",
     "em comissão"
    ],
-   "s": "<p>Professor + <b>qualquer outro cargo</b>: pode, se os <b>horários</b> não baterem.</p><p>💭 <b>Curiosidade:</b> a Lei nº 1.762/1986 (art. 144, II) ainda traz a regra antiga. Se a questão disser \"segundo a Constituição\", vale a regra nova.</p>",
+   "s": "<p>Professor + <b>outro cargo de qualquer natureza</b>: acumulação permitida com horários compatíveis e observância do teto constitucional. A regra constitucional vigente prevalece sobre redação infraconstitucional anterior incompatível.</p>",
    "r": "Mudança recente e de fácil cobrança. Antes: professor + técnico ou científico. Hoje: professor + outro de qualquer natureza, com horários compatíveis e respeitado o teto.\nFundamento: Constituição Federal, art. 37, XVI, \"b\", com a redação da EC nº 138/2025.",
    "fundamentacao_legal": "Constituição Federal, art. 37, XVI, \"b\", com a redação da EC nº 138/2025.",
    "fontes_de_revisao": [
@@ -785,8 +895,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "eb52a74769ff3aed9198c621729c9fff87202e3551230aa7f5a985ab4e129b8c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -807,6 +921,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -825,7 +947,7 @@ window.BU_TREINO_CONST_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Servidor público estadual efetivo foi eleito Vereador, havendo compatibilidade entre os horários do cargo e os do mandato. Nos termos da Constituição Federal, ele",
+   "e": "Servidor público estadual efetivo da administração direta foi eleito Vereador, havendo compatibilidade entre os horários do cargo e os do mandato. Nos termos da Constituição Federal, ele",
    "o": [
     "será afastado do cargo, sem remuneração.",
     "será afastado do cargo, podendo optar pela remuneração.",
@@ -848,7 +970,7 @@ window.BU_TREINO_CONST_DIF1={
     "exonerado",
     ""
    ],
-   "s": "<table><tr><th>Mandato</th><th>Cargo</th><th>Salário</th></tr><tr><td>Deputado, Senador, Governador</td><td>afasta</td><td>do mandato</td></tr><tr><td>Prefeito</td><td>afasta</td><td>escolhe</td></tr><tr><td><b>Vereador com horário</b></td><td>fica</td><td><b>os dois</b></td></tr></table>",
+   "s": "<table><tr><th>Mandato</th><th>Cargo</th><th>Salário</th></tr><tr><td>Deputado, Senador, Governador</td><td>afasta</td><td>do mandato</td></tr><tr><td>Prefeito</td><td>afasta</td><td>escolhe</td></tr><tr><td><b>Vereador com compatibilidade</b></td><td>fica</td><td><b>os dois</b></td></tr></table>",
    "r": "Federal, estadual ou distrital = afasta. Prefeito = afasta e opta. Vereador = depende do horário.\nFundamento: Constituição Federal, art. 38, I a III.",
    "fundamentacao_legal": "Constituição Federal, art. 38, I a III.",
    "fontes_de_revisao": [
@@ -858,8 +980,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "dd1e6598050556a64664e1b0a855d293f5bd288b2e8df066bb87b04a424e0b1f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -880,6 +1006,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -898,7 +1032,7 @@ window.BU_TREINO_CONST_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Invalidada por sentença judicial a demissão de servidora estável, constatou-se que sua vaga era ocupada por outro servidor, também estável. Conforme a Constituição Federal, a servidora será reintegrada, e o ocupante da vaga será",
+   "e": "Invalidada por sentença judicial a demissão de servidora estável, constatou-se que sua vaga era ocupada por outro servidor, também estável, passível de recondução ao cargo de origem. Conforme a Constituição Federal, a servidora será reintegrada, e o ocupante da vaga será",
    "o": [
     "exonerado, com direito a indenização.",
     "mantido, sendo a servidora posta em disponibilidade.",
@@ -921,8 +1055,8 @@ window.BU_TREINO_CONST_DIF1={
     "outro ente",
     ""
    ],
-   "s": "<p>Ela <b>volta</b> (reintegração). Ele <b>retorna</b> ao cargo antigo (recondução), sem receber nada por isso.</p>",
-   "r": "Reintegração é de quem foi demitido ilegalmente. Recondução é de quem ocupava a vaga. Sem indenização.\nFundamento: Constituição Federal, art. 41, § 2º.",
+   "s": "<p>Ela volta: <b>reintegração</b>. Ele, sendo estável e possível a recondução, retorna ao cargo de origem sem indenização. A CF também admite aproveitamento ou disponibilidade.</p>",
+   "r": "Reintegração: retorno de quem teve demissão invalidada. Ocupante estável: recondução sem indenização, aproveitamento em outro cargo ou disponibilidade com remuneração proporcional ao tempo de serviço (art. 41, § 2º).\nFundamento: Constituição Federal, art. 41, § 2º.",
    "fundamentacao_legal": "Constituição Federal, art. 41, § 2º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -931,8 +1065,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "14e87c959dad394f9bcb987f9f679ab66ef0c1d164ac68f113c30541b412e25a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -953,6 +1091,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -994,8 +1140,8 @@ window.BU_TREINO_CONST_DIF1={
     "inexistente",
     "subjetiva"
    ],
-   "s": "<p>O ônibus é <b>serviço público</b>. Machucou alguém, dentro ou fora dele: responde <b>sem precisar provar culpa</b>.</p>",
-   "r": "Dois filtros: presta serviço público? (sim = objetiva). A vítima é usuária? (não importa).\nFundamento: Constituição Federal, art. 37, § 6º; STF, RE 591.874 (Tema 130).",
+   "s": "<p>Agente da prestadora, nessa qualidade, causa dano com nexo causal: responsabilidade <b>objetiva</b>, seja a vítima usuária ou não.</p>",
+   "r": "Responsabilidade objetiva por dano causado pelo agente nessa qualidade, com nexo causal, inclusive a terceiro não usuário (Tema 130/STF). Não se exige culpa do agente para responsabilizar a concessionária; direito de regresso nos casos de dolo ou culpa.\nFundamento: Constituição Federal, art. 37, § 6º; STF, RE 591.874 (Tema 130).",
    "fundamentacao_legal": "Constituição Federal, art. 37, § 6º; STF, RE 591.874 (Tema 130).",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -1004,8 +1150,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "f7562aa9f017cba96ef09bbe164458924304cf3a3f245140c8672350939addb9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1026,6 +1176,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1077,8 +1235,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "2db92ca09e85425c48494366dcec3b414e05d590101d1969cfb014fc18c5fc73"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1099,6 +1261,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1140,7 +1310,7 @@ window.BU_TREINO_CONST_DIF1={
     "Procurador-Geral",
     "Assembleia Legislativa"
    ],
-   "s": "<p>Desobedeceram ao <b>Judiciário</b>? Quem <b>requisita</b> é o próprio Judiciário.</p>",
+   "s": "<p>Desobediência a ordem judicial: <b>requisição</b> do STF, STJ ou TSE. Não confunda com representação do PGR ao STF.</p>",
    "r": "Ordem judicial descumprida = requisição de tribunal (STF, STJ ou TSE). Princípio sensível ou lei federal = PGR + STF.\nFundamento: Constituição Federal, art. 36, II e III.",
    "fundamentacao_legal": "Constituição Federal, art. 36, II e III.",
    "fontes_de_revisao": [
@@ -1150,8 +1320,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "41cb56fd4fc05fdd4b0d2945bace2f0febe1b01551d2fc5f938564f6f28b2ed4"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1172,6 +1346,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1190,7 +1372,7 @@ window.BU_TREINO_CONST_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "As comissões parlamentares de inquérito, segundo a Constituição Federal, serão criadas mediante requerimento de",
+   "e": "A criação de uma comissão parlamentar de inquérito apenas pela Câmara dos Deputados, segundo a Constituição Federal, depende de requerimento de",
    "o": [
     "um terço dos membros da Casa, por prazo certo.",
     "maioria absoluta dos membros da Casa, por prazo indeterminado.",
@@ -1223,8 +1405,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c37c54e053d73ef24a52ba2ff9926c78323121da2f0bf284aeab7a6c8ea8f33a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1245,6 +1431,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1286,7 +1480,7 @@ window.BU_TREINO_CONST_DIF1={
     "permitida",
     "permitidas"
    ],
-   "s": "<p><b>1ª situação:</b> crime só por <b>lei</b>, nunca por medida provisória.</p><p><b>2ª situação:</b> caiu, não volta na <b>mesma sessão legislativa</b>.</p>",
+   "s": "<p><b>1ª situação:</b> crime só por <b>lei</b>, nunca por medida provisória.</p><p><b>2ª situação:</b> rejeitada ou caducada por decurso de prazo, não pode ser reeditada na <b>mesma sessão legislativa</b>.</p>",
    "r": "Julgue cada conduta separadamente: matéria (direito penal = vedado) e reedição na mesma sessão legislativa (vedada).\nFundamento: Constituição Federal, art. 62, § 1º, I, \"b\", e § 10.",
    "fundamentacao_legal": "Constituição Federal, art. 62, § 1º, I, \"b\", e § 10.",
    "fontes_de_revisao": [
@@ -1296,8 +1490,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "b6270461b7f310cbc95d867972eb3ad3b9018983b73c42a4f2cc0dd1baad0e70"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1318,6 +1516,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1349,7 +1555,7 @@ window.BU_TREINO_CONST_DIF1={
     "Errada: consta do art. 60, II.",
     "Correta: não consta do art. 60; ele propõe ações diretas perante o STF, o que é outra coisa.",
     "Errada: consta do art. 60, I.",
-    "Errada: consta do art. 60, III.",
+    "Errada: consta do art. 60, III, manifestando-se cada uma pela maioria relativa de seus membros.",
     "Errada: consta do art. 60, I."
    ],
    "err": [
@@ -1359,7 +1565,7 @@ window.BU_TREINO_CONST_DIF1={
     "Assembleias Legislativas",
     "Câmara dos Deputados"
    ],
-   "s": "<p>PEC: <b>1/3</b> de deputados ou de senadores, <b>Presidente</b>, <b>mais da metade</b> das Assembleias. Só.</p>",
+   "s": "<p>PEC: no mínimo <b>1/3</b> da Câmara ou do Senado, <b>Presidente da República</b>, ou mais da metade das Assembleias Legislativas, cada qual por maioria relativa.</p>",
    "r": "Não misture com os legitimados da ação direta de inconstitucionalidade (art. 103). Para emenda, são só três grupos.\nFundamento: Constituição Federal, art. 60, I a III.",
    "fundamentacao_legal": "Constituição Federal, art. 60, I a III.",
    "fontes_de_revisao": [
@@ -1369,8 +1575,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "52b9ea452f21a0e97f1d0b70a36c06071af1ad51b77b0b82f5da97b110acdeb3"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1391,6 +1601,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1432,8 +1650,8 @@ window.BU_TREINO_CONST_DIF1={
     "",
     "secreta"
    ],
-   "s": "<p>Derrubar veto: todos <b>juntos</b>, em até <b>30 dias</b>, por <b>maioria absoluta</b>, com voto <b>aberto</b>.</p>",
-   "r": "Quatro peças: sessão conjunta, 30 dias, maioria absoluta, voto aberto.\nFundamento: Constituição Federal, art. 66, § 4º, com a redação da EC nº 76/2013.",
+   "s": "<p>Derrubar veto: todos <b>juntos</b>, em até <b>30 dias</b>, por <b>maioria absoluta de cada Casa</b> (votos computados separadamente), com voto aberto.</p>",
+   "r": "Sessão conjunta em até 30 dias do recebimento; votação aberta; rejeição exige maioria absoluta em cada Casa, com apuração separada dos votos.\nFundamento: Constituição Federal, art. 66, § 4º, com a redação da EC nº 76/2013.",
    "fundamentacao_legal": "Constituição Federal, art. 66, § 4º, com a redação da EC nº 76/2013.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -1442,8 +1660,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1c0c7478b76da5519b04dba6fdab711ec37d732e9318bec4f1884ee3709a9156"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1464,6 +1686,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1506,7 +1736,7 @@ window.BU_TREINO_CONST_DIF1={
     "Senado Federal"
    ],
    "s": "<p>Anos 1 e 2: <b>povo</b>, 90 dias. Anos 3 e 4: <b>Congresso</b>, 30 dias.</p>",
-   "r": "Terceiro ano = últimos dois anos do mandato. Duas primeiras metades: povo, 90 dias. Duas últimas: Congresso, 30 dias.\nFundamento: Constituição Federal, art. 81, caput e §§ 1º e 2º.",
+   "r": "Primeiros dois anos do mandato: eleição direta 90 dias após a última vaga. Últimos dois anos: eleição pelo Congresso 30 dias após a última vaga. Os eleitos completam o período dos antecessores.\nFundamento: Constituição Federal, art. 81, caput e §§ 1º e 2º.",
    "fundamentacao_legal": "Constituição Federal, art. 81, caput e §§ 1º e 2º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -1515,8 +1745,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4b4a3b2cce41d27f3dfb90c46b70ce735d2b940f267ebd9cd051ec3ead4c17e2"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1537,6 +1771,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1555,7 +1797,7 @@ window.BU_TREINO_CONST_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Admitida a acusação contra o Presidente da República por crime de responsabilidade, o julgamento e a autorização competem, respectivamente, segundo a Constituição Federal,",
+   "e": "No processo contra o Presidente da República por crime de responsabilidade, o julgamento e a autorização para instauração do processo competem, respectivamente, segundo a Constituição Federal,",
    "o": [
     "ao Supremo Tribunal Federal e à Câmara dos Deputados.",
     "ao Senado Federal e ao Supremo Tribunal Federal.",
@@ -1588,8 +1830,12 @@ window.BU_TREINO_CONST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c98661f806a879c7c7eddfeb71b40dc2f11ed68daea9aa9265137f64006248a7"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1610,6 +1856,14 @@ window.BU_TREINO_CONST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/const-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   }

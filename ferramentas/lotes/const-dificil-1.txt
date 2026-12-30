@@ -7,8 +7,8 @@ E: Marina, brasileira nata, adquiriu voluntariamente a nacionalidade de outro pa
 - passou à condição de brasileira naturalizada, pela dupla nacionalidade. || naturalizada || a dupla nacionalidade não altera a condição de nata.
 L: Constituição Federal, art. 12, § 4º, II, com a redação da EC nº 131/2023.
 F: cf
-T: Técnica da lei velha: antes de 2023, a aquisição voluntária de outra nacionalidade levava à perda. Hoje, só com pedido expresso ou cancelamento da naturalização.
-S: <p>Tirou o passaporte de outro país? <b>Continua brasileira</b>. Só perde se <b>pedir</b> para perder.</p>
+T: EC 131/2023: a mera aquisição de outra nacionalidade não causa perda. As hipóteses atuais são pedido expresso perante autoridade brasileira competente, ressalvada apatridia, ou cancelamento judicial da naturalização por fraude no processo ou atentado contra a ordem constitucional e o Estado Democrático.
+S: <p>Brasileira nata que adquire outra nacionalidade: <b>mantém a brasileira</b>. A perda voluntária exige pedido expresso e não pode causar apatridia.</p>
 
 # cf12 | Nacionalidade — cargos privativos | P1 | intermediária
 E: Um brasileiro naturalizado pode ocupar o cargo de
@@ -20,19 +20,19 @@ E: Um brasileiro naturalizado pode ocupar o cargo de
 L: Constituição Federal, art. 12, § 3º.
 F: cf
 T: MP3.COM: Ministro do STF, Presidente e Vice, Presidente da Câmara, Presidente do Senado, Carreira diplomática, Oficial das Forças Armadas, Ministro da Defesa. Cuidado: Senador pode; Presidente do Senado não.
-S: <p>Macete <b>MP3.COM</b>. Quem não está nele pode ser naturalizado.</p>
+S: <p><b>MP3.COM</b>: Ministro do STF; três Presidências (República e Vice, Câmara, Senado); Carreira diplomática; Oficial das Forças Armadas; Ministro da Defesa. Senador pode ser naturalizado; Presidente do Senado, não.</p>
 
 # cf14 | Direitos políticos — inelegibilidade reflexa | P1 | difícil
 E: O irmão do Governador de um Estado, que nunca exerceu mandato, pretende candidatar-se a Deputado Estadual no mesmo Estado, sem que o Governador deixe o cargo. De acordo com a Constituição Federal, ele é
 - elegível, pois a restrição alcança somente o cônjuge. || somente o cônjuge || alcança também parentes até o segundo grau.
-- elegível, pois a restrição se limita ao cargo de Governador. || limita ao cargo || vale para qualquer cargo no território de jurisdição do titular.
+- elegível, pois a restrição se limita ao cargo de Governador. || limita ao cargo || a regra não se limita ao cargo de Governador, mas ao território de jurisdição do titular, ressalvada a exceção constitucional.
 - inelegível, por ser parente de primeiro grau do Governador. || primeiro grau || irmãos são parentes de segundo grau.
 - elegível, desde que se afaste seis meses antes do pleito. || desde que se afaste || quem precisaria deixar o cargo é o titular, não o parente.
 + inelegível, por ser parente de segundo grau do Governador. || irmão é parente colateral de segundo grau; é o art. 14, § 7º.
 L: Constituição Federal, art. 14, § 7º.
 F: cf
 T: Confira três pontos: grau (até o segundo), território (o do titular) e exceção (já ter mandato e buscar a reeleição).
-S: <p>Pais e filhos: 1º grau. <b>Irmãos, avós e netos: 2º grau</b>. Todos barrados no território do chefe.</p>
+S: <p>Pais e filhos: 1º grau. <b>Irmãos, avós e netos: 2º grau</b>. No território do titular, incide a inelegibilidade reflexa, salvo, pelo art. 14, § 7º, titular de mandato eletivo candidato à reeleição.</p>
 
 # cf14 | Direitos políticos — perda e suspensão | P1 | difícil
 E: Segundo a Constituição Federal, é vedada a cassação de direitos políticos, admitindo-se a sua perda ou suspensão no caso de
@@ -44,19 +44,19 @@ E: Segundo a Constituição Federal, é vedada a cassação de direitos polític
 L: Constituição Federal, art. 15.
 F: cf
 T: Troca de adjetivo: "absoluta" por "relativa" e "transitada em julgado" por "em primeira instância".
-S: <p>Rol do art. 15: naturalização cancelada, incapacidade <b>absoluta</b>, condenação <b>transitada em julgado</b>, recusa de obrigação e alternativa, <b>improbidade</b>.</p>
+S: <p>Rol literal do art. 15: cancelamento da naturalização por sentença transitada em julgado; incapacidade civil <b>absoluta</b>; condenação criminal transitada em julgado enquanto durarem os efeitos; recusa de obrigação a todos imposta ou prestação alternativa; improbidade administrativa.</p>
 
 # cf5 | Direitos fundamentais — inviolabilidade do domicílio | P1 | difícil
-E: À noite, sem o consentimento do morador, policiais ingressaram em residência para cumprir mandado judicial de busca e, no imóvel vizinho, bombeiros ingressaram para prestar socorro a uma criança. Conforme a Constituição Federal,
+E: À noite, sem o consentimento do morador, policiais ingressaram em residência apenas para cumprir mandado judicial de busca, sem flagrante delito, desastre ou necessidade de socorro, e, no imóvel vizinho, bombeiros ingressaram para prestar socorro a uma criança. Conforme a Constituição Federal,
 - os dois ingressos são inconstitucionais. || os dois || prestar socorro autoriza o ingresso a qualquer hora.
 - os dois ingressos são constitucionais. || os dois || a ordem judicial só autoriza o ingresso durante o dia.
-- só o ingresso dos policiais é constitucional. || dos policiais || é o contrário: a ordem judicial não vale à noite.
+- só o ingresso dos policiais é constitucional. || dos policiais || é o contrário: a determinação judicial, por si só, não autoriza ingresso domiciliar à noite sem consentimento.
 - ambos dependem de posterior ratificação judicial. || ratificação || a Constituição não prevê essa condição.
 + só o ingresso dos bombeiros é constitucional. || o socorro é admitido a qualquer hora; a ordem judicial, só de dia.
 L: Constituição Federal, art. 5º, XI.
 F: cf
 T: Quatro situações: flagrante, desastre, socorro (qualquer hora) e ordem judicial (só de dia).
-S: <p><b>Policiais com mandado:</b> só de dia.</p><p><b>Bombeiros em socorro:</b> qualquer hora.</p>
+S: <p><b>Mandado judicial, sem consentimento ou outra exceção:</b> ingresso apenas durante o dia.</p><p><b>Bombeiros em socorro:</b> qualquer hora.</p>
 
 # cf5 | Direitos fundamentais — associações | P1 | difícil
 E: Quanto às associações, a Constituição Federal exige decisão judicial transitada em julgado para
@@ -72,15 +72,15 @@ S: <p><b>Pausar</b>: o juiz manda. <b>Fechar de vez</b>: só quando não couber 
 
 # cf5 | Direitos fundamentais — crimes | P1 | difícil
 E: De acordo com a Constituição Federal, constitui crime inafiançável e imprescritível
-- a prática da tortura. || tortura || é inafiançável e insuscetível de graça ou anistia.
-+ a ação de grupos armados contra a ordem constitucional. || é o art. 5º, XLIV.
-- o tráfico ilícito de entorpecentes. || tráfico || é inafiançável e insuscetível de graça ou anistia.
-- o terrorismo. || terrorismo || é inafiançável e insuscetível de graça ou anistia.
-- a prática dos crimes definidos em lei como hediondos. || hediondos || são inafiançáveis e insuscetíveis de graça ou anistia.
+- a prática da tortura, por executores ou mandantes, nos termos da lei. || tortura || é inafiançável e insuscetível de graça ou anistia.
++ a ação de grupos armados contra a ordem constitucional e o Estado democrático. || art. 5º, XLIV: grupos armados civis ou militares.
+- o tráfico ilícito de entorpecentes e drogas afins, conforme definido em lei. || tráfico || é inafiançável e insuscetível de graça ou anistia.
+- a prática de terrorismo, conforme sua definição na legislação penal aplicável. || terrorismo || é inafiançável e insuscetível de graça ou anistia.
+- a prática de qualquer dos crimes definidos em lei como hediondos. || hediondos || são inafiançáveis e insuscetíveis de graça ou anistia.
 L: Constituição Federal, art. 5º, XLII, XLIII e XLIV.
 F: cf
-T: Imprescritíveis são só dois: racismo e ação de grupos armados. Os "3T + hediondos" são sem graça ou anistia.
-S: <p><b>RA-ÇÃO</b> não prescreve: <b>RA</b>cismo e a<b>ÇÃO</b> de grupos armados. <b>3TH</b> não tem graça: Tortura, Tráfico, Terrorismo e Hediondos.</p>
+T: No rol expresso do art. 5º, são imprescritíveis racismo e ação de grupos armados contra a ordem constitucional e o Estado democrático. Os "3T + hediondos" são sem graça ou anistia.
+S: <p><b>RA-ÇÃO</b>: racismo e ação de grupos armados contra a ordem constitucional e o Estado democrático, ambos inafiançáveis e imprescritíveis. <b>3TH</b> não tem graça: Tortura, Tráfico, Terrorismo e Hediondos.</p>
 
 # cf5 | Remédios constitucionais | P1 | difícil
 E: João requereu a um órgão público a retificação de dado errado sobre sua própria pessoa, constante de cadastro governamental, e o pedido foi recusado. Pedro pleiteia direito constitucional cujo exercício está inviabilizado por falta de lei regulamentadora. Os remédios cabíveis são, respectivamente,
@@ -91,7 +91,7 @@ E: João requereu a um órgão público a retificação de dado errado sobre sua
 - habeas corpus e mandado de segurança. || habeas corpus || protege a liberdade de locomoção.
 L: Constituição Federal, art. 5º, LXXI e LXXII.
 F: cf
-T: Gatilhos: "dado sobre a própria pessoa" = habeas data; "falta de norma regulamentadora" = mandado de injunção.
+T: Habeas data: acesso ou retificação de dado pessoal em cadastro governamental ou de caráter público, com resistência administrativa no caso. Mandado de injunção: omissão regulamentadora inviabiliza exercício de direito/liberdade constitucional ou prerrogativa indicada no art. 5º, LXXI.
 S: <p><b>João:</b> dado dele errado = habeas <b>data</b>.</p><p><b>Pedro:</b> falta a lei = mandado de <b>injunção</b>.</p>
 
 # cf5 | Direitos fundamentais — extradição | P2 | difícil
@@ -99,12 +99,12 @@ E: A Constituição Federal admite a extradição do brasileiro
 + naturalizado, por crime comum anterior à naturalização. || é o art. 5º, LI.
 - nato, em caso de crime comum praticado antes da maioridade. || nato || o nato nunca é extraditado.
 - nato, em caso de tráfico ilícito de entorpecentes. || nato || a exceção do tráfico é para o naturalizado.
-- naturalizado, por qualquer crime posterior à naturalização. || qualquer crime || após a naturalização, só por envolvimento em tráfico, na forma da lei.
+- naturalizado, por qualquer crime posterior à naturalização. || qualquer crime || após a naturalização, somente por comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, na forma da lei.
 - naturalizado, por crime político anterior à naturalização. || crime político || não se concede extradição por crime político ou de opinião, nem de estrangeiro (LII).
 L: Constituição Federal, art. 5º, LI e LII.
 F: cf
-T: Nato: nunca. Naturalizado: crime comum antes, ou tráfico a qualquer tempo.
-S: <p>Fez coisa errada <b>antes</b> de virar brasileiro? Pode ser entregue. <b>Tráfico</b>? Também, antes ou depois.</p>
+T: Nato: nunca. Naturalizado: crime comum antes da naturalização, ou comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, a qualquer tempo, na forma da lei.
+S: <p>Brasileiro naturalizado: crime comum <b>antes</b> da naturalização ou comprovado envolvimento em tráfico ilícito de drogas, antes ou depois. Brasileiro nato: não é extraditado.</p>
 
 # cf37 | Administração Pública — acumulação (EC 138/2025) | P1 | difícil
 E: Uma professora da rede estadual, aprovada em concurso para Assistente Técnico Administrativo de nível médio, sem atribuições técnicas ou científicas, pretende acumular os dois cargos, com horários compatíveis. Segundo a Constituição Federal, na redação vigente, a acumulação é
@@ -116,10 +116,10 @@ E: Uma professora da rede estadual, aprovada em concurso para Assistente Técnic
 L: Constituição Federal, art. 37, XVI, "b", com a redação da EC nº 138/2025.
 F: cf
 T: Mudança recente e de fácil cobrança. Antes: professor + técnico ou científico. Hoje: professor + outro de qualquer natureza, com horários compatíveis e respeitado o teto.
-S: <p>Professor + <b>qualquer outro cargo</b>: pode, se os <b>horários</b> não baterem.</p><p>💭 <b>Curiosidade:</b> a Lei nº 1.762/1986 (art. 144, II) ainda traz a regra antiga. Se a questão disser "segundo a Constituição", vale a regra nova.</p>
+S: <p>Professor + <b>outro cargo de qualquer natureza</b>: acumulação permitida com horários compatíveis e observância do teto constitucional. A regra constitucional vigente prevalece sobre redação infraconstitucional anterior incompatível.</p>
 
 # cf37 | Administração Pública — mandato eletivo | P1 | difícil
-E: Servidor público estadual efetivo foi eleito Vereador, havendo compatibilidade entre os horários do cargo e os do mandato. Nos termos da Constituição Federal, ele
+E: Servidor público estadual efetivo da administração direta foi eleito Vereador, havendo compatibilidade entre os horários do cargo e os do mandato. Nos termos da Constituição Federal, ele
 - será afastado do cargo, sem remuneração. || será afastado || com compatibilidade, não há afastamento.
 - será afastado do cargo, podendo optar pela remuneração. || será afastado || é a regra do Prefeito e do Vereador sem compatibilidade.
 - exercerá ambos, percebendo apenas o subsídio do mandato. || apenas o subsídio || ele mantém as vantagens do cargo e a remuneração do mandato.
@@ -128,10 +128,10 @@ E: Servidor público estadual efetivo foi eleito Vereador, havendo compatibilida
 L: Constituição Federal, art. 38, I a III.
 F: cf
 T: Federal, estadual ou distrital = afasta. Prefeito = afasta e opta. Vereador = depende do horário.
-S: <table><tr><th>Mandato</th><th>Cargo</th><th>Salário</th></tr><tr><td>Deputado, Senador, Governador</td><td>afasta</td><td>do mandato</td></tr><tr><td>Prefeito</td><td>afasta</td><td>escolhe</td></tr><tr><td><b>Vereador com horário</b></td><td>fica</td><td><b>os dois</b></td></tr></table>
+S: <table><tr><th>Mandato</th><th>Cargo</th><th>Salário</th></tr><tr><td>Deputado, Senador, Governador</td><td>afasta</td><td>do mandato</td></tr><tr><td>Prefeito</td><td>afasta</td><td>escolhe</td></tr><tr><td><b>Vereador com compatibilidade</b></td><td>fica</td><td><b>os dois</b></td></tr></table>
 
 # cf37 | Administração Pública — reintegração e recondução | P1 | difícil
-E: Invalidada por sentença judicial a demissão de servidora estável, constatou-se que sua vaga era ocupada por outro servidor, também estável. Conforme a Constituição Federal, a servidora será reintegrada, e o ocupante da vaga será
+E: Invalidada por sentença judicial a demissão de servidora estável, constatou-se que sua vaga era ocupada por outro servidor, também estável, passível de recondução ao cargo de origem. Conforme a Constituição Federal, a servidora será reintegrada, e o ocupante da vaga será
 - exonerado, com direito a indenização. || exonerado || sendo estável, ele não perde o vínculo; e não há indenização.
 - mantido, sendo a servidora posta em disponibilidade. || mantido || a vaga é da servidora reintegrada.
 - reconduzido ao cargo de origem, com direito a indenização. || com direito a indenização || o texto afasta a indenização.
@@ -139,8 +139,8 @@ E: Invalidada por sentença judicial a demissão de servidora estável, constato
 + reconduzido ao cargo de origem, sem direito a indenização. || ou aproveitado em outro cargo, ou posto em disponibilidade (art. 41, § 2º).
 L: Constituição Federal, art. 41, § 2º.
 F: cf
-T: Reintegração é de quem foi demitido ilegalmente. Recondução é de quem ocupava a vaga. Sem indenização.
-S: <p>Ela <b>volta</b> (reintegração). Ele <b>retorna</b> ao cargo antigo (recondução), sem receber nada por isso.</p>
+T: Reintegração: retorno de quem teve demissão invalidada. Ocupante estável: recondução sem indenização, aproveitamento em outro cargo ou disponibilidade com remuneração proporcional ao tempo de serviço (art. 41, § 2º).
+S: <p>Ela volta: <b>reintegração</b>. Ele, sendo estável e possível a recondução, retorna ao cargo de origem sem indenização. A CF também admite aproveitamento ou disponibilidade.</p>
 
 # cf37 | Administração Pública — responsabilidade civil | P1 | difícil
 E: Empregado de empresa privada concessionária de transporte coletivo, ao dirigir o ônibus em serviço, causou dano a um ciclista que não era usuário. À luz da Constituição Federal e do entendimento do Supremo Tribunal Federal, a responsabilidade da concessionária é
@@ -151,8 +151,8 @@ E: Empregado de empresa privada concessionária de transporte coletivo, ao dirig
 - subjetiva, em relação aos terceiros não usuários. || subjetiva || o critério objetivo vale também para o não usuário.
 L: Constituição Federal, art. 37, § 6º; STF, RE 591.874 (Tema 130).
 F: cf
-T: Dois filtros: presta serviço público? (sim = objetiva). A vítima é usuária? (não importa).
-S: <p>O ônibus é <b>serviço público</b>. Machucou alguém, dentro ou fora dele: responde <b>sem precisar provar culpa</b>.</p>
+T: Responsabilidade objetiva por dano causado pelo agente nessa qualidade, com nexo causal, inclusive a terceiro não usuário (Tema 130/STF). Não se exige culpa do agente para responsabilizar a concessionária; direito de regresso nos casos de dolo ou culpa.
+S: <p>Agente da prestadora, nessa qualidade, causa dano com nexo causal: responsabilidade <b>objetiva</b>, seja a vítima usuária ou não.</p>
 
 # cf18 | Organização do Estado — competência concorrente | P1 | difícil
 E: Inexistindo lei federal de normas gerais sobre matéria de competência concorrente, um Estado editou lei própria. Depois, a União editou lei de normas gerais em parte contrária à estadual. Segundo a Constituição Federal, a superveniência da lei federal
@@ -176,10 +176,10 @@ E: A decretação de intervenção federal para prover a execução de ordem ou 
 L: Constituição Federal, art. 36, II e III.
 F: cf
 T: Ordem judicial descumprida = requisição de tribunal (STF, STJ ou TSE). Princípio sensível ou lei federal = PGR + STF.
-S: <p>Desobedeceram ao <b>Judiciário</b>? Quem <b>requisita</b> é o próprio Judiciário.</p>
+S: <p>Desobediência a ordem judicial: <b>requisição</b> do STF, STJ ou TSE. Não confunda com representação do PGR ao STF.</p>
 
 # cf44 | Poder Legislativo — CPI | P1 | difícil
-E: As comissões parlamentares de inquérito, segundo a Constituição Federal, serão criadas mediante requerimento de
+E: A criação de uma comissão parlamentar de inquérito apenas pela Câmara dos Deputados, segundo a Constituição Federal, depende de requerimento de
 + um terço dos membros da Casa, por prazo certo. || é o art. 58, § 3º, para apuração de fato determinado.
 - maioria absoluta dos membros da Casa, por prazo indeterminado. || maioria absoluta || basta um terço, e o prazo é certo.
 - um terço dos membros da Casa, por prazo indeterminado. || indeterminado || o prazo é certo.
@@ -200,19 +200,19 @@ E: O Presidente da República editou medida provisória que cria tipo penal. O C
 L: Constituição Federal, art. 62, § 1º, I, "b", e § 10.
 F: cf
 T: Julgue cada conduta separadamente: matéria (direito penal = vedado) e reedição na mesma sessão legislativa (vedada).
-S: <p><b>1ª situação:</b> crime só por <b>lei</b>, nunca por medida provisória.</p><p><b>2ª situação:</b> caiu, não volta na <b>mesma sessão legislativa</b>.</p>
+S: <p><b>1ª situação:</b> crime só por <b>lei</b>, nunca por medida provisória.</p><p><b>2ª situação:</b> rejeitada ou caducada por decurso de prazo, não pode ser reeditada na <b>mesma sessão legislativa</b>.</p>
 
 # cf59 | Processo legislativo — emenda à Constituição | P1 | difícil
 E: NÃO integra o rol constitucional dos legitimados a propor emenda à Constituição Federal
 - o Presidente da República. || Presidente || consta do art. 60, II.
 + o Procurador-Geral da República. || não consta do art. 60; ele propõe ações diretas perante o STF, o que é outra coisa.
 - um terço dos membros do Senado Federal. || Senado Federal || consta do art. 60, I.
-- mais da metade das Assembleias Legislativas. || Assembleias Legislativas || consta do art. 60, III.
+- mais da metade das Assembleias Legislativas. || Assembleias Legislativas || consta do art. 60, III, manifestando-se cada uma pela maioria relativa de seus membros.
 - um terço dos membros da Câmara dos Deputados. || Câmara dos Deputados || consta do art. 60, I.
 L: Constituição Federal, art. 60, I a III.
 F: cf
 T: Não misture com os legitimados da ação direta de inconstitucionalidade (art. 103). Para emenda, são só três grupos.
-S: <p>PEC: <b>1/3</b> de deputados ou de senadores, <b>Presidente</b>, <b>mais da metade</b> das Assembleias. Só.</p>
+S: <p>PEC: no mínimo <b>1/3</b> da Câmara ou do Senado, <b>Presidente da República</b>, ou mais da metade das Assembleias Legislativas, cada qual por maioria relativa.</p>
 
 # cf59 | Processo legislativo — veto | P1 | difícil
 E: O Presidente da República vetou projeto de lei. Segundo a Constituição Federal, o veto será apreciado em sessão
@@ -223,8 +223,8 @@ E: O Presidente da República vetou projeto de lei. Segundo a Constituição Fed
 - conjunta e secreta, e só poderá ser rejeitado pela maioria absoluta dos congressistas. || secreta || a EC nº 76/2013 suprimiu o voto secreto na apreciação do veto.
 L: Constituição Federal, art. 66, § 4º, com a redação da EC nº 76/2013.
 F: cf
-T: Quatro peças: sessão conjunta, 30 dias, maioria absoluta, voto aberto.
-S: <p>Derrubar veto: todos <b>juntos</b>, em até <b>30 dias</b>, por <b>maioria absoluta</b>, com voto <b>aberto</b>.</p>
+T: Sessão conjunta em até 30 dias do recebimento; votação aberta; rejeição exige maioria absoluta em cada Casa, com apuração separada dos votos.
+S: <p>Derrubar veto: todos <b>juntos</b>, em até <b>30 dias</b>, por <b>maioria absoluta de cada Casa</b> (votos computados separadamente), com voto aberto.</p>
 
 # cf76 | Poder Executivo — vacância | P1 | difícil
 E: Vagaram os cargos de Presidente e de Vice-Presidente da República no terceiro ano do mandato. Conforme a Constituição Federal, haverá eleição
@@ -235,11 +235,11 @@ E: Vagaram os cargos de Presidente e de Vice-Presidente da República no terceir
 - pelo Senado Federal, trinta dias depois da última vaga. || Senado Federal || a eleição é pelo Congresso Nacional.
 L: Constituição Federal, art. 81, caput e §§ 1º e 2º.
 F: cf
-T: Terceiro ano = últimos dois anos do mandato. Duas primeiras metades: povo, 90 dias. Duas últimas: Congresso, 30 dias.
+T: Primeiros dois anos do mandato: eleição direta 90 dias após a última vaga. Últimos dois anos: eleição pelo Congresso 30 dias após a última vaga. Os eleitos completam o período dos antecessores.
 S: <p>Anos 1 e 2: <b>povo</b>, 90 dias. Anos 3 e 4: <b>Congresso</b>, 30 dias.</p>
 
 # cf76 | Poder Executivo — responsabilidade | P1 | difícil
-E: Admitida a acusação contra o Presidente da República por crime de responsabilidade, o julgamento e a autorização competem, respectivamente, segundo a Constituição Federal,
+E: No processo contra o Presidente da República por crime de responsabilidade, o julgamento e a autorização para instauração do processo competem, respectivamente, segundo a Constituição Federal,
 - ao Supremo Tribunal Federal e à Câmara dos Deputados. || Supremo Tribunal Federal || o STF julga as infrações penais comuns.
 - ao Senado Federal e ao Supremo Tribunal Federal. || ao Supremo Tribunal Federal || quem autoriza é a Câmara dos Deputados.
 + ao Senado Federal e à Câmara dos Deputados. || é o art. 86, caput: a Câmara admite, por dois terços, e o Senado julga.

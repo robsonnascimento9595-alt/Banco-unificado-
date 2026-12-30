@@ -10,7 +10,7 @@ Questão inédita — IA — padrão FCC — direcionada à DPE-AM 2027. Autoria
 - (D) Errada: a Constituição não exige renúncia à outra nacionalidade.
 - (E) Errada: a dupla nacionalidade não altera a condição de nata.
 
-Técnica da lei velha: antes de 2023, a aquisição voluntária de outra nacionalidade levava à perda. Hoje, só com pedido expresso ou cancelamento da naturalização.
+EC 131/2023: a mera aquisição de outra nacionalidade não causa perda. As hipóteses atuais são pedido expresso perante autoridade brasileira competente, ressalvada apatridia, ou cancelamento judicial da naturalização por fraude no processo ou atentado contra a ordem constitucional e o Estado Democrático.
 Fundamento: Constituição Federal, art. 12, § 4º, II, com a redação da EC nº 131/2023.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -29,7 +29,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 **3. E** — `dpe27-const-dif1-claude-003` · Direitos políticos — inelegibilidade reflexa · P1 · difícil (estimada)
 
 - (A) Errada: alcança também parentes até o segundo grau.
-- (B) Errada: vale para qualquer cargo no território de jurisdição do titular.
+- (B) Errada: a regra não se limita ao cargo de Governador, mas ao território de jurisdição do titular, ressalvada a exceção constitucional.
 - (C) Errada: irmãos são parentes de segundo grau.
 - (D) Errada: quem precisaria deixar o cargo é o titular, não o parente.
 - (E) Correta: irmão é parente colateral de segundo grau; é o art. 14, § 7º.
@@ -54,7 +54,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
 - (A) Errada: prestar socorro autoriza o ingresso a qualquer hora.
 - (B) Errada: a ordem judicial só autoriza o ingresso durante o dia.
-- (C) Errada: é o contrário: a ordem judicial não vale à noite.
+- (C) Errada: é o contrário: a determinação judicial, por si só, não autoriza ingresso domiciliar à noite sem consentimento.
 - (D) Errada: a Constituição não prevê essa condição.
 - (E) Correta: o socorro é admitido a qualquer hora; a ordem judicial, só de dia.
 
@@ -77,12 +77,12 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 **7. B** — `dpe27-const-dif1-claude-007` · Direitos fundamentais — crimes · P1 · difícil (estimada)
 
 - (A) Errada: é inafiançável e insuscetível de graça ou anistia.
-- (B) Correta: é o art. 5º, XLIV.
+- (B) Correta: art. 5º, XLIV: grupos armados civis ou militares.
 - (C) Errada: é inafiançável e insuscetível de graça ou anistia.
 - (D) Errada: é inafiançável e insuscetível de graça ou anistia.
 - (E) Errada: são inafiançáveis e insuscetíveis de graça ou anistia.
 
-Imprescritíveis são só dois: racismo e ação de grupos armados. Os "3T + hediondos" são sem graça ou anistia.
+No rol expresso do art. 5º, são imprescritíveis racismo e ação de grupos armados contra a ordem constitucional e o Estado democrático. Os "3T + hediondos" são sem graça ou anistia.
 Fundamento: Constituição Federal, art. 5º, XLII, XLIII e XLIV.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -94,7 +94,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Correta: art. 5º, LXXII, "b", e LXXI.
 - (E) Errada: protege a liberdade de locomoção.
 
-Gatilhos: "dado sobre a própria pessoa" = habeas data; "falta de norma regulamentadora" = mandado de injunção.
+Habeas data: acesso ou retificação de dado pessoal em cadastro governamental ou de caráter público, com resistência administrativa no caso. Mandado de injunção: omissão regulamentadora inviabiliza exercício de direito/liberdade constitucional ou prerrogativa indicada no art. 5º, LXXI.
 Fundamento: Constituição Federal, art. 5º, LXXI e LXXII.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -103,10 +103,10 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (A) Correta: é o art. 5º, LI.
 - (B) Errada: o nato nunca é extraditado.
 - (C) Errada: a exceção do tráfico é para o naturalizado.
-- (D) Errada: após a naturalização, só por envolvimento em tráfico, na forma da lei.
+- (D) Errada: após a naturalização, somente por comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, na forma da lei.
 - (E) Errada: não se concede extradição por crime político ou de opinião, nem de estrangeiro (LII).
 
-Nato: nunca. Naturalizado: crime comum antes, ou tráfico a qualquer tempo.
+Nato: nunca. Naturalizado: crime comum antes da naturalização, ou comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, a qualquer tempo, na forma da lei.
 Fundamento: Constituição Federal, art. 5º, LI e LII.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -142,7 +142,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: não há essa previsão.
 - (E) Correta: ou aproveitado em outro cargo, ou posto em disponibilidade (art. 41, § 2º).
 
-Reintegração é de quem foi demitido ilegalmente. Recondução é de quem ocupava a vaga. Sem indenização.
+Reintegração: retorno de quem teve demissão invalidada. Ocupante estável: recondução sem indenização, aproveitamento em outro cargo ou disponibilidade com remuneração proporcional ao tempo de serviço (art. 41, § 2º).
 Fundamento: Constituição Federal, art. 41, § 2º.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -154,7 +154,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: a concessionária responde diretamente.
 - (E) Errada: o critério objetivo vale também para o não usuário.
 
-Dois filtros: presta serviço público? (sim = objetiva). A vítima é usuária? (não importa).
+Responsabilidade objetiva por dano causado pelo agente nessa qualidade, com nexo causal, inclusive a terceiro não usuário (Tema 130/STF). Não se exige culpa do agente para responsabilizar a concessionária; direito de regresso nos casos de dolo ou culpa.
 Fundamento: Constituição Federal, art. 37, § 6º; STF, RE 591.874 (Tema 130).
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -211,7 +211,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (A) Errada: consta do art. 60, II.
 - (B) Correta: não consta do art. 60; ele propõe ações diretas perante o STF, o que é outra coisa.
 - (C) Errada: consta do art. 60, I.
-- (D) Errada: consta do art. 60, III.
+- (D) Errada: consta do art. 60, III, manifestando-se cada uma pela maioria relativa de seus membros.
 - (E) Errada: consta do art. 60, I.
 
 Não misture com os legitimados da ação direta de inconstitucionalidade (art. 103). Para emenda, são só três grupos.
@@ -226,7 +226,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Correta: é o art. 66, § 4º.
 - (E) Errada: a EC nº 76/2013 suprimiu o voto secreto na apreciação do veto.
 
-Quatro peças: sessão conjunta, 30 dias, maioria absoluta, voto aberto.
+Sessão conjunta em até 30 dias do recebimento; votação aberta; rejeição exige maioria absoluta em cada Casa, com apuração separada dos votos.
 Fundamento: Constituição Federal, art. 66, § 4º, com a redação da EC nº 76/2013.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -238,7 +238,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: noventa dias é o prazo da eleição direta.
 - (E) Errada: a eleição é pelo Congresso Nacional.
 
-Terceiro ano = últimos dois anos do mandato. Duas primeiras metades: povo, 90 dias. Duas últimas: Congresso, 30 dias.
+Primeiros dois anos do mandato: eleição direta 90 dias após a última vaga. Últimos dois anos: eleição pelo Congresso 30 dias após a última vaga. Os eleitos completam o período dos antecessores.
 Fundamento: Constituição Federal, art. 81, caput e §§ 1º e 2º.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
