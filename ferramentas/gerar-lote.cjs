@@ -28,6 +28,17 @@ function ler(id,cfg){
  });
  const arqT=path.join(__dirname,'lotes',id+'.textos.json'),textos=fs.existsSync(arqT)?Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(arqT,'utf8'))).map(([k,v])=>['dpe27-'+cfg.prefixo+'-'+k,v])):{};
  for(const q of qs)if(q.txt&&!textos[q.txt])erros.push(q.id+' texto '+q.txt);
+ // Vincula a revisão real à redação final, inclusive ao texto de apoio, conforme o protocolo incremental.
+ if(cfg.revisao){
+  const {fingerprint}=require('./auditoria-incremental.cjs');
+  for(const q of qs)if(q.revisao_cruzada.status==='aprovada'){
+   q.revisao_cruzada.responsavel_redacao=q.autoria;
+   q.revisao_cruzada.hash_conteudo=fingerprint({q,texto:q.txt?textos[q.txt]:null});
+   q.data_ultima_revisao=cfg.revisao.data;
+   q.historico_revisoes.push({data:cfg.revisao.data,autor:cfg.revisao.revisor,campos:['revisao_cruzada'],resumo:'Revisão cruzada documentada por ID e hash; consultar '+cfg.revisao.parecer+'.'});
+  }
+ }
+
  let maior=0;const letras=[0,0,0,0,0],longas=[];
  for(const q of qs){letras[q.a]++;const c=q.o[q.a].length,out=Math.max(...q.o.filter((_,k)=>k!==q.a).map(o=>o.length));if(c>=out){maior++;longas.push(q.num)}if(c>=out*1.08)erros.push(q.id+' correta longa '+c+' x '+out)}
  return {qs,erros,letras,maior,longas,textos};

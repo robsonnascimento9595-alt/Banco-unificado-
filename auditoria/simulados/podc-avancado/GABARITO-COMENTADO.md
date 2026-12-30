@@ -10,14 +10,14 @@ Questão inédita — IA — padrão FCC — direcionada à DPE-AM 2027. Autoria
 - (D) Errada: supervisionar é acompanhar os executores no dia a dia, o que não ocorreu.
 - (E) Correta: dividir tarefas, formar equipes e fixar relações de autoridade é organizar.
 
-Pegadinha: a palavra "controle" está na finalidade. Técnica: risque tudo o que vem depois de "com a finalidade de" e pergunte: qual ação ele realizou? Dividiu e definiu chefia = organização.
+Pegadinha: a palavra "controle" está na finalidade. Técnica: isole a expressão de finalidade ("facilitar o futuro controle") e pergunte: qual ação ele realizou? Dividiu e definiu chefia = organização.
 Fundamento: Doutrina administrativa — processo administrativo (PODC), função organização.
 
 **2. B** — `dpe27-podc-claude-002` · Funções administrativas — ação × finalidade · P1 · intermediária (estimada)
 
 - (A) Errada: o acompanhamento é a finalidade futura; em janeiro ainda não há resultado a comparar.
 - (B) Correta: definir metas e os meios de alcançá-las é planejar, ainda que as metas sirvam depois ao controle.
-- (C) Errada: dirigir é conduzir as pessoas durante a execução, que não começou.
+- (C) Errada: dirigir é conduzir pessoas na realização das tarefas; a ação descrita foi formular metas e meios.
 - (D) Errada: não houve divisão de tarefas nem distribuição de recursos.
 - (E) Errada: é agrupar atividades em órgãos, o que não ocorreu.
 
@@ -85,7 +85,7 @@ Fundamento: Doutrina administrativa — fases do controle.
 - (B) Errada: o posterior ocorre depois de concluída a atividade.
 - (C) Errada: prevenir é agir antes; aqui a correção se dá durante a prestação.
 - (D) Correta: ocorre durante a execução; também é chamado de concomitante ou concorrente.
-- (E) Errada: retroação (feedback) trabalha com resultado já encerrado.
+- (E) Errada: na classificação quanto ao momento, feedback (controle posterior) avalia resultados após a atividade; aqui a medição ocorre durante o serviço.
 
 Pegadinha: corrigir falha lembra controle posterior. Técnica: ache a palavra de tempo. "Enquanto" = simultâneo.
 Fundamento: Doutrina administrativa — controle quanto ao momento.
@@ -180,11 +180,11 @@ Fundamento: Doutrina administrativa — função controle, na modalidade simult�
 
 **17. D** — `dpe27-podc-claude-017` · Funções administrativas — correção × ação futura · P1 · difícil (estimada)
 
-- (A) Errada: o controle terminou no relatório; a ação perguntada é elaborar o programa.
+- (A) Errada: o relatório é uma etapa do controle; o comando delimita a ação posterior de formular o programa, que é planejamento.
 - (B) Errada: as pessoas ainda não estão sendo treinadas nem conduzidas; há apenas o programa.
 - (C) Errada: etapas e prazos futuros compõem o plano; não houve divisão de cargos ou recursos.
 - (D) Correta: fixar objetivos, prazos e etapas futuras é planejar.
-- (E) Errada: corrigir é a finalidade; o ato praticado foi programar ações futuras.
+- (E) Errada: a ação corretiva pode integrar o controle, mas a questão delimita a formulação do programa de capacitação, que é planejamento.
 
 Pegadinha: o controle alimenta o novo planejamento. Técnica: leia o comando final ("ao elaborar esse programa") e classifique só essa ação.
 Fundamento: Doutrina administrativa — integração entre controle e planejamento.
@@ -235,7 +235,7 @@ Fundamento: Doutrina administrativa — processo administrativo (PODC).
 
 **22. A** — `dpe27-podc-claude-022` · Níveis de planejamento · P1 · difícil (estimada)
 
-- (A) Correta: abrange uma área, tem médio prazo e liga o plano geral às tarefas.
+- (A) Correta: abrange uma área e liga o plano geral às tarefas; o horizonte costuma ser intermediário, mas não é um prazo fixo.
 - (B) Errada: estratégico é o plano de cinco anos, que abrange toda a instituição.
 - (C) Errada: operacionais são as escalas semanais dos supervisores.
 - (D) Errada: o programa fixa metas e recursos, e não um nível normativo dessa classificação.

@@ -83,3 +83,11 @@ A nomeação do Subdefensor muda conforme a lei: na LC 80, art. 99, § 1º, é o
 
 - `buIaCard()` aparece no Mapa e no Resultado de qualquer bloco ou simulado corrigido; `buIaErrosCiclo(i)` junta os erros de todos os blocos do ciclo (botão dentro de cada ciclo, em "Meus ciclos e retomada da trilha").
 - O texto leva o pedido pronto (`BU_IA_PEDIDO`), textos de apoio, enunciado, alternativa certa e a marcada. Não leva o que foi riscado. Só lê o progresso, não grava nada.
+
+## Revisão cruzada ChatGPT — andamento (29/12/2026)
+
+| Lote | Revisadas | Corrigidas | Pendentes | Parecer |
+|---|---:|---:|---:|---|
+| podc-avancado | 22 | 7 | 0 | [Parecer](auditoria/simulados/podc-avancado/PARECER-CHATGPT.md) |
+
+Próximo lote: `portugues-1`. Restam 260 inéditas do mutirão e 59 do Ciclo 1. Preservados os IDs, a ordem, as letras e o banco oficial.

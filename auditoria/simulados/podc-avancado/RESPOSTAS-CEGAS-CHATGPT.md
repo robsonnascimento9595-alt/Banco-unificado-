@@ -1,0 +1,3 @@
+# Resolução cega — ChatGPT — 2026-12-29
+
+Antes do acesso ao gabarito: 001 E (divisão de tarefas); 002 B (metas e meios); 003 D (orientar e motivar); 004 E (comparar e corrigir); 005 B (O-D-C-P); 006 A (estimar/alocar); 007 D (processo de controle); 008 D (durante); 009 A (após); 010 B (regras de comportamento); 011 E (um superior); 012 B (delegação); 013 C (supervisão); 014 E (futuro desejado); 015 C (fatores internos); 016 C (medir/comparar); 017 D (formular programa futuro, distinguindo a ação corretiva mais ampla); 018 B (correção); 019 A (controle); 020 A (comando/direção); 021 C (I e III); 022 A (nível departamental).
