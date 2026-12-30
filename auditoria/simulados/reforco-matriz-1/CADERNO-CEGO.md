@@ -26,7 +26,7 @@ Entre as hipóteses de intervenção federal para reorganizar as finanças do Es
 
 **3.** `dpe27-ref1-claude-003` · Direito Constitucional
 
-Um Município deixou de aplicar o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino. Nos termos da Constituição Federal, poderá intervir no Município
+Um Município situado em um Estado deixou de aplicar o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino. Nos termos da Constituição Federal, poderá intervir no Município
 
 (A) a União, por requisição do Supremo Tribunal Federal.
 (B) a União, por representação do Procurador-Geral da República.
@@ -76,7 +76,7 @@ Um Município cobra um tributo pela coleta individualizada de lixo domiciliar e 
 
 **8.** `dpe27-ref1-claude-008` · Direito Constitucional
 
-Um Estado publicou, em 20 de dezembro, lei que aumenta taxa de fiscalização. Observadas as duas regras de anterioridade da Constituição Federal, a cobrança do novo valor poderá ocorrer
+Um Estado publicou, em 20 de dezembro, lei que aumenta taxa de fiscalização. Observadas as duas regras de anterioridade da Constituição Federal, a cobrança do novo valor poderá iniciar-se, no prazo mais curto permitido,
 
 (A) a partir de 1º de janeiro do ano seguinte.
 (B) a partir da data da publicação da lei.
@@ -116,7 +116,7 @@ Para cumprir os limites de despesa com pessoal, a Constituição Federal determi
 
 **12.** `dpe27-ref1-claude-012` · Direito Constitucional
 
-Conforme a Constituição Federal, é vedada, ressalvadas as autorizadas por créditos com finalidade precisa aprovados por maioria absoluta, a realização de operações de crédito que excedam o montante das despesas
+Conforme a Constituição Federal, é vedada, ressalvadas as autorizadas mediante créditos suplementares ou especiais com finalidade precisa, aprovados pelo Poder Legislativo por maioria absoluta, a realização de operações de crédito que excedam o montante das despesas
 
 (A) correntes.
 (B) de capital.
@@ -230,6 +230,6 @@ A contratação de obra pelo sistema de registro de preços, conforme a Lei nº 
 
 (A) é vedada, por ser o sistema restrito a bens comuns.
 (B) é admitida para qualquer obra, sem requisitos específicos.
-(C) é admitida, se houver projeto padronizado e necessidade frequente.
-(D) é admitida somente para obras de grande complexidade técnica e operacional.
-(E) é admitida, se houver projeto inédito e necessidade eventual.
+(C) é admitida com projeto padronizado, sem complexidade técnica e operacional, e necessidade frequente.
+(D) é admitida somente com projeto padronizado de grande complexidade técnica e operacional, mesmo se houver necessidade frequente.
+(E) é admitida com projeto inédito elaborado para o caso concreto, ainda que a necessidade seja exclusivamente eventual.

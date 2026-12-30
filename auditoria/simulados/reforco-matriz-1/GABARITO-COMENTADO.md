@@ -22,7 +22,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: exige-se período consecutivo de mais de dois anos.
 - (E) Errada: o prazo constitucional é menor.
 
-O mesmo número vale para os dois casos: Estado, mais de dois anos consecutivos; Município, por dois anos consecutivos.
+A diferença está no prazo: Estado = mais de dois anos consecutivos; Município = dois anos consecutivos. Ambos ressalvam força maior.
 Fundamento: Constituição Federal, arts. 34, V, "a", e 35, I.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -34,7 +34,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: não há essa autorização.
 - (E) Errada: a Constituição prevê a hipótese como exceção.
 
-Regra da vizinhança: União intervém em Estado; Estado intervém em Município. Não pule degrau.
+Regra da vizinhança: União intervém em Estado; Estado intervém em Município. Exceção: a União intervém em Municípios de Território Federal (art. 35).
 Fundamento: Constituição Federal, art. 35, caput e III.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -46,7 +46,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Correta: é o art. 95, I.
 - (E) Errada: o prazo constitucional é maior.
 
-Compare: juiz, vitaliciedade em 2 anos; servidor, estabilidade em 3 anos.
+Compare: juiz, vitaliciedade em 2 anos; servidor nomeado em cargo efetivo por concurso, estabilidade após 3 anos de efetivo exercício e avaliação especial.
 Fundamento: Constituição Federal, art. 95, I.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -68,7 +68,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (B) Errada: o prazo constitucional é menor.
 - (C) Correta: é o art. 93, I.
 - (D) Errada: a exigência é de atividade jurídica, conceito mais amplo.
-- (E) Errada: é requisito do quinto constitucional para advogados.
+- (E) Errada: o quinto constitucional exige mais de dez anos de efetiva atividade profissional dos advogados, além dos outros requisitos (art. 94).
 
 Duas peças: número (três) e tipo (atividade jurídica, e não só advocacia).
 Fundamento: Constituição Federal, arts. 93, I, e 94.
@@ -82,8 +82,8 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: a valorização por obra pública é fato da contribuição de melhoria.
 - (E) Errada: tarifa não é tributo.
 
-Serviço específico e divisível ou poder de polícia = taxa. Obra que valoriza imóvel = contribuição de melhoria. Nada em troca = imposto.
-Fundamento: Constituição Federal, art. 145, II e III; STF, Súmula Vinculante 19.
+Serviço específico e divisível ou poder de polícia = taxa. Obra que valoriza imóvel = contribuição de melhoria. Imposto = fato gerador independente de atividade estatal específica relativa ao contribuinte.
+Fundamento: Constituição Federal, art. 145, II e III; CTN, arts. 16 e 81; STF, Súmula Vinculante 19.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
 **8. D** — `dpe27-ref1-claude-008` · Limitações ao poder de tributar — anterioridade · P3 · difícil (estimada)
@@ -130,19 +130,19 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: a Constituição prevê redução de despesas, e não extinção.
 - (E) Correta: é o art. 169, § 3º, II.
 
-Ordem: 1º cortar 20% de comissão e confiança; 2º não estáveis; 3º, se não bastar, estáveis, com indenização.
+Ordem: 1º reduzir em pelo menos 20% as despesas com cargos em comissão e funções de confiança; 2º exonerar não estáveis; 3º, se insuficiente, perda de cargo de estáveis, com indenização.
 Fundamento: Constituição Federal, art. 169, §§ 3º a 5º.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
 **12. B** — `dpe27-ref1-claude-012` · Finanças públicas — regra de ouro · P2 · difícil (estimada)
 
-- (A) Errada: a regra existe para impedir dívida que financie gasto corrente.
+- (A) Errada: a referência constitucional é o montante das despesas de capital, não as correntes.
 - (B) Correta: é o art. 167, III, conhecido como regra de ouro.
 - (C) Errada: esse limite está no art. 169.
 - (D) Errada: são despesas correntes.
 - (E) Errada: não é a referência constitucional.
 
-Regra de ouro: só se faz dívida até o tamanho do investimento.
+Regra de ouro: operações de crédito não devem exceder despesas de capital, salvo a exceção constitucional.
 Fundamento: Constituição Federal, art. 167, III.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -166,7 +166,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: para o setor público é determinante.
 - (E) Errada: não corresponde ao art. 174.
 
-Livre iniciativa: o Estado não manda no particular, só indica. Em si mesmo, manda.
+O planejamento é determinante para o setor público e indicativo para o privado; isso não exclui normas e fiscalização obrigatórias do Estado.
 Fundamento: Constituição Federal, art. 174, caput.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -202,7 +202,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm
 - (D) Errada: a falta foi do poder concedente, o que leva à rescisão.
 - (E) Errada: pressupõe ilegalidade.
 
-Descubra de quem é a culpa: da empresa = caducidade; do poder concedente = rescisão, por ação judicial; de ninguém = encampação.
+Descubra de quem é a culpa: inadimplemento da concessionária pode ensejar caducidade, após processo; inadimplemento do poder concedente pode ensejar rescisão judicial pela concessionária; interesse público = encampação.
 Fundamento: Lei nº 8.987/1995, arts. 38 e 39.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm
 
@@ -250,7 +250,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
 - (D) Errada: é critério de julgamento de licitação.
 - (E) Errada: o credenciamento admite vários contratados.
 
-Pergunte quem escolhe: a Administração distribui (paralela e não excludente); o usuário escolhe (terceiros); o preço oscila (mercados fluidos).
+Pergunte quem escolhe: contratações simultâneas padronizadas (paralela e não excludente); usuário escolhe (terceiros); flutuação inviabiliza licitação (mercados fluidos); bens e serviços comuns padronizados no Sicx (comércio eletrônico, Lei 15.266/2025).
 Fundamento: Lei nº 14.133/2021, art. 79, I a IV.
 Fontes: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
 
@@ -259,7 +259,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
 - (A) Errada: a lei afasta a preferência.
 - (B) Correta: é o art. 81, § 2º, I.
 - (C) Errada: a lei diz que não há essa obrigação.
-- (D) Errada: a remuneração cabe somente ao vencedor da licitação.
+- (D) Errada: o ressarcimento cabível é pago pelo vencedor da licitação, nos termos do edital.
 - (E) Errada: pode ser remunerada pelo vencedor.
 
 Quatro nãos: não dá preferência, não obriga a licitar, não garante ressarcimento, não é paga pelo poder público.
@@ -270,7 +270,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm
 
 - (A) Errada: a lei a admite, com requisitos.
 - (B) Errada: a lei fixa duas condições.
-- (C) Correta: é o art. 85.
+- (C) Correta: é hipótese que preenche os requisitos cumulativos do art. 85.
 - (D) Errada: exige-se o contrário: sem complexidade técnica e operacional.
 - (E) Errada: os requisitos estão invertidos.
 

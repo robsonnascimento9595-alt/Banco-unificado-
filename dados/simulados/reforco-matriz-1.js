@@ -5,10 +5,12 @@ window.BU_TREINO_REFORCO1={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -110,7 +112,7 @@ window.BU_TREINO_REFORCO1={
     "defesa do consumidor",
     "independência funcional"
    ],
-   "s": "<p>São os que \"doem\": <b>república, pessoa humana, município, contas, ensino e saúde</b>.</p>",
+   "s": "<p>Lembre: <b>república, representação e democracia; direitos humanos; autonomia municipal; contas; mínimos de ensino e saúde</b>.</p>",
    "r": "Princípios sensíveis: forma republicana, sistema representativo e regime democrático; direitos da pessoa humana; autonomia municipal; prestação de contas; mínimo em ensino e saúde.\nFundamento: Constituição Federal, art. 34, VII.",
    "fundamentacao_legal": "Constituição Federal, art. 34, VII.",
    "fontes_de_revisao": [
@@ -120,8 +122,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1d03379ac06ae6ceac19461d9d937eb04e52bb5964fadc50aa821e6cb6ac1f1d"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -142,6 +148,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -183,8 +197,8 @@ window.BU_TREINO_REFORCO1={
     "um ano, ainda que alternado",
     "cinco"
    ],
-   "s": "<p>Dívida parada por mais de <b>2 anos seguidos</b>, sem desculpa de força maior.</p>",
-   "r": "O mesmo número vale para os dois casos: Estado, mais de dois anos consecutivos; Município, por dois anos consecutivos.\nFundamento: Constituição Federal, arts. 34, V, \"a\", e 35, I.",
+   "s": "<p>Estado: <b>mais de 2 anos seguidos</b>; Município: <b>2 anos seguidos</b>. Sem força maior em ambos.</p>",
+   "r": "A diferença está no prazo: Estado = mais de dois anos consecutivos; Município = dois anos consecutivos. Ambos ressalvam força maior.\nFundamento: Constituição Federal, arts. 34, V, \"a\", e 35, I.",
    "fundamentacao_legal": "Constituição Federal, arts. 34, V, \"a\", e 35, I.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -193,8 +207,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9875526cc270b05caf81b23e9cacf79ea515d4f1a2936726c4b24851409b86ad"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -215,6 +233,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -233,7 +259,7 @@ window.BU_TREINO_REFORCO1={
    "grupo": "especificas",
    "prioridade": "P3",
    "dificuldade": "difícil (estimada)",
-   "e": "Um Município deixou de aplicar o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino. Nos termos da Constituição Federal, poderá intervir no Município",
+   "e": "Um Município situado em um Estado deixou de aplicar o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino. Nos termos da Constituição Federal, poderá intervir no Município",
    "o": [
     "a União, por requisição do Supremo Tribunal Federal.",
     "a União, por representação do Procurador-Geral da República.",
@@ -256,8 +282,8 @@ window.BU_TREINO_REFORCO1={
     "desde que a União autorize",
     "nenhum ente"
    ],
-   "s": "<p>União cuida do <b>Estado</b>. Estado cuida do <b>Município</b>.</p>",
-   "r": "Regra da vizinhança: União intervém em Estado; Estado intervém em Município. Não pule degrau.\nFundamento: Constituição Federal, art. 35, caput e III.",
+   "s": "<p>União → Estado ou DF; Estado → Município. <b>Exceção:</b> União → Município em Território Federal.</p>",
+   "r": "Regra da vizinhança: União intervém em Estado; Estado intervém em Município. Exceção: a União intervém em Municípios de Território Federal (art. 35).\nFundamento: Constituição Federal, art. 35, caput e III.",
    "fundamentacao_legal": "Constituição Federal, art. 35, caput e III.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -266,8 +292,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1464dd59914a806525dbf5a0d951c65874a1508bf456c8b10b776cce8fb36074"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -288,6 +318,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -329,8 +367,8 @@ window.BU_TREINO_REFORCO1={
     "",
     "um ano"
    ],
-   "s": "<p>Juiz: <b>2</b> anos (vitalício). Servidor: <b>3</b> anos (estável).</p>",
-   "r": "Compare: juiz, vitaliciedade em 2 anos; servidor, estabilidade em 3 anos.\nFundamento: Constituição Federal, art. 95, I.",
+   "s": "<p>Juiz: <b>2</b> anos (vitalício). Servidor efetivo concursado: <b>3</b> anos e avaliação especial (estabilidade).</p>",
+   "r": "Compare: juiz, vitaliciedade em 2 anos; servidor nomeado em cargo efetivo por concurso, estabilidade após 3 anos de efetivo exercício e avaliação especial.\nFundamento: Constituição Federal, art. 95, I.",
    "fundamentacao_legal": "Constituição Federal, art. 95, I.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -339,8 +377,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "3ad7aaf0828683eb76162f566f57718e22f87cd220c594f3b99784e2d481a08a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -361,6 +403,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -402,7 +452,7 @@ window.BU_TREINO_REFORCO1={
     "autorização",
     ""
    ],
-   "s": "<p>Quarentena do juiz = <b>3 anos</b> longe do <b>próprio</b> fórum.</p>",
+   "s": "<p>Quarentena do juiz = <b>3 anos</b> sem advogar no <b>juízo ou tribunal</b> de que se afastou.</p>",
    "r": "É a chamada quarentena: três anos, e só no juízo ou tribunal do qual se afastou.\nFundamento: Constituição Federal, art. 95, parágrafo único, V.",
    "fundamentacao_legal": "Constituição Federal, art. 95, parágrafo único, V.",
    "fontes_de_revisao": [
@@ -412,8 +462,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1e0e4ecd1cd871ae00543e29dae9a19c9d9c1023db59841b42b7e7632d5387f4"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -434,6 +488,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -466,7 +528,7 @@ window.BU_TREINO_REFORCO1={
     "Errada: o prazo constitucional é menor.",
     "Correta: é o art. 93, I.",
     "Errada: a exigência é de atividade jurídica, conceito mais amplo.",
-    "Errada: é requisito do quinto constitucional para advogados."
+    "Errada: o quinto constitucional exige mais de dez anos de efetiva atividade profissional dos advogados, além dos outros requisitos (art. 94)."
    ],
    "err": [
     "dois",
@@ -485,8 +547,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1d35107d527a1f1df7b3bfb7e625c8f64e1799a4279157d49e56d9f8fb510f0f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -507,6 +573,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -549,8 +623,8 @@ window.BU_TREINO_REFORCO1={
     "tarifa"
    ],
    "s": "<p><b>Lixo da sua casa</b> = taxa. <b>Asfalto que valorizou o terreno</b> = contribuição de melhoria. <b>IPTU</b> = imposto.</p>",
-   "r": "Serviço específico e divisível ou poder de polícia = taxa. Obra que valoriza imóvel = contribuição de melhoria. Nada em troca = imposto.\nFundamento: Constituição Federal, art. 145, II e III; STF, Súmula Vinculante 19.",
-   "fundamentacao_legal": "Constituição Federal, art. 145, II e III; STF, Súmula Vinculante 19.",
+   "r": "Serviço específico e divisível ou poder de polícia = taxa. Obra que valoriza imóvel = contribuição de melhoria. Imposto = fato gerador independente de atividade estatal específica relativa ao contribuinte.\nFundamento: Constituição Federal, art. 145, II e III; CTN, arts. 16 e 81; STF, Súmula Vinculante 19.",
+   "fundamentacao_legal": "Constituição Federal, art. 145, II e III; CTN, arts. 16 e 81; STF, Súmula Vinculante 19.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
    ],
@@ -558,8 +632,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "aa0a1b7a450311023b63f82fb460816b035c57ef03a8956e3375f4b4278bc971"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -580,6 +658,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -598,7 +684,7 @@ window.BU_TREINO_REFORCO1={
    "grupo": "especificas",
    "prioridade": "P3",
    "dificuldade": "difícil (estimada)",
-   "e": "Um Estado publicou, em 20 de dezembro, lei que aumenta taxa de fiscalização. Observadas as duas regras de anterioridade da Constituição Federal, a cobrança do novo valor poderá ocorrer",
+   "e": "Um Estado publicou, em 20 de dezembro, lei que aumenta taxa de fiscalização. Observadas as duas regras de anterioridade da Constituição Federal, a cobrança do novo valor poderá iniciar-se, no prazo mais curto permitido,",
    "o": [
     "a partir de 1º de janeiro do ano seguinte.",
     "a partir da data da publicação da lei.",
@@ -631,8 +717,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "50596bf4ddccccfe293bb402213b9dcae97d0acd83656b7b962012f4a1d1846d"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -653,6 +743,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -694,7 +792,7 @@ window.BU_TREINO_REFORCO1={
     "quaisquer tributos",
     "atividade econômica"
    ],
-   "s": "<p>O Município não cobra <b>IPTU</b> do prédio do Estado. Mas pode cobrar <b>taxa</b> de lixo.</p>",
+   "s": "<p>Um imóvel do Estado vinculado às suas finalidades está protegido contra <b>IPTU</b>. A imunidade recíproca, por si só, não impede cobrança de taxa de lixo regularmente instituída.</p>",
    "r": "Troca clássica: \"impostos\" por \"tributos\". A imunidade recíproca é só de impostos.\nFundamento: Constituição Federal, art. 150, VI, \"a\".",
    "fundamentacao_legal": "Constituição Federal, art. 150, VI, \"a\".",
    "fontes_de_revisao": [
@@ -704,8 +802,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "cf4a405114e5a676aa591444ef84d6b7c119556cc6a0d58a2ea280da86d266a9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -726,6 +828,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -767,7 +877,7 @@ window.BU_TREINO_REFORCO1={
     "",
     "guerra"
    ],
-   "s": "<p>Quer gastar mais? Precisa de <b>licença</b> (lei) e de <b>dinheiro</b> (recursos indicados).</p>",
+   "s": "<p>Para abrir crédito suplementar ou especial: <b>autorização legislativa + indicação dos recursos</b>.</p>",
    "r": "Suplementar e especial: lei + recursos. Extraordinário: imprevisível e urgente (guerra, comoção, calamidade).\nFundamento: Constituição Federal, art. 167, V e § 3º.",
    "fundamentacao_legal": "Constituição Federal, art. 167, V e § 3º.",
    "fontes_de_revisao": [
@@ -777,8 +887,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5498b6b293b66ba34d6edc4332aff81fca461dfe7d2495462ed94ae9a9d0be12"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -799,6 +913,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -840,8 +962,8 @@ window.BU_TREINO_REFORCO1={
     "extinção imediata",
     ""
    ],
-   "s": "<p>Fila da saída: <b>comissionados</b> (−20%), <b>não estáveis</b>, e só no fim os <b>estáveis</b>.</p>",
-   "r": "Ordem: 1º cortar 20% de comissão e confiança; 2º não estáveis; 3º, se não bastar, estáveis, com indenização.\nFundamento: Constituição Federal, art. 169, §§ 3º a 5º.",
+   "s": "<p>Primeiro reduzir <b>despesas</b> com comissão e confiança em pelo menos 20%; depois exonerar não estáveis. Estáveis: somente se essas medidas forem insuficientes.</p>",
+   "r": "Ordem: 1º reduzir em pelo menos 20% as despesas com cargos em comissão e funções de confiança; 2º exonerar não estáveis; 3º, se insuficiente, perda de cargo de estáveis, com indenização.\nFundamento: Constituição Federal, art. 169, §§ 3º a 5º.",
    "fundamentacao_legal": "Constituição Federal, art. 169, §§ 3º a 5º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -850,8 +972,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6c16f880d0b1a2fe6e7710464babaa51a95642b9d74ad69b367420e2516c4518"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -872,6 +998,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -890,7 +1024,7 @@ window.BU_TREINO_REFORCO1={
    "grupo": "especificas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Conforme a Constituição Federal, é vedada, ressalvadas as autorizadas por créditos com finalidade precisa aprovados por maioria absoluta, a realização de operações de crédito que excedam o montante das despesas",
+   "e": "Conforme a Constituição Federal, é vedada, ressalvadas as autorizadas mediante créditos suplementares ou especiais com finalidade precisa, aprovados pelo Poder Legislativo por maioria absoluta, a realização de operações de crédito que excedam o montante das despesas",
    "o": [
     "correntes.",
     "de capital.",
@@ -900,7 +1034,7 @@ window.BU_TREINO_REFORCO1={
    ],
    "a": 1,
    "x": [
-    "Errada: a regra existe para impedir dívida que financie gasto corrente.",
+    "Errada: a referência constitucional é o montante das despesas de capital, não as correntes.",
     "Correta: é o art. 167, III, conhecido como regra de ouro.",
     "Errada: esse limite está no art. 169.",
     "Errada: são despesas correntes.",
@@ -913,8 +1047,8 @@ window.BU_TREINO_REFORCO1={
     "de custeio",
     "obrigatórias"
    ],
-   "s": "<p>Empréstimo para <b>comprar a moto</b> de trabalho: faz sentido. Para pagar a conta de luz: não.</p>",
-   "r": "Regra de ouro: só se faz dívida até o tamanho do investimento.\nFundamento: Constituição Federal, art. 167, III.",
+   "s": "<p>Compare os montantes: operações de crédito de 100 e despesas de capital de 120 respeitam a regra; 130 excede o limite, salvo exceção constitucional.</p>",
+   "r": "Regra de ouro: operações de crédito não devem exceder despesas de capital, salvo a exceção constitucional.\nFundamento: Constituição Federal, art. 167, III.",
    "fundamentacao_legal": "Constituição Federal, art. 167, III.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -923,8 +1057,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9cf24d6bf49d2289fdf43a83423fd17436ce5860cd8a5e3a5bb2ae0996f071b9"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -945,6 +1083,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -986,7 +1132,7 @@ window.BU_TREINO_REFORCO1={
     "serviço público",
     "interesses das empresas públicas"
    ],
-   "s": "<p>O Estado só abre \"loja\" se for por <b>segurança nacional</b> ou <b>interesse coletivo relevante</b>.</p>",
+   "s": "<p>Ressalvados os casos constitucionais, a exploração direta de atividade econômica só cabe por <b>segurança nacional</b> ou <b>relevante interesse coletivo</b>, definidos em lei.</p>",
    "r": "A regra é o Estado não ser empresário. Exceções: segurança nacional e relevante interesse coletivo, definidos em lei.\nFundamento: Constituição Federal, art. 173, caput.",
    "fundamentacao_legal": "Constituição Federal, art. 173, caput.",
    "fontes_de_revisao": [
@@ -996,8 +1142,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1941968cce669c6c76a9df3a00c482205b2edfa813205789ad630f8cec898cb6"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1018,6 +1168,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1059,8 +1217,8 @@ window.BU_TREINO_REFORCO1={
     "indicativo para os setores",
     "facultativo"
    ],
-   "s": "<p>Para a <b>casa</b> do Estado, é ordem. Para os <b>vizinhos</b>, é sugestão.</p>",
-   "r": "Livre iniciativa: o Estado não manda no particular, só indica. Em si mesmo, manda.\nFundamento: Constituição Federal, art. 174, caput.",
+   "s": "<p>Planejamento: <b>público = determinante</b>; <b>privado = indicativo</b>. A legislação e a fiscalização continuam obrigatórias.</p>",
+   "r": "O planejamento é determinante para o setor público e indicativo para o privado; isso não exclui normas e fiscalização obrigatórias do Estado.\nFundamento: Constituição Federal, art. 174, caput.",
    "fundamentacao_legal": "Constituição Federal, art. 174, caput.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -1069,8 +1227,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "befe0f68c8618bec49a4b87d3c1a9ccb2bc7cc5d888e32681e66f8452db14c8b"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1091,6 +1253,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1132,7 +1302,7 @@ window.BU_TREINO_REFORCO1={
     "autonomia",
     "licitação"
    ],
-   "s": "<p>Jogo limpo: a estatal concorre sem <b>desconto exclusivo</b> de imposto.</p>",
+   "s": "<p>Regra do art. 173, § 2º: sem privilégio fiscal exclusivo. Não confunda com a imunidade recíproca reconhecida pelo STF a delegatárias de serviços públicos essenciais, sem lucros a acionistas privados e sem risco concorrencial (Tema 1140).</p>",
    "r": "A palavra decisiva é \"não extensivos\". Se o benefício também vale para as empresas privadas, a estatal pode tê-lo.\nFundamento: Constituição Federal, art. 173, § 2º.",
    "fundamentacao_legal": "Constituição Federal, art. 173, § 2º.",
    "fontes_de_revisao": [
@@ -1142,8 +1312,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "98bfa3eb3ebd4c58578b99eab6f1de4291ac15c6b5668ceab6a3e0def4310ba4"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1164,6 +1338,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1215,8 +1397,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "7d399ca3f43d46779a50db533df4b6f423b2062d2482994097961c532bdb4d3e"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1237,6 +1423,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1278,8 +1472,8 @@ window.BU_TREINO_REFORCO1={
     "encampação",
     "anulação"
    ],
-   "s": "<table><tr><th>Culpa</th><th>Extinção</th></tr><tr><td>da <b>c</b>oncessionária</td><td><b>c</b>aducidade</td></tr><tr><td>do poder concedente</td><td>rescisão (judicial)</td></tr><tr><td>de ninguém</td><td>encampação</td></tr></table>",
-   "r": "Descubra de quem é a culpa: da empresa = caducidade; do poder concedente = rescisão, por ação judicial; de ninguém = encampação.\nFundamento: Lei nº 8.987/1995, arts. 38 e 39.",
+   "s": "<table><tr><th>Culpa</th><th>Extinção</th></tr><tr><td>da <b>c</b>oncessionária</td><td><b>c</b>aducidade</td></tr><tr><td>do poder concedente</td><td>rescisão (judicial)</td></tr><tr><td>interesse público, sem falta da concessionária</td><td>encampação</td></tr></table>",
+   "r": "Descubra de quem é a culpa: inadimplemento da concessionária pode ensejar caducidade, após processo; inadimplemento do poder concedente pode ensejar rescisão judicial pela concessionária; interesse público = encampação.\nFundamento: Lei nº 8.987/1995, arts. 38 e 39.",
    "fundamentacao_legal": "Lei nº 8.987/1995, arts. 38 e 39.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm"
@@ -1288,8 +1482,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "ef627f6bdc6b2130109da6707d21387be5f738e5f8436e1dd4c0dad515516d2f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1310,6 +1508,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1351,7 +1557,7 @@ window.BU_TREINO_REFORCO1={
     "primeiro grau",
     "nem após"
    ],
-   "s": "<p>O ônibus continua rodando até o juiz dar a <b>última palavra</b>.</p>",
+   "s": "<p>A concessionária deve manter o serviço até o <b>trânsito em julgado</b> da decisão na ação de rescisão.</p>",
    "r": "Princípio da continuidade. A empresa briga na Justiça trabalhando.\nFundamento: Lei nº 8.987/1995, art. 39, parágrafo único.",
    "fundamentacao_legal": "Lei nº 8.987/1995, art. 39, parágrafo único.",
    "fontes_de_revisao": [
@@ -1361,8 +1567,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "47124db474b8d550aabe2b61dd3187ecbf5e94f41df13134a30a90bc3dcee280"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1383,6 +1593,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1424,7 +1642,7 @@ window.BU_TREINO_REFORCO1={
     "vedada",
     ""
    ],
-   "s": "<p>Permissão é contrato \"pegar ou largar\", e o poder público pode <b>desfazer sozinho</b>.</p>",
+   "s": "<p>Permissão: licitação + contrato de adesão, com precariedade e possibilidade de revogação unilateral conforme a lei.</p>",
    "r": "Palavras da permissão: contrato de adesão, precariedade, revogabilidade. E sempre com licitação.\nFundamento: Lei nº 8.987/1995, art. 40; Constituição Federal, art. 175.",
    "fundamentacao_legal": "Lei nº 8.987/1995, art. 40; Constituição Federal, art. 175.",
    "fontes_de_revisao": [
@@ -1435,8 +1653,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "164963e8411080bce27d3b4850725323e6a996c6ad1c7f46081310e5c7d9d99f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1457,6 +1679,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1508,8 +1738,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "01cb7fab17a2636081d6d45db050140003633f3b34c98535ee7de2c6312e2f54"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1530,6 +1764,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1572,7 +1814,7 @@ window.BU_TREINO_REFORCO1={
     "exclusividade"
    ],
    "s": "<p>O plano credencia várias clínicas. <b>Você</b> escolhe aonde ir: seleção por <b>terceiros</b>.</p>",
-   "r": "Pergunte quem escolhe: a Administração distribui (paralela e não excludente); o usuário escolhe (terceiros); o preço oscila (mercados fluidos).\nFundamento: Lei nº 14.133/2021, art. 79, I a IV.",
+   "r": "Pergunte quem escolhe: contratações simultâneas padronizadas (paralela e não excludente); usuário escolhe (terceiros); flutuação inviabiliza licitação (mercados fluidos); bens e serviços comuns padronizados no Sicx (comércio eletrônico, Lei 15.266/2025).\nFundamento: Lei nº 14.133/2021, art. 79, I a IV.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 79, I a IV.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
@@ -1581,8 +1823,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "ee2e0590e987b3bf08b0c826c58fef4b6b2da9c85d54a19eddf241679e13ba83"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1603,6 +1849,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1634,7 +1888,7 @@ window.BU_TREINO_REFORCO1={
     "Errada: a lei afasta a preferência.",
     "Correta: é o art. 81, § 2º, I.",
     "Errada: a lei diz que não há essa obrigação.",
-    "Errada: a remuneração cabe somente ao vencedor da licitação.",
+    "Errada: o ressarcimento cabível é pago pelo vencedor da licitação, nos termos do edital.",
     "Errada: pode ser remunerada pelo vencedor."
    ],
    "err": [
@@ -1644,7 +1898,7 @@ window.BU_TREINO_REFORCO1={
     "pago pelo poder público",
     "impede-a"
    ],
-   "s": "<p>Entregou a ideia? Obrigado, mas <b>não fura a fila</b>. Quem paga o estudo é o <b>vencedor</b>.</p>",
+   "s": "<p>Entregou a ideia? Obrigado, mas <b>não fura a fila</b>. Não há garantia de ressarcimento só pela elaboração. Se cabível, o pagamento é do <b>vencedor da licitação</b>, nos termos do edital.</p>",
    "r": "Quatro nãos: não dá preferência, não obriga a licitar, não garante ressarcimento, não é paga pelo poder público.\nFundamento: Lei nº 14.133/2021, art. 81, § 2º.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 81, § 2º.",
    "fontes_de_revisao": [
@@ -1654,8 +1908,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "af8280522ae6e37089de3387705956e34919236124e030873b27c030b6002db5"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1676,6 +1934,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1698,15 +1964,15 @@ window.BU_TREINO_REFORCO1={
    "o": [
     "é vedada, por ser o sistema restrito a bens comuns.",
     "é admitida para qualquer obra, sem requisitos específicos.",
-    "é admitida, se houver projeto padronizado e necessidade frequente.",
-    "é admitida somente para obras de grande complexidade técnica e operacional.",
-    "é admitida, se houver projeto inédito e necessidade eventual."
+    "é admitida com projeto padronizado, sem complexidade técnica e operacional, e necessidade frequente.",
+    "é admitida somente com projeto padronizado de grande complexidade técnica e operacional, mesmo se houver necessidade frequente.",
+    "é admitida com projeto inédito elaborado para o caso concreto, ainda que a necessidade seja exclusivamente eventual."
    ],
    "a": 2,
    "x": [
     "Errada: a lei a admite, com requisitos.",
     "Errada: a lei fixa duas condições.",
-    "Correta: é o art. 85.",
+    "Correta: é hipótese que preenche os requisitos cumulativos do art. 85.",
     "Errada: exige-se o contrário: sem complexidade técnica e operacional.",
     "Errada: os requisitos estão invertidos."
    ],
@@ -1717,7 +1983,7 @@ window.BU_TREINO_REFORCO1={
     "grande complexidade",
     "projeto inédito"
    ],
-   "s": "<p>Construir <b>dez pontos de ônibus iguais</b>: pode. Construir uma ponte única: não.</p>",
+   "s": "<p>Projeto padronizado e sem complexidade técnica ou operacional + necessidade permanente ou frequente: pode. Os dois requisitos devem coexistir.</p>",
    "r": "Obra em registro de preços precisa ser repetível: projeto padrão, simples, e necessidade permanente ou frequente.\nFundamento: Lei nº 14.133/2021, art. 85.",
    "fundamentacao_legal": "Lei nº 14.133/2021, art. 85.",
    "fontes_de_revisao": [
@@ -1727,8 +1993,12 @@ window.BU_TREINO_REFORCO1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "3e890d55fb2c440bb8866664893701bddb5e2e394b786939e298c5d38c9c72cc"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1749,6 +2019,14 @@ window.BU_TREINO_REFORCO1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/reforco-matriz-1/PARECER-CHATGPT.md."
     }
    ]
   }
