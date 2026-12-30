@@ -79,8 +79,8 @@ E: Nos termos da Lei Complementar Federal nº 80/1994, o Subdefensor Público-Ge
 - pela Assembleia Legislativa, por indicação do Defensor Público-Geral. || Assembleia Legislativa || não há participação legislativa.
 L: Lei Complementar Federal nº 80/1994, art. 99, § 1º.
 F: lc80
-T: Governador nomeia só o chefe (DPG). Os demais da cúpula são nomeados pelo próprio DPG.
-S: <p>Governador → <b>DPG</b>. DPG → <b>Subdefensor</b>, <b>Corregedor</b> e <b>Ouvidor</b>.</p>
+T: Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia os demais da cúpula. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.
+S: <p><b>LC 80:</b> o DPG nomeia o Subdefensor.</p><p><b>LC 01 do Amazonas:</b> o Governador nomeia, por indicação do DPG.</p>
 
 # instlc80b | LC 80/1994 — relatórios | P2 | difícil
 E: Segundo a Lei Complementar Federal nº 80/1994, a Ouvidoria-Geral elaborará e divulgará relatório de suas atividades, e a Corregedoria-Geral apresentará ao Defensor Público-Geral relatório do ano anterior. A periodicidade do primeiro e o mês do segundo são, respectivamente,

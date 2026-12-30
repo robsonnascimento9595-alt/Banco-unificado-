@@ -34,7 +34,7 @@ Situação: 🟢 20 ou mais questões e material · 🟡 de 10 a 19 · 🔴 meno
 | Organização administrativa | P1 | 17 | 1 | 9 | sim | sim | — | 🟢 27 |
 | Atos administrativos | P1 | 18 | 2 | 12 | sim | sim | — | 🟢 32 |
 | Serviços públicos | P2 | 6 | 0 | 3 | sim | sim | — | 🔴 9 |
-| Parcerias público-privadas | P3 | 0 | 0 | 2 | — | sim | — | 🔴 2 |
+| Parcerias público-privadas | P3 | 0 | 3 | 2 | — | sim | — | 🔴 5 |
 | Licitações — fundamentos e modalidades | P1 | 20 | 4 | 5 | — | sim | sim | 🟢 29 |
 | Licitações — procedimento e contratação direta | P1 | 3 | 5 | 7 | — | sim | sim | 🟡 15 |
 | Licitações — instrumentos auxiliares | P2 | 0 | 2 | 3 | — | sim | sim | 🔴 5 |
@@ -49,11 +49,11 @@ Situação: 🟢 20 ou mais questões e material · 🟡 de 10 a 19 · 🔴 meno
 | Defensoria na Constituição | P1 | 4 | 3 | 1 | — | sim | sim | 🔴 8 |
 | LC 80/1994 — missão, princípios e funções | P1 | 1 | 8 | 3 | — | sim | sim | 🟡 12 |
 | LC 80/1994 — Defensorias estaduais | P1 | 1 | 17 | 7 | — | — | sim | 🟢 25 |
-| LC estadual 01/1990 | P1 | 2 | 8 | 11 | — | sim | sim | 🟢 21 |
+| LC estadual 01/1990 | P1 | 2 | 18 | 11 | — | sim | sim | 🟢 31 |
 | Constituição do Amazonas | P2 | 1 | 2 | 2 | — | — | sim | 🔴 5 |
 | EC 45/2004 | P2 | 0 | 2 | 1 | — | — | sim | 🔴 3 |
 | EC 80/2014 | P2 | 0 | 2 | 1 | — | — | sim | 🔴 3 |
-| Lei 4.077/2014 | P1 | 1 | 8 | 10 | — | — | sim | 🟡 19 |
+| Lei 4.077/2014 | P1 | 1 | 16 | 10 | — | — | sim | 🟢 27 |
 | Lei 1.762/1986 | P2 | 0 | 19 | 7 | — | sim | sim | 🟢 26 |
 
 ## Noções de Administração
@@ -94,7 +94,7 @@ Situação: 🟢 20 ou mais questões e material · 🟡 de 10 a 19 · 🔴 meno
 - Finanças públicas e orçamento (9)
 - Ordem econômica (8)
 - Serviços públicos (9)
-- Parcerias público-privadas (2)
+- Parcerias público-privadas (5)
 - Licitações — instrumentos auxiliares (5)
 - Defensoria na Constituição (8)
 - Constituição do Amazonas (5)

@@ -82,7 +82,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 - (D) Correta: é o art. 99, § 1º.
 - (E) Errada: não há participação legislativa.
 
-Governador nomeia só o chefe (DPG). Os demais da cúpula são nomeados pelo próprio DPG.
+Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia os demais da cúpula. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.
 Fundamento: Lei Complementar Federal nº 80/1994, art. 99, § 1º.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 

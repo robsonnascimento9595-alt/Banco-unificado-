@@ -1,0 +1,81 @@
+# Mutirão DPE-AM 2027 — acompanhamento
+
+Atualizado em 29/12/2026 pelo Claude. Corte legislativo: 30/10/2026. Leia antes: `AGENTS.md`, `PROTOCOLO-QUESTOES-DPE-AM-2027.md` e `auditoria/METODO-EXAMINADOR-FCC.md`.
+
+## Concluído e verificado
+
+| Entrega | Quantidade | Onde fica no app |
+|---|---:|---|
+| Questões inéditas comentadas | 166 | Simulados → Treinos por bloco do cronograma |
+| Questões reais da FCC já do banco, reunidas nesses treinos | 23 | os mesmos treinos |
+| Artigos com resumo, quadro e pegadinhas | 47 | Lei Seca → artigo → botão Opções |
+| Seção nova na aula de Planejamento | 1 | "Como identificar a função: ação × finalidade" |
+| Matriz de cobertura do edital | 50 tópicos | `MATRIZ-COBERTURA.md` |
+
+### Inéditas por disciplina
+
+| Disciplina | Quantidade | Lotes |
+|---|---:|---|
+| Administração | 44 | podc-avancado (22), ciclo2-blocos-2-1-2-2 (22) |
+| Legislação da Defensoria | 60 | ciclo2-blocos-2-3-2-7 (42), legislacao-dpe-2 (18) |
+| Direito Administrativo | 26 | adm-dificil-1 (23), legislacao-dpe-2 (3, PPP) |
+| Direito Constitucional | 21 | const-dificil-1 |
+| Conhecimentos Jurídicos e Institucionais | 15 | ciclo2-blocos-2-8-2-10 |
+| Língua Portuguesa | 0 | pendente |
+| **Total** | **166** | |
+
+Antes do mutirão: 739 registros em `dados/banco.json` (não alterado), 480 inéditas em 8 simulados, 59 inéditas nos treinos do Ciclo 1 e 306 avulsas.
+
+### Auditoria dos 360 itens
+
+Já estava encerrada em 26/12/2026 e foi só confirmada: 353 itens aprovados pelo Claude e as 7 redações reescritas aprovadas pelo ChatGPT (`auditoria/simulados/PARECER-CHATGPT-LIBERACAO-03-08.md`). Os 6 cadernos estão liberados. Não foi refeita. Os 66 comentários reescritos não foram relidos um a um nesta rodada.
+
+### Simulados preditivos
+
+Os 5 pedidos não foram criados porque já existem 8 cadernos inéditos de 60 questões, liberados. As questões dos treinos novos não repetem as dos cadernos.
+
+## Implementado, com revisão externa pendente
+
+- As 166 inéditas passaram por resolução cega de uma segunda instância do Claude: 165 letras iguais na primeira tentativa e 1 confirmada depois com o texto da lei (`auditoria/simulados/PARECER-INTERNO-LOTES-2026-12-29.md`). **Falta a revisão cruzada do ChatGPT.** O app mostra esse aviso em cada questão.
+- As 59 inéditas do Ciclo 1 também continuam sem parecer do ChatGPT.
+
+## Próximas tarefas, em ordem
+
+1. **ChatGPT:** resolver os 7 `CADERNO-CEGO.md` em `auditoria/simulados/<lote>/`, comparar com `GABARITO-COMENTADO.md` e registrar parecer por ID. Começar por doutrina, STF e Leis 4.320, 12.288, 13.146 e 13.303, que a conferência interna resolveu sem o texto integral.
+2. Mesma revisão nas 59 inéditas do Ciclo 1.
+3. Língua Portuguesa: 12 questões na prova e nenhuma inédita nova neste mutirão. Começar por pontuação, regência e crase, e verbos.
+4. Tópicos em vermelho na `MATRIZ-COBERTURA.md`.
+5. Lote 2 de Administração: qualidade, governança, motivação e orçamento em nível difícil.
+6. Quadros na Lei Seca para a CF (arts. 5º, 12, 14, 37 a 41, 59 a 69) e a Lei 14.133.
+
+## Como continuar a produção
+
+1. Escreva `ferramentas/lotes/<id>.txt` no formato de `ferramentas/lotes/README.md` e registre o lote em `ferramentas/lotes/lotes.json`.
+2. Rode `node ferramentas/gerar-lote.cjs <id>`. Ele recusa questão incompleta, destaque inexistente e correta longa demais, e gera o `.js` e os dois Markdown.
+3. Inclua o script em `index.html` e em `lei-offline.js` (duas listas) e o item em `BU_TREINO_BLOCOS`. Se o lote não pertencer a um bloco da trilha, use um nome `avulso-…` em `blocos`; lista vazia quebra a trilha.
+4. Ao mudar um lote publicado, aumente o `?v=` nos dois arquivos. Não reordene nem apague questões: o ID segue a posição.
+5. Rode `node ferramentas/teste-treino-blocos.cjs`.
+
+## Testes
+
+- 15 de 19 testes do repositório passam, entre eles treinos, preditivos, plano diário, layout e vídeos.
+- 4 já falhavam antes do mutirão e continuam falhando: `teste-aula-tematica` (procura um trecho de código que mudou), `teste-caderno-video` (p2-direcao: lousa incompleta), `teste-navegacao-tematica` e `teste-pos-simulado` (causa não apurada). Não foram alterados porque o caderno de vídeo está em edição por outro trabalho.
+- Navegador real, telas de celular e tablet: os treinos abrem, corrigem e mostram a explicação, sem erro de JavaScript. Não foi testado em aparelho físico.
+
+## Não feito nesta rodada
+
+- **Questões oficiais novas:** nenhuma importada. O protocolo exige caderno e gabarito conferidos e permissão de republicação.
+- **Pesquisa ampla de provas FCC 2025 e 2026:** foi usado o acervo que já está no banco.
+- **Funcionalidades:** nenhuma foi alterada, só acrescentada a lista de treinos em Simulados. Sincronização entre aparelhos, prints e gestos de vídeo não foram testados.
+- **Desempenho individual:** fica no aparelho do Robson, fora do repositório. As prioridades vieram do que ele declarou.
+- **Videoaulas:** sem transcrição disponível; nada foi produzido a partir delas.
+
+## Fontes consultadas
+
+- Textos do corte em `dados/lei-seca.json` e `dados/fontes/`: CF, LC 80/1994, LC-AM 01/1990, Leis-AM 4.077/2014 e 1.762/1986, Constituição do AM, EC 45/2004, EC 80/2014, Leis 14.133/2021 e 11.079/2004.
+- Planalto: Leis 13.146/2015 e 12.288/2010 (resumo da página, não o texto literal).
+- STF: ADO 26, ADI 4.275 e RE 670.422.
+
+## Ponto de atenção para as duas IAs
+
+A nomeação do Subdefensor muda conforme a lei: na LC 80, art. 99, § 1º, é o Defensor Público-Geral; na LC-AM 01/1990, art. 8º, § 2º, é o Governador, por indicação do DPG. A questão precisa citar a lei.
