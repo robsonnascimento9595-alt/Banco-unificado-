@@ -5,10 +5,12 @@ window.BU_TREINO_CICLO2_28210={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -74,9 +76,9 @@ window.BU_TREINO_CICLO2_28210={
    "a": 3,
    "x": [
     "Errada: são recursos que promovem a funcionalidade da pessoa com deficiência.",
-    "Errada: é o ajuste necessário em cada caso concreto.",
+    "Errada: é ajuste necessário e adequado ao caso concreto, sem ônus desproporcional ou indevido.",
     "Errada: é obstáculo, não solução.",
-    "Correta: é o conceito do art. 3º, II.",
+    "Correta: é o conceito do art. 3º, II, que inclui recursos de tecnologia assistiva.",
     "Errada: são objetos existentes em vias e espaços públicos."
    ],
    "err": [
@@ -86,7 +88,7 @@ window.BU_TREINO_CICLO2_28210={
     "",
     "mobiliário urbano"
    ],
-   "s": "<p>Porta larga desde a construção = <b>desenho universal</b>. Pôr rampa depois porque chegou um colega cadeirante = <b>adaptação razoável</b>.</p>",
+   "s": "<p>Porta larga desde a construção = <b>desenho universal</b>. Ajustar um posto de trabalho às necessidades de um colega, sem ônus desproporcional = <b>adaptação razoável</b>.</p>",
    "r": "\"Para todos, sem adaptação\" = desenho universal. \"Ajuste em cada caso\" = adaptação razoável.\nFundamento: Lei nº 13.146/2015, art. 3º, II.",
    "fundamentacao_legal": "Lei nº 13.146/2015, art. 3º, II.",
    "fontes_de_revisao": [
@@ -96,8 +98,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4bfd325204b0cad949f47496ece54ffb2249f86d4a70f5284e9ab47c606b5747"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -118,6 +124,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -147,7 +161,7 @@ window.BU_TREINO_CICLO2_28210={
    "a": 0,
    "x": [
     "Correta: recurso que promove a funcionalidade, a autonomia e a inclusão.",
-    "Errada: seria a concepção já pensada para uso de todos, sem recurso específico.",
+    "Errada: é a concepção para uso de todos, inclusive com recursos assistivos; o caso descreve um desses recursos, não a concepção geral.",
     "Errada: refere-se à residência com apoio.",
     "Errada: barreira impede; o leitor de tela remove o impedimento.",
     "Errada: é a preferência no atendimento."
@@ -159,7 +173,7 @@ window.BU_TREINO_CICLO2_28210={
     "barreira",
     "atendimento prioritário"
    ],
-   "s": "<p>Cadeira de rodas, bengala, leitor de tela, aparelho auditivo: tudo que <b>ajuda a pessoa a fazer</b>.</p>",
+   "s": "<p>Cadeira de rodas, bengala, leitor de tela, aparelho auditivo: recursos que <b>promovem funcionalidade e autonomia</b>.</p>",
    "r": "Recurso, equipamento ou programa que dá autonomia à pessoa com deficiência = tecnologia assistiva.\nFundamento: Lei nº 13.146/2015, art. 3º, III.",
    "fundamentacao_legal": "Lei nº 13.146/2015, art. 3º, III.",
    "fontes_de_revisao": [
@@ -169,8 +183,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "089af808359c85a7c28ae2493314f95e93fa462af90d7d9a4d869f14dd6ddf90"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -191,6 +209,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -232,7 +258,7 @@ window.BU_TREINO_CICLO2_28210={
     "comunicacional",
     ""
    ],
-   "s": "<p>Às vezes a barreira não é o degrau, é a <b>cabeça</b> das pessoas. Isso é barreira <b>atitudinal</b>.</p>",
+   "s": "<p>Às vezes a barreira não é o degrau, é uma <b>atitude preconceituosa</b>. Isso é barreira <b>atitudinal</b>.</p>",
    "r": "Não havia obstáculo físico nem de comunicação: o obstáculo foi o preconceito do colega.\nFundamento: Lei nº 13.146/2015, art. 3º, IV, \"e\".",
    "fundamentacao_legal": "Lei nº 13.146/2015, art. 3º, IV, \"e\".",
    "fontes_de_revisao": [
@@ -242,8 +268,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "8c2812cf99822ed530d5c8688c568d7fa1f6739023f3781c119686235a357074"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -264,6 +294,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -315,8 +353,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "0509c2d59fc72fc11bcbd0a1474eca2c4949195b564be2d040a9891c3e05167d"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -337,6 +379,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -357,11 +407,11 @@ window.BU_TREINO_CICLO2_28210={
    "dificuldade": "difícil (estimada)",
    "e": "A avaliação da deficiência, quando necessária, será, conforme a Lei nº 13.146/2015,",
    "o": [
-    "biopsicossocial, realizada por equipe.",
-    "médica, realizada por perito único.",
+    "biopsicossocial, realizada por equipe interdisciplinar.",
+    "exclusivamente médica, realizada por perito único.",
     "biopsicossocial, realizada por perito único.",
-    "psicológica, realizada por junta médica.",
-    "médica, realizada por equipe hospitalar."
+    "exclusivamente psicológica, realizada por junta médica.",
+    "exclusivamente médica, realizada por equipe hospitalar."
    ],
    "a": 0,
    "x": [
@@ -378,7 +428,7 @@ window.BU_TREINO_CICLO2_28210={
     "psicológica",
     "médica"
    ],
-   "s": "<p><b>Bio</b> (corpo) + <b>psico</b> (mente) + <b>social</b> (barreiras do meio). Três olhares pedem uma <b>equipe</b>.</p>",
+   "s": "<p><b>Bio</b> (corpo) + <b>psico</b> (mente) + <b>social</b> (barreiras do meio). A equipe é <b>multiprofissional e interdisciplinar</b>: avalia impedimentos nas funções e estruturas do corpo, fatores socioambientais, psicológicos e pessoais, limitações de atividades e restrições de participação.</p>",
    "r": "São duas peças: o tipo (biopsicossocial) e quem faz (equipe). As erradas trocam uma delas.\nFundamento: Lei nº 13.146/2015, art. 2º, § 1º.",
    "fundamentacao_legal": "Lei nº 13.146/2015, art. 2º, § 1º.",
    "fontes_de_revisao": [
@@ -388,8 +438,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "771dc14a428cc336cdcdcee2106eefe9cf98336e1681972f428ea83534785078"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -410,6 +464,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -451,7 +513,7 @@ window.BU_TREINO_CICLO2_28210={
     "laudo antropológico",
     "exclusivamente"
    ],
-   "s": "<p>É a resposta que a própria pessoa dá ao <b>IBGE</b>: preta ou parda.</p>",
+   "s": "<p>É a autodeclaração como <b>preta ou parda</b>, conforme o quesito cor ou raça do IBGE, ou autodefinição análoga. Não se confunda a definição legal com procedimentos de verificação em ações afirmativas.</p>",
    "r": "São duas palavras para conferir: \"autodeclaram\" e \"pretas e pardas\".\nFundamento: Lei nº 12.288/2010, art. 1º, parágrafo único, IV.",
    "fundamentacao_legal": "Lei nº 12.288/2010, art. 1º, parágrafo único, IV.",
    "fontes_de_revisao": [
@@ -461,8 +523,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9fe8b46f5f779c901b7db35e4eca07765f4187fefa6e7474c91eef42ca432a29"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -483,6 +549,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -524,7 +598,7 @@ window.BU_TREINO_CICLO2_28210={
     "punir",
     "organismos internacionais"
    ],
-   "s": "<p>Cota na universidade pública e programa de trainee em empresa: os <b>dois</b> são ação afirmativa.</p>",
+   "s": "<p>Cota na universidade pública e programa de trainee para jovens negros, destinado a corrigir desigualdades raciais: os <b>dois</b> são ações afirmativas.</p>",
    "r": "Pegadinha: achar que só o governo faz ação afirmativa. A empresa que cria programa de estágio para jovens negros também faz.\nFundamento: Lei nº 12.288/2010, art. 1º, parágrafo único, VI.",
    "fundamentacao_legal": "Lei nº 12.288/2010, art. 1º, parágrafo único, VI.",
    "fontes_de_revisao": [
@@ -534,8 +608,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "d840ccc6c83056d3b492221f5669daa6ebaaadabde6248a8e714b2dd6dfd5f81"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -556,6 +634,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -585,7 +671,7 @@ window.BU_TREINO_CICLO2_28210={
    "a": 1,
    "x": [
     "Errada: distribui posições por mérito, sem examinar a combinação de desigualdades.",
-    "Correta: examina como diferentes formas de discriminação se cruzam e se reforçam.",
+    "Correta: examina como formas de discriminação se cruzam e produzem obstáculos específicos, que não se explicam pela soma isolada dos fatores.",
     "Errada: é o tratamento idêntico perante a lei.",
     "Errada: é a presença de grupos em espaços de decisão.",
     "Errada: tratar todos de modo idêntico manteria os obstáculos invisíveis."
@@ -597,8 +683,8 @@ window.BU_TREINO_CICLO2_28210={
     "representatividade",
     "neutralidade"
    ],
-   "s": "<p><b>Intersecção = cruzamento.</b> Várias discriminações batendo na mesma pessoa ao mesmo tempo.</p>",
-   "r": "Palavra-chave: \"combinação de fatores\". Pense em um cruzamento de ruas: quem está no meio recebe trânsito de todos os lados.\nFundamento: Doutrina dos direitos humanos — interseccionalidade; em sentido próximo, Lei nº 12.288/2010, art. 1º, parágrafo único, III (desigualdade de gênero e raça).",
+   "s": "<p><b>Intersecção = cruzamento.</b> Discriminações que se cruzam e criam obstáculos próprios dessa combinação.</p>",
+   "r": "Palavra-chave: \"combinação de fatores\". O cruzamento pode produzir uma barreira específica que não aparece ao examinar cada fator sozinho.\nFundamento: Doutrina dos direitos humanos — interseccionalidade; em sentido próximo, Lei nº 12.288/2010, art. 1º, parágrafo único, III (desigualdade de gênero e raça).",
    "fundamentacao_legal": "Doutrina dos direitos humanos — interseccionalidade; em sentido próximo, Lei nº 12.288/2010, art. 1º, parágrafo único, III (desigualdade de gênero e raça).",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm"
@@ -607,8 +693,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "561f1e83187d92fa747c81e952b753a92a701b16b4c60c004e48232471f72253"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -629,6 +719,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -647,7 +745,7 @@ window.BU_TREINO_CICLO2_28210={
    "grupo": "basicas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Segundo o Supremo Tribunal Federal, até que sobrevenha lei específica do Congresso Nacional, as condutas homofóbicas e transfóbicas",
+   "e": "Segundo o Supremo Tribunal Federal, até que sobrevenha lei específica do Congresso Nacional, as condutas discriminatórias homofóbicas e transfóbicas que se ajustem aos tipos penais existentes",
    "o": [
     "são atípicas, diante da reserva legal em matéria penal.",
     "configuram apenas o crime de injúria simples.",
@@ -658,8 +756,8 @@ window.BU_TREINO_CICLO2_28210={
    "a": 4,
    "x": [
     "Errada: o Tribunal reconheceu a omissão legislativa e fixou o enquadramento.",
-    "Errada: o enquadramento é na lei do racismo.",
-    "Errada: há responsabilização penal.",
+    "Errada: o enquadramento é na lei do racismo, conforme os tipos penais aplicáveis.",
+    "Errada: pode haver responsabilização penal, conforme a conduta.",
     "Errada: não é esse o enquadramento dado pelo Tribunal.",
     "Correta: na ADO 26 e no MI 4.733, o STF enquadrou-as na Lei nº 7.716/1989."
    ],
@@ -670,7 +768,7 @@ window.BU_TREINO_CICLO2_28210={
     "contravenção",
     ""
    ],
-   "s": "<p>Faltou lei própria. Enquanto ela não vem, vale a <b>lei do racismo</b>.</p>",
+   "s": "<p>Faltou lei própria. Enquanto não houver lei específica, aplicam-se os tipos pertinentes da <b>lei do racismo</b>; isso não torna criminosa toda manifestação de opinião ou crença.</p>",
    "r": "É jurisprudência, não texto de lei. Guarde a condição: \"até que o Congresso legisle\".\nFundamento: STF, ADO 26 e MI 4.733 (julgamento em 13/06/2019); Lei nº 7.716/1989.",
    "fundamentacao_legal": "STF, ADO 26 e MI 4.733 (julgamento em 13/06/2019); Lei nº 7.716/1989.",
    "fontes_de_revisao": [
@@ -680,8 +778,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "307f7061162e14a8767bf91acfcb2bf4a4fddca13e386ef630a7b3c999434de8"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -702,6 +804,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -720,7 +830,7 @@ window.BU_TREINO_CICLO2_28210={
    "grupo": "basicas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Conforme o entendimento do Supremo Tribunal Federal, a alteração do prenome e do gênero no registro civil da pessoa transgênero",
+   "e": "Conforme o entendimento do Supremo Tribunal Federal, a alteração do prenome e do gênero no registro civil da pessoa transgênero maior de idade",
    "o": [
     "exige a prévia realização de cirurgia de redesignação.",
     "prescinde de cirurgia e pode ocorrer por via administrativa.",
@@ -731,7 +841,7 @@ window.BU_TREINO_CICLO2_28210={
    "a": 1,
    "x": [
     "Errada: o STF afastou a exigência de cirurgia.",
-    "Correta: basta a manifestação de vontade, por via judicial ou administrativa.",
+    "Correta: a manifestação de vontade permite a alteração por via judicial ou administrativa, observadas as formalidades pertinentes.",
     "Errada: a via administrativa é admitida e não se exige laudo.",
     "Errada: o Tribunal dispensou tratamentos hormonais.",
     "Errada: a alteração alcança o prenome e o gênero."
@@ -743,7 +853,7 @@ window.BU_TREINO_CICLO2_28210={
     "tratamento hormonal",
     "mantido o gênero"
    ],
-   "s": "<p>Não precisa de <b>cirurgia</b>, de <b>laudo</b> nem de <b>juiz</b>. Basta a vontade da pessoa.</p>",
+   "s": "<p>Não precisa de <b>cirurgia</b>, de <b>laudo</b> nem de <b>juiz</b>. A pessoa maior de idade pode requerer a alteração no cartório, observadas as formalidades do registro civil.</p>",
    "r": "\"Prescinde\" significa dispensa. Quem lê \"precisa\" erra a questão mesmo sabendo a matéria.\nFundamento: STF, ADI 4.275 (julgamento em 01/03/2018) e RE 670.422, com repercussão geral.",
    "fundamentacao_legal": "STF, ADI 4.275 (julgamento em 01/03/2018) e RE 670.422, com repercussão geral.",
    "fontes_de_revisao": [
@@ -753,8 +863,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5bb54fdde83d65a674755e3ae521eb94fa6290d30502c8cc075b01fd504bb3cf"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -775,6 +889,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -816,7 +938,7 @@ window.BU_TREINO_CICLO2_28210={
     "",
     "bons costumes"
    ],
-   "s": "<p><b>XLI</b> = regra geral: toda discriminação contra direitos será punida. <b>XLII</b> = regra especial: racismo.</p>",
+   "s": "<p><b>XLI</b> = regra geral: a lei punirá discriminação atentatória dos direitos e liberdades fundamentais. <b>XLII</b> = regra especial: racismo.</p>",
    "r": "Não misture com o inciso seguinte: o XLI fala de qualquer discriminação; o XLII, do racismo (inafiançável e imprescritível).\nFundamento: Constituição Federal, art. 5º, XLI.",
    "fundamentacao_legal": "Constituição Federal, art. 5º, XLI.",
    "fontes_de_revisao": [
@@ -826,8 +948,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "855e956f9466e396c6ddf3bf137d05de0eb85602598cacb96f4ba7cdde3125e1"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -848,6 +974,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -890,7 +1024,7 @@ window.BU_TREINO_CICLO2_28210={
     "omissão"
    ],
    "s": "<p>Ser igual em <b>direitos</b> não obriga ninguém a ser igual no <b>jeito de viver</b>.</p>",
-   "r": "Igualdade formal ignora a diferença; direito à diferença a respeita. Procure as palavras língua, costume e identidade.\nFundamento: Constituição Federal, arts. 3º, IV, 5º, caput, e 231; doutrina do direito antidiscriminatório.",
+   "r": "Igualdade formal trata da igualdade perante a lei; direito à diferença destaca respeito à identidade e às particularidades culturais. Procure as palavras língua, costume e identidade.\nFundamento: Constituição Federal, arts. 3º, IV, 5º, caput, e 231; doutrina do direito antidiscriminatório.",
    "fundamentacao_legal": "Constituição Federal, arts. 3º, IV, 5º, caput, e 231; doutrina do direito antidiscriminatório.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -899,8 +1033,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "10b5e1e5517bd3884daab3cd9c70fbff8d77420ea794677f0eefd186e32783d4"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -921,6 +1059,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -972,8 +1118,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c5e174518857f14e05b9197c019e20ea295b2bb480e3e67b5ab579a070e9f5a0"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -994,6 +1144,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1036,7 +1194,7 @@ window.BU_TREINO_CICLO2_28210={
     "arquivamento"
    ],
    "s": "<p>O defensor disse \"não cabe ação\"? Você pode pedir que o caso seja <b>olhado de novo</b>.</p>",
-   "r": "Recusou? O pedido é revisto. A recusa é comunicada ao Defensor Público-Geral, que decide.\nFundamento: Lei Complementar Federal nº 80/1994, art. 4º-A, III; ver também o art. 4º, § 8º.",
+   "r": "Recusou? O pedido é revisto. Se o Defensor entender inexistir hipótese de atuação institucional, dará ciência imediata ao Defensor Público-Geral, que decidirá a controvérsia (art. 4º, § 8º).\nFundamento: Lei Complementar Federal nº 80/1994, art. 4º-A, III; ver também o art. 4º, § 8º.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 4º-A, III; ver também o art. 4º, § 8º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
@@ -1045,8 +1203,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "98c42c4a2edf28ba37e39346117093ed4a41ad6562448afb999d256c4482d89c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1067,6 +1229,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1085,7 +1255,7 @@ window.BU_TREINO_CICLO2_28210={
    "grupo": "basicas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Um servidor da Defensoria recebe, por aplicativo de mensagens, pedido de um vizinho do assistido para saber o endereço e a situação do processo de família. A conduta adequada é",
+   "e": "Um servidor da Defensoria recebe, por aplicativo de mensagens, pedido de um vizinho do assistido, sem autorização ou interesse jurídico demonstrado, para saber o endereço e a situação de processo de guarda de criança. A conduta adequada é",
    "o": [
     "informar apenas o endereço, por não ser dado do processo.",
     "negar as informações e preservar o sigilo do atendimento.",
@@ -1097,7 +1267,7 @@ window.BU_TREINO_CICLO2_28210={
    "x": [
     "Errada: o endereço é dado pessoal do assistido e também exige proteção.",
     "Correta: o terceiro não tem legitimidade, e o sigilo é dever do servidor.",
-    "Errada: processos de família correm, em regra, em segredo de justiça.",
+    "Errada: processos de guarda de crianças e adolescentes tramitam em segredo de justiça (art. 189, II).",
     "Errada: identificar-se não dá ao terceiro direito aos dados do assistido.",
     "Errada: consultar e divulgar dados sem finalidade de serviço viola o sigilo."
    ],
@@ -1108,7 +1278,7 @@ window.BU_TREINO_CICLO2_28210={
     "desde que o vizinho se identifique",
     "responder"
    ],
-   "s": "<p>Assunto do assistido só se trata com o <b>assistido</b> ou com quem o representa. Vizinho curioso fica sem resposta.</p>",
+   "s": "<p>Preserve os dados do assistido. O acesso só cabe a quem esteja legitimado, pelo canal adequado; eventual terceiro com interesse jurídico deve observar o art. 189, § 2º, do CPC.</p>",
    "r": "Pegadinha: a publicidade dos atos não alcança a intimidade do assistido. Desconfie das respostas que liberam \"só um pouquinho\".\nFundamento: Constituição Federal, art. 5º, X e LX; Código de Processo Civil, art. 189, II; Lei nº 1.762/1986, art. 149, V.",
    "fundamentacao_legal": "Constituição Federal, art. 5º, X e LX; Código de Processo Civil, art. 189, II; Lei nº 1.762/1986, art. 149, V.",
    "fontes_de_revisao": [
@@ -1120,8 +1290,12 @@ window.BU_TREINO_CICLO2_28210={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "53dad47ec3a42e8f4b8ed4f29de256740778b0552d28f6895965c49c0e078859"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1142,6 +1316,14 @@ window.BU_TREINO_CICLO2_28210={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md."
     }
    ]
   }

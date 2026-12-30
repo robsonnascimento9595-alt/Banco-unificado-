@@ -5,9 +5,9 @@ Questão inédita — IA — padrão FCC — direcionada à DPE-AM 2027. Autoria
 **1. D** — `dpe27-ciclo2-jur-claude-001` · Inclusão — desenho universal · P2 · intermediária (estimada)
 
 - (A) Errada: são recursos que promovem a funcionalidade da pessoa com deficiência.
-- (B) Errada: é o ajuste necessário em cada caso concreto.
+- (B) Errada: é ajuste necessário e adequado ao caso concreto, sem ônus desproporcional ou indevido.
 - (C) Errada: é obstáculo, não solução.
-- (D) Correta: é o conceito do art. 3º, II.
+- (D) Correta: é o conceito do art. 3º, II, que inclui recursos de tecnologia assistiva.
 - (E) Errada: são objetos existentes em vias e espaços públicos.
 
 "Para todos, sem adaptação" = desenho universal. "Ajuste em cada caso" = adaptação razoável.
@@ -17,7 +17,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm
 **2. A** — `dpe27-ciclo2-jur-claude-002` · Inclusão — tecnologia assistiva · P2 · básica (estimada)
 
 - (A) Correta: recurso que promove a funcionalidade, a autonomia e a inclusão.
-- (B) Errada: seria a concepção já pensada para uso de todos, sem recurso específico.
+- (B) Errada: é a concepção para uso de todos, inclusive com recursos assistivos; o caso descreve um desses recursos, não a concepção geral.
 - (C) Errada: refere-se à residência com apoio.
 - (D) Errada: barreira impede; o leitor de tela remove o impedimento.
 - (E) Errada: é a preferência no atendimento.
@@ -89,20 +89,20 @@ Fontes: https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm
 **8. B** — `dpe27-ciclo2-jur-claude-008` · Interseccionalidade · P2 · difícil (estimada)
 
 - (A) Errada: distribui posições por mérito, sem examinar a combinação de desigualdades.
-- (B) Correta: examina como diferentes formas de discriminação se cruzam e se reforçam.
+- (B) Correta: examina como formas de discriminação se cruzam e produzem obstáculos específicos, que não se explicam pela soma isolada dos fatores.
 - (C) Errada: é o tratamento idêntico perante a lei.
 - (D) Errada: é a presença de grupos em espaços de decisão.
 - (E) Errada: tratar todos de modo idêntico manteria os obstáculos invisíveis.
 
-Palavra-chave: "combinação de fatores". Pense em um cruzamento de ruas: quem está no meio recebe trânsito de todos os lados.
+Palavra-chave: "combinação de fatores". O cruzamento pode produzir uma barreira específica que não aparece ao examinar cada fator sozinho.
 Fundamento: Doutrina dos direitos humanos — interseccionalidade; em sentido próximo, Lei nº 12.288/2010, art. 1º, parágrafo único, III (desigualdade de gênero e raça).
 Fontes: https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm
 
 **9. E** — `dpe27-ciclo2-jur-claude-009` · Direito antidiscriminatório — LGBTQIAPN+ · P2 · difícil (estimada)
 
 - (A) Errada: o Tribunal reconheceu a omissão legislativa e fixou o enquadramento.
-- (B) Errada: o enquadramento é na lei do racismo.
-- (C) Errada: há responsabilização penal.
+- (B) Errada: o enquadramento é na lei do racismo, conforme os tipos penais aplicáveis.
+- (C) Errada: pode haver responsabilização penal, conforme a conduta.
 - (D) Errada: não é esse o enquadramento dado pelo Tribunal.
 - (E) Correta: na ADO 26 e no MI 4.733, o STF enquadrou-as na Lei nº 7.716/1989.
 
@@ -113,7 +113,7 @@ Fontes: https://legis.senado.leg.br/norma/31162585
 **10. B** — `dpe27-ciclo2-jur-claude-010` · Direito antidiscriminatório — identidade de gênero · P2 · difícil (estimada)
 
 - (A) Errada: o STF afastou a exigência de cirurgia.
-- (B) Correta: basta a manifestação de vontade, por via judicial ou administrativa.
+- (B) Correta: a manifestação de vontade permite a alteração por via judicial ou administrativa, observadas as formalidades pertinentes.
 - (C) Errada: a via administrativa é admitida e não se exige laudo.
 - (D) Errada: o Tribunal dispensou tratamentos hormonais.
 - (E) Errada: a alteração alcança o prenome e o gênero.
@@ -142,7 +142,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: não há reserva de vagas na situação.
 - (E) Errada: o órgão agiu para respeitar a cultura.
 
-Igualdade formal ignora a diferença; direito à diferença a respeita. Procure as palavras língua, costume e identidade.
+Igualdade formal trata da igualdade perante a lei; direito à diferença destaca respeito à identidade e às particularidades culturais. Procure as palavras língua, costume e identidade.
 Fundamento: Constituição Federal, arts. 3º, IV, 5º, caput, e 231; doutrina do direito antidiscriminatório.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -166,7 +166,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 - (D) Errada: a lei prevê a revisão da pretensão dentro da instituição.
 - (E) Errada: arquivar não é direito do assistido.
 
-Recusou? O pedido é revisto. A recusa é comunicada ao Defensor Público-Geral, que decide.
+Recusou? O pedido é revisto. Se o Defensor entender inexistir hipótese de atuação institucional, dará ciência imediata ao Defensor Público-Geral, que decidirá a controvérsia (art. 4º, § 8º).
 Fundamento: Lei Complementar Federal nº 80/1994, art. 4º-A, III; ver também o art. 4º, § 8º.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
@@ -174,7 +174,7 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
 - (A) Errada: o endereço é dado pessoal do assistido e também exige proteção.
 - (B) Correta: o terceiro não tem legitimidade, e o sigilo é dever do servidor.
-- (C) Errada: processos de família correm, em regra, em segredo de justiça.
+- (C) Errada: processos de guarda de crianças e adolescentes tramitam em segredo de justiça (art. 189, II).
 - (D) Errada: identificar-se não dá ao terceiro direito aos dados do assistido.
 - (E) Errada: consultar e divulgar dados sem finalidade de serviço viola o sigilo.
 

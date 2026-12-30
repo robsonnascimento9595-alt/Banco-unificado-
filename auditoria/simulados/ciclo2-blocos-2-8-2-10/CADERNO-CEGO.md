@@ -48,11 +48,11 @@ Quanto à fruição de benefícios decorrentes de ação afirmativa, a Lei nº 1
 
 A avaliação da deficiência, quando necessária, será, conforme a Lei nº 13.146/2015,
 
-(A) biopsicossocial, realizada por equipe.
-(B) médica, realizada por perito único.
+(A) biopsicossocial, realizada por equipe interdisciplinar.
+(B) exclusivamente médica, realizada por perito único.
 (C) biopsicossocial, realizada por perito único.
-(D) psicológica, realizada por junta médica.
-(E) médica, realizada por equipe hospitalar.
+(D) exclusivamente psicológica, realizada por junta médica.
+(E) exclusivamente médica, realizada por equipe hospitalar.
 
 **6.** `dpe27-ciclo2-jur-claude-006` · Conhecimentos Jurídicos e Institucionais
 
@@ -86,7 +86,7 @@ Um estudo da Defensoria mostra que mulheres negras com deficiência enfrentam ob
 
 **9.** `dpe27-ciclo2-jur-claude-009` · Conhecimentos Jurídicos e Institucionais
 
-Segundo o Supremo Tribunal Federal, até que sobrevenha lei específica do Congresso Nacional, as condutas homofóbicas e transfóbicas
+Segundo o Supremo Tribunal Federal, até que sobrevenha lei específica do Congresso Nacional, as condutas discriminatórias homofóbicas e transfóbicas que se ajustem aos tipos penais existentes
 
 (A) são atípicas, diante da reserva legal em matéria penal.
 (B) configuram apenas o crime de injúria simples.
@@ -96,7 +96,7 @@ Segundo o Supremo Tribunal Federal, até que sobrevenha lei específica do Congr
 
 **10.** `dpe27-ciclo2-jur-claude-010` · Conhecimentos Jurídicos e Institucionais
 
-Conforme o entendimento do Supremo Tribunal Federal, a alteração do prenome e do gênero no registro civil da pessoa transgênero
+Conforme o entendimento do Supremo Tribunal Federal, a alteração do prenome e do gênero no registro civil da pessoa transgênero maior de idade
 
 (A) exige a prévia realização de cirurgia de redesignação.
 (B) prescinde de cirurgia e pode ocorrer por via administrativa.
@@ -146,7 +146,7 @@ Conforme a Lei Complementar Federal nº 80/1994, na hipótese de recusa de atua�
 
 **15.** `dpe27-ciclo2-jur-claude-015` · Conhecimentos Jurídicos e Institucionais
 
-Um servidor da Defensoria recebe, por aplicativo de mensagens, pedido de um vizinho do assistido para saber o endereço e a situação do processo de família. A conduta adequada é
+Um servidor da Defensoria recebe, por aplicativo de mensagens, pedido de um vizinho do assistido, sem autorização ou interesse jurídico demonstrado, para saber o endereço e a situação de processo de guarda de criança. A conduta adequada é
 
 (A) informar apenas o endereço, por não ser dado do processo.
 (B) negar as informações e preservar o sigilo do atendimento.

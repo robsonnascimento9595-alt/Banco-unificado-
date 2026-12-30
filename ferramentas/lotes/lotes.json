@@ -121,6 +121,12 @@
    "data": "2026-12-29",
    "resultado": "gabarito confirmado",
    "observacao": "não substitui a revisão cruzada do ChatGPT"
+  },
+  "revisao": {
+   "revisor": "ChatGPT",
+   "data": "2026-12-29",
+   "parecer": "auditoria/simulados/ciclo2-blocos-2-8-2-10/PARECER-CHATGPT.md",
+   "pendentes": []
   }
  },
  "adm-dificil-1": {
