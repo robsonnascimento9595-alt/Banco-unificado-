@@ -149,5 +149,22 @@
    "resultado": "gabarito confirmado",
    "observacao": "não substitui a revisão cruzada do ChatGPT"
   }
+ },
+ "legislacao-dpe-2": {
+  "dado": "BU_TREINO_LEG_DPE2",
+  "prefixo": "leg2",
+  "titulo": "LC 01/1990, Lei 4.077/2014 e PPP · nível difícil",
+  "data": "2026-12-29",
+  "temas": {
+   "instlc01": "LC estadual 01/1990",
+   "inst4077": "Lei 4.077/2014",
+   "adppp": "Parcerias público-privadas"
+  },
+  "conferencia": {
+   "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
+   "data": "2026-12-29",
+   "resultado": "gabarito confirmado",
+   "observacao": "não substitui a revisão cruzada do ChatGPT"
+  }
  }
 }

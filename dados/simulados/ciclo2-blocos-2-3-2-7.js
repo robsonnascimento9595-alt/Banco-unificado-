@@ -560,8 +560,8 @@ window.BU_TREINO_CICLO2_2327={
     "",
     "Assembleia Legislativa"
    ],
-   "s": "<p>Governador → <b>DPG</b>. DPG → <b>Subdefensor</b>, <b>Corregedor</b> e <b>Ouvidor</b>.</p>",
-   "r": "Governador nomeia só o chefe (DPG). Os demais da cúpula são nomeados pelo próprio DPG.\nFundamento: Lei Complementar Federal nº 80/1994, art. 99, § 1º.",
+   "s": "<p><b>LC 80:</b> o DPG nomeia o Subdefensor.</p><p><b>LC 01 do Amazonas:</b> o Governador nomeia, por indicação do DPG.</p>",
+   "r": "Pela LC nº 80, o Governador nomeia o DPG, e o DPG nomeia os demais da cúpula. Cuidado: na LC Estadual nº 01/1990, art. 8º, § 2º, os Subdefensores são nomeados pelo Governador, por indicação do DPG. Veja qual lei o enunciado cita.\nFundamento: Lei Complementar Federal nº 80/1994, art. 99, § 1º.",
    "fundamentacao_legal": "Lei Complementar Federal nº 80/1994, art. 99, § 1º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
