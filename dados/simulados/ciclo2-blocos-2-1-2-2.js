@@ -5,10 +5,12 @@ window.BU_TREINO_CICLO2_2122={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -109,8 +111,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9374ad63e46c5f5820532e37cb18d56e165b50cd8455c4767c0773f0ca95125f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -131,6 +137,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -159,7 +173,7 @@ window.BU_TREINO_CICLO2_2122={
    ],
    "a": 1,
    "x": [
-    "Errada: é o desenho do processo futuro, já melhorado.",
+    "Errada: é o desenho do processo futuro desejado, proposto para implantação.",
     "Correta: é o retrato do processo como ele é no momento.",
     "Errada: é comparar-se com práticas de referência.",
     "Errada: é geração livre de ideias em grupo.",
@@ -180,8 +194,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "3be33dc69d4b2354deba6bc31dd40c18c53a212acef798a6d3446bf0adb7ae3c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -202,6 +220,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -251,8 +277,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1856d7e9a65a428473af6d86357f71953735c94a95260d9e2f4083174553fe1e"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -273,6 +303,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -322,8 +360,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "968835c97836cde871c298be93671035c763e7a22333ff6139564de2d42b5313"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -344,6 +386,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -386,15 +436,19 @@ window.BU_TREINO_CICLO2_2122={
     ""
    ],
    "s": "<p>Do maior para o menor: <b>Macro → Processo → Sub → Atividade → Tarefa</b>.</p>",
-   "r": "Pegadinha: atividade × tarefa. A atividade se divide em tarefas; a tarefa não se divide.\nFundamento: Doutrina administrativa — hierarquia: macroprocesso, processo, subprocesso, atividade e tarefa.",
+   "r": "Pegadinha: atividade × tarefa. Na hierarquia convencional cobrada, atividades se decompõem em tarefas, o nível mais detalhado entre as opções.\nFundamento: Doutrina administrativa — hierarquia: macroprocesso, processo, subprocesso, atividade e tarefa.",
    "fundamentacao_legal": "Doutrina administrativa — hierarquia: macroprocesso, processo, subprocesso, atividade e tarefa.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "23d8fe226b093d05478de5c2131a5b73c389acc92a326b7a517075458a8c0385"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -415,6 +469,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -464,8 +526,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "9216bca71f138e0e4484a93828cc68c927e927367e6b1d5e86b73b1615a5cfe1"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -486,6 +552,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -516,7 +590,7 @@ window.BU_TREINO_CICLO2_2122={
    "x": [
     "Errada: funcional agruparia por especialidade interna, como compras e pessoal.",
     "Errada: não há divisão por etapas de trabalho; e os polos seguem território.",
-    "Errada: polos são permanentes e definidos pelo território, sem prazo para terminar.",
+    "Errada: o critério informado para os polos é o território, não a reunião temporária de recursos para um projeto.",
     "Correta: os núcleos seguem o público atendido e os polos, o território.",
     "Errada: os critérios estão corretos, mas em ordem invertida."
    ],
@@ -535,8 +609,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "d34087f4d959a20cde253e8ee2c01c3cca800bfdd1c7fee9df3f2b8ae5bf2ee5"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -557,6 +635,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -598,8 +684,8 @@ window.BU_TREINO_CICLO2_2122={
     "delegação",
     "centralização"
    ],
-   "s": "<p>Des<b>CEN</b>tralização cria <b>EN</b>tidade. Des<b>CO</b>ncentração cria <b>Ó</b>rgão.</p>",
-   "r": "Teste único: nasceu outra pessoa jurídica? Sim = descentralização. Não, só novos órgãos = desconcentração.\nFundamento: Doutrina administrativa; Constituição Federal, art. 37, XIX.",
+   "s": "<p>Descentralização = <b>outra pessoa jurídica</b>. Desconcentração = <b>órgãos da mesma pessoa jurídica</b>.</p>",
+   "r": "Descentralização: execução por outra pessoa jurídica, criada ou já existente (por delegação, por exemplo). Desconcentração: distribuição interna de competências entre órgãos da mesma pessoa jurídica.\nFundamento: Doutrina administrativa; Constituição Federal, art. 37, XIX.",
    "fundamentacao_legal": "Doutrina administrativa; Constituição Federal, art. 37, XIX.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -608,8 +694,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "01ebf89fc8e8fc23304e011ae4eba16f9a228e77fedc4891fc7c6ed64c1164bd"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -630,6 +720,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -648,11 +746,11 @@ window.BU_TREINO_CICLO2_2122={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "Segundo a Constituição Federal, somente por lei específica poderá ser criada",
+   "e": "Conforme o art. 37, XIX, da Constituição Federal, dentre as entidades abaixo, a que é criada diretamente por lei específica, e não meramente autorizada por lei, é",
    "o": [
     "a sociedade de economia mista.",
     "a empresa pública.",
-    "a fundação.",
+    "a fundação pública de direito privado.",
     "a subsidiária de empresa pública.",
     "a autarquia."
    ],
@@ -660,19 +758,19 @@ window.BU_TREINO_CICLO2_2122={
    "x": [
     "Errada: a lei específica autoriza a sua instituição, não a cria diretamente.",
     "Errada: a lei específica autoriza a sua instituição.",
-    "Errada: a lei específica autoriza a instituição, e lei complementar define as áreas de atuação.",
+    "Errada: a lei específica autoriza sua instituição; lei complementar define as áreas de atuação das fundações.",
     "Errada: depende de autorização legislativa, conforme o art. 37, XX.",
-    "Correta: o art. 37, XIX, reserva à autarquia a criação direta pela lei específica."
+    "Correta: a autarquia é criada diretamente por lei específica, conforme o art. 37, XIX. Fundação pública de direito público tem natureza autárquica e também é criada diretamente por lei."
    ],
    "err": [
     "sociedade de economia mista",
     "empresa pública",
-    "fundação",
+    "fundação pública de direito privado",
     "subsidiária",
     ""
    ],
-   "s": "<p>Autarquia: a <b>lei cria</b> e pronto. Empresa pública, economia mista e fundação: a <b>lei autoriza</b> e depois ainda é preciso instituir.</p>",
-   "r": "Pegadinha: criada × autorizada. A lei cria a autarquia; para as demais entidades, a lei autoriza a instituição.\nFundamento: Constituição Federal, art. 37, XIX e XX.",
+   "s": "<p>Autarquia e fundação pública de direito público: a <b>lei cria</b>. Empresa pública, economia mista e fundação pública de direito privado: a <b>lei autoriza</b>.</p>",
+   "r": "Lei específica cria autarquia e fundação pública de direito público (autárquica). Para empresa pública, sociedade de economia mista e fundação pública de direito privado, autoriza a instituição.\nFundamento: Constituição Federal, art. 37, XIX e XX.",
    "fundamentacao_legal": "Constituição Federal, art. 37, XIX e XX.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -681,8 +779,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e8a6111d5388fe51a81b6d61e8d412ae771129b0fde5b48f811dc16fc900df35"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -703,6 +805,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -752,8 +862,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "a94ab9c5d9169b4b160489d6424e9a503b0b9fca47f79de7f460027916c0c7bf"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -774,6 +888,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -823,8 +945,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "2da1ddf11d4d6369b4074662d2e761ba3c3bb4f44b700f2447f03ee9437109ce"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -845,6 +971,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -886,8 +1020,8 @@ window.BU_TREINO_CICLO2_2122={
     "cinco anos",
     "três anos"
    ],
-   "s": "<p>Papel acaba: <b>consumo</b>. Mesa dura mais de <b>2 anos</b>: <b>permanente</b>, ganha plaqueta.</p>",
-   "r": "Troca de número. Guarde: permanente = mais de 2 anos.\nFundamento: Lei nº 4.320/1964, art. 15, § 2º.",
+   "s": "<p>Na literalidade da Lei 4.320: permanente = duração <b>superior a dois anos</b>.</p>",
+   "r": "Pela regra temporal expressa do art. 15, § 2º: duração superior a dois anos. Na classificação prática existem outros critérios, além da durabilidade.\nFundamento: Lei nº 4.320/1964, art. 15, § 2º.",
    "fundamentacao_legal": "Lei nº 4.320/1964, art. 15, § 2º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
@@ -896,8 +1030,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5bef188e0fcce57e744786c85a2ba91e25461808e4eef7abffa3056e31457c69"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -918,6 +1056,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -949,7 +1095,7 @@ window.BU_TREINO_CICLO2_2122={
     "Errada: a lei adota a média ponderada das compras.",
     "Correta: é o critério do art. 106, III.",
     "Errada: a lei não usa a última compra isolada.",
-    "Errada: seria lógica de PEPS, não adotada pela lei.",
+    "Errada: a lei exige média ponderada, não o preço isolado das primeiras aquisições.",
     "Errada: é critério para débitos, créditos e títulos de renda."
    ],
    "err": [
@@ -959,8 +1105,8 @@ window.BU_TREINO_CICLO2_2122={
     "primeiras compras",
     "valor nominal"
    ],
-   "s": "<p>Comprou papel a R$ 20 e depois a R$ 30? A lei manda usar a <b>média ponderada</b>, nem o mais barato nem o mais caro.</p>",
-   "r": "Almoxarifado = média. As opções de primeira ou última compra são PEPS e UEPS disfarçados.\nFundamento: Lei nº 4.320/1964, art. 106, III.",
+   "s": "<p>10 unidades a R$ 20 e 20 a R$ 30: média ponderada = (200 + 600) ÷ 30 = <b>R$ 26,67</b> por unidade, aproximadamente.</p>",
+   "r": "Lei 4.320, art. 106, III: média ponderada pelo número de unidades compradas. PEPS e UEPS são métodos de valoração de saídas por ordem de entrada, distintos de usar apenas um preço.\nFundamento: Lei nº 4.320/1964, art. 106, III.",
    "fundamentacao_legal": "Lei nº 4.320/1964, art. 106, III.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
@@ -969,8 +1115,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "97a5164d08f9ca1f70c02f53beea85e0758ff368cef06467c7d9817dc3017bd4"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -991,6 +1141,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1009,7 +1167,7 @@ window.BU_TREINO_CICLO2_2122={
    "grupo": "especificas",
    "prioridade": "P2",
    "dificuldade": "intermediária (estimada)",
-   "e": "Na classificação XYZ, um material sem similar disponível, cuja falta paralisa o serviço, embora tenha baixo valor de consumo, pertence à classe",
+   "e": "Na classificação XYZ por criticidade, um material sem similar disponível, cuja falta paralisa o serviço, embora tenha baixo valor de consumo, pertence à classe",
    "o": [
     "X, por ser de fácil substituição.",
     "Y, por ser de média criticidade.",
@@ -1040,8 +1198,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "911e8c345b820ea288dfc214951ec3944d4b65096290818ece8becf407e7cbf7"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1062,6 +1224,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1080,7 +1250,7 @@ window.BU_TREINO_CICLO2_2122={
    "grupo": "especificas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "No último ano, um almoxarifado consumiu: 2.000 canetas a R$ 1,00; 10 toners a R$ 300,00; 200 resmas de papel a R$ 25,00; 2 cadeiras a R$ 900,00; e 3.000 clipes a R$ 0,10. Na curva ABC, o primeiro item da ordenação será",
+   "e": "No último ano, um almoxarifado registrou as seguintes saídas para utilização: 2.000 canetas a R$ 1,00; 10 toners a R$ 300,00; 200 resmas de papel a R$ 25,00; 2 cadeiras a R$ 900,00; e 3.000 clipes a R$ 0,10. Na curva ABC, o primeiro item da ordenação será",
    "o": [
     "o papel, com valor de R$ 5.000,00.",
     "a cadeira, com o maior preço unitário.",
@@ -1111,8 +1281,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4098b5d3014314def9d89b5c9608ca631aea52d2ed6282b8ba3e38030adef874"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1133,6 +1307,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1174,16 +1356,20 @@ window.BU_TREINO_CICLO2_2122={
     "12 vezes e 1 mês",
     "5 vezes"
    ],
-   "s": "<p>1) 1.200 ÷ 200 = <b>6</b>: o estoque se renovou 6 vezes.</p><p>2) 12 meses ÷ 6 = <b>2 meses</b>: cada estoque dura 2 meses.</p><p>Conferindo: gasta 100 por mês, tem 200. Dura 2 meses. ✔</p>",
-   "r": "Giro = consumo ÷ estoque médio. Cobertura = meses ÷ giro. A FCC costuma pôr os dois números certos na ordem errada.\nFundamento: Doutrina administrativa — indicadores de estoque: giro e cobertura.",
+   "s": "<p>1) 1.200 ÷ 200 = <b>6</b>: o estoque se renovou 6 vezes.</p><p>2) 12 meses ÷ 6 = <b>2 meses</b>: a cobertura média é de 2 meses.</p><p>Conferindo: consumo médio de 100 unidades por mês; estoque médio de 200. Cobertura média: 2 meses.</p>",
+   "r": "Giro = consumo ÷ estoque médio. Cobertura média no mesmo período = duração do período ÷ giro, ou estoque médio ÷ consumo médio mensal. Confira a ordem pedida.\nFundamento: Doutrina administrativa — indicadores de estoque: giro e cobertura.",
    "fundamentacao_legal": "Doutrina administrativa — indicadores de estoque: giro e cobertura.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "92855836246429ea1e7025e1eaaba0b03cec06bd289bc73ce0a251ea38095bef"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1204,6 +1390,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1222,7 +1416,7 @@ window.BU_TREINO_CICLO2_2122={
    "grupo": "especificas",
    "prioridade": "P3",
    "dificuldade": "intermediária (estimada)",
-   "e": "O lote econômico de compra corresponde à quantidade adquirida que",
+   "e": "No modelo clássico do lote econômico de compra, com demanda estável e custo unitário constante, a quantidade ótima é aquela que",
    "o": [
     "zera o custo de armazenagem dos materiais.",
     "garante o maior desconto do fornecedor.",
@@ -1232,9 +1426,9 @@ window.BU_TREINO_CICLO2_2122={
    ],
    "a": 2,
    "x": [
-    "Errada: sempre há custo para manter material guardado.",
+    "Errada: o modelo equilibra custos de pedir e manter estoque, não procura zerar armazenagem.",
     "Errada: comprar mais para ter desconto pode elevar a armazenagem.",
-    "Correta: equilibra o custo de pedir e o de armazenar.",
+    "Correta: minimiza a soma dos custos relevantes de reposição e manutenção dos estoques, dadas as hipóteses do modelo.",
     "Errada: a reserva para imprevistos é outra decisão.",
     "Errada: o lote orienta quanto pedir em cada compra."
    ],
@@ -1253,8 +1447,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "fb1ef2e623d530bf688846ddebe0885ee6307eb40ab04c3fa105a3a4001399e0"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1275,6 +1473,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1295,7 +1501,7 @@ window.BU_TREINO_CICLO2_2122={
    "dificuldade": "intermediária (estimada)",
    "e": "No sistema de localização livre de materiais no almoxarifado,",
    "o": [
-    "o item ocupa qualquer espaço que esteja vago.",
+    "o item ocupa um espaço vago compatível.",
     "cada item possui lugar previamente reservado.",
     "há maior ociosidade dos espaços disponíveis.",
     "o registro do endereço do item é dispensado.",
@@ -1305,7 +1511,7 @@ window.BU_TREINO_CICLO2_2122={
    "x": [
     "Correta: aproveita melhor o espaço, mas exige controle rigoroso do endereço.",
     "Errada: é característica da localização fixa.",
-    "Errada: a ociosidade é maior na localização fixa.",
+    "Errada: a localização livre tende a reduzir a ociosidade em relação à fixa.",
     "Errada: sem lugar próprio, o registro é ainda mais necessário.",
     "Errada: valor é critério da curva ABC, não do sistema de localização."
    ],
@@ -1316,16 +1522,20 @@ window.BU_TREINO_CICLO2_2122={
     "dispensado",
     "valor"
    ],
-   "s": "<p>Vaga marcada no estacionamento = <b>fixa</b>. Estacionar onde tiver vaga = <b>livre</b>, mas anote onde deixou.</p>",
-   "r": "Livre = melhor espaço, mais controle. Fixa = mais fácil de achar, mais espaço vazio.\nFundamento: Doutrina administrativa — localização fixa e livre.",
+   "s": "<p>Vaga marcada no estacionamento = <b>fixa</b>. Estacionar em vaga livre compatível = <b>livre</b>, mas anote onde deixou.</p>",
+   "r": "Livre = melhor espaço, mais controle. Fixa = endereço predeterminado; tende a reservar mais espaço.\nFundamento: Doutrina administrativa — localização fixa e livre.",
    "fundamentacao_legal": "Doutrina administrativa — localização fixa e livre.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6eb07b59ad5fcf9bdb00309fb8f916bcb63952b9e399bf0498823a4978c49e63"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1346,6 +1556,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1395,8 +1613,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6c1099e8c834a429d839d378431af73bd05940e25b5231d9cd1818bf0b79fe0e"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1417,6 +1639,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1435,7 +1665,7 @@ window.BU_TREINO_CICLO2_2122={
    "grupo": "especificas",
    "prioridade": "P3",
    "dificuldade": "difícil (estimada)",
-   "e": "Um almoxarifado recebeu 10 caixas a R$ 10,00 cada e, depois, 10 caixas a R$ 20,00 cada. Em seguida, forneceu 12 caixas. Pelo método PEPS, o valor da saída é de",
+   "e": "Em um exercício de controle de estoques de uma empresa privada, um almoxarifado recebeu 10 caixas a R$ 10,00 cada e, depois, 10 caixas a R$ 20,00 cada. Em seguida, forneceu 12 caixas. Pelo método PEPS, o valor da saída é de",
    "o": [
     "R$ 120,00.",
     "R$ 140,00.",
@@ -1459,15 +1689,19 @@ window.BU_TREINO_CICLO2_2122={
     "R$ 240,00"
    ],
    "s": "<p>1) Saem as <b>10 antigas</b>: 10 × 10 = 100.</p><p>2) Faltam <b>2</b>, das novas: 2 × 20 = 40.</p><p>3) 100 + 40 = <b>140</b>.</p>",
-   "r": "Cada método tem uma alternativa preparada. Esgote o lote antigo antes de passar ao novo.\nFundamento: Doutrina administrativa — método PEPS (primeiro que entra, primeiro que sai).",
+   "r": "PEPS: esgote o lote antigo antes do novo. Não confunda com a regra de avaliação dos bens de almoxarifado da Lei 4.320/1964, art. 106, III (média ponderada).\nFundamento: Doutrina administrativa — método PEPS (primeiro que entra, primeiro que sai).",
    "fundamentacao_legal": "Doutrina administrativa — método PEPS (primeiro que entra, primeiro que sai).",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "b3d8b97c456c476d09d0e8c2b6bd0798ace9a23f09046d6ec1d2edb8a3379e96"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1488,6 +1722,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1537,8 +1779,12 @@ window.BU_TREINO_CICLO2_2122={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "96fa5a40d60a7d9f408e1f27cdcbfdc96fedcb5933401dc38e7eee7d063d6000"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1559,6 +1805,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1589,7 +1843,7 @@ window.BU_TREINO_CICLO2_2122={
    "x": [
     "Errada: é a conferência física dos bens existentes.",
     "Errada: é a transferência do domínio do bem.",
-    "Errada: é a perda de valor pelo uso ou tempo.",
+    "Errada: é a apropriação sistemática da perda de valor depreciável ao longo da vida útil.",
     "Errada: é a retirada do bem do patrimônio.",
     "Correta: registra e identifica individualmente o bem."
    ],
@@ -1600,16 +1854,20 @@ window.BU_TREINO_CICLO2_2122={
     "baixa",
     ""
    ],
-   "s": "<p>É a <b>plaquinha numerada</b> colada na mesa do órgão.</p>",
-   "r": "Não confunda com o tombamento histórico do Direito Administrativo. Aqui, tombar é dar número.\nFundamento: Doutrina administrativa — administração patrimonial.",
+   "s": "<p>Tombamento patrimonial = <b>registro e identificação</b> individual do bem, por exemplo, com plaqueta ou etiqueta.</p>",
+   "r": "Não confunda com o tombamento histórico do Direito Administrativo. Aqui, tombar é incorporar e identificar o bem no controle patrimonial.\nFundamento: Doutrina administrativa — administração patrimonial.",
    "fundamentacao_legal": "Doutrina administrativa — administração patrimonial.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "24a6242f551da470784f299fd33105a857136c0378797c87549c51989946dee3"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1630,6 +1888,14 @@ window.BU_TREINO_CICLO2_2122={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/ciclo2-blocos-2-1-2-2/PARECER-CHATGPT.md."
     }
    ]
   }

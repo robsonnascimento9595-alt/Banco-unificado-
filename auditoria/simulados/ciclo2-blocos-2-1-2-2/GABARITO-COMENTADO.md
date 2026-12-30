@@ -15,7 +15,7 @@ Fundamento: Doutrina administrativa — gestão de processos: processos primári
 
 **2. B** — `dpe27-ciclo2-adm-claude-002` · Ciclo BPM — estado atual e estado futuro · P2 · intermediária (estimada)
 
-- (A) Errada: é o desenho do processo futuro, já melhorado.
+- (A) Errada: é o desenho do processo futuro desejado, proposto para implantação.
 - (B) Correta: é o retrato do processo como ele é no momento.
 - (C) Errada: é comparar-se com práticas de referência.
 - (D) Errada: é geração livre de ideias em grupo.
@@ -54,7 +54,7 @@ Fundamento: Doutrina administrativa — fluxograma: símbolos.
 - (D) Errada: fica logo abaixo do macroprocesso.
 - (E) Correta: é a menor divisão do trabalho.
 
-Pegadinha: atividade × tarefa. A atividade se divide em tarefas; a tarefa não se divide.
+Pegadinha: atividade × tarefa. Na hierarquia convencional cobrada, atividades se decompõem em tarefas, o nível mais detalhado entre as opções.
 Fundamento: Doutrina administrativa — hierarquia: macroprocesso, processo, subprocesso, atividade e tarefa.
 
 **6. A** — `dpe27-ciclo2-adm-claude-006` · Estrutura linha-staff · P2 · intermediária (estimada)
@@ -72,7 +72,7 @@ Fundamento: Doutrina administrativa — estrutura linha-staff.
 
 - (A) Errada: funcional agruparia por especialidade interna, como compras e pessoal.
 - (B) Errada: não há divisão por etapas de trabalho; e os polos seguem território.
-- (C) Errada: polos são permanentes e definidos pelo território, sem prazo para terminar.
+- (C) Errada: o critério informado para os polos é o território, não a reunião temporária de recursos para um projeto.
 - (D) Correta: os núcleos seguem o público atendido e os polos, o território.
 - (E) Errada: os critérios estão corretos, mas em ordem invertida.
 
@@ -87,7 +87,7 @@ Fundamento: Doutrina administrativa — critérios de departamentalização.
 - (D) Errada: a divisão interna de órgão, sem nova pessoa jurídica, é desconcentração.
 - (E) Errada: centralizar é o próprio ente executar por seus órgãos.
 
-Teste único: nasceu outra pessoa jurídica? Sim = descentralização. Não, só novos órgãos = desconcentração.
+Descentralização: execução por outra pessoa jurídica, criada ou já existente (por delegação, por exemplo). Desconcentração: distribuição interna de competências entre órgãos da mesma pessoa jurídica.
 Fundamento: Doutrina administrativa; Constituição Federal, art. 37, XIX.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -95,11 +95,11 @@ Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
 - (A) Errada: a lei específica autoriza a sua instituição, não a cria diretamente.
 - (B) Errada: a lei específica autoriza a sua instituição.
-- (C) Errada: a lei específica autoriza a instituição, e lei complementar define as áreas de atuação.
+- (C) Errada: a lei específica autoriza sua instituição; lei complementar define as áreas de atuação das fundações.
 - (D) Errada: depende de autorização legislativa, conforme o art. 37, XX.
-- (E) Correta: o art. 37, XIX, reserva à autarquia a criação direta pela lei específica.
+- (E) Correta: a autarquia é criada diretamente por lei específica, conforme o art. 37, XIX. Fundação pública de direito público tem natureza autárquica e também é criada diretamente por lei.
 
-Pegadinha: criada × autorizada. A lei cria a autarquia; para as demais entidades, a lei autoriza a instituição.
+Lei específica cria autarquia e fundação pública de direito público (autárquica). Para empresa pública, sociedade de economia mista e fundação pública de direito privado, autoriza a instituição.
 Fundamento: Constituição Federal, art. 37, XIX e XX.
 Fontes: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
@@ -133,7 +133,7 @@ Fundamento: Doutrina administrativa — gestão por processos, visão horizontal
 - (D) Errada: o prazo legal é menor.
 - (E) Errada: o prazo legal é menor.
 
-Troca de número. Guarde: permanente = mais de 2 anos.
+Pela regra temporal expressa do art. 15, § 2º: duração superior a dois anos. Na classificação prática existem outros critérios, além da durabilidade.
 Fundamento: Lei nº 4.320/1964, art. 15, § 2º.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/l4320.htm
 
@@ -142,10 +142,10 @@ Fontes: https://www.planalto.gov.br/ccivil_03/leis/l4320.htm
 - (A) Errada: a lei adota a média ponderada das compras.
 - (B) Correta: é o critério do art. 106, III.
 - (C) Errada: a lei não usa a última compra isolada.
-- (D) Errada: seria lógica de PEPS, não adotada pela lei.
+- (D) Errada: a lei exige média ponderada, não o preço isolado das primeiras aquisições.
 - (E) Errada: é critério para débitos, créditos e títulos de renda.
 
-Almoxarifado = média. As opções de primeira ou última compra são PEPS e UEPS disfarçados.
+Lei 4.320, art. 106, III: média ponderada pelo número de unidades compradas. PEPS e UEPS são métodos de valoração de saídas por ordem de entrada, distintos de usar apenas um preço.
 Fundamento: Lei nº 4.320/1964, art. 106, III.
 Fontes: https://www.planalto.gov.br/ccivil_03/leis/l4320.htm
 
@@ -179,14 +179,14 @@ Fundamento: Doutrina administrativa — curva ABC: valor de consumo = quantidade
 - (D) Errada: exigiria estoque médio de 100 unidades.
 - (E) Errada: 1.200 ÷ 200 = 6, não 5.
 
-Giro = consumo ÷ estoque médio. Cobertura = meses ÷ giro. A FCC costuma pôr os dois números certos na ordem errada.
+Giro = consumo ÷ estoque médio. Cobertura média no mesmo período = duração do período ÷ giro, ou estoque médio ÷ consumo médio mensal. Confira a ordem pedida.
 Fundamento: Doutrina administrativa — indicadores de estoque: giro e cobertura.
 
 **17. C** — `dpe27-ciclo2-adm-claude-017` · Lote econômico de compra · P3 · intermediária (estimada)
 
-- (A) Errada: sempre há custo para manter material guardado.
+- (A) Errada: o modelo equilibra custos de pedir e manter estoque, não procura zerar armazenagem.
 - (B) Errada: comprar mais para ter desconto pode elevar a armazenagem.
-- (C) Correta: equilibra o custo de pedir e o de armazenar.
+- (C) Correta: minimiza a soma dos custos relevantes de reposição e manutenção dos estoques, dadas as hipóteses do modelo.
 - (D) Errada: a reserva para imprevistos é outra decisão.
 - (E) Errada: o lote orienta quanto pedir em cada compra.
 
@@ -197,11 +197,11 @@ Fundamento: Doutrina administrativa — lote econômico de compra.
 
 - (A) Correta: aproveita melhor o espaço, mas exige controle rigoroso do endereço.
 - (B) Errada: é característica da localização fixa.
-- (C) Errada: a ociosidade é maior na localização fixa.
+- (C) Errada: a localização livre tende a reduzir a ociosidade em relação à fixa.
 - (D) Errada: sem lugar próprio, o registro é ainda mais necessário.
 - (E) Errada: valor é critério da curva ABC, não do sistema de localização.
 
-Livre = melhor espaço, mais controle. Fixa = mais fácil de achar, mais espaço vazio.
+Livre = melhor espaço, mais controle. Fixa = endereço predeterminado; tende a reservar mais espaço.
 Fundamento: Doutrina administrativa — localização fixa e livre.
 
 **19. D** — `dpe27-ciclo2-adm-claude-019` · Recebimento de materiais · P3 · intermediária (estimada)
@@ -223,7 +223,7 @@ Fundamento: Doutrina administrativa — etapas do recebimento de materiais.
 - (D) Errada: é o resultado do UEPS: 10 × 20 + 2 × 10.
 - (E) Errada: cobra as 12 caixas a R$ 20,00.
 
-Cada método tem uma alternativa preparada. Esgote o lote antigo antes de passar ao novo.
+PEPS: esgote o lote antigo antes do novo. Não confunda com a regra de avaliação dos bens de almoxarifado da Lei 4.320/1964, art. 106, III (média ponderada).
 Fundamento: Doutrina administrativa — método PEPS (primeiro que entra, primeiro que sai).
 
 **21. B** — `dpe27-ciclo2-adm-claude-021` · Patrimônio — inventário e carga · P3 · intermediária (estimada)
@@ -241,9 +241,9 @@ Fundamento: Doutrina administrativa — tipos de inventário patrimonial.
 
 - (A) Errada: é a conferência física dos bens existentes.
 - (B) Errada: é a transferência do domínio do bem.
-- (C) Errada: é a perda de valor pelo uso ou tempo.
+- (C) Errada: é a apropriação sistemática da perda de valor depreciável ao longo da vida útil.
 - (D) Errada: é a retirada do bem do patrimônio.
 - (E) Correta: registra e identifica individualmente o bem.
 
-Não confunda com o tombamento histórico do Direito Administrativo. Aqui, tombar é dar número.
+Não confunda com o tombamento histórico do Direito Administrativo. Aqui, tombar é incorporar e identificar o bem no controle patrimonial.
 Fundamento: Doutrina administrativa — administração patrimonial.
