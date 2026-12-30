@@ -1,26 +1,26 @@
 # jinc | Inclusão — desenho universal | P2 | intermediária
 E: De acordo com a Lei nº 13.146/2015, a concepção de produtos, ambientes, programas e serviços a serem usados por todas as pessoas, sem necessidade de adaptação ou de projeto específico, corresponde ao conceito de
 - tecnologia assistiva. || tecnologia assistiva || são recursos que promovem a funcionalidade da pessoa com deficiência.
-- adaptação razoável. || adaptação razoável || é o ajuste necessário em cada caso concreto.
+- adaptação razoável. || adaptação razoável || é ajuste necessário e adequado ao caso concreto, sem ônus desproporcional ou indevido.
 - barreira atitudinal. || barreira || é obstáculo, não solução.
-+ desenho universal. || é o conceito do art. 3º, II.
++ desenho universal. || é o conceito do art. 3º, II, que inclui recursos de tecnologia assistiva.
 - mobiliário urbano. || mobiliário urbano || são objetos existentes em vias e espaços públicos.
 L: Lei nº 13.146/2015, art. 3º, II.
 F: l13146
 T: "Para todos, sem adaptação" = desenho universal. "Ajuste em cada caso" = adaptação razoável.
-S: <p>Porta larga desde a construção = <b>desenho universal</b>. Pôr rampa depois porque chegou um colega cadeirante = <b>adaptação razoável</b>.</p>
+S: <p>Porta larga desde a construção = <b>desenho universal</b>. Ajustar um posto de trabalho às necessidades de um colega, sem ônus desproporcional = <b>adaptação razoável</b>.</p>
 
 # jinc | Inclusão — tecnologia assistiva | P2 | básica
 E: A Defensoria fornece a um servidor cego programa leitor de tela, para que ele trabalhe com autonomia. Segundo a Lei nº 13.146/2015, o recurso caracteriza-se como
 + tecnologia assistiva. || recurso que promove a funcionalidade, a autonomia e a inclusão.
-- desenho universal. || desenho universal || seria a concepção já pensada para uso de todos, sem recurso específico.
+- desenho universal. || desenho universal || é a concepção para uso de todos, inclusive com recursos assistivos; o caso descreve um desses recursos, não a concepção geral.
 - moradia inclusiva. || moradia inclusiva || refere-se à residência com apoio.
 - barreira tecnológica. || barreira || barreira impede; o leitor de tela remove o impedimento.
 - atendimento prioritário. || atendimento prioritário || é a preferência no atendimento.
 L: Lei nº 13.146/2015, art. 3º, III.
 F: l13146
 T: Recurso, equipamento ou programa que dá autonomia à pessoa com deficiência = tecnologia assistiva.
-S: <p>Cadeira de rodas, bengala, leitor de tela, aparelho auditivo: tudo que <b>ajuda a pessoa a fazer</b>.</p>
+S: <p>Cadeira de rodas, bengala, leitor de tela, aparelho auditivo: recursos que <b>promovem funcionalidade e autonomia</b>.</p>
 
 # jinc | Inclusão — barreiras | P2 | intermediária
 E: Um servidor deixa de oferecer curso a um colega com deficiência por presumir, sem consultá-lo, que ele não conseguiria acompanhar as aulas. Nos termos da Lei nº 13.146/2015, trata-se de barreira
@@ -32,7 +32,7 @@ E: Um servidor deixa de oferecer curso a um colega com deficiência por presumir
 L: Lei nº 13.146/2015, art. 3º, IV, "e".
 F: l13146
 T: Não havia obstáculo físico nem de comunicação: o obstáculo foi o preconceito do colega.
-S: <p>Às vezes a barreira não é o degrau, é a <b>cabeça</b> das pessoas. Isso é barreira <b>atitudinal</b>.</p>
+S: <p>Às vezes a barreira não é o degrau, é uma <b>atitude preconceituosa</b>. Isso é barreira <b>atitudinal</b>.</p>
 
 # jinc | Inclusão — ações afirmativas | P2 | difícil
 E: Quanto à fruição de benefícios decorrentes de ação afirmativa, a Lei nº 13.146/2015 estabelece que a pessoa com deficiência
@@ -48,15 +48,15 @@ S: <p>A vaga reservada existe para quem <b>quiser</b> usar. Ninguém é obrigado
 
 # jinc | Inclusão — avaliação da deficiência | P2 | difícil
 E: A avaliação da deficiência, quando necessária, será, conforme a Lei nº 13.146/2015,
-+ biopsicossocial, realizada por equipe. || será biopsicossocial, por equipe multiprofissional e interdisciplinar.
-- médica, realizada por perito único. || médica || o modelo exclusivamente médico foi superado.
++ biopsicossocial, realizada por equipe interdisciplinar. || será biopsicossocial, por equipe multiprofissional e interdisciplinar.
+- exclusivamente médica, realizada por perito único. || médica || o modelo exclusivamente médico foi superado.
 - biopsicossocial, realizada por perito único. || perito único || a lei exige equipe multiprofissional e interdisciplinar.
-- psicológica, realizada por junta médica. || psicológica || o fator psicológico é só um dos considerados.
-- médica, realizada por equipe hospitalar. || médica || a avaliação também considera fatores sociais e restrição de participação.
+- exclusivamente psicológica, realizada por junta médica. || psicológica || o fator psicológico é só um dos considerados.
+- exclusivamente médica, realizada por equipe hospitalar. || médica || a avaliação também considera fatores sociais e restrição de participação.
 L: Lei nº 13.146/2015, art. 2º, § 1º.
 F: l13146
 T: São duas peças: o tipo (biopsicossocial) e quem faz (equipe). As erradas trocam uma delas.
-S: <p><b>Bio</b> (corpo) + <b>psico</b> (mente) + <b>social</b> (barreiras do meio). Três olhares pedem uma <b>equipe</b>.</p>
+S: <p><b>Bio</b> (corpo) + <b>psico</b> (mente) + <b>social</b> (barreiras do meio). A equipe é <b>multiprofissional e interdisciplinar</b>: avalia impedimentos nas funções e estruturas do corpo, fatores socioambientais, psicológicos e pessoais, limitações de atividades e restrições de participação.</p>
 
 # jinc | Equidade racial — população negra | P2 | intermediária
 E: Segundo o Estatuto da Igualdade Racial, considera-se população negra o conjunto de pessoas que se
@@ -68,7 +68,7 @@ E: Segundo o Estatuto da Igualdade Racial, considera-se população negra o conj
 L: Lei nº 12.288/2010, art. 1º, parágrafo único, IV.
 F: l12288
 T: São duas palavras para conferir: "autodeclaram" e "pretas e pardas".
-S: <p>É a resposta que a própria pessoa dá ao <b>IBGE</b>: preta ou parda.</p>
+S: <p>É a autodeclaração como <b>preta ou parda</b>, conforme o quesito cor ou raça do IBGE, ou autodefinição análoga. Não se confunda a definição legal com procedimentos de verificação em ações afirmativas.</p>
 
 # jinc | Equidade racial — ações afirmativas | P2 | intermediária
 E: De acordo com o Estatuto da Igualdade Racial, ações afirmativas são programas e medidas especiais adotados
@@ -80,43 +80,43 @@ E: De acordo com o Estatuto da Igualdade Racial, ações afirmativas são progra
 L: Lei nº 12.288/2010, art. 1º, parágrafo único, VI.
 F: l12288
 T: Pegadinha: achar que só o governo faz ação afirmativa. A empresa que cria programa de estágio para jovens negros também faz.
-S: <p>Cota na universidade pública e programa de trainee em empresa: os <b>dois</b> são ação afirmativa.</p>
+S: <p>Cota na universidade pública e programa de trainee para jovens negros, destinado a corrigir desigualdades raciais: os <b>dois</b> são ações afirmativas.</p>
 
 # jinc | Interseccionalidade | P2 | difícil
 E: Um estudo da Defensoria mostra que mulheres negras com deficiência enfrentam obstáculos que não se explicam pela análise isolada de gênero, de raça ou de deficiência. A abordagem que considera a combinação desses fatores é conhecida como
 - meritocracia. || meritocracia || distribui posições por mérito, sem examinar a combinação de desigualdades.
-+ interseccionalidade. || examina como diferentes formas de discriminação se cruzam e se reforçam.
++ interseccionalidade. || examina como formas de discriminação se cruzam e produzem obstáculos específicos, que não se explicam pela soma isolada dos fatores.
 - igualdade formal. || igualdade formal || é o tratamento idêntico perante a lei.
 - representatividade. || representatividade || é a presença de grupos em espaços de decisão.
 - neutralidade estatal. || neutralidade || tratar todos de modo idêntico manteria os obstáculos invisíveis.
 L: Doutrina dos direitos humanos — interseccionalidade; em sentido próximo, Lei nº 12.288/2010, art. 1º, parágrafo único, III (desigualdade de gênero e raça).
 F: l12288
-T: Palavra-chave: "combinação de fatores". Pense em um cruzamento de ruas: quem está no meio recebe trânsito de todos os lados.
-S: <p><b>Intersecção = cruzamento.</b> Várias discriminações batendo na mesma pessoa ao mesmo tempo.</p>
+T: Palavra-chave: "combinação de fatores". O cruzamento pode produzir uma barreira específica que não aparece ao examinar cada fator sozinho.
+S: <p><b>Intersecção = cruzamento.</b> Discriminações que se cruzam e criam obstáculos próprios dessa combinação.</p>
 
 # jigual | Direito antidiscriminatório — LGBTQIAPN+ | P2 | difícil
-E: Segundo o Supremo Tribunal Federal, até que sobrevenha lei específica do Congresso Nacional, as condutas homofóbicas e transfóbicas
+E: Segundo o Supremo Tribunal Federal, até que sobrevenha lei específica do Congresso Nacional, as condutas discriminatórias homofóbicas e transfóbicas que se ajustem aos tipos penais existentes
 - são atípicas, diante da reserva legal em matéria penal. || atípicas || o Tribunal reconheceu a omissão legislativa e fixou o enquadramento.
-- configuram apenas o crime de injúria simples. || injúria simples || o enquadramento é na lei do racismo.
-- geram somente a responsabilidade civil do agente. || somente a responsabilidade civil || há responsabilização penal.
+- configuram apenas o crime de injúria simples. || injúria simples || o enquadramento é na lei do racismo, conforme os tipos penais aplicáveis.
+- geram somente a responsabilidade civil do agente. || somente a responsabilidade civil || pode haver responsabilização penal, conforme a conduta.
 - constituem contravenção penal punida com multa. || contravenção || não é esse o enquadramento dado pelo Tribunal.
 + enquadram-se na lei que define os crimes de racismo. || na ADO 26 e no MI 4.733, o STF enquadrou-as na Lei nº 7.716/1989.
 L: STF, ADO 26 e MI 4.733 (julgamento em 13/06/2019); Lei nº 7.716/1989.
 F: stfado26
 T: É jurisprudência, não texto de lei. Guarde a condição: "até que o Congresso legisle".
-S: <p>Faltou lei própria. Enquanto ela não vem, vale a <b>lei do racismo</b>.</p>
+S: <p>Faltou lei própria. Enquanto não houver lei específica, aplicam-se os tipos pertinentes da <b>lei do racismo</b>; isso não torna criminosa toda manifestação de opinião ou crença.</p>
 
 # jigual | Direito antidiscriminatório — identidade de gênero | P2 | difícil
-E: Conforme o entendimento do Supremo Tribunal Federal, a alteração do prenome e do gênero no registro civil da pessoa transgênero
+E: Conforme o entendimento do Supremo Tribunal Federal, a alteração do prenome e do gênero no registro civil da pessoa transgênero maior de idade
 - exige a prévia realização de cirurgia de redesignação. || exige || o STF afastou a exigência de cirurgia.
-+ prescinde de cirurgia e pode ocorrer por via administrativa. || basta a manifestação de vontade, por via judicial ou administrativa.
++ prescinde de cirurgia e pode ocorrer por via administrativa. || a manifestação de vontade permite a alteração por via judicial ou administrativa, observadas as formalidades pertinentes.
 - prescinde de cirurgia, mas exige laudo e autorização judicial. || exige laudo e autorização judicial || a via administrativa é admitida e não se exige laudo.
 - depende da comprovação de tratamento hormonal contínuo. || tratamento hormonal || o Tribunal dispensou tratamentos hormonais.
 - alcança o prenome, mantido o gênero do registro original. || mantido o gênero || a alteração alcança o prenome e o gênero.
 L: STF, ADI 4.275 (julgamento em 01/03/2018) e RE 670.422, com repercussão geral.
 F: stfadi4275
 T: "Prescinde" significa dispensa. Quem lê "precisa" erra a questão mesmo sabendo a matéria.
-S: <p>Não precisa de <b>cirurgia</b>, de <b>laudo</b> nem de <b>juiz</b>. Basta a vontade da pessoa.</p>
+S: <p>Não precisa de <b>cirurgia</b>, de <b>laudo</b> nem de <b>juiz</b>. A pessoa maior de idade pode requerer a alteração no cartório, observadas as formalidades do registro civil.</p>
 
 # jigual | Direito antidiscriminatório — Constituição | P1 | intermediária
 E: Nos termos do art. 5º da Constituição Federal, a lei punirá qualquer discriminação atentatória
@@ -128,7 +128,7 @@ E: Nos termos do art. 5º da Constituição Federal, a lei punirá qualquer disc
 L: Constituição Federal, art. 5º, XLI.
 F: cf
 T: Não misture com o inciso seguinte: o XLI fala de qualquer discriminação; o XLII, do racismo (inafiançável e imprescritível).
-S: <p><b>XLI</b> = regra geral: toda discriminação contra direitos será punida. <b>XLII</b> = regra especial: racismo.</p>
+S: <p><b>XLI</b> = regra geral: a lei punirá discriminação atentatória dos direitos e liberdades fundamentais. <b>XLII</b> = regra especial: racismo.</p>
 
 # jigual | Direito à diferença | P2 | difícil
 E: Um órgão respeita a língua e os costumes de comunidade indígena durante o atendimento, em vez de exigir que seus integrantes abandonem as próprias tradições para receber o serviço. A conduta realiza, de modo mais direto,
@@ -139,7 +139,7 @@ E: Um órgão respeita a língua e os costumes de comunidade indígena durante o
 - a neutralidade estatal, pela omissão do órgão. || omissão || o órgão agiu para respeitar a cultura.
 L: Constituição Federal, arts. 3º, IV, 5º, caput, e 231; doutrina do direito antidiscriminatório.
 F: cf
-T: Igualdade formal ignora a diferença; direito à diferença a respeita. Procure as palavras língua, costume e identidade.
+T: Igualdade formal trata da igualdade perante a lei; direito à diferença destaca respeito à identidade e às particularidades culturais. Procure as palavras língua, costume e identidade.
 S: <p>Ser igual em <b>direitos</b> não obriga ninguém a ser igual no <b>jeito de viver</b>.</p>
 
 # jigual | Objetivos fundamentais e não discriminação | P1 | intermediária
@@ -163,17 +163,17 @@ E: Conforme a Lei Complementar Federal nº 80/1994, na hipótese de recusa de at
 - ao arquivamento do pedido. || arquivamento || arquivar não é direito do assistido.
 L: Lei Complementar Federal nº 80/1994, art. 4º-A, III; ver também o art. 4º, § 8º.
 F: lc80
-T: Recusou? O pedido é revisto. A recusa é comunicada ao Defensor Público-Geral, que decide.
+T: Recusou? O pedido é revisto. Se o Defensor entender inexistir hipótese de atuação institucional, dará ciência imediata ao Defensor Público-Geral, que decidirá a controvérsia (art. 4º, § 8º).
 S: <p>O defensor disse "não cabe ação"? Você pode pedir que o caso seja <b>olhado de novo</b>.</p>
 
 # jfund | Ética e proteção de dados no atendimento | P2 | difícil
-E: Um servidor da Defensoria recebe, por aplicativo de mensagens, pedido de um vizinho do assistido para saber o endereço e a situação do processo de família. A conduta adequada é
+E: Um servidor da Defensoria recebe, por aplicativo de mensagens, pedido de um vizinho do assistido, sem autorização ou interesse jurídico demonstrado, para saber o endereço e a situação de processo de guarda de criança. A conduta adequada é
 - informar apenas o endereço, por não ser dado do processo. || informar apenas o endereço || o endereço é dado pessoal do assistido e também exige proteção.
 + negar as informações e preservar o sigilo do atendimento. || o terceiro não tem legitimidade, e o sigilo é dever do servidor.
-- informar a situação do processo, em razão da publicidade. || publicidade || processos de família correm, em regra, em segredo de justiça.
+- informar a situação do processo, em razão da publicidade. || publicidade || processos de guarda de crianças e adolescentes tramitam em segredo de justiça (art. 189, II).
 - repassar os dados, desde que o vizinho se identifique. || desde que o vizinho se identifique || identificar-se não dá ao terceiro direito aos dados do assistido.
 - consultar o processo e responder pelo próprio aplicativo. || responder || consultar e divulgar dados sem finalidade de serviço viola o sigilo.
 L: Constituição Federal, art. 5º, X e LX; Código de Processo Civil, art. 189, II; Lei nº 1.762/1986, art. 149, V.
 F: cf,l1762,cpc
 T: Pegadinha: a publicidade dos atos não alcança a intimidade do assistido. Desconfie das respostas que liberam "só um pouquinho".
-S: <p>Assunto do assistido só se trata com o <b>assistido</b> ou com quem o representa. Vizinho curioso fica sem resposta.</p>
+S: <p>Preserve os dados do assistido. O acesso só cabe a quem esteja legitimado, pelo canal adequado; eventual terceiro com interesse jurídico deve observar o art. 189, § 2º, do CPC.</p>
