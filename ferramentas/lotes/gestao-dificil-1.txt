@@ -4,10 +4,10 @@ E: Em um órgão público, a instância superior avaliou as necessidades da popu
 - governança e governabilidade. || governabilidade || é a condição política de governar, com apoio da sociedade.
 - governabilidade e gestão estratégica. || governabilidade || avaliar, direcionar e monitorar são funções de governança.
 - gestão e accountability. || accountability || é a prestação de contas com responsabilização.
-+ governança e gestão. || governança avalia, direciona e monitora; gestão planeja, executa, controla e age.
-L: Tribunal de Contas da União — Referencial Básico de Governança Organizacional.
-T: Decore os trios: governança = avaliar, direcionar, monitorar. Gestão = planejar, executar, controlar, agir. "Monitorar" é de cima; "controlar" é de quem executa.
-S: <p><b>Governança</b>: o dono define para onde a empresa vai e acompanha. <b>Gestão</b>: o gerente faz acontecer.</p>
++ governança e gestão. || governança avalia, direciona e monitora; gestão planeja, executa e controla as ações para implementar o direcionamento.
+L: Tribunal de Contas da União — Referencial Básico de Governança Organizacional, 3ª edição (2020), cap. 1.
+T: No referencial do TCU: governança avalia, direciona e monitora a gestão; gestão planeja, executa e controla. Identifique o papel no contexto, pois as funções podem se sobrepor.
+S: <p><b>Governança</b>: avalia, define a direção e monitora. <b>Gestão</b>: planeja, executa e controla as ações.</p>
 
 # gqual | Governabilidade × governança | P2 | difícil
 E: Um governo dispõe de quadros técnicos, recursos e processos bem estruturados, mas perdeu o apoio do Legislativo e da sociedade e não consegue aprovar suas políticas. A situação revela, de modo mais direto, crise de
@@ -16,9 +16,9 @@ E: Um governo dispõe de quadros técnicos, recursos e processos bem estruturado
 + governabilidade. || faltam as condições políticas de legitimidade e apoio para governar.
 - accountability. || accountability || o problema não é a falta de prestação de contas.
 - transparência. || transparência || o enunciado não aponta falta de informação ao público.
-L: Doutrina administrativa — governabilidade e governança.
-T: Governabilidade = condição política (apoio). Governança = capacidade de executar (técnica). O enunciado elogia a técnica para você marcar governança.
-S: <p>Tem carro, gasolina e motorista (<b>governança</b>). Mas ninguém deixa sair da garagem: falta <b>governabilidade</b>.</p>
+L: Doutrina administrativa — governabilidade e governança; Plano Diretor da Reforma do Aparelho do Estado (1995).
+T: Governabilidade = condições políticas e legitimidade para governar. Governança, no sentido da reforma estatal de 1995, = capacidade administrativa de implementar decisões. O problema do caso é a perda de apoio político, não a capacidade técnica.
+S: <p>Tem condições técnicas para implementar políticas, mas perdeu apoio político: falta <b>governabilidade</b>.</p>
 
 # gqual | Accountability horizontal × vertical | P2 | difícil
 E: O Tribunal de Contas julga irregulares as contas de um gestor e, em outro momento, os eleitores deixam de reeleger o governante. Os dois casos exemplificam, respectivamente, accountability
@@ -29,7 +29,7 @@ E: O Tribunal de Contas julga irregulares as contas de um gestor e, em outro mom
 - vertical e social. || vertical e social || o Tribunal de Contas atua no plano horizontal.
 L: Doutrina administrativa — accountability (O'Donnell).
 T: Horizontal = órgão controla órgão, no mesmo plano. Vertical = povo controla governante, pelo voto.
-S: <p>Colega fiscal ao lado = <b>horizontal</b>. Eleitor embaixo cobrando quem está em cima = <b>vertical</b>.</p>
+S: <p>Órgão estatal fiscaliza outro agente ou órgão estatal = <b>horizontal</b>. Eleitor responsabiliza governante pelo voto = <b>vertical</b>.</p>
 
 # gqual | Ferramentas da qualidade | P2 | intermediária
 E: Para identificar os poucos motivos responsáveis pela maior parte das reclamações, a equipe ordenou as causas em barras, da mais frequente para a menos frequente, com a linha de percentual acumulado. A ferramenta utilizada foi o
@@ -40,14 +40,14 @@ E: Para identificar os poucos motivos responsáveis pela maior parte das reclama
 - histograma comum. || histograma || mostra a distribuição de frequência de dados contínuos, sem ordenar causas.
 L: Doutrina administrativa — ferramentas da qualidade.
 T: Pegadinha: o histograma também tem barras. Barras em ordem decrescente + linha acumulada = Pareto.
-S: <p><b>Pareto</b>: 80% da dor de cabeça vem de 20% das causas. <b>Ishikawa</b>: espinha de peixe, para achar a causa.</p>
+S: <p><b>Pareto</b>: prioriza poucas causas que concentram muitos efeitos (80/20 é uma aproximação, não regra fixa). <b>Ishikawa</b>: organiza causas possíveis por categorias.</p>
 
 # gqual | Ciclo PDCA — identificação da fase | P2 | difícil
 E: Após testar um novo formulário em uma única unidade e confirmar que os resultados superaram a meta, a direção padronizou o uso do formulário em todas as unidades. No ciclo PDCA, a padronização corresponde à fase
 - Plan. || Plan || o planejamento ocorreu antes do teste.
 - Do. || Do || a execução em pequena escala foi o teste.
 - Check. || Check || a verificação foi a comparação com a meta.
-- Study. || Study || é variação do nome da terceira fase, de verificação.
+- Study. || Study || Study é a terceira etapa do PDSA, não uma fase com esse nome no PDCA.
 + Act. || agir: padronizar o que deu certo ou corrigir o que falhou.
 L: Doutrina administrativa — ciclo PDCA (Shewhart e Deming).
 T: Padronizar parece "executar", mas vem depois da verificação. Deu certo e virou padrão = Act.
@@ -72,8 +72,8 @@ E: Um gestor controla de perto cada tarefa por acreditar que as pessoas, em gera
 - da equidade, que compara recompensas. || equidade || é a teoria de Adams.
 - da expectativa, que valoriza a recompensa. || expectativa || é a teoria de Vroom.
 L: Doutrina administrativa — teorias X e Y (Douglas McGregor).
-T: X = visão negativa das pessoas. Y = visão positiva. Não confunda com a teoria Z, de outro autor.
-S: <p><b>X</b> = braços cruzados: "ninguém quer trabalhar". <b>Y</b> = braços para cima: "deixa comigo".</p>
+T: X e Y são pressupostos gerenciais, não tipos fixos de pessoa: X enfatiza controle externo; Y admite autodireção e responsabilidade em condições adequadas. Z é de Ouchi.
+S: <p><b>X</b>: o gestor presume aversão ao trabalho e necessidade de controle. <b>Y</b>: admite motivação, autodireção e responsabilidade.</p>
 
 # gpess | Motivação — teoria da equidade | P2 | difícil
 E: Uma servidora reduz seu empenho ao perceber que um colega, com o mesmo cargo e contribuição semelhante, recebe reconhecimento maior. A explicação mais adequada para esse comportamento é oferecida pela teoria
@@ -83,19 +83,19 @@ E: Uma servidora reduz seu empenho ao perceber que um colega, com o mesmo cargo 
 - das necessidades adquiridas, de McClelland. || McClelland || trata de realização, poder e afiliação.
 - do estabelecimento de metas, de Locke. || Locke || trata de metas claras e desafiadoras.
 L: Doutrina administrativa — teoria da equidade (Stacy Adams).
-T: Palavra-chave: comparação com o colega. Só a equidade trabalha com isso.
+T: Procure a comparação entre a razão contribuição/recompensa da própria pessoa e a do colega, com percepção de injustiça: é a equidade.
 S: <p>Mesmo serviço, elogio só para o outro. Eu <b>comparo</b> e desanimo. Isso é <b>equidade</b>.</p>
 
 # gpess | Liderança situacional | P2 | difícil
-E: Um servidor demonstra alguma disposição para a tarefa, mas ainda não a domina. No modelo situacional de Hersey e Blanchard, o estilo indicado para um liderado com alguma disposição e baixa competência é o que combina
+E: Um servidor ainda não possui a capacidade necessária para executar determinada tarefa, mas está disposto a realizá-la. No modelo clássico de liderança situacional de Hersey e Blanchard, correspondente à maturidade M2, o estilo indicado combina
 - pouca orientação para a tarefa e pouco apoio. || pouca orientação || é delegar, indicado para quem tem competência e disposição.
 - pouca orientação para a tarefa e muito apoio. || pouca orientação || é participar, para quem tem competência e pouca segurança.
 - nenhuma orientação para a tarefa e nenhum apoio. || nenhuma || o modelo não prevê ausência de liderança.
 - pouco apoio e decisões tomadas pelo próprio liderado. || pouco apoio || decisão do liderado é traço da delegação.
-+ muita orientação para a tarefa e muito apoio. || é o estilo de persuadir (vender), próprio desse estágio intermediário.
++ muita orientação para a tarefa e muito apoio. || é o estilo E2, persuadir (vender): orientação elevada para a tarefa e elevado relacionamento, para maturidade M2.
 L: Doutrina administrativa — liderança situacional (Hersey e Blanchard).
-T: Falta saber = precisa de orientação. Tem vontade = vale a pena apoiar. À medida que a pessoa amadurece, a orientação diminui.
-S: <table><tr><th>Liderado</th><th>Estilo</th></tr><tr><td>não sabe e não quer</td><td>determinar</td></tr><tr><td><b>não sabe, mas quer</b></td><td><b>persuadir</b></td></tr><tr><td>sabe, mas está inseguro</td><td>participar</td></tr><tr><td>sabe e quer</td><td>delegar</td></tr></table>
+T: No modelo clássico, M2 = baixa capacidade e disposição, portanto E2 (persuadir), com alta tarefa e alto relacionamento. Não confundir com classificações de modelos posteriores.
+S: <table><tr><th>Liderado</th><th>Estilo</th></tr><tr><td>baixa capacidade e baixa disposição ou insegurança</td><td>determinar</td></tr><tr><td><b>baixa capacidade, mas disposição</b></td><td><b>persuadir</b></td></tr><tr><td>capacidade, mas baixa disposição ou insegurança</td><td>participar</td></tr><tr><td>capacidade e disposição</td><td>delegar</td></tr></table>
 
 # gpess | Avaliação de desempenho — vícios | P2 | difícil
 E: Para evitar conflitos com a equipe, uma chefia atribui notas altas a todos os servidores, independentemente do desempenho de cada um. O vício de avaliação caracterizado é
@@ -105,7 +105,7 @@ E: Para evitar conflitos com a equipe, uma chefia atribui notas altas a todos os
 - o efeito de recenticidade. || recenticidade || é avaliar só pelos fatos mais recentes.
 - a severidade. || severidade || é o oposto: todos recebem notas baixas.
 L: Doutrina administrativa — vícios da avaliação de desempenho.
-T: Halo: uma pessoa, uma qualidade contamina o resto. Leniência: todas as pessoas, notas altas. Veja se o erro é sobre um ou sobre todos.
+T: Halo: a impressão geral ou um atributo contamina outras dimensões da avaliação. Leniência: o avaliador sistematicamente superestima notas. Tendência central: concentra notas no meio.
 S: <p>Professor <b>bonzinho</b> que dá 10 para a turma toda = <b>leniência</b>. Professor que dá 5 para todos = <b>tendência central</b>.</p>
 
 # gpess | Avaliação de desempenho — métodos | P2 | intermediária
@@ -122,13 +122,13 @@ S: <p>Só anota o <b>golaço</b> e o <b>gol contra</b>.</p>
 # gpess | Cultura organizacional — níveis | P2 | difícil
 E: Em uma repartição, o código de ética afixado na parede afirma que a cooperação é prioridade. No modelo de Edgar Schein, a afirmação contida no código situa-se no nível
 - dos artefatos visíveis. || artefatos || o quadro é visível, mas a pergunta é sobre a afirmação que ele contém.
-+ dos valores expostos e compartilhados. || são as crenças declaradas e as justificativas conscientes.
++ das crenças e dos valores declarados. || o conteúdo expressa um valor declarado, sem provar que ele seja efetivamente praticado ou internalizado.
 - dos pressupostos básicos. || pressupostos || são crenças inconscientes, tidas como óbvias e não escritas.
 - do clima organizacional percebido. || clima || não é nível da cultura no modelo de Schein.
 - das normas informais compartilhadas pelo grupo. || normas informais || o código é declaração formal.
 L: Doutrina administrativa — níveis da cultura organizacional (Edgar Schein).
-T: O papel na parede é artefato; o que está escrito nele é valor declarado. Leia o que o comando pergunta.
-S: <table><tr><th>Nível</th><th>Exemplo</th></tr><tr><td>Artefato</td><td>o que se <b>vê</b></td></tr><tr><td><b>Valor</b></td><td>o que se <b>diz</b></td></tr><tr><td>Pressuposto</td><td>o que nem se percebe</td></tr></table>
+T: O código como documento visível é artefato; a cooperação afirmada como prioridade é valor declarado, ainda que a prática possa divergir.
+S: <table><tr><th>Nível</th><th>Exemplo</th></tr><tr><td>Artefato</td><td>o que se <b>vê</b></td></tr><tr><td><b>Valor</b></td><td>o valor que se <b>declara</b></td></tr><tr><td>Pressuposto</td><td>o que nem se percebe</td></tr></table>
 
 # gmod | Modelos — características mistas | P2 | difícil
 E: Considere as características: I. controle rígido e prévio dos processos; II. confusão entre o público e o privado; III. controle dos resultados e foco no cidadão. Elas correspondem, respectivamente, aos modelos
@@ -149,20 +149,20 @@ E: O modelo gerencial de Administração Pública, em relação ao modelo burocr
 + conserva alguns de seus princípios, com foco no controle de resultados. || flexibiliza a burocracia, mas mantém mérito, carreira e impessoalidade.
 - retoma a noção patrimonialista de uso particular dos bens públicos. || retoma || a impessoalidade é preservada.
 L: Plano Diretor da Reforma do Aparelho do Estado (1995).
-T: Desconfie de "todos", "elimina", "rompe". O gerencial corrige a burocracia, não a joga fora.
+T: O gerencial mantém mérito e impessoalidade, mas desloca a ênfase do controle procedimental para os resultados. Não elimina controles.
 S: <p>É uma <b>reforma</b> da casa, não uma demolição. O alicerce (concurso, impessoalidade) fica.</p>
 
 # gorc | Princípios orçamentários — caso | P1 | difícil
-E: A lei orçamentária de um Estado registrou apenas o valor líquido de determinada receita, já deduzida a parcela a ser transferida aos Municípios. A prática contraria, de modo direto, o princípio
+E: A lei orçamentária de um Estado registrou apenas o valor líquido de determinada receita, já deduzida a parcela a ser transferida aos Municípios. À luz da regra do art. 6º da Lei nº 4.320/1964, a prática contraria, de modo direto, o princípio
 + do orçamento bruto. || receitas e despesas constam pelos totais, vedadas deduções.
 - da unidade orçamentária. || unidade || exige um só orçamento por ente.
 - da exclusividade. || exclusividade || proíbe matéria estranha à receita e à despesa.
 - da anualidade. || anualidade || refere-se ao período de vigência.
 - da não afetação. || não afetação || trata da vinculação da receita de impostos.
-L: Lei nº 4.320/1964, art. 6º.
+L: Lei nº 4.320/1964, art. 6º, caput e § 1º.
 F: l4320
 T: Universalidade = todas as receitas. Orçamento bruto = pelo valor cheio. Se a receita está lá, mas descontada, é o bruto.
-S: <p>Salário de 3.000 com desconto de 500: escreva <b>3.000</b> na receita e 500 na despesa. Nada de lançar só 2.500.</p>
+S: <p>Receita estadual de R$ 3.000, com R$ 500 a transferir aos Municípios: no orçamento estadual, registre <b>R$ 3.000</b> de receita e R$ 500 de despesa de transferência, não só R$ 2.500.</p>
 
 # gorc | LOA — exceções à exclusividade | P1 | difícil
 E: Segundo a Constituição Federal, NÃO contraria o princípio da exclusividade a inclusão, na lei orçamentária anual, de dispositivo que
@@ -174,7 +174,7 @@ E: Segundo a Constituição Federal, NÃO contraria o princípio da exclusividad
 L: Constituição Federal, art. 165, § 8º.
 F: cf
 T: Pegadinha fina: suplementar × especial. As exceções são duas: créditos suplementares e operações de crédito, ainda que por antecipação de receita.
-S: <p><b>Suplementar</b> reforça o que já existe: pode. <b>Especial</b> cria despesa nova: não pode vir na LOA.</p>
+S: <p>Exceções à exclusividade da LOA: autorização de <b>créditos suplementares</b> (reforçam dotação) e de operações de crédito, inclusive ARO. Crédito especial (despesa sem dotação específica) não é exceção.</p>
 
 # gorc | PPA, LDO e LOA | P1 | difícil
 E: Estabelecer, de forma regionalizada, as diretrizes, objetivos e metas para as despesas de capital, e compreender as metas e prioridades da Administração, orientando a elaboração do orçamento anual, são conteúdos, respectivamente, segundo a Constituição Federal,
@@ -185,5 +185,5 @@ E: Estabelecer, de forma regionalizada, as diretrizes, objetivos e metas para as
 - da LDO e da LOA. || LDO e da LOA || as duas correspondências estão erradas.
 L: Constituição Federal, art. 165, §§ 1º, 2º e 5º.
 F: cf
-T: Siglas de memória: PPA = DOM (diretrizes, objetivos, metas) regionalizado. LDO = MP (metas e prioridades).
-S: <p><b>PPA</b> = <b>DOM</b>. <b>LDO</b> = <b>MP</b>. <b>LOA</b> = dinheiro do ano.</p>
+T: PPA = DOM regionalizado para despesas de capital, delas decorrentes e programas de duração continuada. LDO = MP (metas e prioridades), diretrizes e metas fiscais, orienta a LOA.
+S: <p><b>PPA</b> = <b>DOM</b>. <b>LDO</b> = <b>MP</b>. <b>LOA</b> = estima receitas e fixa despesas do exercício.</p>

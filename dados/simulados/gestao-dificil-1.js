@@ -5,10 +5,12 @@ window.BU_TREINO_GEST_DIF1={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -80,7 +82,7 @@ window.BU_TREINO_GEST_DIF1={
     "Errada: é a condição política de governar, com apoio da sociedade.",
     "Errada: avaliar, direcionar e monitorar são funções de governança.",
     "Errada: é a prestação de contas com responsabilização.",
-    "Correta: governança avalia, direciona e monitora; gestão planeja, executa, controla e age."
+    "Correta: governança avalia, direciona e monitora; gestão planeja, executa e controla as ações para implementar o direcionamento."
    ],
    "err": [
     "gestão e governança",
@@ -89,16 +91,20 @@ window.BU_TREINO_GEST_DIF1={
     "accountability",
     ""
    ],
-   "s": "<p><b>Governança</b>: o dono define para onde a empresa vai e acompanha. <b>Gestão</b>: o gerente faz acontecer.</p>",
-   "r": "Decore os trios: governança = avaliar, direcionar, monitorar. Gestão = planejar, executar, controlar, agir. \"Monitorar\" é de cima; \"controlar\" é de quem executa.\nFundamento: Tribunal de Contas da União — Referencial Básico de Governança Organizacional.",
-   "fundamentacao_legal": "Tribunal de Contas da União — Referencial Básico de Governança Organizacional.",
+   "s": "<p><b>Governança</b>: avalia, define a direção e monitora. <b>Gestão</b>: planeja, executa e controla as ações.</p>",
+   "r": "No referencial do TCU: governança avalia, direciona e monitora a gestão; gestão planeja, executa e controla. Identifique o papel no contexto, pois as funções podem se sobrepor.\nFundamento: Tribunal de Contas da União — Referencial Básico de Governança Organizacional, 3ª edição (2020), cap. 1.",
+   "fundamentacao_legal": "Tribunal de Contas da União — Referencial Básico de Governança Organizacional, 3ª edição (2020), cap. 1.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "55a16a3d7ab623fdacb1ce9a24956d4233dec5af3c897325ac9b26a7e295909b"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -119,6 +125,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -160,16 +174,20 @@ window.BU_TREINO_GEST_DIF1={
     "accountability",
     "transparência"
    ],
-   "s": "<p>Tem carro, gasolina e motorista (<b>governança</b>). Mas ninguém deixa sair da garagem: falta <b>governabilidade</b>.</p>",
-   "r": "Governabilidade = condição política (apoio). Governança = capacidade de executar (técnica). O enunciado elogia a técnica para você marcar governança.\nFundamento: Doutrina administrativa — governabilidade e governança.",
-   "fundamentacao_legal": "Doutrina administrativa — governabilidade e governança.",
+   "s": "<p>Tem condições técnicas para implementar políticas, mas perdeu apoio político: falta <b>governabilidade</b>.</p>",
+   "r": "Governabilidade = condições políticas e legitimidade para governar. Governança, no sentido da reforma estatal de 1995, = capacidade administrativa de implementar decisões. O problema do caso é a perda de apoio político, não a capacidade técnica.\nFundamento: Doutrina administrativa — governabilidade e governança; Plano Diretor da Reforma do Aparelho do Estado (1995).",
+   "fundamentacao_legal": "Doutrina administrativa — governabilidade e governança; Plano Diretor da Reforma do Aparelho do Estado (1995).",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6e2934da4e229e10bfeffdfa483a820184789b2567969bdc891983c7284dec12"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -190,6 +208,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -231,7 +257,7 @@ window.BU_TREINO_GEST_DIF1={
     "",
     "vertical e social"
    ],
-   "s": "<p>Colega fiscal ao lado = <b>horizontal</b>. Eleitor embaixo cobrando quem está em cima = <b>vertical</b>.</p>",
+   "s": "<p>Órgão estatal fiscaliza outro agente ou órgão estatal = <b>horizontal</b>. Eleitor responsabiliza governante pelo voto = <b>vertical</b>.</p>",
    "r": "Horizontal = órgão controla órgão, no mesmo plano. Vertical = povo controla governante, pelo voto.\nFundamento: Doutrina administrativa — accountability (O'Donnell).",
    "fundamentacao_legal": "Doutrina administrativa — accountability (O'Donnell).",
    "fontes_de_revisao": [],
@@ -239,8 +265,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "5df67bb92db233455a363c55deaa730d63d279d7f58842ccecf932aad0dc230d"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -261,6 +291,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -302,7 +340,7 @@ window.BU_TREINO_GEST_DIF1={
     "dispersão",
     "histograma"
    ],
-   "s": "<p><b>Pareto</b>: 80% da dor de cabeça vem de 20% das causas. <b>Ishikawa</b>: espinha de peixe, para achar a causa.</p>",
+   "s": "<p><b>Pareto</b>: prioriza poucas causas que concentram muitos efeitos (80/20 é uma aproximação, não regra fixa). <b>Ishikawa</b>: organiza causas possíveis por categorias.</p>",
    "r": "Pegadinha: o histograma também tem barras. Barras em ordem decrescente + linha acumulada = Pareto.\nFundamento: Doutrina administrativa — ferramentas da qualidade.",
    "fundamentacao_legal": "Doutrina administrativa — ferramentas da qualidade.",
    "fontes_de_revisao": [],
@@ -310,8 +348,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "fdf6451dfe7bbc7a65c9ef71724e6eca32973c3ab8f227ded3a774a09b2f8c3f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -332,6 +374,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -363,7 +413,7 @@ window.BU_TREINO_GEST_DIF1={
     "Errada: o planejamento ocorreu antes do teste.",
     "Errada: a execução em pequena escala foi o teste.",
     "Errada: a verificação foi a comparação com a meta.",
-    "Errada: é variação do nome da terceira fase, de verificação.",
+    "Errada: Study é a terceira etapa do PDSA, não uma fase com esse nome no PDCA.",
     "Correta: agir: padronizar o que deu certo ou corrigir o que falhou."
    ],
    "err": [
@@ -381,8 +431,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6097236e64d00107b951dd0ff30f794094eba6f85ba3b80bd6c6c295f1459ad8"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -403,6 +457,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -452,8 +514,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "23f8c6b35cb0841bf2092442f2bc79a4a89e70640ec7b4f7f0cee4224fbdf0e0"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -474,6 +540,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -515,16 +589,20 @@ window.BU_TREINO_GEST_DIF1={
     "equidade",
     "expectativa"
    ],
-   "s": "<p><b>X</b> = braços cruzados: \"ninguém quer trabalhar\". <b>Y</b> = braços para cima: \"deixa comigo\".</p>",
-   "r": "X = visão negativa das pessoas. Y = visão positiva. Não confunda com a teoria Z, de outro autor.\nFundamento: Doutrina administrativa — teorias X e Y (Douglas McGregor).",
+   "s": "<p><b>X</b>: o gestor presume aversão ao trabalho e necessidade de controle. <b>Y</b>: admite motivação, autodireção e responsabilidade.</p>",
+   "r": "X e Y são pressupostos gerenciais, não tipos fixos de pessoa: X enfatiza controle externo; Y admite autodireção e responsabilidade em condições adequadas. Z é de Ouchi.\nFundamento: Doutrina administrativa — teorias X e Y (Douglas McGregor).",
    "fundamentacao_legal": "Doutrina administrativa — teorias X e Y (Douglas McGregor).",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "f73a6dc9cd83cec006803d3f2b72bab2b52b5bb30363d153e9715007a31643b6"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -545,6 +623,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -587,15 +673,19 @@ window.BU_TREINO_GEST_DIF1={
     "Locke"
    ],
    "s": "<p>Mesmo serviço, elogio só para o outro. Eu <b>comparo</b> e desanimo. Isso é <b>equidade</b>.</p>",
-   "r": "Palavra-chave: comparação com o colega. Só a equidade trabalha com isso.\nFundamento: Doutrina administrativa — teoria da equidade (Stacy Adams).",
+   "r": "Procure a comparação entre a razão contribuição/recompensa da própria pessoa e a do colega, com percepção de injustiça: é a equidade.\nFundamento: Doutrina administrativa — teoria da equidade (Stacy Adams).",
    "fundamentacao_legal": "Doutrina administrativa — teoria da equidade (Stacy Adams).",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c695e395e167fbe99751dad2d9bfcd28da566c38545ed1e648da0ba1b59abf21"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -616,6 +706,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -634,7 +732,7 @@ window.BU_TREINO_GEST_DIF1={
    "grupo": "especificas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Um servidor demonstra alguma disposição para a tarefa, mas ainda não a domina. No modelo situacional de Hersey e Blanchard, o estilo indicado para um liderado com alguma disposição e baixa competência é o que combina",
+   "e": "Um servidor ainda não possui a capacidade necessária para executar determinada tarefa, mas está disposto a realizá-la. No modelo clássico de liderança situacional de Hersey e Blanchard, correspondente à maturidade M2, o estilo indicado combina",
    "o": [
     "pouca orientação para a tarefa e pouco apoio.",
     "pouca orientação para a tarefa e muito apoio.",
@@ -648,7 +746,7 @@ window.BU_TREINO_GEST_DIF1={
     "Errada: é participar, para quem tem competência e pouca segurança.",
     "Errada: o modelo não prevê ausência de liderança.",
     "Errada: decisão do liderado é traço da delegação.",
-    "Correta: é o estilo de persuadir (vender), próprio desse estágio intermediário."
+    "Correta: é o estilo E2, persuadir (vender): orientação elevada para a tarefa e elevado relacionamento, para maturidade M2."
    ],
    "err": [
     "pouca orientação",
@@ -657,16 +755,20 @@ window.BU_TREINO_GEST_DIF1={
     "pouco apoio",
     ""
    ],
-   "s": "<table><tr><th>Liderado</th><th>Estilo</th></tr><tr><td>não sabe e não quer</td><td>determinar</td></tr><tr><td><b>não sabe, mas quer</b></td><td><b>persuadir</b></td></tr><tr><td>sabe, mas está inseguro</td><td>participar</td></tr><tr><td>sabe e quer</td><td>delegar</td></tr></table>",
-   "r": "Falta saber = precisa de orientação. Tem vontade = vale a pena apoiar. À medida que a pessoa amadurece, a orientação diminui.\nFundamento: Doutrina administrativa — liderança situacional (Hersey e Blanchard).",
+   "s": "<table><tr><th>Liderado</th><th>Estilo</th></tr><tr><td>baixa capacidade e baixa disposição ou insegurança</td><td>determinar</td></tr><tr><td><b>baixa capacidade, mas disposição</b></td><td><b>persuadir</b></td></tr><tr><td>capacidade, mas baixa disposição ou insegurança</td><td>participar</td></tr><tr><td>capacidade e disposição</td><td>delegar</td></tr></table>",
+   "r": "No modelo clássico, M2 = baixa capacidade e disposição, portanto E2 (persuadir), com alta tarefa e alto relacionamento. Não confundir com classificações de modelos posteriores.\nFundamento: Doutrina administrativa — liderança situacional (Hersey e Blanchard).",
    "fundamentacao_legal": "Doutrina administrativa — liderança situacional (Hersey e Blanchard).",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "b2e00c66bb7c8edc7776622f656c9c7809a99f7e817d7ee1fdb7b5093815b9e7"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -687,6 +789,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -729,15 +839,19 @@ window.BU_TREINO_GEST_DIF1={
     "severidade"
    ],
    "s": "<p>Professor <b>bonzinho</b> que dá 10 para a turma toda = <b>leniência</b>. Professor que dá 5 para todos = <b>tendência central</b>.</p>",
-   "r": "Halo: uma pessoa, uma qualidade contamina o resto. Leniência: todas as pessoas, notas altas. Veja se o erro é sobre um ou sobre todos.\nFundamento: Doutrina administrativa — vícios da avaliação de desempenho.",
+   "r": "Halo: a impressão geral ou um atributo contamina outras dimensões da avaliação. Leniência: o avaliador sistematicamente superestima notas. Tendência central: concentra notas no meio.\nFundamento: Doutrina administrativa — vícios da avaliação de desempenho.",
    "fundamentacao_legal": "Doutrina administrativa — vícios da avaliação de desempenho.",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "94502deba7677137bf4cedf7d6e2d110883d8134650a95c312919e2d98fdea8d"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -758,6 +872,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -807,8 +929,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "03da6522ed8f7c7c290e6e65f624b3a8f37b311aefba041dfc443db5e414cc88"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -829,6 +955,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -850,7 +984,7 @@ window.BU_TREINO_GEST_DIF1={
    "e": "Em uma repartição, o código de ética afixado na parede afirma que a cooperação é prioridade. No modelo de Edgar Schein, a afirmação contida no código situa-se no nível",
    "o": [
     "dos artefatos visíveis.",
-    "dos valores expostos e compartilhados.",
+    "das crenças e dos valores declarados.",
     "dos pressupostos básicos.",
     "do clima organizacional percebido.",
     "das normas informais compartilhadas pelo grupo."
@@ -858,7 +992,7 @@ window.BU_TREINO_GEST_DIF1={
    "a": 1,
    "x": [
     "Errada: o quadro é visível, mas a pergunta é sobre a afirmação que ele contém.",
-    "Correta: são as crenças declaradas e as justificativas conscientes.",
+    "Correta: o conteúdo expressa um valor declarado, sem provar que ele seja efetivamente praticado ou internalizado.",
     "Errada: são crenças inconscientes, tidas como óbvias e não escritas.",
     "Errada: não é nível da cultura no modelo de Schein.",
     "Errada: o código é declaração formal."
@@ -870,16 +1004,20 @@ window.BU_TREINO_GEST_DIF1={
     "clima",
     "normas informais"
    ],
-   "s": "<table><tr><th>Nível</th><th>Exemplo</th></tr><tr><td>Artefato</td><td>o que se <b>vê</b></td></tr><tr><td><b>Valor</b></td><td>o que se <b>diz</b></td></tr><tr><td>Pressuposto</td><td>o que nem se percebe</td></tr></table>",
-   "r": "O papel na parede é artefato; o que está escrito nele é valor declarado. Leia o que o comando pergunta.\nFundamento: Doutrina administrativa — níveis da cultura organizacional (Edgar Schein).",
+   "s": "<table><tr><th>Nível</th><th>Exemplo</th></tr><tr><td>Artefato</td><td>o que se <b>vê</b></td></tr><tr><td><b>Valor</b></td><td>o valor que se <b>declara</b></td></tr><tr><td>Pressuposto</td><td>o que nem se percebe</td></tr></table>",
+   "r": "O código como documento visível é artefato; a cooperação afirmada como prioridade é valor declarado, ainda que a prática possa divergir.\nFundamento: Doutrina administrativa — níveis da cultura organizacional (Edgar Schein).",
    "fundamentacao_legal": "Doutrina administrativa — níveis da cultura organizacional (Edgar Schein).",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "de14bfa408d347ad5f7af96fa1d9a94de3e781eeb9bd49a843ac9e7cca1fe126"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -900,6 +1038,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -949,8 +1095,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "df1def5ece5234c7953cb0449a744efc9efa76dd8bf526a60b6cf98c3f2b85af"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -971,6 +1121,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1013,15 +1171,19 @@ window.BU_TREINO_GEST_DIF1={
     "retoma"
    ],
    "s": "<p>É uma <b>reforma</b> da casa, não uma demolição. O alicerce (concurso, impessoalidade) fica.</p>",
-   "r": "Desconfie de \"todos\", \"elimina\", \"rompe\". O gerencial corrige a burocracia, não a joga fora.\nFundamento: Plano Diretor da Reforma do Aparelho do Estado (1995).",
+   "r": "O gerencial mantém mérito e impessoalidade, mas desloca a ênfase do controle procedimental para os resultados. Não elimina controles.\nFundamento: Plano Diretor da Reforma do Aparelho do Estado (1995).",
    "fundamentacao_legal": "Plano Diretor da Reforma do Aparelho do Estado (1995).",
    "fontes_de_revisao": [],
    "status_legislativo": "nao_se_aplica",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "76efd9423f80cdc2afd8fefaba566fe80ca434076fd90d10d86c008e0583157b"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1042,6 +1204,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1060,7 +1230,7 @@ window.BU_TREINO_GEST_DIF1={
    "grupo": "especificas",
    "prioridade": "P1",
    "dificuldade": "difícil (estimada)",
-   "e": "A lei orçamentária de um Estado registrou apenas o valor líquido de determinada receita, já deduzida a parcela a ser transferida aos Municípios. A prática contraria, de modo direto, o princípio",
+   "e": "A lei orçamentária de um Estado registrou apenas o valor líquido de determinada receita, já deduzida a parcela a ser transferida aos Municípios. À luz da regra do art. 6º da Lei nº 4.320/1964, a prática contraria, de modo direto, o princípio",
    "o": [
     "do orçamento bruto.",
     "da unidade orçamentária.",
@@ -1083,9 +1253,9 @@ window.BU_TREINO_GEST_DIF1={
     "anualidade",
     "não afetação"
    ],
-   "s": "<p>Salário de 3.000 com desconto de 500: escreva <b>3.000</b> na receita e 500 na despesa. Nada de lançar só 2.500.</p>",
-   "r": "Universalidade = todas as receitas. Orçamento bruto = pelo valor cheio. Se a receita está lá, mas descontada, é o bruto.\nFundamento: Lei nº 4.320/1964, art. 6º.",
-   "fundamentacao_legal": "Lei nº 4.320/1964, art. 6º.",
+   "s": "<p>Receita estadual de R$ 3.000, com R$ 500 a transferir aos Municípios: no orçamento estadual, registre <b>R$ 3.000</b> de receita e R$ 500 de despesa de transferência, não só R$ 2.500.</p>",
+   "r": "Universalidade = todas as receitas. Orçamento bruto = pelo valor cheio. Se a receita está lá, mas descontada, é o bruto.\nFundamento: Lei nº 4.320/1964, art. 6º, caput e § 1º.",
+   "fundamentacao_legal": "Lei nº 4.320/1964, art. 6º, caput e § 1º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/leis/l4320.htm"
    ],
@@ -1093,8 +1263,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e1ac62662135d5304d2be42c8520ef5c5a9e921d2ae8ecc5af3e9ae56887f780"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1115,6 +1289,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1156,7 +1338,7 @@ window.BU_TREINO_GEST_DIF1={
     "",
     "regime jurídico"
    ],
-   "s": "<p><b>Suplementar</b> reforça o que já existe: pode. <b>Especial</b> cria despesa nova: não pode vir na LOA.</p>",
+   "s": "<p>Exceções à exclusividade da LOA: autorização de <b>créditos suplementares</b> (reforçam dotação) e de operações de crédito, inclusive ARO. Crédito especial (despesa sem dotação específica) não é exceção.</p>",
    "r": "Pegadinha fina: suplementar × especial. As exceções são duas: créditos suplementares e operações de crédito, ainda que por antecipação de receita.\nFundamento: Constituição Federal, art. 165, § 8º.",
    "fundamentacao_legal": "Constituição Federal, art. 165, § 8º.",
    "fontes_de_revisao": [
@@ -1166,8 +1348,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "e5ace1b3e1e9a2e00f1a8d4f41e6133b7294fcec34e886ef37f86f730a4e031f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1188,6 +1374,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1229,8 +1423,8 @@ window.BU_TREINO_GEST_DIF1={
     "LOA",
     "LDO e da LOA"
    ],
-   "s": "<p><b>PPA</b> = <b>DOM</b>. <b>LDO</b> = <b>MP</b>. <b>LOA</b> = dinheiro do ano.</p>",
-   "r": "Siglas de memória: PPA = DOM (diretrizes, objetivos, metas) regionalizado. LDO = MP (metas e prioridades).\nFundamento: Constituição Federal, art. 165, §§ 1º, 2º e 5º.",
+   "s": "<p><b>PPA</b> = <b>DOM</b>. <b>LDO</b> = <b>MP</b>. <b>LOA</b> = estima receitas e fixa despesas do exercício.</p>",
+   "r": "PPA = DOM regionalizado para despesas de capital, delas decorrentes e programas de duração continuada. LDO = MP (metas e prioridades), diretrizes e metas fiscais, orienta a LOA.\nFundamento: Constituição Federal, art. 165, §§ 1º, 2º e 5º.",
    "fundamentacao_legal": "Constituição Federal, art. 165, §§ 1º, 2º e 5º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
@@ -1239,8 +1433,12 @@ window.BU_TREINO_GEST_DIF1={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "a5a34f68a28d65e1d8ce564e8244d9a971b18aca0f5cbd7c44201153dba5e956"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1261,6 +1459,14 @@ window.BU_TREINO_GEST_DIF1={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/gestao-dificil-1/PARECER-CHATGPT.md."
     }
    ]
   }
