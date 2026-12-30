@@ -8,9 +8,9 @@ Questão inédita — IA — padrão FCC — direcionada à DPE-AM 2027. Autoria
 - (B) Correta: é o art. 8º, § 2º.
 - (C) Errada: a lista tríplice eleita é para o Defensor Público-Geral.
 - (D) Errada: o Conselho não nomeia Subdefensor.
-- (E) Errada: é a lógica da LC nº 80/1994, art. 99, § 1º, que ainda exige estabilidade.
+- (E) Errada: a LC federal atribui a nomeação ao DPG, mas exige integrante estável; na LC estadual, o DPG indica e o Governador nomeia.
 
-As duas leis dizem coisas diferentes. Leia primeiro qual lei o enunciado cita.
+Na LC estadual, o Governador nomeia por indicação do DPG dentre membros estáveis, com investidura automática após 15 dias da indicação. Na LC 80, o DPG nomeia. Leia a lei citada.
 Fundamento: Lei Complementar Estadual nº 01/1990, art. 8º, § 2º; compare com a LC Federal nº 80/1994, art. 99, § 1º.
 Fontes: https://sapl.al.am.leg.br/norma/796 · https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
@@ -18,19 +18,19 @@ Fontes: https://sapl.al.am.leg.br/norma/796 · https://www.planalto.gov.br/ccivi
 
 - (A) Errada: a lei estadual prevê oito.
 - (B) Errada: quem está em estágio probatório é inelegível (art. 13, I).
-- (C) Errada: são oito, no mínimo dois de cada classe.
+- (C) Errada: são oito eleitos; a regra é no mínimo dois por classe, ressalvada a falta de candidatos de todas as classes (§ 2º).
 - (D) Correta: é o art. 11, § 1º, II.
 - (E) Errada: são oito, em voto secreto.
 
-A LC 80 deixa o número para a lei estadual. No Amazonas são 8, ao menos 2 de cada uma das 4 classes.
-Fundamento: Lei Complementar Estadual nº 01/1990, arts. 11, § 1º, II, e 13, I.
+A LC 80 deixa o número para a lei estadual. No Amazonas são 8 eleitos estáveis; em regra, 2 de cada uma das 4 classes. Sem candidatos de todas as classes, vagas remanescentes ficam com os mais votados.
+Fundamento: Lei Complementar Estadual nº 01/1990, arts. 11, §§ 1º, II, e 2º, e 13, I.
 Fontes: https://sapl.al.am.leg.br/norma/796
 
 **3. A** — `dpe27-leg2-claude-003` · LC 01/1990 — deliberações do Conselho Superior · P2 · difícil (estimada)
 
 - (A) Correta: é o art. 15.
 - (B) Errada: o quórum geral de votação é maioria simples.
-- (C) Errada: é reservado a hipóteses especiais.
+- (C) Errada: dois terços são exigidos em hipóteses específicas, não como regra geral nem necessariamente com presença de todos.
 - (D) Errada: a presença exigida é da maioria absoluta.
 - (E) Errada: não há essa exigência.
 
@@ -47,8 +47,8 @@ Fontes: https://sapl.al.am.leg.br/norma/796
 - (E) Correta: é o art. 16.
 
 Mesmo nome, prazos diferentes: reconsideração ao Conselho Superior = 10 dias; reconsideração no estatuto estadual = 15 dias.
-Fundamento: Lei Complementar Estadual nº 01/1990, art. 16.
-Fontes: https://sapl.al.am.leg.br/norma/796
+Fundamento: Lei Complementar Estadual nº 01/1990, art. 16; Lei nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.
+Fontes: https://sapl.al.am.leg.br/norma/796 · https://sapl.al.am.leg.br/norma/6213
 
 **5. C** — `dpe27-leg2-claude-005` · LC 01/1990 — órgãos auxiliares · P1 · difícil (estimada)
 
@@ -58,7 +58,7 @@ Fontes: https://sapl.al.am.leg.br/norma/796
 - (D) Errada: são os Defensores Públicos das quatro classes.
 - (E) Errada: não é categoria do art. 7º.
 
-É o seu futuro cargo. Na lei estadual, são três os auxiliares: Ouvidoria-Geral, Servidores Auxiliares e estagiários e residentes jurídicos.
+Na lei estadual, os órgãos auxiliares são: Ouvidoria-Geral, Servidores Auxiliares e estagiários e residentes jurídicos.
 Fundamento: Lei Complementar Estadual nº 01/1990, art. 7º, IV.
 Fontes: https://sapl.al.am.leg.br/norma/796
 
@@ -118,7 +118,7 @@ Fontes: https://sapl.al.am.leg.br/norma/796
 - (D) Errada: a lei as admite inclusive quando devidas por entes públicos.
 - (E) Errada: a destinação legal é institucional.
 
-O dinheiro é da instituição, nunca do defensor. E vale até quando quem perdeu foi o próprio poder público.
+A verba sucumbencial vai exclusivamente a fundos institucionais para aparelhamento e capacitação, inclusive quando devida por ente público. Não há rateio entre defensores.
 Fundamento: Lei Complementar Estadual nº 01/1990, art. 3º, XIX; LC Federal nº 80/1994, art. 4º, XXI.
 Fontes: https://sapl.al.am.leg.br/norma/796 · https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm
 
@@ -162,13 +162,13 @@ Fontes: https://sapl.al.am.leg.br/norma/8531
 
 - (A) Errada: o prazo legal é maior.
 - (B) Correta: é o art. 25, I.
-- (C) Errada: é o prazo da progressão horizontal.
+- (C) Errada: é o interstício geral da progressão horizontal, ressalvada a primeira após aprovação no estágio probatório.
 - (D) Errada: o prazo legal é menor.
 - (E) Errada: é interstício da promoção horizontal na Lei nº 1.762/1986.
 
-Horizontal (padrão) = 24. Vertical (classe) = 36. Subir de classe custa mais tempo.
-Fundamento: Lei Estadual nº 4.077/2014, arts. 22, I, e 25, I.
-Fontes: https://sapl.al.am.leg.br/norma/8531
+Horizontal: em regra, 24 meses no padrão; primeira automática após aprovação no estágio probatório. Vertical: 36 meses no último padrão da classe.
+Fundamento: Lei Estadual nº 4.077/2014, arts. 22, I e parágrafo único, e 25, I; Lei nº 1.762/1986, art. 20.
+Fontes: https://sapl.al.am.leg.br/norma/8531 · https://sapl.al.am.leg.br/norma/6213
 
 **15. A** — `dpe27-leg2-claude-015` · Lei 4.077/2014 — recurso de revisão · P2 · difícil (estimada)
 
@@ -178,14 +178,14 @@ Fontes: https://sapl.al.am.leg.br/norma/8531
 - (D) Errada: o destinatário é o Conselho Superior.
 - (E) Errada: a Ouvidoria não julga recursos.
 
-Quem autoriza a promoção é o DPG (art. 23). Por isso a revisão sobe para o Conselho Superior.
+O DPG autoriza a promoção (art. 23), mas o art. 17 atribui a revisão ao Conselho Superior, com efeito suspensivo até a decisão administrativa.
 Fundamento: Lei Estadual nº 4.077/2014, art. 17, caput e § 2º.
 Fontes: https://sapl.al.am.leg.br/norma/8531
 
 **16. E** — `dpe27-leg2-claude-016` · Lei 4.077/2014 — impedimentos à evolução funcional · P1 · difícil (estimada)
 
 - (A) Errada: o conceito mínimo é só um dos critérios.
-- (B) Errada: a dotação é necessária, mas não afasta a vedação.
+- (B) Errada: mesmo havendo dotação, o estágio probatório impede a evolução.
 - (C) Errada: a lei não exige pós-graduação para a evolução.
 - (D) Errada: a ausência de faltas não supre a estabilidade.
 - (E) Correta: é o art. 19, II, "a".
@@ -222,11 +222,11 @@ Fontes: https://sapl.al.am.leg.br/norma/8531
 
 - (A) Errada: na comum não há contraprestação pecuniária do parceiro público.
 - (B) Errada: nela há tarifa do usuário somada à contraprestação pública.
-- (C) Correta: é o art. 2º, § 2º.
+- (C) Correta: é o art. 2º, § 2º: serviço de que a Administração é usuária direta ou indireta, ainda que inclua obra.
 - (D) Errada: não é modalidade prevista na lei.
 - (E) Errada: refere-se à utilização de bem público.
 
-Quem paga? Usuário + Estado = patrocinada. Só o Estado, que é o usuário = administrativa. Só o usuário = comum.
+Patrocinada: tarifa dos usuários + contraprestação pública. Administrativa: Administração é usuária direta ou indireta do serviço. Comum: sem contraprestação pecuniária pública.
 Fundamento: Lei nº 11.079/2004, art. 2º, §§ 1º a 3º.
 Fontes: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm
 
@@ -247,9 +247,9 @@ Fontes: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm
 - (A) Errada: está dentro do limite legal de cinco a trinta e cinco anos.
 - (B) Errada: a repartição é cláusula exigida pela lei.
 - (C) Correta: é o art. 2º, § 4º, II.
-- (D) Errada: é o objeto típico da concessão patrocinada.
+- (D) Errada: a prestação de serviço pode integrar o objeto da PPP; a lei veda, por exemplo, contratar exclusivamente a execução de obra pública.
 - (E) Errada: está acima do mínimo de dez milhões.
 
-Três vedações: menos de 10 milhões, menos de 5 anos, objeto único (só mão de obra, só equipamento ou só obra).
+Três vedações: menos de 10 milhões, menos de 5 anos, objeto único (fornecimento de mão de obra, fornecimento e instalação de equipamentos ou execução de obra pública).
 Fundamento: Lei nº 11.079/2004, arts. 2º, § 4º, e 5º, I e III.
 Fontes: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm

@@ -5,10 +5,12 @@ window.BU_TREINO_LEG_DPE2={
  "autoria": "Claude",
  "origem": "autoral",
  "corte_legislativo": "2026-10-30",
- "status": "em_revisao_cruzada",
+ "status": "validado",
  "auditoria": {
   "revisor": "ChatGPT",
-  "status": "pendente"
+  "data": "2026-12-29",
+  "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+  "status": "aprovada"
  },
  "textos": {},
  "ordem": [
@@ -79,7 +81,7 @@ window.BU_TREINO_LEG_DPE2={
     "Correta: é o art. 8º, § 2º.",
     "Errada: a lista tríplice eleita é para o Defensor Público-Geral.",
     "Errada: o Conselho não nomeia Subdefensor.",
-    "Errada: é a lógica da LC nº 80/1994, art. 99, § 1º, que ainda exige estabilidade."
+    "Errada: a LC federal atribui a nomeação ao DPG, mas exige integrante estável; na LC estadual, o DPG indica e o Governador nomeia."
    ],
    "err": [
     "pelo Defensor Público-Geral",
@@ -89,7 +91,7 @@ window.BU_TREINO_LEG_DPE2={
     "pelo Defensor Público-Geral"
    ],
    "s": "<table><tr><th>Lei citada</th><th>Quem nomeia o Subdefensor</th></tr><tr><td>LC 80 (federal)</td><td>Defensor Público-Geral</td></tr><tr><td><b>LC 01 (Amazonas)</b></td><td><b>Governador</b>, por indicação do DPG</td></tr></table>",
-   "r": "As duas leis dizem coisas diferentes. Leia primeiro qual lei o enunciado cita.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 8º, § 2º; compare com a LC Federal nº 80/1994, art. 99, § 1º.",
+   "r": "Na LC estadual, o Governador nomeia por indicação do DPG dentre membros estáveis, com investidura automática após 15 dias da indicação. Na LC 80, o DPG nomeia. Leia a lei citada.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 8º, § 2º; compare com a LC Federal nº 80/1994, art. 99, § 1º.",
    "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 8º, § 2º; compare com a LC Federal nº 80/1994, art. 99, § 1º.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/796",
@@ -99,8 +101,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "6afd4848369ec6f133e43f85d483447a3a413b4b7c7dfafd8297a09f395de771"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -121,6 +127,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -151,7 +165,7 @@ window.BU_TREINO_LEG_DPE2={
    "x": [
     "Errada: a lei estadual prevê oito.",
     "Errada: quem está em estágio probatório é inelegível (art. 13, I).",
-    "Errada: são oito, no mínimo dois de cada classe.",
+    "Errada: são oito eleitos; a regra é no mínimo dois por classe, ressalvada a falta de candidatos de todas as classes (§ 2º).",
     "Correta: é o art. 11, § 1º, II.",
     "Errada: são oito, em voto secreto."
    ],
@@ -162,9 +176,9 @@ window.BU_TREINO_LEG_DPE2={
     "",
     "dez"
    ],
-   "s": "<p>4 classes × 2 = <b>8 eleitos</b>. Natos: DPG, dois Subdefensores, Corregedor e Ouvidor.</p>",
-   "r": "A LC 80 deixa o número para a lei estadual. No Amazonas são 8, ao menos 2 de cada uma das 4 classes.\nFundamento: Lei Complementar Estadual nº 01/1990, arts. 11, § 1º, II, e 13, I.",
-   "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, arts. 11, § 1º, II, e 13, I.",
+   "s": "<p><b>8 eleitos</b> (em regra, 2 por classe). Se faltarem candidatos de uma classe, os mais votados preenchem as vagas. Natos: DPG, dois Subdefensores, Corregedor e Ouvidor.</p>",
+   "r": "A LC 80 deixa o número para a lei estadual. No Amazonas são 8 eleitos estáveis; em regra, 2 de cada uma das 4 classes. Sem candidatos de todas as classes, vagas remanescentes ficam com os mais votados.\nFundamento: Lei Complementar Estadual nº 01/1990, arts. 11, §§ 1º, II, e 2º, e 13, I.",
+   "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, arts. 11, §§ 1º, II, e 2º, e 13, I.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/796"
    ],
@@ -172,8 +186,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "fbaff9b08538614bbd1b8545a92ad580ab7eb862bae1eabeff6590275c876d84"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -194,6 +212,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -224,7 +250,7 @@ window.BU_TREINO_LEG_DPE2={
    "x": [
     "Correta: é o art. 15.",
     "Errada: o quórum geral de votação é maioria simples.",
-    "Errada: é reservado a hipóteses especiais.",
+    "Errada: dois terços são exigidos em hipóteses específicas, não como regra geral nem necessariamente com presença de todos.",
     "Errada: a presença exigida é da maioria absoluta.",
     "Errada: não há essa exigência."
    ],
@@ -235,7 +261,7 @@ window.BU_TREINO_LEG_DPE2={
     "um terço",
     "unanimidade"
    ],
-   "s": "<p>Para <b>abrir</b> a reunião: maioria absoluta. Para <b>decidir</b>: maioria simples dos presentes.</p>",
+   "s": "<p>Regra geral: para <b>abrir</b>, maioria absoluta; para <b>decidir</b>, maioria simples. Em matéria disciplinar, exige-se maioria absoluta dos membros.</p>",
    "r": "Separe presença (quórum de instalação) de votação. Exceção para guardar: decisão disciplinar exige maioria absoluta (art. 18, § 2º).\nFundamento: Lei Complementar Estadual nº 01/1990, art. 15; exceções nos arts. 18, §§ 1º e 2º, e 63.",
    "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 15; exceções nos arts. 18, §§ 1º e 2º, e 63.",
    "fontes_de_revisao": [
@@ -245,8 +271,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "606080ec5728170c7a867d58e0ac41ec3906c7724bf0eeddf5cedd5cc24b5cd6"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -267,6 +297,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -308,18 +346,23 @@ window.BU_TREINO_LEG_DPE2={
     "trinta",
     ""
    ],
-   "s": "<p>Conselho da Defensoria: <b>10</b>. Estatuto do servidor: <b>15</b>.</p>",
-   "r": "Mesmo nome, prazos diferentes: reconsideração ao Conselho Superior = 10 dias; reconsideração no estatuto estadual = 15 dias.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 16.",
-   "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 16.",
+   "s": "<p>Reconsideração: Conselho da Defensoria = <b>10 dias</b>; Estatuto do servidor = <b>15 dias</b>.</p>",
+   "r": "Mesmo nome, prazos diferentes: reconsideração ao Conselho Superior = 10 dias; reconsideração no estatuto estadual = 15 dias.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 16; Lei nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.",
+   "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 16; Lei nº 1.762/1986, arts. 121, parágrafo único, e 123, § 2º.",
    "fontes_de_revisao": [
-    "https://sapl.al.am.leg.br/norma/796"
+    "https://sapl.al.am.leg.br/norma/796",
+    "https://sapl.al.am.leg.br/norma/6213"
    ],
    "status_legislativo": "atualizada",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "ecaa22e4396d20d4791e26d21d5b565daec005941512305f2583d70d02b3b354"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -340,6 +383,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -382,7 +433,7 @@ window.BU_TREINO_LEG_DPE2={
     "controle interno"
    ],
    "s": "<p>O <b>servidor auxiliar</b> está nos órgãos <b>auxiliares</b>. O nome já entrega.</p>",
-   "r": "É o seu futuro cargo. Na lei estadual, são três os auxiliares: Ouvidoria-Geral, Servidores Auxiliares e estagiários e residentes jurídicos.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 7º, IV.",
+   "r": "Na lei estadual, os órgãos auxiliares são: Ouvidoria-Geral, Servidores Auxiliares e estagiários e residentes jurídicos.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 7º, IV.",
    "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 7º, IV.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/796"
@@ -391,8 +442,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "51134954e9a0f5c7ccbfeec0584bd95458338acaf980ef5258c151162f978c22"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -413,6 +468,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -464,8 +527,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "97fbac8830db7e4e5a1d66b3783e3606fb9fc23b64bb126cef26f84a2886bd9a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -486,6 +553,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -538,8 +613,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "1a007df73ebf288e404372e4667fc04028b390b725134555fbd8af72db143b0f"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -560,6 +639,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -611,8 +698,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "784b504c77a9afd068bb9636e97d69489a2accbbb1bea7df46dd79b8df3787d3"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -633,6 +724,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -674,7 +773,7 @@ window.BU_TREINO_LEG_DPE2={
     "Ouvidor-Geral",
     ""
    ],
-   "s": "<p><b>1º</b> viaja (<b>Interior</b>). <b>2º</b> fica (<b>Capital</b>) e cuida dos <b>concursos</b>.</p>",
+   "s": "<p><b>1º = Interior</b> e administração; <b>2º = Capital</b> e concursos.</p>",
    "r": "Primeiro = Interior e área administrativa. Segundo = Capital e concursos.\nFundamento: Lei Complementar Estadual nº 01/1990, arts. 10, III, e 10-A, II e IV.",
    "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, arts. 10, III, e 10-A, II e IV.",
    "fontes_de_revisao": [
@@ -684,8 +783,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "4c473dbc1b728953afc7b97b04f0e7b25b562a9c7775d77df1a2bf54faa3f637"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -706,6 +809,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -748,7 +859,7 @@ window.BU_TREINO_LEG_DPE2={
     "assistido"
    ],
    "s": "<p>Ganhou a causa? O honorário vai para o <b>fundo da Defensoria</b>: equipamento e curso.</p>",
-   "r": "O dinheiro é da instituição, nunca do defensor. E vale até quando quem perdeu foi o próprio poder público.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 3º, XIX; LC Federal nº 80/1994, art. 4º, XXI.",
+   "r": "A verba sucumbencial vai exclusivamente a fundos institucionais para aparelhamento e capacitação, inclusive quando devida por ente público. Não há rateio entre defensores.\nFundamento: Lei Complementar Estadual nº 01/1990, art. 3º, XIX; LC Federal nº 80/1994, art. 4º, XXI.",
    "fundamentacao_legal": "Lei Complementar Estadual nº 01/1990, art. 3º, XIX; LC Federal nº 80/1994, art. 4º, XXI.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/796",
@@ -758,8 +869,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "b75f7bf3972a972b7b515e0709c2c0e93ca10b8db553f40a1959457cea8740f4"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -780,6 +895,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -821,7 +944,7 @@ window.BU_TREINO_LEG_DPE2={
     "vedada",
     "próprio servidor"
    ],
-   "s": "<p>Seu cargo: <b>6 ou 8</b> horas. Quem escolhe é o <b>chefe da Defensoria</b>.</p>",
+   "s": "<p>Efetivo: <b>6 ou 8 horas diárias</b>, a critério do DPG. Analista em saúde: 4 horas diárias. Comissão ou função gratificada: 40 horas semanais.</p>",
    "r": "Três jornadas: efetivo 6 ou 8 h por dia; analista em saúde 4 h por dia; comissionado e função gratificada 40 h por semana.\nFundamento: Lei Estadual nº 4.077/2014, arts. 5º, caput e § 1º, e 6º.",
    "fundamentacao_legal": "Lei Estadual nº 4.077/2014, arts. 5º, caput e § 1º, e 6º.",
    "fontes_de_revisao": [
@@ -831,8 +954,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "afbb5c22245dcb230b64591098b2950db5255ccb3c4820ed3a19fa70307da6fb"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -853,6 +980,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -904,8 +1039,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c90d8788594bf2d6330d21d40bfeb8ca785c1680d547dbd01d1a5c63ae10acdd"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -926,6 +1065,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -967,7 +1114,7 @@ window.BU_TREINO_LEG_DPE2={
     "Conselho Superior",
     "verbal"
    ],
-   "s": "<p>Hora extra só com <b>papel assinado</b> pelo <b>chefe da Defensoria</b>.</p>",
+   "s": "<p>Hora extra por necessidade do serviço: autorização <b>prévia, expressa e escrita</b> do DPG.</p>",
    "r": "Duas peças: forma (escrita) e autoridade (DPG).\nFundamento: Lei Estadual nº 4.077/2014, art. 7º.",
    "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 7º.",
    "fontes_de_revisao": [
@@ -977,8 +1124,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "45f4c93f0a946afd2655d26069730190da929324a02e2c539efca582e68fad45"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -999,6 +1150,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1029,7 +1188,7 @@ window.BU_TREINO_LEG_DPE2={
    "x": [
     "Errada: o prazo legal é maior.",
     "Correta: é o art. 25, I.",
-    "Errada: é o prazo da progressão horizontal.",
+    "Errada: é o interstício geral da progressão horizontal, ressalvada a primeira após aprovação no estágio probatório.",
     "Errada: o prazo legal é menor.",
     "Errada: é interstício da promoção horizontal na Lei nº 1.762/1986."
    ],
@@ -1040,18 +1199,23 @@ window.BU_TREINO_LEG_DPE2={
     "quarenta e oito",
     "dezoito"
    ],
-   "s": "<p><b>Andar para o lado</b> (padrão): 24 meses. <b>Subir a escada</b> (classe): 36 meses.</p>",
-   "r": "Horizontal (padrão) = 24. Vertical (classe) = 36. Subir de classe custa mais tempo.\nFundamento: Lei Estadual nº 4.077/2014, arts. 22, I, e 25, I.",
-   "fundamentacao_legal": "Lei Estadual nº 4.077/2014, arts. 22, I, e 25, I.",
+   "s": "<p><b>Horizontal</b> (padrão): 24 meses, salvo a primeira progressão. <b>Vertical</b> (classe): 36 meses no último padrão.</p>",
+   "r": "Horizontal: em regra, 24 meses no padrão; primeira automática após aprovação no estágio probatório. Vertical: 36 meses no último padrão da classe.\nFundamento: Lei Estadual nº 4.077/2014, arts. 22, I e parágrafo único, e 25, I; Lei nº 1.762/1986, art. 20.",
+   "fundamentacao_legal": "Lei Estadual nº 4.077/2014, arts. 22, I e parágrafo único, e 25, I; Lei nº 1.762/1986, art. 20.",
    "fontes_de_revisao": [
-    "https://sapl.al.am.leg.br/norma/8531"
+    "https://sapl.al.am.leg.br/norma/8531",
+    "https://sapl.al.am.leg.br/norma/6213"
    ],
    "status_legislativo": "atualizada",
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "489350b1516db83db68dd473fca0568fe30652feae0272d1743351afe693db0a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1072,6 +1236,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1114,7 +1286,7 @@ window.BU_TREINO_LEG_DPE2={
     "Ouvidoria-Geral"
    ],
    "s": "<p>Reclama com o <b>Conselho</b>, e o efeito fica <b>suspenso</b> até a decisão.</p>",
-   "r": "Quem autoriza a promoção é o DPG (art. 23). Por isso a revisão sobe para o Conselho Superior.\nFundamento: Lei Estadual nº 4.077/2014, art. 17, caput e § 2º.",
+   "r": "O DPG autoriza a promoção (art. 23), mas o art. 17 atribui a revisão ao Conselho Superior, com efeito suspensivo até a decisão administrativa.\nFundamento: Lei Estadual nº 4.077/2014, art. 17, caput e § 2º.",
    "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 17, caput e § 2º.",
    "fontes_de_revisao": [
     "https://sapl.al.am.leg.br/norma/8531"
@@ -1123,8 +1295,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "b781d098f7ced0b0ca967d19cbc4ca7ec5f5ec1c7e2b36750f247aecf872b2d8"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1145,6 +1321,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1174,7 +1358,7 @@ window.BU_TREINO_LEG_DPE2={
    "a": 4,
    "x": [
     "Errada: o conceito mínimo é só um dos critérios.",
-    "Errada: a dotação é necessária, mas não afasta a vedação.",
+    "Errada: mesmo havendo dotação, o estágio probatório impede a evolução.",
     "Errada: a lei não exige pós-graduação para a evolução.",
     "Errada: a ausência de faltas não supre a estabilidade.",
     "Correta: é o art. 19, II, \"a\"."
@@ -1186,7 +1370,7 @@ window.BU_TREINO_LEG_DPE2={
     "deferido",
     ""
    ],
-   "s": "<p>Primeiro termina a <b>experiência</b> (36 meses). Depois vem o primeiro degrau, <b>automático</b>.</p>",
+   "s": "<p>Durante o estágio probatório, <b>não há evolução</b>. Após a aprovação, a primeira progressão horizontal é automática.</p>",
    "r": "Aprovado no estágio, a primeira progressão horizontal é automática. Antes disso, nada de evolução.\nFundamento: Lei Estadual nº 4.077/2014, arts. 19, II, \"a\", 22, caput e parágrafo único.",
    "fundamentacao_legal": "Lei Estadual nº 4.077/2014, arts. 19, II, \"a\", 22, caput e parágrafo único.",
    "fontes_de_revisao": [
@@ -1196,8 +1380,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "91b405ca5e6a8ccbf17cb43209c44dec175e4b611831363d351d010d176e54f0"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1218,6 +1406,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1236,7 +1432,7 @@ window.BU_TREINO_LEG_DPE2={
    "grupo": "basicas",
    "prioridade": "P2",
    "dificuldade": "difícil (estimada)",
-   "e": "Ao servidor da Defensoria Pública ocupante de cargo de nível médio que colar grau em curso superior compatível com a atividade exercida e de interesse da Instituição, a Lei Estadual nº 4.077/2014 assegura adicional de",
+   "e": "Ao servidor efetivo da Defensoria Pública cujo cargo exige ensino médio e que colar grau em curso de graduação compatível com a atividade exercida e de interesse da Instituição, a Lei Estadual nº 4.077/2014 assegura adicional de",
    "o": [
     "cinco por cento.",
     "quinze por cento.",
@@ -1259,7 +1455,7 @@ window.BU_TREINO_LEG_DPE2={
     "vinte e cinco",
     ""
    ],
-   "s": "<p>Seu cargo pede ensino médio. Tem <b>faculdade</b> na área? <b>+10%</b>.</p>",
+   "s": "<p>Cargo efetivo de nível médio + graduação concluída, compatível e de interesse da instituição, que não seja requisito inicial = <b>10%</b>.</p>",
    "r": "O adicional exige diploma que não seja requisito do próprio cargo.\nFundamento: Lei Estadual nº 4.077/2014, art. 31, III e § 4º.",
    "fundamentacao_legal": "Lei Estadual nº 4.077/2014, art. 31, III e § 4º.",
    "fontes_de_revisao": [
@@ -1269,8 +1465,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "72d3044e3bc6be5405f167c0ddb06a7bf359da2f779c5fa601955709e2993d35"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1291,6 +1491,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1342,8 +1550,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "c5efd5907382b3cb32daab9f050faf0dd8264bc435201bc8ba3519f94e7b9b7b"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1364,6 +1576,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1382,7 +1602,7 @@ window.BU_TREINO_LEG_DPE2={
    "grupo": "especificas",
    "prioridade": "P3",
    "dificuldade": "intermediária (estimada)",
-   "e": "Um Estado contratou empresa para construir e operar presídio, sendo a própria Administração a usuária direta do serviço e a única a remunerar o parceiro privado. Segundo a Lei nº 11.079/2004, trata-se de concessão",
+   "e": "Um Estado celebrou contrato de vinte anos, no valor de cinquenta milhões de reais, para construir um centro administrativo e executar serviços de manutenção e gestão predial, sendo a Administração a usuária direta e a única a remunerar o parceiro privado. Segundo a Lei nº 11.079/2004, trata-se de concessão",
    "o": [
     "comum.",
     "patrocinada.",
@@ -1394,7 +1614,7 @@ window.BU_TREINO_LEG_DPE2={
    "x": [
     "Errada: na comum não há contraprestação pecuniária do parceiro público.",
     "Errada: nela há tarifa do usuário somada à contraprestação pública.",
-    "Correta: é o art. 2º, § 2º.",
+    "Correta: é o art. 2º, § 2º: serviço de que a Administração é usuária direta ou indireta, ainda que inclua obra.",
     "Errada: não é modalidade prevista na lei.",
     "Errada: refere-se à utilização de bem público."
    ],
@@ -1405,8 +1625,8 @@ window.BU_TREINO_LEG_DPE2={
     "precária",
     "de uso"
    ],
-   "s": "<p>Preso não paga pedágio. Quem usa e paga é a <b>Administração</b>: concessão <b>administrativa</b>.</p>",
-   "r": "Quem paga? Usuário + Estado = patrocinada. Só o Estado, que é o usuário = administrativa. Só o usuário = comum.\nFundamento: Lei nº 11.079/2004, art. 2º, §§ 1º a 3º.",
+   "s": "<p>Quem usa o serviço? A <b>Administração</b>, direta ou indiretamente: concessão <b>administrativa</b>.</p>",
+   "r": "Patrocinada: tarifa dos usuários + contraprestação pública. Administrativa: Administração é usuária direta ou indireta do serviço. Comum: sem contraprestação pecuniária pública.\nFundamento: Lei nº 11.079/2004, art. 2º, §§ 1º a 3º.",
    "fundamentacao_legal": "Lei nº 11.079/2004, art. 2º, §§ 1º a 3º.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm"
@@ -1415,8 +1635,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "005673f7b7ae1b11363f43337601505737e429e7973b92d6aad6246eaf14350a"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1437,6 +1661,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1488,8 +1720,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "29e5d54239027bf37202eda4135d90a7a1084cb0e356d4582e54ce776ab0355c"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1510,6 +1746,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   },
@@ -1541,7 +1785,7 @@ window.BU_TREINO_LEG_DPE2={
     "Errada: está dentro do limite legal de cinco a trinta e cinco anos.",
     "Errada: a repartição é cláusula exigida pela lei.",
     "Correta: é o art. 2º, § 4º, II.",
-    "Errada: é o objeto típico da concessão patrocinada.",
+    "Errada: a prestação de serviço pode integrar o objeto da PPP; a lei veda, por exemplo, contratar exclusivamente a execução de obra pública.",
     "Errada: está acima do mínimo de dez milhões."
    ],
    "err": [
@@ -1551,8 +1795,8 @@ window.BU_TREINO_LEG_DPE2={
     "serviço público",
     "vinte milhões"
    ],
-   "s": "<p>PPP é negócio <b>grande</b> (10 milhões ou mais) e <b>longo</b> (5 a 35 anos).</p>",
-   "r": "Três vedações: menos de 10 milhões, menos de 5 anos, objeto único (só mão de obra, só equipamento ou só obra).\nFundamento: Lei nº 11.079/2004, arts. 2º, § 4º, e 5º, I e III.",
+   "s": "<p>PPP: valor de pelo menos <b>R$ 10 milhões</b>, serviço de pelo menos <b>5 anos</b> e vigência máxima de 35 anos com prorrogação. Não pode ser só mão de obra, equipamentos fornecidos e instalados ou execução de obra.</p>",
+   "r": "Três vedações: menos de 10 milhões, menos de 5 anos, objeto único (fornecimento de mão de obra, fornecimento e instalação de equipamentos ou execução de obra pública).\nFundamento: Lei nº 11.079/2004, arts. 2º, § 4º, e 5º, I e III.",
    "fundamentacao_legal": "Lei nº 11.079/2004, arts. 2º, § 4º, e 5º, I e III.",
    "fontes_de_revisao": [
     "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm"
@@ -1561,8 +1805,12 @@ window.BU_TREINO_LEG_DPE2={
    "corte_legislativo": "2026-10-30",
    "data_ultima_revisao": "2026-12-29",
    "revisao_cruzada": {
-    "status": "pendente",
-    "revisor": "ChatGPT"
+    "status": "aprovada",
+    "revisor": "ChatGPT",
+    "data": "2026-12-29",
+    "parecer": "auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md",
+    "responsavel_redacao": "Claude",
+    "hash_conteudo": "26a023488a0ca565cf09d9049e0beca66464d36a081f3acadbbc85e970c09060"
    },
    "conferencia_interna": {
     "metodo": "resolução cega por segunda instância do Claude, sem acesso ao gabarito",
@@ -1583,6 +1831,14 @@ window.BU_TREINO_LEG_DPE2={
       "s"
      ],
      "resumo": "Elaboração autoral no padrão FCC para a DPE-AM. Revisão cruzada do ChatGPT pendente."
+    },
+    {
+     "data": "2026-12-29",
+     "autor": "ChatGPT",
+     "campos": [
+      "revisao_cruzada"
+     ],
+     "resumo": "Revisão cruzada documentada por ID e hash; consultar auditoria/simulados/legislacao-dpe-2/PARECER-CHATGPT.md."
     }
    ]
   }

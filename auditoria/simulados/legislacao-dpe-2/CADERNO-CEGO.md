@@ -166,7 +166,7 @@ Um servidor auxiliar em estágio probatório, sem falta alguma e com excelente a
 
 **17.** `dpe27-leg2-claude-017` · Legislação da Defensoria
 
-Ao servidor da Defensoria Pública ocupante de cargo de nível médio que colar grau em curso superior compatível com a atividade exercida e de interesse da Instituição, a Lei Estadual nº 4.077/2014 assegura adicional de
+Ao servidor efetivo da Defensoria Pública cujo cargo exige ensino médio e que colar grau em curso de graduação compatível com a atividade exercida e de interesse da Instituição, a Lei Estadual nº 4.077/2014 assegura adicional de
 
 (A) cinco por cento.
 (B) quinze por cento.
@@ -186,7 +186,7 @@ Para os fins da Lei Estadual nº 4.077/2014, o indicativo da posição do cargo 
 
 **19.** `dpe27-leg2-claude-019` · Direito Administrativo
 
-Um Estado contratou empresa para construir e operar presídio, sendo a própria Administração a usuária direta do serviço e a única a remunerar o parceiro privado. Segundo a Lei nº 11.079/2004, trata-se de concessão
+Um Estado celebrou contrato de vinte anos, no valor de cinquenta milhões de reais, para construir um centro administrativo e executar serviços de manutenção e gestão predial, sendo a Administração a usuária direta e a única a remunerar o parceiro privado. Segundo a Lei nº 11.079/2004, trata-se de concessão
 
 (A) comum.
 (B) patrocinada.
