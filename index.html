@@ -2288,6 +2288,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="plano-diario.js?v=3"></script>
 <script src="dados/cadernos-video/podc.js?v=4"></script>
 <script src="caderno-video.js?v=5"></script>
+<script src="voz-video.js?v=1"></script>
 <script type="application/json" id="cronogramas-dados">
 [
   {
@@ -5707,13 +5708,15 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
  let bar=box.previousElementSibling;
  if(!bar?.classList.contains('bu-video-speed')){const stage=document.createElement('div');stage.className='bu-video-stage';box.before(stage);stage.innerHTML=buVideoSpeedBar(false,yt);stage.appendChild(box);bar=box.previousElementSibling}
  buWireVideoDrag(bar);
+ bar.buVoiceActions=null;
+ window.BUVideoVoice?.mount(bar);
  const theorySide=buTheorySide(box,cuts);if(cuts)theorySide.update(start,1);
  const printGallery=buVideoPrintGallery(bar.parentElement,yt,title);
  const minus=bar.querySelector('[data-speed-step="-1"]'),plus=bar.querySelector('[data-speed-step="1"]'),out=bar.querySelector('[data-speed-output]'),status=bar.querySelector('[role="status"]'),seeks=[...bar.querySelectorAll('[data-seek-step]')],volOut=bar.querySelector('[data-volume-output]'),volMinus=bar.querySelector('[data-volume-step="-10"]'),volPlus=bar.querySelector('[data-volume-step="10"]'),print=bar.querySelector('.bu-video-print'),resumeButton=bar.querySelector('.bu-video-resume');
  const nextTheory=bar.querySelector('.bu-theory-next');
  if(nextTheory)nextTheory.disabled=true;
  status.textContent='Conectando…';
- let player=null,rates=[],rate=1,ready=false,failed=false,timeout,volumeTimer=null,volume=null,muted=false;
+ let player=null,rates=[],rate=1,ready=false,failed=false,timeout,volumeTimer=null,volume=null,muted=false,lastAudibleVolume=100;
  const rateKey=P+'videoPlaybackRate';let preferredRate=Number(LS.get(rateKey,1)),restorePending=true,restoredTarget=null,restoreUntil=0,requestedRate=null,requestedUntil=0;
  if(!Number.isFinite(preferredRate)||preferredRate<=0)preferredRate=1;
  const rememberRate=value=>{if(Number.isFinite(value)&&value>0){preferredRate=value;LS.set(rateKey,value)}};
@@ -5740,7 +5743,7 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
  };
  const buttons=()=>{out.textContent=rate.toLocaleString('pt-BR',{maximumFractionDigits:2})+'×';minus.disabled=!ready||!speedSteps().some(r=>r<rate);plus.disabled=!ready||!speedSteps().some(r=>r>rate);seeks.forEach(b=>b.disabled=!ready);if(nextTheory)nextTheory.disabled=!ready;print.disabled=!ready;resumeButton.disabled=!ready||!previous};
  const volumeButtons=()=>{const value=muted?0:volume;const label=value===null?'🔊 —':(value===0?'🔇 ':'🔊 ')+Math.round(value)+'%';if(volOut.textContent!==label)volOut.textContent=label;volMinus.disabled=!ready||value===null||value<=0;volPlus.disabled=!ready||value===null||value>=100};
- const syncVolume=()=>{if(!active()||!ready||failed)return;try{const value=player.getVolume();volume=Number.isFinite(value)?Math.max(0,Math.min(100,value)):null;muted=volume!==null&&typeof player.isMuted==='function'&&player.isMuted();}catch(_){volume=null;muted=false}volumeButtons()};
+ const syncVolume=()=>{if(!active()||!ready||failed)return;try{const value=player.getVolume();volume=Number.isFinite(value)?Math.max(0,Math.min(100,value)):null;muted=volume!==null&&typeof player.isMuted==='function'&&player.isMuted();if(volume>0&&!muted)lastAudibleVolume=volume;}catch(_){volume=null;muted=false}volumeButtons()};
  const volumeStep=delta=>{if(!active()||!ready||failed)return;syncVolume();if(volume===null)return;try{const target=Math.max(0,Math.min(100,(muted?0:volume)+delta));if(muted&&target===0)return 0;player.setVolume(target);if(muted&&target>0)player.unMute();syncVolume();return Math.round(target)}catch(_){volume=null;muted=false;volumeButtons()}};
  volMinus.onclick=()=>volumeStep(-10);volPlus.onclick=()=>volumeStep(10);
  const fail=()=>{if(failed)return;if(!active()){cleanup();return}flush();failed=true;ready=false;gestures.ready(false);clearTimeout(timeout);cleanup();theorySide.remove();if(panel)panel.querySelector('.bu-theory-clock').hidden=true;if(marks)announce('Controles indisponíveis. Use os horários da lista para avançar manualmente.');volume=null;muted=false;volumeButtons();status.textContent='Use os controles do YouTube';buttons()};
@@ -5770,16 +5773,48 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
   if(!active()||!ready||failed)return;
   try{
    const next=buJumpToNextTheory(player,marks);
-   if(!next){gestures.feedback('Sem outro trecho de teoria');return}
+   if(!next){gestures.feedback('Sem outro trecho de teoria');return 'Sem outro trecho de teoria.'}
    buSetVideoPanel(bar,false);
    played=true;advanced=true;ended=false;lastSample=next[0];persist();
    gestures.feedback('Teoria · '+buVideoResumeLabel(next[0]));
-   showTime(next[0]);
-  }catch(_){gestures.feedback('Não foi possível avançar')}
+   showTime(next[0]);return 'Próximo trecho de teoria · '+buVideoResumeLabel(next[0]);
+  }catch(_){gestures.feedback('Não foi possível avançar');return 'Não foi possível avançar.'}
  };
  // Usado pelo caderno digital: avança e alterna no mesmo player, sem remontar.
  bar.buIrPara=t=>{if(!active()||!ready||failed)return false;try{player.seekTo(t,true);player.playVideo();played=true;advanced=true;ended=false;lastSample=Math.floor(t);persist();showTime(t);return true}catch(_){return false}};
  bar.buAlternar=()=>{if(!active()||!ready||failed)return null;try{const state=player.getPlayerState();if(state===1||state===3){player.pauseVideo();return 'pausado'}player.playVideo();return 'tocando'}catch(_){return null}};
+ // Theo usa o mesmo player e os mesmos controles; não marca aulas como concluídas.
+ bar.buVoiceActions=command=>{
+  if(!active()||failed)return 'Controles do YouTube indisponíveis.';
+  if(!ready)return 'Aguarde o vídeo conectar e tente novamente.';
+  const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
+  try{
+   switch(command.type){
+    case 'pause':player.pauseVideo();flush();return 'Pausa solicitada.';
+    case 'play':buSetVideoPanel(bar,false);player.playVideo();return 'Play solicitado.';
+    case 'volume':{
+     const target=Math.max(0,Math.min(100,Math.round(command.value)));
+     player.setVolume(target);if(target>0&&player.isMuted())player.unMute();syncVolume();
+     return 'Volume solicitado: '+target+'%.';
+    }
+    case 'volumeDelta':{const target=volumeStep(command.value);return target===undefined?'Volume indisponível.':'Volume solicitado: '+target+'%.'}
+    case 'mute':player.mute();syncVolume();return 'Som desativado.';
+    case 'unmute':player.unMute();if(player.getVolume()===0)player.setVolume(lastAudibleVolume);syncVolume();return 'Som ativado.';
+    case 'speedDelta':{const target=step(command.value);return target===undefined?'Velocidade indisponível.':'Velocidade solicitada: '+fmt(target)+'×.'}
+    case 'speed':{
+     sync(player);if(!rates.length)return 'Velocidade indisponível.';
+     const target=rates.reduce((best,r)=>Math.abs(r-command.value)<Math.abs(best-command.value)?r:best,rates[0]);
+     clearTimeout(fineTimer);restorePending=false;restoredTarget=null;requestedRate=target;requestedUntil=Date.now()+3000;
+     player.setPlaybackRate(target);rememberRate(target);
+     return target===command.value?'Velocidade solicitada: '+fmt(target)+'×.':'Velocidade disponível mais próxima: '+fmt(target)+'×.';
+    }
+    case 'seek':{const target=seek(command.value);return target===undefined?'Posição indisponível.':'Posição solicitada: '+buVideoResumeLabel(target)+'.'}
+    case 'resume':if(!previous)return 'Não há ponto salvo neste vídeo.';buSetVideoPanel(bar,false);resumeButton.onclick();return 'Retomada solicitada.';
+    case 'theory':return nextTheory?nextTheory.onclick()||'Não foi possível avançar a teoria.':'Não há trechos de teoria cadastrados neste vídeo.';
+    default:return 'Comando não disponível neste player.';
+   }
+  }catch(_){return 'Não foi possível executar o comando no YouTube.'}
+ };
  print.onclick=()=>{if(ready&&!failed&&active()){flush();buVideoScreenshot(box,bar,player,active,printGallery)}};
  resumeButton.onclick=()=>{if(!previous||!ready||failed||!active())return;try{const duration=player.getDuration();const target=Number.isFinite(duration)&&duration>0?Math.min(previous.time,Math.max(0,duration-1)):previous.time;player.seekTo(target,true);showTime(target);player.playVideo();played=true;advanced=true;ended=false;lastSample=Math.floor(target);persist()}catch(_){toast('Não foi possível retomar o vídeo.')}};
  timeout=setTimeout(fail,20000);
@@ -5810,7 +5845,8 @@ function buMountVideoPlayer(box,yt,title,resumePlayback=true,autoplay=true,theor
      sync(e.target,e.data);
     }},
    onStateChange:e=>{if(!ready||failed)return;if(e.data===1){played=true;ended=false;if(bar.dataset.panelOpen==='true'&&bar.closest('.bu-video-expanded'))bar.buPauseForMenu()}if(e.data===0){played=true;ended=true}if(e.data===0||e.data===2)sample(true);sync(e.target);syncVolume()},
-   onError:()=>fail()
+   onAutoplayBlocked:()=>{if(active()&&window.BUVideoVoice?.isEnabled())window.BUVideoVoice.notice('O navegador bloqueou o play automático. Toque em reproduzir no vídeo para liberar.',8000)},
+    onError:()=>fail()
   }});
  }catch(_){fail()}}).catch(fail);
 }
@@ -5961,6 +5997,18 @@ function buHubVideoRender(restore=false){
  };
  // Pedido do Robson (29/12/2026): todo play abre no Só teoria, de onde parou. Aula completa só pelo botão próprio.
  const playPadrao=()=>playVideo(true,yt&&BU_VIDEO_TEORIA[yt.id]?0:null);
+ if(yt&&controls)window.BUVideoVoice?.mount(controls,{
+  play:()=>{playPadrao();return 'Abrindo a videoaula…'},
+  resume:()=>{if(!buVideoResumeRead(yt))return 'Não há ponto salvo neste vídeo.';playPadrao();return 'Retomando a videoaula…'},
+  navigate:dir=>{
+   const nextVideo=(dir>0?flat.slice(current+1):flat.slice(0,current).reverse()).find(v=>buHubYouTube(v.url));
+   if(!nextVideo)return dir>0?'Não há outro vídeo na lista.':'Este é o primeiro vídeo da lista.';
+   const expanded=workspace.classList.contains('bu-video-expanded');
+   pick(nextVideo.key);$('bu-hub-play')?.click();
+   if(expanded)buVideoLayout(document.querySelector('.bu-video-workspace'),true);
+   return (dir>0?'Próximo vídeo: ':'Vídeo anterior: ')+nextVideo.title;
+  }
+ });
  buVideoBotaoCentro(workspace);
  workspace?.querySelector('[data-theory-resume]')?.addEventListener('click',()=>{buVideoFlushActive();playPadrao()});
  workspace?.querySelectorAll('[data-theory-index]').forEach(btn=>btn.onclick=()=>playVideo(false,Number(btn.dataset.theoryIndex)));
