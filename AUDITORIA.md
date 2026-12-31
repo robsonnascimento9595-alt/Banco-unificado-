@@ -1,4 +1,4 @@
-# 🤖 Auditoria diária — 2026-12-30
+# 🤖 Auditoria diária — 2026-12-31
 
 🔴 0 erros · 🟡 4 alertas · ⚪ 0 avisos
 
