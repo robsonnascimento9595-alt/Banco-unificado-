@@ -1,0 +1,21 @@
+/* Regressão da navegação do mouse e da barra compacta, sem dependências. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const extract=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+let actions=[],dialog=false,editing=false,inside=true;
+const ctx=vm.createContext({SET:{qs:['a','b','c']},S:{cur:2,tab:'q',ans:{b:2},sent:{b:2},us:{},hist:{}},TOOL:null,ic:()=>'',document:{querySelector:()=>dialog?{}:null},$:()=>({hidden:!dialog}),act:a=>{actions.push(a);ctx.S.cur--}});
+vm.runInContext(extract('function buQuestaoMouseVoltar(', "document.addEventListener('contextmenu',buQuestaoMouseVoltar"),ctx);
+vm.runInContext(extract('function toolbar(q)', '/* ---------- desfazer genérico'),ctx);
+const event=(button=2,pointerType='mouse')=>({button,pointerType,target:{closest:s=>s.startsWith('#app')?inside:editing},preventDefault(){this.prevented=true},stopPropagation(){this.stopped=true}});
+const test=ev=>ctx.buQuestaoMouseVoltar(ev);
+const a=event();test(a);assert(a.prevented&&a.stopped);assert.equal(ctx.S.cur,1);assert.deepEqual(ctx.S.ans,{b:2});
+assert.deepEqual(actions,['prev']);assert.match(ctx.toolbar({}),/bu-tablet-send" data-act="send">Confirmar de novo/);
+test(event(0));test(event(2,'touch'));test(event(2,'pen'));assert.equal(ctx.S.cur,1);
+dialog=true;test(event());dialog=false;editing=true;test(event());editing=false;inside=false;test(event());inside=true;assert.equal(ctx.S.cur,1);
+ctx.S.tab='m';test(event());ctx.S.tab='q';assert.equal(ctx.S.cur,1);
+test(event());assert.equal(ctx.S.cur,0);test(event());assert.equal(ctx.S.cur,0);assert.equal(actions.length,2);
+assert.match(ctx.toolbar({}),/bu-tablet-send" data-act="send">Confirmar resposta/);assert.match(ctx.toolbar({it:true}),/Verdadeiro.*Falso.*Anotações.*Confirmar resposta/);
+assert.match(html,/@media \(min-width:720px\) and \(orientation:landscape\)/);
+assert.match(html,/\.qm>\.tb\{position:sticky;bottom:0/);
+assert.match(html,/\.qcard>\.actions>\[data-act=send\]\{display:none\}/);
+console.log('OK: botão direito navega uma questão, não altera respostas, não interfere com toque ou edição e barra apresenta confirmação.');

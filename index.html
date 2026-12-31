@@ -2235,6 +2235,40 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
  .bu-video-workspace:not(.bu-video-expanded) .bu-video-docked-right .bu-video-speed .bu-video-volume-controls{order:-2}
 }
 
+/* Tablet deitado: barra de ações em fluxo, sem sobrepor a questão (31/12/2026). */
+#app .tbi>.bu-tablet-send{display:none}
+@media (min-width:720px) and (orientation:landscape){
+ body:not(.bu-qfocus) #app:has(>.qm>.tb)>.qh .qhr{padding-block:2px}
+ body:not(.bu-qfocus) #app:has(>.qm>.tb)>.qb .qbr{padding-block:2px}
+ body:not(.bu-qfocus) #app:has(>.qm>.tb)>.qb .cb{height:36px;width:36px}
+ body:not(.bu-qfocus) #app:has(>.qm>.tb)>.qb .cb.tbt{width:auto;min-width:36px}
+ body:not(.bu-qfocus) #app>.qm:has(>.tb){max-width:min(1180px,calc(100vw - 84px))!important;padding:4px 8px max(4px,env(safe-area-inset-bottom))!important}
+ body:not(.bu-qfocus) #app>.qm>.qcard{padding:6px 16px!important}
+ body:not(.bu-qfocus) #app .qm .qcard>.meta:not([open]):not(.mais),body:not(.bu-qfocus) #app .qm .qcard>.bu-origem,body:not(.bu-qfocus) #app .qm .qcard>.lei-anotmsg{display:inline-flex;margin:0 10px 2px 0;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm :is(.prioridade-questao,.referencia-questao){display:inline-block;margin:0 10px 2px 0;font-size:13px;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm .stemwrap{margin:2px 0 6px}
+ body:not(.bu-qfocus) #app .qm .stem:not(.rl){line-height:1.45}
+ body:not(.bu-qfocus) #app .qm .alts{gap:5px}
+ body:not(.bu-qfocus) #app .qm .alts>.alt{margin:0!important;min-height:42px;padding:3px 6px 3px 9px;align-items:center}
+ body:not(.bu-qfocus) #app .qm .alt .body{padding-top:0;min-width:0}
+ body:not(.bu-qfocus) #app .qm .alt .qtext{line-height:1.4}
+ body:not(.bu-qfocus) #app .qm .alt .lt{margin-top:0}
+ body:not(.bu-qfocus) #app .qm .alt .cutb{height:34px}
+ body:not(.bu-qfocus) #app .qm .qcard>.row:has(>[data-act=bu-question-chat]){display:inline-flex;margin:4px 8px 2px 0!important;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm .qcard>.row:has(>[data-act=bu-question-chat])+.why{display:inline-block;margin:4px 0 2px;padding:3px 7px;vertical-align:middle;max-width:100%}
+ body:not(.bu-qfocus) #app .qm .qcard>.why>.row{display:inline-flex;margin:0 0 0 6px!important;vertical-align:middle}
+ body:not(.bu-qfocus) #app .qm .why .row button{min-height:34px;padding-inline:9px}
+ body:not(.bu-qfocus) #app .qm .qcard>.actions{margin:3px 0 0}
+ body:not(.bu-qfocus) #app .qm .qcard>.actions:has(>[data-act=send]:only-child){display:none}
+ body:not(.bu-qfocus) #app .qm .qcard>.actions>[data-act=send]{display:none}
+ body:not(.bu-qfocus) #app .qm .qcard>.mais{margin:2px 0 0}
+ body:not(.bu-qfocus) #app .qm>.tb{position:sticky;bottom:0;left:auto;right:auto;padding:4px 0 0;z-index:25}
+ body:not(.bu-qfocus) #app .qm .tbi{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(120px,1.25fr);padding:3px;border-radius:12px}
+ body:not(.bu-qfocus) #app .qm .tbi>button{min-height:44px;flex-direction:row;gap:5px;font-size:13px;padding:3px 5px}
+ body:not(.bu-qfocus) #app .qm .tbi>button svg{width:21px;height:21px;flex:none}
+ body:not(.bu-qfocus) #app .qm .tbi>.bu-tablet-send{display:flex;margin:0;line-height:1.15}
+}
+
 </style>
 <link rel="stylesheet" href="caderno-video.css?v=4">
 <div id="hl"><button data-c="my" style="background:#ffe866" aria-label="Amarelo"></button><button data-c="mg" style="background:#9ff0b4" aria-label="Verde"></button><button data-c="mp" style="background:#ffc0dd" aria-label="Rosa"></button><button data-c="mb" style="background:#a9d4ff" aria-label="Azul"></button><button data-c="" style="width:auto;padding:0 10px;font-weight:800">Apagar</button></div>
@@ -11081,8 +11115,9 @@ function questao(m){
   questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));calcBoardSetup(q,m);setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'),[apoio?[apoio.cab||'',apoio.t||''].filter(Boolean).join('\n'):'',q.e,...q.o.map((t,i)=>L[i]+') '+t)].filter(Boolean).join('\n'),{id:q.id??qi,subject:q.m,topic:q.t,autoral:q.origem==='autoral'});if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
   const prof=`<button data-act="duvida"><img src="professora-idle.svg" alt="">Tirar dúvida</button>`,notes=`<button data-act="notes">${ic('note')}Anotações</button>`,undo=`<button data-act="undo" ${und?'':'disabled style="opacity:.45"'}>${ic('undo')}Desfazer</button>`;
-  if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes;
-  return undo+`<button class="${TOOL==='elim'?'on':''}" data-act="tool" data-t="elim">${ic('x','rx')}Eliminar</button><button class="${TOOL==='mark'?'on':''}" data-act="tool" data-t="mark">${ic('pen')}Marcar</button>`+notes}
+  const send=`<button type="button" class="btn bu-tablet-send" data-act="send">${S.sent[SET.qs[S.cur]]!==undefined?'Confirmar de novo':'Confirmar resposta'}</button>`;
+  if(q.it)return undo+`<button class="${TOOL==='v'?'vo':''}" data-act="tool" data-t="v"><span class="gv">V</span>Verdadeiro</button><button class="${TOOL==='f'?'on':''}" data-act="tool" data-t="f"><span class="rf">F</span>Falso</button>`+notes+send;
+  return undo+`<button class="${TOOL==='elim'?'on':''}" data-act="tool" data-t="elim">${ic('x','rx')}Eliminar</button><button class="${TOOL==='mark'?'on':''}" data-act="tool" data-t="mark">${ic('pen')}Marcar</button>`+notes+send}
 
 /* ---------- desfazer genérico ---------- */
 function snap(qi){const u=S.us[qi]=S.us[qi]||[];u.push(JSON.stringify({ans:S.ans[qi],cut:S.cut[qi]||{},vx:S.vx[qi]||{},mk:S.mk[qi]||{},sk:S.sk[qi]||{}}));if(u.length>30)u.shift()}
@@ -11193,7 +11228,15 @@ function toggleCut(qi,k){if(S.sent[qi]!==undefined&&canCorrect(QB[qi])&&(S.mode!
 function selAlt(qi,k){const prev=S.ans[qi];if(prev===k)return;snap(qi);const h=S.hist[qi]=S.hist[qi]||[];h.push(prev===undefined?-1:prev);if(h.length>20)h.shift();
   if(k===undefined)delete S.ans[qi];else S.ans[qi]=k;if(S.sent[qi]!==undefined&&S.sent[qi]!==k)delete S.sent[qi]}
 let sw=null,supp=false,lastTap={w:null,t:0};
-document.addEventListener('pointerdown',e=>{const a=e.target.closest('.alt');sw=a&&!e.target.closest('button')?{a,x:e.clientX,y:e.clientY}:null});
+/* Mouse: botão direito volta uma questão sem riscar nem modificar a resposta.
+   Toque prolongado, teclado e menus de edição continuam com o comportamento original. */
+function buQuestaoMouseVoltar(e){
+  if(e.button!==2||(e.pointerType&&e.pointerType!=='mouse')||!SET||S?.tab!=='q'||!e.target.closest?.('#app:has(> .qm > .qcard)')||e.target.closest('input,textarea,select,[contenteditable=true],a')||!$('dlg').hidden||document.querySelector('dialog[open]'))return;
+  e.preventDefault();e.stopPropagation();
+  if(S.cur>0)act('prev',null,e);
+}
+document.addEventListener('contextmenu',buQuestaoMouseVoltar,true);
+document.addEventListener('pointerdown',e=>{if(e.button!==0){sw=null;return}const a=e.target.closest('.alt');sw=a&&!e.target.closest('button')?{a,x:e.clientX,y:e.clientY}:null});
 document.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
   if(Math.abs(dx)>55&&Math.abs(dy)<40&&SET&&S.tab==='q'){toggleCut(SET.qs[S.cur],+sw.a.dataset.k);supp=true;setTimeout(()=>supp=false,450)}sw=null});
 document.addEventListener('click',e=>{
