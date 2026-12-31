@@ -11228,12 +11228,12 @@ function toggleCut(qi,k){if(S.sent[qi]!==undefined&&canCorrect(QB[qi])&&(S.mode!
 function selAlt(qi,k){const prev=S.ans[qi];if(prev===k)return;snap(qi);const h=S.hist[qi]=S.hist[qi]||[];h.push(prev===undefined?-1:prev);if(h.length>20)h.shift();
   if(k===undefined)delete S.ans[qi];else S.ans[qi]=k;if(S.sent[qi]!==undefined&&S.sent[qi]!==k)delete S.sent[qi]}
 let sw=null,supp=false,lastTap={w:null,t:0};
-/* Mouse: botão direito volta uma questão sem riscar nem modificar a resposta.
+/* Mouse: botão direito volta à tela anterior do aplicativo.
    Toque prolongado, teclado e menus de edição continuam com o comportamento original. */
 function buQuestaoMouseVoltar(e){
-  if(e.button!==2||(e.pointerType&&e.pointerType!=='mouse')||!SET||S?.tab!=='q'||!e.target.closest?.('#app:has(> .qm > .qcard)')||e.target.closest('input,textarea,select,[contenteditable=true],a')||!$('dlg').hidden||document.querySelector('dialog[open]'))return;
+  if(e.button!==2||(e.pointerType&&e.pointerType!=='mouse')||e.target.closest?.('input,textarea,select,[contenteditable=true],a')||!$('dlg').hidden||document.querySelector('dialog[open]'))return;
   e.preventDefault();e.stopPropagation();
-  if(S.cur>0)act('prev',null,e);
+  buVoltar();
 }
 document.addEventListener('contextmenu',buQuestaoMouseVoltar,true);
 document.addEventListener('pointerdown',e=>{if(e.button!==0){sw=null;return}const a=e.target.closest('.alt');sw=a&&!e.target.closest('button')?{a,x:e.clientX,y:e.clientY}:null});
