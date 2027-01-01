@@ -27,3 +27,21 @@ Caderno para estudo: https://www.tecconcursos.com.br/questoes/cadernos/113062832
 A matriz do Banco registra 3 FCC em contratação direta/procedimento. As categorias não são equivalentes: isso sugere prioridade de conferência, não demonstra ausência nem tendência temporal ou incidência futura. Cruzar cadernos, tipos e IDs antes de importar.
 
 Qconcursos, TJ-CE 2026: 10/60 questões classificadas em Português, 2 em raciocínio lógico e 1 em estatística; o gráfico geral estava não definido. Uma prova isolada não sustenta tendência geral.
+## TRT-1 (RJ) 2025 — Técnico Judiciário, Área Administrativa
+Caderno R18 tipo 001, 60 questões, 14 páginas: https://arquivos.qconcursos.com/prova/arquivo_prova/132796/fcc-2025-trt-1-regiao-rj-tecnico-judiciario-area-administrativa-prova.pdf
+Espelho de gabarito: https://arquivos.qconcursos.com/prova/arquivo_gabarito/132796/fcc-2025-trt-1-regiao-rj-tecnico-judiciario-area-administrativa-gabarito.pdf
+O espelho se intitula publicação definitiva de 25/06/2025 para R18 tipo 1, com Q26 e Q51 atribuídas. A chave primária integral não foi exibida pelo portal FCC: https://www.concursosfcc.com.br/concursos/trt1r124/index.html
+O mesmo lote já consta nos metadados de dados/banco.json como definitivo, com as duas atribuições. Não duplicar; respostas internas ainda não foram auditadas integralmente.
+
+## MPE-AL 2026 — Técnico do Ministério Público
+Caderno 14 tipo 004, 60 questões, 13 páginas: https://arquivos.qconcursos.com/prova/arquivo_prova/152146/fcc-2026-mpe-al-tecnico-do-ministerio-publico-prova.pdf
+Espelho de gabarito: https://arquivos.qconcursos.com/prova/arquivo_gabarito/152146/fcc-2026-mpe-al-tecnico-do-ministerio-publico-gabarito.pdf
+O PDF diz PUBLICAÇÃO PRELIMINAR, cargo 14 tipo 4, em 18/05/2026. A FCC lista divulgação definitiva em https://www.concursosfcc.com.br/concursos/mpeal125/index.html, com destino ao portal do candidato; chave integral pendente.
+O mesmo lote já consta em dados/banco.json com gabarito preliminar. Não duplicar; comparar a chave definitiva e auditar respostas quando disponível.
+
+## MPE-SE 2026 — Técnico, Área Administrativa
+Cargo 11 tipo 001 já consta em dados/banco.json com gabarito preliminar. A FCC lista divulgação definitiva em https://www.concursosfcc.com.br/concursos/mpese125/index.html; o link levou ao portal do candidato. Chave integral pendente; não duplicar.
+
+## Classificação indicativa do Qconcursos
+MPE-AL 2026: a lista classifica 20 questões em Português, 6 em Legislação Estadual, 7 em Legislação do MP e 9 em Constitucional; o resumo geral diz “não definido 60/60”.
+Categorias podem se sobrepor. Um certame isolado não demonstra tendência temporal nem prevê cobrança na DPE-AM: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2026-mpe-al-tecnico-do-ministerio-publico
