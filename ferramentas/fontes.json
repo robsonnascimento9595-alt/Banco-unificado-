@@ -139,6 +139,8 @@
     "plano-diario.js",
     "meu-plano-diario",
     "bu-theory-clock",
-    "voz-video.js"
+    "voz-video.js",
+    "prancha-remota.js",
+    "data-bu-prancha"
   ]
 }
