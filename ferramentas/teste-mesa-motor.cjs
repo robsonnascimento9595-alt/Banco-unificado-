@@ -2,10 +2,10 @@
 // Não substitui o teste de ponta a ponta no navegador.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
-const hook=html.slice(html.indexOf('  let remoteGesture=null;'),html.indexOf('  leiAnot={remote:context?remote:null'));
+const hook=html.slice(html.indexOf('  let remoteGesture=null,'),html.indexOf('  leiAnot={remote:context?remote:null'));
 assert.ok(hook.includes('const remote='));
 const setup=`
-let marks=[],draft=null,layout='q1',activeId=null,frame=0,tool='read';
+let marks=[],draft=null,layout='q1',activeId=null,frame=0,tool='read',selected=-1;
 const rect={left:10,top:20,right:810,bottom:920,width:800,height:900};
 const svg={getBoundingClientRect:()=>rect,isConnected:true,viewBox:{baseVal:{width:800,height:900}}};
 const t={contains:()=>true},document={elementFromPoint:()=>({closest:()=>null})};
@@ -13,7 +13,7 @@ const config={penColor:'#202124',highColor:'#e5a221',pen:3,highOpacity:32,opacit
 const context={onActivate(){}},geometry={};
 const clone=x=>JSON.parse(JSON.stringify(x));
 let undo=[],redo=[],saves=0,read=0,draws=0;
-function resetInk(){}function deselect(){}function draw(){draws++}function ui(){}function toast(){}
+function resetInk(){}function deselect(){selected=-1}function paintOne(){}function draw(){draws++}function ui(){}function toast(){}
 function point(e){return [Math.max(0,Math.min(800,e.clientX-10)),Math.max(0,Math.min(900,e.clientY-20))]}
 function leiAnotDist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
 function leiAnotPoints(kind,a,b){return [a,b]}
