@@ -1,6 +1,7 @@
 # Plano essencial até 07/03/2027
 
 Atualizado em 01/01/2027. A ordem é didática, não probabilidade de cobrança. Usa o edital DPE-AM (cargo A, corte 30/10/2026), as prioridades existentes e o relato de dificuldade em Administração e legislação institucional. Sem alterar IDs, respostas, revisão espaçada, aulas ou progresso.
+O [Edital 02/2026 - Retificação](https://www.concursosfcc.com.br/concursos/dpeam124/index.html), p. 1, define para o cargo A: 12 questões de Língua Portuguesa, 4 de Legislação da Defensoria e 4 de Conhecimentos Jurídicos e Institucionais (peso 1), mais 40 de Conhecimentos Específicos (peso 2); duração de 3 horas. A alteração do conteúdo do Anexo II indicada na p. 3 refere-se a Psicologia.
 
 ## Um tópico de cada vez
 
