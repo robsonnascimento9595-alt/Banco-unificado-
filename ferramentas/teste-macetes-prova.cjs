@@ -14,12 +14,12 @@ assert.match(s,/OA — O AR vem de fora/);assert.match(s,/FF — Ficam Fechadas 
 const interno={...q,e:'SWOT: identifique o ambiente interno',o:['A','Forças e fraquezas','C','D','E']};
 assert.ok(M.html(interno,true).indexOf('Ambiente interno')<M.html(interno,true).indexOf('Ambiente externo'));
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.match(index,/macetes-prova\.js\?v=3/);
+assert.match(index,/macetes-prova\.js\?v=4/);
 assert.match(index,/shown&&k===q\.a\?\(window\.BUMacetesProva\?\.html/);
 assert.match(index,/border-top:1px dashed/);
 assert.match(index,/<details class="bu-comentarios-extra"><summary>Ver explicação completa/);
 assert.doesNotMatch(index,/<b>Resumo da correção:<\/b>/);
-const worker=fs.readFileSync(path.join(root,'lei-offline.js'),'utf8');assert.match(worker,/'macetes-prova\.js'/);assert.match(worker,/'macetes-prova\.js\?v=3'/);
+const worker=fs.readFileSync(path.join(root,'lei-offline.js'),'utf8');assert.match(worker,/'macetes-prova\.js'/);assert.match(worker,/'macetes-prova\.js\?v=4'/);
 for(const m of index.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(/src=|type=["']application\/json/i.test(m[1]))continue;new vm.Script(m[2]);}
 const bank=JSON.parse(fs.readFileSync(path.join(root,'dados/banco.json'),'utf8'));
 const all=[...bank.questoes];
@@ -41,6 +41,9 @@ assert.doesNotMatch(M.objectiveHTML({...hersey,objetivo:'Aplicar <script>teste</
 assert.match(index,/shown\?\(window\.BUMacetesProva\?\.objectiveHTML\(q,true\)/);
 assert.ok(index.indexOf('objectiveHTML(q,true)')>index.indexOf('stemHTML(q)}</div><canvas id="ink"'));
 assert.match(s,/<details class="bu-macete-comparacoes">/);
+const casePhoto=all.find(item=>item.id==='dpe27-preditivo08-048');
+assert.ok(casePhoto);
+assert.match(M.objective(casePhoto,true).text,/responsabilidade civil.*direito de regresso/);
 const coverage={editorial:0,conceito:0,comando:0,assunto:0,geral:0,oculta:0};
 const count={associacao:0,estrategia:0,oculta:0},official={associacao:0,estrategia:0,oculta:0};
 for(const [i,item] of all.entries()){

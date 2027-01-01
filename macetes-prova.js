@@ -331,6 +331,7 @@ function get(q,shown){if(!shown||!q||q.anulada||!Number.isInteger(q.a)||q.a<0||q
  * Um objetivo editorial específico (q.objetivo) pode substituir a classificação. */
 // Objetivos editoriais para os itens cujo assunto cadastrado era amplo demais.
 const editorial={
+ "dpe27-preditivo08-048": "Identificar a responsabilidade civil da prestadora de serviço público e o direito de regresso.",
  "fcc-mpe-ap-2026-a01-t003-q24": "Identificar as hipóteses constitucionalmente permitidas de emendas e transferências orçamentárias.",
  "fcc-mpe-ap-2026-a01-t003-q36": "Identificar a modalidade de intervenção estatal pelo uso permanente de propriedade particular.",
  "fcc-mpe-ap-2026-a01-t003-q41": "Identificar até quando a representação penal pode ser retratada.",

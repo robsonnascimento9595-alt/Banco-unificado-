@@ -2333,8 +2333,22 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root.bu-distance #app .bu-video-workspace:not(.bu-video-expanded):not([data-cad=dividido]) .bu-video-sidebar{grid-column:1}
 :root.bu-distance #app .bu-video-workspace .bu-video-layout-toggle{min-height:48px;font-size:16px}
 @media(max-width:520px){:root.bu-distance #app .qm,:root.bu-distance #app>.qm:has(>.tb){padding-inline:7px!important;padding-bottom:170px!important}:root.bu-distance #app .qm .alt :is(.lt,.cutb){width:36px;height:42px;font-size:19px}:root.bu-distance #app .qm .alt{gap:6px}:root.bu-distance #app .qm .tbi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Após a confirmação, somente a alternativa recebe a cor de acerto/erro.
+   Correção em bloco irmão, com contraste neutro e fora dos gestos de resposta. */
+#app .qm .alts>.alt.bu-result-option{align-items:flex-start!important}
+#app .qm .alts>.alt.bu-result-option>.lt,#app .qm .alts>.alt.bu-result-option>.cutb{align-self:flex-start}
+#app .qm .alts>.alt.bu-result-option>.body{min-width:0;align-self:flex-start}
+#app .qm .alts>.bu-alt-feedback{min-width:0;margin:0 0 7px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);overflow-wrap:anywhere;line-height:1.5}
+#app .qm .alts>.bu-alt-feedback.is-correct{border-left:3px solid var(--okb)}
+#app .qm .alts>.bu-alt-feedback.is-incorrect{border-left:3px solid var(--bad)}
+#app .qm .bu-alt-feedback .exp{border:0;margin:0;padding:0}
+#app .qm .bu-alt-feedback.is-correct .exp b{color:var(--ok)}
+#app .qm .bu-alt-feedback.is-incorrect .exp b{color:var(--bad)}
+#app .qm .bu-alt-feedback .bu-macete-prova{margin:2px 0 0}
+#app .qm .bu-alt-feedback .bu-macete-fund{margin:3px 0}
+#app .qm .bu-alt-feedback .bu-macete-comparacoes{margin:3px 0 0}
 </style>
-<script src="macetes-prova.js?v=3"></script>
+<script src="macetes-prova.js?v=4"></script>
 <script src="dados/cf-autoral.js?v=9"></script>
 <script src="dados/simulados/dpe-am-2027-01.js?v=1"></script>
 <script src="dados/simulados/dpe-am-2027-02.js?v=1"></script>
@@ -11308,7 +11322,10 @@ function questao(m){
     const explicacao=buErrorOfferEligible(q,sent,shown)&&k===Number(sent)?buErroRodapeHTML(q,k):'';
     const status=shown?(k===q.a?'<div class="exp"><b>'+(q.origem==='autoral'?(q.revisao_cruzada?.status==='aprovada'?'Gabarito autoral (revisado).':'Gabarito autoral (revisão pendente).'):adaptada?BU_GAB_ADAPTADO+'.':'Gabarito oficial.')+'</b></div>':k===sent&&!q.anulada?'<div class="exp"><b>Você marcou. Errada.</b></div>':''):'';
     const right=shown&&k===q.a?ic('ck'):ic('x');
-    return`<div class="alt${c}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div>${status}${shown&&k===q.a?(window.BUMacetesProva?.html(q,true,resumoCorreto)||''):''}${explicacao}</div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>`}).join('')}</div>
+    const feedback=status+(shown&&k===q.a?(window.BUMacetesProva?.html(q,true,resumoCorreto)||''):'')+explicacao;
+    // O comentário é irmão da alternativa, não parte da área clicável de resposta.
+    // Assim a letra se refere somente ao texto, e abrir macetes não troca a resposta.
+    return`<div class="alt${c}${shown?' bu-result-option':''}" data-k="${k}"><button type="button" class="lt" data-act="bu-alt-explain" data-k="${k}" aria-label="Pedir explicação da alternativa ${L[k]}" aria-expanded="false" title="Explicar alternativa ${L[k]}">${L[k]}</button><div class="body"><div class="qtext">${ajustes.length?palavrasCorrigidas(t,'a'+k,ajustes):words(t,'a'+k)}</div></div><button class="cutb" data-act="cut" data-k="${k}" aria-label="Eliminar alternativa ${L[k]}" ${shown?'disabled':''}>${right}</button></div>${feedback?`<aside class="bu-alt-feedback ${k===q.a?'is-correct':'is-incorrect'}" aria-label="Correção da alternativa ${L[k]}">${feedback}</aside>`:''}`}).join('')}</div>
   ${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length?`<button type="button" class="bu-cut-restore" data-act="bu-restore-cuts">Restaurar eliminadas (${Object.keys(cut).filter(k=>cut[k]&&(!shown||(+k!==q.a&&+k!==Number(sent)))).length})</button>`:''}
   </div>${shown&&!q.anulada?`<button class="othb" data-act="outras">${OUTRAS.has(qi)?'▴ Esconder as outras alternativas':`▾ Ver as outras alternativas (${[0,1,2,3,4].filter(k=>k!==q.a&&k!==sent).length})`}</button>`:''}
   ${sent!==undefined&&g==='pend'?`<div class="gabh pend">Resposta guardada. ${pv.gabarito==='a_confirmar'&&q.a!=null?'O gabarito desta prova é preliminar e o vínculo com o cargo/tipo ainda não foi confirmado, por isso não corrijo automaticamente.':'O gabarito desta prova ainda não foi confirmado.'}${pv.gabarito==='a_confirmar'&&q.a!=null?`<div style="margin-top:8px">${REV.has(qi)?`Gabarito preliminar provável: <b>${L[q.a]}</b>`:'<button class="sm" data-act="revgab">Ver gabarito preliminar provável</button>'}</div>`:''}</div>`:''}
