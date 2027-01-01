@@ -285,10 +285,54 @@ function receiveControl(d){
 }
 // END CONTROLE REMOTO
 
+// BEGIN TELA ATIVA — só enquanto o controle estiver conectado e em primeiro plano.
+let screenLock=null,screenPending=false,screenGeneration=0,screenRetry=0,screenLastAttempt=0,screenStatus='idle';
+const screenWanted=()=>connected&&!document.hidden;
+function screenSetStatus(value){
+ if(screenStatus===value)return;screenStatus=value;refreshStatus();
+}
+function screenCancelRetry(){clearTimeout(screenRetry);screenRetry=0}
+function screenReleaseLock(lock){
+ if(!lock||lock.released)return;
+ try{Promise.resolve(lock.release()).catch(()=>{})}catch{}
+}
+function screenStop(){
+ screenGeneration++;screenCancelRetry();
+ const lock=screenLock;screenLock=null;screenReleaseLock(lock);screenSetStatus('idle');
+}
+function screenSchedule(){
+ if(!screenWanted()||screenRetry||!navigator.wakeLock?.request)return;
+ screenRetry=setTimeout(()=>{screenRetry=0;screenKeep(true)},15000);
+}
+async function screenKeep(force=false){
+ if(!screenWanted())return;
+ if(screenLock&&!screenLock.released||screenPending)return;
+ if(!navigator.wakeLock?.request){screenSetStatus('unsupported');return}
+ if(!force&&Date.now()-screenLastAttempt<5000)return;
+ screenCancelRetry();screenLastAttempt=Date.now();screenPending=true;const ticket=screenGeneration;
+ try{
+  const lock=await navigator.wakeLock.request('screen');
+  if(ticket!==screenGeneration||!screenWanted()){screenReleaseLock(lock);return}
+  if(lock.released){screenSetStatus('blocked');screenSchedule();return}
+  screenLock=lock;screenSetStatus('active');
+  lock.addEventListener('release',()=>{
+   if(screenLock!==lock)return;
+   screenLock=null;screenSetStatus(screenWanted()?'blocked':'idle');screenSchedule();
+  },{once:true});
+ }catch{
+  if(ticket===screenGeneration&&screenWanted()){screenSetStatus('blocked');screenSchedule()}
+ }finally{
+  screenPending=false;
+  if(ticket!==screenGeneration&&screenWanted())screenKeep(true);
+ }
+}
+function screenVisibility(){if(document.hidden)screenStop();else screenKeep(true)}
+// END TELA ATIVA
+
 const fastReady=()=>!!pc&&fastPeer===pc&&fast?.readyState==='open';
-function refreshStatus(){status.textContent=statusBase+(phone&&connected?' · '+(fastReady()?'rápido':'compatibilidade')+(rtt!==null?' · '+rtt+' ms':''):'')}
+function refreshStatus(){status.textContent=statusBase+(phone&&connected?' · '+(fastReady()?'rápido':'compatibilidade')+(rtt!==null?' · '+rtt+' ms':'')+(screenStatus==='active'?' · tela ativa':['blocked','unsupported'].includes(screenStatus)?' · tela pode apagar':''):'')}
 const say=t=>{statusBase=t;refreshStatus()};
-function clearLink(){clearControl();clearInterval(pingTimer);pingTimer=0;rtt=null;fast=null;fastPeer=null;resetIncoming()}
+function clearLink(){screenStop();clearControl();clearInterval(pingTimer);pingTimer=0;rtt=null;fast=null;fastPeer=null;resetIncoming()}
 function sendFast(d){
  if(pc?.connectionState==='disconnected'||!fastReady()||fast.bufferedAmount>2048)return false;
  try{fast.send(JSON.stringify(d));return true}catch{return false}
@@ -311,7 +355,7 @@ function disconnect(){stopPin();clearLink();autoSequence++;autoStarting=false;au
 function close(){stopScan();if(phone){disconnect();openPair(false);}else{if(pinSession&&!pinNewSecret)disconnect();p.hidden=true}}
 $('prancha-close').onclick=close;$('prancha-return').onclick=()=>{p.hidden=true};
 function showSetup(show=true){p.hidden=!show;$('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');$('prancha-forget-tablet').hidden=true;p.classList.remove('is-connected');$('prancha-forget').hidden=!savedPair();$('prancha-pin').hidden=true;$('prancha-legacy').hidden=true;qrLink='';$('prancha-qr').hidden=true;$('prancha-share').hidden=true;$('prancha-scan').hidden=true;$('prancha-manual').open=false;$('prancha-manual').hidden=true;$('prancha-quick-help').textContent='Preparando conexão…';$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
-function onConnected(){if(connected)return;connected=true;strokeCounter=0;hoverCounter=0;resetIncoming();p.classList.add('is-connected');$('prancha-forget-connected').hidden=!savedPair();stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;chooseControlMode(controlMode);sizePad(innerWidth,innerHeight);timer=setInterval(()=>send({type:'hello'}),1300);send({type:'hello'});send({type:'control-request'});ping();pingTimer=setInterval(ping,1800)}else{p.hidden=true;$('prancha-forget-tablet').hidden=!savedPair();$('prancha-return').hidden=false;const b=$('prancha-reopen')||document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=reopenPanel;if(!b.isConnected)document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
+function onConnected(){if(connected)return;connected=true;screenKeep(true);strokeCounter=0;hoverCounter=0;resetIncoming();p.classList.add('is-connected');$('prancha-forget-connected').hidden=!savedPair();stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;chooseControlMode(controlMode);sizePad(innerWidth,innerHeight);timer=setInterval(()=>send({type:'hello'}),1300);send({type:'hello'});send({type:'control-request'});ping();pingTimer=setInterval(ping,1800)}else{p.hidden=true;$('prancha-forget-tablet').hidden=!savedPair();$('prancha-return').hidden=false;const b=$('prancha-reopen')||document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=reopenPanel;if(!b.isConnected)document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
 function onClosed(){if(automatic){autoLost();return}run(()=>openPair(true))}
 function channel(c){ch=c;c.onopen=onConnected;c.onclose=automatic?null:onClosed;c.onerror=()=>say('Falha na conexão. Reinicie e tente novamente.');c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);if(d&&typeof d==='object')phone?fromTablet(d):fromPhone(d)}catch{}}}
 function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]});const peer=pc;pc.onconnectionstatechange=()=>{
@@ -707,7 +751,8 @@ try{singleWindow=new BroadcastChannel('bu-mesa-janela-v1-'+(phone?'phone':'table
 }}catch{}
 window.addEventListener('pagehide',disconnect);
 window.addEventListener('pageshow',e=>{if(e.persisted&&(phone||savedPair()))run(()=>openPair(phone))});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto?.wake()});
+document.addEventListener('visibilitychange',()=>{screenVisibility();if(!document.hidden)auto?.wake()});
+document.addEventListener('pointerdown',()=>{if(screenWanted()&&!screenLock)screenKeep(false)},{passive:true});
 if(phone){
  run(()=>openPair(true,initialHash));
  window.addEventListener('hashchange',()=>{const h=location.hash;if(!h.startsWith('#p=')&&!h.startsWith('#o=')&&!h.startsWith('#convite='))return;
