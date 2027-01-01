@@ -2275,6 +2275,10 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 
 <style>
 /* O macete faz parte da alternativa correta. Preserva a tipografia e a paleta do app. */
+.bu-intencao-prova{margin:8px 0 12px;padding:7px 10px;border-left:3px solid var(--accent,#e8935c);color:inherit;font-family:Literata,serif;font-size:var(--fs,17px);line-height:1.5;overflow-wrap:anywhere}
+.bu-intencao-prova b{font-weight:800}
+.bu-macete-comparacoes{margin:4px 0;font-size:.9em}
+.bu-macete-comparacoes>summary{cursor:pointer;font-weight:700}
 .bu-macete-prova{margin:8px 0 2px;padding:0;color:inherit;font:inherit;overflow-wrap:anywhere;white-space:normal}
 .bu-macete-prova h4{margin:8px 0 5px;color:inherit;font-size:.95em}
 .bu-macete-conceito{padding:5px 0;display:grid;gap:2px}
@@ -2308,7 +2312,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root.bu-distance #app .qm .q-anot-area{font-size:var(--bu-distance-font);overflow-wrap:anywhere}
 :root.bu-distance #app .qm :is(.stemwrap,.stem,.alt .qtext,.apoio .tx,.it .rn){font-size:var(--bu-distance-font)!important;line-height:1.5!important;overflow-wrap:anywhere}
 :root.bu-distance #app .qm .stem.rl{line-height:2!important}
-:root.bu-distance #app .qm :is(.exp,.simp,.peg,.cur,.rc,.nota-alternativa,.bu-alt-comment,.bu-erro-rodape,.bu-macete-prova){font-size:calc(15px * var(--bu-distance-scale))!important;line-height:1.5;overflow-wrap:anywhere}
+:root.bu-distance #app .qm :is(.exp,.simp,.peg,.cur,.rc,.nota-alternativa,.bu-alt-comment,.bu-erro-rodape,.bu-macete-prova,.bu-intencao-prova){font-size:calc(15px * var(--bu-distance-scale))!important;line-height:1.5;overflow-wrap:anywhere}
 :root.bu-distance #app .qm :is(.simp,.peg,.cur) h4,:root.bu-distance #app .qm .simp table{font-size:inherit}
 :root.bu-distance #app .qm .alts>.alt{min-height:64px;padding:12px 10px!important;align-items:flex-start;gap:10px}
 :root.bu-distance #app .qm .alt :is(.lt,.cutb){width:48px;height:48px;font-size:23px}
@@ -2330,7 +2334,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root.bu-distance #app .bu-video-workspace .bu-video-layout-toggle{min-height:48px;font-size:16px}
 @media(max-width:520px){:root.bu-distance #app .qm,:root.bu-distance #app>.qm:has(>.tb){padding-inline:7px!important;padding-bottom:170px!important}:root.bu-distance #app .qm .alt :is(.lt,.cutb){width:36px;height:42px;font-size:19px}:root.bu-distance #app .qm .alt{gap:6px}:root.bu-distance #app .qm .tbi{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<script src="macetes-prova.js?v=2"></script>
+<script src="macetes-prova.js?v=3"></script>
 <script src="dados/cf-autoral.js?v=9"></script>
 <script src="dados/simulados/dpe-am-2027-01.js?v=1"></script>
 <script src="dados/simulados/dpe-am-2027-02.js?v=1"></script>
@@ -11292,6 +11296,7 @@ function questao(m){
   ${q.origem==='autoral'?'':fccSelo(q)}${prioridadeQuestaoHTML(q,q.origem==='autoral')}
   ${referenciaQuestaoHTML(q)}
   <div class="stemwrap" id="sw"><div class="stem ${rl?'rl':''}">${stemHTML(q)}</div><canvas id="ink"></canvas></div>
+  ${shown?(window.BUMacetesProva?.objectiveHTML(q,true)||''):''}
   ${rl?`<div class="row" style="margin:-4px 0 12px"><button class="sm" data-act="ink" id="inkb">✏️ Escrever no enunciado</button><button class="sm" data-act="inkclr">Apagar escrita</button></div>`:''}
   ${q.it?`<div class="lgd"><span><i style="color:var(--okb)">V</i>Verdadeiro</span><span><i style="color:#e53935">F</i>Falso</span><span>${ic('zz')}Marcar (zigue-zague = F)</span></div>`:''}
   <div class="alts">${q.o.map((t,k)=>{let c='';const isSel=S.ans[qi]===k;if(isSel)c+=' sel';if(cut[k])c+=' cut';

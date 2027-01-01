@@ -164,3 +164,11 @@ Siga a seção **Checagem obrigatória de qualidade pré-entrega** em `PROTOCOLO
 
 - Robson aprovou uma única correção principal dentro da alternativa correta, sem caixas repetidas. Mostrar o fundamento objetivo e os macetes específicos, com linha tracejada entre conceitos confundíveis; manter fundamentos longos e comentários complementares recolhidos para consulta sob demanda.
 - Quando não houver associação específica, mostrar somente o fundamento disponível, sem preencher a tela com técnicas genéricas. Não inventar mnemônicos nem duplicar a resolução na alternativa errada; manter o comentário de erro específico quando disponível. O conteúdo completo permanece consultável, e a regra de ocultar o gabarito até a confirmação continua válida.
+
+
+## Correção enxuta — determinação de Robson (01/01/2027)
+
+- Em toda questão com correção liberada, inclusive acertos, mostrar sob o enunciado **O que a banca quer?** seguido de uma única frase que identifique o comando e o conhecimento realmente exigido. Em simulados com correção ao final, manter o campo oculto até o encerramento. Não exibir para questões anuladas ou com correção legislativa bloqueada.
+- Na alternativa correta, usar **Por quê?** com fundamento curto disponível e **Macete:** quando houver associação específica pertinente. Manter os fundamentos, macetes comparativos e comentários longos completos recolhidos; não inventar respostas, fundamento ou macete para preencher a tela.
+- O motor compartilhado em `macetes-prova.js` calcula intenções didáticas localmente com o assunto e o enunciado; os objetivos editoriais por ID têm precedência. Ao cadastrar questões novas, preferir uma frase explícita no campo opcional `objetivo` (até 160 caracteres), sem antecipar a letra do gabarito. Não atribuir suposições a examinadores nem usar a classificação automática como prova de revisão individual.
+- Conferir o resultado em `node ferramentas/teste-macetes-prova.cjs`, incluindo cobertura, ocultação e imutabilidade dos dados; rode também `node ferramentas/teste-correcao-enxuta.cjs` para testar a renderização de acerto, erro e correção ao final. Preserve todo progresso, gabarito, revisão cruzada e corte legislativo.
