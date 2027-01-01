@@ -10,6 +10,9 @@ on:
       - 'dados/lei-seca.json'
       - 'auditoria/simulados/**'
       - 'index.html'
+      - 'modo-aprovacao.js'
+      - 'modo-aprovacao.css'
+      - 'ferramentas/teste-modo-aprovacao.cjs'
       - 'lei-offline.js'
       - 'ferramentas/auditoria-incremental.cjs'
       - 'ferramentas/teste-auditoria-incremental.cjs'
@@ -26,6 +29,9 @@ on:
       - 'dados/lei-seca.json'
       - 'auditoria/simulados/**'
       - 'index.html'
+      - 'modo-aprovacao.js'
+      - 'modo-aprovacao.css'
+      - 'ferramentas/teste-modo-aprovacao.cjs'
       - 'lei-offline.js'
       - 'ferramentas/**'
       - '.github/workflows/auditoria-incremental.yml'
@@ -67,6 +73,9 @@ jobs:
           if grep -Eq '^(index\.html|lei-offline\.js)$' "$F"; then
             for T in teste-preditivo teste-preditivo-02 teste-qualidade-preditivo teste-preditivos-pendentes teste-diversificacao-preditivos; do node "ferramentas/$T.cjs"; done
             node --check lei-offline.js
+            node ferramentas/teste-modo-aprovacao.cjs
+          elif grep -Eq '^(modo-aprovacao\.(js|css)|ferramentas/teste-modo-aprovacao\.cjs)$' "$F"; then
+            node ferramentas/teste-modo-aprovacao.cjs
           else
             if grep -Eq '(dados/simulados/dpe-am-2027-01\.js|auditoria/simulados/dpe-am-2027-01/|ferramentas/teste-preditivo\.cjs|ferramentas/teste-qualidade-preditivo\.cjs)' "$F"; then
               node ferramentas/teste-preditivo.cjs

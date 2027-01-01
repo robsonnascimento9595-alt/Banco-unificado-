@@ -31,3 +31,28 @@ O ambiente inicia uma prévia local e lê as [instruções do projeto](GEMINI.md
 - Os botões usam as funções do Banco, com feedback do tablet. Cada ação é um comando confiável e vinculado à questão visível; não há envio de rabiscos, gabarito nem enunciado. **Caneta** continua disponível como modo alternativo na mesma conexão.
 
 - A Mesa solicita que a tela do celular e do tablet permaneça ligada enquanto o controle estiver conectado e o aplicativo visível. A proteção é liberada ao sair da tela ou desconectar e retomada na reconexão. O navegador ou o Android podem recusá-la em caso de economia de energia; nesse caso o controle indica “tela pode apagar”.
+
+## Modo Aprovação DPE-AM 2027
+
+Na tela inicial, abra **Estudar agora** ou **Meu painel**. A missão diária usa o
+motor de questões existente: selecione 10, 20 ou 30 antes de começar. A meta
+padrão é 20, com aproximadamente duas questões específicas para cada geral
+(se houver acervo elegível). O algoritmo local prioriza revisões vencidas,
+erros, acertos inseguros e lacunas por assunto; não faz chamadas a modelos de IA
+e não estima probabilidade de aprovação.
+
+- A missão conserva sua seleção e posição nas chaves de estado existentes
+  (uma rota por dia). Acertos em revisões vencidas avançam em 3, 7, 15 e 30 dias;
+  erros e acertos inseguros retornam em 1 dia. Comentários e macetes são os
+  mesmos já revisados no banco. A meta diária não é alterada durante a missão.
+- O painel apresenta a última resposta registrada por questão distinta,
+  separado por matéria e peso, sem misturar autorais com FCC. O filtro
+  de conteúdos lidos, quando ativado, também é respeitado.
+- Os controles de mouse, teclado, anotações e Prancha continuam disponíveis.
+  Na questão, **Theo · comando de voz** ouve um comando por vez: próxima questão,
+  anterior, explique simples ou modo aprovação. O microfone depende do
+  navegador e permissão; o reconhecimento pode usar serviço do navegador.
+  Não confirma respostas por voz. A voz de vídeo continua no player.
+- A sincronização usa o backup privado já existente e depende de ele estar
+  configurado. Não foram modificadas questões, gabaritos, anotações ou
+  credenciais. Teste do módulo: `node ferramentas/teste-modo-aprovacao.cjs`.
