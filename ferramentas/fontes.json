@@ -141,6 +141,8 @@
     "bu-theory-clock",
     "voz-video.js",
     "prancha-remota.js",
-    "data-bu-prancha"
+    "data-bu-prancha",
+    "modo-aprovacao.js",
+    "buAprovacaoPanel"
   ]
 }

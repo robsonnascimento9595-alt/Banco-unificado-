@@ -1,0 +1,38 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(__dirname,'..'),bank=require('../dados/banco.json');
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname),f=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.statusCode=404;return res.end()}res.setHeader('content-type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)});
+(async()=>{let browser;
+ try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{}),args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1200,height:800},serviceWorkers:'block',hasTouch:true});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+ await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
+ await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await page.locator('#bu-modo-aprovacao button[data-go="aprovacao"]').waitFor({timeout:30000});
+ await page.locator('#bu-modo-aprovacao button[data-go="aprovacao"]').click();
+ await page.locator('[data-apr-size]').selectOption('10');
+ await page.locator('button[data-go="aprovacao-q-20270101"]').click();
+ await page.locator('.bu-apr-controls').waitFor();
+ const st=await page.evaluate(()=>JSON.parse(localStorage.getItem('bu3-st-aprovacao-q-20270101')));
+ assert.equal(st.qs.length,10);const q=bank.questoes.find(q=>q.id===st.qs[0]);assert(q);
+ assert.equal(await page.locator('.alt.ok').count(),0);
+ const wrong=(q.a+1)%5;
+ await page.locator('.alt[data-k="'+wrong+'"] .body').click();
+ await page.locator('button[data-act="send"]:visible').first().click();
+ await page.locator('.alt.ok').waitFor();assert.equal(await page.locator('.alt.bad').count(),1);
+ const rev=await page.evaluate(id=>JSON.parse(localStorage.getItem('bu3-srs'))[id],q.id);assert.equal(rev.due,'2027-01-02');
+ await page.locator('.bu-apr-controls button[data-go="aprovacao"]').click();
+ await page.getByText('1/10 confirmadas',{exact:false}).waitFor();
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('button[data-go="aprovacao-q-20270101"]').waitFor();
+ await page.locator('button[data-go="aprovacao-q-20270101"]').click();await page.locator('.bu-apr-controls').waitFor();
+ const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('bu3-st-aprovacao-q-20270101')));
+ assert.deepEqual(after.qs,st.qs);assert.equal(after.sent[q.id],wrong);
+ await page.setViewportSize({width:390,height:844});
+ const panel=page.locator('.bu-apr-controls');await panel.waitFor();assert(await panel.evaluate(e=>e.getBoundingClientRect().width<=innerWidth));
+ assert.deepEqual(errors,[]);
+ console.log('OK: missão real, correção oculta, erro, revisão amanhã, painel, recarga, controles em tablet e celular.');
+ }finally{await browser?.close();server.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
