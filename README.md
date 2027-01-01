@@ -14,3 +14,13 @@ Seu progresso (respostas, marcações, erros) fica salvo no seu aparelho, no nav
 3. Para testar a conexão, peça ao Gemini que confira o último commit, rode `python3 ferramentas/ambiente-gemini.py` e abra a prévia sem editar arquivos. Para testar escrita, peça uma mudança pequena em uma branch separada e confira o resultado no GitHub.
 
 O ambiente inicia uma prévia local e lê as [instruções do projeto](GEMINI.md). A autorização da conta é feita no Google e no GitHub. O projeto dispensa chave de API no app de estudos. [Guia de agentes remotos do Google](https://antigravity.google/docs/remote-agents/?hl=pt-br).
+
+
+## Mesa Digitalizadora (app separado)
+
+- No tablet, abra o Banco Unificado e toque em **Mesa digitalizadora**. No primeiro pareamento, leia o QR no celular. Não é necessário ler um segundo QR no modo automático.
+- No celular, abra [Mesa Digitalizadora](https://robsonnascimento9595-alt.github.io/Banco-unificado-/mesa/) no Chrome e use **Instalar aplicativo** (ou o menu do Chrome → Adicionar à tela inicial / Instalar app). O app não carrega o banco de questões.
+- Depois, abra a Mesa no celular e o Banco no tablet; o vínculo fica salvo no navegador e a conexão é refeita automaticamente. Os dois devem estar no mesmo Wi-Fi. O modo automático usa um serviço público PeerServer (0.peerjs.com) para trocar os dados de conexão cifrados com AES-GCM. Os traços e as questões não são enviados ao serviço; o desenho usa WebRTC direto. Se a sinalização não estiver disponível, escolha **Conectar por 2 QRs (sem internet)** nos dois aparelhos.
+- A barra compacta oferece mouse, caneta, marca-texto, borracha, desfazer/refazer e navegação. A faixa lateral faz a rolagem. Em Configurações há formas, cores, suavização e pressão. A pressão é opcional e depende do sensor; se não funcionar, deixe desativada. A área do toque ocupa toda a tela por padrão; a proporção do tablet pode ser preservada em Configurações.
+- Para trocar de aparelho, use **Esquecer aparelho** nos dois. Não compartilhe o QR ou o link de pareamento.
+- Testes: `node ferramentas/teste-prancha-qr.cjs` e `node ferramentas/teste-prancha-salva.cjs` (sinalização e WebRTC simulados).

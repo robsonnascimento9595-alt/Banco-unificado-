@@ -1,0 +1,131 @@
+// Pareamento persistente: só a sinalização (SDP cifrado) passa pelo PeerServer.
+// Os traços são enviados exclusivamente pelo RTCDataChannel direto, sem TURN.
+const bytes=s=>new TextEncoder().encode(s);
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+const random=()=>hex(crypto.getRandomValues(new Uint8Array(16)));
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+export const validPair=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s);
+export async function credentials(secret,role){
+ if(!validPair(secret))throw Error('Pareamento inválido');
+ const derive=async label=>crypto.subtle.digest('SHA-256',bytes('bu-mesa-v1:'+label+':'+secret));
+ const other=role==='tablet'?'phone':'tablet';
+ return {id:'bu-'+hex(await derive('id:'+role)).slice(0,40),other:'bu-'+hex(await derive('id:'+other)).slice(0,40),token:hex(await derive('token:'+role)),key:await crypto.subtle.importKey('raw',await derive('sdp'),{name:'AES-GCM'},false,['encrypt','decrypt'])};
+}
+export async function seal(key,type,session,desc){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=bytes(JSON.stringify({session,desc,at:Date.now()}));
+ const encoded=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bytes(type)},key,data);
+ return {iv:b64(iv),data:b64(encoded)};
+}
+export async function unseal(key,type,payload){
+ if(!payload||typeof payload.iv!=='string'||typeof payload.data!=='string'||payload.iv.length!==16||payload.data.length>50000)throw Error('Sinal inválido');
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(payload.iv),additionalData:bytes(type)},key,unb64(payload.data));
+ const d=JSON.parse(new TextDecoder().decode(raw));
+ if(!validPair(d.session)||!Number.isFinite(d.at)||Math.abs(Date.now()-d.at)>120000||d.desc?.type!==type.toLowerCase()||typeof d.desc.sdp!=='string'||!d.desc.sdp.startsWith('v=0')||d.desc.sdp.length>30000)throw Error('Sinal expirado ou inválido');
+ return d;
+}
+function gather(pc){
+ if(pc.iceGatheringState==='complete')return Promise.resolve();
+ return new Promise(resolve=>{
+  const done=()=>{clearTimeout(timeout);pc.removeEventListener('icegatheringstatechange',change);resolve()};
+  const change=()=>{if(pc.iceGatheringState==='complete')done()};
+  const timeout=setTimeout(done,3500);pc.addEventListener('icegatheringstatechange',change);change();
+ });
+}
+export function connectSaved({secret,role,onReady,onLost,onStatus,Socket=WebSocket,Peer=RTCPeerConnection}){
+ let stopped=false,ws=null,auth=null,registered=false,attempt=null,retry=0,heart=0,tick=0,serial=Promise.resolve();
+ const tablet=role==='tablet',seen=new Set();
+ function report(t){if(!stopped)onStatus(t)}
+ function transmit(type,payload){if(registered&&ws?.readyState===1){try{ws.send(JSON.stringify({type,dst:auth.other,payload}));return true}catch{}}return false}
+ function retire(notify=true){
+  const a=attempt;attempt=null;if(!a)return;
+  try{a.pc.close()}catch{}
+  if(a.live&&notify&&!stopped)onLost();
+ }
+ function create(session){
+  retire();const pc=new Peer({iceServers:[]}),a={pc,session,since:Date.now(),last:0,live:false,offer:null,answer:null,disconnectedAt:0,accepting:false};attempt=a;
+  const attach=c=>{
+   if(c.label!=='prancha'){c.close();return}
+   a.channel=c;const open=()=>{if(stopped||attempt!==a||a.live)return;a.live=true;a.disconnectedAt=0;onReady(pc,c)};
+   c.addEventListener('open',open);
+   c.addEventListener('close',()=>{if(attempt===a){retire();report('Reconectando…')}});
+   if(c.readyState==='open')open();
+  };
+  pc.onconnectionstatechange=()=>{if(attempt!==a)return;const state=pc.connectionState;
+   if(state==='failed'||state==='closed'){retire();report('Reconectando…')}
+   else if(state==='disconnected')a.disconnectedAt=Date.now();
+   else if(state==='connected')a.disconnectedAt=0;
+  };
+  if(tablet)attach(pc.createDataChannel('prancha'));else pc.ondatachannel=e=>attach(e.channel);
+  return a;
+ }
+ async function sendOffer(){
+  if(!registered||stopped||!tablet||attempt?.live)return;
+  let a=attempt;
+  if(a&&Date.now()-a.since<18000){
+   if(a.offer&&Date.now()-a.last>=4000){transmit('OFFER',a.offer);a.last=Date.now()}
+   return;
+  }
+  a=create(random());
+  try{
+   await a.pc.setLocalDescription(await a.pc.createOffer());await gather(a.pc);
+   if(stopped||attempt!==a)return;
+   a.offer=await seal(auth.key,'OFFER',a.session,a.pc.localDescription.toJSON());
+   if(stopped||attempt!==a)return;transmit('OFFER',a.offer);a.last=Date.now();
+  }catch{if(attempt===a)retire()}
+ }
+ async function receive(m){
+  if(stopped||!registered||m.src!==auth.other||!['OFFER','ANSWER'].includes(m.type))return;
+  try{
+   const d=await unseal(auth.key,m.type,m.payload);if(stopped)return;
+   if(tablet&&m.type==='ANSWER'){
+    const a=attempt;if(!a||a.session!==d.session||a.live||a.accepting||a.pc.signalingState!=='have-local-offer')return;
+    a.accepting=true;try{await a.pc.setRemoteDescription(d.desc)}finally{a.accepting=false}
+   }else if(!tablet&&m.type==='OFFER'){
+    if(attempt?.live)return;
+    if(attempt?.session===d.session){if(attempt.answer)transmit('ANSWER',attempt.answer);return}
+    if(seen.has(d.session))return;seen.add(d.session);if(seen.size>100)seen.delete(seen.values().next().value);
+    const a=create(d.session);
+    try{
+     await a.pc.setRemoteDescription(d.desc);await a.pc.setLocalDescription(await a.pc.createAnswer());await gather(a.pc);
+     if(stopped||attempt!==a)return;
+     a.answer=await seal(auth.key,'ANSWER',a.session,a.pc.localDescription.toJSON());
+     if(!stopped&&attempt===a)transmit('ANSWER',a.answer);
+    }catch{if(attempt===a)retire()}
+   }
+  }catch{} // Uma mensagem inválida nunca é aplicada ao WebRTC.
+ }
+ function check(){
+  if(stopped)return;
+  if(attempt?.disconnectedAt&&Date.now()-attempt.disconnectedAt>4500){retire();report('Reconectando…')}
+  if(!tablet&&attempt&&!attempt.live&&Date.now()-attempt.since>23000)retire(false);
+  if(tablet&&registered)sendOffer().catch(()=>{});
+ }
+ function openSocket(){
+  if(stopped||!auth||ws)return;
+  report(attempt?.live?'Conectado.':'Procurando o aparelho salvo…');
+  const query=new URLSearchParams({key:'peerjs',id:auth.id,token:auth.token,version:'1.5.5'});
+  let socket;
+  try{socket=new Socket('wss://0.peerjs.com/peerjs?'+query)}catch{retry=setTimeout(openSocket,3500);return}
+  ws=socket;registered=false;
+  const watchdog=setTimeout(()=>{if(ws===socket&&!registered)socket.close()},12000);
+  const registeredNow=()=>{if(stopped||ws!==socket||registered)return;registered=true;clearTimeout(watchdog);report(attempt?.live?'Conectado.':'Aguardando o outro aparelho…');check()};
+  // PeerServer envia OPEN apenas ao primeiro registro; ao retomar o mesmo id/token
+  // pode aceitar o WebSocket sem repetir OPEN.
+  socket.onopen=registeredNow;
+  socket.onmessage=e=>{
+   if(stopped||ws!==socket)return;
+   let m;try{m=JSON.parse(e.data)}catch{return}
+   if(m.type==='OPEN'){registeredNow();return}
+   if(['ID-TAKEN','ERROR','INVALID-KEY'].includes(m.type)){socket.close();return}
+   serial=serial.then(()=>receive(m)).catch(()=>{});
+  };
+  socket.onerror=()=>{try{socket.close()}catch{}};
+  socket.onclose=()=>{clearTimeout(watchdog);if(ws!==socket)return;ws=null;registered=false;clearInterval(heart);if(!stopped){if(!attempt?.live)report('Sinalização indisponível. Tentando novamente…');retry=setTimeout(openSocket,3500)}};
+  heart=setInterval(()=>{if(socket.readyState===1)try{socket.send(JSON.stringify({type:'HEARTBEAT'}))}catch{}},5000);
+ }
+ function wake(){if(stopped)return;if(!ws&&auth){clearTimeout(retry);openSocket()}check()}
+ credentials(secret,role).then(a=>{if(stopped)return;auth=a;openSocket();tick=setInterval(check,900)}).catch(()=>report('Não foi possível preparar a reconexão. Use o QR local.'));
+ return {wake,stop(){stopped=true;clearTimeout(retry);clearInterval(heart);clearInterval(tick);retire(false);if(ws){const old=ws;ws=null;try{old.close()}catch{}}}};
+}

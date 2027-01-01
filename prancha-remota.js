@@ -3,6 +3,14 @@ const phone=document.body.hasAttribute('data-prancha-phone'),$=id=>document.getE
 const scriptURL=document.currentScript?.src||location.href;
 const qrModule=()=>import(new URL('prancha-qr.js?v=1',scriptURL).href);
 const initialHash=phone?location.hash:'';
+const mesaURL=new URL('mesa/',scriptURL);
+const pairKey='bu-mesa-pareamento-v1-'+(phone?'phone':'tablet');
+const validSecret=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s);
+const savedPair=()=>{try{const s=localStorage.getItem(pairKey);return validSecret(s)?s:''}catch{return ''}};
+const savePair=s=>{try{s?localStorage.setItem(pairKey,s):localStorage.removeItem(pairKey)}catch{}};
+const quickSecret=value=>{try{const u=new URL(value,scriptURL);if(u.origin!==mesaURL.origin||![mesaURL.pathname,mesaURL.pathname+'index.html',new URL('prancha.html',scriptURL).pathname].includes(u.pathname))return '';const secret=new URLSearchParams(u.hash.slice(1)).get('p');return validSecret(secret)?secret:''}catch{return ''}};
+let auto=null,autoSequence=0,autoSecret='',automatic=false,autoStarting=false,singleWindow=null;
+const autoModule=()=>import(new URL('prancha-sinal.js?v=1',scriptURL).href);
 if(phone&&initialHash)history.replaceState(null,'',location.pathname+location.search);
 const relayName='bu-prancha-pareamento-v2';
 // When the tablet scans the answer with its normal camera, Android can open a
@@ -14,7 +22,7 @@ if(phone&&initialHash.startsWith('#a=')){
   const info=document.createElement('p');info.textContent='Volte à aba do Banco Unificado no tablet.';document.body.append(info);
   let bridge,interval;
   try{
-   const qr=await qrModule(),pair=qr.parsePair(location.href+initialHash,location.href);
+   const qr=await qrModule(),pair=qr.parsePair(location.href+initialHash,scriptURL);
    if(!pair||pair.kind!=='a'||typeof BroadcastChannel!=='function')throw Error('Não foi possível transferir a resposta.');
    bridge=new BroadcastChannel(relayName);
    const deliver=()=>bridge.postMessage({type:'answer',pair});
@@ -24,7 +32,7 @@ if(phone&&initialHash.startsWith('#a=')){
   }catch(e){title.textContent='Volte ao Banco Unificado';info.textContent=e.message+' Use a câmera dentro da mesa digitalizadora ou o código manual.'}
  })();return;
 }
-let pc=null,ch=null,connected=false,step='',epoch=0,remote=null,shape='',cursor=null,xy=null,timer=0,active=null,hold=0,scrollId=null,mode='pen',color='#202124',smooth=2,lastPointer=null;
+let pc=null,ch=null,connected=false,step='',epoch=0,remote=null,shape='',cursor=null,xy=null,timer=0,active=null,hold=0,scrollId=null,mode='pen',color='#202124',smooth=0,lastPointer=null;
 let sid='',generation=0,busy=false,bridge=null,scanStream=null,scanGeneration=0,qrLink='',accepting=false;
 const current=()=>window.BUPranchaCurrent?.()||null;
 const css=document.createElement('style');css.textContent=`
@@ -44,39 +52,74 @@ const css=document.createElement('style');css.textContent=`
 .prancha-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
 #prancha-pad{background:#fffdf6;border:1px solid #b49375;border-radius:8px;touch-action:none;position:relative;flex:none;overflow:hidden;user-select:none}
 #prancha-scroll{border:1px solid #b49375;background:#e6d7c7;border-radius:8px;touch-action:none;display:flex;align-items:center;justify-content:center;width:42px;font-weight:bold;user-select:none}
-#prancha-pip{position:absolute;width:12px;height:12px;background:#c62828;border:2px solid white;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);}
+#prancha-pip{position:absolute;left:0;top:0;width:12px;height:12px;background:#c62828;border:2px solid white;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);}
 #prancha-cursor{position:fixed;width:12px;height:12px;background:#df4e2e;border:2px solid white;box-shadow:0 0 0 1px #522;border-radius:50%;z-index:2147482000;pointer-events:none;transform:translate(-50%,-50%);}
 #prancha-reopen{position:fixed;right:8px;top:80px;z-index:2147481000;background:#e8935c;color:#35271f;border:1px solid #a85c32;border-radius:20px;padding:6px 11px;font:700 12px system-ui}
+body[data-prancha-phone]{margin:0;overscroll-behavior:none;background:#f6efe4}
+body[data-prancha-phone] #bu-prancha-panel{padding:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+body[data-prancha-phone] #prancha-close{display:none}
+body[data-prancha-phone] #bu-prancha-panel.is-connected{display:flex;flex-direction:column;overflow:hidden;padding:4px;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}
+body[data-prancha-phone] .is-connected #prancha-title,body[data-prancha-phone] .is-connected #prancha-footer{display:none}
+body[data-prancha-phone] .is-connected #prancha-status{position:absolute;z-index:2;bottom:13px;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;color:#765b48;background:#fffdf6dc;border-radius:12px;padding:3px 8px;margin:0;font-size:10px;max-width:85%;overflow:hidden;text-overflow:ellipsis}
+#prancha-controls{min-height:0}
+body[data-prancha-phone] .is-connected #prancha-controls{display:flex;flex-direction:column;flex:1;gap:4px;min-height:0}
+#prancha-toolbar{display:flex;align-items:center;justify-content:space-between;gap:3px;flex:none;min-width:0}
+#bu-prancha-panel #prancha-toolbar button{flex:1 1 0;min-width:0;min-height:36px;height:36px;padding:0;border-radius:7px;font-size:19px;line-height:1}
+#prancha-work{display:flex;gap:4px;flex:1;min-height:0;align-items:stretch;justify-content:center}
+#prancha-pad{flex:1;min-width:0;min-height:0;border-radius:5px}
+#prancha-scroll{width:25px;flex:none;border-radius:5px;font-size:16px}
+#prancha-options{position:absolute;top:48px;right:5px;z-index:4;width:min(305px,calc(100% - 10px));max-height:calc(100% - 55px);overflow:auto;padding:10px;background:#fff9ee;border:1px solid #bd8b68;border-radius:10px;box-shadow:0 8px 28px #35271f35}
+#prancha-options label{display:block;margin:8px 0;font-size:13px}
+#prancha-options button,#prancha-options select{min-height:35px;padding:5px 8px;font-size:13px}
+#prancha-options [data-color]{width:38px;height:36px;padding:0;font-size:0}
+#prancha-options [data-color].on{outline:2px solid #35271f;outline-offset:1px}
+#prancha-options small{display:block;font-size:11px;line-height:1.4}
+#prancha-options .prancha-row{gap:6px}
 `;document.head.append(css);
 const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phone;p.innerHTML=`
-<div class="prancha-row"><h2 style="flex:1">Mesa digitalizadora</h2><button id="prancha-close">Fechar</button></div>
+<div id="prancha-title" class="prancha-row"><h2 style="flex:1">Mesa digitalizadora</h2><button id="prancha-close">Fechar</button></div>
 <p id="prancha-status" role="status">Abra os dois aparelhos no mesmo Wi-Fi.</p>
 <div id="prancha-setup">
 <div id="prancha-quick"><p id="prancha-quick-help"></p><canvas id="prancha-qr" role="img" aria-label="QR Code de conexão" hidden></canvas>
 <div class="prancha-row"><button id="prancha-scan" class="primary" hidden>Ler QR</button><button id="prancha-share" hidden>Compartilhar link</button></div>
 <div id="prancha-scan-box" hidden><video id="prancha-scan-video" autoplay playsinline muted></video><button id="prancha-scan-cancel">Fechar câmera</button></div>
-<small>O desenho continua entre os aparelhos, pelo Wi-Fi. Não envie o QR a outras pessoas.</small></div>
+<small id="prancha-privacy">O desenho continua entre os aparelhos, pelo Wi-Fi. Não envie o QR a outras pessoas.</small><div class="prancha-row"><button id="prancha-legacy">Conectar por 2 QRs (sem internet)</button><button id="prancha-forget" hidden>Esquecer aparelho</button><button id="prancha-install-setup" hidden>Instalar aplicativo</button></div></div>
 <details id="prancha-manual"><summary>Conectar por código (alternativa)</summary><p id="prancha-help"></p><textarea id="prancha-code" aria-label="Código de conexão" placeholder="Cole o código recebido aqui"></textarea>
 <div class="prancha-row"><button id="prancha-copy" hidden>Copiar código</button><button id="prancha-paste">Colar código</button><button id="prancha-go">Continuar</button></div>
 <small>Se não conseguir ler o QR, envie o código para você mesmo pelo WhatsApp. Não compartilhe com outras pessoas.</small></details></div>
-<div id="prancha-controls" hidden><div class="prancha-row" id="prancha-modes">
-<button data-mode="mouse">Mouse</button><button data-mode="pen" class="on">Caneta</button><button data-mode="high">Marca-texto</button><button data-mode="erase">Borracha</button><button data-mode="line">Linha</button><button data-mode="circle">Círculo</button><button data-mode="ellipse">Elipse</button></div>
-<div class="prancha-row"><button data-color="#202124" style="border-bottom:5px solid #202124" class="on">Preto</button><button data-color="#c62828" style="border-bottom:5px solid #c62828">Vermelho</button><button data-color="#315acb" style="border-bottom:5px solid #315acb">Azul</button><button data-color="#e5a221" style="border-bottom:5px solid #e5a221">Amarelo</button><label>Suavização <select id="prancha-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option selected value="2">Média</option><option value="3">Forte</option></select></label></div>
-<div class="prancha-row"><button data-command="undo">↶ Desfazer</button><button data-command="redo">↷ Refazer</button><button data-command="prev">‹ Anterior</button><button data-command="next">Próxima ›</button><button id="prancha-click" hidden>Clicar</button></div>
-<div style="display:flex;gap:6px;justify-content:center;align-items:stretch"><div id="prancha-pad"><div id="prancha-pip" hidden></div></div><div id="prancha-scroll" aria-label="Rolagem vertical">↕</div></div>
-<small id="prancha-hint">Desenhe na área clara. Segure a caneta parada para ativar a borracha. Use a faixa lateral para rolar.</small></div>
-<div class="prancha-row"><button id="prancha-restart">Reiniciar conexão</button><button id="prancha-return" hidden>Voltar à questão</button></div>`;document.body.append(p);
+<div id="prancha-controls" hidden>
+<div id="prancha-toolbar" role="toolbar" aria-label="Ferramentas da mesa">
+<button data-mode="mouse" title="Mouse" aria-label="Mouse">↖</button><button data-mode="pen" class="on" title="Caneta" aria-label="Caneta">✎</button><button data-mode="high" title="Marca-texto" aria-label="Marca-texto">▰</button><button data-mode="erase" title="Borracha" aria-label="Borracha">⌫</button>
+<button data-command="undo" title="Desfazer" aria-label="Desfazer">↶</button><button data-command="redo" title="Refazer" aria-label="Refazer">↷</button><button data-command="prev" title="Anterior" aria-label="Questão anterior">‹</button><button data-command="next" title="Próxima" aria-label="Próxima questão">›</button><button id="prancha-options-toggle" title="Configurações" aria-label="Configurações" aria-expanded="false">⚙</button>
+</div>
+<div id="prancha-options" hidden>
+<div class="prancha-row"><button data-mode="line">Linha</button><button data-mode="circle">Círculo</button><button data-mode="ellipse">Elipse</button><button id="prancha-click" hidden>Clicar</button></div>
+<div class="prancha-row" aria-label="Cores"><button data-color="#202124" title="Preto" aria-label="Preto" style="background:#202124" class="on">Preto</button><button data-color="#c62828" title="Vermelho" aria-label="Vermelho" style="background:#c62828">Vermelho</button><button data-color="#315acb" title="Azul" aria-label="Azul" style="background:#315acb">Azul</button><button data-color="#e5a221" title="Amarelo" aria-label="Amarelo" style="background:#e5a221">Amarelo</button></div>
+<label>Suavização <select id="prancha-smooth"><option selected value="0">Desligada</option><option value="1">Leve</option><option value="2">Média</option><option value="3">Forte</option></select></label>
+<label><input type="checkbox" id="prancha-pressure"> Pressão para ativar caneta / marca-texto</label>
+<label id="prancha-pressure-row" hidden>Pressão mínima <input id="prancha-threshold" type="range" min="0.15" max="0.9" step="0.05" value="0.55"></label>
+<small>A pressão real depende do sensor do celular/caneta. Se o toque não informar pressão variável, use o modo normal.</small>
+<label><input type="checkbox" id="prancha-proportional"> Manter proporção da tela do tablet</label>
+<small id="prancha-hint">Segure a caneta parada para ativar a borracha. Use a faixa lateral para rolar.</small>
+<div class="prancha-row"><button id="prancha-install" hidden>Instalar aplicativo</button><button id="prancha-reconnect">Reconectar</button><button id="prancha-local-connected">Conexão local</button><button id="prancha-forget-connected" hidden>Esquecer aparelho</button></div>
+</div>
+<div id="prancha-work"><div id="prancha-pad"><div id="prancha-pip" hidden></div></div><div id="prancha-scroll" aria-label="Rolagem vertical">↕</div></div></div>
+<div id="prancha-footer" class="prancha-row"><button id="prancha-restart">Reiniciar conexão</button><button id="prancha-return" hidden>Voltar à questão</button><button id="prancha-forget-tablet" hidden>Esquecer celular</button></div>`;document.body.append(p);
 const code=$('prancha-code'),help=$('prancha-help'),go=$('prancha-go'),pad=$('prancha-pad'),pip=$('prancha-pip'),status=$('prancha-status'),controls=$('prancha-controls');
 const say=t=>status.textContent=t;
-function send(d){if(pc?.connectionState!=='disconnected'&&ch?.readyState==='open'&&ch.bufferedAmount<262144){try{ch.send(JSON.stringify(d));return true}catch{}}return false}
-function resetGesture(){clearTimeout(hold);hold=0;if(active?.held&&active.originalMode)selectMode(active.originalMode);active=null;pip.hidden=true}
-function disconnect(){generation++;accepting=false;stopScan();qrLink='';try{bridge?.close()}catch{}bridge=null;connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);timer=0;try{if(ch){ch.onclose=ch.onopen=ch.onmessage=null;ch.close()}if(pc){pc.onconnectionstatechange=pc.ondatachannel=null;pc.close()}}catch{}ch=pc=null}
-function close(){stopScan();if(phone){disconnect();location.href='index.html';}else p.hidden=true}
+function send(d){if(pc?.connectionState!=='disconnected'&&ch?.readyState==='open'){
+ // Eventos de início, término e comandos são confiáveis; não os descarte por congestionamento.
+ if(['move','hover','moveCursor','scroll'].includes(d.type)&&ch.bufferedAmount>8192)return false;
+ try{ch.send(JSON.stringify(d));return true}catch{}
+ }return false}
+function resetGesture(){clearMotion();clearTimeout(hold);hold=0;if(active?.held&&active.originalMode)selectMode(active.originalMode);active=null;pip.hidden=true}
+function disconnect(){autoSequence++;autoStarting=false;auto?.stop();auto=null;automatic=false;autoSecret='';p.classList.remove('is-connected');generation++;accepting=false;stopScan();qrLink='';try{bridge?.close()}catch{}bridge=null;connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);timer=0;try{if(ch){ch.onclose=ch.onopen=ch.onmessage=null;ch.close()}if(pc){pc.onconnectionstatechange=pc.ondatachannel=null;pc.close()}}catch{}ch=pc=null}
+function close(){stopScan();if(phone){disconnect();openPair(false);}else p.hidden=true}
 $('prancha-close').onclick=close;$('prancha-return').onclick=()=>{p.hidden=true};
-function showSetup(){p.hidden=false;qrLink='';$('prancha-qr').hidden=true;$('prancha-share').hidden=true;$('prancha-scan').hidden=true;$('prancha-manual').open=false;$('prancha-quick-help').textContent='Preparando conexão…';$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
-function onConnected(){if(connected)return;connected=true;stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight);send({type:'hello'})}else{p.hidden=true;$('prancha-return').hidden=false;const b=document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=()=>{p.hidden=false};document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
-function onClosed(){disconnect();controls.hidden=true;$('prancha-setup').hidden=true;$('prancha-return').hidden=true;say('Conexão encerrada. Toque em Reiniciar conexão para gerar um novo QR.');p.hidden=false}
-function channel(c){ch=c;c.onopen=onConnected;c.onclose=onClosed;c.onerror=()=>say('Falha na conexão. Reinicie e tente novamente.');c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);if(d&&typeof d==='object')phone?fromTablet(d):fromPhone(d)}catch{}}}
+function showSetup(show=true){p.hidden=!show;$('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');$('prancha-forget-tablet').hidden=true;p.classList.remove('is-connected');$('prancha-forget').hidden=!savedPair();$('prancha-legacy').hidden=false;qrLink='';$('prancha-qr').hidden=true;$('prancha-share').hidden=true;$('prancha-scan').hidden=true;$('prancha-manual').open=false;$('prancha-quick-help').textContent='Preparando conexão…';$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
+function onConnected(){if(connected)return;connected=true;p.classList.add('is-connected');$('prancha-forget-connected').hidden=!savedPair();stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight);timer=setInterval(()=>send({type:'hello'}),1300);send({type:'hello'})}else{p.hidden=true;$('prancha-forget-tablet').hidden=!savedPair();$('prancha-return').hidden=false;const b=$('prancha-reopen')||document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=reopenPanel;if(!b.isConnected)document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
+function onClosed(){if(automatic){autoLost();return}disconnect();controls.hidden=true;$('prancha-setup').hidden=true;$('prancha-return').hidden=true;say('Conexão encerrada. Toque em Reiniciar conexão para gerar um novo QR.');p.hidden=false}
+function channel(c){ch=c;c.onopen=onConnected;c.onclose=automatic?null:onClosed;c.onerror=()=>say('Falha na conexão. Reinicie e tente novamente.');c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);if(d&&typeof d==='object')phone?fromTablet(d):fromPhone(d)}catch{}}}
 function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]});const peer=pc;pc.onconnectionstatechange=()=>{
  if(pc!==peer)return;
  if(peer.connectionState==='failed')onClosed();
@@ -94,7 +137,7 @@ function makeSid(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),
 async function showQR(kind){
  const g=generation,desc=pc.localDescription.toJSON();try{
   const qr=await qrModule(),packed=await qr.packDescription(desc);if(g!==generation||connected)return;
-  const link=qr.pairLink(location.href,kind,sid,packed);
+  const link=qr.pairLink(scriptURL,kind,sid,packed);
   qr.drawQR($('prancha-qr'),link);qrLink=link;$('prancha-qr').hidden=false;$('prancha-share').hidden=false;
  }catch{if(g!==generation)return;if(kind==='o')$('prancha-share').hidden=false;fallback('Não foi possível gerar o QR neste navegador. Use o código manual.')}
 }
@@ -132,9 +175,65 @@ function listenRelay(){
   }
  }catch{}
 }
-async function start(hash=''){
- init();if(phone){step='offer';help.textContent='Cole o código gerado no tablet.';go.textContent='Gerar resposta';$('prancha-quick-help').textContent='1. Abra a Prancha no tablet e leia o QR de conexão.';setScan('Ler QR do tablet');say('Aguardando o tablet.');
-  if(hash.startsWith('#convite=')){code.value=decodeURIComponent(hash.slice(9));$('prancha-manual').open=true;say('Convite recebido. Toque em Gerar resposta.');return}if(hash){const qr=await qrModule(),pair=qr.parsePair(location.href+hash,location.href);if(!pair||pair.kind!=='o')throw Error('QR de conexão inválido. Leia um novo QR.');await receivePair(pair)}
+function autoLost(){
+ if(!automatic)return;
+ connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;
+ clearInterval(timer);timer=0;pc=ch=null;
+ if(phone){showSetup();showAutoPhone();say('Reconectando automaticamente…')}
+ else{const b=$('prancha-reopen');if(b)b.textContent='Prancha reconectando…';say('Reconectando automaticamente…')}
+}
+function showAutoPhone(){
+ $('prancha-quick-help').textContent=savedPair()?'Aguardando o tablet salvo. Abra o Banco Unificado no tablet.':'No tablet, abra Mesa digitalizadora. Leia o QR para salvar a conexão.';
+ setScan('Ler QR do tablet');$('prancha-manual').hidden=true;
+}
+async function showAutoQR(secret){
+ const g=autoSequence,qr=await qrModule();if(g!==autoSequence||connected)return;
+ const link=new URL(mesaURL);link.hash='p='+secret;qrLink=link.href;qr.drawQR($('prancha-qr'),qrLink);
+ $('prancha-qr').hidden=false;$('prancha-share').hidden=false;
+ $('prancha-quick-help').textContent='Leia este QR no celular apenas uma vez. A conexão será salva nos dois aparelhos.';
+}
+async function autoConnect(secret,show=true){
+ if(!validSecret(secret))throw Error('Código de pareamento inválido.');
+ disconnect();savePair(secret);autoSecret=secret;automatic=true;autoStarting=true;
+ try{singleWindow?.postMessage({type:'claim'})}catch{}
+ const seq=autoSequence;showSetup(show);$('prancha-manual').hidden=true;$('prancha-forget').hidden=false;
+ $('prancha-privacy').textContent='A conexão automática usa sinalização externa cifrada. Os traços ficam na ligação direta entre os aparelhos. Mantenha os dois no mesmo Wi-Fi.';
+ if(phone)showAutoPhone();else await showAutoQR(secret).catch(()=>{});
+ if(seq!==autoSequence)return;
+ say('Procurando o aparelho salvo…');
+ try{
+  const mod=await autoModule();if(seq!==autoSequence)return;
+  auto=mod.connectSaved({secret,role:phone?'phone':'tablet',
+   onReady(peer,c){if(seq!==autoSequence)return;pc=peer;channel(c);onConnected()},
+   onLost(){if(seq===autoSequence)autoLost()},
+   onStatus(t){if(seq===autoSequence&&!connected)say(t)}
+  });
+ }catch{say('Reconexão automática indisponível. Use a conexão por 2 QRs.')}
+ finally{if(seq===autoSequence)autoStarting=false}
+}
+async function openPair(show=true,hash=''){
+ if(hash.startsWith('#o=')||hash.startsWith('#convite=')){await startLegacy(hash);return}
+ const incoming=hash?quickSecret(location.href+hash):'';
+ if(incoming){await autoConnect(incoming,show);return}
+ const secret=savedPair();
+ if(secret||!phone){await autoConnect(secret||makeSid(),show);return}
+ disconnect();showSetup(show);$('prancha-manual').hidden=true;showAutoPhone();say('Aguardando o primeiro pareamento.');
+}
+function forgetPair(){
+ if(!confirm('Esquecer o aparelho salvo? Será necessário ler um novo QR.'))return;
+ savePair('');run(()=>openPair(true));
+}
+function reopenPanel(){
+ p.hidden=false;
+ if(automatic&&!connected&&!phone){showAutoQR(autoSecret).catch(()=>{});return}
+ if(!pc&&!auto&&!autoStarting)run(()=>openPair(true));
+}
+$('prancha-legacy').onclick=$('prancha-local-connected').onclick=()=>run(()=>startLegacy());
+$('prancha-forget').onclick=$('prancha-forget-connected').onclick=$('prancha-forget-tablet').onclick=forgetPair;
+$('prancha-reconnect').onclick=()=>run(()=>openPair(true));
+async function startLegacy(hash=''){
+ init();$('prancha-manual').hidden=false;$('prancha-legacy').hidden=true;$('prancha-privacy').textContent='O desenho é transmitido diretamente pelo Wi-Fi. Não compartilhe o QR.';if(phone){step='offer';help.textContent='Cole o código gerado no tablet.';go.textContent='Gerar resposta';$('prancha-quick-help').textContent='1. Abra a Prancha no tablet e leia o QR de conexão.';setScan('Ler QR do tablet');say('Aguardando o tablet.');
+  if(hash.startsWith('#convite=')){code.value=decodeURIComponent(hash.slice(9));$('prancha-manual').open=true;say('Convite recebido. Toque em Gerar resposta.');return}if(hash){const qr=await qrModule(),pair=qr.parsePair(new URL('prancha.html',scriptURL).href+hash,scriptURL);if(!pair||pair.kind!=='o')throw Error('QR de conexão inválido. Leia um novo QR.');await receivePair(pair)}
  }else{
   sid=makeSid();listenRelay();const peer=pc,g=generation;
   await peer.setLocalDescription(await peer.createOffer());await waitIce();if(g!==generation||pc!==peer)return;
@@ -144,7 +243,7 @@ async function start(hash=''){
 }
 async function proceed(){
  if(step==='copied'){code.value='';code.readOnly=false;step='answer';help.textContent='Cole a resposta que veio do celular.';$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.textContent='Conectar';return}
- if(code.value.trim().startsWith('http')){const qr=await qrModule(),pair=qr.parsePair(code.value.trim(),location.href);if(!pair)throw Error('Link de conexão inválido.');await receivePair(pair);return}
+ if(code.value.trim().startsWith('http')){const qr=await qrModule(),pair=qr.parsePair(code.value.trim(),scriptURL);if(!pair)throw Error('Link de conexão inválido.');await receivePair(pair);return}
  if(step==='offer'){const d=read('offer');await phoneAnswer(d,/^[a-f0-9]{32}$/.test(d.sid||'')?d.sid:'');return}if(step==='answer')await tabletAnswer(read('answer'))
 }
 async function run(fn){if(busy)return;busy=true;go.disabled=true;$('prancha-restart').disabled=true;try{await fn()}catch(e){say(e.message||'Não foi possível conectar.')}finally{busy=false;go.disabled=false;$('prancha-restart').disabled=false}}
@@ -161,23 +260,31 @@ async function scan(){
   const qr=await qrModule();
   const loop=async()=>{if(g!==scanGeneration)return;
    try{if(video.readyState>=2){const found=await detector.detect(video);if(g!==scanGeneration)return;
-    for(const result of found){const pair=qr.parsePair(result.rawValue,location.href);if(pair?.kind!==(phone?'o':'a')||(!phone&&pair.sid!==sid))continue;
-     stopScan();await run(()=>receivePair(pair));return;
+    for(const result of found){
+     const secret=phone?quickSecret(result.rawValue):'';if(secret){stopScan();await run(()=>autoConnect(secret));return}
+     const pair=qr.parsePair(result.rawValue,scriptURL);if(pair?.kind!==(phone?'o':'a')||(!phone&&pair.sid!==sid))continue;
+     stopScan();await run(()=>phone&&(!pc||automatic)?startLegacy(new URL(result.rawValue).hash):receivePair(pair));return;
     }}
    }catch(e){stopScan();fallback('Não foi possível ler pela câmera. Use o código manual.');return}
    if(g===scanGeneration)setTimeout(loop,180);
   };loop();
  }catch(e){if(g!==scanGeneration)return;stopScan();fallback('Câmera indisponível ou sem permissão. Use a câmera normal ou o código manual.')}
 }
-go.onclick=()=>run(proceed);$('prancha-restart').onclick=()=>run(()=>start());
+go.onclick=()=>run(proceed);$('prancha-restart').onclick=()=>run(()=>automatic||savedPair()?openPair(true):phone?openPair(true):startLegacy());
 $('prancha-scan').onclick=scan;$('prancha-scan-cancel').onclick=stopScan;
-$('prancha-share').onclick=async()=>{const legacy=new URL('prancha.html',location.href);if(!qrLink){if(phone||step!=='copied')return;legacy.hash='convite='+encodeURIComponent(code.value)}const link=qrLink||legacy.href;try{if(navigator.share){await navigator.share({title:'Mesa digitalizadora',url:link});return}await navigator.clipboard.writeText(link);say('Link copiado. Cole no outro aparelho.')}catch(e){if(e.name!=='AbortError')fallback('Não foi possível compartilhar. Use o código manual.')}};
+$('prancha-share').onclick=async()=>{const legacy=new URL('prancha.html',scriptURL);if(!qrLink){if(phone||step!=='copied')return;legacy.hash='convite='+encodeURIComponent(code.value)}const link=qrLink||legacy.href;try{if(navigator.share){await navigator.share({title:'Mesa digitalizadora',url:link});return}await navigator.clipboard.writeText(link);say('Link copiado. Cole no outro aparelho.')}catch(e){if(e.name!=='AbortError')fallback('Não foi possível compartilhar. Use o código manual.')}};
 $('prancha-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);say('Código copiado.')}catch{code.focus();code.select();say('Selecione e copie o código manualmente.')}};
 $('prancha-paste').onclick=async()=>{if(code.readOnly)return;try{code.value=await navigator.clipboard.readText()}catch{code.focus();say('Toque e segure no campo para colar.')}};
 function sync(force){const r=current(),s=innerWidth+'x'+innerHeight+'|'+(r?.view()||'');if(force||r!==remote||s!==shape){if(remote)remote.cancel();remote=r;shape=s;epoch++;xy=null;cursor?.remove();cursor=null;send({type:'state',epoch,w:innerWidth,h:innerHeight,ready:!!r})}}
-function sizePad(w,h){const availableW=Math.max(110,innerWidth-76),availableH=Math.max(130,innerHeight-pad.getBoundingClientRect().top-70),ratio=w/h;const width=Math.floor(Math.min(availableW,availableH*ratio));pad.style.width=width+'px';pad.style.height=Math.floor(width/ratio)+'px'}
+function sizePad(w,h){
+ if(!phone)return;
+ const proportional=$('prancha-proportional').checked,work=$('prancha-work');
+ if(!proportional){pad.style.cssText='';return}
+ const availableW=Math.max(1,work.clientWidth-$('prancha-scroll').offsetWidth-4),availableH=Math.max(1,work.clientHeight),ratio=w/h;
+ const width=Math.floor(Math.min(availableW,availableH*ratio));pad.style.cssText='flex:none;width:'+width+'px;height:'+Math.floor(width/ratio)+'px;align-self:center';
+}
 let tabletSize=[1,1],ready=false;
-function fromTablet(d){if(d.type!=='state'||!Number.isFinite(d.w)||!Number.isFinite(d.h)||d.w<=0||d.h<=0)return;resetGesture();epoch=d.epoch;tabletSize=[d.w,d.h];ready=d.ready;say(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet');sizePad(...tabletSize)}
+function fromTablet(d){if(d.type!=='state'||!Number.isFinite(d.w)||!Number.isFinite(d.h)||d.w<=0||d.h<=0)return;clearInterval(timer);timer=0;resetGesture();epoch=d.epoch;tabletSize=[d.w,d.h];ready=d.ready;say(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet');sizePad(...tabletSize)}
 function pos(d){if(!Number.isFinite(d.x)||!Number.isFinite(d.y)||d.x<0||d.x>1||d.y<0||d.y>1)return null;return [Math.min(innerWidth-1,d.x*innerWidth),Math.min(innerHeight-1,d.y*innerHeight)]}
 function showCursor(a){if(!cursor){cursor=document.createElement('div');cursor.id='prancha-cursor';document.body.append(cursor)}cursor.style.left=a[0]+'px';cursor.style.top=a[1]+'px';xy=a}
 function scroll(delta){if(!Number.isFinite(delta))return;current()?.cancel();let el=xy?document.elementFromPoint(...xy):document.querySelector('.qcard');while(el&&el!==document.body){if(/auto|scroll/.test(getComputedStyle(el).overflowY)&&el.scrollHeight>el.clientHeight+2){el.scrollTop+=delta;return}el=el.parentElement}window.scrollBy(0,delta)}
@@ -189,29 +296,98 @@ function fromPhone(d){if(!connected||!p.hidden)return;if(d.type==='hello'){sync(
  if(d.type==='hover'){const a=pos(d);if(a)showCursor(a);return}
  if(d.type==='moveCursor'){const a=pos(d);if(a){remote.read();showCursor(a)}return}
  if(!['start','move','end'].includes(d.type))return;
- const list=d.type==='move'&&Array.isArray(d.points)?d.points.slice(0,64):[d];for(const pt of list){const a=pos(pt);if(a){showCursor(a);remote.step(d.type,...a,d.settings)}}
+ const list=d.type==='move'&&Array.isArray(d.points)?d.points.slice(0,64):[d],points=list.map(pos).filter(Boolean);
+ if(!points.length)return;showCursor(points.at(-1));
+ if(d.type==='move'&&remote.steps)remote.steps(points);else for(const a of points)remote.step(d.type,...a,d.settings);
 }
-function pt(e){const b=pad.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y:Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))}}
-function cursorAt(a){pip.hidden=false;pip.style.left=a.x*100+'%';pip.style.top=a.y*100+'%'}
-function packet(type,a,extra={}){send({type,epoch,...a,...extra})}
+function pt(e){const b=active?.bounds||pad.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y:Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))}}
+function cursorAt(a){const b=active?.bounds||pad.getBoundingClientRect();pip.hidden=false;pip.style.transform='translate3d('+a.x*b.width+'px,'+a.y*b.height+'px,0) translate(-50%,-50%)'}
+function packet(type,a,extra={}){return send({type,epoch,...a,...extra})}
 function settings(){return{tool:mode,color:mode==='high'&&color==='#202124'?'#e5a221':color,smooth}}
-function selectMode(m){mode=m;p.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));$('prancha-click').hidden=m!=='mouse';$('prancha-hint').textContent=m==='mouse'?'Mova o ponteiro e toque em Clicar para selecionar. Use a faixa lateral para rolar.':'Desenhe na área clara. Segure a caneta parada para ativar a borracha. Use a faixa lateral para rolar.'}
-function beginInk(g){if(g.started||g.mode==='mouse')return;g.started=true;packet('start',g.first,{settings:settings()})}
-pad.onpointerdown=e=>{if(!connected||!ready||active)return;e.preventDefault();pad.setPointerCapture(e.pointerId);const a=pt(e);active={id:e.pointerId,first:a,last:a,mode,originalMode:mode,started:false,x:e.clientX,y:e.clientY};cursorAt(a);if(mode==='mouse'){packet('moveCursor',a);return}const g=active;if(mode==='pen'||mode==='high'){hold=setTimeout(()=>{if(active===g&&!g.started){selectMode('erase');g.mode='erase';g.held=true;try{navigator.vibrate?.(35)}catch{}say('Borracha ativada. Arraste para apagar.');}},500)}else beginInk(g)};
-pad.onpointermove=e=>{const a=pt(e);if(!active){if(connected&&ready&&e.pointerType==='pen'&&e.buttons===0){cursorAt(a);packet('hover',a)}return}const g=active;if(g.id!==e.pointerId)return;e.preventDefault();g.last=a;cursorAt(a);if(g.mode==='mouse'){packet('moveCursor',a);return}if(!g.started&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<3)return;clearTimeout(hold);beginInk(g);const samples=e.getCoalescedEvents?.()||[];const points=[...samples.map(pt),a].slice(-64);packet('move',a,{points})};
-function end(e,cancel=false){const g=active;if(!g||g.id!==e.pointerId)return;clearTimeout(hold);if(!cancel){g.last=pt(e);if(g.mode!=='mouse'&&!g.held)beginInk(g)}if(g.started)packet(cancel?'cancel':'end',g.last);resetGesture()}
+function selectMode(m){mode=m;p.querySelectorAll('[data-mode]').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});$('prancha-click').hidden=m!=='mouse';$('prancha-hint').textContent=m==='mouse'?'Mova o ponteiro. Toque sem arrastar para clicar ou use Clicar.':'Segure a caneta parada para ativar a borracha. Use a faixa lateral para rolar.'}
+let motionFrame=0,motion=[],hoverPacket=null,scrollDelta=0;
+function clearMotion(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;motion=[];hoverPacket=null;scrollDelta=0}
+function queueFrame(){if(!motionFrame)motionFrame=requestAnimationFrame(()=>{motionFrame=0;flushMotion()})}
+function flushMotion(){
+ if(motionFrame){cancelAnimationFrame(motionFrame);motionFrame=0}
+ if(motion.length){const points=motion.slice(-48),last=points.at(-1);if(packet('move',last,{points}))motion=[];else motion=points.slice(-8)}
+ if(hoverPacket){packet(hoverPacket.type,hoverPacket.a);hoverPacket=null}
+ if(scrollDelta){const amount=Math.max(-160,Math.min(160,scrollDelta));if(packet('scroll',{}, {delta:amount}))scrollDelta-=amount}
+ if((motion.length||scrollDelta)&&connected&&ch?.readyState==='open')queueFrame();
+}
+function queueMotion(points){motion.push(...points);if(motion.length>64)motion=motion.slice(-48);queueFrame()}
+function queueHover(type,a){hoverPacket={type,a};queueFrame()}
+function beginInk(g,a=g.first){if(g.started||g.mode==='mouse')return;g.started=packet('start',a,{settings:settings()});g.lastInk=a}
+function pressureMode(g){return $('prancha-pressure').checked&&['pen','high'].includes(g.originalMode)}
+function strong(e){return e.pressure>=Number($('prancha-threshold').value)&&e.pressure<=1}
+function finishInk(g,a){flushMotion();clearMotion();if(g.started)packet('end',a);g.started=false}
+pad.onpointerdown=e=>{
+ if(!connected||!ready||active)return;e.preventDefault();$('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');
+ pad.setPointerCapture(e.pointerId);const a=pt(e);
+ active={id:e.pointerId,first:a,last:a,mode,originalMode:mode,started:false,x:e.clientX,y:e.clientY,bounds:pad.getBoundingClientRect(),moved:false};cursorAt(a);
+ const g=active;if(mode==='mouse'){packet('moveCursor',a);return}
+ if(pressureMode(g)){if(strong(e))beginInk(g,a);else queueHover('hover',a);return}
+ if(mode==='pen'||mode==='high'){hold=setTimeout(()=>{if(active===g&&!g.started){selectMode('erase');g.mode='erase';g.held=true;try{navigator.vibrate?.(35)}catch{}say('Borracha ativada. Arraste para apagar.');}},500)}
+ else beginInk(g)
+};
+pad.onpointermove=e=>{
+ const a=pt(e);if(!active){if(connected&&ready&&e.pointerType==='pen'&&e.buttons===0){cursorAt(a);queueHover('hover',a)}return}
+ const g=active;if(g.id!==e.pointerId)return;e.preventDefault();g.last=a;cursorAt(a);
+ g.moved ||= Math.hypot(e.clientX-g.x,e.clientY-g.y)>=3;
+ if(g.mode==='mouse'){queueHover('moveCursor',a);return}
+ if(pressureMode(g)){
+  if(!strong(e)){if(g.started)finishInk(g,g.lastInk||a);queueHover('hover',a);return}
+  if(!g.started){clearMotion();beginInk(g,a)}
+ }else{
+  if(!g.started&&!g.moved)return;
+  clearTimeout(hold);beginInk(g);
+ }
+ if(!g.started)return;g.lastInk=a;
+ const samples=e.getCoalescedEvents?.()||[];const points=[...samples.filter(s=>!pressureMode(g)||strong(s)).map(pt),a].slice(-48);queueMotion(points);
+};
+function end(e,cancel=false){
+ const g=active;if(!g||g.id!==e.pointerId)return;clearTimeout(hold);
+ if(!cancel){
+  g.last=pt(e);
+  if(g.mode==='mouse'){flushMotion();packet('moveCursor',g.last);if(!g.moved)packet('command',{}, {action:'click'})}
+  else if(!pressureMode(g)&&!g.held)beginInk(g);
+ }
+ if(g.started){if(cancel){clearMotion();packet('cancel',g.last)}else finishInk(g,pressureMode(g)?g.lastInk||g.last:g.last)}
+ resetGesture()
+}
 pad.onpointerup=e=>end(e);pad.onpointercancel=pad.onlostpointercapture=e=>end(e,true);
-const strip=$('prancha-scroll');strip.onpointerdown=e=>{if(!connected||!ready)return;strip.setPointerCapture(e.pointerId);scrollId={id:e.pointerId,y:e.clientY};};strip.onpointermove=e=>{if(scrollId?.id!==e.pointerId)return;const dy=scrollId.y-e.clientY;scrollId.y=e.clientY;packet('scroll',{}, {delta:dy*2})};strip.onpointerup=strip.onpointercancel=strip.onlostpointercapture=()=>scrollId=null;
+const strip=$('prancha-scroll');strip.onpointerdown=e=>{if(!connected||!ready)return;strip.setPointerCapture(e.pointerId);scrollId={id:e.pointerId,y:e.clientY};};strip.onpointermove=e=>{if(scrollId?.id!==e.pointerId)return;const dy=scrollId.y-e.clientY;scrollId.y=e.clientY;scrollDelta+=dy*2;queueFrame()};strip.onpointerup=strip.onpointercancel=strip.onlostpointercapture=()=>scrollId=null;
 p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mode){selectMode(b.dataset.mode);return}if(b.dataset.color){color=b.dataset.color;p.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('on',x===b));return}if(b.dataset.command){packet('command',{}, {action:b.dataset.command});return}if(b.id==='prancha-click')packet('command',{}, {action:'click'})};
-$('prancha-smooth').onchange=e=>smooth=+e.target.value;
+const prefsKey='bu-mesa-preferencias-v1';
+function prefs(){try{localStorage.setItem(prefsKey,JSON.stringify({smooth,pressure:$('prancha-pressure').checked,threshold:$('prancha-threshold').value,proportional:$('prancha-proportional').checked}))}catch{}}
+try{const cfg=JSON.parse(localStorage.getItem(prefsKey)||'{}');smooth=[0,1,2,3].includes(cfg.smooth)?cfg.smooth:0;$('prancha-smooth').value=smooth;$('prancha-pressure').checked=!!cfg.pressure;$('prancha-threshold').value=cfg.threshold||.55;$('prancha-proportional').checked=!!cfg.proportional}catch{}
+$('prancha-pressure-row').hidden=!$('prancha-pressure').checked;
+$('prancha-smooth').onchange=e=>{smooth=+e.target.value;prefs()};
+$('prancha-pressure').onchange=e=>{$('prancha-pressure-row').hidden=!e.target.checked;prefs()};
+$('prancha-threshold').oninput=prefs;$('prancha-proportional').onchange=()=>{sizePad(...tabletSize);prefs()};
+$('prancha-options-toggle').onclick=()=>{const el=$('prancha-options');el.hidden=!el.hidden;$('prancha-options-toggle').setAttribute('aria-expanded',String(!el.hidden))};
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{if(!phone)return;e.preventDefault();installPrompt=e;$('prancha-install').hidden=false;$('prancha-install-setup').hidden=false});
+$('prancha-install').onclick=$('prancha-install-setup').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('prancha-install').hidden=true;$('prancha-install-setup').hidden=true}};
 window.addEventListener('resize',()=>{if(phone&&connected)sizePad(...tabletSize);else if(connected)sync(false)});
+// Evita que uma aba do Chrome concorra com a Mesa recém-instalada.
+try{singleWindow=new BroadcastChannel('bu-mesa-janela-v1-'+(phone?'phone':'tablet'));singleWindow.onmessage=e=>{
+ if(e.data?.type!=='claim'||!automatic)return;
+ disconnect();
+ if(phone){showSetup(true);showAutoPhone();say('A Mesa foi aberta em outra janela. Toque em Reiniciar conexão para usar esta janela.')}
+ else {p.hidden=true;say('Mesa aberta em outra janela.')}
+}}catch{}
 window.addEventListener('pagehide',disconnect);
+window.addEventListener('pageshow',e=>{if(e.persisted&&(phone||savedPair()))run(()=>openPair(phone))});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto?.wake()});
 if(phone){
- run(()=>start(initialHash));
- // A câmera pode reaproveitar uma aba já aberta em vez de carregar outra.
- window.addEventListener('hashchange',()=>{const h=location.hash;if(!h.startsWith('#o=')&&!h.startsWith('#convite='))return;
+ run(()=>openPair(true,initialHash));
+ window.addEventListener('hashchange',()=>{const h=location.hash;if(!h.startsWith('#p=')&&!h.startsWith('#o=')&&!h.startsWith('#convite='))return;
   if(busy){say('Aguarde a conexão atual terminar e leia novamente o QR.');return}
-  history.replaceState(null,'',location.pathname+location.search);run(()=>start(h));
+  history.replaceState(null,'',location.pathname+location.search);run(()=>openPair(true,h));
  });
-}else document.addEventListener('click',e=>{if(!e.target.closest('[data-bu-prancha]'))return;e.stopPropagation();p.hidden=false;if(!pc)run(start)},true);
+}else{
+ document.addEventListener('click',e=>{if(!e.target.closest('[data-bu-prancha]'))return;e.stopPropagation();reopenPanel()},true);
+ if(savedPair())run(()=>openPair(false));
+}
 })();
