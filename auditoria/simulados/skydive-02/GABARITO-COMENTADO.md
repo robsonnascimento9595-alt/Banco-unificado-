@@ -1,6 +1,6 @@
 # Gabarito comentado — Skydive 02
 
-Pendente revisão independente. Não enviar à revisora antes da resolução cega.
+Revisão cega: 60/60 respostas coincidentes. Não consultar antes de resolver o caderno.
 
 **01. B — Interpretação** (Skydive)
 
@@ -326,7 +326,7 @@ Fundamento: Lei 9.784/1999, art. 14, §§ 2º e 3º
 
 **24. A — Avocação** (ChatGPT)
 
-- A: Correta: A avocação temporária exige justificativa e órgão inferior.
+- A: Correta: A avocação é temporária, excepcional, por motivos relevantes devidamente justificados e recai sobre competência de órgão hierarquicamente inferior (art. 15).
 - B: Errada: Deve tratar-se de órgão hierarquicamente inferior.
 - C: Errada: O consentimento não afasta a temporariedade.
 - D: Errada: A lei exige caráter temporário.
@@ -335,7 +335,7 @@ Fundamento: Lei 9.784/1999, art. 14, §§ 2º e 3º
 Fundamento: Lei 9.784/1999, art. 15.
 - https://www.planalto.gov.br/ccivil_03/leis/l9784.htm
 
-A avocação temporária exige justificativa e órgão inferior.
+A avocação é temporária, excepcional, por motivos relevantes devidamente justificados e recai sobre competência de órgão hierarquicamente inferior (art. 15).
 Fundamento: Lei 9.784/1999, art. 15
 
 **25. C — Contratação direta** (ChatGPT)
@@ -664,14 +664,14 @@ Fundamento: CF, art. 84, VI, a
 
 - A: Errada: Propriedade urbana é hipótese de imposto, não taxa.
 - B: Errada: Serviços gerais e indivisíveis não permitem taxa de serviço.
-- C: Correta: O art. 145, II, exige exercício do poder de polícia ou utilização efetiva ou potencial de serviço específico e divisível.
+- C: Correta: O art. 145, II, admite taxa em razão do poder de polícia ou da utilização efetiva ou potencial de serviço público específico e divisível, prestado ao contribuinte ou posto à sua disposição.
 - D: Errada: A transmissão onerosa imobiliária é hipótese de imposto.
 - E: Errada: A valorização por obra pública é hipótese de contribuição de melhoria.
 
 Fundamento: CF, art. 145, II.
 - https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
 
-O art. 145, II, exige exercício do poder de polícia ou utilização efetiva ou potencial de serviço específico e divisível.
+O art. 145, II, admite taxa em razão do poder de polícia ou da utilização efetiva ou potencial de serviço público específico e divisível, prestado ao contribuinte ou posto à sua disposição.
 Fundamento: CF, art. 145, II
 
 **49. D — Ordem econômica** (ChatGPT)

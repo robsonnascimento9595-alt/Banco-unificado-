@@ -1,8 +1,8 @@
-# Pendências — Simulado Skydive 02
+# Estado da revisão — Skydive 02
 
-- 60/60 questões, autoria 1–20 Skydive (texto e gabarito preservados); 21–60 ChatGPT. O rascunho não comitado da tela não pôde ser recuperado.
-- Distribuição {"Língua Portuguesa":12,"Legislação da Defensoria":4,"Conhecimentos Jurídicos e Institucionais":4,"Direito Administrativo":13,"Direito Constitucional":16,"Administração":11}; específicas estimadas, não distribuição oficial. Gabarito: {"A":12,"B":12,"C":12,"D":12,"E":12}.
-- Corretas mais longas (empates incluídos): 12/60, Q1, Q2, Q4, Q5, Q7, Q8, Q10, Q13, Q14, Q16, Q17, Q18; pelo menos 8% maiores que segunda: Q1, Q2, Q8, Q13, Q14, Q16, Q18. Todas as ocorrências são do lote original de Skydive; preservadas para permitir comparação e por respeito ao escopo. Revisar antes da liberação.
-- A conferência autoral utilizou os textos oficiais arquivados em dados/fontes (Lei 9.784, Lei 14.133, Lei 11.079, Lei 8.987, CF, LC 80) e aulas escritas do repositório. A vigência no corte deve ser confirmada pela revisão independente, sobretudo porque a cópia atual da CF inclui emendas posteriores. Não se declara auditoria externa executada.
-- Questões 13–16 do Skydive cobrem só LC 80; diversificar legislação estadual em cadernos posteriores (não alterados nesta rodada). Destaques err usam alternativa inteira; refinar trechos exatos na auditoria.
-- Enviar somente CADERNO-CEGO.md a outra IA antes de abrir GABARITO-COMENTADO.md. Registrar parecer por ID, resposta independente, fonte e hash. Corrigir divergências e aplicar regras de liberação. Caderno bloqueado até conclusão deste fluxo; não oficial FCC.
+- Redação concluída e validada em 01/01/2027, 60/60 concordâncias em sessões independentes. Parecer: [revisão ChatGPT](PARECER-REVISAO-CHATGPT.md).
+- Correções: Q1, Q2, Q8, Q13, Q14, Q16 e Q18 tiveram alternativas corretas abreviadas antes da revisão; Q17, Q32, Q35, Q36 e Q45 receberam precisão editorial e foram revalidadas. Q24 e Q48: comentários completados. 240 destaques de erro específicos registrados. Nenhuma letra alterada. A versão inicial das 20 do Skydive permanece no histórico Git.
+- Gabarito: {"A":12,"B":12,"C":12,"D":12,"E":12}. Correta entre as maiores (incluindo empates): 5/60 (Q4, Q5, Q7, Q10, Q17). Nenhuma correta ≥8% maior que a segunda maior.
+- Limitações: não é previsão exata nem questão oficial; Q13–16 concentram-se em LC 80 e Q17–20 em fundamentos constitucionais/remédios. A classificação destes últimos é compatível com o tópico amplo no Anexo II; outros simulados devem diversificar temas de desigualdade, inclusão e legislação estadual. Alguns distratores têm dificuldade menor que o padrão FCC mais exigente. Os pareceres são de sessões separadas do ChatGPT, não Claude; não há comparação entre modelos nem teste físico no VAIO TL10 nesta rodada.
+
+- Testes estruturais e regressões dos oito cadernos passaram. A tentativa de teste de navegador não iniciou porque o binário Chromium local está ausente; conferir visualmente no tablet após atualizar a página.

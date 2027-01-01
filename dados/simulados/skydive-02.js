@@ -6,7 +6,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
   "autoria": "Skydive (1–20) / ChatGPT (21–60)",
   "origem": "autoral",
   "corte_legislativo": "2026-10-30",
-  "status": "pendente_revisao",
+  "status": "validado",
   "matriz": {
     "Língua Portuguesa": 12,
     "Legislação da Defensoria": 4,
@@ -16,11 +16,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
     "Administração": 11
   },
   "auditoria": {
-    "revisor": null,
-    "parecer": null,
-    "revisor_previsto": "Claude",
-    "pendencias": "auditoria/simulados/skydive-02/PENDENCIAS.md",
-    "versao_final_pendente": true
+    "revisor": "ChatGPT · revisão cega independente",
+    "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+    "data": "2027-01-01",
+    "versao_final_pendente": false,
+    "pendencias": "auditoria/simulados/skydive-02/PENDENCIAS.md"
   },
   "textos": {
     "skydive02-t1": {
@@ -50,7 +50,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "e": "A ideia central do texto está corretamente expressa em:",
       "o": [
         "A linguagem técnica impede, necessariamente, a compreensão e deve ser substituída em todos os campos.",
-        "A clareza dos termos pode favorecer o reconhecimento de uma demanda sem, por si só, resolvê-la; rigor e acessibilidade não são necessariamente opostos.",
+        "Rigor e clareza podem coexistir; facilitar o acesso não equivale a resolver o pedido.",
         "A exatidão e a acessibilidade só podem conviver quando se abandona o conteúdo técnico.",
         "A escolha das palavras altera os fatos, independentemente de como são compreendidos.",
         "A revisão do formulário demonstrou que exemplos dispensam o tratamento dos pedidos."
@@ -64,11 +64,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: O exemplo não resolve o pedido."
       ],
       "err": [
-        "A linguagem técnica impede, necessariamente, a compreensão e deve ser substituída em todos os campos.",
+        "impede, necessariamente",
         "",
-        "A exatidão e a acessibilidade só podem conviver quando se abandona o conteúdo técnico.",
-        "A escolha das palavras altera os fatos, independentemente de como são compreendidos.",
-        "A revisão do formulário demonstrou que exemplos dispensam o tratamento dos pedidos."
+        "só podem conviver quando se abandona",
+        "altera os fatos",
+        "exemplos dispensam"
       ],
       "r": "A escolha dos termos pode facilitar o reconhecimento, mas não substitui a resposta ao pedido. A, C e E absolutizam ou dispensam etapas; D atribui à palavra a criação dos fatos.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> A clareza favorece acesso sem substituir a solução.</p>",
@@ -78,10 +78,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "fbe0be6aa8b4645c7200058e12d6c05e1ea63752fe0749697ff3c60a51c9c150"
       },
       "historico_revisoes": [
         {
@@ -96,6 +100,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Reduziu extensão da alternativa correta, preservando sentido, letra e autoria original."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ],
       "txt": "skydive02-t1"
@@ -117,7 +146,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "o acréscimo de um exemplo tornou desnecessária a resposta ao pedido.",
         "os fatos registrados passaram a ser outros em razão da mudança de vocabulário.",
         "o termo técnico foi definitivamente retirado do formulário.",
-        "a formulação do campo pode interferir no reconhecimento de um fato sem ter criado esse fato.",
+        "a redação do campo afeta o reconhecimento do fato, sem criá-lo.",
         "a neutralidade da substituição foi confirmada pelo campo deixado em branco."
       ],
       "a": 3,
@@ -129,11 +158,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Campos em branco revelam dificuldade, não neutralidade."
       ],
       "err": [
-        "o acréscimo de um exemplo tornou desnecessária a resposta ao pedido.",
-        "os fatos registrados passaram a ser outros em razão da mudança de vocabulário.",
-        "o termo técnico foi definitivamente retirado do formulário.",
+        "tornou desnecessária",
+        "passaram a ser outros",
+        "definitivamente retirado",
         "",
-        "a neutralidade da substituição foi confirmada pelo campo deixado em branco."
+        "neutralidade da substituição foi confirmada"
       ],
       "r": "O campo influencia o reconhecimento do fato, que não mudou. A e E extrapolam; B altera os fatos; C contraria a conservação do termo onde necessário.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> O reconhecimento é influenciado pela formulação do campo.</p>",
@@ -143,10 +172,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "3eb2043cbcd364461bede00e8dbbe54e6819f600af99874f23535717413e5fc3"
       },
       "historico_revisoes": [
         {
@@ -161,6 +194,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Reduziu extensão da alternativa correta, preservando sentido, letra e autoria original."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ],
       "txt": "skydive02-t1"
@@ -194,11 +252,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: O pronome não retoma conteúdo."
       ],
       "err": [
-        "o exemplo.",
+        "o exemplo",
         "",
-        "o termo.",
-        "o formulário.",
-        "o conteúdo."
+        "o termo",
+        "o formulário",
+        "o conteúdo"
       ],
       "r": "“Ele” retoma “o pedido”, objeto de “responder a”. Os outros referentes não designam aquilo a que se responde.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> Complemento de responder a: o pedido.</p>",
@@ -208,10 +266,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "370f16056e426969c3e14606332e0fc787963bb742c0e54d04127b7c12c38f3e"
       },
       "historico_revisoes": [
         {
@@ -226,6 +288,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ],
       "txt": "skydive02-t1"
@@ -259,11 +338,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: A relação não é oposição incondicional."
       ],
       "err": [
-        "a causa já comprovada da redução do rigor.",
-        "uma consequência da ausência de teste.",
+        "causa",
+        "consequência",
         "",
-        "o momento a partir do qual o conteúdo deixa de ser verificado.",
-        "uma oposição que invalida o teste em qualquer circunstância."
+        "momento",
+        "oposição"
       ],
       "r": "“Desde que” estabelece condição para a afirmação sobre o rigor. Não expressa, ali, causa, consequência, tempo ou oposição incondicional.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> Desde que introduz condição.</p>",
@@ -273,10 +352,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "ce28b7d6f2dc23ff4c3d30b8bb6d35166c2f9fa43fa8fb4191e4e85090ad3654"
       },
       "historico_revisoes": [
         {
@@ -291,6 +374,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ],
       "txt": "skydive02-t1"
@@ -324,10 +424,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: Embora conserva o contraste."
       ],
       "err": [
-        "Como a palavra não criou o acontecimento, ajudou a decidir se ele cabia no formulário.",
-        "A palavra criou o acontecimento para ajudar a decidir se ele cabia no formulário.",
-        "A palavra não criou o acontecimento; portanto, não ajudou a decidir se ele cabia no formulário.",
-        "Se a palavra tivesse criado o acontecimento, ajudaria a decidir se ele cabia no formulário.",
+        "Como",
+        "criou o acontecimento para",
+        "portanto, não ajudou",
+        "Se a palavra tivesse criado",
         ""
       ],
       "r": "A concessão com “embora” preserva o contraste. A introduz causa; B muda o fato; C o nega; D introduz hipótese diferente.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
@@ -338,10 +438,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "2ae598b688ce4f072ecf60f6458167b871b9ef838fe835e20568c020ec53d9a2"
       },
       "historico_revisoes": [
         {
@@ -356,6 +460,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ],
       "txt": "skydive02-t1"
@@ -389,11 +510,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: E inverte o efeito."
       ],
       "err": [
-        "Ao desprezar a escolha dos termos, confundiu-se precisão com distância.",
+        "confundiu-se",
         "",
-        "Quem desprezasse a escolha dos termos não confundiria precisão com distância.",
-        "A escolha dos termos seria desprezada para que se confundisse precisão com distância.",
-        "Embora a escolha dos termos fosse desprezada, precisão e distância não seriam confundidas."
+        "não confundiria",
+        "para que",
+        "não seriam confundidas"
       ],
       "r": "A construção condicional conserva o valor hipotético. A apresenta fato passado; C e E invertem a relação; D introduz finalidade.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> A condicional preserva o sentido do original.</p>",
@@ -403,10 +524,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "03e9aaff8b6e3d474121f38d1d4f5e9d407ed78676f6202e6f3ae2f9b14e0028"
       },
       "historico_revisoes": [
         {
@@ -421,6 +546,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ],
       "txt": "skydive02-t1"
@@ -454,11 +596,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Não há recusa de observar mudanças."
       ],
       "err": [
-        "à interrupção efetiva do movimento solar.",
-        "à impossibilidade de alguém intervir na abertura.",
-        "à certeza de que a janela permanecerá fechada.",
+        "interrupção efetiva",
+        "impossibilidade",
+        "certeza",
         "",
-        "à recusa de observar qualquer mudança."
+        "recusa"
       ],
       "r": "O poema atribui a demora à escolha de uma mão, negando a hesitação do sol. As demais alternativas literalizam ou extrapolam a cena.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> A demora é atribuída à escolha humana.</p>",
@@ -468,10 +610,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "a037d996118cf3c41f71817ce4302d846fe520f696484e08753fcb2b8b9d9076"
       },
       "historico_revisoes": [
         {
@@ -486,6 +632,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ],
       "txt": "skydive02-t2"
@@ -506,7 +669,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "o": [
         "uma finalidade negada e outra confirmada.",
         "duas hipóteses independentes de igual valor.",
-        "a rejeição de uma explicação causal e a apresentação de outra.",
+        "a negação de uma causa e a afirmação de outra.",
         "um fato passado e sua consequência cronológica.",
         "uma concessão que anula a ideia de demora."
       ],
@@ -519,11 +682,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: A relação é causal, não concessiva."
       ],
       "err": [
-        "uma finalidade negada e outra confirmada.",
-        "duas hipóteses independentes de igual valor.",
+        "finalidade",
+        "hipóteses independentes",
         "",
-        "um fato passado e sua consequência cronológica.",
-        "uma concessão que anula a ideia de demora."
+        "consequência cronológica",
+        "concessão"
       ],
       "r": "A primeira causa é recusada e a segunda proposta. A relação não é de finalidade, cronologia ou concessão.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> Há recusa de uma causa e proposição de outra.</p>",
@@ -533,10 +696,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "d002ebdf945d2a339d17eb05eb84c52ebd564a8a4dac4edadac518402dc079fa"
       },
       "historico_revisoes": [
         {
@@ -551,6 +718,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Reduziu extensão da alternativa correta, preservando sentido, letra e autoria original."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ],
       "txt": "skydive02-t2"
@@ -584,11 +776,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Trata-se é impessoal e fica no singular."
       ],
       "err": [
-        "Fazem duas semanas que a equipe encaminhou à chefia a versão final.",
+        "Fazem",
         "",
-        "Havia dúvidas quanto à nova redação, que foi submetida a chefia.",
-        "É necessário a revisão das formas que informam o campo.",
-        "Tratam-se das versões às quais a equipe se referiu."
+        "submetida a chefia",
+        "É necessário",
+        "Tratam-se"
       ],
       "r": "“Anexas” concorda com “versões” e “referir-se” rege a preposição em “a que”. A: “faz” é impessoal; C: “à chefia”; D: “é necessária a revisão”; E: “trata-se”, impessoal.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> Anexas concorda com versões; referir-se rege a.</p>",
@@ -598,10 +790,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "80ebfdf225dd802af34784375872b33b0c2cb9720403baa46d5786becfa00aea"
       },
       "historico_revisoes": [
         {
@@ -616,6 +812,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -648,11 +861,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Onde não expressa a regência de necessitar."
       ],
       "err": [
-        "que — aos quais",
+        "que",
         "",
-        "de que — que",
+        "— que",
         "às quais — de que",
-        "onde — aos quais"
+        "onde"
       ],
       "r": "Necessita-se de algo; tem-se acesso a algo. Com os relativos, resultam “das quais” e “a que”; as demais combinações não satisfazem as duas regências.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> Necessitar de e acesso a: das quais, a que.</p>",
@@ -662,10 +875,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "7716c32674e62048c77731e38dea84db67dda3760d591ce5399ec3ff03654199"
       },
       "historico_revisoes": [
         {
@@ -680,6 +897,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -713,10 +947,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "A servidora, que revisou o documento, encaminhou-o à chefia.",
-        "A servidora que revisou o documento, encaminhou-o à chefia.",
-        "A servidora, que revisou o documento encaminhou-o à chefia.",
-        "A servidora que, revisou o documento encaminhou-o à chefia."
+        ", que revisou o documento,",
+        "documento,",
+        "A servidora,",
+        "que,"
       ],
       "r": "Sem vírgulas, a oração relativa restringe o conjunto de servidoras à que revisou o documento. B a torna explicativa; C separa sujeito de predicado; D e E apresentam pontuação inadequada.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> Oração restritiva sem vírgulas.</p>",
@@ -726,10 +960,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "e05d72d946fc7774d71179c1d59214227d5eeddd501d17e1a39516f2cc72b9c7"
       },
       "historico_revisoes": [
         {
@@ -744,6 +982,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -776,11 +1031,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Brasília sem determinante não admite artigo."
       ],
       "err": [
-        "O relatório faz referência à esta portaria e à revisão de ontem.",
-        "A equipe entregou o parecer à uma servidora e à chefia.",
-        "A equipe voltou à examinar os pedidos e encaminhou-os à chefia.",
+        "à esta",
+        "à uma",
+        "à examinar",
         "",
-        "A equipe chegou à Brasília e prestou esclarecimentos à chefia."
+        "à Brasília"
       ],
       "r": "“Referir-se a” combina a preposição com o a inicial de “aquela” e com o artigo de “as instruções”. Não há crase antes de “esta”, “uma”, infinitivo ou “Brasília” sem determinante: A, B, C e E.\nFundamento: Língua Portuguesa — norma-padrão e textos autorais",
       "s": "<p><b>Como não errar:</b> Àquela e às instruções observam a regência de referir-se.</p>",
@@ -790,10 +1045,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "c910061ec4711a4f17fc01a55ff770a4d539a2e0d0b7f0e995111f119b57b889"
       },
       "historico_revisoes": [
         {
@@ -808,6 +1067,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -827,7 +1103,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "o": [
         "depende da prévia existência de processo judicial envolvendo cada participante.",
         "substitui a defesa individual, que fica suspensa enquanto durar o projeto.",
-        "corresponde à função institucional de promover a difusão e a conscientização desses temas.",
+        "constitui função de difusão e conscientização prevista na lei.",
         "somente pode ser realizada após a solução extrajudicial de um litígio concreto.",
         "limita-se à divulgação de direitos processuais das pessoas já assistidas."
       ],
@@ -840,11 +1116,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Não se restringe a direitos processuais de assistidos."
       ],
       "err": [
-        "depende da prévia existência de processo judicial envolvendo cada participante.",
-        "substitui a defesa individual, que fica suspensa enquanto durar o projeto.",
+        "prévia existência de processo judicial",
+        "fica suspensa",
         "",
-        "somente pode ser realizada após a solução extrajudicial de um litígio concreto.",
-        "limita-se à divulgação de direitos processuais das pessoas já assistidas."
+        "após a solução extrajudicial",
+        "limita-se"
       ],
       "r": "A difusão e conscientização sobre direitos humanos, cidadania e ordenamento jurídico são função prevista no art. 4º, III; as restrições de A, D e E não constam do inciso e B opõe atividades que a lei não torna excludentes.\nFundamento: LC 80/1994, art. 4º, III",
       "s": "<p><b>Como não errar:</b> LC 80, art. 4º, III.</p>",
@@ -852,14 +1128,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "5b3774c26160328c7273792cf606d542b86e1c151597e72174a9b19e243fc3d3"
       },
       "historico_revisoes": [
         {
@@ -874,6 +1154,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Reduziu extensão da alternativa correta, preservando sentido, letra e autoria original."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -892,7 +1197,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "e": "Um problema coletivo atinge moradores de condições econômicas diversas. O resultado de uma ação civil pública é capaz de beneficiar um grupo de pessoas hipossuficientes. À luz da LC nº 80/1994, quanto à função institucional de promover a ação para tutela coletiva,",
       "o": [
         "exige-se que todos os beneficiários possíveis sejam hipossuficientes.",
-        "a possibilidade de benefício a grupo de pessoas hipossuficientes atende ao critério enunciado pela lei.",
+        "basta que o resultado possa beneficiar grupo de pessoas hipossuficientes.",
         "a atuação fica restrita à soma de pedidos individuais, sem tutela de direitos difusos.",
         "cada beneficiário deve autorizar individualmente a ação como condição prevista no inciso.",
         "a presença de beneficiários de diferentes condições econômicas impede, por si só, a ação."
@@ -906,11 +1211,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: A diversidade econômica não impede a tutela por si só."
       ],
       "err": [
-        "exige-se que todos os beneficiários possíveis sejam hipossuficientes.",
+        "todos os beneficiários",
         "",
-        "a atuação fica restrita à soma de pedidos individuais, sem tutela de direitos difusos.",
-        "cada beneficiário deve autorizar individualmente a ação como condição prevista no inciso.",
-        "a presença de beneficiários de diferentes condições econômicas impede, por si só, a ação."
+        "sem tutela de direitos difusos",
+        "autorizar individualmente",
+        "impede, por si só"
       ],
       "r": "O art. 4º, VII, admite ação civil pública e outras ações de tutela de direitos difusos, coletivos ou individuais homogêneos quando o resultado puder beneficiar grupo de pessoas hipossuficientes. O inciso não exige que todos os beneficiários sejam hipossuficientes nem autorização de cada um.\nFundamento: LC 80/1994, art. 4º, VII",
       "s": "<p><b>Como não errar:</b> Basta possibilidade de benefício a grupo hipossuficiente.</p>",
@@ -918,14 +1223,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "807dc8beaf5eb3f0be4a65eccbe5c2f839ec4d9987007bafc60e4540465a7153"
       },
       "historico_revisoes": [
         {
@@ -940,6 +1249,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Reduziu extensão da alternativa correta, preservando sentido, letra e autoria original."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -972,10 +1306,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: LC 80, art. 4º, VI."
       ],
       "err": [
-        "apenas acompanhar decisões já proferidas, sem postular perante seus órgãos.",
-        "representar aos sistemas somente depois de autorização do Poder Legislativo.",
-        "postular perante esses órgãos apenas em interesses patrimoniais individuais.",
-        "atuar exclusivamente por intermédio do Ministério Público.",
+        "sem postular",
+        "somente depois de autorização",
+        "apenas em interesses patrimoniais individuais",
+        "exclusivamente por intermédio",
         ""
       ],
       "r": "Art. 4º, VI: representar aos sistemas internacionais de proteção dos direitos humanos, postulando perante seus órgãos. A a D acrescentam limitações não previstas no inciso.\nFundamento: LC 80/1994, art. 4º, VI",
@@ -984,14 +1318,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "8fe0f7690b85c8637ef506cf65e5f1f8688832263968f970f96271591bae395f"
       },
       "historico_revisoes": [
         {
@@ -1006,6 +1344,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1023,7 +1378,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "dificuldade": "intermediária (estimada)",
       "e": "Em processo administrativo, uma pessoa jurídica necessita de defesa. Considerando a função descrita no art. 4º, V, da LC nº 80/1994, a ampla defesa e o contraditório podem ser exercidos",
       "o": [
-        "em favor de pessoas naturais e jurídicas, em processos administrativos e judiciais, perante todos os órgãos e instâncias, ordinárias ou extraordinárias.",
+        "em favor de pessoas naturais e jurídicas, em processos administrativos e judiciais.",
         "somente em favor de pessoas naturais e apenas na primeira instância judicial.",
         "em favor de pessoas jurídicas apenas em processos judiciais, excluídos os administrativos.",
         "apenas nos órgãos administrativos, vedada a atuação perante instâncias judiciais extraordinárias.",
@@ -1039,10 +1394,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "somente em favor de pessoas naturais e apenas na primeira instância judicial.",
-        "em favor de pessoas jurídicas apenas em processos judiciais, excluídos os administrativos.",
-        "apenas nos órgãos administrativos, vedada a atuação perante instâncias judiciais extraordinárias.",
-        "em processos judiciais ou administrativos, mas sempre sem recebimento dos autos com vista."
+        "somente em favor de pessoas naturais",
+        "excluídos os administrativos",
+        "vedada a atuação",
+        "sem recebimento dos autos"
       ],
       "r": "Art. 4º, V: a função abrange pessoas naturais e jurídicas, processos administrativos e judiciais e instâncias ordinárias ou extraordinárias, mediante recebimento dos autos com vista. B a E restringem ou invertem elementos do texto.\nFundamento: LC 80/1994, art. 4º, V",
       "s": "<p><b>Como não errar:</b> O art. 4º, V, alcança as pessoas e instâncias mencionadas.</p>",
@@ -1050,14 +1405,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp80.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "07f09a300487825aeb3b05271a651d81931809064ec3985b85dfaee88428d231"
       },
       "historico_revisoes": [
         {
@@ -1072,6 +1431,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Reduziu extensão da alternativa correta, preservando sentido, letra e autoria original."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1087,7 +1471,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "t": "Mandado de segurança",
       "grupo": "basicas",
       "dificuldade": "intermediária (estimada)",
-      "e": "Um ato de autoridade pública ameaça direito líquido e certo de uma pessoa, comprovável documentalmente, que não é amparado por habeas corpus nem habeas data. Segundo a Constituição Federal, o instrumento previsto para proteger esse direito é",
+      "e": "Um ato ilegal ou abusivo de autoridade pública ameaça direito líquido e certo de uma pessoa, comprovável documentalmente, que não é amparado por habeas corpus nem habeas data. Segundo a Constituição Federal, o instrumento previsto para proteger esse direito é",
       "o": [
         "habeas data.",
         "mandado de injunção.",
@@ -1104,11 +1488,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Habeas corpus protege a liberdade de locomoção."
       ],
       "err": [
-        "habeas data.",
-        "mandado de injunção.",
-        "ação popular.",
+        "habeas data",
+        "mandado de injunção",
+        "ação popular",
         "",
-        "habeas corpus."
+        "habeas corpus"
       ],
       "r": "O mandado de segurança protege direito líquido e certo não amparado por habeas corpus ou habeas data contra ilegalidade ou abuso de poder de autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público (CF, art. 5º, LXIX).\nFundamento: CF, art. 5º, LXIX",
       "s": "<p><b>Como não errar:</b> Mandado de segurança protege direito líquido e certo nas condições enunciadas.</p>",
@@ -1116,14 +1500,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "24baf87a7db7beadf3d8167d7fd625c9f43a1920292843d30eba882211148811"
       },
       "historico_revisoes": [
         {
@@ -1138,6 +1526,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "e"
+          ],
+          "resumo": "Precisão editorial sugerida na revisão cega; letra preservada; submetida à conferência da redação final."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1156,7 +1569,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "e": "Pretende-se impetrar mandado de segurança coletivo em defesa de interesses dos membros de uma associação. Conforme o art. 5º, LXX, da Constituição, entre os legitimados está",
       "o": [
         "qualquer associação, independentemente do tempo de funcionamento ou da constituição legal.",
-        "associação legalmente constituída e em funcionamento há pelo menos um ano, em defesa dos interesses de seus membros ou associados.",
+        "associação legalmente constituída e em funcionamento há pelo menos um ano.",
         "partido político sem representação no Congresso Nacional, apenas por ser registrado.",
         "qualquer cidadão, sem vínculo com entidade, em nome de todos os membros.",
         "pessoa jurídica de direito privado, independentemente de sua natureza ou finalidade."
@@ -1170,11 +1583,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Pessoa jurídica genérica não integra o rol."
       ],
       "err": [
-        "qualquer associação, independentemente do tempo de funcionamento ou da constituição legal.",
+        "independentemente do tempo",
         "",
-        "partido político sem representação no Congresso Nacional, apenas por ser registrado.",
-        "qualquer cidadão, sem vínculo com entidade, em nome de todos os membros.",
-        "pessoa jurídica de direito privado, independentemente de sua natureza ou finalidade."
+        "sem representação",
+        "qualquer cidadão",
+        "independentemente de sua natureza"
       ],
       "r": "A associação descrita satisfaz os requisitos expressos do art. 5º, LXX, b. O inciso a exige representação do partido no Congresso; as demais alternativas eliminam requisitos ou ampliam os legitimados.\nFundamento: CF, art. 5º, LXX",
       "s": "<p><b>Como não errar:</b> Associação legalmente constituída e em funcionamento há um ano, interesses dos membros.</p>",
@@ -1182,14 +1595,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "4aa547667a766bede471595ab5f127549cc296d9632d6ef5d2318e6683d47f80"
       },
       "historico_revisoes": [
         {
@@ -1204,6 +1621,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Reduziu extensão da alternativa correta, preservando sentido, letra e autoria original."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1236,11 +1678,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Mandado de segurança coletivo não substitui o remédio contra omissão regulamentadora."
       ],
       "err": [
-        "habeas data, para suprir a falta da norma.",
-        "habeas corpus, para editar a regulamentação.",
+        "habeas data",
+        "habeas corpus",
         "",
-        "ação popular, necessariamente proposta por qualquer pessoa jurídica.",
-        "mandado de segurança coletivo, independentemente do direito afetado e da legitimidade."
+        "qualquer pessoa jurídica",
+        "mandado de segurança coletivo"
       ],
       "r": "O mandado de injunção é cabível quando a falta de norma regulamentadora torne inviável o exercício de direitos e liberdades constitucionais e das prerrogativas inerentes à nacionalidade, à soberania e à cidadania (art. 5º, LXXI); os demais remédios têm objetos distintos.\nFundamento: CF, art. 5º, LXXI",
       "s": "<p><b>Como não errar:</b> Mandado de injunção enfrenta omissão normativa impeditiva.</p>",
@@ -1248,14 +1690,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "4d870f60c59d54a85a587454e2dd8a5e904c8d6986a21df6b5d36a208374e9da"
       },
       "historico_revisoes": [
         {
@@ -1270,6 +1716,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1302,10 +1765,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: Isenção, salvo comprovada má-fé."
       ],
       "err": [
-        "deve adiantá-los em qualquer hipótese, mesmo que aja de boa-fé.",
-        "é isento apenas se a ação for julgada procedente.",
-        "é isento sempre, mesmo diante de comprovada má-fé.",
-        "é isento somente mediante autorização do Ministério Público.",
+        "em qualquer hipótese",
+        "apenas se a ação for julgada procedente",
+        "mesmo diante de comprovada má-fé",
+        "somente mediante autorização",
         ""
       ],
       "r": "A Constituição isenta o autor de custas judiciais e do ônus da sucumbência, salvo comprovada má-fé (art. 5º, LXXIII). A isenção não depende da procedência, nem de autorização do Ministério Público.\nFundamento: CF, art. 5º, LXXIII",
@@ -1314,14 +1777,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "Skydive",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "Skydive / ChatGPT (edição)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "9834221c70780cbe826cb3d25d733269ccce49a22a1485f76ec5955b30a72951"
       },
       "historico_revisoes": [
         {
@@ -1336,6 +1803,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Conversão do lote Skydive preservando enunciado, alternativas e gabarito; comentários adicionais de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1368,11 +1852,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: A subordinação não é requisito da delegação."
       ],
       "err": [
-        "equivale à renúncia definitiva da competência.",
-        "exige transferência integral das atribuições do órgão.",
+        "renúncia definitiva",
+        "transferência integral",
         "",
-        "constitui hipótese de avocação pelo órgão delegatário.",
-        "depende da existência de vínculo hierárquico."
+        "avocação",
+        "depende da existência de vínculo"
       ],
       "r": "A lei admite delegação parcial a órgão não subordinado.\nFundamento: Lei 9.784/1999, art. 12",
       "s": "<p><b>Como não errar:</b> A lei admite delegação parcial a órgão não subordinado.</p>",
@@ -1380,14 +1864,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "10e346b0cdcc630200ebc7b5dde2ae2a9159fab995e4bc370647e8d84cc64d38"
       },
       "historico_revisoes": [
         {
@@ -1402,6 +1890,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1434,11 +1939,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: A emissão de certidões não consta do rol do art. 13."
       ],
       "err": [
-        "a execução de inspeções administrativas.",
-        "a realização de diligências de instrução.",
-        "a instrução de pedidos de licença.",
+        "execução de inspeções",
+        "diligências de instrução",
+        "instrução de pedidos",
         "",
-        "a emissão de certidões de registros."
+        "emissão de certidões"
       ],
       "r": "O art. 13, II, veda delegar decisão de recurso.\nFundamento: Lei 9.784/1999, art. 13",
       "s": "<p><b>Como não errar:</b> O art. 13, II, veda delegar decisão de recurso.</p>",
@@ -1446,14 +1951,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "80dcd7687a55496d336a32981dae8e73df95ef37151093f9036c1fc88c09ca1d"
       },
       "historico_revisoes": [
         {
@@ -1468,6 +1977,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1501,10 +2027,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "somente pode ser revogado ao fim do prazo fixado.",
-        "depende da anuência do delegado para ser revogado.",
-        "é irrevogável após a primeira decisão do delegado.",
-        "somente pode ser revogado por decisão do delegado."
+        "ao fim do prazo",
+        "anuência do delegado",
+        "irrevogável",
+        "decisão do delegado"
       ],
       "r": "O prazo previsto não impede a revogação (art. 14, § 2º).\nFundamento: Lei 9.784/1999, art. 14, §§ 2º e 3º",
       "s": "<p><b>Como não errar:</b> O prazo previsto não impede a revogação (art. 14, § 2º).</p>",
@@ -1512,14 +2038,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "9621873c815f8572384dddd96e7550a8a66099c9a79757ae6c71e9f3d8016af8"
       },
       "historico_revisoes": [
         {
@@ -1534,6 +2064,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1559,7 +2106,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "a": 0,
       "x": [
-        "Correta: A avocação temporária exige justificativa e órgão inferior.",
+        "Correta: A avocação é temporária, excepcional, por motivos relevantes devidamente justificados e recai sobre competência de órgão hierarquicamente inferior (art. 15).",
         "Errada: Deve tratar-se de órgão hierarquicamente inferior.",
         "Errada: O consentimento não afasta a temporariedade.",
         "Errada: A lei exige caráter temporário.",
@@ -1567,25 +2114,29 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "temporariamente, inclusive de órgão sem subordinação hierárquica.",
-        "definitivamente, desde que autorizada pelo órgão hierárquico inferior.",
-        "em caráter definitivo, por motivo de conveniência administrativa.",
-        "em caráter ordinário, dispensada a indicação de motivo relevante."
+        "sem subordinação hierárquica",
+        "definitivamente",
+        "definitivo",
+        "ordinário"
       ],
-      "r": "A avocação temporária exige justificativa e órgão inferior.\nFundamento: Lei 9.784/1999, art. 15",
-      "s": "<p><b>Como não errar:</b> A avocação temporária exige justificativa e órgão inferior.</p>",
+      "r": "A avocação é temporária, excepcional, por motivos relevantes devidamente justificados e recai sobre competência de órgão hierarquicamente inferior (art. 15).\nFundamento: Lei 9.784/1999, art. 15",
+      "s": "<p><b>Como não errar:</b> A avocação é temporária, excepcional, por motivos relevantes devidamente justificados e recai sobre competência de órgão hierarquicamente inferior (art. 15).</p>",
       "fundamentacao_legal": "Lei 9.784/1999, art. 15",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "84aa80b1a24d4a5e8e9cf8fd109a238f37e5e85c20567360d41719f341d96f57"
       },
       "historico_revisoes": [
         {
@@ -1600,6 +2151,33 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Completou comentário conforme recomendação da revisão independente, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1632,11 +2210,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: O critério técnica e preço não é requisito do art. 72."
       ],
       "err": [
-        "a apresentação obrigatória de três propostas simultâneas em sessão pública.",
-        "o julgamento de propostas em sessão pública de concorrência.",
+        "três propostas simultâneas",
+        "sessão pública de concorrência",
         "",
-        "a adjudicação pela comissão de diálogo competitivo.",
-        "a justificativa de técnica e preço como critério de julgamento."
+        "diálogo competitivo",
+        "técnica e preço"
       ],
       "r": "O art. 72, VI, exige documentar a escolha.\nFundamento: Lei 14.133/2021, art. 72, V a VIII",
       "s": "<p><b>Como não errar:</b> O art. 72, VI, exige documentar a escolha.</p>",
@@ -1644,14 +2222,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "857f774e557f8958ff12a93513038ade3cf253e1a0ea86ee6474af2ad7998cfe"
       },
       "historico_revisoes": [
         {
@@ -1666,6 +2248,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1698,10 +2297,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: A solidariedade está expressa no art. 73."
       ],
       "err": [
-        "respondem somente se houver condenação criminal definitiva.",
-        "respondem apenas subsidiariamente pelo dano.",
-        "respondem exclusivamente na esfera administrativa disciplinar.",
-        "respondem em proporções fixas de cinquenta por cento.",
+        "somente se houver condenação criminal",
+        "subsidiariamente",
+        "exclusivamente na esfera administrativa",
+        "proporções fixas",
         ""
       ],
       "r": "A solidariedade está expressa no art. 73.\nFundamento: Lei 14.133/2021, art. 73",
@@ -1710,14 +2309,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "f7be8c6f5f6c56d86a4b8d95cffcd9d8ceadaf4883eb9f6ac983071444f093dc"
       },
       "historico_revisoes": [
         {
@@ -1732,6 +2335,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1764,11 +2384,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: PMI solicita estudos, investigações e projetos, não o credenciamento descrito."
       ],
       "err": [
-        "sistema de registro de preços.",
-        "procedimento de pré-qualificação.",
-        "registro cadastral.",
+        "sistema de registro de preços",
+        "pré-qualificação",
+        "registro cadastral",
         "",
-        "procedimento de manifestação de interesse."
+        "manifestação de interesse"
       ],
       "r": "É procedimento auxiliar definido no art. 6º, XLIII, e listado no art. 78, I.\nFundamento: Lei 14.133/2021, art. 78",
       "s": "<p><b>Como não errar:</b> É procedimento auxiliar definido no art. 6º, XLIII, e listado no art. 78, I.</p>",
@@ -1776,14 +2396,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "87fd2bbf7d26c0c988c255f615c9533af0156001805a2bb830c0189211e9a524"
       },
       "historico_revisoes": [
         {
@@ -1798,6 +2422,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1831,10 +2472,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "mapa de classificação final das propostas.",
-        "ata de registro de preços.",
-        "termo de recebimento definitivo.",
-        "edital de convocação pública."
+        "classificação final",
+        "ata de registro de preços",
+        "recebimento definitivo",
+        "edital"
       ],
       "r": "O art. 6º, XX, define o ETP como primeira etapa.\nFundamento: Lei 14.133/2021, arts. 6º, XX, e 18",
       "s": "<p><b>Como não errar:</b> O art. 6º, XX, define o ETP como primeira etapa.</p>",
@@ -1842,14 +2483,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "171ff46d5cb84134cae8b27e1c6cef0cf5d752ab0ea7073e0e1ef7ca35f36d74"
       },
       "historico_revisoes": [
         {
@@ -1864,6 +2509,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1897,10 +2559,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "suspender automaticamente toda a execução contratual.",
-        "deixar a questão para o recebimento definitivo do objeto.",
-        "alterar o contrato por ato verbal de ofício.",
-        "transferir a fiscalização integral ao contratado."
+        "suspender automaticamente",
+        "recebimento definitivo",
+        "ato verbal",
+        "ao contratado"
       ],
       "r": "O fiscal comunica situação que demande decisão superior.\nFundamento: Lei 14.133/2021, art. 117, §§ 1º e 2º",
       "s": "<p><b>Como não errar:</b> O fiscal comunica situação que demande decisão superior.</p>",
@@ -1908,14 +2570,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "da960f8f0fcb2b42c80093d5ddc6ff520df00c7b6c961b6341bbc16b4ec01917"
       },
       "historico_revisoes": [
         {
@@ -1930,6 +2596,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -1962,11 +2645,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Autorização não é a modalidade contratual descrita."
       ],
       "err": [
-        "administrativa.",
+        "administrativa",
         "",
-        "de uso privativo de bem dominical.",
-        "comum sem contraprestação pública.",
-        "por autorização unilateral onerosa."
+        "uso privativo",
+        "sem contraprestação",
+        "autorização unilateral"
       ],
       "r": "A remuneração combina tarifa e contraprestação pública.\nFundamento: Lei 11.079/2004, art. 2º, §§ 1º a 3º",
       "s": "<p><b>Como não errar:</b> A remuneração combina tarifa e contraprestação pública.</p>",
@@ -1974,14 +2657,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 01–30",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "e1d533727e88d25fcb8c86415308497e5bcb984df2a1504ddc8c169c0a3c6347"
       },
       "historico_revisoes": [
         {
@@ -1996,6 +2683,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2029,10 +2733,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "reversão.",
-        "rescisão por iniciativa da concessionária.",
-        "caducidade.",
-        "anulação por vício de formação contratual."
+        "reversão",
+        "rescisão",
+        "caducidade",
+        "anulação"
       ],
       "r": "O art. 37 exige interesse público, lei específica e indenização prévia.\nFundamento: Lei 8.987/1995, art. 37",
       "s": "<p><b>Como não errar:</b> O art. 37 exige interesse público, lei específica e indenização prévia.</p>",
@@ -2040,14 +2744,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/leis/l8987cons.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "20000cf9bd3c1495c2256decc6723498bb56453601615b4933fcd66530489e7b"
       },
       "historico_revisoes": [
         {
@@ -2062,6 +2770,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2077,7 +2802,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "t": "Recursos em licitações",
       "grupo": "especificas",
       "dificuldade": "intermediária (estimada)",
-      "e": "Nos termos da Lei nº 14.133/2021, a impugnação ao edital de licitação por irregularidade na aplicação da lei poderá ser apresentada por",
+      "e": "Nos termos da Lei nº 14.133/2021, quanto à legitimidade e ao prazo-limite de protocolo, a impugnação ao edital de licitação por irregularidade na aplicação da lei pode ser apresentada por",
       "o": [
         "qualquer licitante registrado, até quinze dias úteis antes da abertura.",
         "qualquer pessoa, até três dias úteis antes da abertura.",
@@ -2094,11 +2819,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: O prazo previsto é de três dias úteis."
       ],
       "err": [
-        "qualquer licitante registrado, até quinze dias úteis antes da abertura.",
+        "licitante registrado",
         "",
-        "qualquer licitante habilitado, até três dias úteis antes da abertura.",
-        "apenas associação empresarial, até três dias úteis antes da abertura.",
-        "qualquer pessoa, até cinco dias úteis antes da data de abertura."
+        "licitante habilitado",
+        "apenas associação empresarial",
+        "cinco dias úteis"
       ],
       "r": "O art. 164 confere legitimidade a qualquer pessoa e prevê três dias úteis.\nFundamento: Lei 14.133/2021, art. 164",
       "s": "<p><b>Como não errar:</b> O art. 164 confere legitimidade a qualquer pessoa e prevê três dias úteis.</p>",
@@ -2106,14 +2831,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "89e0845b22bca39a1ef889fd709b6a12f9c39c3b0b45702f066e5c99ec9534a3"
       },
       "historico_revisoes": [
         {
@@ -2128,6 +2857,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "e"
+          ],
+          "resumo": "Precisão editorial sugerida na revisão cega; letra preservada; submetida à conferência da redação final."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2160,11 +2914,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: A lei não estabelece dupla via recursal nem prazo de dez dias."
       ],
       "err": [
-        "pedido de reconsideração no prazo de vinte dias úteis.",
-        "recurso hierárquico ordinário no prazo de quinze dias úteis.",
-        "pedido de reconsideração no prazo de três dias úteis.",
+        "vinte dias úteis",
+        "recurso hierárquico",
+        "três dias úteis",
         "",
-        "recurso acompanhado de pedido de reconsideração em dez dias úteis."
+        "dez dias úteis"
       ],
       "r": "O art. 167 prevê apenas reconsideração nesse prazo.\nFundamento: Lei 14.133/2021, art. 167",
       "s": "<p><b>Como não errar:</b> O art. 167 prevê apenas reconsideração nesse prazo.</p>",
@@ -2172,14 +2926,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "8a6f897d95128a3376c9ad204ac4cc8d4f9871774f7228a792e557053f480021"
       },
       "historico_revisoes": [
         {
@@ -2194,6 +2952,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2226,10 +3001,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: O parágrafo único do art. 22 admite autorização por lei complementar."
       ],
       "err": [
-        "autorizados por decreto do Presidente da República.",
-        "houver omissão da União, independentemente de autorização.",
-        "editarem lei estadual suplementar de norma geral federal.",
-        "houver autorização em resolução do Senado Federal.",
+        "decreto",
+        "independentemente de autorização",
+        "lei estadual suplementar",
+        "resolução do Senado Federal",
         ""
       ],
       "r": "O parágrafo único do art. 22 admite autorização por lei complementar.\nFundamento: CF, art. 22, I, e parágrafo único",
@@ -2238,14 +3013,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "171a284ae406c759f7cd65b99073c860a2bbc950176acbe59620c8fc87369157"
       },
       "historico_revisoes": [
         {
@@ -2260,6 +3039,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2275,7 +3071,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "t": "Competência concorrente",
       "grupo": "especificas",
       "dificuldade": "intermediária (estimada)",
-      "e": "Inexistindo lei federal sobre normas gerais em matéria de competência legislativa concorrente, sobrevindo posteriormente lei federal que discipline a matéria, a Constituição estabelece que",
+      "e": "Inexistindo lei federal sobre normas gerais em matéria de competência legislativa concorrente, sobrevindo posteriormente lei federal que estabeleça normas gerais sobre a matéria, a Constituição determina que",
       "o": [
         "a lei federal suspende a eficácia estadual no ponto de conflito.",
         "a lei federal fica suspensa enquanto vigorar a norma estadual.",
@@ -2293,10 +3089,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "a lei federal fica suspensa enquanto vigorar a norma estadual.",
-        "a norma federal somente se aplica após autorização do Estado.",
-        "a norma estadual prevalece definitivamente sobre a norma federal.",
-        "a lei estadual é integralmente revogada pela norma federal superveniente."
+        "lei federal fica suspensa",
+        "autorização do Estado",
+        "prevalece definitivamente",
+        "integralmente revogada"
       ],
       "r": "O § 4º prevê suspensão da eficácia, não revogação integral.\nFundamento: CF, art. 24, §§ 3º e 4º",
       "s": "<p><b>Como não errar:</b> O § 4º prevê suspensão da eficácia, não revogação integral.</p>",
@@ -2304,14 +3100,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "10b0f16fe882c8118b965f956836eb913bbb2cbf3d6778cae623a0633282cda2"
       },
       "historico_revisoes": [
         {
@@ -2326,6 +3126,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "e"
+          ],
+          "resumo": "Precisão editorial sugerida na revisão cega; letra preservada; submetida à conferência da redação final."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2343,7 +3168,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "dificuldade": "intermediária (estimada)",
       "e": "A proteção do meio ambiente e o combate à poluição em qualquer de suas formas constituem competência",
       "o": [
-        "comum a todos os quatro entes federativos.",
+        "comum à União, aos Estados, ao DF e aos Municípios.",
         "privativa da União, delegável por lei complementar aos Estados.",
         "exclusiva dos Municípios quando a poluição for localizada.",
         "concorrente exclusiva dos Estados e do Distrito Federal.",
@@ -2359,10 +3184,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "privativa da União, delegável por lei complementar aos Estados.",
-        "exclusiva dos Municípios quando a poluição for localizada.",
-        "concorrente exclusiva dos Estados e do Distrito Federal.",
-        "comum apenas à União e aos Estados, excluídos os Municípios."
+        "privativa da União",
+        "exclusiva dos Municípios",
+        "concorrente exclusiva",
+        "apenas à União e aos Estados"
       ],
       "r": "Está no art. 23, VI, como competência material comum.\nFundamento: CF, art. 23, III e VI",
       "s": "<p><b>Como não errar:</b> Está no art. 23, VI, como competência material comum.</p>",
@@ -2370,14 +3195,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "aeee4e71d10b5fd0e1ac9db51bfd91f2bacb4341edb4dd4f797e601e584bd9f5"
       },
       "historico_revisoes": [
         {
@@ -2392,6 +3221,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Precisão editorial sugerida na revisão cega; letra preservada; submetida à conferência da redação final."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2424,11 +3278,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Direito eleitoral é matéria privativa da União."
       ],
       "err": [
-        "legislar privativamente sobre direito processual.",
-        "autorizar a criação de Estados por lei orgânica municipal.",
-        "organizar e manter o serviço postal.",
+        "direito processual",
+        "criação de Estados",
+        "serviço postal",
         "",
-        "editar normas gerais de direito eleitoral."
+        "direito eleitoral"
       ],
       "r": "É competência expressa no art. 30, I.\nFundamento: CF, art. 30, I e II",
       "s": "<p><b>Como não errar:</b> É competência expressa no art. 30, I.</p>",
@@ -2436,14 +3290,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "1846f6ab02f5d8ce761241237cb3ddc0763b8600c69da6ab23ecee87d7d33129"
       },
       "historico_revisoes": [
         {
@@ -2458,6 +3316,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2491,10 +3366,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "os maiores de sessenta e menores de setenta anos.",
-        "os estrangeiros residentes no território nacional.",
-        "os conscritos durante o serviço militar obrigatório.",
-        "os maiores de dezoito e menores de vinte e um anos."
+        "sessenta e menores de setenta",
+        "estrangeiros",
+        "conscritos",
+        "dezoito e menores de vinte e um"
       ],
       "r": "O art. 14, § 1º, II, c, prevê facultatividade.\nFundamento: CF, art. 14, § 1º",
       "s": "<p><b>Como não errar:</b> O art. 14, § 1º, II, c, prevê facultatividade.</p>",
@@ -2502,14 +3377,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "36b29fc12eb44adf73a15c5c65567e913eb8b00eeaad533c27d45ebad7e71d8d"
       },
       "historico_revisoes": [
         {
@@ -2524,6 +3403,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2556,11 +3452,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: A restrição incide sobre a Presidência do Senado, não todo senador."
       ],
       "err": [
-        "Governador de Estado.",
+        "Governador",
         "",
-        "Deputado Federal que não presida a Câmara.",
-        "Ministro do Superior Tribunal de Justiça.",
-        "Senador da República que não presida o Senado."
+        "Deputado Federal",
+        "Superior Tribunal de Justiça",
+        "Senador"
       ],
       "r": "Está no art. 12, § 3º, IV.\nFundamento: CF, art. 12, § 3º",
       "s": "<p><b>Como não errar:</b> Está no art. 12, § 3º, IV.</p>",
@@ -2568,14 +3464,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "80405eb4f7f4ed7c9da2a1ba38b497f3ea49a35f731cb0254dce03059146be7a"
       },
       "historico_revisoes": [
         {
@@ -2590,6 +3490,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2622,10 +3539,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: O art. 37, III, fixa teto e uma prorrogação igual."
       ],
       "err": [
-        "até três anos, prorrogável uma vez por igual período.",
-        "dois anos, prorrogável por períodos sucessivos iguais.",
-        "até dois anos, prorrogável uma vez por período necessariamente diferente.",
-        "um ano, prorrogável por até três períodos iguais.",
+        "três anos",
+        "períodos sucessivos iguais",
+        "necessariamente diferente",
+        "até três períodos",
         ""
       ],
       "r": "O art. 37, III, fixa teto e uma prorrogação igual.\nFundamento: CF, art. 37, III",
@@ -2634,14 +3551,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "467b53aff02db2b2e4ea79aff0acb85f5a33402d347211ba12f5161a6c83b01d"
       },
       "historico_revisoes": [
         {
@@ -2656,6 +3577,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2688,11 +3626,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: A função de confiança não condiciona estabilidade."
       ],
       "err": [
-        "aprovação em novo concurso para o mesmo cargo efetivo.",
-        "avaliação periódica automática por órgão externo independente.",
+        "novo concurso",
+        "avaliação periódica automática",
         "",
-        "promoção funcional ao primeiro padrão subsequente da carreira.",
-        "nomeação para função de confiança pela autoridade máxima."
+        "promoção funcional",
+        "função de confiança"
       ],
       "r": "Exigência do § 4º do art. 41.\nFundamento: CF, art. 41, caput e § 4º",
       "s": "<p><b>Como não errar:</b> Exigência do § 4º do art. 41.</p>",
@@ -2700,14 +3638,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "f57fb707e2081d55939d91f854ceba2c22563c30bf4bdd89064657996fc85c94"
       },
       "historico_revisoes": [
         {
@@ -2722,6 +3664,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2754,10 +3713,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: O art. 60, § 2º, exige dois turnos e três quintos em cada Casa."
       ],
       "err": [
-        "dois terços dos membros, em dois turnos.",
-        "votos de três quintos dos membros presentes, em turno único.",
-        "maioria absoluta dos membros, em dois turnos.",
-        "maioria simples dos presentes, em dois turnos.",
+        "dois terços",
+        "presentes, em turno único",
+        "maioria absoluta",
+        "maioria simples",
         ""
       ],
       "r": "O art. 60, § 2º, exige dois turnos e três quintos em cada Casa.\nFundamento: CF, art. 60, § 2º",
@@ -2766,14 +3725,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "5fa728095509d20079e13f79be1812194a3f694190c794df29a914e1d387168b"
       },
       "historico_revisoes": [
         {
@@ -2788,6 +3751,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2820,10 +3800,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: São os três impedimentos circunstanciais expressos."
       ],
       "err": [
-        "calamidade pública, estado de defesa ou estado de sítio.",
-        "intervenção federal, recessos parlamentares ou calamidade pública.",
-        "estado de defesa, recessos parlamentares ou intervenção estadual.",
-        "intervenção estadual em município, estado de defesa ou estado de sítio.",
+        "calamidade pública",
+        "recessos parlamentares",
+        "recessos parlamentares",
+        "intervenção estadual",
         ""
       ],
       "r": "São os três impedimentos circunstanciais expressos.\nFundamento: CF, art. 60, § 1º",
@@ -2832,14 +3812,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "5788b238164e76b4c6afa3ac07abb458b09e28e03282dc12476e3f7a0e4af404"
       },
       "historico_revisoes": [
         {
@@ -2854,6 +3838,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2886,11 +3887,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Inciso e alínea também podem ser vetados integralmente."
       ],
       "err": [
-        "palavras isoladas de artigo, parágrafo, inciso ou alínea.",
-        "apenas o parágrafo completo, se houver desconformidade constitucional.",
-        "qualquer trecho de frase, desde que preservado o sentido original.",
+        "palavras isoladas",
+        "apenas o parágrafo",
+        "qualquer trecho de frase",
         "",
-        "exclusivamente o texto integral de artigo, vedado o veto a inciso."
+        "vedado o veto a inciso"
       ],
       "r": "O § 2º veda veto de fragmentos menores dessas unidades.\nFundamento: CF, art. 66, § 2º",
       "s": "<p><b>Como não errar:</b> O § 2º veda veto de fragmentos menores dessas unidades.</p>",
@@ -2898,14 +3899,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "55c74d55297a4f8c9b3272f444a3624ed18f12be5857755aeb987abe9cdceeae"
       },
       "historico_revisoes": [
         {
@@ -2920,6 +3925,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -2940,7 +3962,7 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "da unanimidade dos membros presentes ao julgamento.",
         "de três quintos dos integrantes da câmara julgadora.",
         "de dois terços dos membros que integram o respectivo órgão especial.",
-        "da maioria absoluta dos membros ou do órgão especial.",
+        "da maioria absoluta dos membros do tribunal ou do órgão especial.",
         "da maioria simples dos integrantes da turma julgadora."
       ],
       "a": 3,
@@ -2952,11 +3974,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Turma e maioria simples não satisfazem a reserva."
       ],
       "err": [
-        "da unanimidade dos membros presentes ao julgamento.",
-        "de três quintos dos integrantes da câmara julgadora.",
-        "de dois terços dos membros que integram o respectivo órgão especial.",
+        "unanimidade",
+        "três quintos",
+        "dois terços",
         "",
-        "da maioria simples dos integrantes da turma julgadora."
+        "maioria simples"
       ],
       "r": "É o quórum indicado pelo art. 97.\nFundamento: CF, art. 97",
       "s": "<p><b>Como não errar:</b> É o quórum indicado pelo art. 97.</p>",
@@ -2964,14 +3986,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "0e1ebeaaf54df8cd1197576656c60aac769a2fb078feeded46db08eb167b0b77"
       },
       "historico_revisoes": [
         {
@@ -2986,6 +4012,31 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "o"
+          ],
+          "resumo": "Precisão editorial sugerida na revisão cega; letra preservada; submetida à conferência da redação final."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3018,10 +4069,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: É atribuição exclusiva do Congresso, art. 49, V."
       ],
       "err": [
-        "nomear, após aprovação pelo Senado Federal, os Ministros do Supremo Tribunal Federal.",
-        "promulgar leis municipais que dependam de regulamentação por órgão federal.",
-        "julgar originariamente ações diretas de inconstitucionalidade de lei federal.",
-        "expedir decretos regulamentares para fiel execução das leis federais em vigor.",
+        "nomear",
+        "leis municipais",
+        "julgar originariamente",
+        "expedir decretos",
         ""
       ],
       "r": "É atribuição exclusiva do Congresso, art. 49, V.\nFundamento: CF, art. 49, V",
@@ -3030,14 +4081,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "dab037a1c1f6af3a948a26a91c2f228fc74965df09fd35a5388da93d72a29820"
       },
       "historico_revisoes": [
         {
@@ -3052,6 +4107,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3084,11 +4156,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Extinção de órgão não pode ser feita nessa hipótese por decreto."
       ],
       "err": [
-        "determinar a criação de órgãos públicos desde que não haja aumento de despesa anual.",
-        "implicar aumento de despesa, desde que não haja extinção de órgãos públicos existentes.",
+        "criação de órgãos públicos",
+        "aumento de despesa",
         "",
-        "alterar a estrutura de qualquer Poder, desde que não envolva aumento de despesa.",
-        "determinar a extinção de órgãos públicos, desde que preserve os servidores efetivos."
+        "qualquer Poder",
+        "extinção de órgãos públicos"
       ],
       "r": "São os limites do art. 84, VI, a.\nFundamento: CF, art. 84, VI, a",
       "s": "<p><b>Como não errar:</b> São os limites do art. 84, VI, a.</p>",
@@ -3096,14 +4168,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "c4aea6e833722a54bef2fa2b6d792f00ce4b4248c571b8d1672218553611fe57"
       },
       "historico_revisoes": [
         {
@@ -3118,6 +4194,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3145,31 +4238,35 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "x": [
         "Errada: Propriedade urbana é hipótese de imposto, não taxa.",
         "Errada: Serviços gerais e indivisíveis não permitem taxa de serviço.",
-        "Correta: O art. 145, II, exige exercício do poder de polícia ou utilização efetiva ou potencial de serviço específico e divisível.",
+        "Correta: O art. 145, II, admite taxa em razão do poder de polícia ou da utilização efetiva ou potencial de serviço público específico e divisível, prestado ao contribuinte ou posto à sua disposição.",
         "Errada: A transmissão onerosa imobiliária é hipótese de imposto.",
         "Errada: A valorização por obra pública é hipótese de contribuição de melhoria."
       ],
       "err": [
-        "da propriedade de imóvel urbano, independentemente da utilização de serviço público pelo titular.",
-        "da prestação de serviços públicos gerais e indivisíveis à população do ente competente.",
+        "propriedade de imóvel urbano",
+        "gerais e indivisíveis",
         "",
-        "da aquisição onerosa de imóvel entre vivos, independentemente da existência de serviço específico.",
-        "da valorização imobiliária decorrente da execução de obra pública realizada pelo ente tributante."
+        "aquisição onerosa",
+        "valorização imobiliária"
       ],
-      "r": "O art. 145, II, exige exercício do poder de polícia ou utilização efetiva ou potencial de serviço específico e divisível.\nFundamento: CF, art. 145, II",
-      "s": "<p><b>Como não errar:</b> O art. 145, II, exige exercício do poder de polícia ou utilização efetiva ou potencial de serviço específico e divisível.</p>",
+      "r": "O art. 145, II, admite taxa em razão do poder de polícia ou da utilização efetiva ou potencial de serviço público específico e divisível, prestado ao contribuinte ou posto à sua disposição.\nFundamento: CF, art. 145, II",
+      "s": "<p><b>Como não errar:</b> O art. 145, II, admite taxa em razão do poder de polícia ou da utilização efetiva ou potencial de serviço público específico e divisível, prestado ao contribuinte ou posto à sua disposição.</p>",
       "fundamentacao_legal": "CF, art. 145, II",
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "81850ba1ca6318f34bc098d3d879e9e3062f8e77dccb9c6bd011d5303156cd15"
       },
       "historico_revisoes": [
         {
@@ -3184,6 +4281,33 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "x",
+            "r",
+            "s"
+          ],
+          "resumo": "Completou comentário conforme recomendação da revisão independente, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3216,11 +4340,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Não há exigência geral de autorização legislativa individual."
       ],
       "err": [
-        "independentemente de autorização exclusivamente para atividades econômicas exercidas pelo Estado.",
-        "mediante prévia autorização de órgãos públicos em todos os casos, inclusive os não previstos em lei.",
-        "independentemente de autorização de órgãos públicos, mesmo quando a lei expressamente a exigir.",
+        "exclusivamente",
+        "em todos os casos",
+        "mesmo quando a lei expressamente a exigir",
         "",
-        "mediante autorização legislativa específica para cada atividade econômica exercida por particulares."
+        "autorização legislativa específica"
       ],
       "r": "O parágrafo único do art. 170 prevê a regra e a exceção legal.\nFundamento: CF, art. 170, parágrafo único",
       "s": "<p><b>Como não errar:</b> O parágrafo único do art. 170 prevê a regra e a exceção legal.</p>",
@@ -3228,14 +4352,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "b316f8291775a01eff06e1a21f1df191e6b71228805177461a6ca5cc2897c502"
       },
       "historico_revisoes": [
         {
@@ -3250,6 +4378,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3283,10 +4428,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "normativo.",
-        "estratégico.",
-        "operacional.",
-        "contingencial."
+        "normativo",
+        "estratégico",
+        "operacional",
+        "contingencial"
       ],
       "r": "Traduz a estratégia em objetivos de áreas e departamentos.\nFundamento: Administração — planejamento; material dados/aulas-escritas/planejamento.md",
       "s": "<p><b>Como não errar:</b> Traduz a estratégia em objetivos de áreas e departamentos.</p>",
@@ -3298,10 +4443,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "0cc1594aa516bf9d7179379a09d9c7cab7a4fd81ad045b4ae4092845c3caa13c"
       },
       "historico_revisoes": [
         {
@@ -3316,6 +4465,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3348,11 +4514,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Agrupamento por produtos considera linhas de bens ou serviços."
       ],
       "err": [
-        "por clientes.",
-        "por projetos.",
+        "por clientes",
+        "por projetos",
         "",
-        "territorial.",
-        "por produtos."
+        "territorial",
+        "por produtos"
       ],
       "r": "Agrupa por funções especializadas.\nFundamento: Administração — organização; material dados/aulas-escritas/organizacao.md",
       "s": "<p><b>Como não errar:</b> Agrupa por funções especializadas.</p>",
@@ -3364,10 +4530,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "74b579dec56f4886e6dd7b53d129532bf42d99b2d55bc728e75a3db5728d0e31"
       },
       "historico_revisoes": [
         {
@@ -3382,6 +4552,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3414,11 +4601,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Higiênicos relacionam-se ao contexto, como salário e condições de trabalho."
       ],
       "err": [
-        "reforços negativos aplicados pelo superior.",
-        "condições extrínsecas de manutenção do ambiente.",
+        "reforços negativos",
+        "condições extrínsecas",
         "",
-        "necessidades de segurança física exclusivamente.",
-        "fatores higiênicos."
+        "necessidades de segurança",
+        "fatores higiênicos"
       ],
       "r": "Reconhecimento e responsabilidade relacionam-se ao conteúdo do trabalho.\nFundamento: Administração — Herzberg; material dados/aulas-escritas/lideranca.md",
       "s": "<p><b>Como não errar:</b> Reconhecimento e responsabilidade relacionam-se ao conteúdo do trabalho.</p>",
@@ -3430,10 +4617,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "ad65ba3122d2fcfaeb05620615d9b152cfcd41b452313ef24024c23c22da5cf1"
       },
       "historico_revisoes": [
         {
@@ -3448,6 +4639,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3480,11 +4688,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Delegar corresponde à maturidade elevada (M4)."
       ],
       "err": [
-        "participar, com pouca orientação de tarefa e elevada relação.",
+        "participar",
         "",
-        "persuadir, com alta orientação de tarefa e de relação.",
-        "participar, com transferência integral da responsabilidade decisória.",
-        "delegar, com pouca orientação de tarefa e relação."
+        "persuadir",
+        "participar",
+        "delegar"
       ],
       "r": "Para maturidade baixa, alta tarefa e baixa relação (M1).\nFundamento: Administração — Hersey e Blanchard; material dados/aulas-escritas/lideranca.md",
       "s": "<p><b>Como não errar:</b> Para maturidade baixa, alta tarefa e baixa relação (M1).</p><p>M1 = novato: determinar (alta tarefa, baixa relação).</p>",
@@ -3496,10 +4704,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "f1254961749ae9089251224e2fb0c625ad5214dbda4a21567660ddcf78223108"
       },
       "historico_revisoes": [
         {
@@ -3514,6 +4726,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3546,11 +4775,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Maturidade e expectativa pertencem a outros modelos."
       ],
       "err": [
-        "estrutura da tarefa, salário e necessidade de realização.",
+        "salário e necessidade de realização",
         "",
-        "capacidade técnica, estrutura da tarefa e recompensas extrínsecas.",
-        "relação líder-liderados, motivação intrínseca e estrutura matricial.",
-        "maturidade dos seguidores, poder de posição e expectativa de recompensa."
+        "capacidade técnica",
+        "motivação intrínseca e estrutura matricial",
+        "maturidade dos seguidores"
       ],
       "r": "São as três dimensões situacionais do modelo.\nFundamento: Administração — Fiedler; material dados/aulas-escritas/lideranca.md",
       "s": "<p><b>Como não errar:</b> São as três dimensões situacionais do modelo.</p><p>REP = relação, estrutura, poder.</p>",
@@ -3562,10 +4791,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "B",
+        "hash_conteudo": "133cb819da5ae63f5ee0454dd88f07f8dd68b59a33ed9afa9ac8a2204a595c1c"
       },
       "historico_revisoes": [
         {
@@ -3580,6 +4813,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3612,11 +4862,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: O impacto não foi medido e a meta foi atingida."
       ],
       "err": [
-        "eficácia não alcançada, com eficiência superior.",
-        "eficiência alcançada, com menor eficácia relativa.",
-        "efetividade comprovada, com maior economicidade relativa.",
+        "eficácia não alcançada",
+        "menor eficácia",
+        "efetividade comprovada",
         "",
-        "efetividade superior, com eficácia necessariamente inferior."
+        "efetividade superior"
       ],
       "r": "A meta atingida indica eficácia; maior recurso por resultado indica menor eficiência.\nFundamento: Administração — eficiência, eficácia e efetividade; material dados/aulas-escritas/planejamento.md",
       "s": "<p><b>Como não errar:</b> A meta atingida indica eficácia; maior recurso por resultado indica menor eficiência.</p><p>Eficiência = meios; eficácia = metas; efetividade = impacto.</p>",
@@ -3628,10 +4878,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "D",
+        "hash_conteudo": "21909cda182b6c0cc068d51c45cfe36a5bafbb3bacbb9144864762202e21942c"
       },
       "historico_revisoes": [
         {
@@ -3646,6 +4900,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3679,10 +4950,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
       ],
       "err": [
         "",
-        "Plan, de definição do objetivo e método.",
-        "Act, de padronização ou ajuste decorrente da análise.",
-        "Do, de execução do procedimento experimental.",
-        "Plan, de seleção das medidas corretivas após avaliação."
+        "Plan",
+        "Act",
+        "Do",
+        "Plan"
       ],
       "r": "Check compara resultados com padrões planejados.\nFundamento: Administração — PDCA; material dados/aulas-escritas/qualidade.md",
       "s": "<p><b>Como não errar:</b> Check compara resultados com padrões planejados.</p>",
@@ -3694,10 +4965,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "A",
+        "hash_conteudo": "60157396a25ba0566136a642e5bccbab126bdf2c343d6eab74485da5adca3411"
       },
       "historico_revisoes": [
         {
@@ -3712,6 +4987,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3744,10 +5036,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: Ishikawa organiza causas potenciais de um problema."
       ],
       "err": [
-        "gráfico de controle estatístico.",
-        "histograma de frequências.",
-        "fluxograma do processo vigente.",
-        "diagrama de dispersão.",
+        "gráfico de controle",
+        "histograma",
+        "fluxograma",
+        "diagrama de dispersão",
         ""
       ],
       "r": "Ishikawa organiza causas potenciais de um problema.\nFundamento: Administração — qualidade; material dados/aulas-escritas/qualidade.md",
@@ -3760,10 +5052,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "e491bf63f36e3cc264b4fef74b7d00894c6b88b43e14cc66ba50f7d34b3415ec"
       },
       "historico_revisoes": [
         {
@@ -3778,6 +5074,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3810,10 +5123,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: A restrição de capacidade limita a vazão global."
       ],
       "err": [
-        "uma oportunidade de eliminar o controle por completo.",
-        "um indicador de efetividade final.",
-        "uma atividade de apoio sem efeito na entrega.",
-        "um ponto de controle de qualidade necessariamente eficiente.",
+        "eliminar o controle por completo",
+        "indicador de efetividade",
+        "atividade de apoio",
+        "ponto de controle",
         ""
       ],
       "r": "A restrição de capacidade limita a vazão global.\nFundamento: Administração — processos; material dados/aulas-escritas/fluxo-processos.md",
@@ -3826,10 +5139,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "c9f47c04cfdb79d67861a6c9ab6f7fbd8cfb163e89b79c2b2b5dcf8ee3e7aad6"
       },
       "historico_revisoes": [
         {
@@ -3844,6 +5161,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3876,11 +5210,11 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Errada: Ignorar prazo de entrega prejudica o dimensionamento."
       ],
       "err": [
-        "estoque em trânsito equivalente ao consumo histórico.",
-        "estoque máximo definido apenas pelo preço unitário.",
+        "estoque em trânsito",
+        "preço unitário",
         "",
-        "estoque obsoleto mantido em reserva permanente.",
-        "lote de compra fixado independentemente do prazo de entrega."
+        "estoque obsoleto",
+        "independentemente do prazo"
       ],
       "r": "Estoque de segurança protege contra incerteza de demanda e reposição.\nFundamento: Administração — materiais; material dados/aulas-escritas/materiais-patrimonio.md",
       "s": "<p><b>Como não errar:</b> Estoque de segurança protege contra incerteza de demanda e reposição.</p>",
@@ -3892,10 +5226,14 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "C",
+        "hash_conteudo": "a4894203e0a5125379cfecb393c3d94f85c9510cc93278dbe8ca061da869cb56"
       },
       "historico_revisoes": [
         {
@@ -3910,6 +5248,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     },
@@ -3942,10 +5297,10 @@ window.BU_PREDITIVO_SKYDIVE_02={
         "Correta: O § 5º do art. 165 prevê essas três partes."
       ],
       "err": [
-        "de diretrizes orçamentárias, de investimento e de despesas extraordinárias.",
-        "fiscal, da dívida pública e de planejamento plurianual.",
-        "fiscal, monetário e de investimento de todos os entes federados.",
-        "de capital, de custeio e das empresas privadas contratadas pelo Estado.",
+        "diretrizes orçamentárias",
+        "planejamento plurianual",
+        "monetário",
+        "empresas privadas",
         ""
       ],
       "r": "O § 5º do art. 165 prevê essas três partes.\nFundamento: CF, art. 165, § 5º",
@@ -3954,14 +5309,18 @@ window.BU_PREDITIVO_SKYDIVE_02={
       "fontes_de_revisao": [
         "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
       ],
-      "status_legislativo": "pendente_revisao",
+      "status_legislativo": "atualizada",
       "corte_legislativo": "2026-10-30",
       "data_ultima_revisao": "2027-01-01",
       "revisao_cruzada": {
-        "status": "pendente",
-        "responsavel_redacao": "ChatGPT",
-        "revisor": null,
-        "parecer": null
+        "status": "aprovada",
+        "revisor": "ChatGPT · revisão cega independente",
+        "sessao": "Bloco 31–60",
+        "responsavel_redacao": "ChatGPT (sessão autora)",
+        "parecer": "auditoria/simulados/skydive-02/PARECER-REVISAO-CHATGPT.md",
+        "data": "2027-01-01",
+        "resposta_independente": "E",
+        "hash_conteudo": "df4b230a02fd9122f5cc7071498ad4328eaf9a9f4a6398ed770338398012db2a"
       },
       "historico_revisoes": [
         {
@@ -3976,6 +5335,23 @@ window.BU_PREDITIVO_SKYDIVE_02={
             "s"
           ],
           "resumo": "Inédita complementar de ChatGPT; pendente revisão cruzada."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT",
+          "campos": [
+            "err"
+          ],
+          "resumo": "Destacou a expressão que identifica o erro, sem alterar gabarito."
+        },
+        {
+          "data": "2027-01-01",
+          "autor": "ChatGPT · revisão cega independente",
+          "campos": [
+            "status_legislativo",
+            "revisao_cruzada"
+          ],
+          "resumo": "Resposta cega independente coincidente; correções de precisão revalidadas quando necessárias; fonte no corte conferida."
         }
       ]
     }

@@ -1,6 +1,6 @@
-# Simulado Skydive 02 — Caderno cego
+# Simulado Skydive 02 — Caderno cego final
 
-60 questões autorais · 3 h · 20 gerais (peso 1), 40 específicas (peso 2). Sem gabarito. Corte 30/10/2026.
+60 inéditas · DPE-AM 2027 · 3 h · 20 gerais (peso 1) e 40 específicas (peso 2). Corte 30/10/2026. Autoria: Skydive (1–20; ajustes editoriais ChatGPT); ChatGPT (21–60). Não oficial FCC.
 
 ## Texto I — Uma palavra no formulário
 
@@ -12,7 +12,7 @@ Ao revisar o formulário, a equipe conservou o termo técnico onde ele era neces
 
 **1.** A ideia central do texto está corretamente expressa em:
 (A) A linguagem técnica impede, necessariamente, a compreensão e deve ser substituída em todos os campos.
-(B) A clareza dos termos pode favorecer o reconhecimento de uma demanda sem, por si só, resolvê-la; rigor e acessibilidade não são necessariamente opostos.
+(B) Rigor e clareza podem coexistir; facilitar o acesso não equivale a resolver o pedido.
 (C) A exatidão e a acessibilidade só podem conviver quando se abandona o conteúdo técnico.
 (D) A escolha das palavras altera os fatos, independentemente de como são compreendidos.
 (E) A revisão do formulário demonstrou que exemplos dispensam o tratamento dos pedidos.
@@ -21,7 +21,7 @@ Ao revisar o formulário, a equipe conservou o termo técnico onde ele era neces
 (A) o acréscimo de um exemplo tornou desnecessária a resposta ao pedido.
 (B) os fatos registrados passaram a ser outros em razão da mudança de vocabulário.
 (C) o termo técnico foi definitivamente retirado do formulário.
-(D) a formulação do campo pode interferir no reconhecimento de um fato sem ter criado esse fato.
+(D) a redação do campo afeta o reconhecimento do fato, sem criá-lo.
 (E) a neutralidade da substituição foi confirmada pelo campo deixado em branco.
 
 **3.** Em “quem recebe o pedido puder responder a ele”, o pronome “ele” retoma:
@@ -69,7 +69,7 @@ ainda escolhe o que abrir.
 **8.** A construção “não porque ... mas porque ...” articula:
 (A) uma finalidade negada e outra confirmada.
 (B) duas hipóteses independentes de igual valor.
-(C) a rejeição de uma explicação causal e a apresentação de outra.
+(C) a negação de uma causa e a afirmação de outra.
 (D) um fato passado e sua consequência cronológica.
 (E) uma concessão que anula a ideia de demora.
 
@@ -106,13 +106,13 @@ ainda escolhe o que abrir.
 **13.** Uma unidade da Defensoria planeja oficinas sobre cidadania, direitos humanos e o ordenamento jurídico. Segundo a LC nº 80/1994, essa atividade
 (A) depende da prévia existência de processo judicial envolvendo cada participante.
 (B) substitui a defesa individual, que fica suspensa enquanto durar o projeto.
-(C) corresponde à função institucional de promover a difusão e a conscientização desses temas.
+(C) constitui função de difusão e conscientização prevista na lei.
 (D) somente pode ser realizada após a solução extrajudicial de um litígio concreto.
 (E) limita-se à divulgação de direitos processuais das pessoas já assistidas.
 
 **14.** Um problema coletivo atinge moradores de condições econômicas diversas. O resultado de uma ação civil pública é capaz de beneficiar um grupo de pessoas hipossuficientes. À luz da LC nº 80/1994, quanto à função institucional de promover a ação para tutela coletiva,
 (A) exige-se que todos os beneficiários possíveis sejam hipossuficientes.
-(B) a possibilidade de benefício a grupo de pessoas hipossuficientes atende ao critério enunciado pela lei.
+(B) basta que o resultado possa beneficiar grupo de pessoas hipossuficientes.
 (C) a atuação fica restrita à soma de pedidos individuais, sem tutela de direitos difusos.
 (D) cada beneficiário deve autorizar individualmente a ação como condição prevista no inciso.
 (E) a presença de beneficiários de diferentes condições econômicas impede, por si só, a ação.
@@ -125,7 +125,7 @@ ainda escolhe o que abrir.
 (E) representar aos sistemas, postulando perante seus órgãos.
 
 **16.** Em processo administrativo, uma pessoa jurídica necessita de defesa. Considerando a função descrita no art. 4º, V, da LC nº 80/1994, a ampla defesa e o contraditório podem ser exercidos
-(A) em favor de pessoas naturais e jurídicas, em processos administrativos e judiciais, perante todos os órgãos e instâncias, ordinárias ou extraordinárias.
+(A) em favor de pessoas naturais e jurídicas, em processos administrativos e judiciais.
 (B) somente em favor de pessoas naturais e apenas na primeira instância judicial.
 (C) em favor de pessoas jurídicas apenas em processos judiciais, excluídos os administrativos.
 (D) apenas nos órgãos administrativos, vedada a atuação perante instâncias judiciais extraordinárias.
@@ -133,7 +133,7 @@ ainda escolhe o que abrir.
 
 ## Conhecimentos Jurídicos e Institucionais
 
-**17.** Um ato de autoridade pública ameaça direito líquido e certo de uma pessoa, comprovável documentalmente, que não é amparado por habeas corpus nem habeas data. Segundo a Constituição Federal, o instrumento previsto para proteger esse direito é
+**17.** Um ato ilegal ou abusivo de autoridade pública ameaça direito líquido e certo de uma pessoa, comprovável documentalmente, que não é amparado por habeas corpus nem habeas data. Segundo a Constituição Federal, o instrumento previsto para proteger esse direito é
 (A) habeas data.
 (B) mandado de injunção.
 (C) ação popular.
@@ -142,7 +142,7 @@ ainda escolhe o que abrir.
 
 **18.** Pretende-se impetrar mandado de segurança coletivo em defesa de interesses dos membros de uma associação. Conforme o art. 5º, LXX, da Constituição, entre os legitimados está
 (A) qualquer associação, independentemente do tempo de funcionamento ou da constituição legal.
-(B) associação legalmente constituída e em funcionamento há pelo menos um ano, em defesa dos interesses de seus membros ou associados.
+(B) associação legalmente constituída e em funcionamento há pelo menos um ano.
 (C) partido político sem representação no Congresso Nacional, apenas por ser registrado.
 (D) qualquer cidadão, sem vínculo com entidade, em nome de todos os membros.
 (E) pessoa jurídica de direito privado, independentemente de sua natureza ou finalidade.
@@ -240,7 +240,7 @@ ainda escolhe o que abrir.
 (D) caducidade.
 (E) anulação por vício de formação contratual.
 
-**32.** Nos termos da Lei nº 14.133/2021, a impugnação ao edital de licitação por irregularidade na aplicação da lei poderá ser apresentada por
+**32.** Nos termos da Lei nº 14.133/2021, quanto à legitimidade e ao prazo-limite de protocolo, a impugnação ao edital de licitação por irregularidade na aplicação da lei pode ser apresentada por
 (A) qualquer licitante registrado, até quinze dias úteis antes da abertura.
 (B) qualquer pessoa, até três dias úteis antes da abertura.
 (C) qualquer licitante habilitado, até três dias úteis antes da abertura.
@@ -263,7 +263,7 @@ ainda escolhe o que abrir.
 (D) houver autorização em resolução do Senado Federal.
 (E) autorizados por lei complementar federal.
 
-**35.** Inexistindo lei federal sobre normas gerais em matéria de competência legislativa concorrente, sobrevindo posteriormente lei federal que discipline a matéria, a Constituição estabelece que
+**35.** Inexistindo lei federal sobre normas gerais em matéria de competência legislativa concorrente, sobrevindo posteriormente lei federal que estabeleça normas gerais sobre a matéria, a Constituição determina que
 (A) a lei federal suspende a eficácia estadual no ponto de conflito.
 (B) a lei federal fica suspensa enquanto vigorar a norma estadual.
 (C) a norma federal somente se aplica após autorização do Estado.
@@ -271,7 +271,7 @@ ainda escolhe o que abrir.
 (E) a lei estadual é integralmente revogada pela norma federal superveniente.
 
 **36.** A proteção do meio ambiente e o combate à poluição em qualquer de suas formas constituem competência
-(A) comum a todos os quatro entes federativos.
+(A) comum à União, aos Estados, ao DF e aos Municípios.
 (B) privativa da União, delegável por lei complementar aos Estados.
 (C) exclusiva dos Municípios quando a poluição for localizada.
 (D) concorrente exclusiva dos Estados e do Distrito Federal.
@@ -337,7 +337,7 @@ ainda escolhe o que abrir.
 (A) da unanimidade dos membros presentes ao julgamento.
 (B) de três quintos dos integrantes da câmara julgadora.
 (C) de dois terços dos membros que integram o respectivo órgão especial.
-(D) da maioria absoluta dos membros ou do órgão especial.
+(D) da maioria absoluta dos membros do tribunal ou do órgão especial.
 (E) da maioria simples dos integrantes da turma julgadora.
 
 **46.** Compete exclusivamente ao Congresso Nacional
