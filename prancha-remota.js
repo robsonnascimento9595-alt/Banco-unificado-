@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const phone=document.body.hasAttribute('data-prancha-phone'),$=id=>document.getElementById(id);
 let pc=null,ch=null,connected=false,step='',epoch=0,remote=null,shape='',cursor=null,xy=null,timer=0,active=null,hold=0,scrollId=null,mode='pen',color='#202124',smooth=2,lastPointer=null;
-const current=()=>{try{return typeof leiAnot!=='undefined'?leiAnot?.remote:null}catch{return null}};
+const current=()=>window.BUPranchaCurrent?.()||null;
 const css=document.createElement('style');css.textContent=`
 #bu-prancha-panel{position:fixed;inset:0;z-index:2147483000;background:#f6efe4;color:#35271f;overflow:auto;padding:12px;font:16px system-ui,sans-serif}
 #bu-prancha-panel *{box-sizing:border-box}#bu-prancha-panel[hidden],#bu-prancha-panel [hidden]{display:none!important}
@@ -36,7 +36,7 @@ function disconnect(){connected=false;current()?.cancel();resetGesture();cursor?
 function close(){if(phone){disconnect();location.href='index.html';}else p.hidden=true}
 $('prancha-close').onclick=close;$('prancha-return').onclick=()=>{p.hidden=true};
 function showSetup(){p.hidden=false;$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-share').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
-function onConnected(){if(connected)return;connected=true;$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight)}else{p.hidden=true;$('prancha-return').hidden=false;const b=document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=()=>{p.hidden=false};document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
+function onConnected(){if(connected)return;connected=true;$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight);send({type:'hello'})}else{p.hidden=true;$('prancha-return').hidden=false;const b=document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=()=>{p.hidden=false};document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
 function onClosed(message='Conexão encerrada. Toque em Reiniciar conexão.'){connected=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);controls.hidden=true;say(message);p.hidden=false}
 function channel(c){ch=c;c.onopen=onConnected;c.onclose=onClosed;c.onerror=()=>say('Falha na conexão. Reinicie e tente novamente.');c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);if(d&&typeof d==='object')phone?fromTablet(d):fromPhone(d)}catch{}}}
 function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]});pc.onconnectionstatechange=()=>{if(pc?.connectionState==='failed')onClosed();else if(pc?.connectionState==='disconnected')onClosed('Wi-Fi interrompido. Aguardando reconexão…');else if(pc?.connectionState==='connected'&&ch?.readyState==='open'&&!connected)onConnected()};if(phone)pc.ondatachannel=e=>{if(!ch)channel(e.channel)};else channel(pc.createDataChannel('prancha'))}
@@ -55,7 +55,7 @@ function pos(d){if(!Number.isFinite(d.x)||!Number.isFinite(d.y)||d.x<0||d.x>1||d
 function showCursor(a){if(!cursor){cursor=document.createElement('div');cursor.id='prancha-cursor';document.body.append(cursor)}cursor.style.left=a[0]+'px';cursor.style.top=a[1]+'px';xy=a}
 function scroll(delta){if(!Number.isFinite(delta))return;current()?.cancel();let el=xy?document.elementFromPoint(...xy):document.querySelector('.qcard');while(el&&el!==document.body){if(/auto|scroll/.test(getComputedStyle(el).overflowY)&&el.scrollHeight>el.clientHeight+2){el.scrollTop+=delta;return}el=el.parentElement}window.scrollBy(0,delta)}
 function clickAt(){if(!xy||p.hidden===false)return;current()?.read();const e=document.elementFromPoint(...xy);if(!e||!e.closest('#app')||e.closest('#prancha-reopen'))return;const b=e.closest('button,a,[data-act],summary,.alt');if(!b||b.disabled||b.matches('a[href]')||b.closest('[data-act="send"],[data-act="fin"],[data-act="trilha-finalizar-bloco"],[data-act="trilha-fim-proximo"]'))return;b.click()}
-function fromPhone(d){if(!connected||!p.hidden)return;sync(false);if(d.epoch!==epoch||!remote)return;
+function fromPhone(d){if(!connected||!p.hidden)return;if(d.type==='hello'){sync(true);return}sync(false);if(d.epoch!==epoch||!remote)return;
  if(d.type==='command'){if(['undo','redo'].includes(d.action))remote.command(d.action);else if(d.action==='click')clickAt();else if(['prev','next'].includes(d.action)){remote.cancel();const b=[...document.querySelectorAll('#app [data-act="'+d.action+'"]')].find(x=>!x.disabled&&(x.getClientRects().length>0));b?.click();sync(false)}return}
  if(d.type==='scroll'){scroll(Math.max(-160,Math.min(160,d.delta)));return}
  if(d.type==='cancel'){remote.cancel();return}
