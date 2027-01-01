@@ -8608,6 +8608,8 @@ function leiTextoFormatado(n,a,v,marca,modo,auto) {
 
 /* Anotações vetoriais por artigo e versão visual: nunca altera o texto literal. */
 let leiAnot=null;
+// Exposição restrita: a prancha acessa somente o adaptador da questão ativa.
+window.BUPranchaCurrent=()=>leiAnot?.remote||null;
 const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto · atravesse um inciso para marcá-lo inteiro'],['erase','⌫','Borracha ativa até trocar de ferramenta'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
 const LEI_ANOT_COLORS=['#202124','#c62828','#315acb','#7946b9','#e5a221','#21956c'];
 const LEI_ANOT_SHAPES=new Set(['rect','square','circle','ellipse']);
