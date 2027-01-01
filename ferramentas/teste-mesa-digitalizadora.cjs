@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost'),pn=url.pathname;
  if(pn==='/'||pn==='/index.html'){res.setHeader('content-type','text/html; charset=utf-8');return res.end(html);}
  if(pn==='/dados/banco.json'){res.setHeader('content-type','application/json');return res.end(JSON.stringify(fixture));}
- if(pn==='/prancha-remota.js'||pn==='/prancha.html'){res.setHeader('content-type',pn.endsWith('.js')?'text/javascript':'text/html; charset=utf-8');return res.end(fs.readFileSync(path.join(root,pn.slice(1))));}
+ if(pn==='/prancha-remota.js'||pn==='/prancha-qr.js'||pn==='/prancha.html'){res.setHeader('content-type',pn.endsWith('.js')?'text/javascript':'text/html; charset=utf-8');return res.end(fs.readFileSync(path.join(root,pn.slice(1))));}
  if(pn.endsWith('.js')){res.setHeader('content-type','text/javascript');return res.end('');}
  if(pn.endsWith('.json')){res.setHeader('content-type','application/json');return res.end('{}');}
  res.statusCode=204;res.end();
@@ -34,6 +34,8 @@ async function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
   await tablet.locator('[data-bu-prancha]').click();
   await tablet.waitForFunction(()=>document.querySelector('#prancha-code').value.length>50);
   const offer=await tablet.locator('#prancha-code').inputValue();
+  await tablet.locator('#prancha-qr').waitFor();await tablet.locator('#prancha-manual summary').click();
+  await phone.locator('#prancha-manual summary').click();
   await phone.locator('#prancha-code').fill('');await phone.locator('#prancha-go').click();await phone.waitForFunction(()=>document.querySelector('#prancha-status').textContent.includes('Cole primeiro'));
   await phone.locator('#prancha-code').fill(offer);await phone.locator('#prancha-go').click();await phone.waitForFunction(()=>document.querySelector('#prancha-code').readOnly&&document.querySelector('#prancha-code').value.length>50);
   await tablet.locator('#prancha-go').click();
@@ -91,6 +93,21 @@ async function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
   await phone.mouse.move(sb.x+sb.width/2,sb.y+sb.height*.2,{steps:10});await phone.mouse.up();
   await sleep(300);assert.ok(await tablet.evaluate(()=>scrollY)>offset,'scroll strip moves tablet');
   assert.deepEqual(await marks(),before);
+  // Testa também o fluxo que dispensa WhatsApp: link do QR aberto no telefone,
+  // resposta encaminhada pela aba que a câmera do tablet abriria.
+  await tablet.locator('#prancha-reopen').click();await tablet.locator('#prancha-restart').click();
+  await tablet.locator('#prancha-qr').waitFor();
+  await tablet.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:async x=>{window.__qrShare=x.url}}));
+  await tablet.locator('#prancha-share').click();
+  const qrOffer=await tablet.evaluate(()=>window.__qrShare);assert.ok(qrOffer.includes('#o='));
+  await phone.goto(qrOffer);await phone.locator('#prancha-qr').waitFor();
+  await phone.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:async x=>{window.__qrShare=x.url}}));
+  await phone.locator('#prancha-share').click();
+  const qrAnswer=await phone.evaluate(()=>window.__qrShare);assert.ok(qrAnswer.includes('#a='));
+  const relay=await tc.newPage();await relay.goto(qrAnswer);
+  await phone.locator('#prancha-controls').waitFor();await tablet.locator('#prancha-reopen').waitFor();
+  await phone.waitForFunction(()=>document.querySelector('#prancha-status').textContent.includes('questão pronta'));
+  await relay.close();
   assert.deepEqual(errors,[]);console.log('OK: pareamento WebRTC real, traço suave, círculo, marca-texto, desfazer/refazer, borracha longa, persistência e troca de questão, cursor e rolagem sem mudar respostas.');
  }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
