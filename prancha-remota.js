@@ -206,5 +206,12 @@ p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mode)
 $('prancha-smooth').onchange=e=>smooth=+e.target.value;
 window.addEventListener('resize',()=>{if(phone&&connected)sizePad(...tabletSize);else if(connected)sync(false)});
 window.addEventListener('pagehide',disconnect);
-if(phone)run(()=>start(initialHash));else document.addEventListener('click',e=>{if(!e.target.closest('[data-bu-prancha]'))return;e.stopPropagation();p.hidden=false;if(!pc)run(start)},true);
+if(phone){
+ run(()=>start(initialHash));
+ // A câmera pode reaproveitar uma aba já aberta em vez de carregar outra.
+ window.addEventListener('hashchange',()=>{const h=location.hash;if(!h.startsWith('#o=')&&!h.startsWith('#convite='))return;
+  if(busy){say('Aguarde a conexão atual terminar e leia novamente o QR.');return}
+  history.replaceState(null,'',location.pathname+location.search);run(()=>start(h));
+ });
+}else document.addEventListener('click',e=>{if(!e.target.closest('[data-bu-prancha]'))return;e.stopPropagation();p.hidden=false;if(!pc)run(start)},true);
 })();
