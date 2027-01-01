@@ -8610,6 +8610,74 @@ function leiTextoFormatado(n,a,v,marca,modo,auto) {
 let leiAnot=null;
 // Exposição restrita: a prancha acessa somente o adaptador da questão ativa.
 window.BUPranchaCurrent=()=>leiAnot?.remote||null;
+// BEGIN CONTROLE QUESTOES: estado mínimo e comandos do motor existente, sem gabarito.
+let buControleKey='',buControleToken=0,buControleSession=null;
+function buControleContext(){
+  const m=$('qm');
+  if(!SET||!S||S.tab!=='q'||!m?.querySelector('.qcard')||!$('dlg')?.hidden||document.querySelector('dialog[open]')){
+    buControleKey='';buControleSession=null;return null;
+  }
+  const qi=SET.qs[S.cur],q=QB[qi];
+  if(!q||!Array.isArray(q.o)||q.o.length!==5)return null;
+  const key=JSON.stringify([route,qi,S.cur]);
+  if(key!==buControleKey||buControleSession!==S){buControleKey=key;buControleSession=S;buControleToken++;}
+  return {qi,q,m};
+}
+function buControleState(){
+  const c=buControleContext();if(!c)return null;
+  const {qi,q}=c,confirmed=Object.hasOwn(S.sent,qi),shown=confirmed&&canCorrect(q)&&(S.mode!=='final'||S.fin);
+  const sel=S.ans[qi],confidence=(confirmed?S.confSent?.[qi]:S.conf?.[qi])||null;
+  return {token:buControleToken,number:S.cur+1,total:SET.qs.length,selected:Number.isInteger(sel)?sel:null,
+    cuts:q.o.map((_,i)=>!!S.cut[qi]?.[i]),confidence,confirmed,canSelect:!S.fin,canCut:!S.fin&&!shown,
+    canConfidence:!S.fin&&!confirmed,canConfirm:!S.fin&&!confirmed&&Number.isInteger(sel)&&(!/^piloto-q-/.test(route)||!!confidence),
+    prev:S.cur>0,next:S.cur<SET.qs.length-1,font:Number(LS.get(P+'fs',17))||17};
+}
+function buControleAction(token,action,value){
+  const state=buControleState(),c=buControleContext();
+  if(!state||!c||token!==state.token)return false;
+  const {qi,m}=c,k=value;
+  if(SET.kind==='dpe-sab'&&!S.fin&&dpeAtualizaTempo())return false;
+  if(action==='select'){
+    if(!state.canSelect||!Number.isInteger(k)||k<0||k>4||state.cuts[k])return false;
+    if(state.selected!==k){
+      const wasConfirmed=state.confirmed;selAlt(qi,k);save();
+      if(wasConfirmed)questao(m);
+      else {m.querySelectorAll('.alt').forEach(x=>x.classList.toggle('sel',+x.dataset.k===k));const u=document.querySelector('.tbi [data-act=undo]');if(u){u.disabled=false;u.style.opacity=''}}
+    }return true;
+  }
+  if(action==='cut'){
+    if(!state.canCut||!Number.isInteger(k)||k<0||k>4)return false;
+    if(!state.cuts[k]&&state.cuts.filter(x=>!x).length<=1)return false;
+    toggleCut(qi,k);return true;
+  }
+  if(action==='confidence'){
+    if(!state.canConfidence||!Object.hasOwn(CONFIANCA_Q,k))return false;
+    if(state.confidence!==k)act('conf-q',{dataset:{conf:k}});return true;
+  }
+  if(action==='confirm'){
+    if(!state.canConfirm||k!==state.selected)return false;
+    act('send',m.querySelector('[data-act="send"]'));return true;
+  }
+  if(action==='prev'||action==='next'){
+    if(!state[action])return false;
+    act(action,m.querySelector('[data-act="'+action+'"]'));return true;
+  }
+  if(action==='zoom-in'||action==='zoom-out'){
+    act(action==='zoom-in'?'fs+':'fs-',{});leiAnot?.refresh();return true;
+  }
+  if(action==='scroll-up'||action==='scroll-down'){
+    const sc=document.scrollingElement,sign=action==='scroll-up'?-1:1,delta=sign*Math.max(120,Math.round(innerHeight*.55));
+    let target=m;while(target&&target!==document.body){
+      if(/auto|scroll/.test(getComputedStyle(target).overflowY)&&target.scrollHeight>target.clientHeight+2){target.scrollTop+=delta;return true;}
+      target=target.parentElement;
+    }
+    if(sc)sc.scrollTop+=delta;else window.scrollBy(0,delta);return true;
+  }
+  return false;
+}
+window.BUQuestionRemote={state:buControleState,action:buControleAction};
+// END CONTROLE QUESTOES
+
 const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto · atravesse um inciso para marcá-lo inteiro'],['erase','⌫','Borracha ativa até trocar de ferramenta'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
 const LEI_ANOT_COLORS=['#202124','#c62828','#315acb','#7946b9','#e5a221','#21956c'];
 const LEI_ANOT_SHAPES=new Set(['rect','square','circle','ellipse']);
@@ -11934,7 +12002,7 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
 })();
 
 </script>
-<script src="prancha-remota.js?v=5"></script>
+<script src="prancha-remota.js?v=6"></script>
 </body>
 </html>
 

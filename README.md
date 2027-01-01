@@ -25,3 +25,7 @@ O ambiente inicia uma prévia local e lê as [instruções do projeto](GEMINI.md
 - Para trocar de aparelho, use **Esquecer aparelho** nos dois. Não compartilhe o QR ou o link de pareamento.
 - O modo rápido usa um canal WebRTC não ordenado, sem retransmissão, só para os movimentos ao vivo; início, fim e traço completo são enviados pelo canal confiável. O indicador de latência em ms mede o tempo de ida e volta na conexão, não inclui a renderização. Se aparecer “compatibilidade”, atualize e reabra os dois apps.
 - Testes: `node ferramentas/teste-prancha-qr.cjs`, `node ferramentas/teste-prancha-salva.cjs` e `node ferramentas/teste-prancha-latencia.cjs` (sinalização e WebRTC simulados, incluindo perda e reordenação de pacotes).
+
+### Controle remoto de questões
+- O app abre no modo **Questões**: selecione A–E, elimine/restaure uma letra, informe certeza/dúvida/chute, confirme, role, ajuste o tamanho do texto e avance/volte. A seleção não confirma automaticamente. A última questão não encerra o simulado pelo controle.
+- Os botões usam as funções do Banco, com feedback do tablet. Cada ação é um comando confiável e vinculado à questão visível; não há envio de rabiscos, gabarito nem enunciado. **Caneta** continua disponível como modo alternativo na mesma conexão.

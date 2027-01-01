@@ -75,6 +75,30 @@ body[data-prancha-phone] .is-connected #prancha-controls{display:flex;flex-direc
 #prancha-options [data-color].on{outline:2px solid #35271f;outline-offset:1px}
 #prancha-options small{display:block;font-size:11px;line-height:1.4}
 #prancha-options .prancha-row{gap:6px}
+#prancha-modebar{display:flex;align-items:center;gap:6px;flex:none}
+#prancha-modebar button{min-height:38px;padding:6px 10px}
+#prancha-modebar #prancha-tab-control,#prancha-modebar #prancha-tab-draw{flex:1}
+#bu-prancha-panel.control-mode.is-connected #prancha-status{position:static;transform:none;max-width:none;order:0;padding:4px;margin:0;text-align:center;white-space:normal;font-size:12px;background:transparent}
+#prancha-controller{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px;display:flex;flex-direction:column;gap:12px;max-width:600px;width:100%;margin:0 auto}
+#prancha-controller h3{margin:0;font:700 13px system-ui;color:#765b48}
+#prancha-controller .control-summary{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#prancha-controller .control-summary strong{font-size:17px}
+#prancha-controller .control-grid{display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#prancha-controller .control-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#prancha-controller .control-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bu-prancha-panel #prancha-controller button{min-height:54px;padding:6px 3px;font-size:15px;line-height:1.15;touch-action:manipulation}
+#bu-prancha-panel #prancha-controller .control-letter{font-size:29px;font-weight:750;min-height:76px}
+#bu-prancha-panel #prancha-controller .control-cut{font-size:20px;min-height:48px}
+#prancha-controller .control-cut.on{text-decoration:line-through;color:#813d30;background:#f0cec7}
+#prancha-controller .control-letter.is-cut{text-decoration:line-through;opacity:.46}
+#prancha-controller .control-confirm{width:100%;min-height:66px!important;background:#c66f3b!important;color:white!important;font-size:19px!important;font-weight:800}
+#prancha-controller .control-confirm:disabled{background:#bd8b68!important;color:white!important}
+#prancha-controller #prancha-control-note{font-size:12px;text-align:center;margin:0;color:#765b48;min-height:16px}
+#prancha-controller .control-row{display:flex;flex-direction:column;gap:5px}
+#prancha-controller .control-tools{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+#prancha-controller .control-tools button{font-size:18px!important}
+#prancha-controller .control-nav button{min-height:64px!important;font-size:18px!important;font-weight:700}
+@media(max-height:650px){#prancha-controller{gap:8px}#bu-prancha-panel #prancha-controller .control-letter{min-height:58px}#bu-prancha-panel #prancha-controller button{min-height:44px}#prancha-controller .control-nav button{min-height:50px!important}#prancha-controller .control-confirm{min-height:52px!important}}
 `;document.head.append(css);
 const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phone;p.innerHTML=`
 <div id="prancha-title" class="prancha-row"><h2 style="flex:1">Mesa digitalizadora</h2><button id="prancha-close">Fechar</button></div>
@@ -88,9 +112,20 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
 <div class="prancha-row"><button id="prancha-copy" hidden>Copiar código</button><button id="prancha-paste">Colar código</button><button id="prancha-go">Continuar</button></div>
 <small>Se não conseguir ler o QR, envie o código para você mesmo pelo WhatsApp. Não compartilhe com outras pessoas.</small></details></div>
 <div id="prancha-controls" hidden>
+<div id="prancha-modebar"><button id="prancha-tab-control" class="on" aria-pressed="true">Questões</button><button id="prancha-tab-draw" aria-pressed="false">Caneta</button><button id="prancha-options-toggle" title="Configurações" aria-label="Configurações" aria-expanded="false">⚙</button></div>
+<div id="prancha-controller" hidden>
+ <div class="control-summary"><strong id="prancha-question-number">Abra uma questão no tablet</strong><span id="prancha-answer-status"></span></div>
+ <div class="control-row"><h3>Marcar resposta</h3><div class="control-grid" aria-label="Alternativas">${['A','B','C','D','E'].map((l,k)=>`<button class="control-letter" data-ctrl="select" data-value="${k}" aria-label="Marcar alternativa ${l}" aria-pressed="false">${l}</button>`).join('')}</div></div>
+ <div class="control-row"><h3>Eliminar / restaurar alternativa</h3><div class="control-grid" aria-label="Eliminar alternativas">${['A','B','C','D','E'].map((l,k)=>`<button class="control-cut" data-ctrl="cut" data-value="${k}" aria-label="Eliminar alternativa ${l}" aria-pressed="false">× ${l}</button>`).join('')}</div></div>
+ <div class="control-row"><h3>Nível de confiança</h3><div class="control-grid control-three"><button data-ctrl="confidence" data-value="certeza" aria-pressed="false">Certeza</button><button data-ctrl="confidence" data-value="duvida" aria-pressed="false">Dúvida</button><button data-ctrl="confidence" data-value="chute" aria-pressed="false">Chute</button></div></div>
+ <button data-ctrl="confirm" class="control-confirm">Confirmar resposta</button>
+ <div class="control-tools"><div class="control-row"><h3>Rolagem</h3><div class="control-grid control-two"><button data-ctrl="scroll-up" aria-label="Rolar para cima">↑</button><button data-ctrl="scroll-down" aria-label="Rolar para baixo">↓</button></div></div><div class="control-row"><h3>Zoom do texto</h3><div class="control-grid control-two"><button data-ctrl="zoom-out" aria-label="Diminuir texto">A−</button><button data-ctrl="zoom-in" aria-label="Aumentar texto">A+</button></div></div></div>
+ <div class="control-grid control-two control-nav"><button data-ctrl="prev">‹ Anterior</button><button data-ctrl="next">Próxima ›</button></div>
+ <p id="prancha-control-note" role="status"></p>
+</div>
 <div id="prancha-toolbar" role="toolbar" aria-label="Ferramentas da mesa">
 <button data-mode="mouse" title="Mouse" aria-label="Mouse">↖</button><button data-mode="pen" class="on" title="Caneta" aria-label="Caneta">✎</button><button data-mode="high" title="Marca-texto" aria-label="Marca-texto">▰</button><button data-mode="erase" title="Borracha" aria-label="Borracha">⌫</button>
-<button data-command="undo" title="Desfazer" aria-label="Desfazer">↶</button><button data-command="redo" title="Refazer" aria-label="Refazer">↷</button><button data-command="prev" title="Anterior" aria-label="Questão anterior">‹</button><button data-command="next" title="Próxima" aria-label="Próxima questão">›</button><button id="prancha-options-toggle" title="Configurações" aria-label="Configurações" aria-expanded="false">⚙</button>
+<button data-command="undo" title="Desfazer" aria-label="Desfazer">↶</button><button data-command="redo" title="Refazer" aria-label="Refazer">↷</button><button data-command="prev" title="Anterior" aria-label="Questão anterior">‹</button><button data-command="next" title="Próxima" aria-label="Próxima questão">›</button>
 </div>
 <div id="prancha-options" hidden>
 <div class="prancha-row"><button data-mode="line">Linha</button><button data-mode="circle">Círculo</button><button data-mode="ellipse">Elipse</button><button id="prancha-click" hidden>Clicar</button></div>
@@ -108,15 +143,81 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
 <div id="prancha-footer" class="prancha-row"><button id="prancha-restart">Reiniciar conexão</button><button id="prancha-return" hidden>Voltar à questão</button><button id="prancha-forget-tablet" hidden>Esquecer celular</button></div>`;document.body.append(p);
 const code=$('prancha-code'),help=$('prancha-help'),go=$('prancha-go'),pad=$('prancha-pad'),pip=$('prancha-pip'),status=$('prancha-status'),controls=$('prancha-controls');
 let fast=null,fastPeer=null,pingTimer=0,rtt=null,statusBase='',strokeCounter=0,hoverCounter=0;
+// BEGIN CONTROLE REMOTO: mensagens pequenas e confiáveis, separadas dos traços.
+let controlMode='control',controlState=null,controlPending=0,controlSeq=0,controlTimeout=0,controlSignature='';
+try{if(localStorage.getItem('bu-mesa-modo-v1')==='draw')controlMode='draw'}catch{}
+function updateControl(){
+ if(!phone)return;
+ const c=controlState,enabled=connected&&!!c&&!controlPending;
+ $('prancha-question-number').textContent=c?'Questão '+c.number+' de '+c.total:'Abra uma questão no tablet';
+ $('prancha-answer-status').textContent=c?.confirmed?'Confirmada':c?.selected!=null?'Marcada: '+'ABCDE'[c.selected]:'';
+ for(const b of p.querySelectorAll('[data-ctrl]')){
+  const a=b.dataset.ctrl,k=Number(b.dataset.value),v=b.dataset.value;let active=false,allowed=enabled;
+  if(a==='select'){active=c?.selected===k;allowed&&=c.canSelect&&!c.cuts[k];b.classList.toggle('is-cut',!!c?.cuts[k])}
+  else if(a==='cut'){active=!!c?.cuts[k];allowed&&=c.canCut&&(active||c.cuts.filter(x=>!x).length>1);b.setAttribute('aria-label',(active?'Restaurar':'Eliminar')+' alternativa '+'ABCDE'[k]);b.textContent=(active?'↶':'×')+' '+'ABCDE'[k]}
+  else if(a==='confidence'){active=c?.confidence===v;allowed&&=c.canConfidence}
+  else if(a==='confirm'){allowed&&=c.canConfirm;b.textContent=c?.confirmed?'Resposta confirmada':'Confirmar resposta'}
+  else if(a==='prev'||a==='next')allowed&&=c[a];
+  else if(a==='zoom-in')allowed&&=c.font<24;
+  else if(a==='zoom-out')allowed&&=c.font>14;
+  b.disabled=!allowed;
+  if(['select','cut','confidence'].includes(a)){b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
+ }
+}
+function chooseControlMode(m){
+ if(!phone)return;controlMode=m;
+ try{localStorage.setItem('bu-mesa-modo-v1',m)}catch{}
+ resetGesture();const draw=m==='draw';p.classList.toggle('control-mode',!draw);
+ $('prancha-controller').hidden=draw;$('prancha-toolbar').hidden=!draw;$('prancha-work').hidden=!draw;
+ for(const [id,on] of [['prancha-tab-control',!draw],['prancha-tab-draw',draw]]){$(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',String(on))}
+ $('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');
+ if(draw)sizePad(...tabletSize);else updateControl();
+}
+function clearControl(){
+ clearTimeout(controlTimeout);controlTimeout=0;controlPending=0;controlState=null;controlSignature='';if(phone){$('prancha-control-note').textContent='';updateControl()}
+}
+function sendControlState(force=false,ack=0,ok=true){
+ if(phone||!connected)return;
+ const available=typeof window.BUQuestionRemote?.state==='function';
+ const state=available&&p.hidden?window.BUQuestionRemote.state():null;
+ const sig=JSON.stringify([available,state]);if(force||sig!==controlSignature){
+  if(send({type:'control-state',available,state,ack,ok}))controlSignature=sig;
+ }
+}
+function validControlState(c){return !!c&&Number.isSafeInteger(c.token)&&Number.isSafeInteger(c.number)&&Number.isSafeInteger(c.total)&&Array.isArray(c.cuts)&&c.cuts.length===5&&(c.selected===null||(Number.isInteger(c.selected)&&c.selected>=0&&c.selected<5))}
+function takeControlState(d){
+ controlState=validControlState(d.state)?d.state:null;
+ if(d.ack&&d.ack===controlPending){clearTimeout(controlTimeout);controlTimeout=0;controlPending=0;$('prancha-control-note').textContent=d.ok?'':'Comando indisponível. Confira a questão no tablet.'}
+ else if(!d.available){$('prancha-control-note').textContent='Atualize e reabra o Banco no tablet para usar os botões.'}
+ else if(!controlState){$('prancha-control-note').textContent='Abra a tela de questões no tablet.'}
+ else if(!controlPending){$('prancha-control-note').textContent=''}
+ updateControl();
+}
+function requestControl(action,value){
+ if(!phone||!connected||!controlState||controlPending)return;
+ const id=++controlSeq;if(action==='confirm')value=controlState.selected;
+ if(!send({type:'control',id,token:controlState.token,action,value})){$('prancha-control-note').textContent='Sem conexão. Aguarde a reconexão.';return}
+ controlPending=id;updateControl();$('prancha-control-note').textContent='';
+ controlTimeout=setTimeout(()=>{if(controlPending===id){controlPending=0;controlState=null;updateControl();$('prancha-control-note').textContent='Sem retorno do tablet. Atualizando…';send({type:'control-request'})}},1800);
+}
+function receiveControl(d){
+ if(d.type==='control-request'){sendControlState(true);return}
+ if(!Number.isSafeInteger(d.id)||d.id<1||!Number.isSafeInteger(d.token)||typeof d.action!=='string')return;
+ let ok=false;if(p.hidden&&window.BUQuestionRemote?.action){try{ok=window.BUQuestionRemote.action(d.token,d.action,d.value)===true}catch{}}
+ sendControlState(true,d.id,ok);
+ sync(false);
+}
+// END CONTROLE REMOTO
+
 const fastReady=()=>!!pc&&fastPeer===pc&&fast?.readyState==='open';
 function refreshStatus(){status.textContent=statusBase+(phone&&connected?' · '+(fastReady()?'rápido':'compatibilidade')+(rtt!==null?' · '+rtt+' ms':''):'')}
 const say=t=>{statusBase=t;refreshStatus()};
-function clearLink(){clearInterval(pingTimer);pingTimer=0;rtt=null;fast=null;fastPeer=null;resetIncoming()}
+function clearLink(){clearControl();clearInterval(pingTimer);pingTimer=0;rtt=null;fast=null;fastPeer=null;resetIncoming()}
 function sendFast(d){
  if(pc?.connectionState==='disconnected'||!fastReady()||fast.bufferedAmount>2048)return false;
  try{fast.send(JSON.stringify(d));return true}catch{return false}
 }
-function ping(){if(!phone||!connected)return;const d={type:'ping',t:performance.now()};if(fastReady())sendFast(d);else send(d)}
+function ping(){if(!phone||!connected)return;if(!controlState&&!controlPending)send({type:'control-request'});const d={type:'ping',t:performance.now()};if(fastReady())sendFast(d);else send(d)}
 function fastChannel(peer,c){
  fastPeer=peer;fast=c;
  c.onopen=()=>{refreshStatus();ping()};c.onclose=()=>{if(fast===c){fast=null;fastPeer=null;refreshStatus()}};
@@ -134,14 +235,14 @@ function disconnect(){clearLink();autoSequence++;autoStarting=false;auto?.stop()
 function close(){stopScan();if(phone){disconnect();openPair(false);}else p.hidden=true}
 $('prancha-close').onclick=close;$('prancha-return').onclick=()=>{p.hidden=true};
 function showSetup(show=true){p.hidden=!show;$('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');$('prancha-forget-tablet').hidden=true;p.classList.remove('is-connected');$('prancha-forget').hidden=!savedPair();$('prancha-legacy').hidden=false;qrLink='';$('prancha-qr').hidden=true;$('prancha-share').hidden=true;$('prancha-scan').hidden=true;$('prancha-manual').open=false;$('prancha-quick-help').textContent='Preparando conexão…';$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
-function onConnected(){if(connected)return;connected=true;strokeCounter=0;hoverCounter=0;resetIncoming();p.classList.add('is-connected');$('prancha-forget-connected').hidden=!savedPair();stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight);timer=setInterval(()=>send({type:'hello'}),1300);send({type:'hello'});ping();pingTimer=setInterval(ping,1800)}else{p.hidden=true;$('prancha-forget-tablet').hidden=!savedPair();$('prancha-return').hidden=false;const b=$('prancha-reopen')||document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=reopenPanel;if(!b.isConnected)document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
+function onConnected(){if(connected)return;connected=true;strokeCounter=0;hoverCounter=0;resetIncoming();p.classList.add('is-connected');$('prancha-forget-connected').hidden=!savedPair();stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;chooseControlMode(controlMode);sizePad(innerWidth,innerHeight);timer=setInterval(()=>send({type:'hello'}),1300);send({type:'hello'});send({type:'control-request'});ping();pingTimer=setInterval(ping,1800)}else{p.hidden=true;$('prancha-forget-tablet').hidden=!savedPair();$('prancha-return').hidden=false;const b=$('prancha-reopen')||document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=reopenPanel;if(!b.isConnected)document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
 function onClosed(){if(automatic){autoLost();return}disconnect();controls.hidden=true;$('prancha-setup').hidden=true;$('prancha-return').hidden=true;say('Conexão encerrada. Toque em Reiniciar conexão para gerar um novo QR.');p.hidden=false}
 function channel(c){ch=c;c.onopen=onConnected;c.onclose=automatic?null:onClosed;c.onerror=()=>say('Falha na conexão. Reinicie e tente novamente.');c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);if(d&&typeof d==='object')phone?fromTablet(d):fromPhone(d)}catch{}}}
 function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]});const peer=pc;pc.onconnectionstatechange=()=>{
  if(pc!==peer)return;
  if(peer.connectionState==='failed')onClosed();
- else if(peer.connectionState==='disconnected'){if(phone)ready=false;current()?.cancel();resetGesture();say('Wi-Fi interrompido. Tentando recuperar a conexão…');if(!phone&&$('prancha-reopen'))$('prancha-reopen').textContent='Prancha reconectando…'}
- else if(peer.connectionState==='connected'&&connected){say(phone?(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet'):'Conectado.');if(phone)send({type:'hello'});else{if($('prancha-reopen'))$('prancha-reopen').textContent='Prancha conectada';sync(true)}}
+ else if(peer.connectionState==='disconnected'){if(phone){ready=false;clearControl()}current()?.cancel();resetGesture();say('Wi-Fi interrompido. Tentando recuperar a conexão…');if(!phone&&$('prancha-reopen'))$('prancha-reopen').textContent='Prancha reconectando…'}
+ else if(peer.connectionState==='connected'&&connected){say(phone?(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet'):'Conectado.');if(phone){send({type:'hello'});send({type:'control-request'})}else{if($('prancha-reopen'))$('prancha-reopen').textContent='Prancha conectada';sync(true)}}
  };if(phone)pc.ondatachannel=e=>{if(e.channel.label==='prancha-fast')fastChannel(peer,e.channel);else if(!ch&&e.channel.label==='prancha')channel(e.channel)};else {channel(pc.createDataChannel('prancha'));try{fastChannel(peer,pc.createDataChannel('prancha-fast',{ordered:false,maxRetransmits:0}))}catch{}}}
 async function waitIce(){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{const peer=pc;const done=()=>{if(peer.iceGatheringState==='complete'){clearTimeout(t);peer.removeEventListener('icegatheringstatechange',done);resolve()}};const t=setTimeout(()=>{peer.removeEventListener('icegatheringstatechange',done);resolve()},6500);peer.addEventListener('icegatheringstatechange',done);done()})}
 function stopScan(){
@@ -294,7 +395,7 @@ $('prancha-scan').onclick=scan;$('prancha-scan-cancel').onclick=stopScan;
 $('prancha-share').onclick=async()=>{const legacy=new URL('prancha.html',scriptURL);if(!qrLink){if(phone||step!=='copied')return;legacy.hash='convite='+encodeURIComponent(code.value)}const link=qrLink||legacy.href;try{if(navigator.share){await navigator.share({title:'Mesa digitalizadora',url:link});return}await navigator.clipboard.writeText(link);say('Link copiado. Cole no outro aparelho.')}catch(e){if(e.name!=='AbortError')fallback('Não foi possível compartilhar. Use o código manual.')}};
 $('prancha-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);say('Código copiado.')}catch{code.focus();code.select();say('Selecione e copie o código manualmente.')}};
 $('prancha-paste').onclick=async()=>{if(code.readOnly)return;try{code.value=await navigator.clipboard.readText()}catch{code.focus();say('Toque e segure no campo para colar.')}};
-function sync(force){const r=current(),s=innerWidth+'x'+innerHeight+'|'+(r?.view()||'');if(force||r!==remote||s!==shape){if(remote)remote.cancel();resetIncoming();remote=r;shape=s;epoch++;xy=null;cursor?.remove();cursor=null;send({type:'state',epoch,w:innerWidth,h:innerHeight,ready:!!r})}}
+function sync(force){const r=current(),s=innerWidth+'x'+innerHeight+'|'+(r?.view()||'');if(force||r!==remote||s!==shape){if(remote)remote.cancel();resetIncoming();remote=r;shape=s;epoch++;xy=null;cursor?.remove();cursor=null;send({type:'state',epoch,w:innerWidth,h:innerHeight,ready:!!r})}sendControlState(force)}
 function sizePad(w,h){
  if(!phone)return;
  const proportional=$('prancha-proportional').checked,work=$('prancha-work');
@@ -303,7 +404,7 @@ function sizePad(w,h){
  const width=Math.floor(Math.min(availableW,availableH*ratio));pad.style.cssText='flex:none;width:'+width+'px;height:'+Math.floor(width/ratio)+'px;align-self:center';
 }
 let tabletSize=[1,1],ready=false;
-function fromTablet(d){if(d.type==='pong'){const n=performance.now()-d.t;if(Number.isFinite(n)&&n>=0&&n<10000){rtt=Math.round(n);refreshStatus()}return}if(d.type!=='state'||!Number.isFinite(d.w)||!Number.isFinite(d.h)||d.w<=0||d.h<=0)return;clearInterval(timer);timer=0;resetGesture();epoch=d.epoch;tabletSize=[d.w,d.h];ready=d.ready;say(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet');sizePad(...tabletSize)}
+function fromTablet(d){if(d.type==='control-state'){takeControlState(d);return}if(d.type==='pong'){const n=performance.now()-d.t;if(Number.isFinite(n)&&n>=0&&n<10000){rtt=Math.round(n);refreshStatus()}return}if(d.type!=='state'||!Number.isFinite(d.w)||!Number.isFinite(d.h)||d.w<=0||d.h<=0)return;clearInterval(timer);timer=0;resetGesture();epoch=d.epoch;tabletSize=[d.w,d.h];ready=d.ready;if(phone&&!controlState&&!controlPending&&!$('prancha-control-note').textContent)$('prancha-control-note').textContent='Aguardando o controle de questões. Se não aparecer, atualize o Banco.';say(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet');sizePad(...tabletSize)}
 function pos(d){if(!Number.isFinite(d.x)||!Number.isFinite(d.y)||d.x<0||d.x>1||d.y<0||d.y>1)return null;return [Math.min(innerWidth-1,d.x*innerWidth),Math.min(innerHeight-1,d.y*innerHeight)]}
 function showCursor(a){if(!cursor){cursor=document.createElement('div');cursor.id='prancha-cursor';document.body.append(cursor)}cursor.style.left='0';cursor.style.top='0';cursor.style.transform='translate3d('+a[0]+'px,'+a[1]+'px,0) translate(-50%,-50%)';xy=a}
 function scroll(delta){if(!Number.isFinite(delta))return;current()?.cancel();let el=xy?document.elementFromPoint(...xy):document.querySelector('.qcard');while(el&&el!==document.body){if(/auto|scroll/.test(getComputedStyle(el).overflowY)&&el.scrollHeight>el.clientHeight+2){el.scrollTop+=delta;return}el=el.parentElement}window.scrollBy(0,delta)}
@@ -366,6 +467,7 @@ function endStroke(d){
 function fromPhone(d){
  if(!connected)return;
  if(d.type==='ping'){if(Number.isFinite(d.t)){const reply={type:'pong',t:d.t};if(fastReady())sendFast(reply);else send(reply)}return}
+ if(d.type==='control'||d.type==='control-request'){receiveControl(d);return}
  if(!p.hidden)return;
  if(d.type==='hello'){if(!incoming)sync(true);return}sync(false);if(d.epoch!==epoch||!remote)return;
  if(d.type==='command'){if(['undo','redo'].includes(d.action))remote.command(d.action);else if(d.action==='click'){const a=pos(d);if(a)showCursor(a);clickAt()}else if(['prev','next'].includes(d.action)){remote.cancel();const b=[...document.querySelectorAll('#app [data-act="'+d.action+'"]')].find(x=>!x.disabled&&(x.getClientRects().length>0));b?.click();sync(false)}return}
@@ -453,7 +555,8 @@ function end(e,cancel=false){
 }
 pad.onpointerup=e=>end(e);pad.onpointercancel=pad.onlostpointercapture=e=>end(e,true);
 const strip=$('prancha-scroll');strip.onpointerdown=e=>{if(!connected||!ready)return;strip.setPointerCapture(e.pointerId);scrollId={id:e.pointerId,y:e.clientY};};strip.onpointermove=e=>{if(scrollId?.id!==e.pointerId)return;const dy=scrollId.y-e.clientY;scrollId.y=e.clientY;scrollDelta+=dy*2;queueFrame()};strip.onpointerup=strip.onpointercancel=strip.onlostpointercapture=()=>scrollId=null;
-p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mode){selectMode(b.dataset.mode);return}if(b.dataset.color){color=b.dataset.color;p.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('on',x===b));return}if(b.dataset.command){packet('command',{}, {action:b.dataset.command});return}if(b.id==='prancha-click')packet('command',{}, {action:'click'})};
+p.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.ctrl){requestControl(b.dataset.ctrl,['select','cut'].includes(b.dataset.ctrl)?Number(b.dataset.value):b.dataset.value);return}if(b.dataset.mode){selectMode(b.dataset.mode);return}if(b.dataset.color){color=b.dataset.color;p.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('on',x===b));return}if(b.dataset.command){packet('command',{}, {action:b.dataset.command});return}if(b.id==='prancha-click')packet('command',{}, {action:'click'})};
+$('prancha-tab-control').onclick=()=>chooseControlMode('control');$('prancha-tab-draw').onclick=()=>chooseControlMode('draw');
 const prefsKey='bu-mesa-preferencias-v1';
 function prefs(){try{localStorage.setItem(prefsKey,JSON.stringify({smooth,pressure:$('prancha-pressure').checked,threshold:$('prancha-threshold').value,proportional:$('prancha-proportional').checked}))}catch{}}
 try{const cfg=JSON.parse(localStorage.getItem(prefsKey)||'{}');smooth=[0,1,2,3].includes(cfg.smooth)?cfg.smooth:0;$('prancha-smooth').value=smooth;$('prancha-pressure').checked=!!cfg.pressure;$('prancha-threshold').value=cfg.threshold||.55;$('prancha-proportional').checked=!!cfg.proportional}catch{}

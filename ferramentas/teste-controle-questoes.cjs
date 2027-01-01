@@ -1,0 +1,53 @@
+/* Testes do adaptador real e do protocolo de controle, com DOM/rede simulados.
+   Nenhuma questão ou histórico real é alterado. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('prancha-remota.js','utf8');
+const snippet=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+const adapter=snippet(html,'let buControleKey=','// END CONTROLE QUESTOES');
+const original=snippet(html,'function snap(qi){','function undo(qi)')+snippet(html,'function toggleCut(qi,k){','let sw=null');
+let calls=[],selectedClass=-1;
+const alts=Array.from({length:5},(_,k)=>({dataset:{k:String(k)},classList:{toggle(n,b){if(n==='sel'&&b)selectedClass=k}}}));
+const sc={scrollTop:0},m={querySelector:s=>s==='.qcard'?{}:null,querySelectorAll:()=>alts,parentElement:null,scrollHeight:100,clientHeight:100};
+const dlg={hidden:true};
+const s={ans:{},sent:{},cut:{},conf:{},confSent:{},hist:{},us:{},vx:{},mk:{},sk:{},cur:0,tab:'q',mode:'final',fin:false};
+const env={window:{},S:s,SET:{qs:['q1','q2'],kind:'cust'},QB:{q1:{o:['a','b','c','d','e']},q2:{o:['a','b','c','d','e']}},route:'teste',innerHeight:700,CONFIANCA_Q:{certeza:'Certeza',duvida:'Dúvida',chute:'Chute'},P:'bu3-',LS:{get:()=>17},leiAnot:{refresh(){calls.push('refresh')}},document:{querySelector:()=>null,body:{},scrollingElement:sc},$:id=>id==='qm'?m:id==='dlg'?dlg:null,
+ canCorrect:()=>true,save:()=>calls.push('save'),questao:()=>calls.push('questao'),toast:t=>calls.push(t),getComputedStyle:()=>({overflowY:'visible'}),
+ act(a,b){calls.push(a);const qi=env.SET.qs[s.cur];if(a==='conf-q')s.conf[qi]=b.dataset.conf;else if(a==='send'){s.sent[qi]=s.ans[qi];s.confSent[qi]=s.conf[qi]}else if(a==='prev')s.cur--;else if(a==='next')s.cur++;}};
+vm.createContext(env);vm.runInContext(adapter+'\n'+original,env);
+const api=env.window.BUQuestionRemote;let state=api.state(),token=state.token;
+assert.equal(state.selected,null);assert.equal(state.canConfirm,false);
+assert.equal(api.action(token,'confirm',1),false);
+assert.equal(api.action(token,'select',1),true);assert.equal(s.ans.q1,1);assert.equal(selectedClass,1);assert.equal(api.state().confirmed,false);
+assert.equal(api.action(token,'cut',0),true);assert.equal(s.cut.q1[0],1);
+assert.equal(api.action(token,'select',0),false);assert.equal(api.action(token,'cut',0),true);assert(!s.cut.q1[0]);
+assert.equal(api.action(token,'confidence','duvida'),true);assert.equal(s.conf.q1,'duvida');
+assert.equal(api.action(token,'confidence','invalid'),false);
+assert.equal(api.action(token,'confirm',0),false);assert.equal(api.action(token,'confirm',1),true);assert.equal(s.sent.q1,1);assert.equal(s.confSent.q1,'duvida');assert.equal(api.action(token,'confirm',1),false);
+assert.equal(api.action(token,'zoom-in'),true);assert(calls.includes('fs+'));assert(calls.includes('refresh'));
+assert.equal(api.action(token,'scroll-down'),true);assert(sc.scrollTop>0);assert.equal(api.action(token,'scroll-up'),true);assert.equal(sc.scrollTop,0);
+assert.equal(api.action(token,'next'),true);state=api.state();assert.notEqual(state.token,token);assert.equal(api.action(token,'select',4),false);
+assert.equal(api.action(state.token,'next'),false);assert.equal(api.action(state.token,'fin'),false);
+const t2=state.token;env.route='piloto-q-teste';const t3=api.state().token;assert.notEqual(t2,t3);
+assert.equal(api.action(t3,'select',2),true);assert.equal(api.state().canConfirm,false);assert.equal(api.action(t3,'confidence','certeza'),true);assert.equal(api.state().canConfirm,true);
+for(const k of [0,1,3,4])assert.equal(api.action(t3,'cut',k),true);assert.equal(api.action(t3,'cut',2),false);
+dlg.hidden=false;assert.equal(api.state(),null);assert.equal(api.action(t3,'select',0),false);dlg.hidden=true;
+assert.notEqual(api.state().token,t3);
+// Protocol: phone sends one action, receives authoritative acknowledgment, and never retries mutation.
+const block=snippet(js,'let controlMode=','// END CONTROLE REMOTO');
+const elem=()=>({textContent:'',classList:{toggle(){}},setAttribute(){},disabled:false});
+function harness(phone,api){
+ let outgoing=[],el={},pending,received=[];
+ const b=[...['select','cut'].flatMap(a=>Array.from({length:5},(_,i)=>({dataset:{ctrl:a,value:''+i},...elem()}))),...['certeza','duvida','chute'].map(v=>({dataset:{ctrl:'confidence',value:v},...elem()})),...['confirm','prev','next','zoom-in','zoom-out','scroll-up','scroll-down'].map(ctrl=>({dataset:{ctrl},...elem()}))];
+ const box={phone,connected:true,p:{hidden:true,querySelectorAll:()=>b},window:{BUQuestionRemote:api},localStorage:{getItem(){return null}},$:id=>el[id]??=elem(),send:d=>(outgoing.push(JSON.parse(JSON.stringify(d))),true),sync(){},setTimeout:f=>(pending=f,1),clearTimeout(){pending=null},resetGesture(){}};
+ vm.createContext(box);vm.runInContext(block+'\nthis.test={sendControlState,takeControlState,requestControl,receiveControl,clearControl};',box);
+ return {t:box.test,outgoing,b,el,runTimeout:()=>pending?.()};
+}
+const tablet=harness(false,api),phone=harness(true);
+tablet.t.sendControlState(true);phone.t.takeControlState(tablet.outgoing.pop());
+phone.t.requestControl('cut',0);assert.equal(phone.outgoing.length,1);phone.t.requestControl('next');assert.equal(phone.outgoing.length,1);
+tablet.t.receiveControl(phone.outgoing.pop());phone.t.takeControlState(tablet.outgoing.pop());assert.equal(s.cut.q2[0],undefined);assert.equal(phone.b.find(x=>x.dataset.ctrl==='cut'&&x.dataset.value==='0').disabled,false);
+phone.t.requestControl('confirm');const cmd=phone.outgoing.pop();assert.equal(cmd.value,2);phone.runTimeout();assert.equal(phone.outgoing.pop().type,'control-request');assert.equal(phone.outgoing.length,0);
+tablet.t.receiveControl(cmd);assert.equal(s.sent.q2,2);phone.t.takeControlState(tablet.outgoing.pop());
+assert.equal(phone.b.find(x=>x.dataset.ctrl==='confirm').disabled,true);
+assert.match(js,/data-ctrl="scroll-up"/);assert.match(js,/data-ctrl="zoom-in"/);assert.match(js,/prancha-tab-draw/);
+console.log('OK: seleção separada da confirmação, corte/restauração, confiança, zoom, rolagem, limites, rejeição de comando antigo, confirmação da seleção visível e feedback confiável (DOM/rede simulados).');
