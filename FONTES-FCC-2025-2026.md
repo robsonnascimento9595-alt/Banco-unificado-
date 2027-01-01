@@ -52,3 +52,20 @@ Caderno 10 tipo 002, 60 objetivas e redação, 16 páginas: https://arquivos.qco
 Espelho de gabarito: https://arquivos.qconcursos.com/prova/arquivo_gabarito/140433/fcc-2025-mpe-pi-tecnico-ministerial-gabarito.pdf . Identifica PUBLICAÇÃO PRELIMINAR, cargo 10 tipo 2, 28/07/2025.
 FCC: https://www.concursosfcc.com.br/concursos/mpepi124/index.html lista divulgação definitiva, cujo link aponta ao portal do candidato. Chave integral definitiva pendente.
 O lote fcc-mpe-pi-2025-10-t002 já consta nos metadados de dados/banco.json com gabarito preliminar; não duplicar. Não foram auditadas todas as respostas nem os demais arquivos. Conferir chave definitiva, corte e permissões antes de qualquer atualização.
+
+
+## DPE-BA 2026 — Defensor(a) Público(a), P1
+Caderno A01 tipo 002, 100 questões, 24 páginas: https://arquivos.qconcursos.com/prova/arquivo_prova/150612/fcc-2026-dpe-ba-defensor-a-publico-a-p1-prova.pdf
+Espelho de gabarito tipo 2: https://arquivos.qconcursos.com/prova/arquivo_gabarito/150612/fcc-2026-dpe-ba-defensor-a-publico-a-p1-gabarito.pdf — PUBLICAÇÃO PRELIMINAR, 28/04/2026.
+FCC: https://www.concursosfcc.com.br/concursos/dpeba125/index.html lista gabaritos definitivos, mas o link levou ao portal do candidato; chave integral não foi exibida. Edital 08/2026 trata do resultado e convocação, não substitui a chave.
+Busca literal por DPE-BA e Bahia em dados/banco.json não retornou correspondências; não prova ausência no acervo inteiro ou por outros identificadores. Deduplicação integral, chave definitiva e permissões permanecem pendentes. Prova de ingresso na carreira de defensor, nível mais avançado.
+
+## DPE-RS 2025 — Defensor(a) Público(a)
+Caderno A01 tipo 002, 100 questões, 26 páginas: https://arquivos.qconcursos.com/prova/arquivo_prova/131916/fcc-2025-dpe-rs-defensor-publico-prova.pdf
+Espelho tipo 2: https://arquivos.qconcursos.com/prova/arquivo_gabarito/131916/fcc-2025-dpe-rs-defensor-publico-gabarito.pdf — PUBLICAÇÃO PRELIMINAR, 29/04/2025.
+Fonte candidata de terceiro: https://pt.scribd.com/document/969371210/gabarito-DPE-RS é impressão de página intitulada PUBLICAÇÃO DEFINITIVA, tipo 1, 06/06/2025. Não corresponde ao caderno tipo 2 e não é fonte primária confirmada. Pendente localizar caderno tipo 1 ou chave definitiva tipo 2, confrontar atos oficiais, deduplicar e verificar permissões. Não importar.
+
+## Classificação indicativa — provas de defensor
+Qconcursos: DPE-BA 2026, Constitucional 15/100, Penal 10/100 e Direitos Humanos 8/100: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2026-dpe-ba-defensor-a-publico-a-p1
+DPE-RS 2025, Penal 14/100, Constitucional 11/100 e Civil 11/100; interpretação de textos 6%, coesão e coerência 3% e DPE-RS 3%: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2025-dpe-rs-defensor-publico
+São classificações da plataforma em provas de ingresso na carreira de defensor. Não demonstram tendência temporal nem espelham necessariamente o cargo-alvo da DPE-AM.
