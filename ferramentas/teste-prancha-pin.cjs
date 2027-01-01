@@ -35,7 +35,7 @@ async function wait(f){for(let i=0;i<100;i++){if(f())return;await delay(10)}thro
  }finally{t.stop();p.stop()}
  const src=fs.readFileSync('prancha-remota.js','utf8');
  assert.match(src,/PIN_CODE='1234567'/);assert.match(src,/inputmode="numeric"/);
- assert.match(src,/onFast\(\)\{\}/);assert.match(src,/120000/);
+ assert.match(src,/function promotePin/);assert.match(src,/onPaired\(secret\)\{promotePin/);assert.match(src,/120000/);
  assert.match(src,/onSave\(secret\).*savePair\(secret\)/);
  assert.match(src,/function openPair[\s\S]*if\(!phone\)\{if\(show\)await startPin\(true\)/);
  console.log('OK: PIN 1234567, símbolos DTLS iguais, nenhuma ação antes da autorização, chave privada nova, confirmação e descoberta temporária.');

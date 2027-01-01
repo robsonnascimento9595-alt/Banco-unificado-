@@ -1,6 +1,7 @@
 // Pareamento persistente: só a sinalização (SDP cifrado) passa pelo PeerServer.
 // Os traços são enviados exclusivamente pelo RTCDataChannel direto, sem TURN.
 const bytes=s=>new TextEncoder().encode(s);
+export const SIGNAL_URL='https://conexao-controle-fcc-robson.firmant129.chatgpt.site/signal';
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const random=()=>hex(crypto.getRandomValues(new Uint8Array(16)));
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -10,7 +11,7 @@ export async function credentials(secret,role){
  if(!validPair(secret))throw Error('Pareamento inválido');
  const derive=async label=>crypto.subtle.digest('SHA-256',bytes('bu-mesa-v1:'+label+':'+secret));
  const other=role==='tablet'?'phone':'tablet';
- return {id:'bu-'+hex(await derive('id:'+role)).slice(0,40),other:'bu-'+hex(await derive('id:'+other)).slice(0,40),token:hex(await derive('token:'+role)),key:await crypto.subtle.importKey('raw',await derive('sdp'),{name:'AES-GCM'},false,['encrypt','decrypt'])};
+ return {id:'bu-'+hex(await derive('id:'+role)).slice(0,40),other:'bu-'+hex(await derive('id:'+other)).slice(0,40),token:hex(await derive('token:'+role)),room:hex(await derive('https-mailbox')),key:await crypto.subtle.importKey('raw',await derive('sdp'),{name:'AES-GCM'},false,['encrypt','decrypt'])};
 }
 export async function seal(key,type,session,desc){
  const iv=crypto.getRandomValues(new Uint8Array(12));
@@ -33,7 +34,58 @@ function gather(pc){
   const timeout=setTimeout(done,3500);pc.addEventListener('icegatheringstatechange',change);change();
  });
 }
-export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,Socket=WebSocket,Peer=RTCPeerConnection}){
+
+// Consulta HTTPS curta durante a descoberta. Após o DataChannel abrir, a
+// consulta é pausada; o serviço nunca recebe comandos, respostas ou desenhos.
+export function createHttpSocket({endpoint=SIGNAL_URL,room,role,src,other,Fetch=globalThis.fetch,pollMs=1100}){
+ let closed=false,paused=false,timer=0,polling=false,sending=false,last='',queued=null;
+ const requests=new Set(),socket={readyState:0,onopen:null,onmessage:null,onerror:null,onclose:null};
+ const readURL=new URL(endpoint);readURL.searchParams.set('room',room);readURL.searchParams.set('role',role);
+ async function request(url,opts={}){
+  const controller=new AbortController();requests.add(controller);
+  const watchdog=setTimeout(()=>controller.abort(),8000);
+  try{return await Fetch(url,{mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',...opts,signal:controller.signal})}
+  finally{clearTimeout(watchdog);requests.delete(controller)}
+ }
+ function fail(){
+  if(closed)return;
+  try{socket.onerror?.()}finally{socket.close()}
+ }
+ function schedule(delay=pollMs){clearTimeout(timer);if(!closed&&!paused)timer=setTimeout(poll,delay)}
+ async function poll(){
+  if(closed||paused||polling)return;
+  polling=true;
+  try{
+   const res=await request(readURL.href);if(closed)return;
+   if(!res.ok)throw Error('HTTP '+res.status);
+   const d=await res.json();if(closed||paused)return;
+   if(!d||!Object.hasOwn(d,'message'))throw Error('Resposta inválida');
+   if(socket.readyState!==1){socket.readyState=1;socket.onopen?.()}
+   if(paused||closed)return;
+   const m=d.message;
+   if(m&&m.src===other&&['OFFER','ANSWER'].includes(m.type)&&m.payload&&typeof m.payload.iv==='string'&&typeof m.payload.data==='string'&&m.payload.data.length<=50000){
+    const stamp=m.type+':'+m.payload.iv+':'+m.payload.data;
+    if(stamp!==last){last=stamp;socket.onmessage?.({data:JSON.stringify(m)})}
+   }
+  }catch{if(!closed&&!paused)fail()}
+  finally{polling=false;schedule()}
+ }
+ async function publish(){
+  if(sending||closed||!queued)return;
+  sending=true;const d=queued;queued=null;
+  try{
+   const res=await request(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({room,role,src,type:d.type,payload:d.payload})});
+   if(!res.ok)throw Error('HTTP '+res.status);
+  }catch{if(!closed)fail()}
+  finally{sending=false;if(queued&&!closed)publish()}
+ }
+ socket.send=value=>{if(closed||socket.readyState!==1)throw Error('Sinalização fechada');const d=JSON.parse(value);if(d.type==='HEARTBEAT')return;if(!['OFFER','ANSWER'].includes(d.type)||d.dst!==other)return;queued=d;publish()};
+ socket.pause=()=>{paused=true;clearTimeout(timer)};
+ socket.resume=()=>{if(closed)return;paused=false;last='';schedule(0)};
+ socket.close=()=>{if(closed)return;closed=true;socket.readyState=3;clearTimeout(timer);queued=null;for(const c of requests)c.abort();requests.clear();socket.onclose?.()};
+ queueMicrotask(poll);return socket;
+}
+export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,Socket=null,Peer=RTCPeerConnection,Fetch=globalThis.fetch,endpoint=SIGNAL_URL,pollMs=1100}){
  let stopped=false,ws=null,auth=null,registered=false,attempt=null,retry=0,heart=0,tick=0,serial=Promise.resolve();
  const tablet=role==='tablet',seen=new Set();
  function report(t){if(!stopped)onStatus(t)}
@@ -41,7 +93,7 @@ export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,
  function retire(notify=true){
   const a=attempt;attempt=null;if(!a)return;
   try{a.pc.close()}catch{}
-  if(a.live&&notify&&!stopped)onLost();
+  if(a.live&&notify&&!stopped){ws?.resume?.();onLost()}
  }
  function create(session){
   retire();const pc=new Peer({iceServers:[]}),a={pc,session,since:Date.now(),last:0,live:false,offer:null,answer:null,disconnectedAt:0,accepting:false};attempt=a;
@@ -52,13 +104,13 @@ export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,
     c.addEventListener('open',open);if(c.readyState==='open')open();return;
    }
    if(c.label!=='prancha'){c.close();return}
-   a.channel=c;const open=()=>{if(stopped||attempt!==a||a.live)return;a.live=true;a.disconnectedAt=0;onReady(pc,c)};
+   a.channel=c;const open=()=>{if(stopped||attempt!==a||a.live)return;a.live=true;a.disconnectedAt=0;ws?.pause?.();onReady(pc,c)};
    c.addEventListener('open',open);
    c.addEventListener('close',()=>{if(attempt===a){retire();report('Reconectando…')}});
    if(c.readyState==='open')open();
   };
   pc.onconnectionstatechange=()=>{if(attempt!==a)return;const state=pc.connectionState;
-   if(state==='failed'||state==='closed'){retire();report('Reconectando…')}
+   if(state==='failed'||state==='closed'){retire();report('Ligação direta interrompida. Confira se os aparelhos estão no mesmo Wi-Fi…')}
    else if(state==='disconnected')a.disconnectedAt=Date.now();
    else if(state==='connected')a.disconnectedAt=0;
   };
@@ -87,12 +139,12 @@ export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,
    const d=await unseal(auth.key,m.type,m.payload);if(stopped)return;
    if(tablet&&m.type==='ANSWER'){
     const a=attempt;if(!a||a.session!==d.session||a.live||a.accepting||a.pc.signalingState!=='have-local-offer')return;
-    a.accepting=true;try{await a.pc.setRemoteDescription(d.desc)}finally{a.accepting=false}
+    report('Celular encontrado. Estabelecendo conexão direta…');a.accepting=true;try{await a.pc.setRemoteDescription(d.desc)}finally{a.accepting=false}
    }else if(!tablet&&m.type==='OFFER'){
     if(attempt?.live)return;
     if(attempt?.session===d.session){if(attempt.answer)transmit('ANSWER',attempt.answer);return}
     if(seen.has(d.session))return;seen.add(d.session);if(seen.size>100)seen.delete(seen.values().next().value);
-    const a=create(d.session);
+    const a=create(d.session);report('Tablet encontrado. Estabelecendo conexão direta…');
     try{
      await a.pc.setRemoteDescription(d.desc);await a.pc.setLocalDescription(await a.pc.createAnswer());await gather(a.pc);
      if(stopped||attempt!==a)return;
@@ -113,7 +165,7 @@ export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,
   report(attempt?.live?'Conectado.':'Procurando o aparelho salvo…');
   const query=new URLSearchParams({key:'peerjs',id:auth.id,token:auth.token,version:'1.5.5'});
   let socket;
-  try{socket=new Socket('wss://0.peerjs.com/peerjs?'+query)}catch{retry=setTimeout(openSocket,3500);return}
+  try{socket=Socket?new Socket('wss://0.peerjs.com/peerjs?'+query):createHttpSocket({endpoint,room:auth.room,role,src:auth.id,other:auth.other,Fetch,pollMs})}catch{retry=setTimeout(openSocket,2500);return}
   ws=socket;registered=false;
   const watchdog=setTimeout(()=>{if(ws===socket&&!registered)socket.close()},12000);
   const registeredNow=()=>{if(stopped||ws!==socket||registered)return;registered=true;clearTimeout(watchdog);report(attempt?.live?'Conectado.':'Aguardando o outro aparelho…');check()};
@@ -128,7 +180,7 @@ export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,
    serial=serial.then(()=>receive(m)).catch(()=>{});
   };
   socket.onerror=()=>{try{socket.close()}catch{}};
-  socket.onclose=()=>{clearTimeout(watchdog);if(ws!==socket)return;ws=null;registered=false;clearInterval(heart);if(!stopped){if(!attempt?.live)report('Sinalização indisponível. Tentando novamente…');retry=setTimeout(openSocket,3500)}};
+  socket.onclose=()=>{clearTimeout(watchdog);if(ws!==socket)return;ws=null;registered=false;clearInterval(heart);if(!stopped){if(!attempt?.live)report('Serviço de conexão HTTPS não respondeu. Tentando novamente…');retry=setTimeout(openSocket,2500)}};
   heart=setInterval(()=>{if(socket.readyState===1)try{socket.send(JSON.stringify({type:'HEARTBEAT'}))}catch{}},5000);
  }
  function wake(){if(stopped)return;if(!ws&&auth){clearTimeout(retry);openSocket()}check()}
@@ -177,7 +229,7 @@ export function openPinHandshake({peer,channel,role,onSymbols,onSave,onPaired,on
    // Somente a autorização local no tablet libera a chave privada.
    if(!tablet||!verified||stopped||completed||secret)return false;
    const next=random();if(next===PIN_RENDEZVOUS||!send('pin-offer',next))return false;
-   secret=next;onSave(secret);onStatus('Autorizado. Salvando conexão…');fallback();return true;
+   secret=next;onSave(secret);onStatus('Autorizado. Salvando conexão…');return true;
   },stop(){stopped=true;clearTimeout(task);channel.removeEventListener('message',receive)}
  };
 }

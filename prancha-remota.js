@@ -6,13 +6,13 @@ const initialHash=phone?location.hash:'';
 const mesaURL=new URL('mesa/',scriptURL);
 const pairKey='bu-mesa-pareamento-v1-'+(phone?'phone':'tablet');
 const PIN_CODE='1234567',PIN_RENDEZVOUS='b5b32a6a353c6d0f919dc55ad57a7f11';
-let pinSession=false,pinHandshake=null,pinTimer=0,pinNewSecret='';
+let pinSession=false,pinHandshake=null,pinTimer=0,pinNewSecret='',pinFast=null;
 const validSecret=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s)&&s!==PIN_RENDEZVOUS;
 const savedPair=()=>{try{const s=localStorage.getItem(pairKey);return validSecret(s)?s:''}catch{return ''}};
 const savePair=s=>{try{s?localStorage.setItem(pairKey,s):localStorage.removeItem(pairKey)}catch{}};
 const quickSecret=value=>{try{const u=new URL(value,scriptURL);if(u.origin!==mesaURL.origin||![mesaURL.pathname,mesaURL.pathname+'index.html',new URL('prancha.html',scriptURL).pathname].includes(u.pathname))return '';const secret=new URLSearchParams(u.hash.slice(1)).get('p');return validSecret(secret)?secret:''}catch{return ''}};
 let auto=null,autoSequence=0,autoSecret='',automatic=false,autoStarting=false,singleWindow=null;
-const autoModule=()=>import(new URL('prancha-sinal.js?v=3',scriptURL).href);
+const autoModule=()=>import(new URL('prancha-sinal.js?v=4',scriptURL).href);
 if(phone&&initialHash)history.replaceState(null,'',location.pathname+location.search);
 const relayName='bu-prancha-pareamento-v2';
 // When the tablet scans the answer with its normal camera, Android can open a
@@ -318,7 +318,7 @@ function autoLost(){
 }
 
 function stopPin(){
- clearTimeout(pinTimer);pinTimer=0;pinHandshake?.stop();pinHandshake=null;pinSession=false;pinNewSecret='';
+ clearTimeout(pinTimer);pinTimer=0;pinHandshake?.stop();pinHandshake=null;pinSession=false;pinNewSecret='';pinFast=null;
 }
 function showPinSetup(){
  const box=$('prancha-pin');box.hidden=false;
@@ -326,11 +326,19 @@ function showPinSetup(){
  $('prancha-pin-start').hidden=phone||pinSession;
  $('prancha-pin-cancel').hidden=!pinSession;$('prancha-pin-verify').hidden=true;$('prancha-pin-approve').hidden=true;
  $('prancha-qr').hidden=true;$('prancha-scan').hidden=true;$('prancha-share').hidden=true;$('prancha-legacy').hidden=true;$('prancha-manual').hidden=true;
- $('prancha-privacy').textContent='Mantenha os dois aparelhos no mesmo Wi-Fi com internet para conectar. Depois do primeiro pareamento, a conexão fica salva.';
+ $('prancha-privacy').textContent='Mantenha os dois aparelhos no mesmo Wi-Fi e com internet. A conexão usa nosso serviço HTTPS para localizar o aparelho; o controle é direto.';
  $('prancha-quick-help').textContent=phone?(pinSession?'Conectando ao tablet…':savedPair()?'Tentando reconectar ao tablet salvo. Para trocar ou parear novamente, informe o código abaixo.':'Abra a Mesa Digitalizadora no tablet e digite o código abaixo.'):
   pinSession?'Digite 1234567 no celular. Autorize apenas após conferir os símbolos.':'Abra o controle no celular. Para parear novamente, ative o código abaixo.';
 }
 function showAutoPhone(){showPinSetup()}
+function promotePin(peer,c,secret,seq){
+ if(seq!==autoSequence||!pinSession||c.readyState!=='open')return;
+ const pendingFast=pinFast;
+ stopPin();savePair(secret);autoSecret=secret;pc=peer;channel(c);
+ if(pendingFast?.peer===peer)fastChannel(peer,pendingFast.c);
+ // O canal que acabou de ser autorizado já está ativo: sem desfazer o WebRTC.
+ onConnected();
+}
 async function startPin(show=true){
  disconnect();pinSession=true;automatic=true;autoStarting=true;showSetup(show);showPinSetup();
  try{singleWindow?.postMessage({type:'claim'})}catch{}
@@ -348,13 +356,14 @@ async function startPin(show=true){
     pinHandshake=mod.openPinHandshake({peer,channel:c,role:phone?'phone':'tablet',
      onSymbols(symbols){if(!current())return;$('prancha-pin-verify').hidden=false;$('prancha-pin-symbols').textContent=symbols;$('prancha-pin-check').textContent=phone?'Confira se estes símbolos aparecem no tablet. Autorize pelo tablet.':'Se os símbolos forem iguais aos do seu celular, autorize a conexão.';$('prancha-pin-approve').hidden=phone;$('prancha-pin-approve').disabled=false;say('Confira os símbolos para autorizar.');},
      onSave(secret){if(seq!==autoSequence||!pinSession)return;pinNewSecret=secret;savePair(secret);$('prancha-pin-approve').disabled=true;},
-     onPaired(secret){if(seq===autoSequence&&pinSession)run(()=>autoConnect(secret,true));},
+     onPaired(secret){promotePin(peer,c,secret,seq);},
      onStatus(t){if(seq===autoSequence&&pinSession)say(t)}
     });
    },
-   onFast(){}, // Antes da autorização, nenhum comando ou estado do Banco é transmitido.
+   onFast(peer,c){if(seq!==autoSequence)return;if(pinSession)pinFast={peer,c};else if(pc===peer)fastChannel(peer,c)}, // Canal só fica utilizável depois da autorização.
    onLost(){
-    if(seq!==autoSequence||!pinSession)return;
+    if(seq!==autoSequence)return;
+    if(!pinSession){const secret=savedPair();if(secret)run(()=>autoConnect(secret,phone));return;}
     if(pinNewSecret){run(()=>autoConnect(pinNewSecret,true));return}
     pinHandshake?.stop();pinHandshake=null;showPinSetup();say('Conexão interrompida. Tentando novamente…');
    },
