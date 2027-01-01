@@ -8608,6 +8608,8 @@ function leiTextoFormatado(n,a,v,marca,modo,auto) {
 
 /* Anotações vetoriais por artigo e versão visual: nunca altera o texto literal. */
 let leiAnot=null;
+// Exposição restrita: a prancha acessa somente o adaptador da questão ativa.
+window.BUPranchaCurrent=()=>leiAnot?.remote||null;
 const LEI_ANOT_TOOLS=[['read','☝','Ler / rolar / selecionar texto'],['pen','✎','Caneta'],['high','▰','Marca-texto · atravesse um inciso para marcá-lo inteiro'],['erase','⌫','Borracha ativa até trocar de ferramenta'],['line','╱','Linha'],['arrow','↗','Seta'],['rect','▭','Retângulo'],['square','□','Quadrado perfeito'],['circle','○','Círculo perfeito'],['ellipse','⬭','Elipse'],['text','T','Inserir texto'],['move','✥','Mover anotação']];
 const LEI_ANOT_COLORS=['#202124','#c62828','#315acb','#7946b9','#e5a221','#21956c'];
 const LEI_ANOT_SHAPES=new Set(['rect','square','circle','ellipse']);
@@ -9308,7 +9310,7 @@ function leiAnotSetup(context=null){
     const variant=context?'|'+context.variant+'|'+[...t.querySelectorAll('details,.alt')].map(el=>el.tagName==='DETAILS'?(el.open?'1':'0'):(el.classList.contains('oth')?'0':'1')).join(''):(document.body.classList.contains('lei-full')?'|full':'|normal');
     const next=legacyKey+variant;
     svg.setAttribute('viewBox','0 0 '+w+' '+hh);highSvg.setAttribute('viewBox','0 0 '+w+' '+hh);
-    if(layout!==next){resetInk();lastTap=null;readTap=null;deselect();pressureActive=false;layout=next;geometry=textGeometry(w,hh,mode,next);if(!shared){shared=layouts._sharedV1?.version===1&&Array.isArray(layouts._sharedV1.records)?clone(layouts._sharedV1):leiAnotSyncMigrate(layouts);layouts._sharedV1=shared;if(shared.records.length&&!LS.set(key,layouts))unsaved=true}let anchored=false;for(const r of shared.records)if(!r.anchor&&r.layout?.key===legacyKey){r.layout.key=next;r.anchor=leiAnotSyncAnchor(r.mark,geometry);anchored=true}if(anchored&&!LS.set(key,layouts))unsaved=true;
+    if(layout!==next){remoteCancel();resetInk();lastTap=null;readTap=null;deselect();pressureActive=false;layout=next;geometry=textGeometry(w,hh,mode,next);if(!shared){shared=layouts._sharedV1?.version===1&&Array.isArray(layouts._sharedV1.records)?clone(layouts._sharedV1):leiAnotSyncMigrate(layouts);layouts._sharedV1=shared;if(shared.records.length&&!LS.set(key,layouts))unsaved=true}let anchored=false;for(const r of shared.records)if(!r.anchor&&r.layout?.key===legacyKey){r.layout.key=next;r.anchor=leiAnotSyncAnchor(r.mark,geometry);anchored=true}if(anchored&&!LS.set(key,layouts))unsaved=true;
       // Repair previous wavy highlights in their original geometry when possible.
       let repaired=false;
       for(const r of shared.records){if(r.mark.tool!=='high'||Object.hasOwn(r.mark,'highRange')||!(r.layout?.key===next||r.layout?.key===legacyKey))continue;const aligned=leiHighAlign(r.mark,geometry);if(aligned){r.mark={...aligned,rawPoints:r.mark.rawPoints||r.mark.points};r.layout.key=next;repaired=true}}
@@ -9606,6 +9608,7 @@ function leiAnotSetup(context=null){
     draft=null;drag=null;if(JSON.stringify(before)!==JSON.stringify(marks))changed(before);else{draw();ui();selectionUI()}
   }
   bar.addEventListener('click',ev=>{
+    if(remoteGesture)remoteCancel();
     const b=ev.target.closest('button');if(!b)return;ev.stopPropagation();const action=b.dataset.laAction;
     if(action==='ink-convert'){if(!validInk())return toast('Escreva primeiro uma palavra com a caneta.');predictInk(true);return}
     if(action==='toggle'&&barSuppress){barSuppress=false;return}
@@ -9682,7 +9685,7 @@ function leiAnotSetup(context=null){
     if(type==='start'){
       remoteCancel();if(!p)return;const target=document.elementFromPoint(x,y);
       if(!target||!t.contains(target)||target.closest('button,input,textarea,select,a,summary'))return;
-      const k=settings?.tool;if(!['pen','high','erase','line','circle'].includes(k))return;
+      const k=settings?.tool;if(!['pen','high','erase','line','circle','ellipse'].includes(k))return;
       resetInk();deselect();context.onActivate?.();const color=/^#[0-9a-f]{6}$/i.test(settings.color||'')?settings.color:(k==='high'?config.highColor:config.penColor);
       remoteGesture={before:clone(marks),start:p,last:p,layout,k};const high=k==='high';
       if(k==='erase'){const i=hit(p);if(i>=0)marks.splice(i,1);}
@@ -9699,8 +9702,8 @@ function leiAnotSetup(context=null){
     if(type==='end'){remoteGesture=null;if(draft&&marks.length<400){marks.push(draft);draft=null;}else draft=null;if(JSON.stringify(g.before)!==JSON.stringify(marks))changed(g.before);else{draw();ui();}return;}
     if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
   }
-  const remote={step:remoteStep,cancel:remoteCancel,command(action){remoteCancel();if(['undo','redo'].includes(action))bar.querySelector('[data-la-action="'+action+'"]')?.click();},read(){remoteCancel();if(tool!=='read')bar.querySelector('[data-la-tool="read"]')?.click();}};
-  leiAnot={remote:context?remote:null,excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){cancelBlankHold();radialClose();ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);document.removeEventListener('pointerdown',outsideReadDown,true);document.removeEventListener('pointermove',outsideReadMove,true);document.removeEventListener('pointerup',outsideReadEnd,true);document.removeEventListener('pointercancel',outsideReadEnd,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);reader.removeEventListener('contextmenu',blankContextMenu);markerClear();markerStyle.remove();svg.remove();highSvg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
+  const remote={view(){return layout},step:remoteStep,cancel:remoteCancel,command(action){remoteCancel();if(['undo','redo'].includes(action))bar.querySelector('[data-la-action="'+action+'"]')?.click();},read(){remoteCancel();if(tool!=='read')bar.querySelector('[data-la-tool="read"]')?.click();}};
+  leiAnot={remote:context?remote:null,excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){remoteCancel();cancelBlankHold();radialClose();ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);document.removeEventListener('pointerdown',outsideReadDown,true);document.removeEventListener('pointermove',outsideReadMove,true);document.removeEventListener('pointerup',outsideReadEnd,true);document.removeEventListener('pointercancel',outsideReadEnd,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);reader.removeEventListener('contextmenu',blankContextMenu);markerClear();markerStyle.remove();svg.remove();highSvg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
 
@@ -11904,7 +11907,7 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
 })();
 
 </script>
-<script src="prancha-remota.js?v=1"></script>
+<script src="prancha-remota.js?v=2"></script>
 </body>
 </html>
 
