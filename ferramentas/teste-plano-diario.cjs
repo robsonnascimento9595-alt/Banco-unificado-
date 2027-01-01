@@ -17,7 +17,7 @@ vm.runInContext(extract('function buDailyPanel(full)','window.BUPosSim=window.BU
 assert.match(ctx.buDailyPanel(false),/Meu Plano Diário/);
 const api=window.BUDaily,days=api.schedule(),ids=days.filter(d=>d.kind==='study').flatMap(d=>d.ids);
 assert.equal(days.length,70);assert.equal(days[0].date,'2026-12-28');assert.equal(days.at(-1).date,'2027-03-07');assert.equal(days.at(-1).kind,'exam');
-assert.equal(ids.length,50);assert.equal(new Set(ids).size,50);assert.ok(ids.slice(0,8).every(id=>/^(g|inst)/.test(id)));assert.equal(ids[0],'gpodc');
+assert.equal(ids.length,50);assert.equal(new Set(ids).size,50);assert.ok(ids.slice(0,8).every(id=>/^(g|inst)/.test(id)));assert.equal(ids[0],'gpodc');assert.ok(ids.indexOf('adorg')<ids.indexOf('adppp'));assert.ok(ids.indexOf('ptint')<ids.indexOf('cf145'));
 const s=api.stages('gpodc');assert.equal(s[0].key,'video-planejamento');assert.equal(s[0].done,true);assert.equal(s[1].key,'theo');
 const laws=api.stages('inst4077');assert.equal(laws[0].action,'law');assert.equal(laws[1].key,'theo');
 const pick=api.selection('gpodc',true);assert.ok(pick.train.length);assert.ok(pick.fix.length);assert.equal(new Set([...pick.train,...pick.fix]).size,pick.train.length+pick.fix.length);
@@ -25,9 +25,10 @@ for(const q of [...pick.train,...pick.fix]){const v=ctx.QB[q];assert.ok(v&&!v.an
 for(let i=1;i<=3;i++)assert.ok(api.set('plano-q-gpodc-treino'+i).qs.length<=5);
 assert.ok(api.set('plano-q-gpodc-fix').qs.every(q=>!pick.train.includes(q)));assert.equal(api.set('plano-q-inexistente-fix'),null);
 const before=JSON.stringify(pick);store.set('bu3-log',pick.train.map(q=>({q})));assert.equal(JSON.stringify(api.selection('gpodc')),before);
-assert.match(api.home(),/Meu Plano Diário/);assert.match(api.home(),/Continuar estudo|Aprofundar com Theo/);assert.match(api.home(),/Ver todas as tarefas/);assert.equal(api.nextStage(days[0]).step.key,'theo');assert.match(html,/bu-daily-legacy/);api.page();assert.match(ctx.page,/Calendário completo/);assert.match(ctx.page,/07\/03/);
+assert.match(api.home(),/Meu Plano Diário/);assert.match(api.home(),/Resolver questões/);assert.equal(api.essential(days[0]).id,'gpodc');assert.equal(api.essential(days[0]).hasPractice,true);assert.equal(api.essential(days[0]).done,false);assert.ok(days.filter(d=>d.kind==='study').every(d=>api.essential(d).id===d.ids[0]));assert.match(api.home(),/Ver todas as tarefas/);assert.equal(api.nextStage(days[0]).step.key,'theo');assert.match(html,/bu-daily-legacy/);api.page();assert.match(ctx.page,/Calendário completo/);assert.match(ctx.page,/07\/03/);
 listeners.click({target:{closest:()=>({dataset:{dailyOpen:'gpodc',dailyStage:'review'}})}});assert.equal(ctx.lastRoute,'revisoes');
 listeners.change({target:{dataset:{dailyCheck:'gpodc',dailyStage:'theo'},checked:true}});assert.equal(store.get('bu3-plano-diario-v1:gpodc:theo'),true);assert.deepEqual(store.get('bu3-st-unrelated'),{sent:{q:2}});assert.equal(store.get('bu3-trilha-dpe-v1').cf1.lido,true);
+const firstTrain=api.set('plano-q-gpodc-treino1');store.set('bu3-st-plano-q-gpodc-treino1',{sent:Object.fromEntries(firstTrain.qs.map(q=>[q,0])),fin:true});assert.equal(api.essential(days[0]).done,true);assert.match(api.home(),/Foco mínimo realizado/);assert.equal(api.stages('gpodc').find(x=>x.key==='fix').done,false);
 const fix=api.set('plano-q-gpodc-fix');store.set('bu3-st-plano-q-gpodc-fix',{sent:Object.fromEntries(fix.qs.map(q=>[q,0])),fin:false});assert.equal(api.stages('gpodc').find(x=>x.key==='fix').done,false);store.get('bu3-st-plano-q-gpodc-fix').fin=true;assert.equal(api.stages('gpodc').find(x=>x.key==='fix').done,true);
 assert.match(html,/plano-q-.*fix.*S\.mode='final'/);assert.match(fs.readFileSync(path.join(root,'sync-privado.js'),'utf8'),/plano-diario-v1:\.\*/);
 console.log('OK: 70 dias, 50 tópicos únicos, prioridades, vídeo antes de Theo, lei sem vídeo, FCC elegível, treino/fixação distintos, roteiro e calendário, salvamento e preservação do histórico, gabarito final.');
