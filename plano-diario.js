@@ -6,7 +6,11 @@ global.BUDailyInit=function({BU_CICLO_SEMANAS,BU_CICLO_AULA_NOME,BU_CICLO_LEI_AP
  vidStudyDone,buCicloAulas,buTrilhaLabel,esc,srsDue,today,pageWrap,buGuideOpen,buCicloLeiRota,toast,dlg,closeDlg,go,openQuiz}){
 const START='2026-12-28', EXAM='2027-03-07', FIRST_END='2027-02-13';
 const KEY='bu3-plano-diario-v1:';
-const priority=['gpodc','instcf','gmod','instlc80a','gpess','instlc01','gqual','inst4077','gorc','instlc80b','gproc','inst1762','gmat','instce','instec45','instec80','ptint'];
+// Mantém as oito primeiras datas; alterna específicas e gerais de maior retorno.
+const priority=['gpodc','instcf','gmod','instlc80a','gpess','instlc01','gqual','inst4077',
+ 'ptint','adorg','instlc80b','gproc','cf5','ptsint','adatos','gorc','jfund','cf37','adlic1','ptcoes',
+ 'inst1762','adlic2','cf59','jigual','adlic4','gmat','ptpont','instce','adlic3','cf18','instec45','ptver',
+ 'adlic5','jinc','instec80','cf70','adctrl','cf6','adserv','cf12','cf14','cf1','cf44','cf76','cf92','cf163','adppp','cf34','cf145','cf170'];
 const weekdays=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const weekday=d=>new Date(d+'T12:00:00Z').getUTCDay();
 const inc=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
@@ -91,15 +95,17 @@ function reviewText(row){
  const due=srsDue().length;return '<div class="bu-daily-review"><b>Revisão e retenção</b><p class="mut">Revise as questões vencidas ('+due+'), erros e acertos inseguros. Caminhe pelos assuntos da semana, sem acumular tarefas.</p><button class="sm" data-go="revisoes">Revisões</button> <button class="sm" data-go="erros">Caderno de erros</button><label><input type="checkbox" data-daily-check="'+row.date+'" data-daily-stage="revisao" '+(flag(row.date,'revisao')?'checked':'')+'> Revisão do dia feita</label></div>';
 }
 const names={study:'Conteúdo e prática',review:'Revisão semanal / recuperar pendências',mock:'Simulado completo · 60 questões / 3h',correction:'Correção do simulado',reinforce:'Bateria dirigida e correção',final:'Revisão final por matéria',light:'Revisão leve e preparação',exam:'Dia da prova'};
-function day(row){
+function day(row,showFocus=true){
  if(!row)return '<p class="mut">Planejamento encerrado em 07/03/2027.</p>';
  let body='<h3>'+label(row.date)+' · '+names[row.kind]+'</h3>';
- if(row.kind==='study'){body+=row.ids.map((id,i)=>(i?'<p class="mut">Segundo assunto: faça apenas se tiver tempo; pode continuar em outro dia.</p>':'')+topic(id,i===0)).join('');}
+ if(row.kind==='study'){body+=(showFocus?focusCard(row):'')+row.ids.map((id,i)=>(i?'<p class="mut">Segundo assunto: faça apenas se tiver tempo; pode continuar em outro dia.</p>':'')+topic(id,i===0)).join('');}
  else if(row.kind==='exam')return body+'<p>Prova DPE-AM · confira local, horário e documentos conforme convocação oficial.</p>';
+ else if(row.kind==='review')body+='<p>Treino misto curto: escolha 10 questões no Modo Aprovação, corrija e pare. Não some uma missão extra se já fez a prática de hoje.</p><button class="sm" data-go="aprovacao">Modo Aprovação</button>';
  else if(row.kind==='mock')body+='<p>Resolva um simulado liberado sem ajuda. Reserve 3 horas e registre o resultado.</p><button class="btn" data-go="simulados">Escolher simulado liberado</button>';
  else if(row.kind==='correction')body+='<p>Abra o resultado do último simulado. Identifique erro de conceito, interpretação ou desatenção e refaça as dúvidas.</p><button class="btn" data-go="simulados">Abrir resultados</button>';
  else if(row.kind==='light')body+='<p>Revise apenas macetes e pontos inseguros; organize a documentação e preserve o descanso.</p>';
  else if(row.ids.length)body+='<p>Escolha 20–30 questões elegíveis dos tópicos abaixo, priorizando erros e acertos inseguros. Não force a quantidade se houver lacuna.</p>'+row.ids.map(id=>{const f=buGuideFind(id);return '<div class="bu-daily-review-topic"><b>'+esc(f.b[1])+'</b><button class="sm" data-go="trilha/'+f.g.id+'/'+id+'">Abrir tópico</button></div>'}).join('');
+ if(row.date==='2027-03-01')body+='<p class="mut">DPE-PB: consulte a <a href="https://www.concursosfcc.com.br/concursos/dpepb126/index.html" target="_blank" rel="noopener noreferrer">FCC</a> quando o caderno e o gabarito preliminar saírem. Use apenas temas do edital DPE-AM e substitua a revisão prevista, sem somar tarefas.</p>';
  if(row.kind!=='study'&&row.kind!=='review')body+='<label class="bu-daily-finish"><input type="checkbox" data-daily-check="'+row.date+'" data-daily-stage="atividade" '+(flag(row.date,'atividade')?'checked':'')+'> Atividade principal concluída</label>';
  return body+reviewText(row);
 }
@@ -113,25 +119,36 @@ function nextStage(row){
  }
  return null;
 }
+// Foco reverso: uma rodada existente (até 5 questões) e teoria sob demanda.
+ // A conclusão do foco não altera o progresso completo nem afirma domínio do tópico.
+function essential(row){
+ if(!row||row.kind!=='study'||!row.ids.length)return null;
+ const id=row.ids[0],ss=stages(id),base=ss.filter(s=>!s.blocked&&['video','law','theory'].includes(s.action)),
+  practice=ss.filter(s=>!s.blocked&&/^treino[123]$/.test(s.key)),done=practice.some(s=>s.done);
+ const theory=base.find(s=>!s.done)||base[0],quiz=practice.find(s=>!s.done);
+ return {id,theory,quiz,done:practice.length?done:base.some(s=>s.done),hasPractice:!!practice.length};
+}
+function focusCard(row){
+ const f=essential(row),info=f&&buGuideFind(f.id);if(!info)return '';
+ const button=(s,label,klass)=>s?'<button type="button" class="'+klass+'" data-daily-open="'+esc(f.id)+'" data-daily-stage="'+esc(s.key)+'">'+label+'</button>':'';
+ return '<div class="bu-daily-focus"><small>'+esc(label(row.date))+' · foco essencial</small><h3>'+esc(info.b[1])+'</h3>'+
+ '<p>'+esc(info.b[2])+' prioridade pedagógica · um tópico por vez. '+(f.done?'Foco mínimo realizado. Revise seus erros; o restante é opcional.':f.hasPractice?'Resolva até 5 questões e corrija. Consulte somente a teoria necessária.':'Sem bateria liberada neste tópico: faça uma sessão de teoria.')+'</p>'+
+ (!f.done?(f.hasPractice?button(f.quiz,'Resolver questões ›','btn')+button(f.theory,'Consultar teoria','sm'):button(f.theory,'Continuar estudo ›','btn')):'<button class="sm" data-go="erros">Revisar meus erros</button>')+
+ '</div>';
+}
 function home(){
  const days=schedule(),date=today(),row=days.find(r=>r.date===(date<START?START:date>EXAM?EXAM:date));
  const pending=days.filter(r=>r.date<date&&r.kind==='study'&&nextStage(r));
  // Hoje é o cronograma oficial do painel. Se houver pendência, oferece retorno explícito, sem competir com ele.
- const next=nextStage(row),f=next&&buGuideFind(next.id);
- let content;
- if(next&&f){
-  const step=next.step,pct=Math.round(100*next.done/Math.max(1,next.total));
-  content='<div class="bu-daily-focus"><small>'+esc(label(row.date))+' · '+esc(f.g.nome)+'</small><h3>'+esc(f.b[1])+'</h3><p><b>'+esc(step.title)+'</b> · '+esc(step.note)+'</p><div class="bu-daily-meter"><progress max="'+Math.max(1,next.total)+'" value="'+next.done+'" aria-label="Progresso do assunto"></progress><small>'+next.done+'/'+next.total+' etapas · '+pct+'%</small></div><button type="button" class="btn" data-daily-open="'+esc(next.id)+'" data-daily-stage="'+esc(step.key)+'">'+(step.action==='theo'?'Aprofundar com Theo':'Continuar estudo')+' ›</button></div>';
- }else if(row.kind==='study')content='<p class="bu-daily-focus"><b>Etapas disponíveis de hoje concluídas.</b> Revise seus erros ou avance pelo mapa.</p>';
- else content=day(row);
- if(row.kind==='study')content+='<details class="bu-daily-all"><summary>Ver todas as tarefas e revisão do dia</summary>'+day(row)+'</details>';
- if(pending.length)content+='<div class="bu-daily-pending"><small>'+pending.length+' dia(s) com tarefas anteriores pendentes</small><button type="button" class="sm" data-daily-date="'+pending[0].date+'">Retomar pendência ›</button></div>';
+ let content=row.kind==='study'?focusCard(row):day(row);
+ if(row.kind==='study')content+='<details class="bu-daily-all"><summary>Ver todas as tarefas e revisão do dia</summary>'+day(row,false)+'</details>';
+ if(pending.length)content+='<details class="bu-daily-all"><summary>Retomar assuntos anteriores (opcional)</summary><div class="bu-daily-pending"><small>'+pending.length+' dia(s) com etapas complementares; não acumule como obrigação.</small><button type="button" class="sm" data-daily-date="'+pending[0].date+'">Retomar ›</button></div></details>';
  return '<section class="card bu-daily bu-daily-home" id="bu-meu-plano-diario"><header><div><h2>Meu Plano Diário</h2><small>DPE-AM · prova em 07/03/2027</small></div><button class="sm" data-go="meu-plano-diario">Mapa completo ›</button></header>'+content+'</section>';
 }
 function page(){
  const days=schedule(),date=selected(),row=days.find(r=>r.date===date);
  let weeks='';for(let i=0;i<days.length;i+=7){const group=days.slice(i,i+7);weeks+='<details class="bu-daily-week" '+(group.some(d=>d.date===date)?'open':'')+'><summary>'+label(group[0].date)+' a '+label(group.at(-1).date)+'</summary>'+group.map(d=>'<button class="bu-daily-date" type="button" data-daily-date="'+d.date+'" aria-current="'+(d.date===date?'date':'false')+'"><b>'+label(d.date)+'</b><span>'+esc(d.kind==='study'?d.ids.map(id=>buGuideFind(id)?.b[1]).join(' + '):names[d.kind])+'</span></button>').join('')+'</details>'}
- pageWrap('','Meu Plano Diário','<section class="card bu-daily"><header><div><h2>Seu mapa até a prova</h2><small>Primeira passagem até 13/02 · simulados e revisão até 06/03</small></div><button class="sm" data-daily-date="'+(today()<START?START:today()>EXAM?EXAM:today())+'">Hoje</button></header><p class="mut">Prioridades: Administração e legislação DPE; os outros tópicos seguem os ciclos existentes. As datas são orientativas. Use o progresso já registrado e avance no seu ritmo.</p><label>Escolher dia <input type="date" id="bu-daily-date" min="'+START+'" max="'+EXAM+'" value="'+date+'"></label><div id="bu-daily-selected">'+day(row)+'</div></section><section class="card bu-daily"><h2>Calendário completo</h2>'+weeks+'</section>');
+ pageWrap('','Meu Plano Diário','<section class="card bu-daily"><header><div><h2>Seu mapa até a prova</h2><small>Primeira passagem até 13/02 · simulados e revisão até 06/03</small></div><button class="sm" data-daily-date="'+(today()<START?START:today()>EXAM?EXAM:today())+'">Hoje</button></header><p class="mut">Prioridades: Administração, legislação DPE e tópicos centrais das demais matérias. Um assunto principal por dia; complementos são opcionais. Domingos: treino curto e revisão. As datas são orientativas; retome no seu ritmo.</p><label>Escolher dia <input type="date" id="bu-daily-date" min="'+START+'" max="'+EXAM+'" value="'+date+'"></label><div id="bu-daily-selected">'+day(row)+'</div></section><section class="card bu-daily"><h2>Calendário completo</h2>'+weeks+'</section>');
 }
 function refresh(){if(location.hash==='#meu-plano-diario')page();else if(!location.hash||location.hash==='#home')homeRender()}
 function homeRender(){const el=document.getElementById('bu-meu-plano-diario');if(el)el.outerHTML=home()}
@@ -158,7 +175,7 @@ if(typeof document!=='undefined'){
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-daily-open],[data-daily-date]');if(!b)return;if(b.dataset.dailyOpen)open(b.dataset.dailyOpen,b.dataset.dailyStage);else{chosenDate=b.dataset.dailyDate;if(location.hash!=='#meu-plano-diario'){go('meu-plano-diario');return}page();document.getElementById('bu-daily-selected')?.scrollIntoView({block:'start'})}});
  document.addEventListener('change',e=>{const b=e.target;if(b.id==='bu-daily-date'){if(b.value>=START&&b.value<=EXAM){chosenDate=b.value;page()}return}if(!b.dataset?.dailyCheck)return;if(!checked(b.dataset.dailyCheck,b.dataset.dailyStage,b.checked)){b.checked=!b.checked;return toast('Não foi possível salvar.')}refresh()});
 }
-return {home,page,set,calendar,select,stages,schedule,selection,nextStage};
+return {home,page,set,calendar,select,stages,schedule,selection,nextStage,essential};
 };
 })(typeof window!=='undefined'?window:globalThis);
 
