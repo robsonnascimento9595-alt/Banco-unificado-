@@ -69,3 +69,13 @@ Fonte candidata de terceiro: https://pt.scribd.com/document/969371210/gabarito-D
 Qconcursos: DPE-BA 2026, Constitucional 15/100, Penal 10/100 e Direitos Humanos 8/100: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2026-dpe-ba-defensor-a-publico-a-p1
 DPE-RS 2025, Penal 14/100, Constitucional 11/100 e Civil 11/100; interpretação de textos 6%, coesão e coerência 3% e DPE-RS 3%: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2025-dpe-rs-defensor-publico
 São classificações da plataforma em provas de ingresso na carreira de defensor. Não demonstram tendência temporal nem espelham necessariamente o cargo-alvo da DPE-AM.
+
+
+## TRT-6 2025 — Técnico Judiciário, Área Administrativa
+Caderno F06 tipo 005, 60 objetivas e redação, 17 páginas: https://opengabarito.com.br/provas/fcc-2025-trt-6-regiao-pe-tecnico-judiciario-area-administrativa (download/caderno).
+Espelho de gabarito tipo 5: https://arquivos.qconcursos.com/prova/arquivo_gabarito/128058/fcc-2025-trt-6-regiao-pe-tecnico-judiciario-area-administrativa-gabarito.pdf — PUBLICAÇÃO PRELIMINAR, 17/02/2025.
+FCC: https://www.concursosfcc.com.br/concursos/trt6r124/index.html lista divulgação de gabaritos e provas, cujo link aponta ao portal do candidato; chave definitiva integral não exibida.
+O lote fcc-trt-6-2025-f06-t005 consta nos metadados de dados/banco.json com gabarito preliminar; não duplicar. Não foram auditadas todas as respostas nem os demais arquivos. Conferir chave definitiva, corte e permissões antes de qualquer atualização.
+## Indício de cobertura: Defensoria na Constituição
+TEC, consulta em 01/01/2027: objetivas FCC de 2025 e 2026, assunto “A Defensoria Pública na CF/1988”: 3 questões, sem filtro de cargo ou escolaridade, incluindo anuladas e desatualizadas. Caderno: https://www.tecconcursos.com.br/questoes/cadernos/113063639 (3 questões, nenhuma resolvida na criação).
+Os resultados refletem a classificação e o acervo da plataforma; não demonstram tendência temporal nem incidência futura. Cruzar com a matriz e os lotes, sem inferir ausência no Banco.
