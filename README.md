@@ -27,5 +27,5 @@ O ambiente inicia uma prévia local e lê as [instruções do projeto](GEMINI.md
 - Testes: `node ferramentas/teste-prancha-qr.cjs`, `node ferramentas/teste-prancha-salva.cjs` e `node ferramentas/teste-prancha-latencia.cjs` (sinalização e WebRTC simulados, incluindo perda e reordenação de pacotes).
 
 ### Controle remoto de questões
-- O app abre no modo **Questões**: selecione A–E, elimine/restaure uma letra, informe certeza/dúvida/chute, confirme, deslize o dedo na área Rolagem para mover a questão, toque na barra de zoom (ou use A−/A+) para ajustar o tamanho do texto e avance/volte. A seleção não confirma automaticamente. A última questão não encerra o simulado pelo controle.
+- O app abre no modo **Questões**: selecione A–E, elimine/restaure uma letra, informe certeza/dúvida/chute, confirme, deslize o dedo na área Rolagem que ocupa toda a metade direita inferior da tela para mover a questão, toque na barra de zoom (ou use A−/A+) para ajustar o tamanho do texto e avance/volte. A seleção não confirma automaticamente. A última questão não encerra o simulado pelo controle.
 - Os botões usam as funções do Banco, com feedback do tablet. Cada ação é um comando confiável e vinculado à questão visível; não há envio de rabiscos, gabarito nem enunciado. **Caneta** continua disponível como modo alternativo na mesma conexão.

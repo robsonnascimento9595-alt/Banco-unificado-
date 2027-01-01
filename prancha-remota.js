@@ -104,10 +104,14 @@ body[data-prancha-phone] .is-connected #prancha-controls{display:flex;flex-direc
 #prancha-controller .control-confirm:disabled{background:#bd8b68!important;color:white!important}
 #prancha-controller #prancha-control-note{font-size:12px;text-align:center;margin:0;color:#765b48;min-height:16px}
 #prancha-controller .control-row{display:flex;flex-direction:column;gap:5px}
-#prancha-controller .control-tools{display:grid;gap:8px;grid-template-columns:1fr 1fr;align-items:stretch}
+#prancha-controller>.control-summary,#prancha-controller>.control-row,#prancha-controller>.control-confirm{flex-shrink:0}
+#prancha-controller .control-tools{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;flex:1 0 auto;min-height:0}
+#prancha-controller .control-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+#prancha-controller .control-side .control-nav{grid-template-columns:1fr}
+#prancha-controller #prancha-control-note:empty{display:none}
 #prancha-controller .control-tools button{font-size:20px!important;min-height:38px}
-#prancha-control-scroll{flex:1;min-height:88px;border:1px solid #bd8b68;border-radius:10px;background:#ebdac7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:none;user-select:none;cursor:ns-resize;text-align:center;padding:8px;color:#563a29;font-size:12px}
-#prancha-control-scroll strong{font-size:25px;line-height:1}
+#prancha-control-scroll{min-width:0;min-height:180px;align-self:stretch;border:1px solid #bd8b68;border-radius:10px;background:#ebdac7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:none;user-select:none;cursor:ns-resize;text-align:center;padding:8px;color:#563a29;font-size:12px}
+#prancha-control-scroll strong{font-size:36px;line-height:1}#prancha-control-scroll .scroll-title{font-weight:700;font-size:15px}
 #prancha-control-scroll.dragging{background:#e7bf9c}
 #prancha-control-scroll[aria-disabled="true"]{opacity:.5;cursor:default}
 #prancha-zoom-track{width:100%;min-width:0;min-height:30px;accent-color:#c66f3b;touch-action:pan-y;margin:0}
@@ -141,9 +145,14 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
  <div class="control-row"><h3>Eliminar / restaurar alternativa</h3><div class="control-grid" aria-label="Eliminar alternativas">${['A','B','C','D','E'].map((l,k)=>`<button class="control-cut" data-ctrl="cut" data-value="${k}" aria-label="Eliminar alternativa ${l}" aria-pressed="false">× ${l}</button>`).join('')}</div></div>
  <div class="control-row"><h3>Nível de confiança</h3><div class="control-grid control-three"><button data-ctrl="confidence" data-value="certeza" aria-pressed="false">Certeza</button><button data-ctrl="confidence" data-value="duvida" aria-pressed="false">Dúvida</button><button data-ctrl="confidence" data-value="chute" aria-pressed="false">Chute</button></div></div>
  <button data-ctrl="confirm" class="control-confirm">Confirmar resposta</button>
- <div class="control-tools"><div class="control-row"><h3>Rolagem</h3><div id="prancha-control-scroll" role="region" aria-label="Deslize o dedo para cima ou para baixo para rolar a questão" aria-disabled="true"><strong aria-hidden="true">↕</strong><span>Deslize o dedo</span></div></div><div class="control-row"><h3>Zoom do texto</h3><div class="control-zoom-buttons"><button data-ctrl="zoom-out" aria-label="Diminuir texto">A−</button><button data-ctrl="zoom-in" aria-label="Aumentar texto">A+</button></div><input id="prancha-zoom-track" type="range" min="14" max="24" step="1" value="17" aria-label="Tamanho do texto no tablet" disabled><output id="prancha-zoom-value" for="prancha-zoom-track">100%</output></div></div>
- <div class="control-grid control-two control-nav"><button data-ctrl="prev">‹ Anterior</button><button data-ctrl="next">Próxima ›</button></div>
- <p id="prancha-control-note" role="status"></p>
+ <div class="control-tools">
+  <div class="control-side">
+   <div class="control-row"><h3>Zoom do texto</h3><div class="control-zoom-buttons"><button data-ctrl="zoom-out" aria-label="Diminuir texto">A−</button><button data-ctrl="zoom-in" aria-label="Aumentar texto">A+</button></div><input id="prancha-zoom-track" type="range" min="14" max="24" step="1" value="17" aria-label="Tamanho do texto no tablet" disabled><output id="prancha-zoom-value" for="prancha-zoom-track">100%</output></div>
+   <div class="control-grid control-nav"><button data-ctrl="prev">‹ Anterior</button><button data-ctrl="next">Próxima ›</button></div>
+   <p id="prancha-control-note" role="status"></p>
+  </div>
+  <div id="prancha-control-scroll" role="region" aria-label="Deslize o dedo para cima ou para baixo para rolar a questão" aria-disabled="true"><strong aria-hidden="true">↕</strong><span class="scroll-title">Rolagem</span><span>Deslize o dedo</span></div>
+ </div>
 </div>
 <div id="prancha-toolbar" role="toolbar" aria-label="Ferramentas da mesa">
 <button data-mode="mouse" title="Mouse" aria-label="Mouse">↖</button><button data-mode="pen" class="on" title="Caneta" aria-label="Caneta">✎</button><button data-mode="high" title="Marca-texto" aria-label="Marca-texto">▰</button><button data-mode="erase" title="Borracha" aria-label="Borracha">⌫</button>
