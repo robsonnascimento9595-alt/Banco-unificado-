@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('prancha-remota.js','utf8');
 const snippet=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+const distance=snippet(html,'/* Modo Distância. A escala','/* ---------- conjuntos');
 const adapter=snippet(html,'let buControleKey=','// END CONTROLE QUESTOES');
 const original=snippet(html,'function snap(qi){','function undo(qi)')+snippet(html,'function toggleCut(qi,k){','let sw=null');
 let calls=[],selectedClass=-1;
@@ -10,11 +11,13 @@ const alts=Array.from({length:5},(_,k)=>({dataset:{k:String(k)},classList:{toggl
 const sc={scrollTop:0},m={querySelector:s=>s==='.qcard'?{}:null,querySelectorAll:()=>alts,parentElement:null,scrollHeight:100,clientHeight:100};
 const dlg={hidden:true};
 const s={ans:{},sent:{},cut:{},conf:{},confSent:{},hist:{},us:{},vx:{},mk:{},sk:{},cur:0,tab:'q',mode:'final',fin:false};
-const env={window:{},S:s,SET:{qs:['q1','q2'],kind:'cust'},QB:{q1:{o:['a','b','c','d','e']},q2:{o:['a','b','c','d','e']}},route:'teste',innerHeight:700,CONFIANCA_Q:{certeza:'Certeza',duvida:'Dúvida',chute:'Chute'},P:'bu3-',LS:{get:()=>17},leiAnot:{refresh(){calls.push('refresh')}},document:{querySelector:()=>null,body:{},scrollingElement:sc},$:id=>id==='qm'?m:id==='dlg'?dlg:null,
+const preferences={},styles={},rootClasses=new Set();
+const env={window:{},S:s,SET:{qs:['q1','q2'],kind:'cust'},QB:{q1:{o:['a','b','c','d','e']},q2:{o:['a','b','c','d','e']}},route:'teste',innerHeight:700,CONFIANCA_Q:{certeza:'Certeza',duvida:'Dúvida',chute:'Chute'},P:'bu3-',LS:{get:(k,d)=>preferences[k]??(k==='bu3-fs'?17:d),set:(k,v)=>preferences[k]=v},leiAnot:{refresh(){calls.push('refresh')}},document:{querySelector:()=>null,querySelectorAll:()=>[],body:{},scrollingElement:sc,documentElement:{classList:{toggle(n,on){if(on)rootClasses.add(n);else rootClasses.delete(n)}},style:{setProperty(k,v){styles[k]=v}}}},buRailSet(){},buQuestaoAjustar(){},requestAnimationFrame:f=>f(),INK:null,$:id=>id==='qm'?m:id==='dlg'?dlg:null,
  canCorrect:()=>true,save:()=>calls.push('save'),questao:()=>calls.push('questao'),toast:t=>calls.push(t),getComputedStyle:()=>({overflowY:'visible'}),
  act(a,b){calls.push(a);const qi=env.SET.qs[s.cur];if(a==='conf-q')s.conf[qi]=b.dataset.conf;else if(a==='send'){s.sent[qi]=s.ans[qi];s.confSent[qi]=s.conf[qi]}else if(a==='prev')s.cur--;else if(a==='next')s.cur++;}};
-vm.createContext(env);vm.runInContext(adapter+'\n'+original,env);
+vm.createContext(env);vm.runInContext(distance+'\n'+adapter+'\n'+original,env);
 const api=env.window.BUQuestionRemote;let state=api.state(),token=state.token;
+assert.equal(state.distance,0);assert.equal(rootClasses.has('bu-distance'),false);
 assert.equal(state.selected,null);assert.equal(state.canConfirm,false);
 assert.equal(api.action(token,'confirm',1),false);
 assert.equal(api.action(token,'select',1),true);assert.equal(s.ans.q1,1);assert.equal(selectedClass,1);assert.equal(api.state().confirmed,false);
@@ -42,7 +45,7 @@ const block=snippet(js,'let controlMode=','// END CONTROLE REMOTO');
 const elem=()=>({textContent:'',classList:{toggle(){}},setAttribute(){},setPointerCapture(){},disabled:false});
 function harness(phone,api){
  let outgoing=[],el={},pending,frame,received=[];
- const b=[...['select','cut'].flatMap(a=>Array.from({length:5},(_,i)=>({dataset:{ctrl:a,value:''+i},...elem()}))),...['certeza','duvida','chute'].map(v=>({dataset:{ctrl:'confidence',value:v},...elem()})),...['confirm','prev','next','zoom-in','zoom-out','scroll-up','scroll-down'].map(ctrl=>({dataset:{ctrl},...elem()}))];
+ const b=[...['select','cut'].flatMap(a=>Array.from({length:5},(_,i)=>({dataset:{ctrl:a,value:''+i},...elem()}))),...['certeza','duvida','chute'].map(v=>({dataset:{ctrl:'confidence',value:v},...elem()})),...['confirm','prev','next','zoom-in','zoom-out','distance-toggle','scroll-up','scroll-down'].map(ctrl=>({dataset:{ctrl},...elem()}))];
  const box={phone,connected:true,p:{hidden:true,querySelectorAll:()=>b},window:{BUQuestionRemote:api},localStorage:{getItem(){return null}},$:id=>el[id]??=elem(),send:d=>(outgoing.push(JSON.parse(JSON.stringify(d))),true),sync(){},setTimeout:f=>(pending=f,1),clearTimeout(){pending=null},requestAnimationFrame:f=>(frame=f,1),cancelAnimationFrame(){frame=null},resetGesture(){}};
  vm.createContext(box);vm.runInContext(block+'\nthis.test={sendControlState,takeControlState,requestControl,receiveControl,clearControl};',box);
  return {t:box.test,outgoing,b,el,runTimeout:()=>pending?.(),runFrame:()=>{const f=frame;frame=null;f?.()}};
@@ -68,5 +71,27 @@ tablet.t.receiveControl({type:'control-scroll',token:api.state().token,delta:999
 track.value='23';track.oninput();assert.equal(phone.el['prancha-zoom-value'].textContent,'135%');track.onchange();
 const zoom=phone.outgoing.pop();assert.equal(zoom.action,'zoom-to');assert.equal(zoom.value,23);
 tablet.t.receiveControl(zoom);phone.t.takeControlState(tablet.outgoing.pop());
+// Distance mode uses a separate local preference and exact percentages, without
+// resetting the question token or modifying the underlying normal font setting.
+const currentToken=api.state().token,priorAnswer=s.ans.q2;
+phone.t.requestControl('distance-toggle');tablet.t.receiveControl(phone.outgoing.pop());phone.t.takeControlState(tablet.outgoing.pop());
+assert.equal(api.state().distance,200);assert.equal(api.state().token,currentToken);
+assert.equal(rootClasses.has('bu-distance'),true);assert.equal(styles['--bu-distance-font'],'34px');
+assert.equal(track.min,'150');assert.equal(track.max,'250');assert.equal(track.step,'25');assert.equal(track.value,'200');
+track.value='250';track.oninput();assert.equal(phone.el['prancha-zoom-value'].textContent,'250%');track.onchange();
+const distanceZoom=phone.outgoing.pop();assert.equal(distanceZoom.action,'distance-to');assert.equal(distanceZoom.value,250);
+tablet.t.receiveControl(distanceZoom);phone.t.takeControlState(tablet.outgoing.pop());
+assert.equal(api.state().distance,250);assert.equal(styles['--bu-distance-font'],'42.5px');
+assert.equal(phone.b.find(b=>b.dataset.ctrl==='zoom-in').disabled,true);
+assert.equal(api.action(currentToken,'distance-to',300),false);
+assert.equal(api.action(currentToken,'distance-to',151),false);
+phone.t.requestControl('zoom-out');tablet.t.receiveControl(phone.outgoing.pop());phone.t.takeControlState(tablet.outgoing.pop());
+assert.equal(api.state().distance,225);assert.equal(api.state().selected,priorAnswer);
+phone.t.requestControl('distance-toggle');tablet.t.receiveControl(phone.outgoing.pop());phone.t.takeControlState(tablet.outgoing.pop());
+assert.equal(api.state().distance,0);assert.equal(rootClasses.has('bu-distance'),false);
+assert.equal(track.max,'24');assert.equal(api.state().font,17);
+assert.equal(preferences['bu-distance-v1'].percent,225);
+assert.equal(api.action(currentToken,'distance-to',200),false);
+assert.equal(api.state().selected,priorAnswer);
 assert.match(js,/id="prancha-control-scroll"/);assert.match(js,/type="range"/);assert.match(js,/data-ctrl="zoom-in"/);assert.match(js,/prancha-tab-draw/);
-console.log('OK: seleção separada da confirmação, corte/restauração, confiança, zoom, rolagem, limites, rejeição de comando antigo, confirmação da seleção visível e feedback confiável (DOM/rede simulados).');
+console.log('OK: seleção separada da confirmação, corte/restauração, confiança, zoom, rolagem, modo distância, persistência da preferência, limites, rejeição de comando antigo, confirmação da seleção visível e feedback confiável (DOM/rede simulados).');

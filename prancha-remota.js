@@ -147,7 +147,7 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
  <button data-ctrl="confirm" class="control-confirm">Confirmar resposta</button>
  <div class="control-tools">
   <div class="control-side">
-   <div class="control-row"><h3>Zoom do texto</h3><div class="control-zoom-buttons"><button data-ctrl="zoom-out" aria-label="Diminuir texto">A−</button><button data-ctrl="zoom-in" aria-label="Aumentar texto">A+</button></div><input id="prancha-zoom-track" type="range" min="14" max="24" step="1" value="17" aria-label="Tamanho do texto no tablet" disabled><output id="prancha-zoom-value" for="prancha-zoom-track">100%</output></div>
+   <div class="control-row"><h3>Zoom do texto</h3><button type="button" data-ctrl="distance-toggle" aria-pressed="false">Modo Distância</button><div class="control-zoom-buttons"><button data-ctrl="zoom-out" aria-label="Diminuir texto">A−</button><button data-ctrl="zoom-in" aria-label="Aumentar texto">A+</button></div><input id="prancha-zoom-track" type="range" min="14" max="24" step="1" value="17" aria-label="Tamanho do texto no tablet" disabled><output id="prancha-zoom-value" for="prancha-zoom-track">100%</output></div>
    <div class="control-grid control-nav"><button data-ctrl="prev">‹ Anterior</button><button data-ctrl="next">Próxima ›</button></div>
    <p id="prancha-control-note" role="status"></p>
   </div>
@@ -179,7 +179,7 @@ let controlMode='control',controlState=null,controlPending=0,controlSeq=0,contro
 let controlScrollGesture=null,controlScrollFrame=0,controlScrollDelta=0,controlScrollToken=null;
 const controlScrollReady=()=>phone&&connected&&controlState&&!controlPending&&controlMode==='control';
 const scrollSurface=$('prancha-control-scroll'),zoomTrack=$('prancha-zoom-track'),zoomValue=$('prancha-zoom-value');
-function showZoom(v){zoomValue.textContent=Math.round(v/17*100)+'%';zoomTrack.setAttribute('aria-valuetext',zoomValue.textContent)}
+function showZoom(v){zoomValue.textContent=(controlState?.distance?v:Math.round(v/17*100))+'%';zoomTrack.setAttribute('aria-valuetext',zoomValue.textContent)}
 function clearControlScroll(){
  if(controlScrollFrame)cancelAnimationFrame(controlScrollFrame);
  controlScrollFrame=0;controlScrollDelta=0;controlScrollToken=null;controlScrollGesture=null;
@@ -212,13 +212,15 @@ scrollSurface.onpointerup=e=>{
 };
 scrollSurface.onpointercancel=scrollSurface.onlostpointercapture=e=>{if(controlScrollGesture?.id===e.pointerId)clearControlScroll()};
 zoomTrack.oninput=()=>showZoom(Number(zoomTrack.value));
-zoomTrack.onchange=()=>{if(controlScrollReady())requestControl('zoom-to',Number(zoomTrack.value));else updateControl()};
+zoomTrack.onchange=()=>{if(controlScrollReady())requestControl(controlState?.distance?'distance-to':'zoom-to',Number(zoomTrack.value));else updateControl()};
 try{if(localStorage.getItem('bu-mesa-modo-v1')==='draw')controlMode='draw'}catch{}
 function updateControl(){
  if(!phone)return;
  const c=controlState,enabled=connected&&!!c&&!controlPending;
  scrollSurface.setAttribute('aria-disabled',String(!enabled));if(!enabled)clearControlScroll();
- zoomTrack.disabled=!enabled;zoomTrack.value=String(c?.font||17);showZoom(Number(zoomTrack.value));
+ const distance=!!c?.distance;
+ zoomTrack.min=distance?'150':'14';zoomTrack.max=distance?'250':'24';zoomTrack.step=distance?'25':'1';
+ zoomTrack.disabled=!enabled;zoomTrack.value=String(distance?c.distance:c?.font||17);showZoom(Number(zoomTrack.value));
  $('prancha-question-number').textContent=c?'Questão '+c.number+' de '+c.total:'Abra uma questão no tablet';
  $('prancha-answer-status').textContent=c?.confirmed?'Confirmada':c?.selected!=null?'Marcada: '+'ABCDE'[c.selected]:'';
  for(const b of p.querySelectorAll('[data-ctrl]')){
@@ -228,8 +230,9 @@ function updateControl(){
   else if(a==='confidence'){active=c?.confidence===v;allowed&&=c.canConfidence}
   else if(a==='confirm'){allowed&&=c.canConfirm;b.textContent=c?.confirmed?'Resposta confirmada':'Confirmar resposta'}
   else if(a==='prev'||a==='next')allowed&&=c[a];
-  else if(a==='zoom-in')allowed&&=c.font<24;
-  else if(a==='zoom-out')allowed&&=c.font>14;
+  else if(a==='distance-toggle'){active=distance;allowed&&=Number.isInteger(c?.distance);b.textContent=distance?'Sair do modo distância':'Modo Distância';b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
+  else if(a==='zoom-in')allowed&&=distance?c.distance<250:c.font<24;
+  else if(a==='zoom-out')allowed&&=distance?c.distance>150:c.font>14;
   b.disabled=!allowed;
   if(['select','cut','confidence'].includes(a)){b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
  }

@@ -143,6 +143,7 @@
     "prancha-remota.js",
     "data-bu-prancha",
     "modo-aprovacao.js",
-    "buAprovacaoPanel"
+    "buAprovacaoPanel",
+    "buDistanceControls"
   ]
 }

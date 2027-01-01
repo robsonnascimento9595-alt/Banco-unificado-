@@ -2287,6 +2287,49 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .bu-comentarios-extra{margin:8px 0}
 .bu-comentarios-extra>summary{cursor:pointer;font-weight:700;font-size:.9em}
 </style>
+
+<style>
+/* Modo Distância — preferência visual deste aparelho, sem alterar o progresso. */
+.bu-distance-controls{display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap}
+.bu-distance-controls button{min-height:38px;padding:5px 10px;border:1px solid currentColor;border-radius:9px;background:transparent;color:inherit;font:800 13px/1.2 "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+.bu-distance-controls button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.bu-distance-controls .bu-distance-size{display:flex;gap:4px;align-items:center}
+.bu-distance-controls output{min-width:51px;text-align:center;font:800 14px/1.2 "Nunito Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.bu-distance-controls button:disabled{opacity:.45}
+:root.bu-distance .bu-distance-controls button{min-height:48px;min-width:48px;font-size:16px}
+:root.bu-distance .bu-distance-controls output{font-size:17px}
+@media(max-width:760px){#app .bu-premium-head,#app .qhr{flex-wrap:wrap}#app .bu-premium-head>.bu-distance-controls,#app .qhr>.bu-distance-controls{order:10;flex-basis:100%;justify-content:center}#app .bu-distance-controls button{min-height:42px}}
+/* Abrir espaço de leitura; não usar zoom/transform no documento para manter o
+   mapeamento da caneta, toque, seleção e rolagem em coordenadas reais. */
+:root.bu-distance #app:has(>header.top)>main{max-width:none;width:100%;margin-inline:auto;padding-inline:clamp(10px,2vw,24px)}
+:root.bu-distance #app .qm,:root.bu-distance #app>.qm:has(>.tb){width:100%;max-width:none!important;padding-inline:clamp(8px,3.5vw,42px)!important;padding-bottom:110px!important}
+:root.bu-distance #app .qhr,:root.bu-distance #app .qbr{max-width:none;padding-inline:12px}
+:root.bu-distance #app .qm .qcard{padding:clamp(12px,2vw,24px)!important}
+:root.bu-distance #app .qm .q-anot-area{font-size:var(--bu-distance-font);overflow-wrap:anywhere}
+:root.bu-distance #app .qm :is(.stemwrap,.stem,.alt .qtext,.apoio .tx,.it .rn){font-size:var(--bu-distance-font)!important;line-height:1.5!important;overflow-wrap:anywhere}
+:root.bu-distance #app .qm .stem.rl{line-height:2!important}
+:root.bu-distance #app .qm :is(.exp,.simp,.peg,.cur,.rc,.nota-alternativa,.bu-alt-comment,.bu-erro-rodape,.bu-macete-prova){font-size:calc(15px * var(--bu-distance-scale))!important;line-height:1.5;overflow-wrap:anywhere}
+:root.bu-distance #app .qm :is(.simp,.peg,.cur) h4,:root.bu-distance #app .qm .simp table{font-size:inherit}
+:root.bu-distance #app .qm .alts>.alt{min-height:64px;padding:12px 10px!important;align-items:flex-start;gap:10px}
+:root.bu-distance #app .qm .alt :is(.lt,.cutb){width:48px;height:48px;font-size:23px}
+:root.bu-distance #app .qm .alt .cutb{opacity:.7}
+:root.bu-distance #app .qm :is(.actions .btn,.bu-qfocus-bottom .btn,.why .sm){font-size:18px;min-height:52px;white-space:normal}
+:root.bu-distance #app .qbr :is(.cb,.tmap){min-height:48px;min-width:48px;font-size:16px}
+:root.bu-distance #app .qbr .cnt{font-size:20px}
+:root.bu-distance #app .qm .tbi{max-width:none;grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+:root.bu-distance #app .qm .tbi>button{min-height:50px;font-size:15px;white-space:normal}
+:root.bu-distance #app :is(.lei-leitor,.ae-art){max-width:none!important;width:100%;margin-inline:auto}
+:root.bu-distance #app :is(.lei-texto,.ae-art){font-size:calc(18px * var(--bu-distance-scale))!important;line-height:1.55!important;max-width:none!important;overflow-wrap:anywhere}
+:root.bu-distance #app .lei-texto :is(p,li){font-size:inherit!important;line-height:inherit!important}
+:root.bu-distance #app .bu-foco-artigo .lei-texto{font-size:calc(16px * var(--bu-distance-scale))!important;line-height:1.55!important}
+:root.bu-distance #app .bu-course-layout{grid-template-columns:minmax(0,1fr)}
+:root.bu-distance #app .bu-course-sidebar{display:none}
+:root.bu-distance #app .bu-course-mobile-list{display:block}
+:root.bu-distance #app .bu-video-workspace:not(.bu-video-expanded):not([data-cad=dividido]){grid-template-columns:minmax(0,1fr)}
+:root.bu-distance #app .bu-video-workspace:not(.bu-video-expanded):not([data-cad=dividido]) .bu-video-sidebar{grid-column:1}
+:root.bu-distance #app .bu-video-workspace .bu-video-layout-toggle{min-height:48px;font-size:16px}
+@media(max-width:520px){:root.bu-distance #app .qm,:root.bu-distance #app>.qm:has(>.tb){padding-inline:7px!important;padding-bottom:170px!important}:root.bu-distance #app .qm .alt :is(.lt,.cutb){width:36px;height:42px;font-size:19px}:root.bu-distance #app .qm .alt{gap:6px}:root.bu-distance #app .qm .tbi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 <script src="macetes-prova.js?v=2"></script>
 <script src="dados/cf-autoral.js?v=9"></script>
 <script src="dados/simulados/dpe-am-2027-01.js?v=1"></script>
@@ -4913,6 +4956,43 @@ function lsKeys(){const k=[];try{for(let i=0;i<localStorage.length;i++){const x=
 if(LS.get(P+'ver',0)<3)LS.set(P+'ver',3);
 document.documentElement.style.setProperty('--fs',LS.get(P+'fs',17)+'px');
 
+/* Modo Distância. A escala é independente do tamanho Aa normal. */
+const BU_DISTANCE_LEVELS=[150,175,200,225,250],BU_DISTANCE_KEY='bu-distance-v1';
+let buDistance=LS.get(BU_DISTANCE_KEY,{enabled:false,percent:200});
+buDistance={enabled:buDistance?.enabled===true,percent:BU_DISTANCE_LEVELS.includes(buDistance?.percent)?buDistance.percent:200};
+function buDistancePaint(){
+ const root=document.documentElement;
+ root.classList.toggle('bu-distance',buDistance.enabled);
+ root.style.setProperty('--bu-distance-scale',String(buDistance.percent/100));
+ root.style.setProperty('--bu-distance-font',17*buDistance.percent/100+'px');
+ for(const group of document.querySelectorAll('.bu-distance-controls')){
+  const toggle=group.querySelector('[data-act="distance-toggle"]');
+  toggle.setAttribute('aria-pressed',String(buDistance.enabled));
+  toggle.textContent=buDistance.enabled?'Sair distância':'Aa Distância';
+  group.querySelector('.bu-distance-size').hidden=!buDistance.enabled;
+  group.querySelector('output').textContent=buDistance.percent+'%';
+  group.querySelector('[data-act="distance-less"]').disabled=buDistance.percent===150;
+  group.querySelector('[data-act="distance-more"]').disabled=buDistance.percent===250;
+ }
+}
+function buDistanceSet(enabled,percent=buDistance.percent){
+ if(!BU_DISTANCE_LEVELS.includes(percent))return false;
+ buDistance={enabled:!!enabled,percent};
+ LS.set(BU_DISTANCE_KEY,buDistance);
+ buDistancePaint();
+ if(buDistance.enabled)buRailSet(false);
+ if(SET&&S?.tab==='q'){const qi=SET.qs[S.cur];buQuestaoAjustar($('qm'),qi,S.sent[qi]!==undefined);}
+ requestAnimationFrame(()=>{leiAnot?.refresh();if(SET&&S?.tab==='q')INK?.size();});
+ return true;
+}
+function buDistanceStep(delta){return buDistanceSet(true,Math.max(150,Math.min(250,buDistance.percent+delta*25)));}
+function buDistanceControls(){
+ const on=buDistance.enabled,p=buDistance.percent;
+ return '<div class="bu-distance-controls" role="group" aria-label="Modo Distância"><button type="button" data-act="distance-toggle" aria-label="Modo Distância" aria-pressed="'+on+'">'+(on?'Sair distância':'Aa Distância')+'</button><span class="bu-distance-size" '+(on?'':'hidden')+'><button type="button" data-act="distance-less" aria-label="Diminuir escala" '+(p===150?'disabled':'')+'>A−</button><output aria-live="polite">'+p+'%</output><button type="button" data-act="distance-more" aria-label="Aumentar escala" '+(p===250?'disabled':'')+'>A+</button></span></div>';
+}
+buDistancePaint();
+
+
 /* ---------- conjuntos ---------- */
 function seeded(seed){let s=seed%2147483647||7;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
 function shuffle(a,rnd){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -7177,7 +7257,7 @@ function top(on){const nav=avisos().length,qn=pool().length,hs=location.hash.sli
   const tabOn=t=>t[0]==='home'?(hs===''||hs==='home'):activeMaterial?t[0]===activeMaterial:t[0]===on&&!hs.startsWith('lei-seca');
   const menuOn=!TABS.some(tabOn);
   return`<header class="top"><div class="tin">
-  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button>${hs===''||hs==='home'?'':'<button type="button" class="bu-back" data-bu-back aria-label="Voltar para a página anterior" title="Voltar">'+ic("back")+'<span>Voltar</span></button>'}<button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}<span class="bu-omega">Ω</span></span><span>Banco Unificado<small><span class="bu-edition-label-standard">Intelligence Edition</span><span class="bu-edition-label-deus">DEUS · Supreme Intelligence</span></small></span></button><div class="bu-edition-switch" role="group" aria-label="Aparência">${['pro','max','deus'].map(v=>'<button type="button" data-bu-edition="'+v+'" aria-pressed="'+(document.documentElement.dataset.edition===v)+'">'+v.toUpperCase()+'</button>').join('')}</div><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button></div>
+  <div class="bu-premium-head"><button type="button" class="bu-rail-toggle" aria-label="Abrir menu lateral" title="Menu lateral" aria-controls="bu-main-nav" aria-expanded="${document.documentElement.classList.contains('bu-rail-open')}">${ic('more')}</button>${hs===''||hs==='home'?'':'<button type="button" class="bu-back" data-bu-back aria-label="Voltar para a página anterior" title="Voltar">'+ic("back")+'<span>Voltar</span></button>'}<button class="bu-premium-brand" data-go="home"><span class="bu-brandmark">${ic('book')}<span class="bu-omega">Ω</span></span><span>Banco Unificado<small><span class="bu-edition-label-standard">Intelligence Edition</span><span class="bu-edition-label-deus">DEUS · Supreme Intelligence</span></small></span></button><div class="bu-edition-switch" role="group" aria-label="Aparência">${['pro','max','deus'].map(v=>'<button type="button" data-bu-edition="'+v+'" aria-pressed="'+(document.documentElement.dataset.edition===v)+'">'+v.toUpperCase()+'</button>').join('')}</div><button class="bu-profile" data-go="perfil" aria-label="Perfil e configurações">${ic('user')}</button>${buDistanceControls()}</div>
   <nav class="nav" id="bu-main-nav" aria-label="Navegação principal">${TABS.map(t=>`<button class="${tabOn(t)?'on':''}" data-go="${t[0]}" aria-label="${t[1]}" title="${t[1]}">${ic(t[2])}<span class="bu-nav-label">${t[3]||t[1]}</span>${t[0]==='questoes'&&qn?`<span class="nbal" title="Total de questões no banco">${qn.toLocaleString('pt-BR')}</span>`:''}</button>`).join('')}<button class="${menuOn?'on':''}" data-act="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false">${ic('menu')}<span class="bu-nav-label">Mais</span>${nav?'<span class="dot"></span>':''}</button></nav>
   <div class="mnu" id="mnu" hidden>${MENU.map(t=>`<button class="${t[0]===on&&!TABS.some(x=>x[0]===on)?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span>${t[0]==='avisos'&&nav?'<span class="dot"></span>':''}</button>`).join('')}</div></div></header>`}
 /* Appearance is local to each device; toggling never rerenders study or audio. */
@@ -8634,7 +8714,7 @@ function buControleState(){
   return {token:buControleToken,number:S.cur+1,total:SET.qs.length,selected:Number.isInteger(sel)?sel:null,
     cuts:q.o.map((_,i)=>!!S.cut[qi]?.[i]),confidence,confirmed,canSelect:!S.fin,canCut:!S.fin&&!shown,
     canConfidence:!S.fin&&!confirmed,canConfirm:!S.fin&&!confirmed&&Number.isInteger(sel)&&(!/^piloto-q-/.test(route)||!!confidence),
-    prev:S.cur>0,next:S.cur<SET.qs.length-1,font:Number(LS.get(P+'fs',17))||17};
+    prev:S.cur>0,next:S.cur<SET.qs.length-1,font:Number(LS.get(P+'fs',17))||17,distance:buDistance.enabled?buDistance.percent:0};
 }
 function buControleAction(token,action,value){
   const state=buControleState(),c=buControleContext();
@@ -8666,9 +8746,13 @@ function buControleAction(token,action,value){
     if(!state[action])return false;
     act(action,m.querySelector('[data-act="'+action+'"]'));return true;
   }
+  if(action==='distance-toggle')return buDistanceSet(!buDistance.enabled);
+  if(action==='distance-to')return buDistance.enabled&&buDistanceSet(true,value);
+  if(buDistance.enabled&&(action==='zoom-in'||action==='zoom-out'))return buDistanceStep(action==='zoom-in'?1:-1);
   if(action==='zoom-in'||action==='zoom-out'||action==='zoom-to'){
     if(action==='zoom-to'){
       if(!Number.isInteger(value)||value<14||value>24)return false;
+      if(buDistance.enabled)return false;
       if(value!==state.font)act('fs-set',{dataset:{font:value}});
     }else if(action==='zoom-in'&&state.font<24||action==='zoom-out'&&state.font>14)act(action==='zoom-in'?'fs+':'fs-',{});
     leiAnot?.refresh();return true;
@@ -11004,7 +11088,7 @@ function quiz(){
   leiAnotStop();
   const n=SET.qs.length,qi=SET.qs[S.cur],q=QB[qi],done=SET.qs.filter(i=>S.sent[i]!==undefined).length,fav=LS.get(P+'fav',[]).some(x=>x.q===qi);
   $('app').innerHTML=`<header class="qh"><div class="qhr"><button class="ib" data-bu-back aria-label="Voltar para a página anterior" title="Voltar">${ic('back')}</button><div class="qht"><b>${esc(S.tab==='q'?q.m:SET.title)}</b><small>${esc(S.tab==='q'?fonte(q):SET.title)}</small></div>
-  ${S.tab==='q'?'<button class="ib" data-act="bu-qfocus" aria-label="Tela cheia" title="Tela cheia">⛶</button>':''}<button class="ib ${fav?'on':''}" data-act="fav" aria-label="Favoritar">${ic('bm')}</button><div class="mw"><button class="ib" data-act="aa" aria-label="Tamanho da letra">Aa</button><div class="mn" id="aa" hidden><div class="mrow"><button data-act="fs-">A−</button><button data-act="fs+">A+</button></div></div></div>
+  ${buDistanceControls()}${S.tab==='q'?'<button class="ib" data-act="bu-qfocus" aria-label="Tela cheia" title="Tela cheia">⛶</button>':''}<button class="ib ${fav?'on':''}" data-act="fav" aria-label="Favoritar">${ic('bm')}</button><div class="mw"><button class="ib" data-act="aa" aria-label="Tamanho da letra">Aa</button><div class="mn" id="aa" hidden><div class="mrow"><button data-act="fs-">A−</button><button data-act="fs+">A+</button></div></div></div>
   <div class="mw"><button class="ib" data-act="menu" aria-label="Menu">${ic('more')}</button><div class="mn" id="mn" hidden>${[['q','Questões'],['m','Mapa'],['e','Erros'],['r','Resultado']].map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}
   ${buEscolhaBase(SET.base||route)?'<button data-go="escolher/'+esc(SET.base||route)+'">Escolher básicas / específicas</button>':''}<button data-act="mode">${S.mode==='final'?'Modo simulado (gabarito no final) · trocar':'Modo aprendizagem (gabarito na hora) · trocar'}</button><button data-act="rv">${S.rv[qi]?'Desmarcar revisão':'Marcar para revisão'}</button><button data-act="audio">${LS.get(P+'audio',false)?'Áudio no erro: ligado':'Áudio no erro: desligado'}</button><button data-act="clr">Limpar marcas da questão</button><button data-act="copyq">📋 Copiar questão</button>${S.fin?'':'<button data-act="fin">Finalizar</button>'}</div></div></div></header>
   <div class="qb"><div class="qbr"><span class="clk">${ic('clock')}<span id="qtm">${mmss(S.qt[qi]||0)}</span></span><button class="cb tbt tmap ${S.tab==='m'?'on':''}" data-tab="${S.tab==='m'?'q':'m'}">${S.tab==='m'?'Questão':'Mapa'}</button><span class="cnt">${S.cur+1} de ${n}</span><span class="pgb"><i style="width:${Math.round(done*100/n)}%"></i></span><button class="cb" data-act="prev" aria-label="Anterior" ${S.cur?'':'disabled'}>${ic('cl')}</button><button class="cb" data-act="next" aria-label="Próxima" ${S.cur<n-1?'':'disabled'}>${ic('cr')}</button><button class="cb tbt" data-act="copyq" aria-label="Copiar questão">📋</button></div></div>
@@ -11169,7 +11253,7 @@ function buQuestaoAjustar(m,qi,shown){
   const c=m?.querySelector('.qcard');if(!c)return;
   const base=Number(LS.get(P+'fs',17))||17,aplica=n=>{c.classList.toggle('bu-fit',n>0);if(n>1)c.style.setProperty('--fs',(base-n+1)+'px');else c.style.removeProperty('--fs')};
   aplica(0);
-  if(BU_QFOCUS||!matchMedia('(min-width:600px) and (min-height:850px) and (orientation:portrait)').matches)return;
+  if(buDistance.enabled||BU_QFOCUS||!matchMedia('(min-width:600px) and (min-height:850px) and (orientation:portrait)').matches)return;
   if(shown){aplica(BU_FIT.get(qi)||0);return}
   const folga=c.querySelector('.lei-anotmsg')?0:26,cabe=()=>document.documentElement.scrollHeight+folga<=innerHeight||c.getBoundingClientRect().bottom+scrollY+folga+86<=innerHeight;
   let n=0;const max=base>17?1:1+Math.max(0,Math.min(2,base-15));
@@ -11197,7 +11281,7 @@ function questao(m){
   const macete=shown?window.BUMacetesProva?.get(q,true):null;
   const resumoCorreto=nota(q.a)||buAcervoResumoCorrecao(q);
   const order=shown?[q.a].concat([0,1,2,3,4].filter(k=>k!==q.a)):[];
-  m.innerHTML=`<div class="qcard q-anot-host"><div class="bu-qfocus-controls bu-qfocus-top"><span class="mut">${S.cur+1} / ${n}</span><button class="sm" data-act="bu-qfocus" aria-label="Sair da tela cheia">⛶ Sair</button></div><details class="meta" ${OG.has(qi)?'open':''}><summary class="qi" aria-label="Detalhes da questão: fonte e tempo">ⓘ <span>fonte e tempo</span></summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
+  m.innerHTML=`<div class="qcard q-anot-host"><div class="bu-qfocus-controls bu-qfocus-top"><span class="mut">${S.cur+1} / ${n}</span>${buDistanceControls()}<button class="sm" data-act="bu-qfocus" aria-label="Sair da tela cheia">⛶ Sair</button></div><details class="meta" ${OG.has(qi)?'open':''}><summary class="qi" aria-label="Detalhes da questão: fonte e tempo">ⓘ <span>fonte e tempo</span></summary><div class="chips">${q.t?`<span class="chip">${esc(q.t)}</span>`:''}${badge}${q.anulada?'<span class="chip w">Atribuída a todos</span>':''}${q.ocr?'<span class="chip w">Texto por OCR: confira no original</span>':''}${(q.rev||[]).filter(x=>!/OCR/.test(x)).map(x=>`<span class="chip b">Pendência: ${esc(x)}</span>`).join('')}</div>
   ${q.origem!=='autoral'&&(!adaptada||q.seg?.length||q.pg)?'<div class="row" style="margin:-2px 0 10px"><button class="sm" data-act="orig">📄 '+(OG.has(qi)?'Esconder':'Ver')+(adaptada?' questão de origem no caderno':' no caderno original')+'</button>'+(q.fmt?'<span class="leg">Esta questão usa sublinhado ou destaque: confira no original.</span>':'')+'</div>':''}
   <div id="ogw" ${OG.has(qi)?'':'hidden'}>${OG.has(qi)?origHTML(q.seg,q.pg):''}</div>
   <div class="tt"><span>${esc(fonteLonga(q))}</span><span style="margin-left:auto">Simulado: <b id="tm">${fmt(SET.dur-S.used)}</b></span><button data-act="pause">${S.paused&&!S.fin?'▶ Continuar':'⏸ Pausar'}</button></div></details>
@@ -11527,6 +11611,9 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='distance-toggle')return buDistanceSet(!buDistance.enabled);
+  if(a==='distance-less'||a==='distance-more')return buDistanceStep(a==='distance-more'?1:-1);
+  if(buDistance.enabled&&(a==='fs+'||a==='fs-'))return buDistanceStep(a==='fs+'?1:-1);
   if(a==='piloto-ativar')return buPilotActivate(el.dataset.id);
   if(a==='piloto-cancelar')return buPilotCancel(el.dataset.id);
   if(a==='piloto-prosseguir')return buPilotProceed();
@@ -12043,7 +12130,7 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
 })();
 
 </script>
-<script src="prancha-remota.js?v=11"></script>
+<script src="prancha-remota.js?v=12"></script>
 </body>
 </html>
 
