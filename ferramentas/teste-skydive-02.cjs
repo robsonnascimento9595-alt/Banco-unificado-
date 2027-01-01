@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),ctx={window:{},QB:{},TEXTOS:{},ic:()=>'',esc:x=>String(x),srow:()=>''};
+const start=html.indexOf('const BU_PREDITIVOS=['),end=html.indexOf('const BU_GRUPOS_DPE=',start);
+vm.runInNewContext(html.slice(start,end),ctx);vm.runInNewContext(fs.readFileSync(path.join(root,'dados/simulados/skydive-02.js'),'utf8'),ctx);
+const d=ctx.window.BU_PREDITIVO_SKYDIVE_02,c=ctx.buPredCfg(d.id),letters='ABCDE';
+assert.equal(d.questoes.length,60);assert.equal(new Set(d.questoes.map(q=>q.id)).size,60);assert.equal(d.dur,10800);assert.equal(d.status,'pendente_revisao');assert.equal(c.pendente,true);
+const counts=[0,0,0,0,0],matrix={};let longer=0;
+for(const [i,q] of d.questoes.entries()){assert.equal(q.num,i+1);assert.equal(q.autoria,i<20?'Skydive':'ChatGPT');assert.equal(q.revisao_cruzada.status,'pendente');assert.equal(q.grupo,i<20?'basicas':'especificas');assert.equal(q.o.length,5);assert.equal(new Set(q.o).size,5);assert.equal(q.x.length,5);assert.equal(q.err.length,5);assert.ok(q.x.every(x=>x.trim()));assert.equal(q.err[q.a],'');q.err.forEach((e,j)=>{if(j!==q.a)assert.ok(e&&q.o[j].includes(e));});assert.ok(q.fundamentacao_legal);if(q.txt)assert.ok(d.textos[q.txt]?.t);counts[q.a]++;matrix[q.m]=(matrix[q.m]||0)+1;const max=Math.max(...q.o.filter((_,j)=>q.a!==j).map(x=>x.length));if(q.o[q.a].length>=max)longer++;if(i>=20)assert.ok(q.o[q.a].length<max);}
+assert.deepEqual(counts,[12,12,12,12,12]);assert.deepEqual(matrix,JSON.parse(JSON.stringify(d.matriz)));assert.equal(longer,12);
+assert.equal(ctx.buPreditivoValidado(d,c),false);ctx.buPreditivoRegistrar();assert.equal(Object.keys(ctx.QB).length,0);assert.equal(ctx.buPreditivoSet(d.id),null);assert.match(ctx.buPreditivoCard(),/Skydive 02/);
+const blind=fs.readFileSync(path.join(root,'auditoria/simulados/skydive-02/CADERNO-CEGO.md'),'utf8'),key=fs.readFileSync(path.join(root,'auditoria/simulados/skydive-02/GABARITO-COMENTADO.md'),'utf8');for(const q of d.questoes){assert.ok(blind.includes('**'+q.num+'.** '+q.e));assert.ok(key.includes('**'+String(q.num).padStart(2,'0')+'. '+letters[q.a]+' —'))}
+console.log('OK: Skydive 02, 60 IDs, matriz, 12/letra, caderno e gabarito, bloqueio e autoria preservados.');
