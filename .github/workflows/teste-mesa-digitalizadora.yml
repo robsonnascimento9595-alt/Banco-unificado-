@@ -5,6 +5,7 @@ on:
       - index.html
       - prancha*
       - ferramentas/teste-mesa-*.cjs
+      - ferramentas/teste-prancha-qr.cjs
       - .github/workflows/teste-mesa-digitalizadora.yml
 permissions:
   contents: read
@@ -18,6 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: node ferramentas/teste-mesa-motor.cjs
+      - run: node ferramentas/teste-prancha-qr.cjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node ferramentas/teste-mesa-digitalizadora.cjs

@@ -1,12 +1,45 @@
 (()=>{'use strict';
 const phone=document.body.hasAttribute('data-prancha-phone'),$=id=>document.getElementById(id);
+const scriptURL=document.currentScript?.src||location.href;
+const qrModule=()=>import(new URL('prancha-qr.js?v=1',scriptURL).href);
+const initialHash=phone?location.hash:'';
+if(phone&&initialHash)history.replaceState(null,'',location.pathname+location.search);
+const relayName='bu-prancha-pareamento-v2';
+// When the tablet scans the answer with its normal camera, Android can open a
+// new browser tab. Pass that answer back to the waiting tab on the same origin.
+if(phone&&initialHash.startsWith('#a=')){
+ (async()=>{
+  document.body.style.cssText='margin:0;padding:24px;background:#f6efe4;color:#35271f;font:16px system-ui,sans-serif';
+  const title=document.createElement('h2');title.textContent='Conectando à mesa digitalizadora…';document.body.append(title);
+  const info=document.createElement('p');info.textContent='Volte à aba do Banco Unificado no tablet.';document.body.append(info);
+  let bridge,interval;
+  try{
+   const qr=await qrModule(),pair=qr.parsePair(location.href+initialHash,location.href);
+   if(!pair||pair.kind!=='a'||typeof BroadcastChannel!=='function')throw Error('Não foi possível transferir a resposta.');
+   bridge=new BroadcastChannel(relayName);
+   const deliver=()=>bridge.postMessage({type:'answer',pair});
+   bridge.onmessage=e=>{if(e.data?.type==='ack'&&e.data.sid===pair.sid){clearInterval(interval);bridge.close();title.textContent='Resposta recebida!';info.textContent='Volte ao Banco Unificado na aba original. Pode fechar esta aba.'}};
+   interval=setInterval(deliver,700);deliver();
+   setTimeout(()=>{if(title.textContent==='Resposta recebida!')return;clearInterval(interval);bridge.close();title.textContent='A conexão ainda não foi confirmada';info.textContent='Abra a aba original do Banco no mesmo navegador e toque em Ler QR de resposta ou use o código manual.'},15000);
+  }catch(e){title.textContent='Volte ao Banco Unificado';info.textContent=e.message+' Use a câmera dentro da mesa digitalizadora ou o código manual.'}
+ })();return;
+}
 let pc=null,ch=null,connected=false,step='',epoch=0,remote=null,shape='',cursor=null,xy=null,timer=0,active=null,hold=0,scrollId=null,mode='pen',color='#202124',smooth=2,lastPointer=null;
+let sid='',generation=0,busy=false,bridge=null,scanStream=null,scanGeneration=0,qrLink='',accepting=false;
 const current=()=>window.BUPranchaCurrent?.()||null;
 const css=document.createElement('style');css.textContent=`
 #bu-prancha-panel{position:fixed;inset:0;z-index:2147483000;background:#f6efe4;color:#35271f;overflow:auto;padding:12px;font:16px system-ui,sans-serif}
 #bu-prancha-panel *{box-sizing:border-box}#bu-prancha-panel[hidden],#bu-prancha-panel [hidden]{display:none!important}
 #bu-prancha-panel button,#bu-prancha-panel select{font:inherit;color:#35271f;background:#fff9ee;border:1px solid #bd8b68;border-radius:8px;padding:9px;cursor:pointer;min-height:40px}#bu-prancha-panel button.on{background:#e8935c;font-weight:700}#bu-prancha-panel button:disabled{opacity:.55}
 #bu-prancha-panel textarea{width:100%;font:14px monospace;min-height:90px;padding:8px;border:1px solid #bd8b68;background:#fff; color:#333}
+#prancha-quick{max-width:560px;margin:10px auto;text-align:center}
+#prancha-qr{display:block;width:min(100%,400px);height:auto;margin:12px auto;background:#fff;image-rendering:pixelated;border-radius:4px}
+#prancha-quick .prancha-row{justify-content:center}
+#prancha-scan-box{max-width:480px;margin:10px auto}
+#prancha-scan-video{display:block;width:100%;max-height:48vh;background:#222;border-radius:8px;object-fit:contain}
+#prancha-manual{max-width:560px;margin:16px auto;border-top:1px solid #bd8b68;padding-top:8px;text-align:left}
+#prancha-manual summary{padding:10px 0;cursor:pointer;font-weight:700}
+#bu-prancha-panel button.primary{background:#e8935c;font-weight:700}
 #bu-prancha-panel h2{font:700 20px system-ui;margin:0}#bu-prancha-panel p{margin:8px 0}
 .prancha-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
 #prancha-pad{background:#fffdf6;border:1px solid #b49375;border-radius:8px;touch-action:none;position:relative;flex:none;overflow:hidden;user-select:none}
@@ -18,9 +51,14 @@ const css=document.createElement('style');css.textContent=`
 const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phone;p.innerHTML=`
 <div class="prancha-row"><h2 style="flex:1">Mesa digitalizadora</h2><button id="prancha-close">Fechar</button></div>
 <p id="prancha-status" role="status">Abra os dois aparelhos no mesmo Wi-Fi.</p>
-<div id="prancha-setup"><p id="prancha-help"></p><textarea id="prancha-code" aria-label="Código de conexão" placeholder="Cole o código recebido aqui"></textarea>
-<div class="prancha-row"><button id="prancha-copy" hidden>Copiar código</button><button id="prancha-paste">Colar código</button><button id="prancha-share" hidden>Compartilhar convite</button><button id="prancha-go">Continuar</button></div>
-<small>Envie o código para você mesmo pelo WhatsApp. A conexão é direta, sem servidor externo. Não compartilhe o código com outras pessoas.</small></div>
+<div id="prancha-setup">
+<div id="prancha-quick"><p id="prancha-quick-help"></p><canvas id="prancha-qr" role="img" aria-label="QR Code de conexão" hidden></canvas>
+<div class="prancha-row"><button id="prancha-scan" class="primary" hidden>Ler QR</button><button id="prancha-share" hidden>Compartilhar link</button></div>
+<div id="prancha-scan-box" hidden><video id="prancha-scan-video" autoplay playsinline muted></video><button id="prancha-scan-cancel">Fechar câmera</button></div>
+<small>O desenho continua entre os aparelhos, pelo Wi-Fi. Não envie o QR a outras pessoas.</small></div>
+<details id="prancha-manual"><summary>Conectar por código (alternativa)</summary><p id="prancha-help"></p><textarea id="prancha-code" aria-label="Código de conexão" placeholder="Cole o código recebido aqui"></textarea>
+<div class="prancha-row"><button id="prancha-copy" hidden>Copiar código</button><button id="prancha-paste">Colar código</button><button id="prancha-go">Continuar</button></div>
+<small>Se não conseguir ler o QR, envie o código para você mesmo pelo WhatsApp. Não compartilhe com outras pessoas.</small></details></div>
 <div id="prancha-controls" hidden><div class="prancha-row" id="prancha-modes">
 <button data-mode="mouse">Mouse</button><button data-mode="pen" class="on">Caneta</button><button data-mode="high">Marca-texto</button><button data-mode="erase">Borracha</button><button data-mode="line">Linha</button><button data-mode="circle">Círculo</button><button data-mode="ellipse">Elipse</button></div>
 <div class="prancha-row"><button data-color="#202124" style="border-bottom:5px solid #202124" class="on">Preto</button><button data-color="#c62828" style="border-bottom:5px solid #c62828">Vermelho</button><button data-color="#315acb" style="border-bottom:5px solid #315acb">Azul</button><button data-color="#e5a221" style="border-bottom:5px solid #e5a221">Amarelo</button><label>Suavização <select id="prancha-smooth"><option value="0">Desligada</option><option value="1">Leve</option><option selected value="2">Média</option><option value="3">Forte</option></select></label></div>
@@ -30,23 +68,112 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
 <div class="prancha-row"><button id="prancha-restart">Reiniciar conexão</button><button id="prancha-return" hidden>Voltar à questão</button></div>`;document.body.append(p);
 const code=$('prancha-code'),help=$('prancha-help'),go=$('prancha-go'),pad=$('prancha-pad'),pip=$('prancha-pip'),status=$('prancha-status'),controls=$('prancha-controls');
 const say=t=>status.textContent=t;
-function send(d){if(ch?.readyState==='open'&&ch.bufferedAmount<262144){try{ch.send(JSON.stringify(d));return true}catch{}}return false}
+function send(d){if(pc?.connectionState!=='disconnected'&&ch?.readyState==='open'&&ch.bufferedAmount<262144){try{ch.send(JSON.stringify(d));return true}catch{}}return false}
 function resetGesture(){clearTimeout(hold);hold=0;if(active?.held&&active.originalMode)selectMode(active.originalMode);active=null;pip.hidden=true}
-function disconnect(){connected=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);timer=0;try{if(ch){ch.onclose=ch.onopen=ch.onmessage=null;ch.close()}if(pc){pc.onconnectionstatechange=pc.ondatachannel=null;pc.close()}}catch{}ch=pc=null}
-function close(){if(phone){disconnect();location.href='index.html';}else p.hidden=true}
+function disconnect(){generation++;accepting=false;stopScan();qrLink='';try{bridge?.close()}catch{}bridge=null;connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);timer=0;try{if(ch){ch.onclose=ch.onopen=ch.onmessage=null;ch.close()}if(pc){pc.onconnectionstatechange=pc.ondatachannel=null;pc.close()}}catch{}ch=pc=null}
+function close(){stopScan();if(phone){disconnect();location.href='index.html';}else p.hidden=true}
 $('prancha-close').onclick=close;$('prancha-return').onclick=()=>{p.hidden=true};
-function showSetup(){p.hidden=false;$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-share').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
-function onConnected(){if(connected)return;connected=true;$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight);send({type:'hello'})}else{p.hidden=true;$('prancha-return').hidden=false;const b=document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=()=>{p.hidden=false};document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
-function onClosed(message='Conexão encerrada. Toque em Reiniciar conexão.'){connected=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);controls.hidden=true;say(message);p.hidden=false}
+function showSetup(){p.hidden=false;qrLink='';$('prancha-qr').hidden=true;$('prancha-share').hidden=true;$('prancha-scan').hidden=true;$('prancha-manual').open=false;$('prancha-quick-help').textContent='Preparando conexão…';$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
+function onConnected(){if(connected)return;connected=true;stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight);send({type:'hello'})}else{p.hidden=true;$('prancha-return').hidden=false;const b=document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=()=>{p.hidden=false};document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
+function onClosed(){disconnect();controls.hidden=true;$('prancha-setup').hidden=true;$('prancha-return').hidden=true;say('Conexão encerrada. Toque em Reiniciar conexão para gerar um novo QR.');p.hidden=false}
 function channel(c){ch=c;c.onopen=onConnected;c.onclose=onClosed;c.onerror=()=>say('Falha na conexão. Reinicie e tente novamente.');c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);if(d&&typeof d==='object')phone?fromTablet(d):fromPhone(d)}catch{}}}
-function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]});pc.onconnectionstatechange=()=>{if(pc?.connectionState==='failed')onClosed();else if(pc?.connectionState==='disconnected')onClosed('Wi-Fi interrompido. Aguardando reconexão…');else if(pc?.connectionState==='connected'&&ch?.readyState==='open'&&!connected)onConnected()};if(phone)pc.ondatachannel=e=>{if(!ch)channel(e.channel)};else channel(pc.createDataChannel('prancha'))}
+function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]});const peer=pc;pc.onconnectionstatechange=()=>{
+ if(pc!==peer)return;
+ if(peer.connectionState==='failed')onClosed();
+ else if(peer.connectionState==='disconnected'){if(phone)ready=false;current()?.cancel();resetGesture();say('Wi-Fi interrompido. Tentando recuperar a conexão…');if(!phone&&$('prancha-reopen'))$('prancha-reopen').textContent='Prancha reconectando…'}
+ else if(peer.connectionState==='connected'&&connected){say(phone?(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet'):'Conectado.');if(phone)send({type:'hello'});else{if($('prancha-reopen'))$('prancha-reopen').textContent='Prancha conectada';sync(true)}}
+ };if(phone)pc.ondatachannel=e=>{if(!ch)channel(e.channel)};else channel(pc.createDataChannel('prancha'))}
 async function waitIce(){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{const peer=pc;const done=()=>{if(peer.iceGatheringState==='complete'){clearTimeout(t);peer.removeEventListener('icegatheringstatechange',done);resolve()}};const t=setTimeout(()=>{peer.removeEventListener('icegatheringstatechange',done);resolve()},6500);peer.addEventListener('icegatheringstatechange',done);done()})}
-function local(next,msg){code.value=JSON.stringify(pc.localDescription.toJSON());code.readOnly=true;step=next;help.textContent=msg;$('prancha-copy').hidden=false;$('prancha-share').hidden=phone;$('prancha-paste').hidden=true;go.hidden=next==='wait';go.textContent='Já copiei';say('Aguardando o outro aparelho.')}
+function stopScan(){
+ scanGeneration++;const video=$('prancha-scan-video');if(scanStream)for(const t of scanStream.getTracks())t.stop();scanStream=null;
+ if(video)video.srcObject=null;if($('prancha-scan-box'))$('prancha-scan-box').hidden=true;
+}
+function setScan(label){const b=$('prancha-scan');b.hidden=false;b.textContent=label}
+function fallback(msg){$('prancha-manual').open=true;say(msg)}
+function makeSid(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
+async function showQR(kind){
+ const g=generation,desc=pc.localDescription.toJSON();try{
+  const qr=await qrModule(),packed=await qr.packDescription(desc);if(g!==generation||connected)return;
+  const link=qr.pairLink(location.href,kind,sid,packed);
+  qr.drawQR($('prancha-qr'),link);qrLink=link;$('prancha-qr').hidden=false;$('prancha-share').hidden=false;
+ }catch{if(g!==generation)return;if(kind==='o')$('prancha-share').hidden=false;fallback('Não foi possível gerar o QR neste navegador. Use o código manual.')}
+}
+function local(next,msg){code.value=JSON.stringify({...pc.localDescription.toJSON(),sid});code.readOnly=true;step=next;help.textContent=msg;$('prancha-copy').hidden=false;$('prancha-paste').hidden=true;go.hidden=next==='wait';go.textContent='Já copiei';say('Aguardando o outro aparelho.')}
 function read(expected){if(!code.value.trim())throw Error('Cole primeiro o código recebido.');let d;try{d=JSON.parse(code.value)}catch{throw Error('Código incompleto. Copie todo o código do outro aparelho.')}if(d.type!==expected||typeof d.sdp!=='string'||d.sdp.length>30000||!d.sdp.startsWith('v=0'))throw Error('Código errado para esta etapa.');return d}
-async function start(){init();if(phone){step='offer';help.textContent='Cole o código gerado no tablet.';go.textContent='Gerar resposta';say('Aguardando código do tablet.')}else{await pc.setLocalDescription(await pc.createOffer());await waitIce();local('copied','Compartilhe o convite com você mesmo no celular ou copie o código. Abra prancha.html no celular.');}}
-async function proceed(){if(step==='copied'){$('prancha-share').hidden=true;code.value='';code.readOnly=false;step='answer';help.textContent='Cole a resposta que veio do celular.';$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.textContent='Conectar';return}if(step==='offer'){await pc.setRemoteDescription(read('offer'));await pc.setLocalDescription(await pc.createAnswer());await waitIce();local('wait','Copie esta resposta e envie ao tablet.');return}if(step==='answer'){await pc.setRemoteDescription(read('answer'));go.hidden=true;say('Conectando...')}}
-async function run(fn){go.disabled=true;try{await fn()}catch(e){say(e.message||'Não foi possível conectar.');}finally{go.disabled=false}}
-go.onclick=()=>run(proceed);$('prancha-restart').onclick=()=>run(start);$('prancha-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);say('Código copiado.')}catch{code.focus();code.select();say('Selecione e copie o código manualmente.')}};$('prancha-paste').onclick=async()=>{if(code.readOnly)return;try{code.value=await navigator.clipboard.readText()}catch{code.focus();say('Toque e segure no campo para colar.')}};
+async function phoneAnswer(d,session=''){
+ sid=session||makeSid();const peer=pc,g=generation;
+ await peer.setRemoteDescription(d);await peer.setLocalDescription(await peer.createAnswer());await waitIce();
+ if(pc!==peer||generation!==g) return;
+ local('wait','Copie esta resposta e envie ao tablet.');$('prancha-quick-help').textContent='2. No tablet, toque em Ler QR de resposta e aponte a câmera para este QR.';
+ $('prancha-scan').hidden=true;await showQR('a');
+}
+async function tabletAnswer(d){
+ if(accepting||connected||!pc||!['copied','answer'].includes(step))return false;
+ accepting=true;const peer=pc,g=generation;
+ try{await peer.setRemoteDescription(d);if(pc!==peer||g!==generation)return false;step='connecting';stopScan();go.hidden=true;$('prancha-scan').hidden=true;$('prancha-quick-help').textContent='Conectando os dois aparelhos…';say('Conectando…');
+  setTimeout(()=>{if(g===generation&&!connected&&step==='connecting')say('Ainda conectando. Confira se os dois estão na mesma rede Wi-Fi. Se necessário, reinicie a conexão.')},12000);
+  return true;
+ }finally{if(g===generation)accepting=false}
+}
+async function receivePair(pair){
+ if(!pair||connected||!pc)return false;const g=generation,kind=phone?'o':'a';
+ if(pair.kind!==kind||(!phone&&pair.sid!==sid))throw Error('Este QR é de outra etapa ou conexão. Leia o QR atual.');
+ if(phone&&step!=='offer')return false;
+ const qr=await qrModule(),d=await qr.unpackDescription(pair.payload,phone?'offer':'answer');
+ if(g!==generation||connected)return false;
+ if(phone){if(accepting)return false;accepting=true;try{await phoneAnswer(d,pair.sid);return true}finally{if(g===generation)accepting=false}}
+ return tabletAnswer(d);
+}
+function listenRelay(){
+ if(typeof BroadcastChannel!=='function')return;try{
+  bridge=new BroadcastChannel(relayName);const relay=bridge;
+  relay.onmessage=async e=>{const {type,pair}=e.data||{};if(type!=='answer'||pair?.sid!==sid)return;
+   try{if(step==='connecting'||connected||await receivePair(pair)){relay.postMessage({type:'ack',sid})}}catch(err){say(err.message)}
+  }
+ }catch{}
+}
+async function start(hash=''){
+ init();if(phone){step='offer';help.textContent='Cole o código gerado no tablet.';go.textContent='Gerar resposta';$('prancha-quick-help').textContent='1. Abra a Prancha no tablet e leia o QR de conexão.';setScan('Ler QR do tablet');say('Aguardando o tablet.');
+  if(hash.startsWith('#convite=')){code.value=decodeURIComponent(hash.slice(9));$('prancha-manual').open=true;say('Convite recebido. Toque em Gerar resposta.');return}if(hash){const qr=await qrModule(),pair=qr.parsePair(location.href+hash,location.href);if(!pair||pair.kind!=='o')throw Error('QR de conexão inválido. Leia um novo QR.');await receivePair(pair)}
+ }else{
+  sid=makeSid();listenRelay();const peer=pc,g=generation;
+  await peer.setLocalDescription(await peer.createOffer());await waitIce();if(g!==generation||pc!==peer)return;
+  local('copied','Copie o código e envie ao celular. Abra o link da prancha no celular.');$('prancha-quick-help').textContent='1. Aponte a câmera do celular para este QR e abra o link.';
+  setScan('Ler QR de resposta');await showQR('o');
+ }
+}
+async function proceed(){
+ if(step==='copied'){code.value='';code.readOnly=false;step='answer';help.textContent='Cole a resposta que veio do celular.';$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.textContent='Conectar';return}
+ if(code.value.trim().startsWith('http')){const qr=await qrModule(),pair=qr.parsePair(code.value.trim(),location.href);if(!pair)throw Error('Link de conexão inválido.');await receivePair(pair);return}
+ if(step==='offer'){const d=read('offer');await phoneAnswer(d,/^[a-f0-9]{32}$/.test(d.sid||'')?d.sid:'');return}if(step==='answer')await tabletAnswer(read('answer'))
+}
+async function run(fn){if(busy)return;busy=true;go.disabled=true;$('prancha-restart').disabled=true;try{await fn()}catch(e){say(e.message||'Não foi possível conectar.')}finally{busy=false;go.disabled=false;$('prancha-restart').disabled=false}}
+async function scan(){
+ if(busy||connected||scanStream)return;
+ if(typeof BarcodeDetector!=='function'||!navigator.mediaDevices?.getUserMedia){fallback('Leitura pela câmera não disponível aqui. Use a câmera normal do aparelho ou o código manual.');return}
+ const g=++scanGeneration,video=$('prancha-scan-video');$('prancha-scan-box').hidden=false;
+ try{
+  const formats=typeof BarcodeDetector.getSupportedFormats==='function'?await BarcodeDetector.getSupportedFormats():['qr_code'];
+  if(!formats.includes('qr_code'))throw Error('Leitor de QR não disponível.');
+  const detector=new BarcodeDetector({formats:['qr_code']});
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  if(g!==scanGeneration){for(const t of stream.getTracks())t.stop();return}scanStream=stream;video.srcObject=stream;await video.play();say('Aponte a câmera para o QR do outro aparelho.');
+  const qr=await qrModule();
+  const loop=async()=>{if(g!==scanGeneration)return;
+   try{if(video.readyState>=2){const found=await detector.detect(video);if(g!==scanGeneration)return;
+    for(const result of found){const pair=qr.parsePair(result.rawValue,location.href);if(pair?.kind!==(phone?'o':'a')||(!phone&&pair.sid!==sid))continue;
+     stopScan();await run(()=>receivePair(pair));return;
+    }}
+   }catch(e){stopScan();fallback('Não foi possível ler pela câmera. Use o código manual.');return}
+   if(g===scanGeneration)setTimeout(loop,180);
+  };loop();
+ }catch(e){if(g!==scanGeneration)return;stopScan();fallback('Câmera indisponível ou sem permissão. Use a câmera normal ou o código manual.')}
+}
+go.onclick=()=>run(proceed);$('prancha-restart').onclick=()=>run(()=>start());
+$('prancha-scan').onclick=scan;$('prancha-scan-cancel').onclick=stopScan;
+$('prancha-share').onclick=async()=>{const legacy=new URL('prancha.html',location.href);if(!qrLink){if(phone||step!=='copied')return;legacy.hash='convite='+encodeURIComponent(code.value)}const link=qrLink||legacy.href;try{if(navigator.share){await navigator.share({title:'Mesa digitalizadora',url:link});return}await navigator.clipboard.writeText(link);say('Link copiado. Cole no outro aparelho.')}catch(e){if(e.name!=='AbortError')fallback('Não foi possível compartilhar. Use o código manual.')}};
+$('prancha-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);say('Código copiado.')}catch{code.focus();code.select();say('Selecione e copie o código manualmente.')}};
+$('prancha-paste').onclick=async()=>{if(code.readOnly)return;try{code.value=await navigator.clipboard.readText()}catch{code.focus();say('Toque e segure no campo para colar.')}};
 function sync(force){const r=current(),s=innerWidth+'x'+innerHeight+'|'+(r?.view()||'');if(force||r!==remote||s!==shape){if(remote)remote.cancel();remote=r;shape=s;epoch++;xy=null;cursor?.remove();cursor=null;send({type:'state',epoch,w:innerWidth,h:innerHeight,ready:!!r})}}
 function sizePad(w,h){const availableW=Math.max(110,innerWidth-76),availableH=Math.max(130,innerHeight-pad.getBoundingClientRect().top-70),ratio=w/h;const width=Math.floor(Math.min(availableW,availableH*ratio));pad.style.width=width+'px';pad.style.height=Math.floor(width/ratio)+'px'}
 let tabletSize=[1,1],ready=false;
@@ -79,6 +206,12 @@ p.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mode)
 $('prancha-smooth').onchange=e=>smooth=+e.target.value;
 window.addEventListener('resize',()=>{if(phone&&connected)sizePad(...tabletSize);else if(connected)sync(false)});
 window.addEventListener('pagehide',disconnect);
-$('prancha-share').onclick=async()=>{const link=new URL('prancha.html',location.href);link.hash='convite='+encodeURIComponent(code.value);try{if(navigator.share)await navigator.share({title:'Convite da mesa digitalizadora',url:link.href});else{await navigator.clipboard.writeText(link.href);say('Link copiado. Envie somente para você.')}}catch(e){if(e.name!=='AbortError')say('Não foi possível compartilhar. Use Copiar código.')}};
-if(phone)run(async()=>{await start();const hash=location.hash;if(hash.startsWith('#convite=')){try{code.value=decodeURIComponent(hash.slice(9));history.replaceState(null,'',location.pathname+location.search)}catch{say('Convite inválido. Cole o código manualmente.')}}});else document.addEventListener('click',e=>{if(!e.target.closest('[data-bu-prancha]'))return;e.stopPropagation();p.hidden=false;if(!pc)run(start)},true);
+if(phone){
+ run(()=>start(initialHash));
+ // A câmera pode reaproveitar uma aba já aberta em vez de carregar outra.
+ window.addEventListener('hashchange',()=>{const h=location.hash;if(!h.startsWith('#o=')&&!h.startsWith('#convite='))return;
+  if(busy){say('Aguarde a conexão atual terminar e leia novamente o QR.');return}
+  history.replaceState(null,'',location.pathname+location.search);run(()=>start(h));
+ });
+}else document.addEventListener('click',e=>{if(!e.target.closest('[data-bu-prancha]'))return;e.stopPropagation();p.hidden=false;if(!pc)run(start)},true);
 })();
