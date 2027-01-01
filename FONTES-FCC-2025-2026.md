@@ -45,3 +45,10 @@ Cargo 11 tipo 001 já consta em dados/banco.json com gabarito preliminar. A FCC 
 ## Classificação indicativa do Qconcursos
 MPE-AL 2026: a lista classifica 20 questões em Português, 6 em Legislação Estadual, 7 em Legislação do MP e 9 em Constitucional; o resumo geral diz “não definido 60/60”.
 Categorias podem se sobrepor. Um certame isolado não demonstra tendência temporal nem prevê cobrança na DPE-AM: https://www.qconcursos.com/questoes-de-concursos/provas/fcc-2026-mpe-al-tecnico-do-ministerio-publico
+
+
+## MPE-PI 2025 — Técnico Ministerial, Área Administrativa
+Caderno 10 tipo 002, 60 objetivas e redação, 16 páginas: https://arquivos.qconcursos.com/prova/arquivo_prova/140433/fcc-2025-mpe-pi-tecnico-ministerial-prova.pdf
+Espelho de gabarito: https://arquivos.qconcursos.com/prova/arquivo_gabarito/140433/fcc-2025-mpe-pi-tecnico-ministerial-gabarito.pdf . Identifica PUBLICAÇÃO PRELIMINAR, cargo 10 tipo 2, 28/07/2025.
+FCC: https://www.concursosfcc.com.br/concursos/mpepi124/index.html lista divulgação definitiva, cujo link aponta ao portal do candidato. Chave integral definitiva pendente.
+O lote fcc-mpe-pi-2025-10-t002 já consta nos metadados de dados/banco.json com gabarito preliminar; não duplicar. Não foram auditadas todas as respostas nem os demais arquivos. Conferir chave definitiva, corte e permissões antes de qualquer atualização.
