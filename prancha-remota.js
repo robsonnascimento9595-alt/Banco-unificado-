@@ -104,8 +104,15 @@ body[data-prancha-phone] .is-connected #prancha-controls{display:flex;flex-direc
 #prancha-controller .control-confirm:disabled{background:#bd8b68!important;color:white!important}
 #prancha-controller #prancha-control-note{font-size:12px;text-align:center;margin:0;color:#765b48;min-height:16px}
 #prancha-controller .control-row{display:flex;flex-direction:column;gap:5px}
-#prancha-controller .control-tools{display:grid;gap:8px;grid-template-columns:1fr 1fr}
-#prancha-controller .control-tools button{font-size:18px!important}
+#prancha-controller .control-tools{display:grid;gap:8px;grid-template-columns:1fr 1fr;align-items:stretch}
+#prancha-controller .control-tools button{font-size:20px!important;min-height:38px}
+#prancha-control-scroll{flex:1;min-height:88px;border:1px solid #bd8b68;border-radius:10px;background:#ebdac7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:none;user-select:none;cursor:ns-resize;text-align:center;padding:8px;color:#563a29;font-size:12px}
+#prancha-control-scroll strong{font-size:25px;line-height:1}
+#prancha-control-scroll.dragging{background:#e7bf9c}
+#prancha-control-scroll[aria-disabled="true"]{opacity:.5;cursor:default}
+#prancha-zoom-track{width:100%;min-width:0;min-height:30px;accent-color:#c66f3b;touch-action:pan-y;margin:0}
+#prancha-zoom-value{text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#765b48}
+#prancha-controller .control-zoom-buttons{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #prancha-controller .control-nav button{min-height:64px!important;font-size:18px!important;font-weight:700}
 @media(max-height:650px){#prancha-controller{gap:8px}#bu-prancha-panel #prancha-controller .control-letter{min-height:58px}#bu-prancha-panel #prancha-controller button{min-height:44px}#prancha-controller .control-nav button{min-height:50px!important}#prancha-controller .control-confirm{min-height:52px!important}}
 `;document.head.append(css);
@@ -134,7 +141,7 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
  <div class="control-row"><h3>Eliminar / restaurar alternativa</h3><div class="control-grid" aria-label="Eliminar alternativas">${['A','B','C','D','E'].map((l,k)=>`<button class="control-cut" data-ctrl="cut" data-value="${k}" aria-label="Eliminar alternativa ${l}" aria-pressed="false">× ${l}</button>`).join('')}</div></div>
  <div class="control-row"><h3>Nível de confiança</h3><div class="control-grid control-three"><button data-ctrl="confidence" data-value="certeza" aria-pressed="false">Certeza</button><button data-ctrl="confidence" data-value="duvida" aria-pressed="false">Dúvida</button><button data-ctrl="confidence" data-value="chute" aria-pressed="false">Chute</button></div></div>
  <button data-ctrl="confirm" class="control-confirm">Confirmar resposta</button>
- <div class="control-tools"><div class="control-row"><h3>Rolagem</h3><div class="control-grid control-two"><button data-ctrl="scroll-up" aria-label="Rolar para cima">↑</button><button data-ctrl="scroll-down" aria-label="Rolar para baixo">↓</button></div></div><div class="control-row"><h3>Zoom do texto</h3><div class="control-grid control-two"><button data-ctrl="zoom-out" aria-label="Diminuir texto">A−</button><button data-ctrl="zoom-in" aria-label="Aumentar texto">A+</button></div></div></div>
+ <div class="control-tools"><div class="control-row"><h3>Rolagem</h3><div id="prancha-control-scroll" role="region" aria-label="Deslize o dedo para cima ou para baixo para rolar a questão" aria-disabled="true"><strong aria-hidden="true">↕</strong><span>Deslize o dedo</span></div></div><div class="control-row"><h3>Zoom do texto</h3><div class="control-zoom-buttons"><button data-ctrl="zoom-out" aria-label="Diminuir texto">A−</button><button data-ctrl="zoom-in" aria-label="Aumentar texto">A+</button></div><input id="prancha-zoom-track" type="range" min="14" max="24" step="1" value="17" aria-label="Tamanho do texto no tablet" disabled><output id="prancha-zoom-value" for="prancha-zoom-track">100%</output></div></div>
  <div class="control-grid control-two control-nav"><button data-ctrl="prev">‹ Anterior</button><button data-ctrl="next">Próxima ›</button></div>
  <p id="prancha-control-note" role="status"></p>
 </div>
@@ -160,10 +167,49 @@ const code=$('prancha-code'),help=$('prancha-help'),go=$('prancha-go'),pad=$('pr
 let fast=null,fastPeer=null,pingTimer=0,rtt=null,statusBase='',strokeCounter=0,hoverCounter=0;
 // BEGIN CONTROLE REMOTO: mensagens pequenas e confiáveis, separadas dos traços.
 let controlMode='control',controlState=null,controlPending=0,controlSeq=0,controlTimeout=0,controlSignature='';
+let controlScrollGesture=null,controlScrollFrame=0,controlScrollDelta=0,controlScrollToken=null;
+const controlScrollReady=()=>phone&&connected&&controlState&&!controlPending&&controlMode==='control';
+const scrollSurface=$('prancha-control-scroll'),zoomTrack=$('prancha-zoom-track'),zoomValue=$('prancha-zoom-value');
+function showZoom(v){zoomValue.textContent=Math.round(v/17*100)+'%';zoomTrack.setAttribute('aria-valuetext',zoomValue.textContent)}
+function clearControlScroll(){
+ if(controlScrollFrame)cancelAnimationFrame(controlScrollFrame);
+ controlScrollFrame=0;controlScrollDelta=0;controlScrollToken=null;controlScrollGesture=null;
+ scrollSurface.classList.toggle('dragging',false);
+}
+function flushControlScroll(){
+ controlScrollFrame=0;
+ if(!controlScrollReady()||controlScrollToken!==controlState.token){clearControlScroll();return}
+ if(!controlScrollDelta)return;
+ const delta=Math.max(-240,Math.min(240,controlScrollDelta));
+ if(send({type:'control-scroll',token:controlScrollToken,delta}))controlScrollDelta-=delta;
+ else controlScrollDelta=0; // não acumular gestos atrasados se o canal estiver cheio
+ if(controlScrollDelta&&controlScrollGesture)controlScrollFrame=requestAnimationFrame(flushControlScroll);
+}
+scrollSurface.onpointerdown=e=>{
+ if(!controlScrollReady()||controlScrollGesture||e.button!==0)return;
+ e.preventDefault();clearControlScroll();controlScrollToken=controlState.token;
+ controlScrollGesture={id:e.pointerId,y:e.clientY};scrollSurface.setPointerCapture(e.pointerId);
+ scrollSurface.classList.toggle('dragging',true);
+};
+scrollSurface.onpointermove=e=>{
+ const g=controlScrollGesture;if(!g||g.id!==e.pointerId)return;e.preventDefault();
+ controlScrollDelta=Math.max(-240,Math.min(240,controlScrollDelta+(g.y-e.clientY)*1.6));g.y=e.clientY;
+ if(!controlScrollFrame)controlScrollFrame=requestAnimationFrame(flushControlScroll);
+};
+scrollSurface.onpointerup=e=>{
+ if(controlScrollGesture?.id!==e.pointerId)return;
+ if(controlScrollFrame)cancelAnimationFrame(controlScrollFrame);
+ flushControlScroll();clearControlScroll();
+};
+scrollSurface.onpointercancel=scrollSurface.onlostpointercapture=e=>{if(controlScrollGesture?.id===e.pointerId)clearControlScroll()};
+zoomTrack.oninput=()=>showZoom(Number(zoomTrack.value));
+zoomTrack.onchange=()=>{if(controlScrollReady())requestControl('zoom-to',Number(zoomTrack.value));else updateControl()};
 try{if(localStorage.getItem('bu-mesa-modo-v1')==='draw')controlMode='draw'}catch{}
 function updateControl(){
  if(!phone)return;
  const c=controlState,enabled=connected&&!!c&&!controlPending;
+ scrollSurface.setAttribute('aria-disabled',String(!enabled));if(!enabled)clearControlScroll();
+ zoomTrack.disabled=!enabled;zoomTrack.value=String(c?.font||17);showZoom(Number(zoomTrack.value));
  $('prancha-question-number').textContent=c?'Questão '+c.number+' de '+c.total:'Abra uma questão no tablet';
  $('prancha-answer-status').textContent=c?.confirmed?'Confirmada':c?.selected!=null?'Marcada: '+'ABCDE'[c.selected]:'';
  for(const b of p.querySelectorAll('[data-ctrl]')){
@@ -180,7 +226,7 @@ function updateControl(){
  }
 }
 function chooseControlMode(m){
- if(!phone)return;controlMode=m;
+ if(!phone)return;clearControlScroll();controlMode=m;
  try{localStorage.setItem('bu-mesa-modo-v1',m)}catch{}
  resetGesture();const draw=m==='draw';p.classList.toggle('control-mode',!draw);
  $('prancha-controller').hidden=draw;$('prancha-toolbar').hidden=!draw;$('prancha-work').hidden=!draw;
@@ -201,7 +247,8 @@ function sendControlState(force=false,ack=0,ok=true){
 }
 function validControlState(c){return !!c&&Number.isSafeInteger(c.token)&&Number.isSafeInteger(c.number)&&Number.isSafeInteger(c.total)&&Array.isArray(c.cuts)&&c.cuts.length===5&&(c.selected===null||(Number.isInteger(c.selected)&&c.selected>=0&&c.selected<5))}
 function takeControlState(d){
- controlState=validControlState(d.state)?d.state:null;
+ const next=validControlState(d.state)?d.state:null;
+ if(next?.token!==controlState?.token)clearControlScroll();controlState=next;
  if(d.ack&&d.ack===controlPending){clearTimeout(controlTimeout);controlTimeout=0;controlPending=0;$('prancha-control-note').textContent=d.ok?'':'Comando indisponível. Confira a questão no tablet.'}
  else if(!d.available){$('prancha-control-note').textContent='Atualize e reabra o Banco no tablet para usar os botões.'}
  else if(!controlState){$('prancha-control-note').textContent='Abra a tela de questões no tablet.'}
@@ -210,13 +257,18 @@ function takeControlState(d){
 }
 function requestControl(action,value){
  if(!phone||!connected||!controlState||controlPending)return;
- const id=++controlSeq;if(action==='confirm')value=controlState.selected;
+ clearControlScroll();const id=++controlSeq;if(action==='confirm')value=controlState.selected;
  if(!send({type:'control',id,token:controlState.token,action,value})){$('prancha-control-note').textContent='Sem conexão. Aguarde a reconexão.';return}
  controlPending=id;updateControl();$('prancha-control-note').textContent='';
  controlTimeout=setTimeout(()=>{if(controlPending===id){controlPending=0;controlState=null;updateControl();$('prancha-control-note').textContent='Sem retorno do tablet. Atualizando…';send({type:'control-request'})}},1800);
 }
 function receiveControl(d){
  if(d.type==='control-request'){sendControlState(true);return}
+ if(d.type==='control-scroll'){
+  if(p.hidden&&Number.isSafeInteger(d.token)&&Number.isFinite(d.delta)&&Math.abs(d.delta)<=240&&d.delta!==0){
+   try{window.BUQuestionRemote?.action(d.token,'scroll-by',d.delta)}catch{}
+  }return;
+ }
  if(!Number.isSafeInteger(d.id)||d.id<1||!Number.isSafeInteger(d.token)||typeof d.action!=='string')return;
  let ok=false;if(p.hidden&&window.BUQuestionRemote?.action){try{ok=window.BUQuestionRemote.action(d.token,d.action,d.value)===true}catch{}}
  sendControlState(true,d.id,ok);
@@ -242,7 +294,7 @@ function fastChannel(peer,c){
 }
 function send(d){if(pc?.connectionState!=='disconnected'&&ch?.readyState==='open'){
  // Eventos de início, término e comandos são confiáveis; não os descarte por congestionamento.
- if(['move','hover','moveCursor','scroll'].includes(d.type)&&ch.bufferedAmount>2048)return false;
+ if(['move','hover','moveCursor','scroll','control-scroll'].includes(d.type)&&ch.bufferedAmount>2048)return false;
  try{ch.send(JSON.stringify(d));return true}catch{}
  }return false}
 function resetGesture(){clearMotion();clearTimeout(hold);hold=0;if(active?.held&&active.originalMode)selectMode(active.originalMode);active=null;pip.hidden=true}
@@ -535,7 +587,7 @@ function endStroke(d){
 function fromPhone(d){
  if(!connected)return;
  if(d.type==='ping'){if(Number.isFinite(d.t)){const reply={type:'pong',t:d.t};if(fastReady())sendFast(reply);else send(reply)}return}
- if(d.type==='control'||d.type==='control-request'){receiveControl(d);return}
+ if(d.type==='control'||d.type==='control-request'||d.type==='control-scroll'){receiveControl(d);return}
  if(!p.hidden)return;
  if(d.type==='hello'){if(!incoming)sync(true);return}sync(false);if(d.epoch!==epoch||!remote)return;
  if(d.type==='command'){if(['undo','redo'].includes(d.action))remote.command(d.action);else if(d.action==='click'){const a=pos(d);if(a)showCursor(a);clickAt()}else if(['prev','next'].includes(d.action)){remote.cancel();const b=[...document.querySelectorAll('#app [data-act="'+d.action+'"]')].find(x=>!x.disabled&&(x.getClientRects().length>0));b?.click();sync(false)}return}

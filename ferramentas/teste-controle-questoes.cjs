@@ -24,6 +24,11 @@ assert.equal(api.action(token,'confidence','duvida'),true);assert.equal(s.conf.q
 assert.equal(api.action(token,'confidence','invalid'),false);
 assert.equal(api.action(token,'confirm',0),false);assert.equal(api.action(token,'confirm',1),true);assert.equal(s.sent.q1,1);assert.equal(s.confSent.q1,'duvida');assert.equal(api.action(token,'confirm',1),false);
 assert.equal(api.action(token,'zoom-in'),true);assert(calls.includes('fs+'));assert(calls.includes('refresh'));
+assert.equal(api.action(token,'zoom-to',20),true);assert(calls.includes('fs-set'));
+assert.equal(api.action(token,'zoom-to',40),false);assert.equal(api.action(token,'zoom-to',16.5),false);
+assert.equal(api.action(token,'scroll-by',80),true);assert.equal(sc.scrollTop,80);
+assert.equal(api.action(token,'scroll-by',-80),true);assert.equal(sc.scrollTop,0);
+assert.equal(api.action(token,'scroll-by',241),false);assert.equal(api.action(token,'scroll-by',NaN),false);
 assert.equal(api.action(token,'scroll-down'),true);assert(sc.scrollTop>0);assert.equal(api.action(token,'scroll-up'),true);assert.equal(sc.scrollTop,0);
 assert.equal(api.action(token,'next'),true);state=api.state();assert.notEqual(state.token,token);assert.equal(api.action(token,'select',4),false);
 assert.equal(api.action(state.token,'next'),false);assert.equal(api.action(state.token,'fin'),false);
@@ -34,13 +39,13 @@ dlg.hidden=false;assert.equal(api.state(),null);assert.equal(api.action(t3,'sele
 assert.notEqual(api.state().token,t3);
 // Protocol: phone sends one action, receives authoritative acknowledgment, and never retries mutation.
 const block=snippet(js,'let controlMode=','// END CONTROLE REMOTO');
-const elem=()=>({textContent:'',classList:{toggle(){}},setAttribute(){},disabled:false});
+const elem=()=>({textContent:'',classList:{toggle(){}},setAttribute(){},setPointerCapture(){},disabled:false});
 function harness(phone,api){
- let outgoing=[],el={},pending,received=[];
+ let outgoing=[],el={},pending,frame,received=[];
  const b=[...['select','cut'].flatMap(a=>Array.from({length:5},(_,i)=>({dataset:{ctrl:a,value:''+i},...elem()}))),...['certeza','duvida','chute'].map(v=>({dataset:{ctrl:'confidence',value:v},...elem()})),...['confirm','prev','next','zoom-in','zoom-out','scroll-up','scroll-down'].map(ctrl=>({dataset:{ctrl},...elem()}))];
- const box={phone,connected:true,p:{hidden:true,querySelectorAll:()=>b},window:{BUQuestionRemote:api},localStorage:{getItem(){return null}},$:id=>el[id]??=elem(),send:d=>(outgoing.push(JSON.parse(JSON.stringify(d))),true),sync(){},setTimeout:f=>(pending=f,1),clearTimeout(){pending=null},resetGesture(){}};
+ const box={phone,connected:true,p:{hidden:true,querySelectorAll:()=>b},window:{BUQuestionRemote:api},localStorage:{getItem(){return null}},$:id=>el[id]??=elem(),send:d=>(outgoing.push(JSON.parse(JSON.stringify(d))),true),sync(){},setTimeout:f=>(pending=f,1),clearTimeout(){pending=null},requestAnimationFrame:f=>(frame=f,1),cancelAnimationFrame(){frame=null},resetGesture(){}};
  vm.createContext(box);vm.runInContext(block+'\nthis.test={sendControlState,takeControlState,requestControl,receiveControl,clearControl};',box);
- return {t:box.test,outgoing,b,el,runTimeout:()=>pending?.()};
+ return {t:box.test,outgoing,b,el,runTimeout:()=>pending?.(),runFrame:()=>{const f=frame;frame=null;f?.()}};
 }
 const tablet=harness(false,api),phone=harness(true);
 tablet.t.sendControlState(true);phone.t.takeControlState(tablet.outgoing.pop());
@@ -49,5 +54,19 @@ tablet.t.receiveControl(phone.outgoing.pop());phone.t.takeControlState(tablet.ou
 phone.t.requestControl('confirm');const cmd=phone.outgoing.pop();assert.equal(cmd.value,2);phone.runTimeout();assert.equal(phone.outgoing.pop().type,'control-request');assert.equal(phone.outgoing.length,0);
 tablet.t.receiveControl(cmd);assert.equal(s.sent.q2,2);phone.t.takeControlState(tablet.outgoing.pop());
 assert.equal(phone.b.find(x=>x.dataset.ctrl==='confirm').disabled,true);
-assert.match(js,/data-ctrl="scroll-up"/);assert.match(js,/data-ctrl="zoom-in"/);assert.match(js,/prancha-tab-draw/);
+const pad=phone.el['prancha-control-scroll'],track=phone.el['prancha-zoom-track'];
+const event=(y,id=3)=>({pointerId:id,clientY:y,button:0,preventDefault(){}});
+pad.onpointerdown(event(150));pad.onpointermove(event(125));pad.onpointermove(event(100));
+assert.equal(phone.outgoing.length,0);phone.runFrame();
+let gesture=phone.outgoing.pop();assert.deepEqual(gesture,{type:'control-scroll',token:api.state().token,delta:80});
+tablet.t.receiveControl(gesture);assert.equal(sc.scrollTop,80);assert.equal(tablet.outgoing.length,0);
+pad.onpointermove(event(150));pad.onpointerup(event(150));gesture=phone.outgoing.pop();assert.equal(gesture.delta,-80);
+tablet.t.receiveControl(gesture);assert.equal(sc.scrollTop,0);
+pad.onpointerdown(event(150));pad.onpointermove(event(80));pad.onpointercancel(event(80));phone.runFrame();assert.equal(phone.outgoing.length,0);
+tablet.t.receiveControl({type:'control-scroll',token:token,delta:50});assert.equal(sc.scrollTop,0);
+tablet.t.receiveControl({type:'control-scroll',token:api.state().token,delta:999});assert.equal(sc.scrollTop,0);
+track.value='23';track.oninput();assert.equal(phone.el['prancha-zoom-value'].textContent,'135%');track.onchange();
+const zoom=phone.outgoing.pop();assert.equal(zoom.action,'zoom-to');assert.equal(zoom.value,23);
+tablet.t.receiveControl(zoom);phone.t.takeControlState(tablet.outgoing.pop());
+assert.match(js,/id="prancha-control-scroll"/);assert.match(js,/type="range"/);assert.match(js,/data-ctrl="zoom-in"/);assert.match(js,/prancha-tab-draw/);
 console.log('OK: seleção separada da confirmação, corte/restauração, confiança, zoom, rolagem, limites, rejeição de comando antigo, confirmação da seleção visível e feedback confiável (DOM/rede simulados).');

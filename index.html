@@ -8662,11 +8662,16 @@ function buControleAction(token,action,value){
     if(!state[action])return false;
     act(action,m.querySelector('[data-act="'+action+'"]'));return true;
   }
-  if(action==='zoom-in'||action==='zoom-out'){
-    act(action==='zoom-in'?'fs+':'fs-',{});leiAnot?.refresh();return true;
+  if(action==='zoom-in'||action==='zoom-out'||action==='zoom-to'){
+    if(action==='zoom-to'){
+      if(!Number.isInteger(value)||value<14||value>24)return false;
+      if(value!==state.font)act('fs-set',{dataset:{font:value}});
+    }else if(action==='zoom-in'&&state.font<24||action==='zoom-out'&&state.font>14)act(action==='zoom-in'?'fs+':'fs-',{});
+    leiAnot?.refresh();return true;
   }
-  if(action==='scroll-up'||action==='scroll-down'){
-    const sc=document.scrollingElement,sign=action==='scroll-up'?-1:1,delta=sign*Math.max(120,Math.round(innerHeight*.55));
+  if(action==='scroll-up'||action==='scroll-down'||action==='scroll-by'){
+    if(action==='scroll-by'&&(!Number.isFinite(value)||Math.abs(value)>240||value===0))return false;
+    const sc=document.scrollingElement,sign=action==='scroll-up'?-1:1,delta=action==='scroll-by'?value:sign*Math.max(120,Math.round(innerHeight*.55));
     let target=m;while(target&&target!==document.body){
       if(/auto|scroll/.test(getComputedStyle(target).overflowY)&&target.scrollHeight>target.clientHeight+2){target.scrollTop+=delta;return true;}
       target=target.parentElement;
@@ -11571,7 +11576,7 @@ function act(a,el,ev){
   if(a==='prof')return openProf(null);
   if(a==='plan'){const td=today(),pl=LS.get(P+'plan',{}),it=planItems().find(x=>x.k===el.dataset.k);pl[td]=pl[td]||{};pl[td][el.dataset.k]=it.on?0:1;LS.set(P+'plan',pl);home();return}
   if(a==='psave'){LS.set(P+'nome',$('pn').value.trim()||'Robson');LS.set(P+'meta',Math.max(5,Math.min(300,+$('pm').value||30)));toast('Salvo ✓');return}
-  if(a==='fs+'||a==='fs-'){const f=Math.min(24,Math.max(14,LS.get(P+'fs',17)+(a==='fs+'?1:-1)));LS.set(P+'fs',f);document.documentElement.style.setProperty('--fs',f+'px');if(SET&&S?.tab==='q'){const qi=SET.qs[S.cur];buQuestaoAjustar($('qm'),qi,S.sent[qi]!==undefined)}return}
+  if(a==='fs+'||a==='fs-'||a==='fs-set'){const n=a==='fs-set'?Number(el?.dataset?.font):Number(LS.get(P+'fs',17))+(a==='fs+'?1:-1);if(!Number.isFinite(n))return;const f=Math.min(24,Math.max(14,Math.round(n)));LS.set(P+'fs',f);document.documentElement.style.setProperty('--fs',f+'px');if(SET&&S?.tab==='q'){const qi=SET.qs[S.cur];buQuestaoAjustar($('qm'),qi,S.sent[qi]!==undefined)}return}
   if(a==='bkcopy')return copy(backupData(),'Backup copiado ✓');
   if(a==='bkdown'){if(location.hostname==='robsonnascimento9595-alt.github.io'){try{const url=URL.createObjectURL(new Blob([backupData()],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='banco-unificado-backup-'+today()+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Download solicitado ✓')}catch(e){toast('Não consegui baixar. Use Copiar backup.')}return}use('downloads').then(d=>d?d.save({filename:'banco-unificado-backup-'+today()+'.json',data:backupData()}).then(()=>toast('Arquivo salvo ✓'),()=>toast('Download recusado. Use Copiar backup.')):toast('Download indisponível. Use Copiar backup.'));return}
   if(a==='bkimp')return importBackup($('bktxt').value.trim(),el);
@@ -12002,7 +12007,7 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
 })();
 
 </script>
-<script src="prancha-remota.js?v=8"></script>
+<script src="prancha-remota.js?v=9"></script>
 </body>
 </html>
 
