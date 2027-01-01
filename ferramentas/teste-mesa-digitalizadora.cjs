@@ -35,7 +35,7 @@ async function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
   await tablet.waitForFunction(()=>document.querySelector('#prancha-code').value.length>50);
   const offer=await tablet.locator('#prancha-code').inputValue();
   await phone.locator('#prancha-code').fill('');await phone.locator('#prancha-go').click();await phone.waitForFunction(()=>document.querySelector('#prancha-status').textContent.includes('Cole primeiro'));
-  await phone.locator('#prancha-code').fill(offer);await phone.locator('#prancha-go').click();await phone.waitForFunction(()=>document.querySelector('#prancha-code').value.length>50);
+  await phone.locator('#prancha-code').fill(offer);await phone.locator('#prancha-go').click();await phone.waitForFunction(()=>document.querySelector('#prancha-code').readOnly&&document.querySelector('#prancha-code').value.length>50);
   await tablet.locator('#prancha-go').click();
   await tablet.locator('#prancha-code').fill(await phone.locator('#prancha-code').inputValue());
   await tablet.locator('#prancha-go').click();
@@ -67,6 +67,13 @@ async function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
   await phone.locator('[data-command=undo]').click();await count(2);
   await phone.locator('[data-command=redo]').click();await count(3);
   await gesture('pen',[[x+.01,y+.005],[x+.07,y]],550);assert.ok((await marks()).length<3,'long hold erased marks');
+  // Risco visual sobre a alternativa, sem confirmação ou eliminação automática.
+  const alt=tablet.locator('.q-anot-area .alt .qtext').first();await alt.scrollIntoViewIfNeeded();
+  const ab=await alt.boundingBox(), ay=(ab.y+ab.height/2)/880, ax=(ab.x+5)/900;
+  const beforeRisk=(await marks()).length;
+  await gesture('line',[[ax,ay],[Math.min(.96,(ab.x+Math.min(ab.width-5,180))/900),ay]]);
+  await count(beforeRisk+1);
+  assert.deepEqual((await state()).cut,{});assert.deepEqual((await state()).ans,{});assert.deepEqual((await state()).sent,{});
   const before=await marks();
   await phone.locator('[data-command=next]').click();await tablet.waitForFunction(()=>window.__mesaFixture.state().cur===1);
   await phone.waitForFunction(()=>document.querySelector('#prancha-status').textContent.includes('questão pronta'));
