@@ -79,3 +79,9 @@ O lote fcc-trt-6-2025-f06-t005 consta nos metadados de dados/banco.json com gaba
 ## Indício de cobertura: Defensoria na Constituição
 TEC, consulta em 01/01/2027: objetivas FCC de 2025 e 2026, assunto “A Defensoria Pública na CF/1988”: 3 questões, sem filtro de cargo ou escolaridade, incluindo anuladas e desatualizadas. Caderno: https://www.tecconcursos.com.br/questoes/cadernos/113063639 (3 questões, nenhuma resolvida na criação).
 Os resultados refletem a classificação e o acervo da plataforma; não demonstram tendência temporal nem incidência futura. Cruzar com a matriz e os lotes, sem inferir ausência no Banco.
+
+
+## TRT-2 2025 — Analista Judiciário, Área Administrativa
+Caderno A01 tipo 001, 60 objetivas e redação, 18 páginas: https://arquivos.qconcursos.com/prova/arquivo_prova/144937/fcc-2025-trt-2-regiao-sp-analista-judiciario-area-administrativa-prova.pdf
+Espelho do gabarito: https://arquivos.qconcursos.com/prova/arquivo_gabarito/144937/fcc-2025-trt-2-regiao-sp-analista-judiciario-area-administrativa-gabarito.pdf — identifica PUBLICAÇÃO DEFINITIVA, A01 tipo 1, 12/09/2025, 3 páginas. É impressão de página, não fonte primária autenticada; não foram auditadas todas as respostas.
+FCC: https://www.concursosfcc.com.br/concursos/trt2r124/index.html lista gabaritos definitivos com destino ao Portal do Candidato. O relatório oficial de alterações e atribuições tem 6 páginas; busca textual A01 não encontrou correspondência, indício limitado que não substitui a chave integral. Conferir fonte primária, deduplicação em todo o acervo, corte e permissões antes de usar; não importar por ora.
