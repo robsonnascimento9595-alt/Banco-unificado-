@@ -1,0 +1,23 @@
+name: Modo Aprovação — teste de navegador
+on:
+  pull_request:
+    paths:
+      - index.html
+      - modo-aprovacao.*
+      - ferramentas/teste-modo-aprovacao*
+      - .github/workflows/teste-modo-aprovacao.yml
+permissions:
+  contents: read
+jobs:
+  navegador:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node ferramentas/teste-modo-aprovacao.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node ferramentas/teste-modo-aprovacao-browser.cjs
