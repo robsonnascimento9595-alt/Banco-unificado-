@@ -5,12 +5,14 @@ const qrModule=()=>import(new URL('prancha-qr.js?v=1',scriptURL).href);
 const initialHash=phone?location.hash:'';
 const mesaURL=new URL('mesa/',scriptURL);
 const pairKey='bu-mesa-pareamento-v1-'+(phone?'phone':'tablet');
-const validSecret=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s);
+const PIN_CODE='1234567',PIN_RENDEZVOUS='b5b32a6a353c6d0f919dc55ad57a7f11';
+let pinSession=false,pinHandshake=null,pinTimer=0,pinNewSecret='';
+const validSecret=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s)&&s!==PIN_RENDEZVOUS;
 const savedPair=()=>{try{const s=localStorage.getItem(pairKey);return validSecret(s)?s:''}catch{return ''}};
 const savePair=s=>{try{s?localStorage.setItem(pairKey,s):localStorage.removeItem(pairKey)}catch{}};
 const quickSecret=value=>{try{const u=new URL(value,scriptURL);if(u.origin!==mesaURL.origin||![mesaURL.pathname,mesaURL.pathname+'index.html',new URL('prancha.html',scriptURL).pathname].includes(u.pathname))return '';const secret=new URLSearchParams(u.hash.slice(1)).get('p');return validSecret(secret)?secret:''}catch{return ''}};
 let auto=null,autoSequence=0,autoSecret='',automatic=false,autoStarting=false,singleWindow=null;
-const autoModule=()=>import(new URL('prancha-sinal.js?v=2',scriptURL).href);
+const autoModule=()=>import(new URL('prancha-sinal.js?v=3',scriptURL).href);
 if(phone&&initialHash)history.replaceState(null,'',location.pathname+location.search);
 const relayName='bu-prancha-pareamento-v2';
 // When the tablet scans the answer with its normal camera, Android can open a
@@ -43,6 +45,13 @@ const css=document.createElement('style');css.textContent=`
 #prancha-quick{max-width:560px;margin:10px auto;text-align:center}
 #prancha-qr{display:block;width:min(100%,400px);height:auto;margin:12px auto;background:#fff;image-rendering:pixelated;border-radius:4px}
 #prancha-quick .prancha-row{justify-content:center}
+#prancha-pin{max-width:420px;margin:14px auto;text-align:center;padding:18px 14px;border:1px solid #bd8b68;border-radius:14px;background:#fff9ee}
+#prancha-pin-code{display:block;font-size:36px;letter-spacing:.14em;font-weight:800;margin:12px auto;color:#35271f;font-variant-numeric:tabular-nums}
+#prancha-pin-input{display:block;width:100%;max-width:280px;margin:12px auto;padding:13px 6px;border:1px solid #bd8b68;border-radius:10px;background:white;color:#35271f;text-align:center;font:700 28px system-ui;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+#prancha-pin button{width:100%;max-width:280px;min-height:48px;margin:5px auto;font-weight:700}
+#prancha-pin-symbols{font-size:32px;line-height:1.5;letter-spacing:.1em;margin:8px 0}
+#prancha-pin-verify{margin-top:16px;border-top:1px solid #e1c4ac;padding-top:10px}
+#prancha-pin p{line-height:1.45}
 #prancha-scan-box{max-width:480px;margin:10px auto}
 #prancha-scan-video{display:block;width:100%;max-height:48vh;background:#222;border-radius:8px;object-fit:contain}
 #prancha-manual{max-width:560px;margin:16px auto;border-top:1px solid #bd8b68;padding-top:8px;text-align:left}
@@ -104,7 +113,13 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
 <div id="prancha-title" class="prancha-row"><h2 style="flex:1">Mesa digitalizadora</h2><button id="prancha-close">Fechar</button></div>
 <p id="prancha-status" role="status">Abra os dois aparelhos no mesmo Wi-Fi.</p>
 <div id="prancha-setup">
-<div id="prancha-quick"><p id="prancha-quick-help"></p><canvas id="prancha-qr" role="img" aria-label="QR Code de conexão" hidden></canvas>
+<div id="prancha-quick"><p id="prancha-quick-help"></p>
+<div id="prancha-pin" hidden>
+ <div id="prancha-pin-tablet" hidden><p>Código de conexão</p><strong id="prancha-pin-code">1234567</strong><button id="prancha-pin-start" class="primary" hidden>Ativar código 1234567</button></div>
+ <form id="prancha-pin-form" hidden><label for="prancha-pin-input">Código de conexão</label><input id="prancha-pin-input" type="text" inputmode="numeric" pattern="[0-9]{7}" maxlength="7" placeholder="1234567" autocomplete="off" aria-label="Código de conexão com 7 números" required><button class="primary" id="prancha-pin-submit" type="submit">Conectar</button></form>
+ <div id="prancha-pin-verify" hidden><p id="prancha-pin-check"></p><div id="prancha-pin-symbols" aria-live="polite"></div><button id="prancha-pin-approve" class="primary" hidden>Autorizar celular</button></div>
+ <button id="prancha-pin-cancel" hidden>Cancelar pareamento</button>
+</div><canvas id="prancha-qr" role="img" aria-label="QR Code de conexão" hidden></canvas>
 <div class="prancha-row"><button id="prancha-scan" class="primary" hidden>Ler QR</button><button id="prancha-share" hidden>Compartilhar link</button></div>
 <div id="prancha-scan-box" hidden><video id="prancha-scan-video" autoplay playsinline muted></video><button id="prancha-scan-cancel">Fechar câmera</button></div>
 <small id="prancha-privacy">O desenho continua entre os aparelhos, pelo Wi-Fi. Não envie o QR a outras pessoas.</small><div class="prancha-row"><button id="prancha-legacy">Conectar por 2 QRs (sem internet)</button><button id="prancha-forget" hidden>Esquecer aparelho</button><button id="prancha-install-setup" hidden>Instalar aplicativo</button></div></div>
@@ -137,7 +152,7 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
 <label><input type="checkbox" id="prancha-proportional"> Manter proporção da tela do tablet</label>
 <small>O indicador em ms mede a ida e volta da conexão, não o tempo de desenho.</small>
 <small id="prancha-hint">Segure a caneta parada para ativar a borracha. Use a faixa lateral para rolar.</small>
-<div class="prancha-row"><button id="prancha-install" hidden>Instalar aplicativo</button><button id="prancha-reconnect">Reconectar</button><button id="prancha-local-connected">Conexão local</button><button id="prancha-forget-connected" hidden>Esquecer aparelho</button></div>
+<div class="prancha-row"><button id="prancha-install" hidden>Instalar aplicativo</button><button id="prancha-reconnect">Reconectar</button><button id="prancha-local-connected" hidden>Conexão local</button><button id="prancha-forget-connected" hidden>Esquecer aparelho</button></div>
 </div>
 <div id="prancha-work"><div id="prancha-pad"><div id="prancha-pip" hidden></div></div><div id="prancha-scroll" aria-label="Rolagem vertical">↕</div></div></div>
 <div id="prancha-footer" class="prancha-row"><button id="prancha-restart">Reiniciar conexão</button><button id="prancha-return" hidden>Voltar à questão</button><button id="prancha-forget-tablet" hidden>Esquecer celular</button></div>`;document.body.append(p);
@@ -231,12 +246,12 @@ function send(d){if(pc?.connectionState!=='disconnected'&&ch?.readyState==='open
  try{ch.send(JSON.stringify(d));return true}catch{}
  }return false}
 function resetGesture(){clearMotion();clearTimeout(hold);hold=0;if(active?.held&&active.originalMode)selectMode(active.originalMode);active=null;pip.hidden=true}
-function disconnect(){clearLink();autoSequence++;autoStarting=false;auto?.stop();auto=null;automatic=false;autoSecret='';p.classList.remove('is-connected');generation++;accepting=false;stopScan();qrLink='';try{bridge?.close()}catch{}bridge=null;connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);timer=0;try{if(ch){ch.onclose=ch.onopen=ch.onmessage=null;ch.close()}if(pc){pc.onconnectionstatechange=pc.ondatachannel=null;pc.close()}}catch{}ch=pc=null}
-function close(){stopScan();if(phone){disconnect();openPair(false);}else p.hidden=true}
+function disconnect(){stopPin();clearLink();autoSequence++;autoStarting=false;auto?.stop();auto=null;automatic=false;autoSecret='';p.classList.remove('is-connected');generation++;accepting=false;stopScan();qrLink='';try{bridge?.close()}catch{}bridge=null;connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);timer=0;try{if(ch){ch.onclose=ch.onopen=ch.onmessage=null;ch.close()}if(pc){pc.onconnectionstatechange=pc.ondatachannel=null;pc.close()}}catch{}ch=pc=null}
+function close(){stopScan();if(phone){disconnect();openPair(false);}else{if(pinSession&&!pinNewSecret)disconnect();p.hidden=true}}
 $('prancha-close').onclick=close;$('prancha-return').onclick=()=>{p.hidden=true};
-function showSetup(show=true){p.hidden=!show;$('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');$('prancha-forget-tablet').hidden=true;p.classList.remove('is-connected');$('prancha-forget').hidden=!savedPair();$('prancha-legacy').hidden=false;qrLink='';$('prancha-qr').hidden=true;$('prancha-share').hidden=true;$('prancha-scan').hidden=true;$('prancha-manual').open=false;$('prancha-quick-help').textContent='Preparando conexão…';$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
+function showSetup(show=true){p.hidden=!show;$('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');$('prancha-forget-tablet').hidden=true;p.classList.remove('is-connected');$('prancha-forget').hidden=!savedPair();$('prancha-pin').hidden=true;$('prancha-legacy').hidden=true;qrLink='';$('prancha-qr').hidden=true;$('prancha-share').hidden=true;$('prancha-scan').hidden=true;$('prancha-manual').open=false;$('prancha-manual').hidden=true;$('prancha-quick-help').textContent='Preparando conexão…';$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
 function onConnected(){if(connected)return;connected=true;strokeCounter=0;hoverCounter=0;resetIncoming();p.classList.add('is-connected');$('prancha-forget-connected').hidden=!savedPair();stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;chooseControlMode(controlMode);sizePad(innerWidth,innerHeight);timer=setInterval(()=>send({type:'hello'}),1300);send({type:'hello'});send({type:'control-request'});ping();pingTimer=setInterval(ping,1800)}else{p.hidden=true;$('prancha-forget-tablet').hidden=!savedPair();$('prancha-return').hidden=false;const b=$('prancha-reopen')||document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=reopenPanel;if(!b.isConnected)document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
-function onClosed(){if(automatic){autoLost();return}disconnect();controls.hidden=true;$('prancha-setup').hidden=true;$('prancha-return').hidden=true;say('Conexão encerrada. Toque em Reiniciar conexão para gerar um novo QR.');p.hidden=false}
+function onClosed(){if(automatic){autoLost();return}run(()=>openPair(true))}
 function channel(c){ch=c;c.onopen=onConnected;c.onclose=automatic?null:onClosed;c.onerror=()=>say('Falha na conexão. Reinicie e tente novamente.');c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);if(d&&typeof d==='object')phone?fromTablet(d):fromPhone(d)}catch{}}}
 function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]});const peer=pc;pc.onconnectionstatechange=()=>{
  if(pc!==peer)return;
@@ -299,26 +314,68 @@ function autoLost(){
  connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;
  clearInterval(timer);timer=0;pc=ch=null;
  if(phone){showSetup();showAutoPhone();say('Reconectando automaticamente…')}
- else{const b=$('prancha-reopen');if(b)b.textContent='Prancha reconectando…';say('Reconectando automaticamente…')}
+ else{const b=$('prancha-reopen');if(b)b.textContent='Prancha reconectando…';if(!p.hidden){showSetup(true);showPinSetup()}say('Reconectando automaticamente…')}
 }
-function showAutoPhone(){
- $('prancha-quick-help').textContent=savedPair()?'Aguardando o tablet salvo. Abra o Banco Unificado no tablet.':'No tablet, abra Mesa digitalizadora. Leia o QR para salvar a conexão.';
- setScan('Ler QR do tablet');$('prancha-manual').hidden=true;
+
+function stopPin(){
+ clearTimeout(pinTimer);pinTimer=0;pinHandshake?.stop();pinHandshake=null;pinSession=false;pinNewSecret='';
 }
-async function showAutoQR(secret){
- const g=autoSequence,qr=await qrModule();if(g!==autoSequence||connected)return;
- const link=new URL(mesaURL);link.hash='p='+secret;qrLink=link.href;qr.drawQR($('prancha-qr'),qrLink);
- $('prancha-qr').hidden=false;$('prancha-share').hidden=false;
- $('prancha-quick-help').textContent='Leia este QR no celular apenas uma vez. A conexão será salva nos dois aparelhos.';
+function showPinSetup(){
+ const box=$('prancha-pin');box.hidden=false;
+ $('prancha-pin-tablet').hidden=phone;$('prancha-pin-form').hidden=!phone||pinSession;
+ $('prancha-pin-start').hidden=phone||pinSession;
+ $('prancha-pin-cancel').hidden=!pinSession;$('prancha-pin-verify').hidden=true;$('prancha-pin-approve').hidden=true;
+ $('prancha-qr').hidden=true;$('prancha-scan').hidden=true;$('prancha-share').hidden=true;$('prancha-legacy').hidden=true;$('prancha-manual').hidden=true;
+ $('prancha-privacy').textContent='Mantenha os dois aparelhos no mesmo Wi-Fi com internet para conectar. Depois do primeiro pareamento, a conexão fica salva.';
+ $('prancha-quick-help').textContent=phone?(pinSession?'Conectando ao tablet…':savedPair()?'Tentando reconectar ao tablet salvo. Para trocar ou parear novamente, informe o código abaixo.':'Abra a Mesa Digitalizadora no tablet e digite o código abaixo.'):
+  pinSession?'Digite 1234567 no celular. Autorize apenas após conferir os símbolos.':'Abra o controle no celular. Para parear novamente, ative o código abaixo.';
 }
+function showAutoPhone(){showPinSetup()}
+async function startPin(show=true){
+ disconnect();pinSession=true;automatic=true;autoStarting=true;showSetup(show);showPinSetup();
+ try{singleWindow?.postMessage({type:'claim'})}catch{}
+ const seq=autoSequence;
+ say(phone?'Procurando o tablet…':'Aguardando o celular · Código 1234567');
+ const expired=()=>{if(seq!==autoSequence||!pinSession)return;if(pinNewSecret){run(()=>autoConnect(pinNewSecret,true));return}disconnect();showSetup(true);showPinSetup();say('Código expirado. '+(phone?'Digite 1234567 novamente.':'Ative o código novamente.'));};
+ pinTimer=setTimeout(expired,120000);
+ try{
+  const mod=await autoModule();if(seq!==autoSequence||!pinSession)return;
+  auto=mod.connectSaved({secret:mod.PIN_RENDEZVOUS,role:phone?'phone':'tablet',
+   onReady(peer,c){
+    if(seq!==autoSequence||!pinSession)return;
+    pinHandshake?.stop();
+    const current=()=>seq===autoSequence&&pinSession&&!pinNewSecret;
+    pinHandshake=mod.openPinHandshake({peer,channel:c,role:phone?'phone':'tablet',
+     onSymbols(symbols){if(!current())return;$('prancha-pin-verify').hidden=false;$('prancha-pin-symbols').textContent=symbols;$('prancha-pin-check').textContent=phone?'Confira se estes símbolos aparecem no tablet. Autorize pelo tablet.':'Se os símbolos forem iguais aos do seu celular, autorize a conexão.';$('prancha-pin-approve').hidden=phone;$('prancha-pin-approve').disabled=false;say('Confira os símbolos para autorizar.');},
+     onSave(secret){if(seq!==autoSequence||!pinSession)return;pinNewSecret=secret;savePair(secret);$('prancha-pin-approve').disabled=true;},
+     onPaired(secret){if(seq===autoSequence&&pinSession)run(()=>autoConnect(secret,true));},
+     onStatus(t){if(seq===autoSequence&&pinSession)say(t)}
+    });
+   },
+   onFast(){}, // Antes da autorização, nenhum comando ou estado do Banco é transmitido.
+   onLost(){
+    if(seq!==autoSequence||!pinSession)return;
+    if(pinNewSecret){run(()=>autoConnect(pinNewSecret,true));return}
+    pinHandshake?.stop();pinHandshake=null;showPinSetup();say('Conexão interrompida. Tentando novamente…');
+   },
+   onStatus(t){if(seq===autoSequence&&pinSession&&!pinHandshake)say(t)}
+  });
+ }catch{if(seq===autoSequence){disconnect();showSetup(true);showPinSetup();say('Não foi possível conectar. Verifique a internet e tente novamente.')}}
+ finally{if(seq===autoSequence)autoStarting=false}
+}
+$('prancha-pin-start').onclick=()=>run(()=>startPin(true));
+$('prancha-pin-form').onsubmit=e=>{e.preventDefault();
+ if($('prancha-pin-input').value.trim()!==PIN_CODE){say('O código é 1234567. Tente novamente.');return}
+ run(()=>startPin(true));
+};
+$('prancha-pin-input').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,7)};
+$('prancha-pin-approve').onclick=()=>{if(phone||!pinSession||p.hidden||!pinHandshake)return;if(!pinHandshake.approve())say('A conexão ainda não está pronta. Aguarde.');};
+$('prancha-pin-cancel').onclick=()=>{if(pinNewSecret){run(()=>autoConnect(pinNewSecret,true));return}disconnect();showSetup(true);showPinSetup();say('Pareamento cancelado.');};
 async function autoConnect(secret,show=true){
  if(!validSecret(secret))throw Error('Código de pareamento inválido.');
  disconnect();savePair(secret);autoSecret=secret;automatic=true;autoStarting=true;
  try{singleWindow?.postMessage({type:'claim'})}catch{}
- const seq=autoSequence;showSetup(show);$('prancha-manual').hidden=true;$('prancha-forget').hidden=false;
- $('prancha-privacy').textContent='A conexão automática usa sinalização externa cifrada. Os traços ficam na ligação direta entre os aparelhos. Mantenha os dois no mesmo Wi-Fi.';
- if(phone)showAutoPhone();else await showAutoQR(secret).catch(()=>{});
- if(seq!==autoSequence)return;
+ const seq=autoSequence;showSetup(show);showPinSetup();$('prancha-forget').hidden=false;
  say('Procurando o aparelho salvo…');
  try{
   const mod=await autoModule();if(seq!==autoSequence)return;
@@ -328,7 +385,7 @@ async function autoConnect(secret,show=true){
    onLost(){if(seq===autoSequence)autoLost()},
    onStatus(t){if(seq===autoSequence&&!connected)say(t)}
   });
- }catch{say('Reconexão automática indisponível. Use a conexão por 2 QRs.')}
+ }catch{say('Reconexão automática indisponível. Verifique a internet e use o código 1234567.')}
  finally{if(seq===autoSequence)autoStarting=false}
 }
 async function openPair(show=true,hash=''){
@@ -336,16 +393,18 @@ async function openPair(show=true,hash=''){
  const incoming=hash?quickSecret(location.href+hash):'';
  if(incoming){await autoConnect(incoming,show);return}
  const secret=savedPair();
- if(secret||!phone){await autoConnect(secret||makeSid(),show);return}
- disconnect();showSetup(show);$('prancha-manual').hidden=true;showAutoPhone();say('Aguardando o primeiro pareamento.');
+ if(secret){await autoConnect(secret,show);return}
+ if(!phone){if(show)await startPin(true);return}
+ disconnect();showSetup(show);showPinSetup();say('Digite o código 1234567.');
 }
 function forgetPair(){
- if(!confirm('Esquecer o aparelho salvo? Será necessário ler um novo QR.'))return;
+ if(!confirm('Esquecer o aparelho salvo? Você poderá conectar novamente com o código 1234567.'))return;
  savePair('');run(()=>openPair(true));
 }
 function reopenPanel(){
  p.hidden=false;
- if(automatic&&!connected&&!phone){showAutoQR(autoSecret).catch(()=>{});return}
+ if(pinSession)return;
+ if(automatic&&!connected&&!phone){showSetup(true);showPinSetup();return}
  if(!pc&&!auto&&!autoStarting)run(()=>openPair(true));
 }
 $('prancha-legacy').onclick=$('prancha-local-connected').onclick=()=>run(()=>startLegacy());
@@ -390,7 +449,7 @@ async function scan(){
   };loop();
  }catch(e){if(g!==scanGeneration)return;stopScan();fallback('Câmera indisponível ou sem permissão. Use a câmera normal ou o código manual.')}
 }
-go.onclick=()=>run(proceed);$('prancha-restart').onclick=()=>run(()=>automatic||savedPair()?openPair(true):phone?openPair(true):startLegacy());
+go.onclick=()=>run(proceed);$('prancha-restart').onclick=()=>run(()=>openPair(true));
 $('prancha-scan').onclick=scan;$('prancha-scan-cancel').onclick=stopScan;
 $('prancha-share').onclick=async()=>{const legacy=new URL('prancha.html',scriptURL);if(!qrLink){if(phone||step!=='copied')return;legacy.hash='convite='+encodeURIComponent(code.value)}const link=qrLink||legacy.href;try{if(navigator.share){await navigator.share({title:'Mesa digitalizadora',url:link});return}await navigator.clipboard.writeText(link);say('Link copiado. Cole no outro aparelho.')}catch(e){if(e.name!=='AbortError')fallback('Não foi possível compartilhar. Use o código manual.')}};
 $('prancha-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);say('Código copiado.')}catch{code.focus();code.select();say('Selecione e copie o código manualmente.')}};

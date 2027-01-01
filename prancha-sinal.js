@@ -132,6 +132,52 @@ export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,
   heart=setInterval(()=>{if(socket.readyState===1)try{socket.send(JSON.stringify({type:'HEARTBEAT'}))}catch{}},5000);
  }
  function wake(){if(stopped)return;if(!ws&&auth){clearTimeout(retry);openSocket()}check()}
- credentials(secret,role).then(a=>{if(stopped)return;auth=a;openSocket();tick=setInterval(check,900)}).catch(()=>report('Não foi possível preparar a reconexão. Use o QR local.'));
+ credentials(secret,role).then(a=>{if(stopped)return;auth=a;openSocket();tick=setInterval(check,900)}).catch(()=>report('Não foi possível preparar a reconexão. Verifique a internet.'));
  return {wake,stop(){stopped=true;clearTimeout(retry);clearInterval(heart);clearInterval(tick);retire(false);if(ws){const old=ws;ws=null;try{old.close()}catch{}}}};
+}
+
+// O PIN fixo serve apenas para achar o outro aparelho numa janela temporária.
+// A sessão de controle usa um novo segredo aleatório após a comparação da
+// identidade DTLS nos dois aparelhos (não usa o PIN como senha ou autorização).
+export const PIN_CODE='1234567';
+export const PIN_RENDEZVOUS='b5b32a6a353c6d0f919dc55ad57a7f11';
+const symbols=['🌴','🐱','⭐','⚽','🍎','🚲','🌻','🐢','🎈','🏠','🐟','🎵','🍉','🦋','🚀','🍀','🐶','🌈','☀️','🍓','🐘','🎸','🍋','🌙','🚗','🐬','🎯','🍇','🥁','🐝','🦉','🍍'];
+function fingerprint(desc){
+ const m=desc?.sdp?.match(/^a=fingerprint:sha-256\s+((?:[a-f\d]{2}:){31}[a-f\d]{2})\s*$/im);
+ if(!m)throw Error('A conexão ainda não foi verificada.');
+ return m[1].replaceAll(':','').toUpperCase();
+}
+export async function pinSymbols(peer,role){
+ if(!['tablet','phone'].includes(role))throw Error('Aparelho inválido');
+ const local=fingerprint(peer.localDescription),remote=fingerprint(peer.remoteDescription);
+ if(local===remote)throw Error('Aparelhos precisam ter identidades diferentes.');
+ const pair=role==='tablet'?local+':'+remote:remote+':'+local;
+ const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes('bu-mesa-pin-dtls-v1:'+pair)));
+ return Array.from(digest.slice(0,4),x=>symbols[x&31]).join(' ');
+}
+export function openPinHandshake({peer,channel,role,onSymbols,onSave,onPaired,onStatus=()=>{}}){
+ let stopped=false,verified=false,secret='',completed=false,task=0;
+ const tablet=role==='tablet';
+ const send=(type,value)=>{if(stopped||channel.readyState!=='open')return false;try{channel.send(JSON.stringify({type,secret:value}));return true}catch{return false}};
+ const finish=()=>{if(stopped||completed||!secret)return;completed=true;clearTimeout(task);onPaired(secret)};
+ const expectation=pinSymbols(peer,role).then(s=>{if(!stopped){verified=true;onSymbols(s)}return true}).catch(()=>{if(!stopped)onStatus('Não foi possível verificar o aparelho. Reinicie o pareamento.');return false});
+ function fallback(){clearTimeout(task);task=setTimeout(finish,3000)}
+ function receive(e){(async()=>{
+  if(stopped||completed||typeof e.data!=='string'||e.data.length>300)return;
+  let d;try{d=JSON.parse(e.data)}catch{return}
+  if(!d||!validPair(d.secret)||d.secret===PIN_RENDEZVOUS||!await expectation||stopped||completed)return;
+  if(!tablet&&d.type==='pin-offer'&&!secret){
+   secret=d.secret;onSave(secret);send('pin-ack',secret);onStatus('Autorizado. Salvando conexão…');fallback();
+  }else if(tablet&&d.type==='pin-ack'&&secret===d.secret){
+   send('pin-done',secret);clearTimeout(task);task=setTimeout(finish,350);
+  }else if(!tablet&&d.type==='pin-done'&&secret===d.secret)finish();
+ })().catch(()=>{})}
+ channel.addEventListener('message',receive);
+ return {approve(){
+   // Somente a autorização local no tablet libera a chave privada.
+   if(!tablet||!verified||stopped||completed||secret)return false;
+   const next=random();if(next===PIN_RENDEZVOUS||!send('pin-offer',next))return false;
+   secret=next;onSave(secret);onStatus('Autorizado. Salvando conexão…');fallback();return true;
+  },stop(){stopped=true;clearTimeout(task);channel.removeEventListener('message',receive)}
+ };
 }
