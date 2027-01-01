@@ -33,7 +33,7 @@ function gather(pc){
   const timeout=setTimeout(done,3500);pc.addEventListener('icegatheringstatechange',change);change();
  });
 }
-export function connectSaved({secret,role,onReady,onLost,onStatus,Socket=WebSocket,Peer=RTCPeerConnection}){
+export function connectSaved({secret,role,onReady,onFast=()=>{},onLost,onStatus,Socket=WebSocket,Peer=RTCPeerConnection}){
  let stopped=false,ws=null,auth=null,registered=false,attempt=null,retry=0,heart=0,tick=0,serial=Promise.resolve();
  const tablet=role==='tablet',seen=new Set();
  function report(t){if(!stopped)onStatus(t)}
@@ -46,6 +46,11 @@ export function connectSaved({secret,role,onReady,onLost,onStatus,Socket=WebSock
  function create(session){
   retire();const pc=new Peer({iceServers:[]}),a={pc,session,since:Date.now(),last:0,live:false,offer:null,answer:null,disconnectedAt:0,accepting:false};attempt=a;
   const attach=c=>{
+   if(c.label==='prancha-fast'){
+    // Canal não ordenado, sem retransmissão: o próximo ponto não espera um pacote perdido.
+    const open=()=>{if(!stopped&&attempt===a)onFast(pc,c)};
+    c.addEventListener('open',open);if(c.readyState==='open')open();return;
+   }
    if(c.label!=='prancha'){c.close();return}
    a.channel=c;const open=()=>{if(stopped||attempt!==a||a.live)return;a.live=true;a.disconnectedAt=0;onReady(pc,c)};
    c.addEventListener('open',open);
@@ -57,7 +62,8 @@ export function connectSaved({secret,role,onReady,onLost,onStatus,Socket=WebSock
    else if(state==='disconnected')a.disconnectedAt=Date.now();
    else if(state==='connected')a.disconnectedAt=0;
   };
-  if(tablet)attach(pc.createDataChannel('prancha'));else pc.ondatachannel=e=>attach(e.channel);
+  if(tablet){attach(pc.createDataChannel('prancha'));try{attach(pc.createDataChannel('prancha-fast',{ordered:false,maxRetransmits:0}))}catch{}}
+  else pc.ondatachannel=e=>attach(e.channel);
   return a;
  }
  async function sendOffer(){

@@ -9317,7 +9317,7 @@ function leiAnotSetup(context=null){
       if(repaired){layouts._sharedV1=shared;if(!LS.set(key,layouts))unsaved=true}
       marks=shared.records.map(r=>{const projectedMark=leiAnotSyncProject(r,geometry);return {...(projectedMark.tool==='high'&&!Object.hasOwn(projectedMark,'highRange')?leiHighAlign(projectedMark,geometry)||projectedMark:projectedMark),_syncId:r.id}});projected=new Map(marks.map(s=>{const mark=clone(s);delete mark._syncId;return [s._syncId,JSON.stringify(mark)]}));undo=[];redo=[];draft=null;drag=null;activeId=null;draw();ui()}
   }
-  function changed(before){undo.push(before);if(undo.length>30)undo.shift();redo=[];persist();draw();ui();selectionUI()}
+  function changed(before,keepPreview=false){undo.push(before);if(undo.length>30)undo.shift();redo=[];persist();if(!keepPreview)draw();ui();selectionUI()}
   function point(ev){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return [Math.round(Math.max(0,Math.min(v.width,(ev.clientX-r.left)*v.width/r.width))*10)/10,Math.round(Math.max(0,Math.min(v.height,(ev.clientY-r.top)*v.height/r.height))*10)/10]}
   function hit(p){for(let i=marks.length-1;i>=0;i--)if(leiAnotHit(marks[i],p))return i;return -1}
   function editHit(p){for(let i=marks.length-1;i>=0;i--)if(leiAnotEditHit(marks[i],p))return i;return -1}
@@ -9674,15 +9674,26 @@ function leiAnotSetup(context=null){
   const blankContextMenu=ev=>{if(radialMenu||!surfaceControl(ev.target)&&!surfaceHasText(ev))ev.preventDefault()};reader.addEventListener('contextmenu',blankContextMenu);
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;ro?.observe(t);const resized=()=>{measure();fitPanel();fitBar();fitOptions()};window.addEventListener('resize',resized);
   // A prancha remota usa o mesmo SVG, ancoragem, histórico e chave de armazenamento.
-  let remoteGesture=null,remotePreview=null;
-  function remoteCancel(){if(!remoteGesture)return;const g=remoteGesture;remoteGesture=null;remotePreview=null;if(g.layout===layout){marks=g.before;draft=null;draw();ui();}}
+  let remoteGesture=null,remotePreview=null,remotePreviewCount=0,remotePreviewPath='';
+  function remoteCancel(){if(!remoteGesture)return;const g=remoteGesture;remoteGesture=null;remotePreview=null;remotePreviewCount=0;remotePreviewPath='';if(g.layout===layout){marks=g.before;draft=null;draw();ui();}}
   function remotePoint(x,y,rect=null){const r=rect||svg.getBoundingClientRect(),v=svg.viewBox.baseVal;if(!r.width||!r.height||x<r.left||x>r.right||y<r.top||y>r.bottom)return null;return [Math.round(Math.max(0,Math.min(v.width,(x-r.left)*v.width/r.width))*10)/10,Math.round(Math.max(0,Math.min(v.height,(y-r.top)*v.height/r.height))*10)/10];}
   function remoteDraw(){
-    // A caneta altera apenas o path provisório; não recria as marcações antigas a cada quadro.
+    // Atualiza apenas o traço ao vivo. Sem suavização, só acrescenta os novos segmentos.
     if(remoteGesture?.k==='pen'&&draft&&remotePreview?.isConnected&&svg.contains(remotePreview)){
-      remotePreview.setAttribute('d',leiAnotPath(draft.points,draft.smooth??0));return;
+      const pts=draft.points;
+      if(!draft.smooth&&pts.length>=2){
+        if(remotePreviewCount<2||remotePreviewCount>pts.length){remotePreviewPath='M '+pts[0].join(' ')+' L '+pts[1].join(' ');remotePreviewCount=2;}
+        for(let i=remotePreviewCount;i<pts.length;i++)remotePreviewPath+=' L '+pts[i].join(' ');
+        remotePreviewCount=pts.length;remotePreview.setAttribute('d',remotePreviewPath);
+      }else{remotePreview.setAttribute('d',leiAnotPath(pts,draft.smooth??0));remotePreviewCount=0;remotePreviewPath='';}
+      return;
     }
-    draw();remotePreview=remoteGesture?.k==='pen'&&draft?svg.lastElementChild:null;
+    draw();remotePreview=remoteGesture?.k==='pen'&&draft?svg.lastElementChild:null;remotePreviewCount=0;remotePreviewPath='';
+  }
+  function remoteReplace(points){
+    if(remoteGesture?.k!=='pen'||!draft)return;
+    const r=svg.getBoundingClientRect(),pts=[];for(const [x,y] of points){const p=remotePoint(x,y,r);if(p&&(!pts.length||leiAnotDist(pts.at(-1),p)>=.5))pts.push(p)}
+    if(pts.length){draft.points=pts.slice(0,2499);remoteGesture.last=pts.at(-1);remotePreviewCount=0;remotePreviewPath='';}
   }
   function remoteStep(type,x,y,settings,rect=null){
     if(type==='cancel'){remoteCancel();return;}
@@ -9693,11 +9704,13 @@ function leiAnotSetup(context=null){
       remoteCancel();if(!p)return;const target=document.elementFromPoint(x,y);
       if(!target||!t.contains(target)||target.closest('button,input,textarea,select,a,summary'))return;
       const k=settings?.tool;if(!['pen','high','erase','line','circle','ellipse'].includes(k))return;
-      resetInk();deselect();context.onActivate?.();const color=/^#[0-9a-f]{6}$/i.test(settings.color||'')?settings.color:(k==='high'?config.highColor:config.penColor);
+      const hadSelection=selected>=0;resetInk();deselect();context.onActivate?.();const color=/^#[0-9a-f]{6}$/i.test(settings.color||'')?settings.color:(k==='high'?config.highColor:config.penColor);
       remoteGesture={before:clone(marks),start:p,last:p,layout,k};const high=k==='high';
       if(k==='erase'){const i=hit(p);if(i>=0)marks.splice(i,1);}
       else {draft={tool:k,points:[p],color,size:high?leiHighAutoSize(geometry,p):config.pen,opacity:(high?config.highOpacity:config.opacity)/100,smooth:Number.isInteger(settings.smooth)?Math.max(0,Math.min(3,settings.smooth)):config.smooth,fill:false};if(high){const v=svg.viewBox.baseVal;draft={...draft,highArea:true,highRange:null,points:leiHighAreaPoints(p,p,draft.size,v.width,v.height)}}}
-      remoteDraw();return;
+      // Sem seleção pendente, basta acrescentar o novo path ao SVG já desenhado.
+      if(k==='pen'&&!hadSelection&&draft){paintOne(draft);remotePreview=svg.lastElementChild;remotePreviewCount=0;remotePreviewPath='';}
+      else remoteDraw();return;
     }
     const g=remoteGesture;if(!g)return;
     if(p){g.last=p;
@@ -9706,10 +9719,17 @@ function leiAnotSetup(context=null){
       else if(draft&&g.k==='pen'){const last=draft.points.at(-1);if((type==='end'||leiAnotDist(last,p)>=.5)&&draft.points.length<2500)draft.points.push(p);}
       else if(draft)draft.points=leiAnotPoints(g.k,g.start,p);
     }
-    if(type==='end'){remoteGesture=null;remotePreview=null;if(frame){cancelAnimationFrame(frame);frame=0;}if(draft&&marks.length<400){marks.push(draft);draft=null;}else draft=null;if(JSON.stringify(g.before)!==JSON.stringify(marks))changed(g.before);else{draw();ui();}return;}
+    if(type==='end'){
+      if(frame){cancelAnimationFrame(frame);frame=0;}
+      const keep=g.k==='pen'&&draft&&marks.length<400&&remotePreview?.isConnected&&svg.contains(remotePreview);
+      if(keep)remoteDraw();
+      remoteGesture=null;remotePreview=null;remotePreviewCount=0;remotePreviewPath='';
+      if(draft&&marks.length<400){marks.push(draft);draft=null;}else draft=null;
+      if(JSON.stringify(g.before)!==JSON.stringify(marks))changed(g.before,!!keep);else{draw();ui();}return;
+    }
     if(!frame)frame=requestAnimationFrame(()=>{frame=0;remoteDraw()});
   }
-  const remote={view(){return layout},step:remoteStep,steps(points){const r=svg.getBoundingClientRect();for(const [x,y] of points)remoteStep('move',x,y,null,r);},cancel:remoteCancel,command(action){remoteCancel();if(['undo','redo'].includes(action))bar.querySelector('[data-la-action="'+action+'"]')?.click();},read(){remoteCancel();if(tool!=='read')bar.querySelector('[data-la-tool="read"]')?.click();}};
+  const remote={view(){return layout},step:remoteStep,replace:remoteReplace,steps(points){const r=svg.getBoundingClientRect();for(const [x,y] of points)remoteStep('move',x,y,null,r);},cancel:remoteCancel,command(action){remoteCancel();if(['undo','redo'].includes(action))bar.querySelector('[data-la-action="'+action+'"]')?.click();},read(){remoteCancel();if(tool!=='read')bar.querySelector('[data-la-tool="read"]')?.click();}};
   leiAnot={remote:context?remote:null,excerpt(){if(!geometry)return '';const mark=marks[selected]||marks.at(-1);if(!mark)return '';const words=geometry.words.filter(Boolean);const range=mark.highRange;if(range){const a=range.startKey?words.findIndex(w=>w.key===range.startKey):words.findIndex(w=>w.i===range.start),b=range.endKey?words.findIndex(w=>w.key===range.endKey):words.findIndex(w=>w.i===range.end);if(a>=0&&b>=a)return words.slice(a,b+1).map(w=>w.word).join(' ').slice(0,4000);}if(mark.tool==='text')return '';if(!mark.points?.length)return '';const b=leiAnotBounds(mark.points);return words.filter(w=>w.x<=b.x+b.w+3&&w.r>=b.x-3&&w.y<=b.y+b.h+3&&w.b>=b.y-3).map(w=>w.word).join(' ').slice(0,4000);},refresh(){measure();ui();fitPanel();fitBar();fitOptions()},read(){resetInk();deselect();tool='read';pressureActive=false;opts.hidden=true;draw();ui();savePref()},stop(){remoteCancel();cancelBlankHold();radialClose();ro?.disconnect();window.removeEventListener('resize',resized);if(frame)cancelAnimationFrame(frame);resetInk();inkBox.remove();document.removeEventListener('pointerdown',dismissOutside,true);document.removeEventListener('pointerdown',outsideReadDown,true);document.removeEventListener('pointermove',outsideReadMove,true);document.removeEventListener('pointerup',outsideReadEnd,true);document.removeEventListener('pointercancel',outsideReadEnd,true);reader.removeEventListener('pointerdown',readDown);reader.removeEventListener('pointermove',readMove);reader.removeEventListener('pointerup',readUp);reader.removeEventListener('touchstart',blankTouchStart);reader.removeEventListener('touchmove',blankTouchMove);reader.removeEventListener('touchend',blankTouchEnd);reader.removeEventListener('touchcancel',blankTouchCancel);if(window.BUAnnotationHasText===surfaceTextProbe)delete window.BUAnnotationHasText;reader.removeEventListener('pointercancel',cancelRead);reader.removeEventListener('contextmenu',blankContextMenu);markerClear();markerStyle.remove();svg.remove();highSvg.remove();bar.remove();opts.remove();quick.remove();msg.remove();t.classList.remove('lei-desenhavel');reader.classList.remove('lei-anotavel')}};
   measure();ui();document.fonts?.ready.then(()=>{if(svg.isConnected)measure()});
 }
@@ -11914,7 +11934,7 @@ try{if('serviceWorker' in navigator&&isSecureContext&&!/claude/.test(location.ho
 })();
 
 </script>
-<script src="prancha-remota.js?v=4"></script>
+<script src="prancha-remota.js?v=5"></script>
 </body>
 </html>
 

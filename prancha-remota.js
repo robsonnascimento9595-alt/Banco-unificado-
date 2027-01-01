@@ -10,7 +10,7 @@ const savedPair=()=>{try{const s=localStorage.getItem(pairKey);return validSecre
 const savePair=s=>{try{s?localStorage.setItem(pairKey,s):localStorage.removeItem(pairKey)}catch{}};
 const quickSecret=value=>{try{const u=new URL(value,scriptURL);if(u.origin!==mesaURL.origin||![mesaURL.pathname,mesaURL.pathname+'index.html',new URL('prancha.html',scriptURL).pathname].includes(u.pathname))return '';const secret=new URLSearchParams(u.hash.slice(1)).get('p');return validSecret(secret)?secret:''}catch{return ''}};
 let auto=null,autoSequence=0,autoSecret='',automatic=false,autoStarting=false,singleWindow=null;
-const autoModule=()=>import(new URL('prancha-sinal.js?v=1',scriptURL).href);
+const autoModule=()=>import(new URL('prancha-sinal.js?v=2',scriptURL).href);
 if(phone&&initialHash)history.replaceState(null,'',location.pathname+location.search);
 const relayName='bu-prancha-pareamento-v2';
 // When the tablet scans the answer with its normal camera, Android can open a
@@ -100,24 +100,41 @@ const p=document.createElement('section');p.id='bu-prancha-panel';p.hidden=!phon
 <label id="prancha-pressure-row" hidden>Pressão mínima <input id="prancha-threshold" type="range" min="0.15" max="0.9" step="0.05" value="0.55"></label>
 <small>A pressão real depende do sensor do celular/caneta. Se o toque não informar pressão variável, use o modo normal.</small>
 <label><input type="checkbox" id="prancha-proportional"> Manter proporção da tela do tablet</label>
+<small>O indicador em ms mede a ida e volta da conexão, não o tempo de desenho.</small>
 <small id="prancha-hint">Segure a caneta parada para ativar a borracha. Use a faixa lateral para rolar.</small>
 <div class="prancha-row"><button id="prancha-install" hidden>Instalar aplicativo</button><button id="prancha-reconnect">Reconectar</button><button id="prancha-local-connected">Conexão local</button><button id="prancha-forget-connected" hidden>Esquecer aparelho</button></div>
 </div>
 <div id="prancha-work"><div id="prancha-pad"><div id="prancha-pip" hidden></div></div><div id="prancha-scroll" aria-label="Rolagem vertical">↕</div></div></div>
 <div id="prancha-footer" class="prancha-row"><button id="prancha-restart">Reiniciar conexão</button><button id="prancha-return" hidden>Voltar à questão</button><button id="prancha-forget-tablet" hidden>Esquecer celular</button></div>`;document.body.append(p);
 const code=$('prancha-code'),help=$('prancha-help'),go=$('prancha-go'),pad=$('prancha-pad'),pip=$('prancha-pip'),status=$('prancha-status'),controls=$('prancha-controls');
-const say=t=>status.textContent=t;
+let fast=null,fastPeer=null,pingTimer=0,rtt=null,statusBase='',strokeCounter=0,hoverCounter=0;
+const fastReady=()=>!!pc&&fastPeer===pc&&fast?.readyState==='open';
+function refreshStatus(){status.textContent=statusBase+(phone&&connected?' · '+(fastReady()?'rápido':'compatibilidade')+(rtt!==null?' · '+rtt+' ms':''):'')}
+const say=t=>{statusBase=t;refreshStatus()};
+function clearLink(){clearInterval(pingTimer);pingTimer=0;rtt=null;fast=null;fastPeer=null;resetIncoming()}
+function sendFast(d){
+ if(pc?.connectionState==='disconnected'||!fastReady()||fast.bufferedAmount>2048)return false;
+ try{fast.send(JSON.stringify(d));return true}catch{return false}
+}
+function ping(){if(!phone||!connected)return;const d={type:'ping',t:performance.now()};if(fastReady())sendFast(d);else send(d)}
+function fastChannel(peer,c){
+ fastPeer=peer;fast=c;
+ c.onopen=()=>{refreshStatus();ping()};c.onclose=()=>{if(fast===c){fast=null;fastPeer=null;refreshStatus()}};
+ c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);
+ if(d&&typeof d==='object'&&['move','hover','moveCursor','ping','pong'].includes(d.type)){if(phone)fromTablet(d);else fromPhone(d)}}catch{}};
+ refreshStatus();if(c.readyState==='open')ping();
+}
 function send(d){if(pc?.connectionState!=='disconnected'&&ch?.readyState==='open'){
  // Eventos de início, término e comandos são confiáveis; não os descarte por congestionamento.
- if(['move','hover','moveCursor','scroll'].includes(d.type)&&ch.bufferedAmount>8192)return false;
+ if(['move','hover','moveCursor','scroll'].includes(d.type)&&ch.bufferedAmount>2048)return false;
  try{ch.send(JSON.stringify(d));return true}catch{}
  }return false}
 function resetGesture(){clearMotion();clearTimeout(hold);hold=0;if(active?.held&&active.originalMode)selectMode(active.originalMode);active=null;pip.hidden=true}
-function disconnect(){autoSequence++;autoStarting=false;auto?.stop();auto=null;automatic=false;autoSecret='';p.classList.remove('is-connected');generation++;accepting=false;stopScan();qrLink='';try{bridge?.close()}catch{}bridge=null;connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);timer=0;try{if(ch){ch.onclose=ch.onopen=ch.onmessage=null;ch.close()}if(pc){pc.onconnectionstatechange=pc.ondatachannel=null;pc.close()}}catch{}ch=pc=null}
+function disconnect(){clearLink();autoSequence++;autoStarting=false;auto?.stop();auto=null;automatic=false;autoSecret='';p.classList.remove('is-connected');generation++;accepting=false;stopScan();qrLink='';try{bridge?.close()}catch{}bridge=null;connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;$('prancha-reopen')?.remove();clearInterval(timer);timer=0;try{if(ch){ch.onclose=ch.onopen=ch.onmessage=null;ch.close()}if(pc){pc.onconnectionstatechange=pc.ondatachannel=null;pc.close()}}catch{}ch=pc=null}
 function close(){stopScan();if(phone){disconnect();openPair(false);}else p.hidden=true}
 $('prancha-close').onclick=close;$('prancha-return').onclick=()=>{p.hidden=true};
 function showSetup(show=true){p.hidden=!show;$('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');$('prancha-forget-tablet').hidden=true;p.classList.remove('is-connected');$('prancha-forget').hidden=!savedPair();$('prancha-legacy').hidden=false;qrLink='';$('prancha-qr').hidden=true;$('prancha-share').hidden=true;$('prancha-scan').hidden=true;$('prancha-manual').open=false;$('prancha-quick-help').textContent='Preparando conexão…';$('prancha-setup').hidden=false;controls.hidden=true;$('prancha-return').hidden=true;code.value='';code.readOnly=false;$('prancha-copy').hidden=true;$('prancha-paste').hidden=false;go.hidden=false;go.disabled=false}
-function onConnected(){if(connected)return;connected=true;p.classList.add('is-connected');$('prancha-forget-connected').hidden=!savedPair();stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight);timer=setInterval(()=>send({type:'hello'}),1300);send({type:'hello'})}else{p.hidden=true;$('prancha-forget-tablet').hidden=!savedPair();$('prancha-return').hidden=false;const b=$('prancha-reopen')||document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=reopenPanel;if(!b.isConnected)document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
+function onConnected(){if(connected)return;connected=true;strokeCounter=0;hoverCounter=0;resetIncoming();p.classList.add('is-connected');$('prancha-forget-connected').hidden=!savedPair();stopScan();qrLink='';$('prancha-setup').hidden=true;say('Conectado.');if(phone){controls.hidden=false;sizePad(innerWidth,innerHeight);timer=setInterval(()=>send({type:'hello'}),1300);send({type:'hello'});ping();pingTimer=setInterval(ping,1800)}else{p.hidden=true;$('prancha-forget-tablet').hidden=!savedPair();$('prancha-return').hidden=false;const b=$('prancha-reopen')||document.createElement('button');b.id='prancha-reopen';b.textContent='Prancha conectada';b.onclick=reopenPanel;if(!b.isConnected)document.body.append(b);sync(true);timer=setInterval(()=>sync(false),250)}}
 function onClosed(){if(automatic){autoLost();return}disconnect();controls.hidden=true;$('prancha-setup').hidden=true;$('prancha-return').hidden=true;say('Conexão encerrada. Toque em Reiniciar conexão para gerar um novo QR.');p.hidden=false}
 function channel(c){ch=c;c.onopen=onConnected;c.onclose=automatic?null:onClosed;c.onerror=()=>say('Falha na conexão. Reinicie e tente novamente.');c.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>24000)return;const d=JSON.parse(e.data);if(d&&typeof d==='object')phone?fromTablet(d):fromPhone(d)}catch{}}}
 function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]});const peer=pc;pc.onconnectionstatechange=()=>{
@@ -125,7 +142,7 @@ function init(){disconnect();showSetup();pc=new RTCPeerConnection({iceServers:[]
  if(peer.connectionState==='failed')onClosed();
  else if(peer.connectionState==='disconnected'){if(phone)ready=false;current()?.cancel();resetGesture();say('Wi-Fi interrompido. Tentando recuperar a conexão…');if(!phone&&$('prancha-reopen'))$('prancha-reopen').textContent='Prancha reconectando…'}
  else if(peer.connectionState==='connected'&&connected){say(phone?(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet'):'Conectado.');if(phone)send({type:'hello'});else{if($('prancha-reopen'))$('prancha-reopen').textContent='Prancha conectada';sync(true)}}
- };if(phone)pc.ondatachannel=e=>{if(!ch)channel(e.channel)};else channel(pc.createDataChannel('prancha'))}
+ };if(phone)pc.ondatachannel=e=>{if(e.channel.label==='prancha-fast')fastChannel(peer,e.channel);else if(!ch&&e.channel.label==='prancha')channel(e.channel)};else {channel(pc.createDataChannel('prancha'));try{fastChannel(peer,pc.createDataChannel('prancha-fast',{ordered:false,maxRetransmits:0}))}catch{}}}
 async function waitIce(){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{const peer=pc;const done=()=>{if(peer.iceGatheringState==='complete'){clearTimeout(t);peer.removeEventListener('icegatheringstatechange',done);resolve()}};const t=setTimeout(()=>{peer.removeEventListener('icegatheringstatechange',done);resolve()},6500);peer.addEventListener('icegatheringstatechange',done);done()})}
 function stopScan(){
  scanGeneration++;const video=$('prancha-scan-video');if(scanStream)for(const t of scanStream.getTracks())t.stop();scanStream=null;
@@ -177,6 +194,7 @@ function listenRelay(){
 }
 function autoLost(){
  if(!automatic)return;
+ clearLink();
  connected=false;ready=false;current()?.cancel();resetGesture();cursor?.remove();cursor=null;
  clearInterval(timer);timer=0;pc=ch=null;
  if(phone){showSetup();showAutoPhone();say('Reconectando automaticamente…')}
@@ -205,6 +223,7 @@ async function autoConnect(secret,show=true){
   const mod=await autoModule();if(seq!==autoSequence)return;
   auto=mod.connectSaved({secret,role:phone?'phone':'tablet',
    onReady(peer,c){if(seq!==autoSequence)return;pc=peer;channel(c);onConnected()},
+   onFast(peer,c){if(seq===autoSequence)fastChannel(peer,c)},
    onLost(){if(seq===autoSequence)autoLost()},
    onStatus(t){if(seq===autoSequence&&!connected)say(t)}
   });
@@ -275,7 +294,7 @@ $('prancha-scan').onclick=scan;$('prancha-scan-cancel').onclick=stopScan;
 $('prancha-share').onclick=async()=>{const legacy=new URL('prancha.html',scriptURL);if(!qrLink){if(phone||step!=='copied')return;legacy.hash='convite='+encodeURIComponent(code.value)}const link=qrLink||legacy.href;try{if(navigator.share){await navigator.share({title:'Mesa digitalizadora',url:link});return}await navigator.clipboard.writeText(link);say('Link copiado. Cole no outro aparelho.')}catch(e){if(e.name!=='AbortError')fallback('Não foi possível compartilhar. Use o código manual.')}};
 $('prancha-copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);say('Código copiado.')}catch{code.focus();code.select();say('Selecione e copie o código manualmente.')}};
 $('prancha-paste').onclick=async()=>{if(code.readOnly)return;try{code.value=await navigator.clipboard.readText()}catch{code.focus();say('Toque e segure no campo para colar.')}};
-function sync(force){const r=current(),s=innerWidth+'x'+innerHeight+'|'+(r?.view()||'');if(force||r!==remote||s!==shape){if(remote)remote.cancel();remote=r;shape=s;epoch++;xy=null;cursor?.remove();cursor=null;send({type:'state',epoch,w:innerWidth,h:innerHeight,ready:!!r})}}
+function sync(force){const r=current(),s=innerWidth+'x'+innerHeight+'|'+(r?.view()||'');if(force||r!==remote||s!==shape){if(remote)remote.cancel();resetIncoming();remote=r;shape=s;epoch++;xy=null;cursor?.remove();cursor=null;send({type:'state',epoch,w:innerWidth,h:innerHeight,ready:!!r})}}
 function sizePad(w,h){
  if(!phone)return;
  const proportional=$('prancha-proportional').checked,work=$('prancha-work');
@@ -284,18 +303,84 @@ function sizePad(w,h){
  const width=Math.floor(Math.min(availableW,availableH*ratio));pad.style.cssText='flex:none;width:'+width+'px;height:'+Math.floor(width/ratio)+'px;align-self:center';
 }
 let tabletSize=[1,1],ready=false;
-function fromTablet(d){if(d.type!=='state'||!Number.isFinite(d.w)||!Number.isFinite(d.h)||d.w<=0||d.h<=0)return;clearInterval(timer);timer=0;resetGesture();epoch=d.epoch;tabletSize=[d.w,d.h];ready=d.ready;say(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet');sizePad(...tabletSize)}
+function fromTablet(d){if(d.type==='pong'){const n=performance.now()-d.t;if(Number.isFinite(n)&&n>=0&&n<10000){rtt=Math.round(n);refreshStatus()}return}if(d.type!=='state'||!Number.isFinite(d.w)||!Number.isFinite(d.h)||d.w<=0||d.h<=0)return;clearInterval(timer);timer=0;resetGesture();epoch=d.epoch;tabletSize=[d.w,d.h];ready=d.ready;say(ready?'Conectado · questão pronta':'Conectado · abra uma questão no tablet');sizePad(...tabletSize)}
 function pos(d){if(!Number.isFinite(d.x)||!Number.isFinite(d.y)||d.x<0||d.x>1||d.y<0||d.y>1)return null;return [Math.min(innerWidth-1,d.x*innerWidth),Math.min(innerHeight-1,d.y*innerHeight)]}
-function showCursor(a){if(!cursor){cursor=document.createElement('div');cursor.id='prancha-cursor';document.body.append(cursor)}cursor.style.left=a[0]+'px';cursor.style.top=a[1]+'px';xy=a}
+function showCursor(a){if(!cursor){cursor=document.createElement('div');cursor.id='prancha-cursor';document.body.append(cursor)}cursor.style.left='0';cursor.style.top='0';cursor.style.transform='translate3d('+a[0]+'px,'+a[1]+'px,0) translate(-50%,-50%)';xy=a}
 function scroll(delta){if(!Number.isFinite(delta))return;current()?.cancel();let el=xy?document.elementFromPoint(...xy):document.querySelector('.qcard');while(el&&el!==document.body){if(/auto|scroll/.test(getComputedStyle(el).overflowY)&&el.scrollHeight>el.clientHeight+2){el.scrollTop+=delta;return}el=el.parentElement}window.scrollBy(0,delta)}
 function clickAt(){if(!xy||p.hidden===false)return;current()?.read();const e=document.elementFromPoint(...xy);if(!e||!e.closest('#app')||e.closest('#prancha-reopen'))return;const b=e.closest('button,a,[data-act],summary,.alt');if(!b||b.disabled||b.matches('a[href]')||b.closest('[data-act="send"],[data-act="fin"],[data-act="trilha-finalizar-bloco"],[data-act="trilha-fim-proximo"]'))return;b.click()}
-function fromPhone(d){if(!connected||!p.hidden)return;if(d.type==='hello'){sync(true);return}sync(false);if(d.epoch!==epoch||!remote)return;
- if(d.type==='command'){if(['undo','redo'].includes(d.action))remote.command(d.action);else if(d.action==='click')clickAt();else if(['prev','next'].includes(d.action)){remote.cancel();const b=[...document.querySelectorAll('#app [data-act="'+d.action+'"]')].find(x=>!x.disabled&&(x.getClientRects().length>0));b?.click();sync(false)}return}
+// BEGIN TRANSPORTE V5 (testado sem navegador).
+let incoming=null,pendingFast=null,lastEnded=0,lastHover=0;
+function resetIncoming(){incoming=null;pendingFast=null;lastEnded=0;lastHover=0}
+const validStroke=n=>Number.isSafeInteger(n)&&n>0;
+function applyMoves(points){if(!points.length)return;showCursor(points.at(-1));if(remote.steps)remote.steps(points);else for(const a of points)remote.step('move',...a)}
+function encodePath(points){
+ // 4 bytes por ponto, coordenadas normalizadas de 16 bits. Até 2400 pontos < 13 KB em base64.
+ const data=new Uint8Array(points.length*4),v=new DataView(data.buffer);
+ points.forEach((a,i)=>{v.setUint16(i*4,Math.round(a.x*65535));v.setUint16(i*4+2,Math.round(a.y*65535))});
+ let str='';for(const x of data)str+=String.fromCharCode(x);return btoa(str);
+}
+function decodePath(value){
+ if(typeof value!=='string'||value.length>12800||!value.length)return null;
+ try{const b=atob(value);if(b.length%4||b.length>9600)return null;const a=[];for(let i=0;i<b.length;i+=4)a.push({x:(b.charCodeAt(i)*256+b.charCodeAt(i+1))/65535,y:(b.charCodeAt(i+2)*256+b.charCodeAt(i+3))/65535});return a}catch{return null}
+}
+function collectSample(g,a){
+ const last=g.path.at(-1);if(last&&last.x===a.x&&last.y===a.y)return;
+ g.total++;g.path.push(a);g.recent.push(a);if(g.recent.length>16)g.recent.shift();
+ // A prévia segue contínua mesmo nos raros traços muito longos; o pacote final fica limitado.
+ if(g.path.length>2400){g.path=g.path.filter((_,i)=>i%2===0||i===g.path.length-1);g.compact=true}
+}
+function liveStroke(d){
+ if(!validStroke(d.stroke)||d.stroke<=lastEnded||!Number.isSafeInteger(d.from)||d.from<1||!Array.isArray(d.points)||d.points.length>48)return;
+ if(!incoming||incoming.id!==d.stroke){
+  if(!incoming||d.stroke>incoming.id){if(!pendingFast||d.stroke>pendingFast.stroke||(d.stroke===pendingFast.stroke&&d.from+d.points.length>pendingFast.from+pendingFast.points.length))pendingFast=d}
+  return;
+ }
+ let k=d.from;const points=[];
+ for(const a of d.points){const at=k++;if(at<=incoming.index)continue;const point=pos(a);if(!point)continue;if(at>incoming.index+1)incoming.gap=true;incoming.index=at;points.push(point)}
+ applyMoves(points);
+}
+function startStroke(d){
+ if(d.stroke<=lastEnded||incoming?.id===d.stroke)return;
+ if(incoming&&d.stroke<incoming.id)return;
+ remote.cancel();const a=pos(d);if(!a)return;
+ incoming={id:d.stroke,index:0,gap:false,first:a,settings:d.settings};showCursor(a);remote.step('start',...a,d.settings);
+ if(pendingFast?.stroke===d.stroke){const p=pendingFast;pendingFast=null;liveStroke(p)}
+}
+function endStroke(d){
+ const g=incoming;if(!g||g.id!==d.stroke)return;
+ const path=decodePath(d.path),last=pos(d);
+ if(!last){remote.cancel();incoming=null;lastEnded=d.stroke;return}
+ if(path?.length){
+  const all=path.map(pos).filter(Boolean),total=Number.isSafeInteger(d.total)?d.total:-1;
+  if(g.gap||d.compact||g.index>total){
+   // Recupera qualquer pacote perdido/reordenado antes de salvar a anotação.
+   if(g.settings?.tool==='pen'&&remote.replace)remote.replace(all);
+   else if(['line','circle','ellipse','high'].includes(g.settings?.tool)){}
+   else{remote.cancel();remote.step('start',...g.first,g.settings);applyMoves(all.slice(1))}
+  }else if(g.index<total&&all.length===total+1)applyMoves(all.slice(g.index+1));
+ }
+ showCursor(last);remote.step('end',...last);incoming=null;lastEnded=d.stroke;
+ if(pendingFast?.stroke<=lastEnded)pendingFast=null;
+}
+// END TRANSPORTE V5.
+function fromPhone(d){
+ if(!connected)return;
+ if(d.type==='ping'){if(Number.isFinite(d.t)){const reply={type:'pong',t:d.t};if(fastReady())sendFast(reply);else send(reply)}return}
+ if(!p.hidden)return;
+ if(d.type==='hello'){if(!incoming)sync(true);return}sync(false);if(d.epoch!==epoch||!remote)return;
+ if(d.type==='command'){if(['undo','redo'].includes(d.action))remote.command(d.action);else if(d.action==='click'){const a=pos(d);if(a)showCursor(a);clickAt()}else if(['prev','next'].includes(d.action)){remote.cancel();const b=[...document.querySelectorAll('#app [data-act="'+d.action+'"]')].find(x=>!x.disabled&&(x.getClientRects().length>0));b?.click();sync(false)}return}
  if(d.type==='scroll'){scroll(Math.max(-160,Math.min(160,d.delta)));return}
- if(d.type==='cancel'){remote.cancel();return}
- if(d.type==='hover'){const a=pos(d);if(a)showCursor(a);return}
- if(d.type==='moveCursor'){const a=pos(d);if(a){remote.read();showCursor(a)}return}
+ if(d.type==='cancel'){if(validStroke(d.stroke)){if(incoming?.id===d.stroke){remote.cancel();incoming=null;lastEnded=Math.max(lastEnded,d.stroke)}}else remote.cancel();return}
+ if(d.type==='hover'||d.type==='moveCursor'){
+  if(incoming)return;
+  if(Number.isSafeInteger(d.seq)){if(d.seq<=lastHover)return;lastHover=d.seq}
+  const a=pos(d);if(a){if(d.type==='moveCursor')remote.read();showCursor(a)}return
+ }
  if(!['start','move','end'].includes(d.type))return;
+ if(validStroke(d.stroke)){
+  if(d.type==='start')startStroke(d);else if(d.type==='move')liveStroke(d);else endStroke(d);return
+ }
+ // Compatibilidade com a versão anterior, sem o canal rápido.
  const list=d.type==='move'&&Array.isArray(d.points)?d.points.slice(0,64):[d],points=list.map(pos).filter(Boolean);
  if(!points.length)return;showCursor(points.at(-1));
  if(d.type==='move'&&remote.steps)remote.steps(points);else for(const a of points)remote.step(d.type,...a,d.settings);
@@ -305,27 +390,38 @@ function cursorAt(a){const b=active?.bounds||pad.getBoundingClientRect();pip.hid
 function packet(type,a,extra={}){return send({type,epoch,...a,...extra})}
 function settings(){return{tool:mode,color:mode==='high'&&color==='#202124'?'#e5a221':color,smooth}}
 function selectMode(m){mode=m;p.querySelectorAll('[data-mode]').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});$('prancha-click').hidden=m!=='mouse';$('prancha-hint').textContent=m==='mouse'?'Mova o ponteiro. Toque sem arrastar para clicar ou use Clicar.':'Segure a caneta parada para ativar a borracha. Use a faixa lateral para rolar.'}
-let motionFrame=0,motion=[],hoverPacket=null,scrollDelta=0;
-function clearMotion(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;motion=[];hoverPacket=null;scrollDelta=0}
+let motionFrame=0,scrollDelta=0;
+function clearMotion(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;scrollDelta=0}
 function queueFrame(){if(!motionFrame)motionFrame=requestAnimationFrame(()=>{motionFrame=0;flushMotion()})}
 function flushMotion(){
  if(motionFrame){cancelAnimationFrame(motionFrame);motionFrame=0}
- if(motion.length){const points=motion.slice(-48),last=points.at(-1);if(packet('move',last,{points}))motion=[];else motion=points.slice(-8)}
- if(hoverPacket){packet(hoverPacket.type,hoverPacket.a);hoverPacket=null}
  if(scrollDelta){const amount=Math.max(-160,Math.min(160,scrollDelta));if(packet('scroll',{}, {delta:amount}))scrollDelta-=amount}
- if((motion.length||scrollDelta)&&connected&&ch?.readyState==='open')queueFrame();
+ if(scrollDelta&&connected&&ch?.readyState==='open')queueFrame();
 }
-function queueMotion(points){motion.push(...points);if(motion.length>64)motion=motion.slice(-48);queueFrame()}
-function queueHover(type,a){hoverPacket={type,a};queueFrame()}
-function beginInk(g,a=g.first){if(g.started||g.mode==='mouse')return;g.started=packet('start',a,{settings:settings()});g.lastInk=a}
+function publishRecent(g){
+ if(!g.started||!g.recent.length)return;
+ const points=g.recent.slice(),from=g.total-points.length+1,d={type:'move',epoch,stroke:g.stroke,from,points,...points.at(-1)};
+ // Não enfileira movimentos antigos: redundância curta recupera perdas; o fim envia o traço completo.
+ if(fastReady())sendFast(d);else send(d);
+}
+function queueMotion(g,points){for(const a of points)collectSample(g,a);publishRecent(g)}
+function queueHover(type,a){const d={type,epoch,seq:++hoverCounter,...a};if(fastReady())sendFast(d);else send(d)}
+function beginInk(g,a=g.first){
+ if(g.started||g.mode==='mouse')return;
+ g.stroke=++strokeCounter;g.path=[a];g.recent=[];g.total=0;g.compact=false;
+ g.started=packet('start',a,{stroke:g.stroke,settings:settings()});g.lastInk=a
+}
 function pressureMode(g){return $('prancha-pressure').checked&&['pen','high'].includes(g.originalMode)}
 function strong(e){return e.pressure>=Number($('prancha-threshold').value)&&e.pressure<=1}
-function finishInk(g,a){flushMotion();clearMotion();if(g.started)packet('end',a);g.started=false}
+function finishInk(g,a){
+ if(g.started){collectSample(g,a);publishRecent(g);packet('end',a,{stroke:g.stroke,total:g.total,path:encodePath(g.path),compact:g.compact})}
+ g.started=false;clearMotion()
+}
 pad.onpointerdown=e=>{
  if(!connected||!ready||active)return;e.preventDefault();$('prancha-options').hidden=true;$('prancha-options-toggle').setAttribute('aria-expanded','false');
  pad.setPointerCapture(e.pointerId);const a=pt(e);
  active={id:e.pointerId,first:a,last:a,mode,originalMode:mode,started:false,x:e.clientX,y:e.clientY,bounds:pad.getBoundingClientRect(),moved:false};cursorAt(a);
- const g=active;if(mode==='mouse'){packet('moveCursor',a);return}
+ const g=active;if(mode==='mouse'){queueHover('moveCursor',a);return}
  if(pressureMode(g)){if(strong(e))beginInk(g,a);else queueHover('hover',a);return}
  if(mode==='pen'||mode==='high'){hold=setTimeout(()=>{if(active===g&&!g.started){selectMode('erase');g.mode='erase';g.held=true;try{navigator.vibrate?.(35)}catch{}say('Borracha ativada. Arraste para apagar.');}},500)}
  else beginInk(g)
@@ -333,26 +429,26 @@ pad.onpointerdown=e=>{
 pad.onpointermove=e=>{
  const a=pt(e);if(!active){if(connected&&ready&&e.pointerType==='pen'&&e.buttons===0){cursorAt(a);queueHover('hover',a)}return}
  const g=active;if(g.id!==e.pointerId)return;e.preventDefault();g.last=a;cursorAt(a);
- g.moved ||= Math.hypot(e.clientX-g.x,e.clientY-g.y)>=3;
+ g.moved ||= Math.hypot(e.clientX-g.x,e.clientY-g.y)>=(g.mode==='mouse'?3:1.5);
  if(g.mode==='mouse'){queueHover('moveCursor',a);return}
  if(pressureMode(g)){
   if(!strong(e)){if(g.started)finishInk(g,g.lastInk||a);queueHover('hover',a);return}
   if(!g.started){clearMotion();beginInk(g,a)}
  }else{
-  if(!g.started&&!g.moved)return;
+  if(!g.started&&!g.moved){queueHover('hover',a);return;}
   clearTimeout(hold);beginInk(g);
  }
  if(!g.started)return;g.lastInk=a;
- const samples=e.getCoalescedEvents?.()||[];const points=[...samples.filter(s=>!pressureMode(g)||strong(s)).map(pt),a].slice(-48);queueMotion(points);
+ const samples=e.getCoalescedEvents?.()||[];const points=[...samples.filter(s=>!pressureMode(g)||strong(s)).map(pt),a].slice(-48);queueMotion(g,points);
 };
 function end(e,cancel=false){
  const g=active;if(!g||g.id!==e.pointerId)return;clearTimeout(hold);
  if(!cancel){
   g.last=pt(e);
-  if(g.mode==='mouse'){flushMotion();packet('moveCursor',g.last);if(!g.moved)packet('command',{}, {action:'click'})}
+  if(g.mode==='mouse'){flushMotion();packet('moveCursor',g.last,{seq:++hoverCounter});if(!g.moved)packet('command',g.last, {action:'click'})}
   else if(!pressureMode(g)&&!g.held)beginInk(g);
  }
- if(g.started){if(cancel){clearMotion();packet('cancel',g.last)}else finishInk(g,pressureMode(g)?g.lastInk||g.last:g.last)}
+ if(g.started){if(cancel){clearMotion();packet('cancel',g.last,{stroke:g.stroke})}else finishInk(g,pressureMode(g)?g.lastInk||g.last:g.last)}
  resetGesture()
 }
 pad.onpointerup=e=>end(e);pad.onpointercancel=pad.onlostpointercapture=e=>end(e,true);
