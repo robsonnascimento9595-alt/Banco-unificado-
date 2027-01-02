@@ -31,6 +31,8 @@ assert.equal(mission.qs.length,20);
 map.set('bu3-st-'+route,{qs:mission.qs,sent:{[mission.qs[0]]:2}});
 map.set('bu3-log',[]);assert.equal(JSON.stringify(api.get(route).qs),JSON.stringify(mission.qs));
 assert.match(api.home(),/1\/20/);api.page();assert.match(body,/Seu desempenho real/);
+const memoryPanelHTML=body.match(/<section[^>]*id="bu-memoria-fsrs"[\s\S]*?<\/section>/)?.[0];
+assert(memoryPanelHTML);assert.match(memoryPanelHTML,/retenção estimada hoje/);assert.match(memoryPanelHTML,/dias até a prova/);assert.doesNotMatch(memoryPanelHTML,/bu-apr-sub|Todos os assuntos/);assert.match(body,/Missão de hoje/);
 day='2027-01-02';assert.equal(JSON.stringify(api.get(route).qs),JSON.stringify(mission.qs));
 assert.equal(api.get('aprovacao-q-20270102').qs.length,20);
 assert.deepEqual(map.get('bu3-st-outra'),{sent:{a:1}});
