@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),bank=require('../dados/banco.json'),macetes=require('../macetes-prova.js');
+const index=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const store=new Map(),P='bu3-',byId=Object.fromEntries(bank.provas.map(p=>[p.id,p])),spoken=[];
+let day='2027-01-02',count=1,goal=5;
+const S={mode:'hora',fin:false};
+const ctx={P,S,PROVAS:byId,QL:bank.questoes,L:['A','B','C','D','E'],NOTAS_ALTERNATIVAS:{},LS:{get:(k,d)=>store.has(k)?structuredClone(store.get(k)):d,set:(k,v)=>(store.set(k,structuredClone(v)),true)},today:()=>day,meta:()=>goal,noEscopo:()=>true,stats:()=>({tn:count}),simOk:q=>!['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo)&&Number.isInteger(q.a),buFccAdaptada:q=>!!(q.adaptacao_legislativa?.alterou_enunciado||q.adaptacao_legislativa?.alterou_alternativas||q.adaptacao_legislativa?.alterou_gabarito||(q.gabarito_original&&q.a!=null&&String(q.gabarito_original).trim().toUpperCase()!=='ABCDE'[q.a])),window:{BUMacetesProva:macetes,speechSynthesis:{cancel(){},getVoices:()=>[],speak:u=>spoken.push(u.text)}},SpeechSynthesisUtterance:class{constructor(text){this.text=text}},toast:()=>{}};
+const from=index.indexOf('/* Piloto Antierro:'),to=index.indexOf('const BU_ERROR_OFFER_DISMISSED=',from),elig=index.indexOf('function buErrorOfferEligible'),eligEnd=index.indexOf('\nfunction buErrorOffer(',elig),note=index.indexOf('function buErroRodapeLocal'),noteEnd=index.indexOf('\nfunction buAcervoResumoCorrecao',note);
+vm.createContext(ctx);const notesStart=index.indexOf('const NOTAS_ALTERNATIVAS = {'),notesEnd=index.indexOf('\n};',notesStart)+3;ctx.NOTAS_ALTERNATIVAS=vm.runInNewContext(index.slice(notesStart,notesEnd)+';NOTAS_ALTERNATIVAS');vm.runInContext(index.slice(from,to)+index.slice(elig,eligEnd)+index.slice(note,noteEnd),ctx);
+const {buAntierroElegivel:eligible,buAntierroTexto:txt,buAntierroRegistrar:add,buAntierroTem:has,buAntierroHTML:html,buAntierroOuvir:listen,buAntierroRelacionada:related}=ctx;
+const pool=bank.questoes.filter(q=>eligible(q)&&q.o.some((_,k)=>txt(q,k))).map(q=>[q,q.o.findIndex((_,k)=>txt(q,k))]);assert(pool.length>50);pool.sort((a,b)=>Number(!!related(b[0]))-Number(!!related(a[0])));
+const before=JSON.stringify(bank),[q,k]=pool[0];
+assert.equal(has(q,k,false),false);assert.equal(html(q,k,false),'');assert.equal(add(q,q.a,true),false);assert.equal(add(q,k,false),false);
+assert.equal(add(q,k,true),true);assert.equal(has(q,k,true),true);assert.match(html(q,k,true),/Ouvir correção rápida/);assert.equal(listen(q,k),true);assert.match(spoken[0],/Onde você errou/);assert.equal(add(q,k,true),false);
+if(related(q)){assert.notEqual(related(q).id,q.id);assert.equal(related(q).t,q.t);assert.match(html(q,k,true),/Praticar questão semelhante/);}
+count=2;assert.equal(add(...pool[1],true),true);count=3;assert.equal(add(...pool[2],true),false);
+assert.equal(store.get(P+'antierro-piloto-v1').items.length,2);assert.equal(has(...pool[2],true),false);
+S.mode='final';assert.equal(has(q,k,true),false);assert.equal(add(...pool[2],true),false);S.mode='hora';
+assert.equal(eligible({...q,status_legislativo:'pendente_revisao'}),false);assert.equal(eligible({...q,anulada:true}),false);
+day='2027-01-03';count=1;assert.equal(has(q,k,true),false);assert.equal(add(...pool[2],true),true);
+store.set(P+'antierro-piloto-ativo',false);assert.equal(add(...pool[3],true),false);assert.equal(has(...pool[2],true),false);
+assert.equal(JSON.stringify(bank),before);assert.equal(spoken.length,1);
+console.log('OK: metade da meta, voz simulada, limites, acervo imutável, modo prova, questão relacionada, dia novo e desligamento. Banco real: '+pool.length+' questões com correção local breve elegível.');
