@@ -3,7 +3,7 @@
 'use strict';
 // O app mantém dados e funções no escopo privado do script principal.
 global.BUDailyInit=function({BU_CICLO_SEMANAS,BU_CICLO_AULA_NOME,BU_CICLO_LEI_APOIO,LS,P,buGuideFind,buPilotPool,score,
- vidStudyDone,buCicloAulas,buTrilhaLabel,esc,srsDue,today,pageWrap,buGuideOpen,buCicloLeiRota,toast,dlg,closeDlg,go,openQuiz}){
+ vidStudyDone,buCicloAulas,buTheoryRead,buTheoryMarkButton,buTrilhaLabel,esc,srsDue,today,pageWrap,buGuideOpen,buCicloLeiRota,toast,dlg,closeDlg,go,openQuiz}){
 const START='2026-12-28', EXAM='2027-03-07', FIRST_END='2027-02-13';
 const KEY='bu3-plano-diario-v1:';
 // Mantém as oito primeiras datas; alterna específicas e gerais de maior retorno.
@@ -64,7 +64,7 @@ function quizStage(id,part){
 }
 function stages(id){
  const f=buGuideFind(id);if(!f)return [];
- const b=f.b,v=LS.get(P+'trilha-dpe-v1',{})[id]||{},watched=vidStudyDone(),keys=buCicloAulas(b),out=[];
+ const b=f.b,saved=LS.get(P+'trilha-dpe-v1',{})[id]||{},watched=vidStudyDone(),v={...saved,lido:buTheoryRead?buTheoryRead(b,saved,watched):!!saved.lido},keys=buCicloAulas(b),out=[];
  const vids=keys.filter(k=>!['morfossintaxe','verbos-discurso'].includes(k)),law=!!b[3];
  const add=(key,title,note,mins,action,extra={})=>out.push({key,title,note,mins,action,done:flag(id,key),...extra});
  if(vids.length){
@@ -85,8 +85,8 @@ function prompt(id){
 }
 function topic(id,compact=false){
  const f=buGuideFind(id);if(!f)return '';
- const ss=stages(id),count=ss.filter(s=>s.done).length,available=ss.filter(s=>!s.blocked).length;
- return '<details class="bu-daily-topic" '+(compact?'open':'')+'><summary><span><small>'+esc(f.g.nome)+'</small><b>'+esc(f.b[1])+'</b></span><span>'+count+'/'+available+' etapas</span></summary>'+ss.map(s=>{
+ const ss=stages(id),count=ss.filter(s=>s.done).length,available=ss.filter(s=>!s.blocked).length,complete=buTheoryRead?.(f.b,LS.get(P+'trilha-dpe-v1',{})[id])||false;
+ return '<details class="bu-daily-topic" '+(compact?'open':'')+'><summary><span><small>'+esc(f.g.nome)+'</small><b>'+esc(f.b[1])+'</b></span><span>'+count+'/'+available+' etapas</span></summary>'+(buTheoryMarkButton?'<div class="bu-daily-step"><div><b>'+(complete?'✓ Teoria concluída':'Teoria a concluir')+'</b><small>Progresso compartilhado com a trilha.</small></div>'+buTheoryMarkButton(f.b,complete)+'</div>':'')+ss.map(s=>{
   const manual=!['quiz','video'].includes(s.action);
   return '<div class="bu-daily-step"><div><b>'+ (s.done?'✓ ':'')+esc(s.title)+'</b><small>'+esc(s.note)+'</small><small>'+s.mins+' min sugeridos</small></div><div class="bu-daily-actions">'+(s.blocked?'<span class="mut">Acervo pendente</span>':'<button type="button" class="sm" data-daily-open="'+esc(id)+'" data-daily-stage="'+esc(s.key)+'">'+(s.done?'Reabrir':s.action==='theo'?'Copiar roteiro':'Abrir')+'</button>')+(manual?'<label><input type="checkbox" data-daily-check="'+esc(id)+'" data-daily-stage="'+esc(s.key)+'" '+(s.done?'checked':'')+((s.done&&!flag(id,s.key))?' disabled':'')+'> Concluí</label>':'')+'</div></div>';
  }).join('')+'<button class="sm" data-go="trilha/'+f.g.id+'/'+id+'">Abrir tópico completo</button></details>';
