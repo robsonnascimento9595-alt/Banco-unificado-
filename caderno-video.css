@@ -83,7 +83,7 @@
 .bu-cad-aviso{padding:7px 11px;font-size:13px;background:var(--g1);border-bottom:1px solid var(--line)}
 .bu-cad-aviso a{color:var(--g7);font-weight:800}
 .bu-cad-corpo{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;position:relative;scrollbar-width:thin}
-.bu-cad-art{max-width:820px;margin:0 auto;padding:8px 12px 44px;font:400 var(--cad-fs,17px)/var(--cad-lh,1.6) Literata,Georgia,serif}
+.bu-cad-art{max-width:820px;margin:0 auto;padding:8px 12px 44px;font:400 var(--cad-fs,17px)/var(--cad-lh,1.6) var(--rd,"Atkinson Hyperlegible Next",Roboto,Arial,sans-serif)}
 .bu-cad-on[data-cad-ritmo=compacto]{--cad-lh:1.42;--cad-gap:.42em}
 .bu-cad-on[data-cad-ritmo=confortavel]{--cad-lh:1.6;--cad-gap:.65em}
 .bu-cad-on[data-cad-ritmo=amplo]{--cad-lh:1.82;--cad-gap:.9em}
