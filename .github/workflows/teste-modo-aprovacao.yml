@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: '22'
       - run: node ferramentas/teste-modo-aprovacao.cjs
+      - run: node ferramentas/teste-trilha-inicio.cjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node ferramentas/teste-modo-aprovacao-browser.cjs
+      - run: node ferramentas/teste-trilha-inicio-browser.cjs
