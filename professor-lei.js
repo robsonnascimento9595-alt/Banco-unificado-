@@ -2287,14 +2287,15 @@
     const active=whole&&!['idle','error','ended'].includes(value);
     const review=whole?article.questionReview:null;
     b.setAttribute('aria-pressed',String(!!active));
-    const label=active?({connecting:'Conectando…',listening:'Ouvindo',speaking:'Falando',ready:'Bate-papo ativo',paused:'Pausada',muted:'Silenciado'}[value]||'Bate-papo ativo'):(whole&&value==='error'?'Bate-papo · tentar novamente':chatHistoryExists('question:'+current?.qid+':whole')?'Retomar bate-papo':'Bate-papo');
+    const free=b.dataset.freeTutor==='1';
+    const label=free?(active?({connecting:'Gemini · conectando…',listening:'Gemini · ouvindo',speaking:'Gemini · falando',ready:'Gemini · ao vivo',paused:'Gemini · pausado',muted:'Gemini · silenciado'}[value]||'Gemini · ao vivo')+' · Encerrar':whole&&value==='error'?'Gemini · tentar novamente':'🎙 Conversar com Gemini'):active?({connecting:'Conectando…',listening:'Ouvindo',speaking:'Falando',ready:'Bate-papo ativo',paused:'Pausada',muted:'Silenciado'}[value]||'Bate-papo ativo'):(whole&&value==='error'?'Bate-papo · tentar novamente':chatHistoryExists('question:'+current?.qid+':whole')?'Retomar bate-papo':'Bate-papo');
     const text=b.querySelector('[data-bu-chat-label]')||document.createElement('span');
     if(!text.isConnected){for(const node of [...b.childNodes])if(node.nodeType===3)node.remove();text.dataset.buChatLabel='';b.append(text);}
     text.textContent=label;
     b.title=active?'Toque para encerrar'+(review?.marked?' · Marcação: '+review.marked:''):message||'Conversar sobre esta questão';
     let chip=b.parentElement.querySelector('[data-bu-chat-context]');
     if(!chip){chip=document.createElement('small');chip.dataset.buChatContext='';chip.setAttribute('role','status');chip.style.cssText='font-size:11px;opacity:.72;max-width:100%;color:var(--mut);';b.after(chip);}
-    chip.textContent=active&&review?.marked?'Marcação: '+review.marked:whole&&value==='error'?(message||'Confira a conexão ou as configurações da professora.'):'';
+    chip.textContent=!free&&active&&review?.marked?'Marcação: '+review.marked:whole&&value==='error'?(message||'Confira a conexão ou as configurações da professora.'):'';
     chip.hidden=!chip.textContent;
   }
   function state(value){
@@ -2816,7 +2817,7 @@
     autoHidePending=!preload;frameReady=false;pendingAutoStart=autoStart;article=requested;if(autoStart)resetLawProgress(ctx,resume?.index??-1);if(resume&&!ctx.simpleOnly){if(resume.el)paintLawPart(resume.el);else showLawFollowExcerpt(lawRoot(ctx),{text:resume.sourceText});}opener=button;if(opener!==floating)opener.setAttribute('aria-expanded','true');
     panel=document.createElement('aside');panel.id='bu-professor-panel';panel.setAttribute('aria-label','Professor ao Vivo');
     const head=document.createElement('div');head.className='bu-professor-head';
-    const title=document.createElement('strong');title.textContent='⠿ Professora ao Vivo';title.title='Segure e arraste para mover';
+    const title=document.createElement('strong');title.textContent=ctx.freeTutor?'Gemini ao vivo':'⠿ Professora ao Vivo';title.title='Segure e arraste para mover';
     const min=document.createElement('button');min.type='button';min.textContent='Ocultar';min.setAttribute('aria-expanded','true');
     const end=document.createElement('button');end.type='button';end.textContent='Encerrar';end.onclick=close;
     const topButton=document.createElement('button');topButton.type='button';topButton.textContent='↑';topButton.title='Reposicionar no alto';topButton.setAttribute('aria-label','Reposicionar balão no alto');topButton.onclick=()=>{panelPosition=null;try{localStorage.removeItem(panelKey);}catch(_){}fitPanel(true);};head.append(title,topButton,min,end);panel.append(head);dragPanel(head);
@@ -2833,13 +2834,13 @@
       try{const f=frame?.contentWindow;if(f&&floating&&['speaking','listening','ready'].includes(floating.dataset.state))f.professorAlternarMudo?.();}catch(_){}
       const rec=new Speech();rec.lang='pt-BR';rec.interimResults=false;rec.continuous=false;const originalKey=current?.key;rec.onresult=e=>{if(current?.key!==originalKey)return;const transcript=e.results[0][0].transcript;const result=window.BUStudy?.command?.(transcript);notify(result||'Comando não reconhecido.');};rec.onerror=()=>notify('Não consegui reconhecer o comando.');rec.onend=()=>{if(panel?.querySelector('.bu-study-note')?.textContent==='Ouvindo um comando…')notify('Nenhum comando recebido.');};try{rec.start();notify('Ouvindo um comando…');}catch(_){notify('Microfone indisponível.');}
     }});
-    const note2=document.createElement('small');note2.className='bu-study-note';note2.setAttribute('role','status');tools.append(note2);panel.append(tools);
+    const note2=document.createElement('small');note2.className='bu-study-note';note2.setAttribute('role','status');tools.append(note2);if(!ctx.freeTutor)panel.append(tools);
     const note=document.createElement('small');note.className='bu-professor-context';note.textContent=ctx.norma+' — '+ctx.artigo;panel.append(note);
     frame=document.createElement('iframe');frame.title='Aula interativa por voz';frame.allow='microphone; autoplay';frame.referrerPolicy='no-referrer';
     const f=frame;f.addEventListener('load',()=>{if(frame===f&&article){frameReady=true;const startNow=pendingAutoStart;pendingAutoStart=false;f.contentWindow.postMessage({type:'bu-professor-artigo',...article,autoStart:startNow},location.origin);}});
-    f.src=new URL('teste-voz-professor.html?v=aula-tematica148',location.href).href;panel.append(f);
+    f.src=new URL('teste-voz-professor.html?v=gemini-livre150',location.href).href;panel.append(f);
     min.onclick=()=>{autoHidePending=false;showPanel(false);};
-    document.body.append(panel);fitPanel();if(preload||ctx.key?.endsWith(':whole-question:chat'))showPanel(false);
+    document.body.append(panel);fitPanel();if(ctx.freeTutor)showPanel(!hasRememberedAccess());else if(preload||ctx.key?.endsWith(':whole-question:chat'))showPanel(false);
   }
   function attach(l){
     if(!l?.a||!Array.isArray(l.a.texto)||!l.a.texto.length){detach();return;}
@@ -2958,7 +2959,7 @@
     state(d.state);if(diagramState&&['paused','speaking','ready'].includes(d.state))dynPlaybackUI(diagramState,d.state==='paused'||lawPlaybackPaused);if(diagramState&&d.state==='speaking'&&!diagramState.clarifying)diagramState.hand.setAttribute('opacity',diagramState.queue.length?1:0);if(diagramState?.pause)diagramState.pause.textContent=d.state==='paused'?'▶ Continuar':'Ⅱ Pausar';
     if(d.state==='speaking'&&article?.board&&boardId(article)===boardId(boardContext))boardShow(boardContext,true);
     if(headphoneMode&&headphonePending&&['speaking','ready'].includes(d.state)){headphonePending=false;lawHeadphones();}
-    if(d.state==='error'||d.state==='ended'){headphonePending=false;headphoneMode=false;renderHeadphoneBar();resetSimpleRetry();hideSimpleChoice();clearSimpleSelection();if(d.state==='error'){autoHidePending=false;if(article?.key?.endsWith(':whole-question:chat')){showPanel(false);questionChatUI('error',d.message);}else showPanel(true);}}
+    if(d.state==='error'||d.state==='ended'){headphonePending=false;headphoneMode=false;renderHeadphoneBar();resetSimpleRetry();hideSimpleChoice();clearSimpleSelection();if(d.state==='error'){autoHidePending=false;if(article?.key?.endsWith(':whole-question:chat')){showPanel(article.freeTutor===true);questionChatUI('error',d.message);}else showPanel(true);}}
     if(d.state==='connecting')autoHidePending=true;
     if(autoHidePending&&['speaking','listening','ready'].includes(d.state)){autoHidePending=false;showPanel(false);}
   });
@@ -3010,7 +3011,7 @@
   }
   function questionChat(snapshot){
     if(!floating?.isConnected||current?.kind!=='questao'||!current.texto?.trim())return false;
-    const ctx={...current,texto:typeof snapshot?.texto==='string'&&snapshot.texto.trim()?snapshot.texto:current.texto,phase:snapshot?.phase||current.phase,questionReview:snapshot?.review||null,key:current.key+':whole-question:chat',artigo:'Questão completa',leitura:'',versao:'Bate-papo ao vivo',board:'',alternativeReview:true,alternativeChat:true,chatMemoryId:'question:'+current.qid+':whole'};
+    const ctx={...current,texto:typeof snapshot?.texto==='string'&&snapshot.texto.trim()?snapshot.texto:current.texto,phase:snapshot?.phase||current.phase,questionReview:snapshot?.review||null,freeTutor:snapshot?.freeTutor===true&&snapshot?.review?.valid===true,freeTutorImage:snapshot?.freeTutor===true?String(snapshot.freeTutorImage||'').slice(0,350000):'',key:current.key+':whole-question:chat',artigo:'Questão completa',leitura:'',versao:'Bate-papo ao vivo',board:'',alternativeReview:true,alternativeChat:true,chatMemoryId:'question:'+current.qid+(snapshot?.freeTutor?':gemini-livre':':whole')};
     if(panel)close();showQuickMenu(false);open(ctx,floating,true);if(!panel)return false;state('connecting');return true;
   }
   function stopAlternative(){if(article?.alternativeReview)close();}

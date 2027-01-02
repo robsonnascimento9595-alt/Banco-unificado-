@@ -6,7 +6,7 @@
 <script>(function(){let v='deus';try{const s=localStorage.getItem('bu-edition-v3');if(['pro','max','deus'].includes(s))v=s}catch(e){}document.documentElement.dataset.edition=v;document.documentElement.dataset.theme=v==='max'?'dark':'light'})();</script>
 <title>Banco Unificado</title>
 <link rel="preload" as="script" href="dados/cf-autoral.js?v=9">
-<link rel="preload" as="script" href="professor-lei.js?v=149-lateral">
+<link rel="preload" as="script" href="professor-lei.js?v=150-gemini-livre">
 <link rel="preload" as="script" href="sync-privado.js?v=merge15-plano">
 <script>
 // Begin the question download while the browser parses the interface. No remote
@@ -2501,7 +2501,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="dados/simulados/portugues-2.js?v=2"></script>
 <script src="dados/simulados/reforco-matriz-2.js?v=2"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
-<script src="professor-lei.js?v=149-lateral"></script>
+<script src="professor-lei.js?v=150-gemini-livre"></script>
 <script src="pos-simulado.js?v=3"></script>
 <script src="dados/aulas-escritas/indice.js?v=7"></script>
 <script src="aula-escrita.js?v=9"></script>
@@ -11738,6 +11738,7 @@ function questao(m){
   ${sent!==undefined&&!shown&&g!=='pend'?'<div class="gabh pend">Resposta confirmada. Modo simulado: o gabarito aparece ao finalizar.</div>':''}
   ${shown?(q.anulada?'<div class="gabh an">Questão anulada no gabarito definitivo: ponto atribuído a todos. Não entra no caderno de erros.</div>':ok?'<div class="gabh ok">✅ Você acertou!</div>':`<div class="gabh bad">Gabarito: ${L[q.a]} · Você marcou: ${L[sent]}</div>`):''}
 
+  ${buGeminiMetaHTML(q,shown)}
   ${!shown&&route.startsWith('aprovacao-q-')?'<div class="bu-apr-controls"><button class="sm" data-go="aprovacao">Modo Aprovação</button><button class="sm" data-act="apr-voice">Theo · comando de voz</button>'+(shown?'<button class="sm" data-act="apr-explain">Explicação e macete</button>':'')+'</div>':''}
   ${buPilotQuizHTML()}
   ${buTrilhaFimHTML()}
@@ -11956,6 +11957,26 @@ function professorVozQuestaoContexto(q,qi,shown){
     (q.status_legislativo?'\nSituação legislativa: '+q.status_legislativo:'');
 }
 // Capture the actual answer and self-reported reason at the moment the conversation opens.
+// Piloto restrito à missão diária e às baterias do plano diário.
+function buGeminiMetaRoute(r){return /^aprovacao-q-\d{8}$/.test(r)||/^plano-q-[a-z0-9]+-(treino[123]|fix)$/.test(r);}
+function buGeminiMetaHTML(q,shown){
+  if(!shown||q.anulada||!Number.isInteger(q.a)||q.a<0||q.a>=q.o.length||['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo)||!buGeminiMetaRoute(route))return '';
+  return '<div class="row bu-gemini-meta" style="margin:8px 0"><button type="button" class="sm" data-act="bu-question-chat" data-free-tutor="1" aria-pressed="false" aria-label="Conversar ao vivo com Gemini sobre a questão">🎙 Conversar com Gemini</button></div>';
+}
+function buGeminiQuestionImage(){
+  // Somente figuras da própria questão já renderizadas, nunca a tela inteira.
+  try{
+    const imgs=[...document.querySelectorAll('#qm .q-anot-area img.qimg')].filter(x=>x.complete&&x.naturalWidth>0&&x.naturalHeight>0).slice(0,3);
+    if(!imgs.length)return '';
+    const w=Math.min(1200,Math.max(...imgs.map(x=>x.naturalWidth)));
+    const sizes=imgs.map(x=>({w:Math.min(w,x.naturalWidth),h:Math.round(x.naturalHeight*Math.min(1,w/x.naturalWidth))}));
+    const total=sizes.reduce((n,x)=>n+x.h,0)+8*(imgs.length-1),scale=Math.min(1,1400/total);
+    const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(total*scale));const ctx=c.getContext('2d');if(!ctx)return '';
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);let y=0;
+    imgs.forEach((x,k)=>{ctx.drawImage(x,0,y,Math.max(1,Math.round(sizes[k].w*scale)),Math.max(1,Math.round(sizes[k].h*scale)));y+=Math.round((sizes[k].h+8)*scale);});
+    const data=c.toDataURL('image/jpeg',.75).split(',')[1]||'';return data.length<=350000?data:'';
+  }catch(_){return '';}
+}
 function buQuestionChatSnapshot(q,qi){
   const submitted=S.sent[qi],shown=submitted!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin);
   const valid=shown&&!q.anulada&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&!['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo);
@@ -12169,7 +12190,12 @@ function act(a,el,ev){
     document.getElementById('bu-error-offer')?.remove();
     document.querySelector('#qm .bu-alt-offer')?.buDismiss?.();
     stopVoice();
-    if(!window.BUProfessor?.questionChat?.(buQuestionChatSnapshot(QB[qi],qi)))toast('Não foi possível abrir o bate-papo. Confira a professora ao vivo.');
+    const q=QB[qi],snap=buQuestionChatSnapshot(q,qi);
+    if(el.dataset.freeTutor==='1'){
+      if(!snap.review.valid||!buGeminiMetaRoute(route))return;
+      snap.freeTutor=true;snap.freeTutorImage=buGeminiQuestionImage();
+    }
+    if(!window.BUProfessor?.questionChat?.(snap))toast('Não foi possível abrir o Gemini. Confira a conexão e o acesso.');
     return;
   }
   if(a==='antierro-ouvir'){const q=QB[qi];if(S.sent[qi]!==undefined&&canCorrect(q)&&(S.mode!=='final'||S.fin))buAntierroOuvir(q,S.sent[qi]);return;}
@@ -12184,7 +12210,7 @@ function act(a,el,ev){
   if(a==='undo'){undo(qi);return}
   if(a==='rv'){const l=LS.get(P+'rvl',[]),ix=l.findIndex(x=>x.r===route&&x.q===qi);if(S.rv[qi]){delete S.rv[qi];if(ix>=0)l.splice(ix,1);toast('Desmarcada')}else{S.rv[qi]=1;if(ix<0)l.push({r:route,q:qi});toast('🔖 Marcada para revisão')}LS.set(P+'rvl',l);save();quiz();return}
   if(a==='why'){const w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi&&l[i].r===route){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao(m);return}
-  if(a==='send'){const q=QB[qi],k=S.ans[qi];if(k===undefined)return toast('Marque uma alternativa');if(/^piloto-q-/.test(route)&&S.sent[qi]===undefined&&!S.conf?.[qi])return toast('Informe sua confiança antes de confirmar.');const firstSend=S.sent[qi]===undefined&&!(S.logged||{})[qi];if(firstSend){S.confSent=S.confSent||{};if(S.conf?.[qi])S.confSent[qi]=S.conf[qi]}S.sent[qi]=k;S.day=today();
+  if(a==='send'){if(buGeminiMetaRoute(route)&&window.BUProfessor?.questionChatActive?.())window.BUProfessor.stopAlternative();const q=QB[qi],k=S.ans[qi];if(k===undefined)return toast('Marque uma alternativa');if(/^piloto-q-/.test(route)&&S.sent[qi]===undefined&&!S.conf?.[qi])return toast('Informe sua confiança antes de confirmar.');const firstSend=S.sent[qi]===undefined&&!(S.logged||{})[qi];if(firstSend){S.confSent=S.confSent||{};if(S.conf?.[qi])S.confSent[qi]=S.conf[qi]}S.sent[qi]=k;S.day=today();
     if(SET.kind==='dpe-sab'){save();quiz();toast('Resposta guardada · gabarito no final');return}
     if(!canCorrect(q)){save();quiz();toast('Resposta guardada · correção pendente');return}
     const ok=isOk(q,k);
