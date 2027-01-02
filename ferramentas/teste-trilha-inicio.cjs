@@ -10,6 +10,7 @@ const ctx=vm.createContext({P:'bu3-',LS:{get:(k,d)=>data.has(k)?structuredClone(
  QB:{q1:{id:'q1',m:'Administração Pública',prova:'p',a:0},q2:{id:'q2',m:'Administração Pública',prova:'p',a:1}},QL:[],PROVAS:{p:{banca:'FCC'}},DPE_AM_IDS:{legislacao:[],institucionais:[]},BU_TREINO_BLOCOS:[],simOk:q=>!!q,noEscopo:()=>true,
  buGuideStep:()=>null,document:{querySelectorAll:()=>[]},buTrilhaSet:r=>({qs:r.includes('gpodc')?['q1','q2']:r.includes('gmod')?['q1']:[]})});
 vm.runInContext([
+ between('const DPE_DEPENDENCIA_EXTERNA =','function questaoDpeAm('),
  between('const BU_TRILHA=[','/* Prioridade DPE-AM:'),
  between('const BU_PRIORIDADE_DPE=','/* Mapa oficial da prova:'),
  between('const BU_EDITAL_GRUPOS=','const BU_EDITAL_LEIS='),

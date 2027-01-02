@@ -4747,8 +4747,30 @@ const DPE_ASSUNTOS_FORA = new Set([
   'fcc-trt-1-2025-r18-t001-q21','fcc-trt-1-2025-r18-t001-q24',
   'fcc-trt-6-2025-f06-t005-q21','fcc-trt-6-2025-f06-t005-q24'
 ]);
+// Curadoria por dependência de conteúdo externo ao Anexo II (cargo A, DPE-AM).
+// Não altera a questão original, o gabarito nem o histórico; prevalece sobre vínculos temáticos.
+const DPE_DEPENDENCIA_EXTERNA = Object.freeze({
+  'fcc-mpe-al-2026-14-t004-q51':'Objetivos do planejamento estratégico próprio do Ministério Público.',
+  'fcc-mpe-ap-2026-a01-t003-q25':'Reuniões e periodicidade da estratégia nacional própria do Ministério Público.',
+  'fcc-mpe-al-2026-14-t004-q49':'Composição e nomeação específicas do Conselho Diretor da ANPD (LGPD).',
+  'fcc-trt-15-2025-25-t005-q38':'Provimento e posse segundo o regime federal da Lei 8.112/1990, não o regime estadual do AM.',
+  'fcc-trt-6-2025-f06-t005-q17':'Reserva de vagas e interinidade segundo a Lei 8.112/1990, não o regime estadual do AM.',
+  'fcc-mpe-pi-2025-10-t002-q59':'Procedimentos próprios do Executivo federal no Decreto 9.094/2017.',
+  'fcc-mpe-se-2026-11-t001-q50':'Formalidades próprias do Executivo federal no Decreto 9.094/2017.',
+  'fcc-trt-1-2025-r18-t001-q35':'Composição específica de TRT e origem dos integrantes do Ministério Público (CF, art. 115).'
+});
+function dpeDependenciaExterna(q){
+  if(!q)return false;
+  if(Object.hasOwn(DPE_DEPENDENCIA_EXTERNA,q.id))return true;
+  // Reconhece também cópias importadas destas duas perguntas sobre o plano do MP.
+  // Não bloqueia a mera menção a outro órgão, nem planejamento conceitual ou Português.
+  if(!/^(administra[cç][aã]o(?: p[uú]blica| geral)?|gest[aã]o de pessoas)$/i.test(String(q.m||'')))return false;
+  const e=String(q.e||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+  return /\bplanejamento estrategico do ministerio publico brasileiro tem como um de seus objetivos\b/.test(e)||
+    /\bmonitoramento da estrategia nacional do ministerio publico sera realizado\b/.test(e);
+}
 function questaoDpeAm(q) {
-  if(!q||buDisciplinaExcluida(q))return false;
+  if(!q||buDisciplinaExcluida(q)||dpeDependenciaExterna(q))return false;
   if(DPE_ASSUNTOS_FORA.has(q.id))return false;
   if(DPE_ASSUNTOS_CORRELATOS.has(q.id))return true;
   if(['Língua Portuguesa','Orçamento Público','Direitos das Pessoas com Deficiência','Direitos Humanos'].includes(q.m))return true;
@@ -4766,7 +4788,7 @@ function questaoDpeAm(q) {
 const modoEstudo=()=> 'dpe';
 const buDisciplinaExcluida=q=>/^(inform[aá]tica|matem[aá]tica(?: e racioc[ií]nio l[oó]gico)?|racioc[ií]nio l[oó]gico(?:[- ]matem[aá]tico)?)$/i.test(String(q?.m||'').trim());
 function escopoQuestao(q){
- if(!q||buDisciplinaExcluida(q))return 'outros';
+ if(!q||buDisciplinaExcluida(q)||dpeDependenciaExterna(q))return 'outros';
  const p=PROVAS[q.prova];
  // O acervo antigo somente entra como complemento após aprovação individual explícita.
  if(p?.curadoria_acervo===true&&q.acervo_curado===true&&['atualizada','nao_se_aplica'].includes(q.status_legislativo)&&!q.anulada&&Number.isInteger(q.a)&&q.a>=0&&q.a<5)return 'dpe';
@@ -6526,7 +6548,7 @@ function buTrilhaSet(r,incluirPendentes=false){
  const [id,t,prio,lei,ini,fim,nota,match]=b;
  const qs=QL.filter(q=>{
   const p=PROVAS[q.prova],cruzada=!!BU_CF_QUESTOES_CRUZADAS[id]?.includes(q.id)||!!BU_DPE_VINCULOS_ADICIONAIS[id]?.includes(q.id);
-  if((!noEscopo(q)&&!cruzada)||!p||p.banca!=='FCC'||(Number(p.ano)<2025&&!(/DPE.?AM|Defensoria Pública do Estado do Amazonas/i.test([p.orgao,p.concurso].join(' '))&&Number(p.ano)>=2019))||Number(p.ano)>2026||(!incluirPendentes&&!simOk(q))||q.anulada)return false;
+  if((!noEscopo(q)&&(!cruzada||dpeDependenciaExterna(q)))||!p||p.banca!=='FCC'||(Number(p.ano)<2025&&!(/DPE.?AM|Defensoria Pública do Estado do Amazonas/i.test([p.orgao,p.concurso].join(' '))&&Number(p.ano)>=2019))||Number(p.ano)>2026||(!incluirPendentes&&!simOk(q))||q.anulada)return false;
   if(cruzada)return true;
   if(match)return q.m===match[0]&&match[1].split('|').includes(q.t);
   if(!lei)return false;
@@ -7123,7 +7145,7 @@ function buCycleQuestionsSet(r,rows=null){
  const blockIds=new Set(g.blocos.map(b=>b[0]));
  const blockQuestions=BU_TREINO_BLOCOS.filter(c=>c.blocos.some(b=>blockIds.has(b))).flatMap(c=>buTreinoBlocosSet(c.id)?.qs||[]);
  const official=[...linked,...blockQuestions,...QL.filter(q=>(subjects.includes(q.m)||selected.includes(q.id))&&noEscopo(q)).map(q=>q.id)]
-  .filter(qid=>{const q=QB[qid];return eligible(q)&&q.origem!=='autoral'&&PROVAS[q.prova]?.banca==='FCC'});
+  .filter(qid=>{const q=QB[qid];return eligible(q)&&!dpeDependenciaExterna(q)&&q.origem!=='autoral'&&PROVAS[q.prova]?.banca==='FCC'});
  const validatedBlocks=new Set(BU_TREINO_BLOCOS.filter(c=>window[c.dado]?.status==='validado').map(c=>c.id));
  const authored=Object.values(QB).filter(q=>q.origem==='autoral'&&subjects.includes(q.m)&&eligible(q)&&
   ['atualizada','nao_se_aplica'].includes(q.status_legislativo)&&q.revisao_cruzada?.status==='aprovada'&&
