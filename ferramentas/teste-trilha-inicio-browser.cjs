@@ -26,6 +26,16 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
     assert(await page.locator('#bu-oled-trail').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'painel sem estouro horizontal '+viewport.width);
     assert(await home.locator('.bu-oled-cycle-number').first().evaluate(el=>{const a=el.getBoundingClientRect(),b=el.closest('summary').getBoundingClientRect();return Math.abs((a.left+a.right-b.left-b.right)/2)<2;}),'número centralizado');
   }
+  const memory=page.getByRole('button',{name:'Memória inteligente · FSRS',exact:true});
+  assert.equal(await memory.count(),1);
+  assert(await memory.evaluate(el=>el.previousElementSibling?.dataset.filter==='wrong'&&el.querySelector('svg')!==null),'cérebro ao lado de Erradas FCC');
+  for(const viewport of [{width:800,height:1280},{width:390,height:844}]){
+    await page.setViewportSize(viewport);await memory.click();await page.waitForURL('**/#memoria-inteligente');
+    await page.locator('#bu-memoria-fsrs').waitFor();
+    assert.equal(await page.locator('main > section').first().getAttribute('id'),'bu-memoria-fsrs');
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bu3-log'))),log);
+    await page.goBack();await home.waitFor();
+  }
   assert.equal(await home.locator('[data-theory-cycle="gest"]').getAttribute('data-theory-pct'),'86');
   assert.equal(await home.locator('[data-theory-cycle][open]').count(),1);
   assert.equal(await home.locator('[data-theory-cycle][open]').getAttribute('data-theory-cycle'),'gest');
