@@ -29,7 +29,7 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   await home.locator('[data-theory-cycle="inst"][open]').waitFor();
   assert.equal(await home.locator('[data-theory-cycle="gest"]').getAttribute('data-theory-pct'),'100');
   assert.equal(await home.locator('[data-theory-cycle="gest"][open]').count(),0);
-  await home.locator('[data-theory-cycle="gest"] > summary').click();
+  await home.locator('[data-theory-cycle="gest"] > summary .bu-oled-cycle-title').click();
   assert.equal(await home.locator('[data-theory-cycle="gest"][open]').count(),1);
   assert.equal(await home.locator('[data-theory-cycle][open]').count(),1);
   assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'sem estouro horizontal em celular');
@@ -52,6 +52,44 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   assert.deepEqual(saved['bu3-log'],log);assert.deepEqual(saved['bu3-vtrilhaDone'],videos);assert.deepEqual(saved['bu3-st-unrelated'],seed['bu3-st-unrelated']);
   assert.deepEqual(saved['bu3-trilha-dpe-v1'].gproc,seed['bu3-trilha-dpe-v1'].gproc);
   assert.equal(saved['bu3-trilha-dpe-v1'].gmat.lido,false);assert.deepEqual(errors,[]);
+  // O atalho [Q n] abre a bateria integral, inclusive autorais liberadas, não apenas o filtro visível.
+  await page.setViewportSize({width:390,height:844});
+  const counts=await home.locator('[data-theory-cycle]').evaluateAll(cycles=>Object.fromEntries(cycles.map(el=>{
+    const button=el.querySelector('button.bu-cycle-questions'),n=/^\[Q (\d+)\]$/.exec(button?.textContent??'');
+    if(!n||button.dataset.go!=='ciclo-q-'+el.dataset.theoryCycle)throw Error('Atalho ausente ou incorreto');
+    return [el.dataset.theoryCycle,Number(n[1])];
+  })));
+  assert.equal(Object.keys(counts).length,6);assert(Object.values(counts).every(n=>n>0));
+  assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'atalhos sem estouro horizontal no celular');
+  await page.setViewportSize({width:768,height:1024});
+  assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'atalhos sem estouro horizontal no tablet');
+  const qport=home.locator('button[data-go="ciclo-q-port"]');
+  assert.equal(await qport.textContent(),'[Q '+counts.port+']');
+  // O ciclo de Português está fechado; tocar no atalho navega diretamente à bateria.
+  assert.equal(await qport.evaluate(el=>el.closest('details').open),false);
+  await qport.click();await page.waitForURL('**/#ciclo-q-port');await page.locator('#qm .stem').waitFor();
+  assert.equal(await page.locator('.qb .cnt').textContent(),'1 de '+counts.port);
+  const testData={window:{}};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'dados/simulados/skydive-02.js'),'utf8'),testData);
+  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('bu3-st-ciclo-q-port')));
+  assert.equal(state.qs.length,counts.port);assert.equal(new Set(state.qs).size,counts.port);
+  const q=testData.window.BU_PREDITIVO_SKYDIVE_02.questoes.find(q=>q.autoria==='Skydive'&&q.m==='Língua Portuguesa');
+  const chosen={i:state.qs.indexOf(q.id),id:q.id,a:q.a};
+  assert(chosen.i>=0);await page.locator('.qb button[data-tab="m"]').click();
+  assert.equal(await page.locator('#qm button[data-act="goq"]').count(),counts.port);
+  await page.locator('#qm button[data-act="goq"][data-i="'+chosen.i+'"]').click();
+  assert.match(await page.locator('#qm .bu-origem').textContent(),/Autoral · Skydive/);
+  assert.equal(await page.locator('#qm .gabh').count(),0);
+  await page.locator('#qm .alt[data-k="'+chosen.a+'"] .qtext').click();await page.locator('button[data-act="send"]:visible').first().click();
+  await page.locator('#qm .gabh.ok').waitFor();
+  const separate=await page.evaluate(id=>({logged:JSON.parse(localStorage.getItem('bu3-log')),ia:JSON.parse(localStorage.getItem('bu3-autoral-historico-v1'))[id],sent:JSON.parse(localStorage.getItem('bu3-st-ciclo-q-port')).sent[id]}),chosen.id);
+  assert.deepEqual(separate.logged,log);assert.equal(separate.ia.ok,true);assert.equal(separate.sent,chosen.a);
+  await page.locator('.qh [data-go="home"]').click();await home.waitFor();
+  await home.locator('button[data-go="ciclo-q-port"]').click();await page.waitForURL('**/#ciclo-q-port');
+  await page.locator('#qm .gabh.ok').waitFor();assert.equal(await page.locator('.qb .cnt').textContent(),(chosen.i+1)+' de '+counts.port);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#qm .gabh.ok').waitFor();
+  assert.equal(await page.locator('.qb .cnt').textContent(),(chosen.i+1)+' de '+counts.port);
+  assert.deepEqual(errors,[]);
+  console.log('OK: atalhos [Q n], questões por ciclo, Skydive, separação FCC/autoral, retomada e layout:',JSON.stringify(counts));
   console.log('OK: trilha em celular/tablet, avanço, reabrir, confirmação/desfazer, material/planejamento e persistência após recarregar.');
  }finally{await browser?.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
