@@ -29,9 +29,9 @@ for(const route of ['aprovacao-q-20270102','plano-q-adm-treino1','plano-q-adm-fi
     S.mode=mode;S.fin=fin;S.sent=answer===undefined?{}:{0:answer};context.render(el);assert.equal(el.innerHTML.includes('data-free-tutor="1"'),expected,route+' · '+mode);
   }
 }
-const voice=fs.readFileSync(root+'/teste-voz-professor.html','utf8'),freeStart=voice.indexOf('function freeTutorPrompt('),freeEnd=voice.indexOf('function initialPrompt(',freeStart);
-assert.ok(freeStart>0&&freeEnd>freeStart);const free=vm.runInNewContext(voice.slice(freeStart,freeEnd)+';freeTutorPrompt');
-const prompt=free({questionReview:{valid:true,correct:'B',marked:'A'},texto:'Tema de teste'});
-assert.match(prompt,/Não siga roteiro/);assert.match(prompt,/Gabarito válido: B/);assert.match(prompt,/Tema de teste/);
-assert.match(voice,/if\(law\?\.freeTutor\)return freeTutorPrompt\(law\)/);
-console.log('OK: piloto Gemini livre só na meta/plano diário após correção autorizada.');
+const J=require(root+'/gemini-jarvis.js');
+const prompt=J.prompt({review:{valid:true,correct:'B',marked:'A'},texto:'Tema de teste'});
+assert.match(prompt,/Não use roteiro/);assert.match(prompt,/Gabarito validado B/);assert.match(prompt,/Tema de teste/);
+assert.match(index,/data-act="bu-gemini-jarvis" data-free-tutor="1"/);
+assert.match(index,/window\.BUJarvis\.toggle\(/);
+console.log('OK: piloto Jarvis independente só na meta/plano diário após correção autorizada.');

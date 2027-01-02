@@ -273,6 +273,8 @@ body.bu-qfocus .bu-qfocus-controls{display:flex;align-items:center;justify-conte
 body.bu-qfocus .bu-qfocus-top{margin:0 0 8px}
 body.bu-qfocus .bu-qfocus-bottom{margin:16px 0 0;padding-bottom:64px}
 body.bu-qfocus .bu-qfocus-bottom .btn{flex:1;min-width:120px}
+/* Jarvis: um botão, um estado; a senha só aparece se faltar acesso. */
+.bu-jarvis-access{position:fixed;z-index:2147483000;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 38px #0005;display:grid;gap:10px}.bu-jarvis-access label{display:grid;gap:6px}.bu-jarvis-access input{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.bu-gemini-meta [data-jarvis-status]{font-size:13px;color:var(--mut);align-self:center}
 /* Questões sem mascote flutuante nem configuração lateral da professora. Aulas preservadas. */
 body:has(#qm .qcard) :is(#bu-professor-float,#bu-professor-menu,#bu-professor-quickmute,#bu-professor-quickpause,#bu-professor-quickvolume,#bu-professor-quickspeed,#bu-professor-quicksimple,#bu-professor-playback,#bu-professor-quickend,#bu-professor-volume-box,#bu-professor-back10,#bu-professor-forward10,#bu-professor-law-start,#bu-professor-law-resume,#bu-error-offer){display:none!important}
 body.bu-qfocus .bu-qfocus-controls .sm{min-height:36px}
@@ -2502,6 +2504,7 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 <script src="dados/simulados/reforco-matriz-2.js?v=2"></script>
 <!-- Aula Inteligente FCC: didática adaptativa da Professora ao Vivo -->
 <script src="professor-lei.js?v=150-gemini-livre"></script>
+<script src="gemini-jarvis.js?v=1"></script>
 <script src="pos-simulado.js?v=3"></script>
 <script src="dados/aulas-escritas/indice.js?v=7"></script>
 <script src="aula-escrita.js?v=9"></script>
@@ -7572,6 +7575,7 @@ function buTrilhaPage(){
 
 const PAGES={home,aprovacao:()=>buAprovacaoPanel(true),'memoria-inteligente':()=>buAprovacaoPanel(true,true),'meu-plano-diario':()=>buDailyPanel(true),'material-especifico':()=>buMaterialPage(2),'material-basico':()=>buMaterialPage(1),'ciclo-estudos':buCicloPage,radar:buRadarPage,inteligencia:buInteligenciaPage,questoes:questoesPage,simulados:simPage,redacao:redPage,revisoes:revPage,desempenho:desPage,concursos:concPage,erros:errosPage,marcadas:markPage,perfil:perfilPage,sobre:sobrePage,importar:impPage,busca:buscaPage,avisos:avisosPage,cronograma:cronoPage,videos:videosPage,'dpe-am-gerais':dpeAmGeraisPage,montar:montarPage,relatorio:relPage,github:ghPage};
 function render(){
+  window.BUJarvis?.stop();
   buAprovacaoStopVoz();
   buVideoFlushActive();
   // Não deixe uma sessão temática antiga continuar ao reabrir ou sair da tela.
@@ -11434,6 +11438,7 @@ async function iaExplain(qi){const s=await use('sample'),box=$('iaexp');if(!s||!
 let BU_QFOCUS=false;
 function buQFocusSync(shown=false){document.body.classList.toggle('bu-qfocus',!!(BU_QFOCUS&&SET&&S?.tab==='q'));document.body.classList.toggle('bu-qfocus-corrected',!!(BU_QFOCUS&&SET&&S?.tab==='q'&&shown));}
 function quiz(){
+  if(S.tab!=='q')window.BUJarvis?.sync('');
   buQFocusSync();
   document.getElementById('bu-error-offer')?.remove();
   leiAnotStop();
@@ -11765,6 +11770,7 @@ function questao(m){
   m.querySelectorAll('.w').forEach(w=>{const key=w.dataset.z+':'+w.dataset.i;if(mk[key])w.classList.add(mk[key]);if(sk[key])w.classList.add('st')});
   m.querySelectorAll('.it').forEach(e=>{const v=vx[e.dataset.k];if(v){e.classList.add(v);e.querySelector('.vb').textContent=v==='v'?'V':'F'}if(FOC===e.dataset.k)e.classList.add('foc')});
 
+  window.BUJarvis?.sync(buGeminiMetaRoute(route)&&shown?route+':'+qi+':'+sent:'');
   buQuestaoAjustar(m,qi,sent!==undefined);
   questaoAnotSetup(qi,shown?'corrigida':'resolucao',m.querySelector('.q-anot-host'));calcBoardSetup(q,m);setupInk(qi);setupItems(qi);window.BUProfessor?.question(route+':'+qi,professorVozQuestaoContexto(q,qi,shown),shown?'corrigida':(S.mode==='final'&&!S.fin?'simulado':'treino'),[apoio?[apoio.cab||'',apoio.t||''].filter(Boolean).join('\n'):'',q.e,...q.o.map((t,i)=>L[i]+') '+t)].filter(Boolean).join('\n'),{id:q.id??qi,subject:q.m,topic:q.t,autoral:q.origem==='autoral'});if(shown)use('sample').then(sm=>{const b=document.querySelector('#iaexp [data-act=iaexp]');if(b&&sm)b.hidden=false})}
 function toolbar(q){const und=(S.us[SET.qs[S.cur]]||[]).length||(S.hist[SET.qs[S.cur]]||[]).length;
@@ -11961,7 +11967,7 @@ function professorVozQuestaoContexto(q,qi,shown){
 function buGeminiMetaRoute(r){return /^aprovacao-q-\d{8}$/.test(r)||/^plano-q-[a-z0-9]+-(treino[123]|fix)$/.test(r);}
 function buGeminiMetaHTML(q,shown){
   if(!shown||q.anulada||!Number.isInteger(q.a)||q.a<0||q.a>=q.o.length||['desatualizada','alterada_por_lei','pendente_revisao'].includes(q.status_legislativo)||!buGeminiMetaRoute(route))return '';
-  return '<div class="row bu-gemini-meta" style="margin:8px 0"><button type="button" class="sm" data-act="bu-question-chat" data-free-tutor="1" aria-pressed="false" aria-label="Conversar ao vivo com Gemini sobre a questão">🎙 Conversar com Gemini</button></div>';
+  return '<div class="row bu-gemini-meta" style="margin:8px 0"><button type="button" class="sm" data-act="bu-gemini-jarvis" data-free-tutor="1" aria-pressed="false" aria-label="Conversar com Jarvis pelo Gemini Live">🎙 Jarvis · conversar</button><small data-jarvis-status role="status" aria-live="polite"></small></div>';
 }
 function buGeminiQuestionImage(){
   // Somente figuras da própria questão já renderizadas, nunca a tela inteira.
@@ -12184,7 +12190,13 @@ function act(a,el,ev){
   if(a==='apr-explain'){buAprovacaoExplicar();return}
   if(a==='apr-voice'){buAprovacaoVoz();return}
   if(a==='iaexp'){iaExplain(qi);return}
-  if(a==='bu-alt-explain'){buAltExplain(qi,+el.dataset.k,el);return}
+  if(a==='bu-alt-explain'){window.BUJarvis?.stop();buAltExplain(qi,+el.dataset.k,el);return}
+  if(a==='bu-gemini-jarvis'){
+    const q=QB[qi],snap=buQuestionChatSnapshot(q,qi);if(!buGeminiMetaRoute(route)||!snap.review.valid)return;
+    window.BUProfessor?.stopAlternative?.();stopVoice();
+    if(!window.BUJarvis)return toast('Jarvis indisponível. Atualize a página.');
+    window.BUJarvis.toggle({key:route+':'+qi+':'+S.sent[qi],texto:snap.texto,review:snap.review,image:buGeminiQuestionImage()});return;
+  }
   if(a==='bu-question-chat'){
     if(window.BUProfessor?.questionChatActive?.()){window.BUProfessor.stopAlternative();return;}
     document.getElementById('bu-error-offer')?.remove();
@@ -12210,7 +12222,7 @@ function act(a,el,ev){
   if(a==='undo'){undo(qi);return}
   if(a==='rv'){const l=LS.get(P+'rvl',[]),ix=l.findIndex(x=>x.r===route&&x.q===qi);if(S.rv[qi]){delete S.rv[qi];if(ix>=0)l.splice(ix,1);toast('Desmarcada')}else{S.rv[qi]=1;if(ix<0)l.push({r:route,q:qi});toast('🔖 Marcada para revisão')}LS.set(P+'rvl',l);save();quiz();return}
   if(a==='why'){const w=el.dataset.w;S.why[qi]=S.why[qi]===w?undefined:w;const l=errAll();for(let i=l.length-1;i>=0;i--){if(l[i].q===qi&&l[i].r===route){l[i].why=S.why[qi];break}}LS.set(P+'err',l);save();questao(m);return}
-  if(a==='send'){if(buGeminiMetaRoute(route)&&window.BUProfessor?.questionChatActive?.())window.BUProfessor.stopAlternative();const q=QB[qi],k=S.ans[qi];if(k===undefined)return toast('Marque uma alternativa');if(/^piloto-q-/.test(route)&&S.sent[qi]===undefined&&!S.conf?.[qi])return toast('Informe sua confiança antes de confirmar.');const firstSend=S.sent[qi]===undefined&&!(S.logged||{})[qi];if(firstSend){S.confSent=S.confSent||{};if(S.conf?.[qi])S.confSent[qi]=S.conf[qi]}S.sent[qi]=k;S.day=today();
+  if(a==='send'){window.BUJarvis?.stop();if(buGeminiMetaRoute(route)&&window.BUProfessor?.questionChatActive?.())window.BUProfessor.stopAlternative();const q=QB[qi],k=S.ans[qi];if(k===undefined)return toast('Marque uma alternativa');if(/^piloto-q-/.test(route)&&S.sent[qi]===undefined&&!S.conf?.[qi])return toast('Informe sua confiança antes de confirmar.');const firstSend=S.sent[qi]===undefined&&!(S.logged||{})[qi];if(firstSend){S.confSent=S.confSent||{};if(S.conf?.[qi])S.confSent[qi]=S.conf[qi]}S.sent[qi]=k;S.day=today();
     if(SET.kind==='dpe-sab'){save();quiz();toast('Resposta guardada · gabarito no final');return}
     if(!canCorrect(q)){save();quiz();toast('Resposta guardada · correção pendente');return}
     const ok=isOk(q,k);
