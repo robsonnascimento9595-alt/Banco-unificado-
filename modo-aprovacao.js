@@ -53,24 +53,85 @@ function command(s){
  if(/^(?:modo aprovacao|voltar ao modo aprovacao)$/.test(t))return 'home';
  return null;
 }
-root.BUAprovacaoCore={eligible,history,plan,nextReview,command};
+
+/* Mestre FCC: evidência de aprendizagem por assunto, usando o histórico existente. */
+const mestreTopic=q=>q.m+' / '+(q.t||'Geral');
+function mestreProfile(pool,log,errors=[]){
+ const ids=new Map(pool.map(q=>[q.id,q])),last=new Map(),topics=new Map();
+ for(const q of ids.values()){
+  const k=mestreTopic(q);if(!topics.has(k))topics.set(k,{name:k,ids:[],lastIssue:-1,secure:new Map(),n:0,ok:0,uncertain:0,wrong:0,confusions:0});
+  topics.get(k).ids.push(q.id);
+ }
+ log.forEach((a,i)=>{const q=ids.get(a.q);if(!q||![0,1,true,false].includes(a.ok))return;last.set(q.id,a);const t=topics.get(mestreTopic(q));
+  if(!a.ok||insecure(a)){t.lastIssue=i;t.secure.clear()}else if(a.conf==='certeza'&&/^\d{4}-\d{2}-\d{2}$/.test(a.d||''))t.secure.set(q.id,a.d);
+ });
+ const latestReasons=new Map();for(const e of errors){if(e.why&&!e.res&&ids.has(e.q)&&last.has(e.q)&&!last.get(e.q).ok)latestReasons.set(e.q,e.why)}
+ const confused=new Set([...latestReasons].filter(([,why])=>why==='Confundi conceitos').map(([id])=>id));
+ const reasons=new Map();for(const why of latestReasons.values())reasons.set(why,(reasons.get(why)||0)+1);
+ for(const t of topics.values()){
+  for(const id of t.ids){const a=last.get(id);if(a){t.n++;t.ok+=Number(!!a.ok);t.wrong+=Number(!a.ok);t.uncertain+=Number(insecure(a));}t.confusions+=Number(confused.has(id))}
+  t.days=new Set(t.secure.values()).size;t.distinct=t.secure.size;
+  t.demonstrated=t.distinct>=3&&t.days>=2;
+  t.unseen=t.ids.length-t.n;
+  t.risk=t.wrong*5+t.uncertain*4+t.confusions*2;
+ }
+ return {last,topics,reasons};
+}
+function mestrePlan(pool,log,srs,day,errors=[],limit=10){
+ const h=mestreProfile(pool,log,errors),items=[];
+ for(const q of pool){
+  const a=h.last.get(q.id),t=h.topics.get(mestreTopic(q)),due=!!srs[q.id]?.due&&srs[q.id].due<=day;
+  if(a?.d===day)continue;
+  // Do not rehearse answered items ahead of their scheduled review.
+  if(a&&srs[q.id]?.due>day)continue;
+  if(a&&!due&&a.ok&&!insecure(a))continue;
+  const reason=due?'Revisão vencida':!a&&t.risk?'Questão ainda não feita · reforço':!a?'Questão ainda não feita':!a.ok?'Erro anterior':'Acerto inseguro';
+  const rank=due?100+Math.min(20,t.risk):!a&&t.risk?85+Math.min(20,t.risk):a?70+Math.min(20,t.risk):35;
+  items.push({id:q.id,topic:t.name,reason,rank});
+ }
+ const picks=[],used=new Set(),perTopic=new Map();
+ while(items.length&&picks.length<Math.min(30,Math.max(1,limit))){
+  items.sort((a,b)=>(b.rank-6*(perTopic.get(b.topic)||0))-(a.rank-6*(perTopic.get(a.topic)||0))||a.id.localeCompare(b.id));
+  const x=items.shift();if(used.has(x.id))continue;used.add(x.id);picks.push(x);perTopic.set(x.topic,(perTopic.get(x.topic)||0)+1);
+ }
+ return picks;
+}
+
+root.BUAprovacaoCore={eligible,history,plan,nextReview,command,mestreProfile,mestrePlan};
 root.BUAprovacaoInit=function({LS,P,pool,proof,group,today,esc,pageWrap,go,toast,state,correctable}){
  const route=()=> 'aprovacao-q-'+today().replace(/-/g,'');
+ const mestreRoute=()=>route()+'-mestre';
+ const errors=()=>LS.get(P+'err',[]);
  const allowed=()=>pool().filter(q=>eligible(q,proof(q))&&correctable(q));
  const logs=()=>LS.get(P+'log',[]),reviews=()=>LS.get(P+'srs',{});
  const size=()=>[10,20,30].includes(LS.get(P+'aprovacao-meta',20))?LS.get(P+'aprovacao-meta',20):20;
- const get=(r,p=allowed(),log=logs(),sr=reviews())=>{if(!/^aprovacao-q-\d{8}$/.test(r))return null;
-  const raw=r.slice(-8),day=raw.slice(0,4)+'-'+raw.slice(4,6)+'-'+raw.slice(6),ids=new Set(p.map(q=>q.id)),old=state(r);
-  const qs=Array.isArray(old.qs)&&old.qs.length?old.qs.filter(id=>ids.has(id)):day===today()&&day<EXAM?plan(p,log,sr,day,group,size()).map(q=>q.id):[];
-  return {title:'Modo Aprovação · '+day.slice(8)+'/'+day.slice(5,7),kind:'mat',dur:Math.max(600,qs.length*180),qs};
+ const get=(r,p=allowed(),log=logs(),sr=reviews())=>{const match=/^aprovacao-q-(\d{8})(-mestre)?$/.exec(r);if(!match)return null;
+  const raw=match[1],master=!!match[2],day=raw.slice(0,4)+'-'+raw.slice(4,6)+'-'+raw.slice(6),ids=new Set(p.map(q=>q.id)),old=state(r);
+  const qs=Array.isArray(old.qs)&&old.qs.length?old.qs.filter(id=>ids.has(id)):day===today()&&day<EXAM?(master?mestrePlan(p,log,sr,day,errors(),10):plan(p,log,sr,day,group,size())).map(q=>q.id):[];
+  return {title:(master?'Modo Mestre FCC':'Modo Aprovação')+' · '+day.slice(8)+'/'+day.slice(5,7),kind:'mat',dur:Math.max(600,qs.length*180),qs};
  };
  function snapshot(){const p=allowed(),log=logs(),sr=reviews(),h=history(p,log,group),r=route(),s=get(r,p,log,sr),st=state(r),done=s.qs.filter(id=>st.sent?.[id]!==undefined).length;
   const resumed=Array.isArray(st.qs)&&st.qs.length>0,prior=resumed?[]:plan(p,log,sr,today(),group,size()),byId=new Map(p.map(q=>[q.id,q]));
   const day=today(),due=p.filter(q=>sr[q.id]?.due<=day).length;
   return {h,r,s,st,done,resumed,prior,byId,due};
  }
+
+ function mestrePanel(full=false){
+  const p=allowed(),log=logs(),sr=reviews(),day=today(),r=mestreRoute(),s=get(r,p,log,sr),st=state(r);
+  const done=s.qs.filter(id=>st.sent?.[id]!==undefined).length;
+  const h=mestreProfile(p,log,errors()),topics=[...h.topics.values()];
+  const weak=topics.filter(t=>t.risk>0).sort((a,b)=>b.risk-a.risk||a.name.localeCompare(b.name));
+  const confirmed=topics.filter(t=>t.demonstrated).length;
+  const reasonText=[...h.reasons].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([why,n])=>esc(why)+': '+n).join(' · ');
+  const times=s.qs.filter(id=>st.sent?.[id]!==undefined).map(id=>Number(st.qt?.[id])).filter(n=>n>0&&n<3600);
+  const avg=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length):null;
+  const rows=weak.slice(0,5).map(t=>'<div class="bu-apr-sub"><span>'+esc(t.name)+'</span><b>'+t.wrong+' erros · '+t.uncertain+' inseguras</b><small>'+t.confusions+' confusões informadas · '+t.unseen+' ainda não feitas · '+t.distinct+'/3 acertos seguros distintos após a última dificuldade</small></div>').join('');
+  const start=s.qs.length?'<button type="button" class="btn" data-go="'+r+'">'+(done===s.qs.length?'Reabrir treino':done?'Continuar treino':'Treinar agora')+' · '+s.qs.length+' questões</button>':'<p class="mut">Nenhuma questão elegível para nova prática hoje. Confira revisões nos próximos dias.</p>';
+  return '<section class="card bu-aprovacao" id="bu-mestre-fcc"><div class="bu-apr-head"><div><h2>Modo Mestre FCC</h2><small>Aprenda com seus erros</small></div></div><p>'+done+'/'+s.qs.length+' confirmadas · '+weak.length+' assuntos com dificuldades</p><progress max="'+Math.max(1,s.qs.length)+'" value="'+done+'" aria-label="Treino Mestre FCC"></progress>'+start+(full?'<h3>Mapa de dificuldades</h3>'+(rows||'<p class="mut">Nenhuma dificuldade registrada neste acervo.</p>')+(reasonText?'<p class="mut">Motivos informados: '+reasonText+'</p>':'')+'<p><b>'+confirmed+' assuntos com evidência inicial de aprendizado</b> · critério: três questões distintas corretas com certeza declarada, em pelo menos dois dias após a última dificuldade.</p>'+(avg!==null?'<p>Tempo médio neste treino: '+avg+' segundos ( '+times.length+' questões cronometradas).</p>':'')+'<p class="mut">Os assuntos refletem as classificações do banco; motivos são os informados por você. Não é prova de domínio. Prioriza questões ainda não feitas no assunto e revisões vencidas; mantém correções e macetes existentes.</p>':'<button type="button" class="sm" data-go="aprovacao">Ver mapa de dificuldades ›</button>')+'</section>';
+ }
+
  function home(){const {h,r,s,done,due}=snapshot(),finished=!!s.qs.length&&done===s.qs.length;
-  return '<section class="card bu-aprovacao" id="bu-modo-aprovacao"><div class="bu-apr-head"><div><h2>Modo Aprovação</h2><small>DPE-AM · Estudo reverso</small></div><button class="sm" data-go="aprovacao">Meu painel ›</button></div><p>'+(!s.qs.length?'Sem questões elegíveis para hoje.':finished?'Missão de hoje concluída!':done+'/'+s.qs.length+' questões da missão de hoje')+' · '+due+' revisões vencidas</p><progress max="'+Math.max(1,s.qs.length)+'" value="'+done+'" aria-label="Missão diária"></progress><button class="btn" data-go="'+(s.qs.length&&!finished?r:'aprovacao')+'">'+(finished?'Ver desempenho':done?'Continuar missão':s.qs.length?'Estudar agora':'Abrir painel')+' ›</button><small class="mut">'+h.n+' questões distintas respondidas no acervo elegível.</small></section>';
+  return '<section class="card bu-aprovacao" id="bu-modo-aprovacao"><div class="bu-apr-head"><div><h2>Modo Aprovação</h2><small>DPE-AM · Estudo reverso</small></div><button class="sm" data-go="aprovacao">Meu painel ›</button></div><p>'+(!s.qs.length?'Sem questões elegíveis para hoje.':finished?'Missão de hoje concluída!':done+'/'+s.qs.length+' questões da missão de hoje')+' · '+due+' revisões vencidas</p><progress max="'+Math.max(1,s.qs.length)+'" value="'+done+'" aria-label="Missão diária"></progress><button class="btn" data-go="'+(s.qs.length&&!finished?r:'aprovacao')+'">'+(finished?'Ver desempenho':done?'Continuar missão':s.qs.length?'Estudar agora':'Abrir painel')+' ›</button><small class="mut">'+h.n+' questões distintas respondidas no acervo elegível.</small></section>'+mestrePanel(false);
  }
  const percent=(n,d)=>d?Math.round(n/d*100)+'%':'Sem respostas';
  function page(){const {h,r,s,st,done,resumed,prior,byId,due}=snapshot(),meta=new Map(prior.map(x=>[x.id,x])),subjects=[...h.subjects.values()].sort((a,b)=>(a.n?a.ok/a.n:-1)-(b.n?b.ok/b.n:-1)),mix={basicas:0,especificas:0},reasons=new Map();
@@ -79,9 +140,9 @@ root.BUAprovacaoInit=function({LS,P,pool,proof,group,today,esc,pageWrap,go,toast
   const stats='<section class="card bu-aprovacao"><h3>Seu desempenho real</h3><div class="bu-apr-stats"><div><strong>'+percent(h.ok,h.n)+'</strong><small>última resposta por questão</small></div><div><strong>'+h.n+'/'+h.available+'</strong><small>distintas resolvidas</small></div><div><strong>'+h.uncertain+'</strong><small>acertos inseguros</small></div></div>'+groupRow('basicas','Gerais · peso 1')+groupRow('especificas','Específicas · peso 2')+subjects.map(x=>'<div class="bu-apr-sub"><span>'+esc(x.name)+'</span><b>'+percent(x.ok,x.n)+'</b><progress aria-label="'+esc(x.name)+'" max="'+Math.max(1,x.n)+'" value="'+x.ok+'"></progress><small>'+x.n+'/'+x.total+' distintas · '+x.uncertain+' inseguras</small></div>').join('')+'<p class="mut">Não é previsão de nota ou probabilidade de aprovação. Somente questões FCC elegíveis; autorais e itens sem validação ficam fora.</p><button class="sm" data-go="desempenho">Histórico completo</button></section>';
   const mission='<section class="card bu-aprovacao"><h3>Missão de hoje</h3><p>'+done+'/'+s.qs.length+' confirmadas · '+mix.especificas+' específicas + '+mix.basicas+' gerais · '+due+' revisões vencidas no acervo.</p><progress max="'+Math.max(1,s.qs.length)+'" value="'+done+'" aria-label="Progresso da missão"></progress>'+(!resumed?'<label>Meta de questões <select data-apr-size><option value="10" '+(size()===10?'selected':'')+'>10</option><option value="20" '+(size()===20?'selected':'')+'>20</option><option value="30" '+(size()===30?'selected':'')+'>30</option></select></label>':'<small class="mut">Seleção preservada para retomar de onde parou.</small>')+Array.from(reasons,([name,n])=>'<p class="bu-apr-line"><b>'+esc(name)+'</b><span>'+n+'</span></p>').join('')+(!resumed&&s.qs.length?'<p class="mut">'+Array.from(s.qs.reduce((m,id)=>{const k=meta.get(id)?.reason||'Treino';m.set(k,(m.get(k)||0)+1);return m},new Map()),([k,n])=>esc(k)+': '+n).join(' · ')+'</p>':'')+(s.qs.length?'<button class="btn" data-go="'+r+'">'+(done===s.qs.length?'Reabrir missão':done?'Continuar missão':'Iniciar missão')+'</button>':'<p>Sem missão disponível; consulte a trilha ou as revisões.</p>')+'<p class="mut">Prioriza revisão vencida, erros, acertos inseguros e lacunas. Proporção 2:1 quando houver acervo. A correção usa macetes e comentários já existentes.</p></section>';
   const central='<section class="card bu-aprovacao"><h3>Central de estudos</h3><div class="bu-apr-links"><button class="sm" data-go="revisoes">Revisão espaçada</button><button class="sm" data-go="erros">Professor e erros</button><button class="sm" data-go="videos">Videoaulas e voz</button><button class="sm" data-go="meu-plano-diario">Plano diário</button><button class="sm" data-go="avisos">Auditoria</button><button class="sm" data-go="perfil">Sincronização</button></div><p class="mut">Na missão, use Theo por voz, setas do teclado, mouse e Prancha para controlar com celular. Voz depende do navegador e da permissão do microfone.</p></section>';
-  pageWrap('','Modo Aprovação',mission+stats+central);
+  pageWrap('','Modo Aprovação',mestrePanel(true)+mission+stats+central);
  }
- function record(id,ok,conf){const s=reviews(),old=s[id],next=nextReview(old,ok,conf,today());
+ function record(id,ok,conf){const s=reviews(),old=s[id],master=String(root.location?.hash||'').endsWith('-mestre'),next=master&&ok&&!old&&!['duvida','chute'].includes(conf)?{l:1,due:dayPlus(today(),3)}:nextReview(old,ok,conf,today());
   if(next===old)return;if(next)s[id]=next;else delete s[id];if(!LS.set(P+'srs',s))toast('Não foi possível salvar a revisão.');
  }
  if(root.document)root.document.addEventListener('change',e=>{if(!e.target.matches?.('[data-apr-size]'))return;const n=Number(e.target.value);if([10,20,30].includes(n)&&LS.set(P+'aprovacao-meta',n))page();else toast('Não foi possível salvar a meta.')});

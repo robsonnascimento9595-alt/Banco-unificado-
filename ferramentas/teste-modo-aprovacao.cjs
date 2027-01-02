@@ -35,3 +35,22 @@ day='2027-01-02';assert.equal(JSON.stringify(api.get(route).qs),JSON.stringify(m
 assert.equal(api.get('aprovacao-q-20270102').qs.length,20);
 assert.deepEqual(map.get('bu3-st-outra'),{sent:{a:1}});
 console.log('OK: elegibilidade FCC, pesos, lacunas, revisão, voz restrita, métricas reais, retomada, dados preservados.');
+
+const {mestreProfile,mestrePlan}=require('../modo-aprovacao.js');
+const sample=[1,2,3,4,5].map(i=>({id:'q'+i,m:'Administração',t:i===5?'Outro':'Liderança'}));
+const tries=[{q:'q1',ok:0,d:'2026-12-28'},{q:'q2',ok:1,conf:'certeza',d:'2026-12-29'},{q:'q3',ok:1,conf:'certeza',d:'2026-12-30'}];
+let mh=mestreProfile(sample,tries,[{q:'q1',why:'Confundi conceitos'}]);
+assert.equal(mh.topics.get('Administração / Liderança').confusions,1);
+assert.equal(mh.topics.get('Administração / Liderança').demonstrated,false);
+const mp=mestrePlan(sample,tries,{q1:{due:'2027-01-02'}},date,[],10);
+assert.equal(mp[0].id,'q4');assert(!mp.some(x=>x.id==='q1'));
+tries.push({q:'q4',ok:1,conf:'certeza',d:date});
+mh=mestreProfile(sample,tries);assert(mh.topics.get('Administração / Liderança').demonstrated);
+tries.push({q:'q2',ok:0,d:date});assert(!mestreProfile(sample,tries).topics.get('Administração / Liderança').demonstrated);
+assert(!mestrePlan(sample,tries,{},date).some(x=>x.id==='q2'||x.id==='q4'));
+const mr='aprovacao-q-20270102-mestre',ms=api.get(mr);assert.equal(ms.qs.length,10);assert.match(ms.title,/Mestre FCC/);
+map.set('bu3-st-'+mr,{qs:ms.qs,sent:{[ms.qs[0]]:2}});
+map.set('bu3-log',[{q:ms.qs[0],ok:0,d:day}]);assert.equal(JSON.stringify(api.get(mr).qs),JSON.stringify(ms.qs));
+api.page();assert.match(body,/Modo Mestre FCC/);assert.match(body,/Mapa de dificuldades/);
+window.location={hash:'#'+mr};api.record(ms.qs[0],true,'certeza');assert.equal(map.get('bu3-srs')[ms.qs[0]].due,'2027-01-05');
+console.log('OK: Mestre FCC, prioridade a lacunas, revisão, evidência em dias diferentes, retomada e isolamento da missão.');
