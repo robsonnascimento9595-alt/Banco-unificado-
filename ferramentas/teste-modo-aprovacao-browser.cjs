@@ -11,6 +11,7 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await page.locator('.bu-oled-tools > summary').click();
  await page.locator('#bu-modo-aprovacao button[data-go="aprovacao"]').waitFor({timeout:30000});
  await page.locator('#bu-modo-aprovacao button[data-go="aprovacao"]').click();
  await page.locator('[data-apr-size]').selectOption('10');
