@@ -52,6 +52,52 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   assert.deepEqual(saved['bu3-log'],log);assert.deepEqual(saved['bu3-vtrilhaDone'],videos);assert.deepEqual(saved['bu3-st-unrelated'],seed['bu3-st-unrelated']);
   assert.deepEqual(saved['bu3-trilha-dpe-v1'].gproc,seed['bu3-trilha-dpe-v1'].gproc);
   assert.equal(saved['bu3-trilha-dpe-v1'].gmat.lido,false);assert.deepEqual(errors,[]);
+  // O atalho [Q n] abre a bateria integral, inclusive autorais liberadas, não apenas o filtro visível.
+  await page.setViewportSize({width:390,height:844});
+  const counts=await page.evaluate(()=>{
+    const rows=buCicloFila(),seen=new Set(),counts={};
+    for(const c of buTheoryCycles(rows)){
+      const id=c.g.id,r='ciclo-q-'+id,set=getSet(r),ids=set.qs,button=document.querySelector('[data-go="'+r+'"]');
+      if(!button||button.textContent!=='[Q '+ids.length+']')throw Error('Contador divergente: '+id);
+      if(ids.length!==new Set(ids).size)throw Error('IDs repetidos: '+id);
+      if(c.rows.some(o=>o.x.set.qs.some(q=>!ids.includes(q))))throw Error('Perda de questão vinculada: '+id);
+      for(const qid of ids){
+        const q=QB[qid];seen.add(qid);
+        if(!simOk(q)||q.anulada||q.origem==='autoral'&&q.revisao_cruzada?.status!=='aprovada')throw Error('Questão bloqueada: '+qid);
+      }
+      counts[id]=[ids.length,ids.filter(q=>QB[q].origem==='autoral').length];
+    }
+    const skydive=buPreditivoSet('preditivo-skydive-02').qs;
+    if(skydive.some(id=>!seen.has(id)))throw Error('Questão do Skydive ausente');
+    return counts;
+  });
+  assert.equal(Object.keys(counts).length,6);assert(Object.values(counts).every(([n,ia])=>n>ia&&ia>0));
+  assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'atalhos sem estouro horizontal no celular');
+  await page.setViewportSize({width:768,height:1024});
+  assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'atalhos sem estouro horizontal no tablet');
+  const qport=home.locator('button[data-go="ciclo-q-port"]');
+  assert.equal(await qport.textContent(),'[Q '+counts.port[0]+']');
+  // O ciclo de Português está fechado; tocar no atalho navega diretamente à bateria.
+  assert.equal(await qport.evaluate(el=>el.closest('details').open),false);
+  await qport.click();await page.waitForURL('**/#ciclo-q-port');await page.locator('#qm .stem').waitFor();
+  assert.equal(await page.locator('.qb .cnt').textContent(),'1 de '+counts.port[0]);
+  const chosen=await page.evaluate(()=>{const i=SET.qs.findIndex(id=>QB[id].autoria==='Skydive');return {i,id:SET.qs[i],a:QB[SET.qs[i]].a};});
+  assert(chosen.i>=0);await page.locator('.qb button[data-tab="m"]').click();
+  assert.equal(await page.locator('#qm button[data-act="goq"]').count(),counts.port[0]);
+  await page.locator('#qm button[data-act="goq"][data-i="'+chosen.i+'"]').click();
+  assert.match(await page.locator('#qm .bu-origem').textContent(),/Autoral · Skydive/);
+  assert.equal(await page.locator('#qm .gabh').count(),0);
+  await page.locator('#qm .alt[data-k="'+chosen.a+'"] .qtext').click();await page.locator('button[data-act="send"]:visible').first().click();
+  await page.locator('#qm .gabh.ok').waitFor();
+  const separate=await page.evaluate(id=>({logged:JSON.parse(localStorage.getItem('bu3-log')),ia:buAutoralHistory()[id],sent:S.sent[id]}),chosen.id);
+  assert.deepEqual(separate.logged,log);assert.equal(separate.ia.ok,true);assert.equal(separate.sent,chosen.a);
+  await page.locator('.qh [data-go="home"]').click();await home.waitFor();
+  await home.locator('button[data-go="ciclo-q-port"]').click();await page.waitForURL('**/#ciclo-q-port');
+  await page.locator('#qm .gabh.ok').waitFor();assert.equal(await page.locator('.qb .cnt').textContent(),(chosen.i+1)+' de '+counts.port[0]);
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#qm .gabh.ok').waitFor();
+  assert.equal(await page.locator('.qb .cnt').textContent(),(chosen.i+1)+' de '+counts.port[0]);
+  assert.deepEqual(errors,[]);
+  console.log('OK: atalhos [Q n], questões por ciclo, Skydive, separação FCC/autoral, retomada e layout:',JSON.stringify(counts));
   console.log('OK: trilha em celular/tablet, avanço, reabrir, confirmação/desfazer, material/planejamento e persistência após recarregar.');
  }finally{await browser?.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

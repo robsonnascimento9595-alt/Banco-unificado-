@@ -145,6 +145,8 @@
     "modo-aprovacao.js",
     "buAprovacaoPanel",
     "buDistanceControls",
-    "objectiveHTML(q,true)"
+    "objectiveHTML(q,true)",
+    "buCycleQuestionsButton(c)",
+    "buCycleQuestionsSet(r)"
   ]
 }
