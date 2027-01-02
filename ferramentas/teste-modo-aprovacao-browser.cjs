@@ -15,6 +15,8 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
  await page.locator('#bu-modo-aprovacao button[data-go="aprovacao"]').waitFor({timeout:30000});
  await page.locator('#bu-modo-aprovacao button[data-go="aprovacao"]').click();
  await page.locator('#bu-memoria-fsrs').waitFor();
+ assert.equal(await page.locator('#bu-memoria-fsrs .bu-apr-sub,#bu-memoria-fsrs details').count(),0);
+ assert.equal(await page.locator('#bu-memoria-fsrs .bu-apr-stats > div').count(),3);
  await page.locator('[data-apr-size]').selectOption('10');
  await page.locator('button[data-go="aprovacao-q-20270101"]').click();
  await page.locator('.bu-apr-controls').waitFor();
