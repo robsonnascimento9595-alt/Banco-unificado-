@@ -29,7 +29,7 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   await home.locator('[data-theory-cycle="inst"][open]').waitFor();
   assert.equal(await home.locator('[data-theory-cycle="gest"]').getAttribute('data-theory-pct'),'100');
   assert.equal(await home.locator('[data-theory-cycle="gest"][open]').count(),0);
-  await home.locator('[data-theory-cycle="gest"] > summary').click();
+  await home.locator('[data-theory-cycle="gest"] > summary .bu-oled-cycle-title').click();
   assert.equal(await home.locator('[data-theory-cycle="gest"][open]').count(),1);
   assert.equal(await home.locator('[data-theory-cycle][open]').count(),1);
   assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'sem estouro horizontal em celular');
