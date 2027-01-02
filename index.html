@@ -2417,6 +2417,53 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .bu-oled-footer div{min-width:0}.bu-oled-footer b{display:block;font-size:clamp(13px,2.2vw,20px);line-height:1.25;color:#f3f7fc;overflow-wrap:anywhere}.bu-oled-footer small{display:block;color:#b0bfd2;font-size:clamp(11px,1.8vw,16px);line-height:1.35;margin-top:4px}.bu-oled-footer .btn{background:#276cf2!important;color:white!important;border:1px solid #528af4;border-radius:8px;flex:none;width:auto;min-height:44px;padding:9px 17px;font-weight:700}
 .bu-oled-tools{margin-top:20px}.bu-oled-tools[open]{display:grid;gap:12px}.bu-oled-tools>summary{color:var(--oled-muted);cursor:pointer;padding:12px 0;font-size:15px}
 @media(max-width:600px){.bu-oled-header{align-items:flex-start;flex-wrap:wrap;padding:17px 0 14px;gap:10px}.bu-oled-header-chips{justify-content:flex-start}.bu-oled-filters{gap:6px;padding:14px 0}.bu-oled-filters button{padding:7px 9px}.bu-oled-cycle>summary{padding:13px 12px}.bu-oled-topic-list{padding:5px 11px 9px 13px}.bu-oled-cycle-head{gap:5px 8px}.bu-oled-cycle-accuracy{white-space:normal;text-align:right;max-width:78px}.bu-oled-topic>summary{grid-template-columns:minmax(0,1fr) 42px;padding:11px 0}.bu-oled-footer{padding-inline:12px}.bu-oled-footer .btn{padding-inline:12px}}
+
+/* Painel DPE-AM: distribuição da prova e incidência por tópico, exclusivamente na tela OLED. */
+.bu-oled-exam-tag{color:#ffdf77;border:1px solid #ac852c;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:800;white-space:nowrap}
+.bu-oled-cycle{background:linear-gradient(140deg,#152b40,#0e1928 65%);border-color:#416782}
+.bu-oled-cycle.active{border-color:#5a9dc5}
+.bu-oled-cycle-number{display:table;margin:0 auto 8px;padding:3px 14px;border:1px solid #389fe7;background:#123f75;border-radius:999px;color:#e5f5ff;font-size:13px;font-weight:800;line-height:1.2}
+.bu-oled-cycle-head{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title estimate accuracy" "metrics estimate questions";gap:5px 12px}
+.bu-oled-cycle-title{grid-area:title;line-height:1.2}
+.bu-oled-cycle-metrics{grid-area:metrics}
+.bu-oled-cycle-accuracy{grid-area:accuracy;text-align:right}
+.bu-oled-cycle-head>.bu-cycle-questions{grid-area:questions;justify-self:end}
+.bu-oled-exam-stat{grid-area:estimate;display:flex;border:1px solid #47617b;border-radius:9px;overflow:hidden;background:#102031;align-self:center}
+.bu-oled-exam-stat>span{display:grid;gap:2px;padding:7px 10px;text-align:center}
+.bu-oled-exam-stat>span+span{border-left:1px solid #47617b}
+.bu-oled-exam-stat small{font-size:11px;color:#c8d7e9;line-height:1.15}
+.bu-oled-exam-stat b{font-size:clamp(16px,2.5vw,23px);color:#ffdb66;white-space:nowrap;line-height:1.1}
+.bu-oled-cycle-title:after{content:'⌄';color:#a7cbe7;font-size:17px;margin-left:3px}.bu-oled-cycle[open] .bu-oled-cycle-title:after{content:'⌃'}
+.bu-oled-topic-list{padding:7px 11px 10px}
+.bu-oled-topic-tablehead,.bu-oled-topic>summary,.bu-oled-topic.model>summary{display:grid;grid-template-columns:minmax(0,1fr) 80px 52px 83px;align-items:center;gap:6px;text-align:center}
+.bu-oled-topic-tablehead{padding:7px 0;border-bottom:1px solid #4e7695;color:#b9d9ef;font-size:12px;font-weight:800}
+.bu-oled-topic-tablehead>span:first-child{text-align:left}
+.bu-oled-topic,.bu-oled-topic.model{margin:0;padding:0;border:0;border-bottom:1px solid #2c485e;border-radius:0;background:transparent}
+.bu-oled-topic:before{display:none}.bu-oled-topic>summary{padding:9px 0;min-height:44px}
+.bu-oled-topic-copy{text-align:left;display:block}.bu-oled-topic-name{font-weight:700}.bu-oled-topic-name:before{content:'›';color:#89c4eb;margin-right:4px}
+.bu-oled-topic[open] .bu-oled-topic-name:before{content:'⌄'}
+.bu-oled-topic-copy .bu-oled-topic-q,.bu-oled-topic-copy .bu-oled-topic-accuracy{display:inline;font-size:12px;margin-right:5px;font-weight:500}
+.bu-oled-topic .bu-oled-bars{grid-column:1/-1;margin:0}
+.bu-oled-incidence,.bu-oled-weight{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:#e9f2fa}
+.bu-oled-incidence.unsampled{color:#93a9bd}
+.bu-oled-topic-prio .bu-oled-chip{max-width:100%;white-space:normal;justify-content:center;text-align:center;font-size:11px}
+.bu-oled-chip.high{color:#ffb5af;background:#4a2428;border-color:#a94f50}.bu-oled-chip.medium{color:#ffe29a;background:#3d321c;border-color:#987329}
+.bu-oled-exam-summary{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.bu-oled-exam-card{border:1px solid #426582;border-radius:10px;background:#111e2e;min-width:0;padding:10px}
+.bu-oled-exam-card h3{margin:0 0 9px;font-size:15px;line-height:1.25;color:#eaf4ff;background:#193b65;border:1px solid #537eae;border-radius:6px;padding:7px}
+.bu-oled-exam-card:nth-child(2) h3{background:#34275c;border-color:#7564ac}.bu-oled-exam-card:nth-child(3) h3{background:#134739;border-color:#388b72}
+.bu-oled-exam-card p{font-size:13px;margin:6px 0;line-height:1.35;color:#d1dfed}
+.bu-oled-exam-card p b{color:#f0f5fa}
+.bu-oled-exam-card table{width:100%;border-collapse:collapse;font-size:12px;color:#e0eaf4;table-layout:auto}
+.bu-oled-exam-card th,.bu-oled-exam-card td{padding:5px 3px;border-bottom:1px solid #385168;text-align:left;overflow-wrap:anywhere}
+.bu-oled-exam-card td:not(:first-child),.bu-oled-exam-card th:not(:first-child){text-align:right;white-space:nowrap}
+.bu-oled-exam-card tfoot{background:#17493e;font-weight:800}
+.bu-oled-method{grid-column:1/-1;font-size:12px;padding:8px 10px;color:#b4c8dc;background:#101c2a;border:1px solid #385168;border-radius:8px;line-height:1.45}
+.bu-oled-method summary{cursor:pointer;color:#c3e3ff;font-weight:700}.bu-oled-method a{color:#89c9ff}.bu-oled-method p{margin:6px 0}
+.bu-oled-footer b{color:#ffda67}
+@media(max-width:700px){.bu-oled-cycle-head{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title accuracy" "metrics questions" "estimate estimate"}.bu-oled-exam-stat{justify-self:start}.bu-oled-exam-stat>span{padding:5px 10px}.bu-oled-exam-stat b{font-size:16px}.bu-oled-exam-summary{grid-template-columns:1fr 1fr}.bu-oled-exam-card:nth-child(3){grid-column:1/-1}}
+@media(max-width:480px){.bu-oled-topic-tablehead,.bu-oled-topic>summary,.bu-oled-topic.model>summary{grid-template-columns:minmax(0,1fr) 52px 35px 60px;gap:4px}.bu-oled-topic-tablehead{font-size:10px}.bu-oled-incidence,.bu-oled-weight{font-size:12px}.bu-oled-topic-prio .bu-oled-chip{padding:3px 4px;font-size:10px}.bu-oled-exam-summary{grid-template-columns:1fr}.bu-oled-exam-card:nth-child(3){grid-column:auto}.bu-oled-cycle-number{font-size:12px}}
+
 </style>
 <script src="macetes-prova.js?v=4"></script>
 <script src="dados/cf-autoral.js?v=9"></script>
@@ -7096,7 +7143,8 @@ function buTheoryCyclesHTML(rows=buCicloFila(),suffix='home'){
 }
 /* Visual da tela inicial: apenas apresentação sobre a mesma trilha e o mesmo histórico. */
 let buOledFilter='all';
-const BU_OLED_PRIORITIES={gmat:'Alta',gproc:'Média',gorc:'Alta',gqual:'Média',gpess:'Baixa'};
+const BU_OLED_PRIORITIES={gmat:'Alta',gproc:'Alta',gorc:'Média',gqual:'Média',gpess:'Alta'};
+const BU_OLED_CYCLE_ORDER=['gest','inst','port','jur','cf','adm'];
 const BU_OLED_FILTERS=[['all','Tudo'],['review','Revisar (<60%)'],['confirm','Confirmar teoria'],['wrong','Erradas FCC']];
 function buOledNeedsConfirm(o,watched){
  const l=buTheoryLessons(o.b,watched);return !o.x.v.lido&&l.total>0&&l.done===l.total;
@@ -7111,6 +7159,36 @@ function buOledMatches(o,filter,latest,watched){
 function buOledMeter(n,label,kind){
  return '<span class="bu-oled-meter '+kind+'" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+n+'"><i style="width:'+n+'%"></i></span>';
 }
+/* Projeção orientativa: distribuir a cota da matéria pela incidência dos vínculos
+   FCC oficiais elegíveis. Questões compartilhadas no ciclo recebem frações iguais.
+   Não usar autorais, nem inferir ausência de cobrança para um assunto sem amostra. */
+function buOledIncidence(c){
+ const links=new Map(),byTopic=new Map(c.rows.map(o=>[o.b[0],{n:0,mass:0,estimate:null}]));
+ for(const o of c.rows)for(const id of new Set(o.x.set.qs)){
+  const q=QB[id],p=q&&PROVAS[q.prova];
+  if(!q||q.origem==='autoral'||p?.banca!=='FCC'||q.anulada||!simOk(q)||!Number.isInteger(q.a)||q.a<0||q.a>4)continue;
+  if(!links.has(id))links.set(id,[]);
+  links.get(id).push(o.b[0]);
+ }
+ for(const topics of links.values())for(const id of topics){const v=byTopic.get(id);v.n++;v.mass+=1/topics.length;}
+ const p=BU_PRIORIDADE_DPE[c.g.id],quota=p.atual??p.estimativa;
+ for(const v of byTopic.values())if(v.n&&links.size)v.estimate=quota*v.mass/links.size;
+ return {total:links.size,byTopic};
+}
+function buOledIncidenceLabel(v){
+ return v?.estimate==null?'—':'≈ '+v.estimate.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+}
+function buOledExamStat(id){
+ const p=BU_PRIORIDADE_DPE[id],official=p.atual!=null,n=p.atual??p.estimativa;
+ return '<span class="bu-oled-exam-stat"><span title="'+esc(official?'Quantidade fixada no edital':buPrioridadeDetalhe(id))+'"><small>'+(official?'Edital':'Estimativa FCC')+'</small><b>'+(official?'':'≈ ')+n+' questões</b></span><span><small>Peso</small><b>'+p.peso+',0</b></span></span>';
+}
+function buOledExamSummary(){
+ const labels={port:'Português',inst:'Legislação DPE',jur:'Jurídicos / Inst.',cf:'Constitucional',adm:'Administrativo',gest:'Administração'};
+ const cells=BU_EDITAL_GRUPOS.flatMap(g=>g.ids.map(id=>{
+  const p=BU_PRIORIDADE_DPE[id];return '<tr><td>'+labels[id]+'</td><td>'+(p.atual==null?'≈ ':'')+(p.atual??p.estimativa)+'</td><td>'+p.peso+',0</td></tr>';
+ })).join('');
+ return '<section class="bu-oled-exam-summary" aria-label="Resumo da prova DPE-AM 2027"><article class="bu-oled-exam-card"><h3>Resumo da prova · DPE-AM</h3><p>Data: <b>07/03/2027</b></p><p>Banca: <b>FCC</b></p><p>Tempo: <b>3 horas</b></p><p>Total: <b>60 questões</b></p><p>Habilitação mínima: <b>6,00</b></p><p>Desempate: idoso → acertos em Específicas → Português → maior idade → jurado.</p></article><article class="bu-oled-exam-card"><h3>Estrutura da prova</h3><p><b>20 gerais · peso 1</b></p><p>12 Português<br>4 Legislação da Defensoria<br>4 Jurídicos e Institucionais</p><p><b>40 específicas · peso 2</b></p><p>≈ 13 Administrativo<br>≈ 16 Constitucional<br>≈ 11 Administração</p></article><article class="bu-oled-exam-card"><h3>Distribuição por disciplina</h3><table><thead><tr><th scope="col">Disciplina</th><th scope="col">Q</th><th scope="col">Peso</th></tr></thead><tbody>'+cells+'</tbody><tfoot><tr><td>Total</td><td>60</td><td>—</td></tr></tfoot></table><p>≈ estimativa; demais quantidades oficiais.</p></article><details class="bu-oled-method"><summary>Como foi estimada a incidência FCC?</summary><p>Os totais gerais e pesos são do edital. A divisão das específicas usa a estimativa estratégica já documentada (histórico DPE-AM: 17 Constitucional, 13 Administrativo e 10 Administração nas três provas de 2022–2023; ajuste de uma questão para Administração).</p><p>Por assunto: cota da disciplina × participação nas questões oficiais FCC vinculadas na trilha (2025–2026 e DPE-AM histórica). Um ID repetido conta uma vez por ciclo; vínculos múltiplos dividem o peso. Autorais e bloqueadas ficam fora. A amostra pode ser incompleta ou enviesada; “—” significa sem amostra, não zero na prova. Valores decimais são estimativas condicionais, não probabilidades nem garantias.</p><p><a href="'+DPE_AM_EDITAL+'" target="_blank" rel="noopener">Edital oficial</a> · <a href="https://www.concursosfcc.com.br/concursos/dpeam124/" target="_blank" rel="noopener">Retificações e publicações FCC</a></p>'+buPrioridadeFonte()+'</details></section>';
+}
 function buOledTrailHTML(rows,filter='all',latest=new Map(LS.get(P+'log',[]).filter(a=>a.q).map(a=>[a.q,a])),watched=vidStudyDone(),dueIds=srsDue()){
  const groups=buTheoryCycles(rows),active=groups.find(c=>c.next),due=new Set(dueIds),all=buTheoryPractice(rows,latest),theory=rows.length?Math.round(100*groups.reduce((n,c)=>n+c.done,0)/rows.length):0;
  const visible=groups.map(c=>({c,topics:c.rows.filter(o=>buOledMatches(o,filter,latest,watched))})).filter(g=>filter==='all'||g.topics.length);
@@ -7119,14 +7197,16 @@ function buOledTrailHTML(rows,filter='all',latest=new Map(LS.get(P+'log',[]).fil
  const fmt=p=>p.pct===null?'—':p.pct+'%';
  const accuracy=p=>p.pct===null?'unknown':p.pct<60?'warn':p.pct>=80?'good':'';
  const order=['gmat','gproc','gorc','gqual','gpess','gpodc','gmod'];
- const topic=o=>{
+ const topic=(o,inc)=>{
   const id=o.b[0],done=!!o.x.v.lido,p=buTheoryPractice([o],latest),prio=BU_OLED_PRIORITIES[id]||o.b[2],level=prio==='Baixa'?'low':prio==='Média'?'medium':'high',review=o.x.set.qs.some(q=>due.has(q)),wrong=buOledWrongIds(o.x.set.qs,latest);
-  return '<details class="bu-oled-topic'+(id==='gmod'?' model':'')+'" data-theory-step="'+id+'"><summary><span class="bu-oled-topic-copy"><span class="bu-oled-topic-name">'+(done?'<span class="bu-oled-tick" aria-label="Teoria concluída">✓</span>':'')+esc(o.b[1])+(id==='gmod'&&done?chip('Concluído','complete'):'')+(id==='gmod'&&review?chip('Revisar hoje'):'')+(id!=='gmod'?chip(prio,level):'')+'</span><span class="bu-oled-topic-q">'+p.done+'/'+p.total+' questões FCC</span>'+(id==='gmod'?'<span class="bu-oled-topic-q">Teoria: '+(done?'100%':'0%')+'</span>':'')+'</span><strong class="bu-oled-topic-accuracy '+accuracy(p)+'" title="'+p.ok+' acertos em '+p.done+' questões respondidas">'+fmt(p)+(id==='gmod'&&p.pct!==null?' acerto':'')+'</strong>'+(id==='gmod'?'<span class="bu-oled-bars">'+buOledMeter(done?100:0,'Teoria do assunto','theory')+buOledMeter(p.total?Math.round(p.done*100/p.total):0,'Questões respondidas','practice')+'</span>':'')+'</summary><div class="bu-oled-topic-actions"><button class="sm" data-act="teoria-trilha-abrir" data-id="'+id+'">'+(done?'Rever teoria':'Estudar teoria')+'</button>'+buTheoryMarkButton(o.b,done)+(p.total?'<button class="sm" data-act="ciclo-etapa" data-etapa="questoes" data-id="'+id+'">Questões FCC</button>':'')+(filter==='wrong'&&wrong.length?'<button class="sm" data-go="trilha-erros-'+id+'">Revisar erradas FCC ('+wrong.length+')</button>':'')+'</div></details>';
+  const v=inc.byTopic.get(id),estimate=buOledIncidenceLabel(v),weight=BU_PRIORIDADE_DPE[o.g.id].peso;
+  const tooltip=v?.n?v.n+' questões oficiais vinculadas de '+inc.total+' distintas na amostra do ciclo; projeção condicionada ao acervo':'Sem amostra oficial vinculada; não significa ausência de cobrança';
+  return '<details class="bu-oled-topic'+(id==='gmod'?' model':'')+'" data-theory-step="'+id+'"><summary><span class="bu-oled-topic-copy"><span class="bu-oled-topic-name">'+(done?'<span class="bu-oled-tick" aria-label="Teoria concluída">✓</span>':'')+esc(o.b[1])+(id==='gmod'&&done?chip('Concluído','complete'):'')+(id==='gmod'&&review?chip('Revisar hoje'):'')+'</span><span class="bu-oled-topic-q">'+p.done+'/'+p.total+' FCC · </span><strong class="bu-oled-topic-accuracy '+accuracy(p)+'" title="'+p.ok+' acertos em '+p.done+' questões respondidas">'+fmt(p)+'</strong>'+(id==='gmod'?'<span class="bu-oled-topic-q"> · Teoria: '+(done?'100%':'0%')+'</span>':'')+'</span><span class="bu-oled-incidence'+(v?.n?'':' unsampled')+'" title="'+esc(tooltip)+'">'+estimate+'</span><span class="bu-oled-weight">'+weight+',0</span><span class="bu-oled-topic-prio">'+chip(prio,level)+'</span>'+(id==='gmod'?'<span class="bu-oled-bars">'+buOledMeter(done?100:0,'Teoria do assunto','theory')+buOledMeter(p.total?Math.round(p.done*100/p.total):0,'Questões respondidas','practice')+'</span>':'')+'</summary><div class="bu-oled-topic-actions"><button class="sm" data-act="teoria-trilha-abrir" data-id="'+id+'">'+(done?'Rever teoria':'Estudar teoria')+'</button>'+buTheoryMarkButton(o.b,done)+(p.total?'<button class="sm" data-act="ciclo-etapa" data-etapa="questoes" data-id="'+id+'">Questões FCC</button>':'')+(filter==='wrong'&&wrong.length?'<button class="sm" data-go="trilha-erros-'+id+'">Revisar erradas FCC ('+wrong.length+')</button>':'')+'<small class="bu-oled-topic-q">'+esc(tooltip)+'</small></div></details>';
  };
- return '<section class="bu-oled-trail" id="bu-oled-trail"><header class="bu-oled-header"><div class="bu-oled-brand"><h1>Banco Unificado</h1><p>Minha trilha de estudos</p></div><div class="bu-oled-header-chips">'+chip('Teoria: '+theory+'%','theory-icon')+chip('FCC: '+fmt(all),'fcc-icon')+'<button class="bu-oled-menu" data-act="oled-menu" aria-label="Navegação principal" aria-expanded="false" title="Navegação principal">'+ic('menu')+'</button></div></header><nav class="bu-oled-filters" aria-label="Filtrar trilha">'+BU_OLED_FILTERS.map(([k,label])=>'<button type="button" data-act="oled-filter" data-filter="'+k+'" aria-pressed="'+(k===filter)+'" class="'+(k===filter?'selected ':'')+(k==='wrong'?'wrong':'')+'">'+esc(label)+'</button>').join('')+'</nav><section id="bu-theory-cycles-home" aria-label="Trilha de estudos por matéria">'+visible.map(({c,topics})=>{
-  const complete=!c.next,p=buTheoryPractice(c.rows,latest),review=c.rows.some(o=>o.x.set.qs.some(q=>due.has(q))),isCurrent=c===active,ordered=c.g.id==='gest'?topics.slice().sort((a,b)=>order.indexOf(a.b[0])-order.indexOf(b.b[0])):topics.slice().reverse(),coverage=p.total?Math.round(p.done*100/p.total):0;
-  return '<details class="bu-oled-cycle'+(complete?' theory-complete':'')+(isCurrent?' active':'')+'" name="bu-theory-cycle-home" data-theory-pct="'+c.pct+'" data-theory-cycle="'+c.g.id+'"'+(c===expanded?' open':'')+'><summary><span class="bu-oled-cycle-head"><span class="bu-oled-cycle-title"><b>'+esc(c.g.nome)+'</b>'+(complete?chip('✓ Concluído','complete'):!isCurrent?chip('A seguir'):'')+(complete&&review?chip('Revisar hoje'):'')+'</span><strong class="bu-oled-cycle-accuracy '+accuracy(p)+'">'+(p.pct===null?'—':(p.pct<60?'<span aria-hidden="true">⚠ </span>':'')+fmt(p)+' acerto')+'</strong><span class="bu-oled-cycle-metrics">Teoria: '+c.pct+'% · Questões: '+p.done+'/'+p.total+(p.pct===null?'':' ('+p.pct+'% acerto)')+'</span>'+buCycleQuestionsButton(c)+'</span><span class="bu-oled-bars">'+buOledMeter(c.pct,'Teoria concluída','theory')+buOledMeter(coverage,'Questões respondidas',p.pct!==null&&p.pct<60?'practice warn':'practice')+'</span></summary><div class="bu-oled-topic-list">'+ordered.map(topic).join('')+'<button class="bu-oled-material sm" data-go="trilha/'+c.g.id+'">Ver matéria completa '+ic('cr')+'</button></div></details>';
- }).join('')+(visible.length?'':'<p class="bu-oled-empty" role="status">Nenhum assunto neste filtro.</p>')+'</section></section>';
+ return '<section class="bu-oled-trail" id="bu-oled-trail"><header class="bu-oled-header"><div class="bu-oled-brand"><h1>Banco Unificado</h1><p>Minha trilha de estudos</p></div><span class="bu-oled-exam-tag">DPE-AM 2027</span><div class="bu-oled-header-chips">'+chip('Teoria: '+theory+'%','theory-icon')+chip('FCC: '+fmt(all),'fcc-icon')+'<button class="bu-oled-menu" data-act="oled-menu" aria-label="Navegação principal" aria-expanded="false" title="Navegação principal">'+ic('menu')+'</button></div></header><nav class="bu-oled-filters" aria-label="Filtrar trilha">'+BU_OLED_FILTERS.map(([k,label])=>'<button type="button" data-act="oled-filter" data-filter="'+k+'" aria-pressed="'+(k===filter)+'" class="'+(k===filter?'selected ':'')+(k==='wrong'?'wrong':'')+'">'+esc(label)+'</button>').join('')+'</nav><section id="bu-theory-cycles-home" aria-label="Trilha de estudos por matéria">'+visible.map(({c,topics})=>{
+  const complete=!c.next,p=buTheoryPractice(c.rows,latest),review=c.rows.some(o=>o.x.set.qs.some(q=>due.has(q))),isCurrent=c===active,ordered=c.g.id==='gest'?topics.slice().sort((a,b)=>order.indexOf(a.b[0])-order.indexOf(b.b[0])):topics.slice().reverse(),coverage=p.total?Math.round(p.done*100/p.total):0,inc=buOledIncidence(c);
+  return '<details class="bu-oled-cycle'+(complete?' theory-complete':'')+(isCurrent?' active':'')+'" name="bu-theory-cycle-home" data-theory-pct="'+c.pct+'" data-theory-cycle="'+c.g.id+'"'+(c===expanded?' open':'')+'><summary><span class="bu-oled-cycle-number">Ciclo '+(BU_OLED_CYCLE_ORDER.indexOf(c.g.id)+1)+'</span><span class="bu-oled-cycle-head"><span class="bu-oled-cycle-title"><b>'+esc(c.g.nome)+'</b>'+(complete?chip('✓ Concluído','complete'):!isCurrent?chip('A seguir'):'')+(complete&&review?chip('Revisar hoje'):'')+'</span><strong class="bu-oled-cycle-accuracy '+accuracy(p)+'">'+(p.pct===null?'—':(p.pct<60?'<span aria-hidden="true">⚠ </span>':'')+fmt(p)+' acerto')+'</strong><span class="bu-oled-cycle-metrics">Teoria: '+c.pct+'% · Questões: '+p.done+'/'+p.total+(p.pct===null?'':' ('+p.pct+'% acerto)')+'</span>'+buOledExamStat(c.g.id)+buCycleQuestionsButton(c)+'</span><span class="bu-oled-bars">'+buOledMeter(c.pct,'Teoria concluída','theory')+buOledMeter(coverage,'Questões respondidas',p.pct!==null&&p.pct<60?'practice warn':'practice')+'</span></summary><div class="bu-oled-topic-list"><div class="bu-oled-topic-tablehead"><span>Assuntos</span><span>Est. FCC</span><span>Peso</span><span>Prioridade</span></div>'+ordered.map(o=>topic(o,inc)).join('')+'<button class="bu-oled-material sm" data-go="trilha/'+c.g.id+'">Ver matéria completa '+ic('cr')+'</button></div></details>';
+ }).join('')+(visible.length?'':'<p class="bu-oled-empty" role="status">Nenhum assunto neste filtro.</p>')+'</section>'+buOledExamSummary()+'</section>';
 }
 function buOledFooter(rows,watched=vidStudyDone()){
  const n=buTheoryCycles(rows).find(c=>c.next)?.next;
