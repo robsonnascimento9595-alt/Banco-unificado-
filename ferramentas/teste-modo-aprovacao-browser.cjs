@@ -14,6 +14,7 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
  await page.locator('.bu-oled-tools > summary').click();
  await page.locator('#bu-modo-aprovacao button[data-go="aprovacao"]').waitFor({timeout:30000});
  await page.locator('#bu-modo-aprovacao button[data-go="aprovacao"]').click();
+ await page.locator('#bu-memoria-fsrs').waitFor();
  await page.locator('[data-apr-size]').selectOption('10');
  await page.locator('button[data-go="aprovacao-q-20270101"]').click();
  await page.locator('.bu-apr-controls').waitFor();
@@ -24,7 +25,7 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
  await page.locator('.alt[data-k="'+wrong+'"] .body').click();
  await page.locator('button[data-act="send"]:visible').first().click();
  await page.locator('.alt.ok').waitFor();assert.equal(await page.locator('.alt.bad').count(),1);
- const rev=await page.evaluate(id=>JSON.parse(localStorage.getItem('bu3-srs'))[id],q.id);assert.equal(rev.due,'2027-01-02');
+ const rev=await page.evaluate(id=>JSON.parse(localStorage.getItem('bu3-srs'))[id],q.id);assert.equal(rev.due,'2027-01-02');assert.equal(rev.fsrs,true);
  await page.locator('.bu-apr-controls button[data-go="aprovacao"]').click();
  await page.getByText('1/10 confirmadas',{exact:false}).waitFor();
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('button[data-go="aprovacao-q-20270101"]').waitFor();
