@@ -17,11 +17,20 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   await page.goto(base+'/#home',{waitUntil:'domcontentloaded'});
   const home=page.locator('#bu-theory-cycles-home');await home.waitFor({timeout:30000});
   assert.equal(await home.locator('[data-theory-cycle]').count(),6);
+  assert.deepEqual(await home.locator('.bu-oled-cycle-number').allTextContents(),['Ciclo 1','Ciclo 2','Ciclo 3','Ciclo 4','Ciclo 5','Ciclo 6']);
+  assert.equal(await home.locator('.bu-oled-exam-stat').count(),6);
+  assert.equal(await home.locator('[data-theory-step="gmat"] .bu-oled-weight').textContent(),'2,0');
+  assert.equal(await page.locator('.bu-oled-exam-summary article').count(),3);
+  for(const viewport of [{width:800,height:1280},{width:1280,height:800},{width:390,height:844}]){
+    await page.setViewportSize(viewport);
+    assert(await page.locator('#bu-oled-trail').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'painel sem estouro horizontal '+viewport.width);
+    assert(await home.locator('.bu-oled-cycle-number').first().evaluate(el=>{const a=el.getBoundingClientRect(),b=el.closest('summary').getBoundingClientRect();return Math.abs((a.left+a.right-b.left-b.right)/2)<2;}),'número centralizado');
+  }
   assert.equal(await home.locator('[data-theory-cycle="gest"]').getAttribute('data-theory-pct'),'86');
   assert.equal(await home.locator('[data-theory-cycle][open]').count(),1);
   assert.equal(await home.locator('[data-theory-cycle][open]').getAttribute('data-theory-cycle'),'gest');
   // The sixth studied topic is preserved; the partial video for the last topic is not theory completion.
-  await page.locator('[data-filter="confirm"]').click();assert.equal(await home.locator('[data-theory-step="gmat"]').count(),1);
+  await page.locator('[data-filter="confirm"]').click();assert.equal(await home.locator('[data-theory-step="gmat"]').count(),1);assert.equal(await home.locator('.bu-oled-cycle-number').first().textContent(),'Ciclo 1');
   await page.locator('[data-filter="all"]').click();
   await home.locator('[data-theory-step="gmat"] > summary').click();
   await home.locator('[data-theory-step="gmat"][open] button[data-act="teoria-trilha-marcar"]').click();
@@ -93,3 +102,4 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   console.log('OK: trilha em celular/tablet, avanço, reabrir, confirmação/desfazer, material/planejamento e persistência após recarregar.');
  }finally{await browser?.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+

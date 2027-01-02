@@ -11,6 +11,10 @@ const ctx=vm.createContext({P:'bu3-',LS:{get:(k,d)=>data.has(k)?structuredClone(
  buGuideStep:()=>null,document:{querySelectorAll:()=>[]},buTrilhaSet:r=>({qs:r.includes('gpodc')?['q1','q2']:r.includes('gmod')?['q1']:[]})});
 vm.runInContext([
  between('const BU_TRILHA=[','/* Prioridade DPE-AM:'),
+ between('const BU_PRIORIDADE_DPE=','/* Mapa oficial da prova:'),
+ between('const BU_EDITAL_GRUPOS=','const BU_EDITAL_LEIS='),
+ between('function buPrioridadeDetalhe(','const buTrilhaBlocos='),
+ 'const DPE_AM_EDITAL="https://example.invalid/edital";',
  between('const BU_CICLO_SEMANAS=[','function buCicloLeiRota'),
  between('function buGuideFind(','// Only the current cycle task'),
  between('function buEscadaSteps(','function buEscadaHTML('),
@@ -43,8 +47,13 @@ const oled=filter=>evaluate('buOledTrailHTML(buCicloFila(),'+JSON.stringify(filt
 const all=oled('all');assert.match(all,/Banco Unificado/);assert.match(all,/data-theory-cycle="gest" open/);assert.equal((all.match(/data-theory-cycle="[^"]+" open/g)||[]).length,1);
 assert.match(all,/data-go="ciclo-q-gest"[^>]*>\[Q 2\]/);
 assert.match(all,/Teoria: 86% · Questões: 2\/2 \(50% acerto\)/);assert.match(all,/FCC: 50%/);assert.match(all,/Revisar hoje/);
-assert.match(all,/Materiais e patrimônio.*?high">Alta/);assert.match(all,/Processos e estrutura.*?medium">Média/);assert.match(all,/Pessoas, cultura e liderança.*?low">Baixa/);
+assert.match(all,/Materiais e patrimônio.*?high">Alta/);assert.match(all,/Processos e estrutura.*?high">Alta/);assert.match(all,/Pessoas, cultura e liderança.*?high">Alta/);
 assert.match(all,/data-theory-step="gmat"[\s\S]*?unknown"[^>]*>—/);
+assert.match(all,/bu-oled-cycle-number">Ciclo 1/);assert.match(all,/bu-oled-cycle-number">Ciclo 6/);
+assert.match(all,/Resumo da prova · DPE-AM/);assert.match(all,/Estimativa FCC/);assert.match(all,/Peso/);assert.match(all,/Est. FCC/);
+assert.equal(evaluate('buOledIncidence(buTheoryCycles(buCicloFila())[0]).total'),2);
+assert.equal(evaluate('buOledIncidence(buTheoryCycles(buCicloFila())[0]).byTopic.get("gpodc").estimate'),8.25);
+assert.equal(evaluate('buOledIncidence(buTheoryCycles(buCicloFila())[0]).byTopic.get("gmat").estimate'),null);
 assert.match(oled('review'),/data-theory-step="gpodc"/);assert.doesNotMatch(oled('review'),/data-theory-step="gmat"/);assert.match(oled('wrong'),/trilha-erros-gpodc/);
 assert.match(oled('confirm'),/data-theory-step="gmat"/);assert.doesNotMatch(oled('confirm'),/data-theory-step="gpodc"/);
 assert.match(evaluate('buOledFooter(buCicloFila())'),/Próxima sessão: Materiais e patrimônio/);
@@ -101,3 +110,4 @@ const integrated=vm.runInContext(`(()=>{
  return coverage;
 })()`,real);
 console.log('OK: bateria integral do acervo real por ciclo, incluindo Skydive 02 e exclusão de pendências:',JSON.stringify(integrated));
+
