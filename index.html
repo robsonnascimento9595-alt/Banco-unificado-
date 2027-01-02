@@ -2362,6 +2362,56 @@ body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 #app .qm .bu-alt-feedback .bu-macete-prova{margin:2px 0 0}
 #app .qm .bu-alt-feedback .bu-macete-fund{margin:3px 0}
 #app .qm .bu-alt-feedback .bu-macete-comparacoes{margin:3px 0 0}
+/* Início OLED — não altera o tema ou o layout das questões. */
+#app:has(>.bu-oled-home){background:#080e18;min-height:100dvh}
+#app:has(>.bu-oled-home):not(.bu-oled-menu-open)>.top{display:none!important}
+#app:has(>.bu-oled-home).bu-oled-menu-open>.top{display:block!important}
+#app.bu-oled-menu-open .bu-oled-footer{display:none}
+#app:has(>.bu-oled-home)>.hm.h2.bu-oled-home{--oled-card:#192534;--oled-line:#344252;--oled-ink:#f1f5f9;--oled-muted:#a5b3c5;--oled-blue:#49b8ed;--oled-green:#42c6a0;--oled-amber:#f6bb58;--bg:#080e18;--card:#192534;--ink:#f1f5f9;--mut:#a5b3c5;--line:#344252;--g7:#c7d5e6;--g1:#1d3045;--ok:#42c6a0;--bu-accent:#458cff;width:100%;max-width:1100px;margin:0 auto;display:block;min-height:100dvh;padding:0 clamp(12px,3.2vw,34px) calc(112px + env(safe-area-inset-bottom,0px));color:var(--oled-ink);box-sizing:border-box}
+.bu-oled-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 0 20px;border-bottom:1px solid var(--oled-line)}
+.bu-oled-brand{min-width:0}.bu-oled-brand h1{color:var(--oled-ink);font-size:clamp(21px,3.1vw,30px);font-weight:760;letter-spacing:-.035em;line-height:1.15;margin:0 0 4px}.bu-oled-brand p{color:var(--oled-muted);font-size:clamp(13px,2vw,18px);margin:0}
+.bu-oled-header-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.bu-oled-chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border:1px solid #405063;background:#233142;border-radius:999px;padding:3px 9px;color:#becbda;font-size:clamp(11px,1.65vw,14px);line-height:1.2;font-weight:550;vertical-align:middle}
+.bu-oled-header-chips .bu-oled-chip{font-size:clamp(13px,2vw,18px);padding:7px 11px;background:#111b2a}
+.bu-oled-chip.theory-icon:before,.bu-oled-chip.fcc-icon:before{content:"";width:12px;height:12px;border:2px solid #52b9f1;border-radius:50%;display:inline-block}
+.bu-oled-chip.fcc-icon:before{content:"✓";height:15px;width:15px;border-color:#42c6a0;color:#42c6a0;font-size:10px;text-align:center;line-height:11px}
+.bu-oled-menu{display:grid;place-items:center;min-height:34px;min-width:34px;border:1px solid var(--oled-line);border-radius:8px;background:#111b2a;color:#d3dfed;padding:5px}
+.bu-oled-menu svg{width:19px;height:19px}
+.bu-oled-filters{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 22px}
+.bu-oled-filters button{color:#c9d5e5;background:#111b2a;border:1px solid #3a4a60;border-radius:999px;padding:8px 14px;font-size:clamp(12px,1.7vw,16px);font-weight:620;line-height:1.2;min-height:36px}
+.bu-oled-filters button.wrong{color:#ef9a92;border-color:#7a3a3e;background:#391e27}
+.bu-oled-filters button.selected{background:#294e7a;border-color:#527db2;color:#fff}
+#bu-theory-cycles-home{display:grid;gap:12px;min-width:0}
+.bu-oled-cycle{margin:0;border:1px solid var(--oled-line);border-radius:11px;background:var(--oled-card);overflow:hidden;min-width:0}
+.bu-oled-cycle>summary,.bu-oled-topic>summary{list-style:none;cursor:pointer;display:block;padding:16px 18px;min-width:0}
+.bu-oled-cycle>summary::-webkit-details-marker,.bu-oled-topic>summary::-webkit-details-marker{display:none}
+.bu-oled-cycle>summary:focus-visible,.bu-oled-topic>summary:focus-visible,.bu-oled-home button:focus-visible{outline:2px solid #60a5fa;outline-offset:-2px}
+.bu-oled-cycle-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;min-width:0}
+.bu-oled-cycle-title{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;font-size:clamp(16px,2.4vw,23px);font-weight:720;line-height:1.25;min-width:0}
+.bu-oled-cycle-title b{color:var(--oled-ink);overflow-wrap:anywhere}
+.bu-oled-cycle-accuracy{grid-column:2;grid-row:1 / span 2;white-space:nowrap;align-self:center;font-size:clamp(12px,1.9vw,19px);font-variant-numeric:tabular-nums;color:var(--oled-ink)}
+.bu-oled-cycle-metrics{grid-column:1;color:var(--oled-muted);font-size:clamp(12px,1.9vw,17px);line-height:1.4;font-variant-numeric:tabular-nums}
+.bu-oled-bars{display:grid;gap:3px;margin-top:9px}
+.bu-oled-meter{height:3px;border-radius:8px;overflow:hidden;background:#354456;display:block}
+.bu-oled-meter i{height:100%;display:block;border-radius:8px;background:var(--oled-blue)}
+.bu-oled-meter.practice i{background:var(--oled-green)}.bu-oled-meter.practice.warn i{background:var(--oled-amber)}
+.bu-oled-topic-list{border-top:1px solid var(--oled-line);padding:6px 18px 9px 20px}
+.bu-oled-topic{border-bottom:1px solid #354456;margin:0 0 0 9px;position:relative}
+.bu-oled-topic:not(.model):before{position:absolute;content:"";height:100%;width:2px;background:#405266;left:-9px;top:0}
+.bu-oled-topic>summary{display:grid;grid-template-columns:minmax(0,1fr) 55px;align-items:center;gap:8px;padding:13px 0}
+.bu-oled-topic-copy{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;min-width:0}
+.bu-oled-topic-name{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;color:var(--oled-ink);font-size:clamp(13px,1.95vw,18px);line-height:1.35;overflow-wrap:anywhere}
+.bu-oled-topic-q{font-size:clamp(12px,1.8vw,16px);color:var(--oled-muted);font-variant-numeric:tabular-nums}
+.bu-oled-topic-accuracy{text-align:right;white-space:nowrap;font-size:clamp(13px,1.95vw,18px);font-variant-numeric:tabular-nums;color:var(--oled-ink)}
+.bu-oled-cycle-accuracy.warn{color:var(--oled-amber)}.bu-oled-cycle-accuracy.good,.bu-oled-topic-accuracy.good,.bu-oled-tick{color:var(--oled-green)}.bu-oled-cycle-accuracy.unknown,.bu-oled-topic-accuracy.unknown{color:var(--oled-muted)}
+.bu-oled-chip.high{color:#ffd184;border-color:#806333;background:#44351d}.bu-oled-chip.medium{color:#8bd5ff;border-color:#3c708d;background:#1d4058}.bu-oled-chip.low{color:#c9d5e2;border-color:#566678;background:#344456}.bu-oled-chip.complete{color:#79e3c2;border-color:#357567;background:#163e39}
+.bu-oled-topic.model>summary{grid-template-columns:minmax(0,1fr) auto}.bu-oled-topic.model .bu-oled-bars{grid-column:1/-1;margin-top:0}.bu-oled-topic.model{border:1px solid #415064;border-radius:8px;margin:7px 0;padding:0 10px;background:#1d2a3b}
+.bu-oled-topic-actions{display:flex;gap:7px;flex-wrap:wrap;padding:0 0 12px}.bu-oled-topic-actions button,.bu-oled-material{background:#263c54;border:1px solid #46617c;color:#e0ecfa;border-radius:7px;padding:7px 10px;min-height:34px;font-size:13px}
+.bu-oled-material{margin-top:10px}.bu-oled-empty{padding:22px;color:var(--oled-muted)}
+.bu-oled-footer{position:fixed;bottom:0;left:0;right:0;z-index:35;background:#172334;border-top:1px solid #38475c;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(14px,calc((100vw - 1032px)/2)) calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 20px #070b1266}
+.bu-oled-footer div{min-width:0}.bu-oled-footer b{display:block;font-size:clamp(13px,2.2vw,20px);line-height:1.25;color:#f3f7fc;overflow-wrap:anywhere}.bu-oled-footer small{display:block;color:#b0bfd2;font-size:clamp(11px,1.8vw,16px);line-height:1.35;margin-top:4px}.bu-oled-footer .btn{background:#276cf2!important;color:white!important;border:1px solid #528af4;border-radius:8px;flex:none;width:auto;min-height:44px;padding:9px 17px;font-weight:700}
+.bu-oled-tools{margin-top:20px}.bu-oled-tools[open]{display:grid;gap:12px}.bu-oled-tools>summary{color:var(--oled-muted);cursor:pointer;padding:12px 0;font-size:15px}
+@media(max-width:600px){.bu-oled-header{align-items:flex-start;flex-wrap:wrap;padding:17px 0 14px;gap:10px}.bu-oled-header-chips{justify-content:flex-start}.bu-oled-filters{gap:6px;padding:14px 0}.bu-oled-filters button{padding:7px 9px}.bu-oled-cycle>summary{padding:13px 12px}.bu-oled-topic-list{padding:5px 11px 9px 13px}.bu-oled-cycle-head{gap:5px 8px}.bu-oled-cycle-accuracy{white-space:normal;text-align:right;max-width:78px}.bu-oled-topic>summary{grid-template-columns:minmax(0,1fr) 42px;padding:11px 0}.bu-oled-footer{padding-inline:12px}.bu-oled-footer .btn{padding-inline:12px}}
 </style>
 <script src="macetes-prova.js?v=4"></script>
 <script src="dados/cf-autoral.js?v=9"></script>
@@ -5083,6 +5133,7 @@ function getSet(r,semRotulo=false){
   if(r.startsWith('aprovacao-q-'))return window.BUAprovacao?.get(r)||null;
   if(r.startsWith('plano-q-'))return window.BUDaily?.set(r)||null;
   if(r.startsWith('piloto-q-'))return buPilotSet(r);
+  if(r.startsWith('trilha-erros-')){const set=buTrilhaSet('trilha-q-'+r.slice(13));if(!set)return null;const latest=new Map(LS.get(P+'log',[]).filter(a=>a.q).map(a=>[a.q,a]));const qs=buOledWrongIds(set.qs,latest);return {...set,title:set.title+' · Erradas FCC',qs,dur:Math.max(600,qs.length*180)};}
   if(r.startsWith('trilha-q-'))return buTrilhaSet(r);
   const s=getSetOriginal(r);if(!s)return s;
   if(r.startsWith('dpe-sab-')||r.startsWith('dpe-am-treino-'))return {...s,qs:s.qs.filter(id=>noEscopo(QB[id]))};
@@ -7004,6 +7055,52 @@ function buTheoryCyclesHTML(rows=buCicloFila(),suffix='home'){
   return '<details class="bu-home-cycle-week bu-theory-cycle'+(current?' active':'')+(complete?' theory-complete':'')+'" name="bu-theory-cycle-'+suffix+'" data-theory-cycle="'+c.g.id+'"'+(current?' open':'')+'><summary><span class="bu-home-cycle-no">'+(complete?'✓':i+1)+'</span><span class="bu-home-week-title"><b>'+esc(c.g.nome)+'</b><small>'+c.done+'/'+c.total+' assuntos · '+(complete?'Teoria concluída':current?'Ciclo atual':'A seguir')+'</small>'+bar(c.pct,'Teoria de '+c.g.nome)+'<small>'+metrics(p)+'</small></span><span class="bu-home-week-count">'+c.pct+'%</span></summary><div class="bu-home-week-list"><div class="bu-stair-goal"><span>TOPO · teoria concluída</span><small>Suba da base</small></div>'+buEscadaSteps(c.rows,0,c.next,true,latest)+'<div class="bu-stair-base">BASE · primeiro assunto</div><button class="sm" data-go="trilha/'+c.g.id+'">Ver matéria completa '+ic('cr')+'</button></div></details>';
  }).join('')+'<p class="bu-cycle-method-note">A teoria avança sem exigir questões. A prática e os erros ficam registrados para revisão; os acertos não indicam domínio automaticamente.</p></section>';
 }
+/* Visual da tela inicial: apenas apresentação sobre a mesma trilha e o mesmo histórico. */
+let buOledFilter='all';
+const BU_OLED_PRIORITIES={gmat:'Alta',gproc:'Média',gorc:'Alta',gqual:'Média',gpess:'Baixa'};
+const BU_OLED_FILTERS=[['all','Tudo'],['review','Revisar (<60%)'],['confirm','Confirmar teoria'],['wrong','Erradas FCC']];
+function buOledNeedsConfirm(o,watched){
+ const l=buTheoryLessons(o.b,watched);return !o.x.v.lido&&l.total>0&&l.done===l.total;
+}
+function buOledWrongIds(ids,latest){
+ return [...new Set(ids)].filter(id=>[0,false].includes(latest.get(id)?.ok));
+}
+function buOledMatches(o,filter,latest,watched){
+ const p=buTheoryPractice([o],latest);
+ return filter==='review'?p.pct!==null&&p.pct<60:filter==='confirm'?buOledNeedsConfirm(o,watched):filter==='wrong'?buOledWrongIds(o.x.set.qs,latest).length>0:true;
+}
+function buOledMeter(n,label,kind){
+ return '<span class="bu-oled-meter '+kind+'" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+n+'"><i style="width:'+n+'%"></i></span>';
+}
+function buOledTrailHTML(rows,filter='all',latest=new Map(LS.get(P+'log',[]).filter(a=>a.q).map(a=>[a.q,a])),watched=vidStudyDone(),dueIds=srsDue()){
+ const groups=buTheoryCycles(rows),active=groups.find(c=>c.next),due=new Set(dueIds),all=buTheoryPractice(rows,latest),theory=rows.length?Math.round(100*groups.reduce((n,c)=>n+c.done,0)/rows.length):0;
+ const visible=groups.map(c=>({c,topics:c.rows.filter(o=>buOledMatches(o,filter,latest,watched))})).filter(g=>filter==='all'||g.topics.length);
+ const expanded=filter==='all'?active:visible.find(v=>v.c===active)?.c||visible[0]?.c;
+ const chip=(txt,cls='')=>'<span class="bu-oled-chip '+cls+'">'+esc(txt)+'</span>';
+ const fmt=p=>p.pct===null?'—':p.pct+'%';
+ const accuracy=p=>p.pct===null?'unknown':p.pct<60?'warn':p.pct>=80?'good':'';
+ const order=['gmat','gproc','gorc','gqual','gpess','gpodc','gmod'];
+ const topic=o=>{
+  const id=o.b[0],done=!!o.x.v.lido,p=buTheoryPractice([o],latest),prio=BU_OLED_PRIORITIES[id]||o.b[2],level=prio==='Baixa'?'low':prio==='Média'?'medium':'high',review=o.x.set.qs.some(q=>due.has(q)),wrong=buOledWrongIds(o.x.set.qs,latest);
+  return '<details class="bu-oled-topic'+(id==='gmod'?' model':'')+'" data-theory-step="'+id+'"><summary><span class="bu-oled-topic-copy"><span class="bu-oled-topic-name">'+(done?'<span class="bu-oled-tick" aria-label="Teoria concluída">✓</span>':'')+esc(o.b[1])+(id==='gmod'&&done?chip('Concluído','complete'):'')+(id==='gmod'&&review?chip('Revisar hoje'):'')+(id!=='gmod'?chip(prio,level):'')+'</span><span class="bu-oled-topic-q">'+p.done+'/'+p.total+' questões FCC</span>'+(id==='gmod'?'<span class="bu-oled-topic-q">Teoria: '+(done?'100%':'0%')+'</span>':'')+'</span><strong class="bu-oled-topic-accuracy '+accuracy(p)+'" title="'+p.ok+' acertos em '+p.done+' questões respondidas">'+fmt(p)+(id==='gmod'&&p.pct!==null?' acerto':'')+'</strong>'+(id==='gmod'?'<span class="bu-oled-bars">'+buOledMeter(done?100:0,'Teoria do assunto','theory')+buOledMeter(p.total?Math.round(p.done*100/p.total):0,'Questões respondidas','practice')+'</span>':'')+'</summary><div class="bu-oled-topic-actions"><button class="sm" data-act="teoria-trilha-abrir" data-id="'+id+'">'+(done?'Rever teoria':'Estudar teoria')+'</button>'+buTheoryMarkButton(o.b,done)+(p.total?'<button class="sm" data-act="ciclo-etapa" data-etapa="questoes" data-id="'+id+'">Questões FCC</button>':'')+(filter==='wrong'&&wrong.length?'<button class="sm" data-go="trilha-erros-'+id+'">Revisar erradas FCC ('+wrong.length+')</button>':'')+'</div></details>';
+ };
+ return '<section class="bu-oled-trail" id="bu-oled-trail"><header class="bu-oled-header"><div class="bu-oled-brand"><h1>Banco Unificado</h1><p>Minha trilha de estudos</p></div><div class="bu-oled-header-chips">'+chip('Teoria: '+theory+'%','theory-icon')+chip('FCC: '+fmt(all),'fcc-icon')+'<button class="bu-oled-menu" data-act="oled-menu" aria-label="Navegação principal" aria-expanded="false" title="Navegação principal">'+ic('menu')+'</button></div></header><nav class="bu-oled-filters" aria-label="Filtrar trilha">'+BU_OLED_FILTERS.map(([k,label])=>'<button type="button" data-act="oled-filter" data-filter="'+k+'" aria-pressed="'+(k===filter)+'" class="'+(k===filter?'selected ':'')+(k==='wrong'?'wrong':'')+'">'+esc(label)+'</button>').join('')+'</nav><section id="bu-theory-cycles-home" aria-label="Trilha de estudos por matéria">'+visible.map(({c,topics})=>{
+  const complete=!c.next,p=buTheoryPractice(c.rows,latest),review=c.rows.some(o=>o.x.set.qs.some(q=>due.has(q))),isCurrent=c===active,ordered=c.g.id==='gest'?topics.slice().sort((a,b)=>order.indexOf(a.b[0])-order.indexOf(b.b[0])):topics.slice().reverse(),coverage=p.total?Math.round(p.done*100/p.total):0;
+  return '<details class="bu-oled-cycle'+(complete?' theory-complete':'')+(isCurrent?' active':'')+'" name="bu-theory-cycle-home" data-theory-pct="'+c.pct+'" data-theory-cycle="'+c.g.id+'"'+(c===expanded?' open':'')+'><summary><span class="bu-oled-cycle-head"><span class="bu-oled-cycle-title"><b>'+esc(c.g.nome)+'</b>'+(complete?chip('✓ Concluído','complete'):!isCurrent?chip('A seguir'):'')+(complete&&review?chip('Revisar hoje'):'')+'</span><strong class="bu-oled-cycle-accuracy '+accuracy(p)+'">'+(p.pct===null?'—':(p.pct<60?'<span aria-hidden="true">⚠ </span>':'')+fmt(p)+' acerto')+'</strong><span class="bu-oled-cycle-metrics">Teoria: '+c.pct+'% · Questões: '+p.done+'/'+p.total+(p.pct===null?'':' ('+p.pct+'% acerto)')+'</span></span><span class="bu-oled-bars">'+buOledMeter(c.pct,'Teoria concluída','theory')+buOledMeter(coverage,'Questões respondidas',p.pct!==null&&p.pct<60?'practice warn':'practice')+'</span></summary><div class="bu-oled-topic-list">'+ordered.map(topic).join('')+'<button class="bu-oled-material sm" data-go="trilha/'+c.g.id+'">Ver matéria completa '+ic('cr')+'</button></div></details>';
+ }).join('')+(visible.length?'':'<p class="bu-oled-empty" role="status">Nenhum assunto neste filtro.</p>')+'</section></section>';
+}
+function buOledFooter(rows,watched=vidStudyDone()){
+ const n=buTheoryCycles(rows).find(c=>c.next)?.next;
+ return '<footer class="bu-oled-footer"><div><b>'+(n?'Próxima sessão: '+esc(n.b[1]):'Teoria concluída')+'</b><small>'+(n?(buOledNeedsConfirm(n,watched)?'Aulas concluídas · Confirmar teoria e revisar':'Continuar teoria'):'Revisar questões')+'</small></div><button type="button" class="btn" '+(n?'data-act="teoria-trilha-abrir" data-id="'+n.b[0]+'"':'data-go="revisoes"')+'>Continuar</button></footer>';
+}
+function buOledSetFilter(filter){
+ if(!BU_OLED_FILTERS.some(([k])=>filter===k))return;
+ const el=$('bu-oled-trail');if(!el)return;
+ buOledFilter=filter;el.outerHTML=buOledTrailHTML(buCicloFila(),filter);
+ const btn=$('bu-oled-trail').querySelector('[data-filter="'+filter+'"]');btn?.focus({preventScroll:true});
+ $('bu-oled-trail').querySelector('.bu-oled-menu')?.setAttribute('aria-expanded',String($('app').classList.contains('bu-oled-menu-open')));
+}
+
 function buCicloHomeHTML(state=LS.get(P+'trilha-dpe-v1',{})){
  const rows=buCicloFila(state),watched=vidStudyDone(),passed=rows.filter(o=>o.x.pass).length,next=rows.find(o=>o.step),active=next?.week??-1,openWeeks=new Set(typeof document!=='undefined'?[...document.querySelectorAll('#bu-home-ciclos details[open]')].map(el=>el.dataset.cycleWeek):[]),pct=rows.length?Math.round(100*passed/rows.length):0;
  return '<section id="bu-home-ciclos" class="card bu-home-ciclos" aria-label="Meus ciclos de estudo"><header class="bu-home-cycle-header"><div><h2>Meus ciclos de estudo</h2><small>Ciclos de referência · consulte o mapa diário atualizado</small></div><strong>'+passed+'/'+rows.length+'<small>tópicos feitos</small></strong></header><div class="bu-cycle-meter" role="progressbar" aria-label="Primeira passagem" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><div class="bu-home-cycle-next"><div><small>'+(next?'PRÓXIMO PASSO · CICLO '+(next.week+1):'PRIMEIRA PASSAGEM')+'</small><b>'+esc(next?buCicloTitulo(next.b):'Revisões e simulados')+'</b><span>'+esc(next?.step?.sub||'Continue pelo planejamento.')+'</span></div><button type="button" class="btn" data-act="ciclo-continuar">Continuar estudando '+ic('cr')+'</button></div>'+buDisciplinaPainel(rows,next,watched)+'<p class="bu-cycle-method-note">Videoaula primeiro (quando disponível) → aprofundamento com Theo → lei seca pertinente → questões comentadas e fixação. Consulte o Meu Plano Diário para as datas atualizadas. A lei no corte do edital prevalece. A cobertura das aulas foi classificada por título e descrição; confira os pontos faltantes.</p>'+BU_CICLO_SEMANAS.map((w,i)=>{
@@ -7331,6 +7428,7 @@ function render(){
   BU_QFOCUS=false;document.body.classList.remove('bu-qfocus','bu-qfocus-corrected');
   document.getElementById('bu-error-offer')?.remove();
   let r=location.hash.slice(1)||'home';
+  $('app').classList.remove('bu-oled-menu-open');buOledFilter='all';
   const enteringHome=r==='home'&&(first||buGuideLastScreen!=='home'),initialResume=first&&buGuideState().pending?.r===r&&buGuideCycleMatch(buGuideState().pending);
   buGuideCapture();leiSairLeitor(r);save();stopVoice();buGuideVisible='';buGuideLastScreen=r;
   if(buGuideSkip===r)buGuideSkip='';
@@ -10533,12 +10631,13 @@ function buHomeRender(){
  ];
  const mainTabs='<nav class="bu-central-grid" aria-label="Central de estudos">'+tiles.map((t,i)=>'<button type="button" class="bu-central-tile'+(i<2?' bu-central-material':'')+'" data-go="'+t[0]+'"><span class="bu-central-icon">'+ic(t[1])+'</span><span class="bu-central-copy"><b>'+t[2]+'</b><small>'+t[3]+'</small></span><span class="bu-central-arrow">'+ic('cr')+'</span></button>').join('')+'</nav>';
  const status=LOADERR?'<div class="bu-central-status" role="status">Acervo de questões indisponível. Seu progresso foi mantido. <button class="sm" data-act="trilha-atualizar-acervo">Tentar novamente</button></div>':BANK_SAVED?'<div class="bu-central-status" role="status">Acervo salvo no aparelho <button class="sm" data-act="trilha-atualizar-acervo">Conferir agora</button></div>':'';
- $('app').innerHTML=top('home')+'<main class="hm h2 bu-study-home bu-hybrid-home bu-central-home">'+
+ const oledRows=buCicloFila(state);
+ $('app').innerHTML=top('home')+'<main class="hm h2 bu-study-home bu-hybrid-home bu-central-home bu-oled-home">'+buOledTrailHTML(oledRows,buOledFilter)+'<details class="bu-oled-tools"><summary>Mais opções</summary>'+
   '<section class="hi"><div><small class="bu-home-kicker">DPE-AM / 2027</small><b>Olá, '+esc(NOME())+'!</b><small class="mut" style="display:block;font-size:12px">Assistente Técnico Administrativo</small></div><div class="bu-home-intro-right"><div class="bu-exam-count"><strong>'+dd+'</strong><small>DIAS PARA A PROVA</small></div><button id="bu-home-sync" type="button" class="bu-home-sync" data-act="sync-quick" aria-label="Sincronizar tablet e celular" title="Sincronizar tablet e celular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.8-1L20 9M4 15l2.1 3A7 7 0 0 0 18 17"/></svg><span aria-live="polite">Sincronizar</span></button><button class="bu-home-prof" data-act="prof" aria-label="Professora virtual"><img src="mascote.webp" alt=""><span>Professora</span></button></div></section>'+
-  buTheoryCyclesHTML(buCicloFila(state))+mainTabs+buAprovacaoPanel(false)+buDailyPanel(false)+'<details class="card bu-daily-legacy"><summary>Cronograma semanal e revisão <small>Consultar prática, datas e materiais</small></summary>'+buCicloHomeHTML(state)+
+  mainTabs+buAprovacaoPanel(false)+buDailyPanel(false)+'<details class="card bu-daily-legacy"><summary>Cronograma semanal e revisão <small>Consultar prática, datas e materiais</small></summary>'+buCicloHomeHTML(state)+
   '<section class="card bu-hybrid-hero bu-central-resume"><div class="bu-hybrid-hero-line"><div><div class="bu-hybrid-eyebrow">'+ic('book')+' '+heroTop+'</div><h2 class="bu-hybrid-title">'+esc(nextTitle)+'</h2><p class="bu-hybrid-hero-sub">'+esc(sub)+(next?' · '+esc(action.sub||''):'')+'</p></div><button class="btn bu-hybrid-continue" data-act="ciclo-continuar">Continuar estudando '+ic('cr')+'</button></div>'+(current?'<div class="bu-hybrid-meter-grid"><div id="bu-hybrid-theory">'+buHybridTheoryMeter(f,state,current.x)+'</div><div>'+meterQuestion+'</div></div>':'')+'</section>'+
   '</details><nav class="bu-central-secondary" aria-label="Acompanhamento"><button data-go="ciclo-estudos">'+ic('list')+'<span>Planejamento</span></button><button data-go="revisoes">'+ic('rev')+'<span>Revisões'+(due?' · '+due:'')+'</span></button><button class="bu-vtrail-home" data-go="videos">'+ic('yt')+'<span>Videoaulas</span></button><button data-go="desempenho">'+ic('des')+'<span>Desempenho'+(acc===null?'':' · '+acc+'%')+'</span></button></nav>'+
-  status+'</main>';
+  '</details>'+status+buOledFooter(oledRows)+'</main>';
  window.BUSync?.paintShortcut?.();
  if(current)buHybridRefreshTheory(f);
 }
@@ -11715,6 +11814,8 @@ function saveRed(silent){if(!RED)return;const l=LS.get(P+'red',[]),i=l.findIndex
 /* ---------- ações ---------- */
 function logErr(qi,k){const l=errAll(),td=today();if(!l.some(e=>e.q===qi&&e.r===route&&e.day===td&&e.k===k)){l.push({q:qi,k,r:route,day:td});LS.set(P+'err',l.slice(-800))}const s=LS.get(P+'srs',{});s[qi]={l:0,due:addDays(td,1)};LS.set(P+'srs',s)}
 function act(a,el,ev){
+  if(a==='oled-filter')return buOledSetFilter(el.dataset.filter);
+  if(a==='oled-menu'){const opened=$('app').classList.toggle('bu-oled-menu-open');el.setAttribute('aria-expanded',String(opened));if(opened)window.scrollTo(0,0);return;}
   if(a==='distance-toggle')return buDistanceSet(!buDistance.enabled);
   if(a==='distance-less'||a==='distance-more')return buDistanceStep(a==='distance-more'?1:-1);
   if(buDistance.enabled&&(a==='fs+'||a==='fs-'))return buDistanceStep(a==='fs+'?1:-1);
@@ -11734,7 +11835,7 @@ function act(a,el,ev){
     const f=buGuideFind(el.dataset.id);if(!f)return;const id=f.b[0],done=buTheoryRead(f.b,LS.get(P+'trilha-dpe-v1',{})[id]);
     const action=()=>{if(!buTheorySetManual(id,!done))return toast('Não foi possível salvar a teoria.');const r=location.hash.slice(1)||'home',y=window.scrollY;
       if(r==='ciclo-estudos')buCicloPage();else if(r==='material-especifico'||r==='material-basico'){buMaterialPage(r==='material-basico'?1:2);const subject=document.querySelector('.bu-hub-subject [data-id="'+id+'"]')?.closest('.bu-hub-subject');if(subject)subject.open=true;}
-      else if(r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-plano-diario')buDailyPanel(true);else home();
+      else if(r.startsWith('trilha/'))buTrilhaPage();else if(r==='meu-plano-diario')buDailyPanel(true);else{buOledFilter='all';$('app').classList.remove('bu-oled-menu-open');home();window.scrollTo(0,0);}
       if(r!=='home')window.scrollTo(0,y);
       toast(done?'Teoria desmarcada. Histórico preservado.':'Teoria concluída ✓',1);
     };

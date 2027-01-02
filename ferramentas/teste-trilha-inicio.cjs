@@ -36,7 +36,16 @@ assert.equal(cycles()[0].pct,100);const after=markup();assert.match(after,/theor
 assert(evaluate('buTheorySetManual("gmat",false)'));assert.match(markup(),/data-theory-cycle="gest" open/);
 assert(evaluate('buTheorySetManual("gpodc",true)'));assert.equal(data.get('bu3-trilha-dpe-v1').gpodc.round,3);assert.deepEqual(data.get('bu3-trilha-dpe-v1').gpodc.artigosLidos,{x:true});
 assert.deepEqual(data.get('bu3-vtrilhaDone'),watches);assert.deepEqual(data.get('bu3-log'),log);assert.deepEqual(data.get('bu3-st-unrelated'),{sent:{q:2}});
-assert.match(html,/buTheoryCyclesHTML\(buCicloFila\(state\)\)\+mainTabs/);
+assert.match(html,/buOledTrailHTML\(oledRows,buOledFilter\)/);
+const oled=filter=>evaluate('buOledTrailHTML(buCicloFila(),'+JSON.stringify(filter)+',undefined,undefined,["q1"])');
+const all=oled('all');assert.match(all,/Banco Unificado/);assert.match(all,/data-theory-cycle="gest" open/);assert.equal((all.match(/data-theory-cycle="[^"]+" open/g)||[]).length,1);
+assert.match(all,/Teoria: 86% · Questões: 2\/2 \(50% acerto\)/);assert.match(all,/FCC: 50%/);assert.match(all,/Revisar hoje/);
+assert.match(all,/Materiais e patrimônio.*?high">Alta/);assert.match(all,/Processos e estrutura.*?medium">Média/);assert.match(all,/Pessoas, cultura e liderança.*?low">Baixa/);
+assert.match(all,/data-theory-step="gmat"[\s\S]*?unknown"[^>]*>—/);
+assert.match(oled('review'),/data-theory-step="gpodc"/);assert.doesNotMatch(oled('review'),/data-theory-step="gmat"/);assert.match(oled('wrong'),/trilha-erros-gpodc/);
+assert.match(oled('confirm'),/data-theory-step="gmat"/);assert.doesNotMatch(oled('confirm'),/data-theory-step="gpodc"/);
+assert.match(evaluate('buOledFooter(buCicloFila())'),/Próxima sessão: Materiais e patrimônio/);
+assert.deepEqual(data.get('bu3-log'),log);assert.deepEqual(data.get('bu3-vtrilhaDone'),watches);
 assert.match(html,/buTheoryCyclesHTML\(buCicloFila\(\),'plan'\)/);
 assert.match(between('function buHubMaterialPage','function buMaterialPage('),/Math.round\(100\*read\/total\)/);
 console.log('OK: seis ciclos por matéria, 50 tópicos, 86% → 100%, avanço e retorno, vídeos parciais e lei, leitura, deduplicação e preservação do histórico.');
